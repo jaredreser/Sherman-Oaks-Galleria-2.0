@@ -235,4 +235,8 @@ const initialFinish=new URLSearchParams(window.location.search).get('finish')||r
 changeFinish(initialFinish==='1981'?'brick':'photo');
 const requestedView=window.location.hash.slice(1)||root.dataset.start;
 go(places.find(p=>p.id===requestedView)||places[0]);
+window.addEventListener('hashchange',()=>{
+ const destination=places.find(p=>p.id===window.location.hash.slice(1));
+ if(destination)go(destination);
+});
 try{initialise();requestAnimationFrame(tick)}catch(error){console.error(error);$('loading').textContent='3D requires WebGL. You can still explore the floor directory.'}

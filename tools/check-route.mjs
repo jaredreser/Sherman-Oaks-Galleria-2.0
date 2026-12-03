@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,places,arcade,inside,escalatorEnds,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
+import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,places,suiteName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,escalatorEnds,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
 const [entry,leftLower,rightUpper,leftUpper]=flights;
 const foot=flightPoint(entry,entry.start+2),middle=stairPoint(24,0),top=stairPoint(24,0);
 const floorStarts=[foot,middle,top];
@@ -44,6 +44,21 @@ for(const p of places){
  assert.equal(heightAt(...p.p,p.level*RISE),p.level*RISE);
  if(!p.outdoor)assert(reach(floorStarts[p.level],p.p,p.level),p.id+' unreachable');
 }
+for(const [level,suite,name] of [
+ [0,144,'Comic City'],[0,114,'Foot Locker'],[0,106,'KB Toys'],[0,133,"Miller's Outpost"],
+ [1,279,'Metropolis Clothing'],[1,238,'Software Etc.'],[2,350,'Pacific Four Theaters'],
+ [2,380,'Radio Shack'],[2,375,'Sam Goody Records'],[2,352,'The Chipyard'],[2,363,"Amir's Falafel"]
+]){
+ assert.equal(suiteName(suite),name);
+ assert.equal(blocks[level].filter(b=>b.ids.includes(suite)).length,1,name+' needs one location');
+}
+assert(blocks.flat().every(b=>b.ids.every(id=>!/^suite\s+\d+/i.test(suiteName(id)))));
+const theaterFace=shopFace(cinema,cinemaEntrance);
+assert(theaterFace.open && theaterFace.point(.5)[0]<135 && theaterFace.point(.5)[1]>350);
+assert.equal(heightAt(...theaterFace.point(cinemaBooth.u,cinemaBooth.offset),2*RISE),null);
+assert.equal(walkPath([theaterFace.point(.5,3.6),theaterFace.point(.5,-3)],2*RISE),2*RISE);
+assert.equal(arcadeCabinets.length,17);
+assert.equal(new Set(arcadeCabinets.map(c=>c.game.title)).size,17);
 assert(inside(252,220,arcade.poly));assert(reach(places.find(p=>p.id==='arcade').p,[252,220],2));assert.equal(heightAt(169,218,RISE),null);
 
 // Simulate a continuous walk in both directions, including curb and stair height changes.
@@ -100,6 +115,9 @@ for(let f=0;f<3;f++){
 for(const cabinet of arcadeCabinets){
  assert.equal(heightAt(...cabinet.p,2*RISE),null);
  const [xx,zz]=cabinet.p;
- assert.equal(heightAt(xx+Math.sin(cabinet.yaw)*3,zz+Math.cos(cabinet.yaw)*3,2*RISE),2*RISE);
+ const controls=[xx+Math.sin(cabinet.yaw)*3,zz+Math.cos(cabinet.yaw)*3];
+ assert(inside(...cabinet.p,arcade.poly));
+ assert.equal(heightAt(...controls,2*RISE),2*RISE);
+ assert(reach(places.find(p=>p.id==='arcade').p,controls,2),cabinet.game.title+' controls unreachable');
 }
-console.log('Verified both escalator runs in both directions, all elevator landings, and cabinet aisles.');
+console.log('Verified both escalator runs in both directions, all elevator landings, and walking access to the controls of all 17 cabinets.');

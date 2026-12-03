@@ -26,27 +26,36 @@ const treatments={
  cherry:   {ground:'#80383d',ink:'#fff1d5',edge:'#e4af7e',font:scriptFace,finish:'inset'},
  garden:   {ground:'#e0d8c5',ink:'#304e3f',edge:'#7d926c',font:serifFace,finish:'fine'},
  ink:      {ground:'#242527',ink:'#f6edda',edge:'#777670',font:serifFace,finish:'plain',caps:true},
- numbers:  {ground:'#c7baa3',ink:'#49433f',edge:'#8a7c67',font:plainFace,finish:'keyline'}
+ comics:   {ground:'#1c405e',ink:'#ffdf46',edge:'#d94541',font:blockFace,finish:'print'},
+ toys:     {ground:'#ffde56',ink:'#c42329',edge:'#2151a0',font:blockFace,finish:'train'},
+ metro:    {ground:'#242b39',ink:'#f1ead8',edge:'#8fcec4',font:roundFace,finish:'deco'},
+ software: {ground:'#292331',ink:'#efc5ff',edge:'#ab74de',font:serifFace,finish:'tube'},
+ goody:    {ground:'#142f55',ink:'#f8cf37',edge:'#fff8d9',font:roundFace,finish:'groove'},
+ cinema:   {ground:'#ba362b',ink:'#173f88',edge:'#ffd065',font:blockFace,finish:'lightbox'},
+ cookies:  {ground:'#59362c',ink:'#ffdfaa',edge:'#c28c59',font:scriptFace,finish:'wood'},
+ sportswear:{ground:'#f8eee0',ink:'#bd3633',edge:'#282323',font:blockFace,finish:'keyline'},
+ wayfinding:{ground:'#c7baa3',ink:'#49433f',edge:'#8a7c67',font:plainFace,finish:'keyline'}
 };
 const signsByTreatment={
  pizza:[355],kaboby:[357],mexican:[359],
- brass:[126,233,238,322,360,150,205,267,368],
+ comics:[144],toys:[106],metro:[279],software:[238],goody:[375],cinema:[350],cookies:[352],sportswear:[114],
+ brass:[126,233,322,360,150,205,267,368],
  velvet:[101,137,201,202,230,295,310,372,354],
- enamel:[114,110,169,210,225,239,263,271,317,379],
+ enamel:[110,169,210,225,239,263,271,317,379],
  timber:[121,133,165,178,215,223,242,245,309,367,376],
  sport:[109,146,149,214,250,258,312,325],
  varsity:[162,170,246,275,363,331],
- records:[125],citrus:[343],stick:[369],modern:[127,145,218,264,329,364,375,384],
- electric:[117,259,287,313,350,380],
+ records:[125],citrus:[343],stick:[369],modern:[127,145,218,264,329,364,384],
+ electric:[117,259,287,313,380],
  sun:[251,333,335],cherry:[141,153,353,356],
  garden:[104,154,206,211,219,229,254,365,371],
  ink:[118,130,138,207,222,226,234]
 };
 const bySuite=new Map(Object.entries(signsByTreatment).flatMap(([kind,ids])=>ids.map(id=>[id,kind])));
 const custom={
- 110:['Lady Foot Locker','','runner'],114:['Foot Locker','','runner'],
+ 110:['Lady Foot Locker','','runner'],114:['Foot Locker','','referee'],
  121:['B. Dalton','BOOKSELLER','book'],125:['Licorice Pizza','','record'],
- 133:["Miller’s Outpost",'','star'],145:['Contempo','CASUALS'],
+ 133:["Miller’s Outpost",'','mountains'],145:['Contempo','CASUALS'],
  149:['Ritz','CAMERA','camera'],153:['Farr’s','HALLMARK'],
  169:["O’Malley’s",'ROWERS'],178:['R B','FURNITURE'],
  215:['California','SPORTSMAN'],
@@ -54,15 +63,16 @@ const custom={
  242:['Baldwin','PIANO','keys'],245:["Kirwin’s",'RESTAURANT AND BAR'],
  251:["McDonald’s",'','arches'],254:['General Nutrition','CENTER'],
  313:['Video Concepts','','scan'],322:['Kay','JEWELERS','gem'],
- 343:['Orange Julius','','orange'],329:['gap','the'],333:['Potatoes, Potatoes',''],350:['PACIFIC FOUR','THEATRES','star'],
+ 343:['Orange Julius','','orange'],329:['gap','the'],333:['Potatoes, Potatoes',''],
  353:["Swenson’s",'ICE CREAM'],354:['Donna’s','HALLMARK'],355:["PERRY’S PIZZA",''],
  365:['Chinese Little','EATING PLACE'],368:['Eyeglasses','BY DR. MAST'],
- 369:['HOT DOG','ON A STICK'],375:['The Chipyard','CHOCOLATE CHIP COOKIES'],
+ 369:['HOT DOG','ON A STICK'],352:['The Chipyard','CHOCOLATE CHIP COOKIES','cookie'],
+ 238:['Software Etc.','VIDEO GAMES','diskette'],279:['METROPOLIS','CLOTHING','skyline'],
  380:['Radio Shack','','signal']
 };
 
-export function storefrontTreatment(id,name){
- return treatments[/^Suite \d+$/.test(name)||id===399?'numbers':(bySuite.get(id)||'enamel')];
+export function storefrontTreatment(id){
+ return treatments[id===399?'wayfinding':(bySuite.get(id)||'enamel')];
 }
 
 function line(g,x1,y1,x2,y2,color,weight=1){
@@ -102,13 +112,35 @@ function emblem(g,mark,x,y,size,style){
   g.fillStyle=style.ink;g.fillRect(-40,-22,80,52);g.fillRect(-24,-31,22,12);circle(7,3,20,style.ground);circle(7,3,13,style.edge);circle(7,3,8,style.ground);break;
  case 'gem':
   stroke([[-40,-11],[-24,-29],[23,-29],[40,-11],[0,32],[-40,-11],[40,-11]],style.ink,3);stroke([[-15,-11],[0,32],[15,-11],[0,-29],[-15,-11]],style.edge,2);break;
+ case 'referee':
+  g.fillStyle='#302a28';g.beginPath();g.moveTo(-18,-33);g.lineTo(-40,-16);g.lineTo(-30,-3);g.lineTo(-22,-8);g.lineTo(-22,34);g.lineTo(22,34);g.lineTo(22,-8);g.lineTo(30,-3);g.lineTo(40,-16);g.lineTo(18,-33);g.closePath();g.fill();
+  for(const stripe of [-14,0,14]){g.fillStyle='#fff9e8';g.fillRect(stripe-3,-26,6,56)}
+  stroke([[-12,-31],[0,-21],[12,-31]],'#c63b37',4);break;
+ case 'mountains':
+  circle(-21,-14,12,'#ecb666');stroke([[-46,23],[-20,-6],[-6,6],[10,-24],[44,23],[-46,23]],style.ink,4);stroke([[1,-9],[9,-5],[13,-14]],style.edge,3);break;
+ case 'diskette':
+  g.fillStyle='#a77bb3';g.fillRect(-34,-35,67,69);g.fillStyle='#2e2532';g.fillRect(-18,-35,40,23);g.fillStyle='#c3bfcd';g.fillRect(-11,-34,28,18);g.fillStyle='#312a37';g.fillRect(4,-31,7,13);
+  g.fillStyle='#f1d5dd';g.fillRect(-25,-1,49,28);for(const y of [8,15,22])line(g,-19,y,18,y,'#a58287',2);break;
+ case 'skyline':
+  for(const [x,width,top] of [[-40,13,-4],[-26,12,-21],[-13,12,-30],[0,11,-44],[12,13,-18],[26,14,-8]]){
+   g.fillStyle='#8cc9c1';g.fillRect(x,top,width,33-top);g.fillStyle='#354354';g.fillRect(x+4,top+6,2,26-top);
+  }
+  stroke([[-45,35],[45,35]],style.ink,3);break;
+ case 'cookie':
+  circle(0,0,38,'#ce9a61');circle(-2,-2,34,'#e0b87a');
+  for(const [cx,cy,r] of [[-20,-14,4],[1,-22,4],[17,-14,3],[-8,-6,5],[17,3,4],[-22,11,3],[5,12,4],[-9,23,4]])circle(cx,cy,r,'#603a2a');
+  break;
  case 'runner':
   for(let i=0;i<5;i++){g.fillStyle=i%2?'#f7ecda':'#28272a';g.fillRect(-31+i*13,-32,13,64)}break;
  case 'keys':
   for(let i=0;i<6;i++){g.fillStyle=style.ink;g.fillRect(-35+i*12,-22,10,46);if(i!==2&&i<5){g.fillStyle='#302725';g.fillRect(-30+i*12,-22,7,24)}}break;
  case 'arches':
   g.strokeStyle='#ffca42';g.lineWidth=9;g.beginPath();g.moveTo(-39,28);g.bezierCurveTo(-36,-60,-4,-57,0,16);g.bezierCurveTo(4,-57,36,-60,39,28);g.stroke();break;
- case 'signal':case 'scan':
+ case 'signal':
+  circle(-17,9,21,'#ed6a5d');circle(-17,9,12,'#fbd4a7');circle(-17,9,6,style.ground);
+  for(const r of [23,34,44]){g.strokeStyle=style.ink;g.lineWidth=3;g.beginPath();g.arc(-8,1,r,-Math.PI*.48,-.15);g.stroke()}
+  break;
+ case 'scan':
   for(let i=0;i<4;i++)stroke([[-36,-20+i*13],[-14,-20+i*13],[-5,-29+i*13],[8,-12+i*13],[17,-20+i*13],[36,-20+i*13]],i%2?style.ink:style.edge,4);break;
  case 'star':
   g.fillStyle=style.ink;g.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?14:37;k?g.lineTo(r*Math.cos(a),r*Math.sin(a)):g.moveTo(0,-r)}g.closePath();g.fill();break;
@@ -116,9 +148,77 @@ function emblem(g,mark,x,y,size,style){
  g.restore();
 }
 
+function pacificMarquee(g,w,style){
+ // The separate amber fanlight rises above the large numeral on the illuminated reader panel.
+ const cx=w/2,bar=g.createLinearGradient(0,0,0,128);
+ bar.addColorStop(0,'#b8d6dc');bar.addColorStop(.21,'#f4f7e9');
+ bar.addColorStop(.81,'#d9ebe5');bar.addColorStop(1,'#99b8c3');
+ g.fillStyle='#622b30';g.fillRect(0,0,w,128);
+ g.fillStyle=bar;g.fillRect(5,5,w-10,117);
+ const gap=Math.min(50,w*.073),wing=w/2-gap-18;
+ lettering(g,'PACIFIC',cx-gap-wing/2,69,wing,72,style);
+ lettering(g,'THEATRES',cx+gap+wing/2,69,wing,72,style);
+ lettering(g,'4',cx,62,2*gap,105,style);
+ line(g,5,123,w-5,123,'#d9c7a9',3);
+}
+
+function comicCitySign(g,w,style){
+ // Halftone ink and an offset keyline evoke a printed comic masthead.
+ for(let y=12;y<120;y+=12){
+  for(let x=9+(y%24?6:0);x<w;x+=12){
+   g.fillStyle='#37617c';g.beginPath();g.arc(x,y,2.1,0,Math.PI*2);g.fill();
+  }
+ }
+ const corners=[[.04,83],[.14,67],[.08,34],[.29,43],[.41,17],[.56,36],[.81,16],[.75,38],[.96,28],[.90,56],[.98,74],[.82,83],[.89,111],[.64,96],[.53,114],[.4,96],[.19,114],[.23,90]];
+ g.fillStyle=style.edge;g.strokeStyle='#11283e';g.lineWidth=4;g.beginPath();
+ corners.forEach(([x,y],i)=>i?g.lineTo(x*w,y):g.moveTo(x*w,y));g.closePath();g.fill();g.stroke();
+ g.save();g.translate(w/2,63);g.transform(1,-.012,-.15,1,0,0);
+ g.textAlign='center';g.textBaseline='middle';g.font='94px '+blockFace;
+ const label='COMIC CITY',scale=Math.min(1,(w-74)/g.measureText(label).width);
+ g.scale(scale,1);g.lineJoin='round';g.lineWidth=10;g.strokeStyle='#18283e';g.strokeText(label,3,4);
+ g.fillStyle='#14283d';g.fillText(label,3,4);g.lineWidth=5;g.strokeText(label,0,0);
+ g.fillStyle=style.ink;g.fillText(label,0,0);g.restore();
+}
+
+function toyTrainSign(g,w,style){
+ // Yellow locomotive and red dimensional toy lettering share the blue awning.
+ for(const [y,h,c] of [[0,12,'#18498c'],[12,5,'#e35141'],[111,5,'#e35141'],[116,12,'#18498c']]){
+  g.fillStyle=c;g.fillRect(0,y,w,h);
+ }
+ const inner=w-30,height=81;g.font='95px '+blockFace;
+ const wordW=Math.min(inner*.6,g.measureText('TOYS').width),trainW=104;
+ const left=(w-wordW-trainW-14)/2;
+ g.save();g.translate(left,17);
+ g.fillStyle='#1d4486';g.fillRect(24,24,65,44);g.fillRect(8,6,28,63);g.fillRect(69,9,10,22);g.fillRect(63,6,22,7);
+ g.fillStyle='#d43934';g.fillRect(4,4,36,7);g.fillRect(8,64,87,8);
+ for(const x of [23,51,76]){g.fillStyle='#273958';g.beginPath();g.arc(x,73,9,0,Math.PI*2);g.fill();g.fillStyle='#f2bd45';g.beginPath();g.arc(x,73,4,0,Math.PI*2);g.fill()}
+ lettering(g,'KB',48,45,60,36,style,{font:blockFace,ink:'#fff2ba'});g.restore();
+ lettering(g,'TOYS',left+trainW+14+wordW/2,64,wordW,height,style);
+}
+
+function samGoodySign(g,w,style){
+ const ground=g.createLinearGradient(0,0,0,128);ground.addColorStop(0,'#263e64');ground.addColorStop(.7,style.ground);ground.addColorStop(1,'#101b34');
+ g.fillStyle=ground;g.fillRect(0,0,w,128);
+ g.font='95px '+roundFace;const a=g.measureText('sam').width,b=g.measureText('goody').width,fit=Math.min(1,(w-42)/(a+b+6));
+ g.save();g.translate((w-fit*(a+b+6))/2,75);g.scale(fit,fit);g.font='95px '+roundFace;g.textAlign='left';g.textBaseline='alphabetic';
+ g.fillStyle='#090f1e';g.fillText('sam',1,4);g.fillText('goody',a+7,4);
+ g.fillStyle=style.ink;g.fillText('sam',0,0);g.fillStyle=style.edge;g.fillText('goody',a+6,0);g.restore();
+ lettering(g,'R E C O R D S',w/2,108,w-50,16,style,{font:plainFace,ink:'#e7d7a8',weight:'bold'});
+}
+
 function paintStore(g,width,id,name,style){
  const h=128,w=width,{finish,ground,edge,ink}=style;
  g.fillStyle=ground;g.fillRect(0,0,w,h);
+ if(id===350){pacificMarquee(g,w,style);return}
+ if(id===144){comicCitySign(g,w,style);return}
+ if(id===106){toyTrainSign(g,w,style);return}
+ if(id===375){samGoodySign(g,w,style);return}
+ if(finish==='deco'){
+  for(let i=0;i<3;i++){
+   const inset=6+i*5,y=inset;
+   line(g,inset,y,w-inset,y,edge,2);line(g,inset,h-y,w-inset,h-y,edge,2);
+  }
+ }
  if(['wood','fiesta','kaboby','rivets'].includes(finish)){
   for(let x=0;x<w;x+=finish==='rivets'?10:19){
    line(g,x,0,x,h,'rgba(30,18,21,.18)',2);line(g,x+2,0,x+2,h,'rgba(255,219,160,.16)',1);
@@ -210,7 +310,7 @@ export function createShopSigns(){
    sheets.push({ctx:c.getContext('2d'),tex,mat:new T.MeshBasicMaterial({map:tex,toneMapped:false})});
   }
   const sheet=sheets[sheets.length-1],px=(slot%columns)*cellW,py=Math.floor(slot/columns)*cellH;
-  const entry={id,name,menu,width:cellH*aspect,style:storefrontTreatment(id,name),sheet,px,py};
+  const entry={id,name,menu,width:cellH*aspect,style:storefrontTreatment(id),sheet,px,py};
   entries.push(entry);paint(entry);sheet.tex.needsUpdate=true;
   return {mat:sheet.mat,u:(px+1)/sheetSize,v:1-(py+cellH-1)/sheetSize,du:(cellW-2)/sheetSize,dv:(cellH-2)/sheetSize};
  }

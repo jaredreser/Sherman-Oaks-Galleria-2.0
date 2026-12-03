@@ -1,3 +1,4 @@
+import {cabinetGames} from './arcade-art.mjs';
 import {districtHeight,nearSegment,streetPlaces,inRect} from './district-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
 // The retail directory is diagrammatic. Metres and elevations are estimates.
@@ -18,7 +19,11 @@ export const mallWalls=outer.map((loop,f)=>loop.flatMap((a,i)=>{
  return [[a,b]];
 }));
 const suites = {
- "350": "Pacific Four Theatres",
+ "350": "Pacific Four Theaters",
+ "144": "Comic City",
+ "106": "KB Toys",
+ "279": "Metropolis Clothing",
+ "352": "The Chipyard",
  "245": "Kirwin's Restaurant and Bar",
  "251": "McDonald’s",
  "258": "The Winner",
@@ -82,8 +87,8 @@ const suites = {
  "275": "Malings",
  "267": "Naturalizer West",
  "222": "Red Cross Shoes",
- "114": "Footlocker",
- "110": "Lady Footlocker",
+ "114": "Foot Locker",
+ "110": "Lady Foot Locker",
  "325": "Second Sole",
  "317": "Gallenkamp",
  "170": "Kinney's Shoes",
@@ -106,12 +111,12 @@ const suites = {
  "341": "Sandwiches Unlimited",
  "353": "Swenson's Ice Cream",
  "371": "Thai Pavilion",
- "375": "The Chipyard chocolate chip cookies",
+ "375": "Sam Goody Records",
  "361": "Yanagi Sushi",
  "150": "Earringtree",
  "360": "Elza Jewelers",
  "322": "Kay Jewelers",
- "238": "Orofino Fine Jewelers",
+ "238": "Software Etc.",
  "146": "Schaffer & Sons",
  "126": "Slavick's Jewelers",
  "233": "Weisfield's",
@@ -131,27 +136,27 @@ const suites = {
  "157": "Hoffman Barber & Beauty Supply",
  "399": "Rest Rooms"
 };
-export const suiteName=id=>suites[id]||('Suite '+id);
+export const suiteName=id=>suites[id]||'';
 // Each row lists its public frontage in walking order, then the back boundary.
 // Breaks in a frontage are retained even where the next suite changes angle.
 const block=(front,back,ids)=>({front,poly:[...front,...back],ids});
 export const blocks=[
  [
  block([[56,64],[93,64],[105,81],[105,101],[105,121],[105,142],[105,166],[114,177],[128,195],[128,213]],[[73,213],[73,196],[48,196],[17,83],[56,83]],[182,178,170,162,154,162,150,146,142]),
- block([[128,216],[128,228],[149,253],[149,262],[164,279],[180,299],[192,310],[192,326],[192,341],[192,355],[185,364],[185,371]],[[122,371],[91,258],[65,258],[50,204],[72,204],[72,219]],[138,130,126,122,118,114,106,109,106,102,102]),
+ block([[128,216],[128,228],[149,253],[149,262],[164,279],[180,299],[192,310],[192,326],[192,341],[192,355],[185,364],[185,371]],[[122,371],[91,258],[65,258],[50,204],[72,204],[72,219]],[138,130,126,122,118,114,106,110,104,102,102]),
  block([[129,65],[129,83],[129,102],[129,121],[129,141],[138,154],[151,169],[166,187],[178,200],[187,197],[221,156]],[[229,152],[229,83],[217,68]],[169,165,157,153,149,145,144,141,141,141]),
- block([[236,155],[213,181],[194,203],[208,219],[208,238],[208,258],[208,280],[208,297],[215,305],[215,326],[215,350],[221,361],[221,369]],[[293,369],[293,155]],[133,133,129,127,125,121,118,107,109,105,105,101])
+ block([[236,155],[213,181],[194,203],[208,219],[208,238],[208,258],[208,280],[208,297],[215,305],[215,326],[215,350],[221,361],[221,369]],[[293,369],[293,155]],[133,133,129,127,125,121,117,113,109,105,105,101])
  ],[
  block([[26,71],[91,71],[107,87],[107,106],[107,124],[107,139],[101,148],[101,160],[101,174],[101,188],[115,205],[121,218]],[[94,218],[94,188],[60,188],[60,201],[49,201],[19,94],[26,92]],[270,264,260,258,256,254,250,246,242,238,234]),
  block([[74,226],[121,226],[138,246],[150,260],[160,272],[174,284],[174,303],[174,324],[174,344],[181,355],[184,378]],[[103,378],[53,208],[74,208]],[230,230,226,222,218,215,214,210,206,202]),
  block([[129,71],[129,91],[129,111],[129,126],[129,142],[140,155],[153,170],[167,185],[182,202]],[[197,202],[197,130],[237,130],[237,91],[218,71]],[295,291,289,283,279,275,267,263]),
  block([[202,201],[218,201],[238,201],[250,190],[250,170]],[[240,156],[240,135],[205,135]],[258,251,251,251]),
- block([[235,220],[215,220],[204,234],[204,248],[204,258],[197,268],[197,285],[197,300],[197,320],[197,340],[207,351],[216,363],[216,382]],[[280,382],[280,295],[236,295]],[233,233,229,225,221,219,215,213,211,207,205,201]),
+ block([[235,220],[215,220],[204,234],[204,248],[204,258],[197,268],[197,285],[197,300],[197,320],[197,340],[207,351],[216,363],[216,382]],[[280,382],[280,295],[236,295]],[233,233,229,225,223,219,215,213,211,207,205,201]),
  block([[244,222],[251,217],[261,208],[270,209],[279,222]],[[279,284],[244,284]],[245,245,245,245])
  ],[
  block([[26,64],[93,64],[109,81],[109,101],[109,121],[109,131],[98,144],[98,165],[87,178],[60,178]],[[60,193],[46,193],[17,85],[26,84]],[384,380,376,372,368,368,364,364,364]),
- block([[71,217],[91,217],[91,192],[102,180],[109,190],[109,219],[109,238],[129,238],[129,361]],[[99,361],[50,200],[71,200]],[354,354,363,363,363,354,350,350]),
- block([[138,239],[157,258],[172,275],[172,285],[172,297],[172,309],[172,319],[172,331],[180,343],[180,355],[180,370]],[[137,370]],[322,322,320,320,302,308,306,308,306,301]),
+ block([[71,217],[91,217],[91,192],[102,180],[109,190],[109,219],[109,238],[129,238],[129,361],[99,361]],[[50,200],[71,200]],[354,354,352,352,352,354,350,350,350]),
+ block([[138,239],[157,258],[172,275],[172,285],[172,297],[172,309],[172,319],[172,331],[180,343],[180,355],[180,370]],[[137,370]],[322,322,318,318,314,312,310,308,306,302]),
  block([[126,61],[126,78],[126,91],[151,91],[173,91],[201,91],[201,86],[219,86],[231,86]],[[212,60]],[383,379,379,379,379,379,379,379]),
  block([[126,97],[126,106],[133,115],[153,115],[161,124],[172,124],[185,124],[198,124],[209,114],[230,114]],[[230,92],[207,92],[207,97]],[375,375,375,361,363,365,369,367,399]),
  block([[230,120],[211,120],[201,133],[201,140],[192,147],[192,159],[201,167],[201,178],[201,193],[224,193],[231,200],[238,196],[254,180]],[[226,149],[221,149],[221,135],[230,135]],[399,357,357,357,359,359,355,355,353,353,353,353]),
@@ -161,10 +166,19 @@ export const blocks=[
  ]
 ];
 export const arcade = blocks[2][7];
+// The original machines line the back and east walls. The two banks in the
+// center face away from one another, leaving aisles on both sides.
 export const arcadeCabinets=[
  ...[0,1,2,3].map(i=>({p:[266,215+i*5.4],yaw:-Math.PI/2})),
- ...[0,1,2,3,4].map(i=>({p:[240+i*5.4,236],yaw:Math.PI}))
-];
+ ...[0,1,2,3,4].map(i=>({p:[240+i*5.4,236],yaw:Math.PI})),
+ {p:[266,202.6],yaw:-Math.PI/2},
+ ...[215,221,227].map(z=>({p:[245.4,z],yaw:-Math.PI/2})),
+ {p:[266,208.8],yaw:-Math.PI/2},
+ ...[215,221,227].map(z=>({p:[248.6,z],yaw:Math.PI/2}))
+].map((position,i)=>{
+ const game=cabinetGames[i],width=[.87,1.12,1.37,1.59][(game.players||1)-1];
+ return {...position,game,width};
+});
 export function inside(x,z,path) {
  let odd=false;
  for(let i=0,j=path.length-1;i<path.length;j=i++){
@@ -189,6 +203,10 @@ export function shopFace(b,i){
  const windows=open?[[0,.5-half],[.5+half,1]]:[[0,1]];
  return {point,open,w,windows};
 }
+export const cinema=blocks[2][1];
+export const cinemaEntrance=cinema.front.length-2;
+export const cinemaBooth={u:.84,offset:1.60,radius:.80};
+const boxOfficeCenter=shopFace(cinema,cinemaEntrance).point(cinemaBooth.u,cinemaBooth.offset);
 const arcadeFront=shopFace(arcade,2);
 // Recess the striped arch into the suite; the directory front faces a narrow passage.
 export const arcadePortal={w:arcadeFront.w,point:(u,depth=0)=>arcadeFront.point(u,depth-3.35)};
@@ -316,10 +334,11 @@ export function heightAt(x,z,previous,liftY=0) {
  if(isDeck(x,z,f))return f*RISE;
  if(f && inside(x,z,holes[f]))return null;
  if(shopWalls[f].some(edge=>nearSegment(x,z,edge,.55)))return null;
+ if(f===2 && Math.hypot(x-boxOfficeCenter[0],z-boxOfficeCenter[1])*SCALE<cinemaBooth.radius+.08)return null;
  if(f===2 && (inRect(x,z,arcadeCounterBounds)||Math.hypot(x-arcadeChanger.p[0],z-arcadeChanger.p[1])<1.6||arcadeJambs.some(line=>nearSegment(x,z,line,.72))))return null;
- if(f===2 && arcadeCabinets.some(({p,yaw})=>{
+ if(f===2 && arcadeCabinets.some(({p,yaw,width})=>{
   const a=(x-p[0])*SCALE,b=(z-p[1])*SCALE;
-  return Math.abs(a*Math.cos(yaw)-b*Math.sin(yaw))<.45 && Math.abs(a*Math.sin(yaw)+b*Math.cos(yaw))<.52;
+  return Math.abs(a*Math.cos(yaw)-b*Math.sin(yaw))<width/2+.015 && Math.abs(a*Math.sin(yaw)+b*Math.cos(yaw))<.52;
  }))return null;
 
  return f*RISE;
@@ -331,10 +350,24 @@ export const places=[
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
  {id:"food-court-signs",name:"Food court storefronts",level:2,p:[172,144],target:[198,156],pitch:.14},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[243.6,192.4],target:[254,202],pitch:.14},
- {id:"theatre",name:"Pacific Four Theatres",level:2,p:[134,298],target:[127,303],pitch:.035},
+ {id:"theatre",name:suiteName(350),level:2,p:[104,382],target:[115,361],pitch:.15},
  {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},
  {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[252,218],target:[266,221],pitch:-.02},
+ {id:"arcade-favorites",name:"Time-Out multiplayer cabinets",level:2,p:[258,212],target:[247,218],pitch:-.045},
+ {id:"arcade-fighters",name:"Time-Out fighting games",level:2,p:[241.5,211.4],target:[245.4,220],pitch:-.03},
  {id:"court-overlook",name:"Elevator court overlook",level:2,p:[142,191],target:[175,232],pitch:-.32},
  {id:"elevator-court",name:"Elevator court",level:0,p:[149,201],target:[175,232],pitch:.14},
+ // Eye-level approaches to the remembered shops keep each name in the floor directory.
+ ...[
+  ['comic-city',144,0,[147,188],[159,178],.31],
+  ['foot-locker',114,0,[197,294],[186,305],.27],
+  ['kb-toys',106,0,[205,318],[192,318],.29],
+  ['millers-outpost',133,0,[218,162],[225,168],.38],
+  ['metropolis-clothing',279,1,[122,158],[134.5,148.5],.27],
+  ['software-etc',238,1,[119,187],[108,196.5],.28],
+  ['radio-shack',380,2,[111,63],[101,73],.29],
+  ['sam-goody',375,2,[143,130],[143,115],.27],
+  ['chipyard',352,2,[122,205],[109,204.5],.30]
+ ].map(([id,suite,level,p,target,pitch])=>({id,name:suiteName(suite),level,p,target,pitch})),
  ...streetPlaces
 ];

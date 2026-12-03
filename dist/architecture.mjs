@@ -1,10 +1,12 @@
 import * as T from './vendor/three.module.min.js';
-import {cabinetGames,attractStrip,cabinetMarquee} from './arcade-art.mjs';
+import {attractStrip,cabinetMarquee} from './arcade-art.mjs';
 import {polishedStone,courtReflection,rustCarpet} from './atrium-finishes.mjs';
 import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
+import {createFavoriteDisplays} from './store-windows.mjs';
+import {buildPacificTheater} from './pacific-theater.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
-import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,arcadeCabinets,liftCenter,suiteName,arcade} from './plan.mjs';
+import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance} from './plan.mjs';
 
 export function buildMall(scene) {
  const shared=new Map(),original=new Map(),renovated=new Map(),materials={},temps=[];
@@ -99,6 +101,7 @@ export function buildMall(scene) {
   const ang=-Math.atan2(vb.z-va.z,vb.x-va.x);add(geo,signMat,va.add(vb).multiplyScalar(.5),qYaw(ang));geo.dispose();
  }
  const storefrontSigns=createShopSigns();
+ const drawFavoriteDisplay=createFavoriteDisplays({add,at,box,material});
  function mountedLettering(start,end,y,height,id,name,menu=false){
   const a=at(start,y),b=at(end,y),width=a.distanceTo(b);
   const {mat,u,v,du,dv}=storefrontSigns.allocate(id,name,width/height,menu);
@@ -108,11 +111,11 @@ export function buildMall(scene) {
   add(face,mat,a.add(b).multiplyScalar(.5),qYaw(angle));face.dispose();
  }
  function storefrontSign(point,w,base,id,name){
-  const {finish}=storefrontTreatment(id,name);
+  const {finish}=storefrontTreatment(id);
   const woodwork=['wood','kaboby','fiesta'].includes(finish);
   const frame=woodwork?wood:finish==='fine'?brass:finish==='rivets'?trim:black;
-  const width=Math.min(w*.94,id===350?8.4:6.35);
-  const height=Math.min(id===350?1.02:.88,width/3.35),half=width/(2*w),y=base+3.84;
+  const width=Math.min(w*.94,6.35);
+  const height=Math.min(.88,width/3.35),half=width/(2*w),y=base+3.84;
   panel(point(.015,.02),point(.985,.02),y,1.06,.15,woodwork?wood:frame);
   const lo=.5-half,hi=.5+half;
   panel(point(lo,.151),point(hi,.151),y,height+.055,.21,frame);
@@ -178,6 +181,10 @@ export function buildMall(scene) {
    const {point,open,w,windows}=shopFace(b,i);
    const a=point(0),c=point(1);
    const id=b.ids[i],name=suiteName(id),wall=palette[id%palette.length],isArc=b===arcade;
+   if(b===cinema && i===cinemaEntrance){
+    buildPacificTheater({point,w,base,windows,panel,box,cylinder,at,add,mountedLettering,trim,black,material});
+    continue;
+   }
    panel(point(0,-.01),point(1,-.01),base+RISE-.44,.86,.28,isArc?black:cream);
    panel(point(0,.11),point(1,.11),base+RISE-.83,.08,.1,isArc?pink:trim);
    if(isArc)continue;
@@ -198,13 +205,17 @@ export function buildMall(scene) {
     panel(pt(0,-.04),pt(1,-.04),base+.28,.45,.13,stairMat);
     const nw=w*(hi-lo),spans=Math.max(1,Math.ceil(nw/2.5));
     const ang=-Math.atan2(c[1]-a[1],c[0]-a[0]);
+    const dedicated=drawFavoriteDisplay(id,pt,nw,spans,ang,base);
     for(let j=0;j<spans;j++){
      const u=(j+.5)/spans;
      panel(pt(j/spans,-.13),pt((j+1)/spans,-.13),base+1.92,2.86,.025,shopGlass);
      box(pt(j/spans,-.12),base+1.99,.07,3.83,.08,trim);
      box(pt(u,-.48),base+3.24,.46,.045,.23,glow,ang);
      box(pt(u,-.52),base+.75,nw/spans*.65,.14,.45,wood,ang);
-     for(let n=0;n<3;n++){const h=.22+random()*.45;box(pt((j+.25+n*.24)/spans,-.5),base+.82+h/2,.20,h,.2,goods[(id+j+n)%7],ang);}
+     for(let n=0;n<3;n++){
+      const h=.22+random()*.45;
+      if(!dedicated)box(pt((j+.25+n*.24)/spans,-.5),base+.82+h/2,.20,h,.2,goods[(id+j+n)%7],ang);
+     }
     }
    }
    if(open){
@@ -214,8 +225,7 @@ export function buildMall(scene) {
    }
    // Kaboby's sign faces the food-court seating at the south end of its angled frontage.
    const mainSign=id===357?i===b.ids.lastIndexOf(id):id===359?i===b.ids.indexOf(id):longest.get(id)===i;
-   if(mainSign && w>1.7){
-    const half=Math.min(.47,(id===350?4.7:3.5)/w);
+   if(name && id!==350 && mainSign && w>1.7){
     if(id===355 && i>0 && b.ids[i-1]===id){
      // Both pizzeria bays lie on one straight wall and share one continuous sign.
      const fullWidth=w+lengths[i-1]*SCALE;
@@ -236,11 +246,6 @@ export function buildMall(scene) {
      panel(point(.12,.22),point(.88,.22),base+3.23,.045,.045,neon);
      panel(point(.17,.21),point(.83,.21),base+3.14,.035,.04,neon);
     });
-    if(id===350){
-     for(let lamp=0;lamp<26;lamp++){
-      const p=point(.5-half+lamp/25*half*2,.26);cylinder(p,base+3.24,.047,.07,glow);
-     }
-    }
    }
    panel(point(0,.62),point(1,.62),base+.014,.023,1.22,paving);
   }
@@ -558,35 +563,49 @@ export function buildMall(scene) {
   else tex.anisotropy=8;
   return new T.MeshBasicMaterial({map:tex,toneMapped:false});
  }
- function cabinet({p,yaw},index){
+ const playerColors=[0xcd4247,0x63a3dc,0xf1b52c,0x59b678].map((color,i)=>material('Player '+(i+1)+' controls',color));
+ function cabinet({p,yaw,width,game}){
   const off=(x,z)=>[p[0]+(Math.cos(yaw)*x+Math.sin(yaw)*z)/SCALE,p[1]+(-Math.sin(yaw)*x+Math.cos(yaw)*z)/SCALE];
-  const y=arcadeBase,game=cabinetGames[index];
+  const y=arcadeBase,scale=width/.87;
   const laminate=material(game.title+' laminate',game.body);
   const edge=material(game.title+' trim',game.accent,{roughness:.4});
-  box(p,y+.55,.81,1.08,.76,black,yaw);
-  box(off(0,-.09),y+1.41,.81,.82,.53,laminate,yaw);
+  box(p,y+.55,.81*scale,1.08,.76,black,yaw);
+  box(off(0,-.09),y+1.41,.81*scale,.82,.53,laminate,yaw);
   for(const side of [-1,1]){
-   box(off(side*.403,.02),y+.95,.058,1.85,.77,laminate,yaw);
-   box(off(side*.405,.403),y+.93,.042,1.79,.032,edge,yaw);
+   box(off(side*(width/2-.032),.02),y+.95,.058,1.85,.77,laminate,yaw);
+   box(off(side*(width/2-.03),.403),y+.93,.042,1.79,.032,edge,yaw);
   }
-  box(off(0,.08),y+1.91,.87,.32,.75,black,yaw);
-  const marquee=new T.PlaneGeometry(.80,.246);
+  box(off(0,.08),y+1.91,width,.32,.75,black,yaw);
+  const marquee=new T.PlaneGeometry(width-.07,.246);
   add(marquee,artwork(cabinetMarquee(game)),at(off(0,.464),y+1.91),qYaw(yaw));marquee.dispose();
-  box(off(0,.21),y+1.39,.73,.57,.23,black,yaw);
-  const face=new T.PlaneGeometry(.55,.42);face.rotateX(-.14);
+  box(off(0,.21),y+1.39,.73*scale,.57,.23,black,yaw);
+  const face=game.players?new T.PlaneGeometry(.65,.49):new T.PlaneGeometry(.55,.42);face.rotateX(-.14);
   add(face,artwork(attractStrip(game),true),at(off(0,.364),y+1.39),qYaw(yaw));face.dispose();
-  box(off(0,.36),y+.96,.81,.11,.40,laminate,yaw);
-  const control=off(game.buttons===0?0:-.17,.40);
-  if(game.control==='stick'){
-   cylinder(control,y+1.068,.018,.115,trim);cylinder(control,y+1.14,.046,.061,edge,true);
-  }else if(game.control==='dial')cylinder(control,y+1.059,.061,.065,black,true);
-  else if(game.control==='ball'){
-   const ball=new T.SphereGeometry(.065,16,10);
-   add(ball,cream,at(control,y+1.014));ball.dispose();
-  }
-  for(let n=0;n<game.buttons;n++){
-   const cx=game.control==='buttons'?-.14+n*.14:.02+n*.075;
-   cylinder(off(cx,.41+(n%2)*.047),y+1.034,.031,.035,edge,true);
+  box(off(0,.36),y+.96,.81*scale,.11,.40,laminate,yaw);
+  if(game.players){
+   const station=(width-.10)/game.players;
+   for(let player=0;player<game.players;player++){
+    const center=(player+.5-game.players/2)*station;
+    const stick=off(center-.26*station,.41),color=playerColors[player];
+    cylinder(stick,y+1.068,.018,.115,trim);cylinder(stick,y+1.14,.041,.061,color,true);
+    for(let n=0;n<game.buttons;n++){
+     const x=center-.015*station+(n%3)*.056,z=.385+Math.floor(n/3)*.067;
+     cylinder(off(x,z),y+1.034,.023,.035,color,true);
+    }
+   }
+  }else{
+   const control=off(game.buttons===0?0:-.17,.40);
+   if(game.control==='stick'){
+    cylinder(control,y+1.068,.018,.115,trim);cylinder(control,y+1.14,.046,.061,edge,true);
+   }else if(game.control==='dial')cylinder(control,y+1.059,.061,.065,black,true);
+   else if(game.control==='ball'){
+    const ball=new T.SphereGeometry(.065,16,10);
+    add(ball,cream,at(control,y+1.014));ball.dispose();
+   }
+   for(let n=0;n<game.buttons;n++){
+    const cx=game.control==='buttons'?-.14+n*.14:.02+n*.075;
+    cylinder(off(cx,.41+(n%2)*.047),y+1.034,.031,.035,edge,true);
+   }
   }
   box(off(0,.39),y+.52,.31,.40,.047,trim,yaw);box(off(0,.425),y+.52,.26,.32,.02,black,yaw);
   for(const u of [-.064,.064]){box(off(u,.446),y+.60,.067,.09,.023,pink,yaw);box(off(u,.459),y+.61,.013,.05,.01,black,yaw);}
