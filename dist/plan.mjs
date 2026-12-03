@@ -192,10 +192,10 @@ export function heightAt(x,z,previous) {
  return f*RISE;
 }
 export const places=[
- {id:"atrium",name:"Central atrium",level:0,p:[173,246],target:[125,151],pitch:.155},
+ {id:"atrium",name:"Central atrium",level:0,p:[155,232],target:[124,146],pitch:.21},
  {id:"north-stairs",name:"North stairs",level:0,p:[115,135],target:[143,179],pitch:.10},
- {id:"gallery",name:"Second-floor balcony",level:1,p:[191,247],target:[137,164],pitch:.025},
+ {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
- {id:"arcade",name:"Time-Out arcade",level:2,p:[230,202],target:[256,216],pitch:-.035},
+ {id:"arcade",name:"Time-Out arcade",level:2,p:[215,205],target:[247,197],pitch:.105},
  {id:"theatre",name:"Pacific Four Theatres",level:2,p:[134,298],target:[127,303],pitch:.035}
 ];
