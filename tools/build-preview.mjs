@@ -3,7 +3,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const dist=new URL('../dist/',import.meta.url);
 const read=name=>readFile(new URL(name,dist),'utf8');
-const [html,css,three,district,plan,exterior,art,finishes,architecture,walk]=await Promise.all(['index.html','style.css','vendor/three.module.min.js','district-plan.mjs','plan.mjs','exterior.mjs','arcade-art.mjs','atrium-finishes.mjs','architecture.mjs','walk.mjs'].map(read));
+const [html,css,three,district,plan,exterior,art,finishes,room,architecture,walk]=await Promise.all(['index.html','style.css','vendor/three.module.min.js','district-plan.mjs','plan.mjs','exterior.mjs','arcade-art.mjs','atrium-finishes.mjs','time-out-room.mjs','architecture.mjs','walk.mjs'].map(read));
 const declaration=/export\s*\{([^}]+)\};?\s*$/;
 const exported=three.match(declaration);
 if(!exported)throw Error('Unexpected Three.js module export format');
@@ -13,7 +13,7 @@ const members=exported[1].split(',').map(alias=>{
 });
 const lib=three.slice(0,exported.index)+'return {'+members.join(',')+'};';
 const local=source=>source.replace(/^import .*?;\s*$/gm,'').replace(/^export (?=const|function)/gm,'');
-const code='(()=>{const T=(()=>{'+lib+'})();\n'+local(district)+'\n'+local(plan)+'\n'+local(exterior)+'\n'+local(art)+'\n'+local(finishes)+'\n'+local(architecture)+'\n'+local(walk)+'\n})();';
+const code='(()=>{const T=(()=>{'+lib+'})();\n'+local(district)+'\n'+local(plan)+'\n'+local(exterior)+'\n'+local(art)+'\n'+local(finishes)+'\n'+local(room)+'\n'+local(architecture)+'\n'+local(walk)+'\n})();';
 const fragment=process.argv.includes('--fragment');
 const markup=html.match(/<main[\s\S]+?<\/main>/)[0];
 const body=markup;

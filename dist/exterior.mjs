@@ -151,10 +151,30 @@ export function buildExterior({material,box,panel,beam,cylinder,shape,sign,add,a
  }
  // The pylon outside the corner office is visible in contemporary imagery.
  const poleBlue=material('galleria violet',0x34427d),poleRed=material('pylon coral',0xc24c37),yellow=material('pylon ochre',0xf1aa3d);
- box([454,519],5.18,.64,10.36,.64,poleBlue);box([452.5,519],3.83,.28,7.66,.31,poleRed);
- const pylonA=[444,523],pylonB=[462,515];panel(pylonA,pylonB,5.50,2.3,.24,yellow);
- lettering([444,523.48],[462,515.48],5.27,1.36,'galleria',{ink:'#6c3420',face:'83px Georgia'});
- lettering([445,523.1],[461,516.0],6.08,.67,'Sherman Oaks',{ink:'#fff3ce',face:'bold 75px Arial'});
+ // Both street-facing panels sit proud of the case. The thinner, side-mounted
+ // uprights and their crossarms stay strictly between the two lettered planes.
+ const bladeCenter=[438,503],bladeYaw=Math.PI/6,bladeWidth=8.10,bladeHeight=3.48;
+ const bladePoint=(u,v)=>[bladeCenter[0]+(Math.cos(bladeYaw)*u+Math.sin(bladeYaw)*v)/SCALE,
+  bladeCenter[1]+(-Math.sin(bladeYaw)*u+Math.cos(bladeYaw)*v)/SCALE];
+ box(bladePoint(-4.62,0),5.18,.52,10.36,.32,poleBlue,bladeYaw);
+ box(bladePoint(-5.04,0),3.93,.20,7.86,.21,poleRed,bladeYaw);
+ for(const y of [4.96,6.84])box(bladePoint(-4.20,0),y,1.40,.15,.19,bronze,bladeYaw);
+ const signHeight=5.90,caseDepth=.58;
+ box(bladeCenter,signHeight,bladeWidth+.16,bladeHeight+.16,caseDepth,yellow,bladeYaw);
+ const streetFace=canvasMap(1280,512,(g,w,h)=>{
+  g.fillStyle='#efb248';g.fillRect(0,0,w,h);
+  g.strokeStyle='#ac5036';g.lineWidth=8;g.strokeRect(11,11,w-22,h-22);
+  g.fillStyle='#482534';g.textAlign='center';g.textBaseline='alphabetic';
+  g.font='bold 124px Arial';g.fillText('Sherman Oaks',w/2,164,w*.90);
+  g.font='bold 278px Georgia';g.fillText('Galleria',w/2,425,w*.93);
+ });
+ const faceMat=new T.MeshBasicMaterial({map:streetFace,toneMapped:false});
+ const faceGeo=new T.PlaneGeometry(bladeWidth,bladeHeight);
+ for(const side of [-1,1]){
+  const turn=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),bladeYaw+(side===1?0:Math.PI));
+  add(faceGeo,faceMat,at(bladePoint(0,side*(caseDepth/2+.012)),signHeight),turn);
+ }
+ faceGeo.dispose();
  // Trees give the sidewalk scale. Crowns use seeded lobes in a single material batch.
  const bark=material('street tree bark',0x6f6354);
  const greens=[0x3a5844,0x526b46,0x5e774b,0x748653].map((v,i)=>material('street crown '+i,v));

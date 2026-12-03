@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {cabinetGames,attractStrip,cabinetMarquee} from './arcade-art.mjs';
 import {polishedStone,courtReflection,rustCarpet} from './atrium-finishes.mjs';
+import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
 import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,arcadeCabinets,liftCenter,suiteName,arcade} from './plan.mjs';
 
@@ -149,10 +150,7 @@ export function buildMall(scene) {
    const id=b.ids[i],name=suiteName(id),wall=palette[id%palette.length],isArc=b===arcade;
    panel(point(0,-.01),point(1,-.01),base+RISE-.44,.86,.28,isArc?black:cream);
    panel(point(0,.11),point(1,.11),base+RISE-.83,.08,.1,isArc?pink:trim);
-   if(isArc){
-    if(longest.get(id)===i) sign(point(.02,.17),point(.98,.17),base+3.59,.83,'T I M E - O U T',6);
-    continue;
-   }
+   if(isArc)continue;
    for(const [lo,hi] of windows){
     const pt=(u,depth)=>point(lo+(hi-lo)*u,depth);
     panel(pt(0,-.82),pt(1,-.82),base+1.96,3.91,.14,wall);
@@ -537,10 +535,8 @@ export function buildMall(scene) {
   box(off(0,.434),y+.395,.08,.04,.014,trim,yaw);
  }
  arcadeCabinets.forEach(cabinet);
- const change=[261,199];box(change,arcadeBase+.76,.75,1.52,.65,wood);
- box([261,200.10],arcadeBase+.81,.61,1.25,.042,trim);sign([259.95,200.22],[262.05,200.22],arcadeBase+1.29,.27,'TOKENS',6);
- box([261,200.23],arcadeBase+.82,.28,.055,.045,black);box([261,200.23],arcadeBase+.45,.36,.16,.13,black);
  for(const z of [208,221,232]){panel([245,z],[256,z],arcadeBase+4.20,.075,.12,teal);}
+ buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,trim,brass});
  buildExterior({material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles});
  atlasTex.needsUpdate=true;
  const earlyGroup=new T.Group(),photoGroup=new T.Group();scene.add(earlyGroup,photoGroup);

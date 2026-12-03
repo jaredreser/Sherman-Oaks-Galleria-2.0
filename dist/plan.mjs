@@ -1,4 +1,4 @@
-import {districtHeight,nearSegment,streetPlaces} from './district-plan.mjs';
+import {districtHeight,nearSegment,streetPlaces,inRect} from './district-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
 // The retail directory is diagrammatic. Metres and elevations are estimates.
 export const SCALE = 0.31;
@@ -189,6 +189,14 @@ export function shopFace(b,i){
  const windows=open?[[0,.5-half],[.5+half,1]]:[[0,1]];
  return {point,open,w,windows};
 }
+const arcadeFront=shopFace(arcade,2);
+// Recess the striped arch into the suite; the directory front faces a narrow passage.
+export const arcadePortal={w:arcadeFront.w,point:(u,depth=0)=>arcadeFront.point(u,depth-3.35)};
+export const arcadeJambWidth=.60;
+const jambFraction=arcadeJambWidth/arcadePortal.w;
+const arcadeJambs=[[0,jambFraction],[1-jambFraction,1]].map(([a,b])=>[arcadePortal.point(a,.05),arcadePortal.point(b,.05)]);
+export const arcadeChanger={p:[261,199],yaw:-1.94};
+export const arcadeCounterBounds=[237,219,238.6,228];
 export const shopWalls=blocks.map(floor=>floor.flatMap(b=>{
  const walls=[];
  for(let i=0;i<b.front.length-1&&b!==arcade;i++){
@@ -308,6 +316,7 @@ export function heightAt(x,z,previous,liftY=0) {
  if(isDeck(x,z,f))return f*RISE;
  if(f && inside(x,z,holes[f]))return null;
  if(shopWalls[f].some(edge=>nearSegment(x,z,edge,.55)))return null;
+ if(f===2 && (inRect(x,z,arcadeCounterBounds)||Math.hypot(x-arcadeChanger.p[0],z-arcadeChanger.p[1])<1.6||arcadeJambs.some(line=>nearSegment(x,z,line,.72))))return null;
  if(f===2 && arcadeCabinets.some(({p,yaw})=>{
   const a=(x-p[0])*SCALE,b=(z-p[1])*SCALE;
   return Math.abs(a*Math.cos(yaw)-b*Math.sin(yaw))<.45 && Math.abs(a*Math.sin(yaw)+b*Math.cos(yaw))<.52;
@@ -320,7 +329,7 @@ export const places=[
  {id:"north-stairs",name:"North stairs",level:0,p:stairPoint(-50,1.5),target:northPier,pitch:.24},
  {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
- {id:"arcade",name:"Time-Out arcade",level:2,p:[215,205],target:[247,197],pitch:.105},
+ {id:"arcade",name:"Time-Out arcade",level:2,p:[243.6,192.4],target:[254,202],pitch:.14},
  {id:"theatre",name:"Pacific Four Theatres",level:2,p:[134,298],target:[127,303],pitch:.035},
  {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},
  {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[252,218],target:[266,221],pitch:-.02},

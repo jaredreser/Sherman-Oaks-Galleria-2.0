@@ -67,7 +67,7 @@ function updateLabels(){
  const f=level(),[gx,gz]=grid([x,z]),outside=isOutside(gx,gz);
  const site=mapPlaces(f).sort((a,b)=>Math.hypot(a.p[0]-gx,a.p[1]-gz)-Math.hypot(b.p[0]-gx,b.p[1]-gz))[0];
  let name=['Ground concourse','Second-floor concourse','Third-floor concourse'][f];
- if(outside)name=streetLocation(gx,gz);
+ if(outside)name=site?.id==='corner-sign'&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<12?site.name:streetLocation(gx,gz);
  else if(f===0&&gz>=376)name='Robinson’s';
  else if(inCabin(gx,gz))name='Glass elevator';
  else if(Math.abs(y-f*RISE)>.32)name=gx>173?'Escalators':'North stairs';
