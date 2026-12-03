@@ -203,33 +203,73 @@ export const shopWalls=blocks.map(floor=>floor.flatMap(b=>{
  }
  return walls;
 }));
-// Two collinear flights share a full-width landing at the second concourse.
-export const stairs={origin:[157,207],direction:[-.5,-Math.sqrt(.75)],length:31,width:9.4,landing:8,steps:30};
-export function stairPoint(t,s) {
- const {origin:[x,z],direction:[dx,dz]}=stairs;return [x+dx*t+dz*s,z+dz*t-dx*s];
+// North court, in a local frame aligned with the vaulted atrium. The central
+// pier carries the round half-landings and the bridges at both shopping floors.
+export const northPier=[138.5,184.5];
+const courtX=-.5,courtZ=-Math.sqrt(.75);
+export function stairPoint(t,s){
+ return [northPier[0]+courtX*t+courtZ*s,northPier[1]+courtZ*t-courtX*s];
 }
-export function stairFrame(x,z) {
- const {origin,direction:[dx,dz]}=stairs;const a=x-origin[0],b=z-origin[1];return [a*dx+b*dz,a*dz-b*dx];
+const radius=7.6,halfWidth=3.4,run=15.2;
+const mouth=Math.sqrt(radius*radius-halfWidth*halfWidth),outsideEnd=mouth+run;
+const branchAngle=.59;
+const radialFlight=(angle,inward,base)=>({
+ dt:Math.cos(angle),ds:Math.sin(angle),angle,halfWidth,
+ start:inward?outsideEnd:mouth,end:inward?mouth:outsideEnd,
+ base:base*RISE,steps:15
+});
+export const flights=[
+ radialFlight(Math.PI,true,0),radialFlight(branchAngle,false,.5),
+ radialFlight(-branchAngle,true,1),radialFlight(branchAngle,false,1.5)
+];
+export function flightPoint(flight,along,across=0){
+ const {dt,ds}=flight;return stairPoint(dt*along-ds*across,ds*along+dt*across);
 }
-function stairRect(t0,t1,s0,s1){
- return [stairPoint(t0,s0),stairPoint(t0,s1),stairPoint(t1,s1),stairPoint(t1,s0)];
+export function treadHeight(flight,i){return flight.base+(i+1)*RISE/(2*flight.steps)}
+function makeLookout(level,openFlights){
+ // Straight chords fit each stair mouth, with curved rail only on the free rim.
+ const delta=Math.asin(halfWidth/radius),turn=Math.PI*2;
+ const angles=openFlights.map(f=>(f.angle+turn)%turn).sort((a,b)=>a-b);
+ const poly=[],guardArcs=[];
+ for(let i=0;i<angles.length;i++){
+  const start=angles[i]+delta,end=angles[(i+1)%angles.length]+(i===angles.length-1?turn:0)-delta;
+  const count=Math.ceil((end-start)*radius/1.2),arc=[];
+  for(let k=0;k<=count;k++){
+   const a=start+(end-start)*k/count;arc.push(stairPoint(radius*Math.cos(a),radius*Math.sin(a)));
+  }
+  poly.push(...arc);guardArcs.push(arc);
+ }
+ return {height:level*RISE,poly,guardArcs};
 }
-const midStart=stairs.length,topStart=midStart*2+stairs.landing;
-export const landings=[stairRect(-7,0,-6,6),stairRect(midStart,midStart+stairs.landing,-15,16),stairRect(topStart,topStart+8,-6,6)];
+export const halfLandings=[makeLookout(.5,flights.slice(0,2)),makeLookout(1.5,flights.slice(2))];
+function bridgeRails(){
+ const lip=[];
+ for(let i=0;i<=20;i++){
+  const a=(-58+116*i/20)*Math.PI/180;
+  lip.push([-radius*Math.cos(a),radius*Math.sin(a)]);
+ }
+ const front=[[-.5,-19],...lip,[-.5,20]],back=[[5,20],[2.9,7],[3.5,0],[2.9,-7],[5,-19]];
+ return [front,back].map(edge=>edge.map(([t,s])=>stairPoint(t,s)));
+}
+export const bridgeRims=bridgeRails();
+const bridgeOutline=bridgeRims.flat();
+function apron(f){
+ return [[outsideEnd,-halfWidth],[outsideEnd,halfWidth],[outsideEnd+8,halfWidth],[outsideEnd+8,-halfWidth]].map(([r,s])=>flightPoint(f,r,s));
+}
+export const landings=[[apron(flights[0])],[bridgeOutline,apron(flights[1]),apron(flights[2])],[bridgeOutline,apron(flights[3])]];
 export const holes=[[],...[1,2].map(f=>[
- stairPoint(topStart,-6),stairPoint(33,-9),stairPoint(17,-12),
+ stairPoint(21,-15.8),stairPoint(9,-17),stairPoint(-12,-16),
  [f===1?187:193,206],[f===1?187:193,241],[176,f===1?255:258],[134,219],
- stairPoint(5,13),stairPoint(35,10),stairPoint(topStart,6)
+ stairPoint(-12,17),stairPoint(9,17.5),stairPoint(21,16.3)
 ])];
-export function treadHeight(f,i){return (f+(i+1)/stairs.steps)*RISE}
 export const liftCenter=[175,232];
 export function inCabin(x,z){return x>=170.95&&x<=178.4&&Math.abs(z-232)<=3.44}
-export const lookouts=[[111,152],[127,173],[132,213],[159,193],[191,213],[189,241]];
+export const lookouts=[[111,152],stairPoint(9,17.8),[132,213],[159,193],[191,213],[189,241]];
 export const escalatorEnds=[[185,236],[176,201]];
 export const liftDock=[[142,229],[171.4,229],[171.4,235],[142,235]];
 export const escalatorDocks=[[[182,235],[199,235],[199,241],[182,241]],[[173,196],[196,196],[196,202],[173,202]]];
 const onPad=(x,z,poly)=>inside(x,z,poly)||poly.some((a,i)=>nearSegment(x,z,[a,poly[(i+1)%poly.length]],.09));
-export const isDeck=(x,z,f)=>onPad(x,z,landings[f])||onPad(x,z,liftDock)||escalatorDocks.some(p=>onPad(x,z,p))||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
+export const isDeck=(x,z,f)=>landings[f].some(p=>onPad(x,z,p))||onPad(x,z,liftDock)||escalatorDocks.some(p=>onPad(x,z,p))||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
 
 export function heightAt(x,z,previous,liftY=0) {
  const [ax,az]=escalatorEnds[0],[bx,bz]=escalatorEnds[1],dx=bx-ax,dz=bz-az,d2=dx*dx+dz*dz;
@@ -244,14 +284,19 @@ export function heightAt(x,z,previous,liftY=0) {
   if(!inCabin(x,z))return null;
   return Math.abs(liftY-previous)<.22?liftY:null;
  }
- const [t,s]=stairFrame(x,z);
- if(Math.abs(s)<stairs.width/2){
-  for(let f=0;f<2;f++){
-   const along=t-f*(stairs.length+stairs.landing);
-   if(along>=-.00001&&along<=stairs.length+.00001){
-    const h=treadHeight(f,Math.max(0,Math.min(stairs.steps-1,Math.floor(along/stairs.length*stairs.steps))));
-    if(Math.abs(h-previous)<.34)return h;
-   }
+ const dxPier=x-northPier[0],dzPier=z-northPier[1];
+ if(Math.hypot(dxPier,dzPier)<1.65)return null;
+ const t=dxPier*courtX+dzPier*courtZ,s=dxPier*courtZ-dzPier*courtX;
+ if(Math.abs(t)<32&&Math.abs(s)<25){
+  for(const flight of flights){
+   const r=t*flight.dt+s*flight.ds,across=s*flight.dt-t*flight.ds;
+   const u=(r-flight.start)/(flight.end-flight.start);
+   if(Math.abs(across)>=flight.halfWidth||u<-.000001||u>1.000001)continue;
+   const i=Math.max(0,Math.min(flight.steps-1,Math.floor(u*flight.steps)));
+   const h=treadHeight(flight,i);if(Math.abs(h-previous)<.27)return h;
+  }
+  for(const platform of halfLandings){
+   if(Math.abs(previous-platform.height)<.27&&onPad(x,z,platform.poly))return platform.height;
   }
  }
  const f=Math.round(previous/RISE);
@@ -272,7 +317,7 @@ export function heightAt(x,z,previous,liftY=0) {
 }
 export const places=[
  {id:"atrium",name:"Central atrium",level:0,p:[155,232],target:[124,146],pitch:.21},
- {id:"north-stairs",name:"North stairs",level:0,p:[161,214],target:[139,173],pitch:.10},
+ {id:"north-stairs",name:"North stairs",level:0,p:stairPoint(-50,1.5),target:northPier,pitch:.24},
  {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[215,205],target:[247,197],pitch:.105},

@@ -16,7 +16,7 @@ const local=source=>source.replace(/^import .*?;\s*$/gm,'').replace(/^export (?=
 const code='(()=>{const T=(()=>{'+lib+'})();\n'+local(district)+'\n'+local(plan)+'\n'+local(exterior)+'\n'+local(architecture)+'\n'+local(walk)+'\n})();';
 const fragment=process.argv.includes('--fragment');
 const markup=html.match(/<main[\s\S]+?<\/main>/)[0];
-const body=fragment?markup.replace('id="galleria-window"','id="galleria-window" data-start="arcade-floor"'):markup;
+const body=fragment?markup.replace('id="galleria-window"','id="galleria-window" data-start="north-stairs"'):markup;
 const style=fragment?css.replace('html,body{margin:0;height:100%}','')+'\n#galleria-window{height:clamp(420px,66vw,650px)}':css;
 const contents='<style>'+style+'</style>\n'+body+'\n<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>';
 const out=process.argv.slice(2).find(x=>x!=='--fragment');

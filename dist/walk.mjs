@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
 import {buildMall} from './architecture.mjs';
-import {world,grid,RISE,outer,holes,blocks,inside,places,heightAt,landings,liftDock,escalatorDocks,liftCenter,inCabin} from './plan.mjs';
+import {world,grid,RISE,outer,holes,blocks,inside,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,escalatorDocks,liftCenter,inCabin} from './plan.mjs';
 const root=document.getElementById('galleria-window');
 const $=id=>root.querySelector('#'+id);
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
@@ -84,7 +84,12 @@ function renderMap(){
  }else{
   draw(outer[f],'#efe9d8','#4a5a4c');for(const b of blocks[f])draw(b.poly,'#c2cab6','#82917b');
   if(f)draw(holes[f],'#fcf8ec','#a49b83');
-  for(const deck of [landings[f],liftDock,...escalatorDocks])draw(deck,'#e3d6ba','#b4a98f');
+  for(const deck of [...landings[f],liftDock,...escalatorDocks])draw(deck,'#e3d6ba','#b4a98f');
+  for(const platform of halfLandings.filter(p=>Math.abs(p.height-f*RISE)<=RISE*.51))draw(platform.poly,'#e5d2b5','#99856e');
+  for(const flight of flights.filter(r=>Math.abs(r.base+RISE/4-f*RISE)<.76*RISE)){
+   const {start,end,halfWidth:w}=flight;
+   draw([[start,-w],[start,w],[end,w],[end,-w]].map(([r,s])=>flightPoint(flight,r,s)),'#dccebb','#95836e');
+  }
   g.textAlign='center';g.font='bold 10px Arial';g.fillStyle='#46594b';g.fillText('MAY CO.',107,53);g.fillText('ROBINSON’S',203,402);
  }
  const list=mapPlaces(f),k=1/frame.s;

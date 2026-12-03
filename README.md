@@ -3,7 +3,7 @@ Intended as a faithful recreation / simulation of the 1980s Sherman Oaks Galleri
 
 ## Explore the model
 
-A first-person Three.js reconstruction of the original three-level mall. The first release uses the early-1980s directory and the atrium's white metal railings. Two straight flights of north stairs connect the three concourses, with a walk-off landing on Level 2. Time-Out in suite 337 has a walk-in arcade interior.
+A first-person Three.js reconstruction of the original three-level mall. The first release uses the early-1980s directory and the atrium's white metal railings. The north staircase turns around a central column. Four short flights connect the three concourses, with rounded lookouts between floors and bridges at Levels 2 and 3. Open `#north-stairs` for the ground-floor approach. Time-Out in suite 337 has a walk-in arcade interior.
 
 Serve the app from the repository root:
 
@@ -39,7 +39,7 @@ The app and the exported preview use the same geometry and navigation code. Thre
 
 The outdoor model reconstructs the arrangement of these landmarks. Exact setbacks, doorway positions, building dimensions, landscaping, vehicle placement and surrounding background buildings are schematic.
 
-Landmark suites include Time-Out (337) and Pacific Four Theatres (350). Facade subdivisions, elevations, the shape of the vault, stairs and most storefront finishes are approximate. The arcade cabinets are original period-inspired props. The walkthrough covers the three retail floors, the raised promenade and the boulevard intersection. Visitors can walk the stairs and escalators or call the glass elevator and ride it to any floor. Recessed shop windows flank open doorways. Time-Out has nine cabinets with original animated attract screens, a token changer and patterned carpet. Visit it directly with `#arcade-floor`.
+Landmark suites include Time-Out (337) and Pacific Four Theatres (350). Facade subdivisions, elevations, the shape of the vault, stairs and most storefront finishes are approximate. The 1981 atrium photograph and alternate views in the reconstruction notes guide the central column, short entry flight, stacked lookouts and crossbridges. Hidden flight angles and dimensions are estimates. The arcade cabinets are original period-inspired props. The walkthrough covers the three retail floors, the raised promenade and the boulevard intersection. Visitors can walk the stairs and escalators or call the glass elevator and ride it to any floor. Recessed shop windows flank open doorways. Time-Out has nine cabinets with original animated attract screens, a token changer and patterned carpet. Visit it directly with `#arcade-floor`.
 
 ## Working on the model
 

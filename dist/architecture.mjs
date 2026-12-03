@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {buildExterior} from './exterior.mjs';
-import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,stairs,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,arcadeCabinets,liftCenter,suiteName,arcade} from './plan.mjs';
+import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,arcadeCabinets,liftCenter,suiteName,arcade} from './plan.mjs';
 
 export function buildMall(scene) {
  const batches=new Map(),materials={},temps=[], up=new T.Vector3(0,1,0);
@@ -203,26 +203,66 @@ export function buildMall(scene) {
    const y=f*RISE;cylinder(p,y-.18,1.23,.4,cream,true);
    for(let j=0;j<14;j++){
     const arc=k=>[p[0]+Math.cos(k/14*Math.PI*2)*3.86,p[1]+Math.sin(k/14*Math.PI*2)*3.86];
-    if(inside(...arc(j+.5),holes[f])&&!inside(...arc(j+.5),landings[f]))railBetween(arc(j),arc(j+1),y);
+    if(inside(...arc(j+.5),holes[f])&&!landings[f].some(deck=>inside(...arc(j+.5),deck)))railBetween(arc(j),arc(j+1),y);
    }
   }
  }
- for(let f=0;f<3;f++){
-  const y=f*RISE,deck=landings[f];shape(deck,[],y+.002,cream);
-  if(f>0)for(const [a,b] of edges(deck))panel(a,b,y-.12,.24,.08,cream);
+ // The risers, stair mouths and walking heights all derive from the four flights.
+ cylinder(northPier,roofBase/2,.40,roofBase,cream,true);
+ beam(stairPoint(0,-30),roofBase,stairPoint(0,30),roofBase,.29,cream,true);
+ for(const platform of halfLandings){
+  const {height,poly,guardArcs}=platform;
+  shape(poly,[],height+.002,stairMat);shape(poly,[],height-.26,underside);
+  for(const [a,b] of edges(poly))panel(a,b,height-.13,.26,.045,cream);
+  for(const arc of guardArcs)pipeRail(arc,height);
  }
- const {length,width,steps,landing}=stairs;
- for(let f=0;f<2;f++){
-  const start=f*(length+landing),base=f*RISE;
-  for(let i=0;i<steps;i++){
-   const t0=start+length*i/steps,t1=start+length*(i+1)/steps,yy=treadHeight(f,i);
-   const p=[stairPoint(t0,-width/2),stairPoint(t0,width/2),stairPoint(t1,width/2),stairPoint(t1,-width/2)];
-   shape(p,[],yy,stairMat);panel(p[0],p[1],yy-RISE/steps/2,RISE/steps,.025,cream);
-   panel(p[0],p[1],yy+.004,.011,.049,trim);
+ for(const [level,decks] of landings.entries()){
+  const y=level*RISE;
+  if(!level)continue;
+  for(const [di,deck] of decks.entries()){
+   shape(deck,[],y+.006,di===0?carpet:cream);
+   shape(deck,[],y-.30,underside);
+   for(const [a,b] of edges(deck))panel(a,b,y-.15,.30,.05,cream);
+   const sides=di===0?bridgeRims:[[deck[1],deck[2]],[deck[3],deck[0]]];
+   for(const side of sides)guardOverVoid(side,level);
   }
-  for(const s of [-width/2,width/2]){
-   const a=stairPoint(start,s),b=stairPoint(start+length,s);
-   railBetween(a,b,base,base+RISE);beam(a,base-.1,b,base+RISE-.10,.18,cream,true);
+ }
+ function guardOverVoid(side,level){
+  const y=level*RISE,path=[];
+  for(let i=1;i<side.length;i++){
+   const a=side[i-1],b=side[i],count=Math.ceil(at(a,y).distanceTo(at(b,y))/.28);
+   for(let k=0;k<count;k++){
+    if(inside(...mix(a,b,(k+.5)/count),holes[level])){
+     if(!path.length)path.push(mix(a,b,k/count));
+     path.push(mix(a,b,(k+1)/count));
+    }else if(path.length){pipeRail(path,y);path.length=0}
+   }
+  }
+  if(path.length)pipeRail(path,y);
+ }
+ function pipeRail(points,y){
+  let distance=0;
+  for(let i=1;i<points.length;i++){
+   const a=points[i-1],b=points[i],len=at(a,y).distanceTo(at(b,y));
+   for(const h of [.16,.37,.58,.79,1.04])beam(a,y+h,b,y+h,h===1.04?.041:.024,rail);
+   if(i===1||distance>=1.15){beam(a,y,a,y+1.04,.033,rail);distance=0}
+   distance+=len;
+  }
+  const end=points[points.length-1];beam(end,y,end,y+1.04,.033,rail);
+ }
+ const northTread=material('north stair tile',0x785f58);
+ for(const flight of flights){
+  const {steps,start,end,halfWidth:w,base}=flight;
+  const atStep=i=>start+(end-start)*i/steps;
+  for(let i=0;i<steps;i++){
+   const a=atStep(i),b=atStep(i+1),h=treadHeight(flight,i);
+   const p=[flightPoint(flight,a,-w),flightPoint(flight,a,w),flightPoint(flight,b,w),flightPoint(flight,b,-w)];
+   shape(p,[],h,northTread);panel(p[0],p[1],h-RISE/(4*steps),RISE/(2*steps),.023,northTread);
+   panel(p[0],p[1],h+.005,.012,.050,trim);
+  }
+  for(const s of [-w,w]){
+   const a=flightPoint(flight,start,s),b=flightPoint(flight,end,s);
+   railBetween(a,b,base,base+RISE/2);beam(a,base-.12,b,base+RISE/2-.12,.19,cream,true);
   }
  }
  for(let f=0;f<3;f++){

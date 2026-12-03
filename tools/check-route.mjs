@@ -1,13 +1,26 @@
 import assert from 'node:assert/strict';
-import {heightAt,stairPoint,stairs,landings,blocks,shopFace,RISE,places,arcade,inside,escalatorEnds,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
-const foot=stairPoint(-3,0);
-const middle=stairs.length+stairs.landing/2;
-const top=stairs.length*2+stairs.landing+3;
-const ascent=[foot,stairPoint(middle,0),stairPoint(top,0)];
-assert.equal(walkPath(ascent,0),RISE*2);
-assert.equal(walkPath([...ascent].reverse(),RISE*2),0);
-for(const side of [-13,14]){
- assert.equal(walkPath([stairPoint(middle,0),stairPoint(middle,side)],RISE),RISE);
+import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,places,arcade,inside,escalatorEnds,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
+const [entry,leftLower,rightUpper,leftUpper]=flights;
+const foot=flightPoint(entry,entry.start+2),middle=stairPoint(24,0),top=stairPoint(24,0);
+const floorStarts=[foot,middle,top];
+const leftArc=stairPoint(-2.5,3),rightArc=stairPoint(2.5,-3.5);
+const approach=[
+ foot,flightPoint(entry,entry.end),leftArc,flightPoint(leftLower,leftLower.start),
+ flightPoint(leftLower,leftLower.end+5),stairPoint(24,14),middle
+];
+const upper=[
+ middle,stairPoint(24,-14),flightPoint(rightUpper,rightUpper.start+5),
+ flightPoint(rightUpper,rightUpper.end),rightArc,stairPoint(3.3,0),
+ flightPoint(leftUpper,leftUpper.start),flightPoint(leftUpper,leftUpper.end+5),
+ stairPoint(24,14),top
+];
+assert.equal(walkPath(approach,0),RISE);
+assert.equal(walkPath(upper,RISE),2*RISE);
+assert.equal(walkPath([...upper].reverse(),2*RISE),RISE);
+assert.equal(walkPath([...approach].reverse(),RISE),0);
+for(const f of [1,2]){
+ assert.equal(walkPath([stairPoint(1,-17),stairPoint(-3,0),stairPoint(1,18)],f*RISE),f*RISE);
+ assert.equal(heightAt(...northPier,f*RISE),null);
 }
 function reach(a,b,f){
  const s=2,rows=220,cols=156,q=[],seen=new Uint8Array(cols*rows),id=(x,z)=>Math.round(z/s)*cols+Math.round(x/s);
@@ -18,9 +31,18 @@ function reach(a,b,f){
   const next=heightAt(xx,zz,f*RISE);if(next!==null&&Math.abs(next-f*RISE)<.08)q.push(i);
  }}return false;
 }
+for(const floor of [1,2]){
+ assert(reach(floorStarts[floor],stairPoint(-3,0),floor),'The north bridge must connect to the stair exit');
+}
+for(const flight of flights){
+ for(const side of [-2.1,2.1]){
+  const lane=[flightPoint(flight,flight.start,side),flightPoint(flight,flight.end,side)];
+  assert.equal(walkPath(lane,flight.base),flight.base+RISE/2);
+ }
+}
 for(const p of places){
  assert.equal(heightAt(...p.p,p.level*RISE),p.level*RISE);
- if(!p.outdoor)assert(reach([foot,stairPoint(middle,0),stairPoint(top,0)][p.level],p.p,p.level),p.id+' unreachable');
+ if(!p.outdoor)assert(reach(floorStarts[p.level],p.p,p.level),p.id+' unreachable');
 }
 assert(inside(252,220,arcade.poly));assert(reach(places.find(p=>p.id==='arcade').p,[252,220],2));assert.equal(heightAt(169,218,RISE),null);
 
@@ -44,7 +66,7 @@ assert.equal(walkPath(atriumToCorner,0),0);
 assert.equal(walkPath([...atriumToCorner].reverse(),0),0);
 assert.equal(walkPath(promenadeLoop,0),RISE);
 assert.equal(walkPath([...promenadeLoop].reverse(),RISE),0);
-assert(reach(stairPoint(middle,0),[229,204],1),'Plaza and interior stairs must connect');
+assert(reach(middle,[229,204],1),'Plaza and interior stairs must connect');
 const eastCrossing=[[441,623],[551,623],[552,620],[555,506],[559,456]];
 assert.equal(walkPath(eastCrossing,0),0);
 for(const p of [[155,501],[290,425],[301,270],[409,657],[600,426]])assert.equal(heightAt(...p,0),null);
@@ -73,7 +95,7 @@ for(let f=0;f<3;f++){
  assert.equal(walkPath(route,y,y),y);
  assert.equal(walkPath([...route].reverse(),y,y),y);
  assert.equal(heightAt(...liftCenter,y,((f+1)%3)*RISE),null);
- assert(reach([foot,stairPoint(middle,0),stairPoint(top,0)][f],route[0],f));
+ assert(reach(floorStarts[f],route[0],f));
 }
 for(const cabinet of arcadeCabinets){
  assert.equal(heightAt(...cabinet.p,2*RISE),null);
