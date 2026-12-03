@@ -329,6 +329,7 @@ export const places=[
  {id:"north-stairs",name:"North stairs",level:0,p:stairPoint(-50,1.5),target:northPier,pitch:.24},
  {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
+ {id:"food-court-signs",name:"Food court storefronts",level:2,p:[172,144],target:[198,156],pitch:.14},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[243.6,192.4],target:[254,202],pitch:.14},
  {id:"theatre",name:"Pacific Four Theatres",level:2,p:[134,298],target:[127,303],pitch:.035},
  {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},

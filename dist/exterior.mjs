@@ -28,9 +28,15 @@ export function buildExterior({material,box,panel,beam,cylinder,shape,sign,add,a
  });
  const smoked=material('reflective office glass',0xe6dfd4,{map:glassMap,roughness:.3,metalness:.17});
  const dark=material('lobby glazing',0x374651,{roughness:.35,metalness:.20}), sill=material('window shadow reveal',0x70726a);
- function lettering(a,b,y,h,label,{ink='#34342f',face='bold 80px Georgia',paper}={}){
+ function lettering(a,b,y,h,label,{ink='#34342f',face='bold 80px Georgia',paper,wordWidth}={}){
   const tex=canvasMap(1024,128,(ctx,w,hh)=>{if(paper){ctx.fillStyle=paper;ctx.fillRect(0,0,w,hh)}
-   ctx.fillStyle=ink;ctx.font=face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,w/2,hh*.53,w*.95);});
+   ctx.fillStyle=ink;ctx.font=face;ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.translate(w/2,hh*.53);
+   if(wordWidth){
+    ctx.scale(w*wordWidth/ctx.measureText(label).width,1);
+    ctx.fillStyle='#ac9e90';ctx.fillText(label,1.6,3);ctx.fillStyle=ink;
+   }
+   ctx.fillText(label,0,0,w*.95);});
   const mat=new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08,side:T.FrontSide,depthWrite:false,toneMapped:false});
   const p=at(a,y),q=at(b,y),g=new T.PlaneGeometry(p.distanceTo(q),h);
   const angle=-Math.atan2(q.z-p.z,q.x-p.x);add(g,mat,p.add(q).multiplyScalar(.5),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),angle));g.dispose();
@@ -85,9 +91,9 @@ export function buildExterior({material,box,panel,beam,cylinder,shape,sign,add,a
  panel([173,501.5],[224,501.5],7.16,.08,.09,trim);
  for(const xx of [174,184,193,207,216,224])box([xx,501.3],1.64,.13,3.28,.16,trim);
  panel([173,501.4],[224,501.4],3.3,.16,.22,trim);
- for(const [w,e] of [[58,173],[224,299]])for(const y of [4.1,12.26,14.8])panel([w,501.68],[e,501.68],y,.055,.08,buff);
+ for(const [w,e] of [[58,173],[224,299]])for(const y of (e===299?[4.1,12.26]:[4.1,12.26,14.8]))panel([w,501.68],[e,501.68],y,.055,.08,buff);
  slab([223,498,300,505],11.85,6.75,white);
- lettering([235,505.3],[292,505.3],6.48,2.15,'Robinson’s',{face:'italic bold 94px Georgia'});
+ lettering([228,502.12],[297,502.12],14.24,2.83,'Robinson’s',{ink:'#332e2c',face:'italic bold 107px Georgia, serif',wordWidth:.76});
  sign([188,430],[212,430],3.05,.56,'VENTURA BOULEVARD',1);
  sign([211,495],[189,495],3.0,.54,'GALLERIA  •  ATRIUM',1);
  for(const xx of [111,150,246,272])for(const zz of [442,475]){

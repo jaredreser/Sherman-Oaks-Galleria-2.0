@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
+import {shopFontFamilies} from './shop-signs.mjs';
 import {buildMall} from './architecture.mjs';
 import {world,grid,RISE,outer,holes,blocks,inside,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,escalatorDocks,liftCenter,inCabin} from './plan.mjs';
 const root=document.getElementById('galleria-window');
@@ -65,9 +66,9 @@ for(const b of $('lift-levels').querySelectorAll('button'))b.onclick=()=>{
 };
 function updateLabels(){
  const f=level(),[gx,gz]=grid([x,z]),outside=isOutside(gx,gz);
- const site=mapPlaces(f).sort((a,b)=>Math.hypot(a.p[0]-gx,a.p[1]-gz)-Math.hypot(b.p[0]-gx,b.p[1]-gz))[0];
+ const site=mapPlaces(outside?-1:f).sort((a,b)=>Math.hypot(a.p[0]-gx,a.p[1]-gz)-Math.hypot(b.p[0]-gx,b.p[1]-gz))[0];
  let name=['Ground concourse','Second-floor concourse','Third-floor concourse'][f];
- if(outside)name=site?.id==='corner-sign'&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<12?site.name:streetLocation(gx,gz);
+ if(outside)name=['corner-sign','robinsons-sign'].includes(site?.id)&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<12?site.name:streetLocation(gx,gz);
  else if(f===0&&gz>=376)name='Robinson’s';
  else if(inCabin(gx,gz))name='Glass elevator';
  else if(Math.abs(y-f*RISE)>.32)name=gx>173?'Escalators':'North stairs';
@@ -177,6 +178,11 @@ function initialise(){
  });
  scene.add(new T.Mesh(new T.SphereGeometry(1750,48,24),sky));
  model=buildMall(scene);changeFinish(finishChoice.value);ready=true;
+ if(document.fonts){
+  Promise.allSettled(shopFontFamilies.map(family=>document.fonts.load('72px "'+family+'"'))).then(()=>{
+   model.redrawStorefrontSigns();dirty=true;
+  });
+ }
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
   camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);dirty=true}
  new ResizeObserver(resize).observe(canvas);resize();

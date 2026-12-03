@@ -30,6 +30,7 @@ export const streetTrees = [
 ];
 export const streetPlaces = [
  {id:'ventura-view',name:'Across Ventura Boulevard',level:0,p:[344,625],target:[300,480],pitch:.16,outdoor:true},
+ {id:'robinsons-sign',name:'Robinson’s on Ventura',level:0,p:[241,616],target:[263,502],pitch:.31,outdoor:true},
  {id:'corner-sign',name:'Galleria corner sign',level:0,p:[452,527],target:[438,503],pitch:.46,outdoor:true},
  {id:'intersection',name:'Ventura & Sepulveda',level:0,p:[568,631],target:[427,470],pitch:.20,outdoor:true},
  {id:'valley-center',name:'Valley Center Freeway Building',level:0,p:[373,513],target:[369,662],pitch:.19,outdoor:true},

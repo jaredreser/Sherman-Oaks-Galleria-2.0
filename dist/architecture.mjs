@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {cabinetGames,attractStrip,cabinetMarquee} from './arcade-art.mjs';
 import {polishedStone,courtReflection,rustCarpet} from './atrium-finishes.mjs';
+import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
 import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,arcadeCabinets,liftCenter,suiteName,arcade} from './plan.mjs';
@@ -97,6 +98,35 @@ export function buildMall(scene) {
   for(let i=0;i<uv.count;i++)uv.setXY(i,(px+1+uv.getX(i)*510)/2048,1-(py+1+(1-uv.getY(i))*(signHeight-2))/2048);
   const ang=-Math.atan2(vb.z-va.z,vb.x-va.x);add(geo,signMat,va.add(vb).multiplyScalar(.5),qYaw(ang));geo.dispose();
  }
+ const storefrontSigns=createShopSigns();
+ function mountedLettering(start,end,y,height,id,name,menu=false){
+  const a=at(start,y),b=at(end,y),width=a.distanceTo(b);
+  const {mat,u,v,du,dv}=storefrontSigns.allocate(id,name,width/height,menu);
+  const face=new T.PlaneGeometry(width,height),uv=face.attributes.uv;
+  for(let k=0;k<uv.count;k++)uv.setXY(k,u+du*uv.getX(k),v+dv*uv.getY(k));
+  const angle=-Math.atan2(b.z-a.z,b.x-a.x);
+  add(face,mat,a.add(b).multiplyScalar(.5),qYaw(angle));face.dispose();
+ }
+ function storefrontSign(point,w,base,id,name){
+  const {finish}=storefrontTreatment(id,name);
+  const woodwork=['wood','kaboby','fiesta'].includes(finish);
+  const frame=woodwork?wood:finish==='fine'?brass:finish==='rivets'?trim:black;
+  const width=Math.min(w*.94,id===350?8.4:6.35);
+  const height=Math.min(id===350?1.02:.88,width/3.35),half=width/(2*w),y=base+3.84;
+  panel(point(.015,.02),point(.985,.02),y,1.06,.15,woodwork?wood:frame);
+  const lo=.5-half,hi=.5+half;
+  panel(point(lo,.151),point(hi,.151),y,height+.055,.21,frame);
+  mountedLettering(point(lo,.262),point(hi,.262),y,height,id,name);
+  const angle=-Math.atan2(point(1)[1]-point(0)[1],point(1)[0]-point(0)[0]);
+  if(woodwork||finish==='rivets'){
+   for(const t of [.19,.81]){
+    const atWidth=lo+(hi-lo)*t;
+    beam(point(atWidth,.14),y+.53,point(atWidth,.41),y+.53,.028,trim);
+    box(point(atWidth,.42),y+.50,.19,.08,.13,black,angle);
+    box(point(atWidth,.42),y+.455,.14,.018,.095,glow,angle);
+   }
+  }
+ }
  function glassGuard(a,b,y,by=y){
   quad([at(a,y+.15),at(b,by+.15),at(b,by+.94),at(a,y+.94)],smoked);
   beam(a,y+.13,b,by+.13,.067,darkRail,true);
@@ -151,6 +181,17 @@ export function buildMall(scene) {
    panel(point(0,-.01),point(1,-.01),base+RISE-.44,.86,.28,isArc?black:cream);
    panel(point(0,.11),point(1,.11),base+RISE-.83,.08,.1,isArc?pink:trim);
    if(isArc)continue;
+   const foodRow=[355,357,359].includes(id);
+   if(foodRow){
+    // The ribbed valance continues around each bend above the food counters.
+    const n=Math.ceil(w/.14);
+    panel(point(0,.024),point(1,.024),base+3.89,1.08,.18,wood);
+    for(let k=0;k<n;k++){
+     const t=(k+.5)/n,post=point(t,.135);
+     beam(post,base+3.39,post,base+4.41,.031,wood,true);
+    }
+    panel(point(0,.14),point(1,.14),base+3.34,.055,.10,brass);
+   }
    for(const [lo,hi] of windows){
     const pt=(u,depth)=>point(lo+(hi-lo)*u,depth);
     panel(pt(0,-.82),pt(1,-.82),base+1.96,3.91,.14,wall);
@@ -171,9 +212,26 @@ export function buildMall(scene) {
     panel(point(windows[0][1],-.15),point(windows[1][0],-.15),base+3.2,.09,.13,brass);
     box(point(.5,-1.35),base+RISE-.44,.68,.08,.44,glow);
    }
-   if(longest.get(id)===i && w>1.7){
+   // Kaboby's sign faces the food-court seating at the south end of its angled frontage.
+   const mainSign=id===357?i===b.ids.lastIndexOf(id):id===359?i===b.ids.indexOf(id):longest.get(id)===i;
+   if(mainSign && w>1.7){
     const half=Math.min(.47,(id===350?4.7:3.5)/w);
-    sign(point(.5-half,.15),point(.5+half,.15),base+3.66,.62,name,id%8);
+    if(id===355 && i>0 && b.ids[i-1]===id){
+     // Both pizzeria bays lie on one straight wall and share one continuous sign.
+     const fullWidth=w+lengths[i-1]*SCALE;
+     const across=(t,offset)=>point(1-(1-t)*fullWidth/w,offset);
+     storefrontSign(across,fullWidth,base,id,name);
+    }else storefrontSign(point,w,base,id,name);
+    if(foodRow){
+     // A suspended lightbox can be read through the open doorway from the seating area.
+     const width=Math.min(2.7,w*.75),half=width/(2*w),lo=.5-half,hi=.5+half;
+     const y=base+2.72;
+     panel(point(lo,-1.75),point(hi,-1.75),y,.59,.19,wood);
+     mountedLettering(point(lo,-1.64),point(hi,-1.64),y,.54,id,name,true);
+     for(const t of [lo+.04,hi-.04]){
+      const p=point(t,-1.75);beam(p,y+.28,p,base+RISE-.20,.018,black);
+     }
+    }
     if(level===0 && [125,138,142,130].includes(id))variant(renovated,()=>{
      panel(point(.12,.22),point(.88,.22),base+3.23,.045,.045,neon);
      panel(point(.17,.21),point(.83,.21),base+3.14,.035,.04,neon);
@@ -564,7 +622,7 @@ export function buildMall(scene) {
  setFinish(true);
  [boxG,cylG,roundG,...temps].forEach(g=>g.dispose());
  return {
-  setFinish,
+  setFinish,redrawStorefrontSigns:storefrontSigns.redraw,
   refreshScreens(frame){screenTextures.forEach((tex,i)=>tex.offset.x=((frame+i)%4)/4)},
   moveCabin(height){car.position.y=height}
  };
