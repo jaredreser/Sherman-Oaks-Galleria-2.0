@@ -1,14 +1,16 @@
 import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
 import {buildMall} from './architecture.mjs';
-import {world,grid,RISE,outer,holes,blocks,inside,places,heightAt,bridge} from './plan.mjs';
+import {world,grid,RISE,outer,holes,blocks,inside,places,heightAt,landings,liftDock,escalatorDocks,liftCenter,inCabin} from './plan.mjs';
 const root=document.getElementById('galleria-window');
 const $=id=>root.querySelector('#'+id);
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
-let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,sun,lastLightMode,ready=false,first=true;
+let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,sun,lastLightMode,model,lastArcadeFrame=-1,ready=false,first=true;
+let liftY=0,liftTarget=0,eyeY=0;
+const liftMoving=()=>liftY!==liftTarget;
 const level=()=>Math.max(0,Math.min(2,Math.round(y/RISE)));
 const go=p=>{
- [x,z]=world(p.p);y=p.level*RISE;
+ [x,z]=world(p.p);y=p.level*RISE;eyeY=y;
  yaw=Math.atan2(p.target[0]-p.p[0],-(p.target[1]-p.p[1]));pitch=p.pitch;dirty=true;updateLabels();if(panel.open)panel.close();
  canvas.focus({preventScroll:true});
 };
@@ -27,16 +29,41 @@ function streetLocation(gx,gz){
 }
 function currentMap(){const [gx,gz]=grid([x,z]);return isOutside(gx,gz)?-1:level()}
 function mapPlaces(f){return places.filter(p=>f===-1?p.outdoor:!p.outdoor&&p.level===f)}
+function updateLift(gx,gz){
+ const aboard=inCabin(gx,gz),near=aboard||(gx>159&&gx<171.4&&Math.abs(gz-232)<3);
+ const controls=$('lift-controls');controls.hidden=!near;
+ if(!near)return;
+ const docked=!liftMoving()&&Math.abs(liftY-y)<.02;
+ $('lift-action').hidden=aboard;
+ $('lift-action').disabled=liftMoving();
+ $('lift-action').textContent=docked?'Step inside':'Call elevator';
+ $('lift-levels').hidden=!aboard;
+ const destination=Math.round(liftTarget/RISE)+1;
+ $('lift-status').textContent=liftMoving()?'Elevator to Level '+destination:'Glass elevator';
+ for(const b of $('lift-levels').querySelectorAll('button'))b.disabled=liftMoving()||Number(b.value)===level();
+}
+$('lift-action').onclick=()=>{
+ if(liftMoving())return;
+ if(Math.abs(liftY-y)<.02){[x,z]=world(liftCenter);yaw=-Math.PI/2;pitch=.03}
+ else liftTarget=level()*RISE;
+ dirty=true;canvas.focus({preventScroll:true});
+};
+for(const b of $('lift-levels').querySelectorAll('button'))b.onclick=()=>{
+ if(liftMoving()||!inCabin(...grid([x,z])))return;
+ liftTarget=Number(b.value)*RISE;dirty=true;canvas.focus({preventScroll:true});
+};
 function updateLabels(){
  const f=level(),[gx,gz]=grid([x,z]),outside=isOutside(gx,gz);
  const site=mapPlaces(f).sort((a,b)=>Math.hypot(a.p[0]-gx,a.p[1]-gz)-Math.hypot(b.p[0]-gx,b.p[1]-gz))[0];
  let name=['Ground concourse','Second-floor concourse','Third-floor concourse'][f];
  if(outside)name=streetLocation(gx,gz);
  else if(f===0&&gz>=376)name='Robinson’s';
- else if(Math.abs(y-f*RISE)>.45)name='North stairs';
+ else if(inCabin(gx,gz))name='Glass elevator';
+ else if(Math.abs(y-f*RISE)>.32)name=gx>173?'Escalators':'North stairs';
  else if(site&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<36)name=site.name;
  $('level').textContent=outside?'STREET & PLAZA':'LEVEL '+(f+1);$('location-name').textContent=name;
  $('street-switch').textContent=outside?'Atrium':'Street view';
+ updateLift(gx,gz);
  $('needle').style.transform='rotate('+(-yaw)+'rad)';
 }
 const mapFrame=f=>f===-1?{x:52,y:101,s:.335}:{x:14,y:-18,s:1};
@@ -56,7 +83,8 @@ function renderMap(){
   g.save();g.translate(511,235);g.rotate(-Math.PI/2);g.fillText('SEPULVEDA BLVD',0,0);g.restore();
  }else{
   draw(outer[f],'#efe9d8','#4a5a4c');for(const b of blocks[f])draw(b.poly,'#c2cab6','#82917b');
-  if(f)draw(holes[f],'#fcf8ec','#a49b83');draw(bridge,'#e3d6ba','#b4a98f');
+  if(f)draw(holes[f],'#fcf8ec','#a49b83');
+  for(const deck of [landings[f],liftDock,...escalatorDocks])draw(deck,'#e3d6ba','#b4a98f');
   g.textAlign='center';g.font='bold 10px Arial';g.fillStyle='#46594b';g.fillText('MAY CO.',107,53);g.fillText('ROBINSON’S',203,402);
  }
  const list=mapPlaces(f),k=1/frame.s;
@@ -101,7 +129,7 @@ root.querySelectorAll('[data-move]').forEach(b=>{
  b.onlostpointercapture=()=>held.delete(b.dataset.move);
 });
 function step(dx,dz){
- const attempt=(xx,zz)=>{const [a,b]=grid([xx,zz]),h=heightAt(a,b,y);if(h===null)return false;x=xx;z=zz;y=h;return true};
+ const attempt=(xx,zz)=>{const [a,b]=grid([xx,zz]);if(liftMoving()&&inCabin(a,b))return false;const h=heightAt(a,b,y,liftY);if(h===null)return false;x=xx;z=zz;y=h;return true};
  if(!attempt(x+dx,z+dz)){attempt(x+dx,z);attempt(x,z+dz)}
 }
 function initialise(){
@@ -116,15 +144,23 @@ function initialise(){
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-37,right:37,top:39,bottom:-39,near:1,far:110});
  sun.shadow.normalBias=.026;sun.shadow.bias=-.00013;scene.add(sun,sun.target);
  const bounce=new T.DirectionalLight(0xffd8b2,.55);bounce.position.set(14,7,25);scene.add(bounce);
- const skyGeo=new T.SphereGeometry(1750,48,24),skyColors=[];
- const horizon=new T.Color(0xe4d7c0),zenith=new T.Color(0x5689b3),skyColor=new T.Color();
- for(let i=0;i<skyGeo.attributes.position.count;i++){
-  const h=Math.max(0,skyGeo.attributes.position.getY(i)/1750);skyColor.copy(horizon).lerp(zenith,Math.min(1,Math.pow(h,.5)*1.28));
-  skyColors.push(skyColor.r,skyColor.g,skyColor.b);
- }
- skyGeo.setAttribute('color',new T.Float32BufferAttribute(skyColors,3));
- scene.add(new T.Mesh(skyGeo,new T.MeshBasicMaterial({side:T.BackSide,vertexColors:true,fog:false,toneMapped:false})));
- buildMall(scene);ready=true;
+ const sky=new T.ShaderMaterial({
+  side:T.BackSide,depthWrite:false,
+  vertexShader:`varying vec3 ray;void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 ray;
+  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float noise(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
+   return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
+  float cloud(vec2 p){return .52*noise(p)+.27*noise(p*2.07)+.14*noise(p*4.13)+.07*noise(p*8.29);}
+  void main(){vec3 d=normalize(ray);float h=max(d.y,0.);
+   vec3 sky=mix(vec3(.87,.84,.76),vec3(.29,.53,.74),clamp(sqrt(h)*1.35,0.,1.));
+   vec2 p=d.xz*(2.1/max(.12,h+.10))+vec2(17.3,9.6);
+   float field=cloud(p);float density=smoothstep(.49,.68,field)*smoothstep(.025,.18,h);
+   vec3 cloudColor=mix(vec3(.78,.80,.83),vec3(1.,.985,.943),clamp(.55+3.*(field-cloud(p+vec2(.16,.11))),0.,1.));
+   gl_FragColor=vec4(mix(sky,cloudColor,density*.94),1.);}`
+ });
+ scene.add(new T.Mesh(new T.SphereGeometry(1750,48,24),sky));
+ model=buildMall(scene);ready=true;
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
   camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);dirty=true}
  new ResizeObserver(resize).observe(canvas);resize();
@@ -133,17 +169,29 @@ let prevTime=0;
 function tick(time){
  requestAnimationFrame(tick);if(!ready)return;
  const dt=Math.min(.05,Math.max(0,(time-prevTime)/1000));prevTime=time;
+ const riding=liftMoving()&&inCabin(...grid([x,z]));
+ if(liftMoving()){
+  const remaining=liftTarget-liftY;
+  liftY=Math.abs(remaining)<=dt*1.95?liftTarget:liftY+Math.sign(remaining)*dt*1.95;
+  model.moveCabin(liftY);if(riding)y=liftY;dirty=true;
+ }
  if(!panel.open){
   const f=Number(keys.has('KeyW')||keys.has('ArrowUp')||held.has('forward'))-Number(keys.has('KeyS')||keys.has('ArrowDown')||held.has('back'));
   const r=Number(keys.has('KeyD')||held.has('right'))-Number(keys.has('KeyA')||held.has('left'));
   const turn=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft'));
   if(turn){yaw+=turn*dt*1.55;dirty=true}
-  if(f||r){
+  if(!riding&&(f||r)){
    const speed=(keys.has('ShiftLeft')||keys.has('ShiftRight')?5.2:2.9)*dt/Math.max(1,Math.hypot(f,r));
    const dx=(f*Math.sin(yaw)+r*Math.cos(yaw))*speed,dz=(-f*Math.cos(yaw)+r*Math.sin(yaw))*speed;
    const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.07));for(let i=0;i<n;i++)step(dx/n,dz/n);dirty=true;
   }
  }
+ const [gx,gz]=grid([x,z]),frame=Math.floor(time/300);
+ if(level()===2 && gx>190 && gz>176 && gz<262 && !panel.open && frame!==lastArcadeFrame){
+  model.refreshScreens(frame);lastArcadeFrame=frame;dirty=true;
+ }
+ if(Math.abs(eyeY-y)>.001){eyeY+=(y-eyeY)*(1-Math.exp(-dt*16));dirty=true}
+ else eyeY=y;
  if(dirty){
   const outside=currentMap()===-1;
   if(outside!==lastLightMode){
@@ -154,7 +202,7 @@ function tick(time){
    sun.shadow.camera.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true;
    scene.fog=outside?new T.Fog(0xc1c5b5,140,1500):new T.FogExp2(0xe1d9c4,.0053);
   }
-  camera.position.set(x,y+1.64,z);camera.rotation.set(pitch,-yaw,0,'YXZ');renderer.render(scene,camera);
+  camera.position.set(x,eyeY+1.64,z);camera.rotation.set(pitch,-yaw,0,'YXZ');renderer.render(scene,camera);
   updateLabels();dirty=false;if(first){$('loading').hidden=true;first=false}
  }
 }

@@ -17,7 +17,6 @@ export const mallWalls=outer.map((loop,f)=>loop.flatMap((a,i)=>{
  if(f===1 && i===6)return [[a,[274.4,198]],[[280.16,210],b]];
  return [[a,b]];
 }));
-export const holes = [[],[[118,146],[135,164],[149,168],[158,177],[182,198],[187,204],[187,244],[176,255],[162,242],[148,233],[132,213],[132,180],[112,160],[112,153]],[[118,135],[126,148],[140,157],[152,172],[163,176],[177,194],[190,207],[193,236],[176,258],[134,218],[131,207],[131,175],[110,157],[110,145]]];
 const suites = {
  "350": "Pacific Four Theatres",
  "245": "Kirwin's Restaurant and Bar",
@@ -162,6 +161,10 @@ export const blocks=[
  ]
 ];
 export const arcade = blocks[2][7];
+export const arcadeCabinets=[
+ ...[0,1,2,3].map(i=>({p:[266,215+i*5.4],yaw:-Math.PI/2})),
+ ...[0,1,2,3,4].map(i=>({p:[240+i*5.4,236],yaw:Math.PI}))
+];
 export function inside(x,z,path) {
  let odd=false;
  for(let i=0,j=path.length-1;i<path.length;j=i++){
@@ -170,44 +173,111 @@ export function inside(x,z,path) {
  }
  return odd;
 }
-// A switchback between the two north lookouts, inferred from period photographs.
-export const stairs={origin:[121,146],direction:[.53,.848],length:32,width:6.4,gap:1.1};
+// One frontage definition cuts the same doorway in display glass and collision.
+export function shopFace(b,i){
+ let a=b.front[i],c=b.front[i+1];
+ const d=Math.hypot(c[0]-a[0],c[1]-a[1]),w=d*SCALE;
+ let nx=-(c[1]-a[1])/d,nz=(c[0]-a[0])/d;
+ if(inside((a[0]+c[0])/2+nx*.15,(a[1]+c[1])/2+nz*.15,b.poly)){
+  [a,c]=[c,a];nx=-nx;nz=-nz;
+ }
+ const point=(u,offset=0)=>[a[0]+(c[0]-a[0])*u+nx*offset/SCALE,a[1]+(c[1]-a[1])*u+nz*offset/SCALE];
+ const f=blocks.findIndex(rows=>rows.includes(b)),approach=point(.5,.70);
+ const open=b!==arcade && w>=3 && inside(...point(.5,-1.45),b.poly) && inside(...approach,outer[f])
+  && !blocks[f].some(other=>other!==b&&inside(...approach,other.poly));
+ const half=Math.min(.31,1.05/w);
+ const windows=open?[[0,.5-half],[.5+half,1]]:[[0,1]];
+ return {point,open,w,windows};
+}
+export const shopWalls=blocks.map(floor=>floor.flatMap(b=>{
+ const walls=[];
+ for(let i=0;i<b.front.length-1&&b!==arcade;i++){
+  const {point,windows}=shopFace(b,i);
+  for(const [from,to] of windows){
+   walls.push([point(from,-.12),point(to,-.12)],[point(from,-.82),point(to,-.82)]);
+  }
+ }
+ for(let i=b.front.length-1;i<b.poly.length;i++){
+  const a=b.poly[i],q=b.poly[(i+1)%b.poly.length];
+  if(Math.hypot(q[0]-a[0],q[1]-a[1])>.01)walls.push([a,q]);
+ }
+ return walls;
+}));
+// Two collinear flights share a full-width landing at the second concourse.
+export const stairs={origin:[157,207],direction:[-.5,-Math.sqrt(.75)],length:31,width:9.4,landing:8,steps:30};
 export function stairPoint(t,s) {
  const {origin:[x,z],direction:[dx,dz]}=stairs;return [x+dx*t+dz*s,z+dz*t-dx*s];
 }
 export function stairFrame(x,z) {
  const {origin,direction:[dx,dz]}=stairs;const a=x-origin[0],b=z-origin[1];return [a*dx+b*dz,a*dz-b*dx];
 }
-export const bridge=[stairPoint(-7,-9),stairPoint(1,-9),stairPoint(1,14),stairPoint(-7,14)];
+function stairRect(t0,t1,s0,s1){
+ return [stairPoint(t0,s0),stairPoint(t0,s1),stairPoint(t1,s1),stairPoint(t1,s0)];
+}
+const midStart=stairs.length,topStart=midStart*2+stairs.landing;
+export const landings=[stairRect(-7,0,-6,6),stairRect(midStart,midStart+stairs.landing,-15,16),stairRect(topStart,topStart+8,-6,6)];
+export const holes=[[],...[1,2].map(f=>[
+ stairPoint(topStart,-6),stairPoint(33,-9),stairPoint(17,-12),
+ [f===1?187:193,206],[f===1?187:193,241],[176,f===1?255:258],[134,219],
+ stairPoint(5,13),stairPoint(35,10),stairPoint(topStart,6)
+])];
+export function treadHeight(f,i){return (f+(i+1)/stairs.steps)*RISE}
 export const liftCenter=[175,232];
-export function heightAt(x,z,previous) {
- const [t,s]=stairFrame(x,z),{length,width,gap}=stairs;
- const lane= s>=-width && s<=0 ? 0 : s>=gap && s<=gap+width ? 1 : -1;
- const stepped=[];
- for(let f=0;f<2;f++){
-  if(t>=-.35 && t<=length+.05 && lane>=0) stepped.push((f+(lane===0?t/length/2:1-t/length/2))*RISE);
-  if(t>=length-.2 && t<=length+7 && s>=-width && s<=gap+width) stepped.push((f+.5)*RISE);
+export function inCabin(x,z){return x>=170.95&&x<=178.4&&Math.abs(z-232)<=3.44}
+export const lookouts=[[111,152],[127,173],[132,213],[159,193],[191,213],[189,241]];
+export const escalatorEnds=[[185,236],[176,201]];
+export const liftDock=[[142,229],[171.4,229],[171.4,235],[142,235]];
+export const escalatorDocks=[[[182,235],[199,235],[199,241],[182,241]],[[173,196],[196,196],[196,202],[173,202]]];
+const onPad=(x,z,poly)=>inside(x,z,poly)||poly.some((a,i)=>nearSegment(x,z,[a,poly[(i+1)%poly.length]],.09));
+export const isDeck=(x,z,f)=>onPad(x,z,landings[f])||onPad(x,z,liftDock)||escalatorDocks.some(p=>onPad(x,z,p))||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
+
+export function heightAt(x,z,previous,liftY=0) {
+ const [ax,az]=escalatorEnds[0],[bx,bz]=escalatorEnds[1],dx=bx-ax,dz=bz-az,d2=dx*dx+dz*dz;
+ const u=((x-ax)*dx+(z-az)*dz)/d2,offset=Math.abs((x-ax)*dz-(z-az)*dx)/Math.sqrt(d2);
+ if(u>=0&&u<=1&&offset<1.85){
+  for(let f=0;f<2;f++){
+   const h=(f+Math.min(30,Math.floor(u*30)+1)/30)*RISE;
+   if(Math.abs(h-previous)<.34)return h;
+  }
  }
- const nearby=stepped.filter(y=>Math.abs(y-previous)<.33).sort((a,b)=>Math.abs(a-previous)-Math.abs(b-previous));
- if(nearby.length) return nearby[0];
+ if(x>=170.95&&x<=179.2&&Math.abs(z-232)<4.2){
+  if(!inCabin(x,z))return null;
+  return Math.abs(liftY-previous)<.22?liftY:null;
+ }
+ const [t,s]=stairFrame(x,z);
+ if(Math.abs(s)<stairs.width/2){
+  for(let f=0;f<2;f++){
+   const along=t-f*(stairs.length+stairs.landing);
+   if(along>=-.00001&&along<=stairs.length+.00001){
+    const h=treadHeight(f,Math.max(0,Math.min(stairs.steps-1,Math.floor(along/stairs.length*stairs.steps))));
+    if(Math.abs(h-previous)<.34)return h;
+   }
+  }
+ }
  const f=Math.round(previous/RISE);
  if(f<0||f>2)return null;
  if(mallWalls[f].some(edge=>nearSegment(x,z,edge)))return null;
  if(!inside(x,z,outer[f]))return districtHeight(x,z,previous,RISE);
  if(Math.abs(f*RISE-previous)>.34)return null;
- if(inside(x,z,bridge))return f*RISE;
+ if(lookouts.some(p=>Math.hypot(x-p[0],z-p[1])<1.12))return null;
+ if(isDeck(x,z,f))return f*RISE;
  if(f && inside(x,z,holes[f]))return null;
- if(blocks[f].some(b=>b!==arcade&&inside(x,z,b.poly)))return null;
- if(inside(x,z,arcade.poly) && f===2 && (x>266||z>237))return null;
- if(Math.hypot(x-liftCenter[0],z-liftCenter[1])<4.8)return null;
+ if(shopWalls[f].some(edge=>nearSegment(x,z,edge,.55)))return null;
+ if(f===2 && arcadeCabinets.some(({p,yaw})=>{
+  const a=(x-p[0])*SCALE,b=(z-p[1])*SCALE;
+  return Math.abs(a*Math.cos(yaw)-b*Math.sin(yaw))<.45 && Math.abs(a*Math.sin(yaw)+b*Math.cos(yaw))<.52;
+ }))return null;
+
  return f*RISE;
 }
 export const places=[
  {id:"atrium",name:"Central atrium",level:0,p:[155,232],target:[124,146],pitch:.21},
- {id:"north-stairs",name:"North stairs",level:0,p:[115,135],target:[143,179],pitch:.10},
+ {id:"north-stairs",name:"North stairs",level:0,p:[161,214],target:[139,173],pitch:.10},
  {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[215,205],target:[247,197],pitch:.105},
  {id:"theatre",name:"Pacific Four Theatres",level:2,p:[134,298],target:[127,303],pitch:.035},
+ {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},
+ {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[246,213],target:[264,228],pitch:-.045},
  ...streetPlaces
 ];

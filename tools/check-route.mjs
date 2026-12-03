@@ -1,15 +1,14 @@
 import assert from 'node:assert/strict';
-import {heightAt,stairPoint,stairs,RISE,places,arcade,inside} from '../dist/plan.mjs';
-const S=stairs.length,G=stairs.gap,W=stairs.width;
-const stages=[[-3,-W/2],[0,-W/2],[S,-W/2],[S+3,-W/2],[S+3,G+W/2],[S,G+W/2],[0,G+W/2],[-3,G+W/2],[-3,-W/2]];
-function climb(stages,h){
- for(let k=1;k<stages.length;k++){
-  const a=stages[k-1],b=stages[k],n=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/.18);
-  for(let i=1;i<=n;i++){const p=stairPoint(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n);const next=heightAt(...p,h);assert.notEqual(next,null,'stair inaccessible at '+p);h=next}
- }return h;
+import {heightAt,stairPoint,stairs,landings,blocks,shopFace,RISE,places,arcade,inside,escalatorEnds,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
+const foot=stairPoint(-3,0);
+const middle=stairs.length+stairs.landing/2;
+const top=stairs.length*2+stairs.landing+3;
+const ascent=[foot,stairPoint(middle,0),stairPoint(top,0)];
+assert.equal(walkPath(ascent,0),RISE*2);
+assert.equal(walkPath([...ascent].reverse(),RISE*2),0);
+for(const side of [-13,14]){
+ assert.equal(walkPath([stairPoint(middle,0),stairPoint(middle,side)],RISE),RISE);
 }
-let h=0;for(let f=1;f<=2;f++){h=climb(stages,h);assert(Math.abs(h-f*RISE)<.03)}
-for(let f=1;f>=0;f--){h=climb(stages.slice().reverse(),h);assert(Math.abs(h-f*RISE)<.03)}
 function reach(a,b,f){
  const s=2,rows=220,cols=156,q=[],seen=new Uint8Array(cols*rows),id=(x,z)=>Math.round(z/s)*cols+Math.round(x/s);
  q.push(id(...a));seen[q[0]]=1;
@@ -21,18 +20,18 @@ function reach(a,b,f){
 }
 for(const p of places){
  assert.equal(heightAt(...p.p,p.level*RISE),p.level*RISE);
- if(!p.outdoor)assert(reach(stairPoint(-3,0),p.p,p.level),p.id+' unreachable');
+ if(!p.outdoor)assert(reach([foot,stairPoint(middle,0),stairPoint(top,0)][p.level],p.p,p.level),p.id+' unreachable');
 }
-assert(inside(252,220,arcade.poly));assert(reach(places[4].p,[252,220],2));assert.equal(heightAt(153,190,RISE),null);
+assert(inside(252,220,arcade.poly));assert(reach(places.find(p=>p.id==='arcade').p,[252,220],2));assert.equal(heightAt(169,218,RISE),null);
 
 // Simulate a continuous walk in both directions, including curb and stair height changes.
-function walkPath(points,startY){
+function walkPath(points,startY,liftY=0){
  let h=startY;
  for(let k=1;k<points.length;k++){
   const a=points[k-1],b=points[k],samples=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.2);
   for(let i=1;i<=samples;i++){
    const x=a[0]+(b[0]-a[0])*i/samples,z=a[1]+(b[1]-a[1])*i/samples;
-   const next=heightAt(x,z,h);
+   const next=heightAt(x,z,h,liftY);
    assert.notEqual(next,null,'Blocked route at '+x.toFixed(1)+', '+z.toFixed(1)+' from height '+h.toFixed(2));
    assert(Math.abs(next-h)<.20);h=next;
   }
@@ -45,11 +44,40 @@ assert.equal(walkPath(atriumToCorner,0),0);
 assert.equal(walkPath([...atriumToCorner].reverse(),0),0);
 assert.equal(walkPath(promenadeLoop,0),RISE);
 assert.equal(walkPath([...promenadeLoop].reverse(),RISE),0);
-assert(reach(stairPoint(-3,0),[229,204],1),'Plaza and interior stairs must connect');
+assert(reach(stairPoint(middle,0),[229,204],1),'Plaza and interior stairs must connect');
 const eastCrossing=[[441,623],[551,623],[552,620],[555,506],[559,456]];
 assert.equal(walkPath(eastCrossing,0),0);
 for(const p of [[155,501],[290,425],[301,270],[409,657],[600,426]])assert.equal(heightAt(...p,0),null);
 assert.equal(heightAt(320,430,0),null);
 assert.equal(heightAt(448,566,2*RISE),null);
 assert.equal(heightAt(809,623,0),null);
+let openShops=0;
+for(const [f,rows] of blocks.entries())for(const row of rows){
+ if(row===arcade)continue;
+ for(let i=0;i<row.front.length-1;i++){
+  const face=shopFace(row,i);if(!face.open)continue;
+  walkPath([face.point(.5,.40),face.point(.5,-1.4)],f*RISE);openShops++;
+ }
+}
+assert(openShops>20);console.log(openShops+' walk-in storefront openings verified.');
 console.log('Verified indoor navigation, Robinson’s exit and return, both boulevard crossings, promenade stairs and level-two mall door.');
+
+const [[ax,az],[bx,bz]]=escalatorEnds;
+const ridePath=[[ax+.3,az+1.2],[ax,az],[bx,bz],[bx-.3,bz-1.2]];
+for(let f=0;f<2;f++){
+ assert.equal(walkPath(ridePath,f*RISE),(f+1)*RISE);
+ assert.equal(walkPath([...ridePath].reverse(),(f+1)*RISE),f*RISE);
+}
+for(let f=0;f<3;f++){
+ const y=f*RISE,route=[[143,232],liftCenter];
+ assert.equal(walkPath(route,y,y),y);
+ assert.equal(walkPath([...route].reverse(),y,y),y);
+ assert.equal(heightAt(...liftCenter,y,((f+1)%3)*RISE),null);
+ assert(reach([foot,stairPoint(middle,0),stairPoint(top,0)][f],route[0],f));
+}
+for(const cabinet of arcadeCabinets){
+ assert.equal(heightAt(...cabinet.p,2*RISE),null);
+ const [xx,zz]=cabinet.p;
+ assert.equal(heightAt(xx+Math.sin(cabinet.yaw)*3,zz+Math.cos(cabinet.yaw)*3,2*RISE),2*RISE);
+}
+console.log('Verified both escalator runs in both directions, all elevator landings, and cabinet aisles.');

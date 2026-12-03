@@ -77,3 +77,9 @@ html,body{margin:0;height:100%}
 
 #galleria-window #street-switch{border-bottom:1px solid #89988a;padding:7px 2px;font-weight:600;font-size:14px}
 @media(max-width:620px){#galleria-window .edition{display:none}#galleria-window #street-switch{font-size:12px}#galleria-window .level-tabs{gap:0}#galleria-window .level-tabs button{padding:7px 10px}}
+
+#galleria-window #lift-controls{position:absolute;top:16px;left:16px;z-index:1;background:#fcf8ec;color:#183d34;padding:8px 10px;border-radius:4px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 8px #183d3433;font-size:14px}
+#galleria-window #lift-levels{display:flex;gap:4px}
+#galleria-window #lift-controls button{padding:8px;background:#183d34;color:#fff8e9;border-radius:3px}
+#galleria-window #lift-controls button:disabled{background:#e0dfcf;color:#52645a;cursor:default}
+@media(max-width:500px){#galleria-window #lift-controls{top:8px;left:8px;align-items:flex-start;flex-direction:column}}

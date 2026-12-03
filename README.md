@@ -3,7 +3,7 @@ Intended as a faithful recreation / simulation of the 1980s Sherman Oaks Galleri
 
 ## Explore the model
 
-A first-person Three.js reconstruction of the original three-level mall. The first release uses the early-1980s directory and the atrium's white metal railings. The north switchback connects all three concourses. Time-Out in suite 337 has a walk-in arcade interior.
+A first-person Three.js reconstruction of the original three-level mall. The first release uses the early-1980s directory and the atrium's white metal railings. Two straight flights of north stairs connect the three concourses, with a walk-off landing on Level 2. Time-Out in suite 337 has a walk-in arcade interior.
 
 Serve the app from the repository root:
 
@@ -11,7 +11,7 @@ Serve the app from the repository root:
 python -m http.server 8000 --directory dist
 ```
 
-Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes six indoor and five outdoor starting points. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
+Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes eight indoor and five outdoor starting points. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
 
 ### Walk outside
 
@@ -39,7 +39,7 @@ The app and the exported preview use the same geometry and navigation code. Thre
 
 The outdoor model reconstructs the arrangement of these landmarks. Exact setbacks, doorway positions, building dimensions, landscaping, vehicle placement and surrounding background buildings are schematic.
 
-Landmark suites include Time-Out (337) and Pacific Four Theatres (350). Facade subdivisions, elevations, the shape of the vault, stairs and most storefront finishes are approximate. The arcade cabinets are original period-inspired props. The walkthrough covers the three retail floors, the raised promenade and the boulevard intersection. The glass lift and escalators are architectural features. Visitors can change floors on the north stairs or through the directory.
+Landmark suites include Time-Out (337) and Pacific Four Theatres (350). Facade subdivisions, elevations, the shape of the vault, stairs and most storefront finishes are approximate. The arcade cabinets are original period-inspired props. The walkthrough covers the three retail floors, the raised promenade and the boulevard intersection. Visitors can walk the stairs and escalators or call the glass elevator and ride it to any floor. Recessed shop windows flank open doorways. Time-Out has nine cabinets with original animated attract screens, a token changer and patterned carpet. Visit it directly with `#arcade-floor`.
 
 ## Working on the model
 
@@ -48,4 +48,4 @@ Landmark suites include Time-Out (337) and Pacific Four Theatres (350). Facade s
 - `dist/district-plan.mjs` shares the street network, pedestrian boundaries and landmarks between the 3D model and directory.
 - `dist/exterior.mjs` builds the façades, public plaza, intersection and neighborhood.
 - `dist/walk.mjs` handles movement, viewpoints and the interactive directory.
-- `node tools/check-route.mjs` checks the two stair climbs and descents, connectivity from the stairs to every viewpoint, the atrium void, access to the arcade interior, both boulevard crossings, the street-level doors and the exterior stairs in both directions.
+- `node tools/check-route.mjs` checks the two stair climbs and descents, connectivity from the stairs to every viewpoint, the atrium void, storefront thresholds, escalator treads, elevator landings, access to the arcade interior, both boulevard crossings, the street-level doors and the exterior stairs in both directions.
