@@ -3,7 +3,7 @@ Intended as a faithful recreation / simulation of the 1980s Sherman Oaks Galleri
 
 ## Explore the model
 
-A first-person Three.js reconstruction of the original three-level mall. The floor plan follows the early-1980s directory. The default view faces the elevator court in its later white-tile finish. In the visitor guide (**?**), choose **1981 · Brick and white rails** to compare the original finish from the same spot. You can also open `?finish=1981#elevator-court` directly. The north staircase turns around a central column. Four short flights connect the three concourses, with rounded lookouts between floors and bridges at Levels 2 and 3. Open `#north-stairs` for the ground-floor approach. Time-Out in suite 337 has a walk-in arcade interior.
+A first-person Three.js reconstruction of the original three-level mall. The floor plan follows the early-1980s directory. The default view faces the elevator court in its later white-tile finish. Use **1981 Original** and **1990s Restored** at the top of the walkthrough to switch finishes in place. The 1981 version has white tubular rails, rust-red carpet, and brick paving edged with pale tile. Open `?finish=1981#court-overlook` for the third-floor view across the elevator court. The north staircase turns around a central column. Four short flights connect the three concourses, with rounded lookouts between floors and bridges at Levels 2 and 3. Open `#north-stairs` for the ground-floor approach. Time-Out in suite 337 has a walk-in arcade interior.
 
 Serve the app from the repository root:
 
@@ -11,7 +11,7 @@ Serve the app from the repository root:
 python -m http.server 8000 --directory dist
 ```
 
-Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes nine indoor and five outdoor starting points. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
+Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes indoor and outdoor starting points. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
 
 ### Walk outside
 

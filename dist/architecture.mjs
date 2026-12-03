@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {cabinetGames,attractStrip,cabinetMarquee} from './arcade-art.mjs';
-import {polishedStone,courtReflection} from './atrium-finishes.mjs';
+import {polishedStone,courtReflection,rustCarpet} from './atrium-finishes.mjs';
 import {buildExterior} from './exterior.mjs';
 import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,arcadeCabinets,liftCenter,suiteName,arcade} from './plan.mjs';
 
@@ -57,10 +57,10 @@ export function buildMall(scene) {
   add(geo,mat,new T.Vector3(0,y,0));geo.dispose();
  }
  function tileTexture(){
-  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#8e8075';g.fillRect(0,0,256,256);
+  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#776659';g.fillRect(0,0,256,256);
   for(let row=0;row<8;row++)for(let col=-1;col<5;col++){
-   const x=col*64+(row%2)*32,y=row*32,t=Math.floor(random()*15);g.fillStyle='rgb('+(152+t)+','+(118+t)+','+(103+t)+')';g.fillRect(x+1,y+1,62,30);
-   g.fillStyle='rgba(251,239,212,.20)';g.fillRect(x+1,y+1,62,1);
+   const x=col*64+(row%2)*32,y=row*32,t=Math.floor(random()*27);g.fillStyle='rgb('+(111+t)+','+(77+t*.76)+','+(65+t*.64)+')';g.fillRect(x+1,y+1,62,30);
+   g.fillStyle='rgba(232,198,162,.12)';g.fillRect(x+1,y+1,62,1);
   }
   const tex=new T.CanvasTexture(c);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(.53,.53);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex;
  }
@@ -73,7 +73,10 @@ export function buildMall(scene) {
  const graphiteGlass=material('shaft glazing',0x344254,{transparent:true,opacity:.65,side:T.DoubleSide,depthWrite:false,roughness:.18,metalness:.28,envMap:reflections});
  const trough=material('brushed planter',0xbcbac0,{metalness:.44,roughness:.40,envMap:reflections});
  const neon=material('rose storefront lighting',0xffb7ba,{emissive:0xff546e,emissiveIntensity:.98});
- const carpet=material('burgundy carpet',0x926459),paving=material('terrazzo edging',0xe5cfae);
+ const carpet=material('carpet',0xb5b4b4);
+ const redCarpet=material('original rust carpet',0xffffff,{map:rustCarpet(),roughness:.98});
+ const silverPaint=material('original lift cladding',0xd6d8d4,{metalness:.24,roughness:.36,envMap:reflections,envMapIntensity:.43});
+ const paving=material('terrazzo edging',0xe5cfae);
  const atlas=document.createElement('canvas');atlas.width=2048;atlas.height=2048;
  const signHeight=56;
  const ctx=atlas.getContext('2d'),cache=new Map();let slot=0;
@@ -188,7 +191,19 @@ export function buildMall(scene) {
  }
  for(let f=0;f<3;f++){
   const y=f*RISE,cut=f?[holes[f]]:[];
-  shape(outer[f],cut,y,f?carpet:tiles);
+  if(f){
+   variant(original,()=>shape(outer[f],cut,y,redCarpet));
+   variant(renovated,()=>shape(outer[f],cut,y,carpet));
+  }else{
+   shape(outer[0],[],0,tiles);
+   variant(original,()=>{
+    // The inset brick court sits inside a pale border and carpeted shopping aisles.
+    const ring=(sx,sz)=>holes[1].map(([x,z])=>[155+(x-155)*sx,205+(z-205)*sz]);
+    const insideEdge=ring(1.14,1.11),outsideEdge=ring(1.23,1.17);
+    shape(outer[0],[outsideEdge],.006,redCarpet);
+    shape(outsideEdge,[insideEdge],.006,paving);
+   });
+  }
   for(const [a,b] of mallWalls[f])panel(a,b,y+RISE/2,RISE,.16,cream);
   if(f){
    for(const [a,b] of edges(holes[f])){
@@ -323,7 +338,8 @@ export function buildMall(scene) {
  for(let f=0;f<3;f++){
   const y=f*RISE;
   for(const deck of [liftDock,...escalatorDocks]){
-   shape(deck,[],y+.002,cream);
+   variant(original,()=>shape(deck,[],y+.011,f?redCarpet:tiles));
+   variant(renovated,()=>shape(deck,[],y+.002,cream));
    if(f)for(const [a,b] of edges(deck))panel(a,b,y-.10,.2,.085,cream);
   }
   if(f)for(const z of [229,235]){
@@ -336,12 +352,16 @@ export function buildMall(scene) {
  }
  const liftCorners=[[-4,-4],[4,-4],[4,4],[-4,4]].map(([x,z])=>[175+x,232+z]);
  edges(liftCorners).forEach(([a,b],i)=>{
-  variant(original,()=>beam(a,0,a,roofBase-.32,.096,brass,true));
+  variant(original,()=>beam(a,0,a,roofBase-.32,.11,silverPaint,true));
   variant(renovated,()=>beam(a,0,a,roofBase-.32,.13,mirror,true));
   if(i===3)return;
   variant(original,()=>{
    panel(a,b,roofBase/2,roofBase,.02,glass);
-   for(let f=0;f<3;f++)panel(a,b,f*RISE+2.55,.09,.11,brass);
+   for(const [lo,hi] of [[0,.18],[.82,1]])panel(mix(a,b,lo),mix(a,b,hi),roofBase/2,roofBase,.10,silverPaint);
+   if(i===1)panel(mix(a,b,.18),mix(a,b,.82),roofBase/2,roofBase,.072,silverPaint);
+   if(i===0)panel(mix(a,b,.36),mix(a,b,.64),roofBase/2,roofBase,.072,silverPaint);
+   for(const u of [.35,.65])beam(mix(a,b,u),.06,mix(a,b,u),roofBase-.14,.046,silverPaint,true);
+   for(let f=0;f<3;f++)panel(a,b,f*RISE+2.55,.13,.11,silverPaint);
   });
   variant(renovated,()=>{
    panel(a,b,roofBase/2,roofBase,.036,graphiteGlass);
@@ -354,6 +374,14 @@ export function buildMall(scene) {
    }
   });
  });
+ // Short white guards flank the original lift. Leave the boarding side open.
+ for(const [a,b] of [[[170,226],[181,226]],[[181,226],[181,238]],[[181,238],[170,238]]]){
+  variant(original,()=>{
+   const posts=Math.ceil(at(a,0).distanceTo(at(b,0))/1.3);
+   for(let j=0;j<=posts;j++){const p=mix(a,b,j/posts);beam(p,.02,p,1,.032,rail)}
+   for(const h of [.22,.47,.72,.99])beam(a,h,b,h,h===.99?.04:.024,rail);
+  });
+ }
  // Rolled stainless kick plate wraps the tower and stops at its west door.
  variant(renovated,()=>{
   const [cx,cz]=liftCenter;
@@ -384,15 +412,16 @@ export function buildMall(scene) {
    const p=mix(ea,eb,(i+.5)/30),h=(f+(i+1)/30)*RISE;
    box(p,h-RISE/60,.39,RISE/30,1.21,stairMat,angle);
   }
-  variant(renovated,()=>{
+  {
    const across=(p,s)=>[p[0]+Math.sin(-angle)*2.06*s,p[1]-Math.cos(-angle)*2.06*s];
    quad([at(across(ea,-1),f*RISE-.40),at(across(eb,-1),(f+1)*RISE-.40),at(across(eb,1),(f+1)*RISE-.40),at(across(ea,1),f*RISE-.40)],escalatorSkirt);
-  });
+  }
   for(const side of [-1,1]){
    const ox=Math.sin(-angle)*2.0*side,oz=-Math.cos(-angle)*2.0*side;
    const a=[ea[0]+ox,ea[1]+oz],b=[eb[0]+ox,eb[1]+oz];
+   quad([at(a,f*RISE-.41),at(b,(f+1)*RISE-.41),at(b,(f+1)*RISE+.24),at(a,f*RISE+.24)],escalatorSkirt);
+   variant(original,()=>quad([at(a,f*RISE+.24),at(b,(f+1)*RISE+.24),at(b,(f+1)*RISE+.89),at(a,f*RISE+.89)],glass));
    variant(renovated,()=>{
-    quad([at(a,f*RISE-.41),at(b,(f+1)*RISE-.41),at(b,(f+1)*RISE+.24),at(a,f*RISE+.24)],escalatorSkirt);
     quad([at(a,f*RISE+.24),at(b,(f+1)*RISE+.24),at(b,(f+1)*RISE+.89),at(a,f*RISE+.89)],smoked);
     beam(a,f*RISE+.24,b,(f+1)*RISE+.24,.055,mirror,true);
    });
@@ -528,9 +557,11 @@ export function buildMall(scene) {
  emit(shared,scene);emit(original,earlyGroup);emit(renovated,photoGroup);
  function setFinish(photo){
   earlyGroup.visible=!photo;photoGroup.visible=photo;
-  tiles.map=photo?stoneMap:brickMap;tiles.roughness=photo ? .23 : .46;tiles.envMapIntensity=photo ? .52 : 0;
-  carpet.color.set(photo?0xb5b4b4:0x926459);paving.color.set(photo?0xe1e0db:0xe5cfae);
-  underside.color.set(photo?0xe1e0dc:0xcfbbaa);cream.color.set(photo?0xf2f0e9:0xf2e8d8);
+  tiles.map=photo?stoneMap:brickMap;tiles.color.set(photo?0xffffff:0xd3cac3);tiles.roughness=photo ? .23 : .75;tiles.envMapIntensity=photo ? .52 : 0;
+  carpet.color.set(photo?0xb5b4b4:0x974528);paving.color.set(photo?0xe1e0db:0xc7bda9);
+  skylightG.color.set(photo?0xb8e3ee:0xf4f3e9);skylightG.opacity=photo ? .13 : .48;
+  underside.color.set(photo?0xe1e0dc:0xddd5cb);cream.color.set(photo?0xf2f0e9:0xf4f1ea);
+  rail.color.set(photo?0xfaf3e5:0xf7f7f3);
   glass.color.set(photo?0x728797:0x96c3c6);glass.opacity=photo ? .40 : .24;
   brass.color.set(photo?0xbdc5ce:0xcb9e56);northTread.color.set(photo?0x727176:0x785f58);
  }

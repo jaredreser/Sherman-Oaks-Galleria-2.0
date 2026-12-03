@@ -22,6 +22,21 @@ export function polishedStone(){
  const tex=new T.CanvasTexture(c);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(1/4.8,1/4.8);
  tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;return tex;
 }
+// Slightly uneven loops give the rust-colored carpet a matte, heathered surface.
+export function rustCarpet(){
+ const size=128,c=document.createElement('canvas');c.width=c.height=size;
+ const ctx=c.getContext('2d'),pixels=ctx.createImageData(size,size);
+ let seed=1981;
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  const i=(y*size+x)*4,tuft=(seed>>>24)/9-14+((x+y%2)%3-1)*4;
+  pixels.data[i]=151+tuft;pixels.data[i+1]=66+tuft*.7;pixels.data[i+2]=40+tuft*.5;pixels.data[i+3]=255;
+ }
+ ctx.putImageData(pixels,0,0);
+ const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;
+ tex.repeat.set(2,2);tex.anisotropy=8;return tex;
+}
+
 // A low-resolution panorama gives the polished finishes skylight and storefront
 // highlights without a second scene render when the visitor moves.
 export function courtReflection(){

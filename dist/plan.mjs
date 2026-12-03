@@ -324,6 +324,7 @@ export const places=[
  {id:"theatre",name:"Pacific Four Theatres",level:2,p:[134,298],target:[127,303],pitch:.035},
  {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},
  {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[252,218],target:[266,221],pitch:-.02},
+ {id:"court-overlook",name:"Elevator court overlook",level:2,p:[142,191],target:[175,232],pitch:-.32},
  {id:"elevator-court",name:"Elevator court",level:0,p:[149,201],target:[175,232],pitch:.14},
  ...streetPlaces
 ];

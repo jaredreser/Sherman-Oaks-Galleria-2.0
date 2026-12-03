@@ -7,13 +7,16 @@ const $=id=>root.querySelector('#'+id);
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,sun,hemisphere,bounce,lastLightMode,model,lastArcadeFrame=-1,ready=false,first=true;
 const finishChoice=$('finish-choice');
-if(new URLSearchParams(window.location.search).get('finish')==='1981')finishChoice.value='brick';
-function changeFinish(){
- const photo=finishChoice.value==='photo';$('finish-era').textContent=photo?'1990s':'1981';
+const eraButtons=Array.from(root.querySelectorAll('[data-finish]'));
+function changeFinish(finish){
+ const photo=finish==='photo';
+ finishChoice.value=finish;
+ for(const button of eraButtons)button.setAttribute('aria-pressed',String(button.dataset.finish===finish));
  if(model){model.setFinish(photo);renderer.shadowMap.needsUpdate=true}
  lastLightMode=undefined;dirty=true;
 }
-finishChoice.onchange=changeFinish;
+for(const button of eraButtons)button.onclick=()=>changeFinish(button.dataset.finish);
+finishChoice.onchange=()=>changeFinish(finishChoice.value);
 let liftY=0,liftTarget=0,eyeY=0;
 const liftMoving=()=>liftY!==liftTarget;
 const level=()=>Math.max(0,Math.min(2,Math.round(y/RISE)));
@@ -173,7 +176,7 @@ function initialise(){
    gl_FragColor=vec4(mix(sky,cloudColor,density*.94),1.);}`
  });
  scene.add(new T.Mesh(new T.SphereGeometry(1750,48,24),sky));
- model=buildMall(scene);changeFinish();ready=true;
+ model=buildMall(scene);changeFinish(finishChoice.value);ready=true;
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
   camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);dirty=true}
  new ResizeObserver(resize).observe(canvas);resize();
@@ -222,7 +225,8 @@ function tick(time){
   updateLabels();dirty=false;if(first){$('loading').hidden=true;first=false}
  }
 }
-changeFinish();
+const initialFinish=new URLSearchParams(window.location.search).get('finish')||root.dataset.initialFinish;
+changeFinish(initialFinish==='1981'?'brick':'photo');
 const requestedView=window.location.hash.slice(1)||root.dataset.start;
 go(places.find(p=>p.id===requestedView)||places[0]);
 try{initialise();requestAnimationFrame(tick)}catch(error){console.error(error);$('loading').textContent='3D requires WebGL. You can still explore the floor directory.'}
