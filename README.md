@@ -3,7 +3,7 @@ Intended as a faithful recreation / simulation of the 1980s Sherman Oaks Galleri
 
 ## Explore the model
 
-A first-person Three.js reconstruction of the original three-level mall. The first release uses the early-1980s directory and the atrium's white metal railings. The north staircase turns around a central column. Four short flights connect the three concourses, with rounded lookouts between floors and bridges at Levels 2 and 3. Open `#north-stairs` for the ground-floor approach. Time-Out in suite 337 has a walk-in arcade interior.
+A first-person Three.js reconstruction of the original three-level mall. The floor plan follows the early-1980s directory. The default view faces the elevator court in its later white-tile finish. In the visitor guide (**?**), choose **1981 · Brick and white rails** to compare the original finish from the same spot. You can also open `?finish=1981#elevator-court` directly. The north staircase turns around a central column. Four short flights connect the three concourses, with rounded lookouts between floors and bridges at Levels 2 and 3. Open `#north-stairs` for the ground-floor approach. Time-Out in suite 337 has a walk-in arcade interior.
 
 Serve the app from the repository root:
 
@@ -11,7 +11,7 @@ Serve the app from the repository root:
 python -m http.server 8000 --directory dist
 ```
 
-Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes eight indoor and five outdoor starting points. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
+Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes nine indoor and five outdoor starting points. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
 
 ### Walk outside
 
@@ -39,7 +39,11 @@ The app and the exported preview use the same geometry and navigation code. Thre
 
 The outdoor model reconstructs the arrangement of these landmarks. Exact setbacks, doorway positions, building dimensions, landscaping, vehicle placement and surrounding background buildings are schematic.
 
-Landmark suites include Time-Out (337) and Pacific Four Theatres (350). Facade subdivisions, elevations, the shape of the vault, stairs and most storefront finishes are approximate. The 1981 atrium photograph and alternate views in the reconstruction notes guide the central column, short entry flight, stacked lookouts and crossbridges. Hidden flight angles and dimensions are estimates. The arcade cabinets are original period-inspired props. The walkthrough covers the three retail floors, the raised promenade and the boulevard intersection. Visitors can walk the stairs and escalators or call the glass elevator and ride it to any floor. Recessed shop windows flank open doorways. Time-Out has nine cabinets with original animated attract screens, a token changer and patterned carpet. Visit it directly with `#arcade-floor`.
+Landmark suites include Time-Out (337) and Pacific Four Theatres (350). Facade subdivisions, elevations, the shape of the vault, stairs and most storefront finishes are approximate. The 1981 atrium photograph and alternate views in the reconstruction notes guide the central column, short entry flight, stacked lookouts and crossbridges. Hidden flight angles and dimensions are estimates. The nine cabinet titles date to 1980 and 1981. Their marquees and animated screen illustrations were drawn for the reconstruction. The walkthrough covers the three retail floors, the raised promenade and the boulevard intersection. Visitors can walk the stairs and escalators or call the glass elevator and ride it to any floor. Recessed shop windows flank open doorways. Time-Out features Pac-Man, Donkey Kong, Galaga, Defender, Space Invaders Deluxe, Frogger, Centipede, Tempest, and Missile Command. The lineup is a period selection. Jared’s notes identify Pac-Man, Defender, and the Space Invaders series in photographs. The photographs do not establish the exact model or placement of every cabinet. Visit it directly with `#arcade-floor`.
+
+The later elevator-court photograph guides the polished ivory floor, charcoal and burgundy inlays, graphite lift tower, silver escalator sides, dark-framed glass and balcony planters. The layout and arcade selection stay anchored to the early directory in both finishes.
+
+Game references include the [Museum of the Moving Image arcade collection](https://movingimage.org/archived-events/arcade-classics-video-games-from-the-collection/), [Midway’s 1980 Space Invaders Deluxe flyer](https://flyers.arcade-museum.com/videogames/show/982), and [Atari’s Missile Command history](https://atari.com/pages/missilecommand).
 
 ## Working on the model
 

@@ -83,3 +83,6 @@ html,body{margin:0;height:100%}
 #galleria-window #lift-controls button{padding:8px;background:#183d34;color:#fff8e9;border-radius:3px}
 #galleria-window #lift-controls button:disabled{background:#e0dfcf;color:#52645a;cursor:default}
 @media(max-width:500px){#galleria-window #lift-controls{top:8px;left:8px;align-items:flex-start;flex-direction:column}}
+
+#galleria-window .finish-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;font-weight:600}
+#galleria-window .finish-choice select{max-width:70%;padding:8px;border:1px solid #89988a;border-radius:3px;background:#fcf8ec;color:#183d34;font:inherit;font-size:14px}

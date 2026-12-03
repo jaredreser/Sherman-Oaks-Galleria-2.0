@@ -5,7 +5,15 @@ import {world,grid,RISE,outer,holes,blocks,inside,places,heightAt,landings,halfL
 const root=document.getElementById('galleria-window');
 const $=id=>root.querySelector('#'+id);
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
-let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,sun,lastLightMode,model,lastArcadeFrame=-1,ready=false,first=true;
+let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,sun,hemisphere,bounce,lastLightMode,model,lastArcadeFrame=-1,ready=false,first=true;
+const finishChoice=$('finish-choice');
+if(new URLSearchParams(window.location.search).get('finish')==='1981')finishChoice.value='brick';
+function changeFinish(){
+ const photo=finishChoice.value==='photo';$('finish-era').textContent=photo?'1990s':'1981';
+ if(model){model.setFinish(photo);renderer.shadowMap.needsUpdate=true}
+ lastLightMode=undefined;dirty=true;
+}
+finishChoice.onchange=changeFinish;
 let liftY=0,liftTarget=0,eyeY=0;
 const liftMoving=()=>liftY!==liftTarget;
 const level=()=>Math.max(0,Math.min(2,Math.round(y/RISE)));
@@ -144,11 +152,11 @@ function initialise(){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  scene=new T.Scene();scene.background=new T.Color(0x97bfe0);scene.fog=new T.FogExp2(0xe1d9c4,.0053);
  camera=new T.PerspectiveCamera(69,1,.065,2250);camera.rotation.order='YXZ';
- scene.add(new T.HemisphereLight(0xf0f5ff,0xcdae9b,1.8));
+ hemisphere=new T.HemisphereLight(0xf0f5ff,0xcdae9b,1.8);scene.add(hemisphere);
  sun=new T.DirectionalLight(0xffeed3,3.05);sun.position.set(-12,45,-15);sun.target.position.set(0,0,-2);
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-37,right:37,top:39,bottom:-39,near:1,far:110});
  sun.shadow.normalBias=.026;sun.shadow.bias=-.00013;scene.add(sun,sun.target);
- const bounce=new T.DirectionalLight(0xffd8b2,.55);bounce.position.set(14,7,25);scene.add(bounce);
+ bounce=new T.DirectionalLight(0xffd8b2,.55);bounce.position.set(14,7,25);scene.add(bounce);
  const sky=new T.ShaderMaterial({
   side:T.BackSide,depthWrite:false,
   vertexShader:`varying vec3 ray;void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -165,7 +173,7 @@ function initialise(){
    gl_FragColor=vec4(mix(sky,cloudColor,density*.94),1.);}`
  });
  scene.add(new T.Mesh(new T.SphereGeometry(1750,48,24),sky));
- model=buildMall(scene);ready=true;
+ model=buildMall(scene);changeFinish();ready=true;
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
   camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);dirty=true}
  new ResizeObserver(resize).observe(canvas);resize();
@@ -200,6 +208,9 @@ function tick(time){
  if(dirty){
   const outside=currentMap()===-1;
   if(outside!==lastLightMode){
+   const photo=!outside&&finishChoice.value==='photo';
+   hemisphere.groundColor.set(photo?0xbfc5ca:0xcdae9b);
+   sun.color.set(photo?0xfff8ec:0xffeed3);bounce.color.set(photo?0xeef2fa:0xffd8b2);
    lastLightMode=outside;const span=outside?138:38;
    const focus=outside?world([365,405]):[0,-2];sun.target.position.set(focus[0],0,focus[1]);
    sun.position.copy(sun.target.position).add(outside?new T.Vector3(-51,106,78):new T.Vector3(-12,45,-13));
@@ -211,6 +222,7 @@ function tick(time){
   updateLabels();dirty=false;if(first){$('loading').hidden=true;first=false}
  }
 }
+changeFinish();
 const requestedView=window.location.hash.slice(1)||root.dataset.start;
 go(places.find(p=>p.id===requestedView)||places[0]);
 try{initialise();requestAnimationFrame(tick)}catch(error){console.error(error);$('loading').textContent='3D requires WebGL. You can still explore the floor directory.'}
