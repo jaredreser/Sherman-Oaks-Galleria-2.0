@@ -1,0 +1,23 @@
+// Bundle the pinned, local ES modules into one offline HTML file, or an
+// embeddable fragment. Run with Node.js; no package installation is needed.
+import {readFile,writeFile} from 'node:fs/promises';
+const dist=new URL('../dist/',import.meta.url);
+const read=name=>readFile(new URL(name,dist),'utf8');
+const [html,css,three,plan,architecture,walk]=await Promise.all(['index.html','style.css','vendor/three.module.min.js','plan.mjs','architecture.mjs','walk.mjs'].map(read));
+const declaration=/export\s*\{([^}]+)\};?\s*$/;
+const exported=three.match(declaration);
+if(!exported)throw Error('Unexpected Three.js module export format');
+const members=exported[1].split(',').map(alias=>{
+ const [internal,external]=alias.trim().split(/\s+as\s+/);
+ return external?external+':'+internal:internal;
+});
+const lib=three.slice(0,exported.index)+'return {'+members.join(',')+'};';
+const local=source=>source.replace(/^import .*?;\s*$/gm,'').replace(/^export (?=const|function)/gm,'');
+const code='(()=>{const T=(()=>{'+lib+'})();\n'+local(plan)+'\n'+local(architecture)+'\n'+local(walk)+'\n})();';
+const fragment=process.argv.includes('--fragment');
+const body=html.match(/<main[\s\S]+?<\/main>/)[0];
+const style=fragment?css.replace('html,body{margin:0;height:100%}','')+'\n#galleria-window{height:clamp(420px,66vw,650px)}':css;
+const contents='<style>'+style+'</style>\n'+body+'\n<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>';
+const out=process.argv.slice(2).find(x=>x!=='--fragment');
+if(!out)throw Error('Supply an output HTML path');
+await writeFile(out,fragment?contents:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sherman Oaks Galleria</title></head><body>'+contents+'</body></html>');

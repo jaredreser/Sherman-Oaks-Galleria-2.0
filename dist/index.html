@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#193c35"><title>Sherman Oaks Galleria | Walkthrough</title><link rel="stylesheet" href="./style.css"></head><body>
+<main id="galleria-window">
+ <header class="mast">
+  <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><span class="locality">SHERMAN OAKS</span><h1>Galleria</h1></div></div>
+  <div class="edition"><span>1981</span><small>RECONSTRUCTION</small></div>
+  <nav aria-label="Explorer tools"><button id="directory" aria-label="Open floor directory"><span class="map-glyph" aria-hidden="true">▥</span><span>Directory</span></button><button class="round" id="help" aria-label="Controls and reconstruction notes">?</button></nav>
+ </header>
+ <section class="view" aria-label="Three-dimensional mall walkthrough">
+  <canvas id="walk" tabindex="0" aria-label="Interactive mall. Move with W A S D or arrow keys and drag to look."></canvas>
+  <div id="loading" role="status">Opening the atrium…</div>
+  <div class="compass" aria-hidden="true"><span id="needle">▲</span><b>N</b></div>
+  <div class="location"><div class="level-line"><b></b><span id="level">LEVEL 1</span></div><h2 id="location-name">Central atrium</h2></div>
+  <div class="touchpad" aria-label="Movement controls"><button data-move="forward" aria-label="Move forward">▲</button><button data-move="left" aria-label="Step left">◀</button><button data-move="back" aria-label="Move back">▼</button><button data-move="right" aria-label="Step right">▶</button></div>
+ </section>
+ <footer><div class="walk-status"><i></i> Walkthrough</div><div class="hint"><span class="desktop-hint"><kbd>W</kbd><span class="keyrow"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> <span>Move</span><b>·</b> Drag to look</span><span class="mobile-hint">Use the pad to walk · Drag to look</span></div><button class="footbutton" id="reset">Reset view</button></footer>
+ <dialog id="panel"><div class="panel-head"><div><p class="eyebrow" id="panel-kicker"></p><h2 id="panel-title">Floor directory</h2></div><button class="round" id="close" aria-label="Close panel">×</button></div>
+  <section id="directory-content"><div class="level-tabs" aria-label="Choose directory level"><button data-floor="0">Level 1</button><button data-floor="1">Level 2</button><button data-floor="2">Level 3</button></div><div class="map-layout"><canvas id="map" width="340" height="435" aria-label="Floor plan with viewpoint markers"></canvas><div class="place-list"><h3>Visit a location</h3><div id="places"></div></div></div></section>
+  <section id="help-content" hidden><h3>Walk the Galleria</h3><p>Use W, A, S, D to walk. Drag to look around. The up and down arrow keys also walk, and the left and right arrows turn. On touchscreens, use the directional pad.</p><p>Climb the switchback at the north end to reach all three floors. Select a location in the directory to go there directly.</p><h3>About this reconstruction</h3><p>The retail layout follows the early directory. The 1981 atrium photograph informs the white balcony rails, skylight, and brick paving. Dimensions, stair geometry, storefront finishes, and arcade interiors are estimates.</p><div class="source-links"><a href="https://dbase1.lapl.org/webpics/calindex/documents/08/518842.pdf" target="_blank" rel="noopener">Original directory</a><a href="https://www.observedimpulse.com/2025/05/lets-digitally-recreate-original.html" target="_blank" rel="noopener">Jared’s research notes</a></div></section>
+ </dialog>
+</main><script type="module" src="./walk.mjs"></script></body></html>
