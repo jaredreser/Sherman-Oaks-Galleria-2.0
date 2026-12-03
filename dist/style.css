@@ -74,3 +74,6 @@ html,body{margin:0;height:100%}
  #galleria-window footer{height:43px;font-size:12px;gap:6px;padding-inline:12px}#galleria-window .walk-status{display:none}
  #galleria-window dialog{padding:16px}#galleria-window .map-layout{grid-template-columns:1fr .93fr;gap:8px}#galleria-window #places button{font-size:13px}#galleria-window .place-index{display:none}
 }
+
+#galleria-window #street-switch{border-bottom:1px solid #89988a;padding:7px 2px;font-weight:600;font-size:14px}
+@media(max-width:620px){#galleria-window .edition{display:none}#galleria-window #street-switch{font-size:12px}#galleria-window .level-tabs{gap:0}#galleria-window .level-tabs button{padding:7px 10px}}

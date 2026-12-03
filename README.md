@@ -11,7 +11,13 @@ Serve the app from the repository root:
 python -m http.server 8000 --directory dist
 ```
 
-Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes six starting points. WebGL is required for the 3D view. The floor directory also works without WebGL.
+Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes six indoor and five outdoor starting points. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
+
+### Walk outside
+
+From the atrium, follow the ground-floor concourse south to Robinson’s. Walk under its sign and through the department store to the glass doors on Ventura Boulevard. Turn left along the sidewalk to reach the signalized intersection at Sepulveda. You can cross either boulevard on foot. From the mall side of Ventura, climb the exterior steps beside the corner office, follow the raised plaza north, then turn left at the opening into the second-floor concourse. The same route works in reverse.
+
+Across Ventura is the five-story Valley Center Freeway Building and its slatted parking garage. Union Bank Plaza stands across Sepulveda. The corner office, Galleria pylon and Imperial Bank tower are on the mall side. The outdoor map in the directory shows the sidewalks, building footprints, and viewpoints.
 
 For a standalone HTML file that opens directly from disk, use Node.js:
 
@@ -27,11 +33,19 @@ The app and the exported preview use the same geometry and navigation code. Thre
 - [Jared Reser’s illustrated reconstruction notes](https://www.observedimpulse.com/2025/05/lets-digitally-recreate-original.html). The north stairs, south glass elevator, white rails, store locations and early finishes draw on the annotated plans and archival research in this post.
 - [Earlier prototype and reference photographs](https://github.com/jaredreser/ShermanOaksGalleria1980s-recreation). The 1981 courtyard photograph informs the lookouts, white columns, brick pavers, benches, planting and skylight.
 
-Landmark suites include Time-Out (337) and Pacific Four Theatres (350). Facade subdivisions, elevations, the shape of the vault, stairs and most storefront finishes are approximate. The arcade cabinets are original period-inspired props. The current walkthrough covers the three retail floors. The glass lift and escalators are architectural features. Visitors can change floors on the north stairs or through the directory.
+- The February 1981 *LA Architect* documents the street entrance through Robinson’s, the raised public plaza, and the stepped office development. [Contemporary site plan and exterior photograph, page 6](https://www.usmodernist.org/AIALAX/AIALAX-1981-02.pdf#page=6)
+- SurveyLA identifies the Valley Center Freeway Building and its garage at 15300–15310 Ventura and describes their ribbon windows, recessed ground story and curved slatted garage corner. [District survey, page 181](https://planning.lacity.org/odocument/ed0eb1e3-a214-4523-aeba-8477de036266/SO-SC-TL-CP_Districts.pdf#page=181)
+- SurveyLA places the exposed-concrete Union Bank tower east of Sepulveda on the north side of Ventura. [High-rise office building survey](https://planning.lacity.gov/odocument/2d44c916-ff01-4080-9349-80f05b873590/High-RiseCorporateOfficeBuildings_1945-1975.pdf#page=40)
+
+The outdoor model reconstructs the arrangement of these landmarks. Exact setbacks, doorway positions, building dimensions, landscaping, vehicle placement and surrounding background buildings are schematic.
+
+Landmark suites include Time-Out (337) and Pacific Four Theatres (350). Facade subdivisions, elevations, the shape of the vault, stairs and most storefront finishes are approximate. The arcade cabinets are original period-inspired props. The walkthrough covers the three retail floors, the raised promenade and the boulevard intersection. The glass lift and escalators are architectural features. Visitors can change floors on the north stairs or through the directory.
 
 ## Working on the model
 
 - `dist/plan.mjs` contains individual floor outlines, atrium openings, frontage and suite assignments, the stair alignment, and navigation geometry. Coordinates increase east and south and share a common normalized tracing grid.
 - `dist/architecture.mjs` builds the Three.js scene and batches static meshes by material.
+- `dist/district-plan.mjs` shares the street network, pedestrian boundaries and landmarks between the 3D model and directory.
+- `dist/exterior.mjs` builds the façades, public plaza, intersection and neighborhood.
 - `dist/walk.mjs` handles movement, viewpoints and the interactive directory.
-- `node tools/check-route.mjs` checks the two stair climbs and descents, connectivity from the stairs to every viewpoint, the atrium void, and access to the arcade interior.
+- `node tools/check-route.mjs` checks the two stair climbs and descents, connectivity from the stairs to every viewpoint, the atrium void, access to the arcade interior, both boulevard crossings, the street-level doors and the exterior stairs in both directions.

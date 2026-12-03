@@ -3,7 +3,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const dist=new URL('../dist/',import.meta.url);
 const read=name=>readFile(new URL(name,dist),'utf8');
-const [html,css,three,plan,architecture,walk]=await Promise.all(['index.html','style.css','vendor/three.module.min.js','plan.mjs','architecture.mjs','walk.mjs'].map(read));
+const [html,css,three,district,plan,exterior,architecture,walk]=await Promise.all(['index.html','style.css','vendor/three.module.min.js','district-plan.mjs','plan.mjs','exterior.mjs','architecture.mjs','walk.mjs'].map(read));
 const declaration=/export\s*\{([^}]+)\};?\s*$/;
 const exported=three.match(declaration);
 if(!exported)throw Error('Unexpected Three.js module export format');
@@ -13,9 +13,10 @@ const members=exported[1].split(',').map(alias=>{
 });
 const lib=three.slice(0,exported.index)+'return {'+members.join(',')+'};';
 const local=source=>source.replace(/^import .*?;\s*$/gm,'').replace(/^export (?=const|function)/gm,'');
-const code='(()=>{const T=(()=>{'+lib+'})();\n'+local(plan)+'\n'+local(architecture)+'\n'+local(walk)+'\n})();';
+const code='(()=>{const T=(()=>{'+lib+'})();\n'+local(district)+'\n'+local(plan)+'\n'+local(exterior)+'\n'+local(architecture)+'\n'+local(walk)+'\n})();';
 const fragment=process.argv.includes('--fragment');
-const body=html.match(/<main[\s\S]+?<\/main>/)[0];
+const markup=html.match(/<main[\s\S]+?<\/main>/)[0];
+const body=fragment?markup.replace('id="galleria-window"','id="galleria-window" data-start="ventura-view"'):markup;
 const style=fragment?css.replace('html,body{margin:0;height:100%}','')+'\n#galleria-window{height:clamp(420px,66vw,650px)}':css;
 const contents='<style>'+style+'</style>\n'+body+'\n<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>';
 const out=process.argv.slice(2).find(x=>x!=='--fragment');

@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
-import {world,grid,SCALE,RISE,outer,holes,blocks,inside,stairPoint,stairs,bridge,liftCenter,suiteName,arcade} from './plan.mjs';
+import {buildExterior} from './exterior.mjs';
+import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,stairs,bridge,liftCenter,suiteName,arcade} from './plan.mjs';
 
 export function buildMall(scene) {
  const batches=new Map(),materials={},temps=[], up=new T.Vector3(0,1,0);
@@ -159,7 +160,7 @@ export function buildMall(scene) {
  for(let f=0;f<3;f++){
   const y=f*RISE,cut=f?[holes[f]]:[];
   shape(outer[f],cut,y,f?carpet:tiles);
-  for(const [a,b] of edges(outer[f]))panel(a,b,y+RISE/2,RISE,.16,cream);
+  for(const [a,b] of mallWalls[f])panel(a,b,y+RISE/2,RISE,.16,cream);
   if(f){
    for(const [a,b] of edges(holes[f])){
     panel(a,b,y-.18,.4,.16,cream);
@@ -175,6 +176,13 @@ export function buildMall(scene) {
   }
   blocks[f].forEach(b=>shopRow(b,f,y));
   for(const [name,z,side,xx] of [['MAY CO.',59,1,119],['ROBINSON’S',376,-1,200]]){
+   if(f===0 && name==='ROBINSON’S'){
+    panel([183,z],[217,z],4.08,1.52,.30,cream);
+    sign([214,z-.6],[186,z-.6],3.98,.75,'Robinson’s',3);
+    sign([209,z-.7],[191,z-.7],3.40,.32,'EXIT TO VENTURA BLVD',1);
+    for(const xx of [184,216])box([xx,z],1.67,.22,3.34,.22,trim);
+    continue;
+   }
    const a=[xx-side*12,z],b=[xx+side*12,z];panel(a,b,y+2.1,4.2,.3,palette[0]);sign(a,b,y+3.2,.73,name,3);
    for(let i=-2;i<=2;i++)box([xx+i*4,z+side*.7],y+1,.07,2,.08,brass);
   }
@@ -276,6 +284,7 @@ export function buildMall(scene) {
  }
  for(let i=0;i<4;i++)cabinet([266,217+i*5.8],-Math.PI/2,i);
  for(let i=0;i<5;i++)cabinet([240+i*5.5,237],Math.PI,i+4);
+ buildExterior({material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles});
  atlasTex.needsUpdate=true;
  for(const [m,b] of batches){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));

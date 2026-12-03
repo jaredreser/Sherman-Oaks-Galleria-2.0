@@ -1,0 +1,64 @@
+// Shared plan-grid measurements for the street scene and pedestrian collision.
+// The block arrangement comes from the 1981 site plan. Distances are estimated.
+export const boulevard = {ventura:[529,609], sepulveda:[463,539]};
+export const districtBounds = [-132,-165,805,795];
+export const anchorBounds = [55,425,301,501];
+export const plazaBounds = [305,176,340,462];
+export const plazaLink = [272,196,309,212];
+export const plazaStairs = [309,462,334,501];
+export const districtBuildings = [
+ {id:'corner',label:'Corner offices',bounds:[341,320,447,495],floors:3},
+ {id:'middle',bounds:[341,215,448,316],floors:4},
+ {id:'north-office',bounds:[342,111,448,211],floors:5},
+ {id:'imperial',label:'Imperial Bank',bounds:[324,3,445,98],floors:16},
+ {id:'valley',label:'Valley Center',bounds:[296,639,448,722],floors:5},
+ {id:'garage',label:'Parking',bounds:[125,640,284,726],floors:4},
+ {id:'union',label:'Union Bank Plaza',bounds:[583,373,698,468],floors:13},
+ {id:'may',bounds:[-17,-49,215,57],floors:3},
+ {id:'north-garage',bounds:[-49,-149,238,-55],floors:5}
+];
+export const streetCars = [
+ {p:[255,544],angle:0,tint:0},{p:[82,545],angle:0,tint:1},{p:[348,594],angle:Math.PI,tint:2},
+ {p:[566,548],angle:0,tint:3},{p:[516,387],angle:Math.PI/2,tint:1},{p:[479,281],angle:-Math.PI/2,tint:2},
+ {p:[518,656],angle:Math.PI/2,tint:0},{p:[63,595],angle:Math.PI,tint:3}
+];
+export const streetTrees = [
+ [82,516],[124,516],[264,516],[295,516],[357,516],[407,516],
+ [451,458],[451,397],[451,335],[451,272],[451,218],[451,159],
+ [94,620],[180,621],[267,620],[326,621],[402,621],[553,441],[554,366],
+ [559,268],[559,169],[615,618],[681,618]
+];
+export const streetPlaces = [
+ {id:'ventura-view',name:'Across Ventura Boulevard',level:0,p:[344,625],target:[300,480],pitch:.16,outdoor:true},
+ {id:'intersection',name:'Ventura & Sepulveda',level:0,p:[568,631],target:[427,470],pitch:.20,outdoor:true},
+ {id:'valley-center',name:'Valley Center Freeway Building',level:0,p:[373,513],target:[369,662],pitch:.19,outdoor:true},
+ {id:'promenade',name:'Raised promenade',level:1,p:[319,432],target:[321,263],pitch:.045,outdoor:true},
+ {id:'doors',name:'Robinson’s street entrance',level:0,p:[200,511],target:[200,458],pitch:.13,outdoor:true}
+];
+export const inRect=(x,z,[x0,z0,x1,z1])=>x>=x0&&x<=x1&&z>=z0&&z<=z1;
+export const rectOutline=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
+export function nearSegment(x,z,[a,b],r=1.0) {
+ const dx=b[0]-a[0],dz=b[1]-a[1],d=dx*dx+dz*dz;
+ const t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/d));
+ return (x-a[0]-dx*t)**2+(z-a[1]-dz*t)**2<r*r;
+}
+export const anchorWalls=[
+ [[55,425],[187,425]],[[213,425],[301,425]],[[55,425],[55,501]],[[301,425],[301,501]],
+ [[55,501],[193,501]],[[207,501],[301,501]]
+];
+export function districtHeight(x,z,previous,rise){
+ if(!inRect(x,z,districtBounds))return null;
+ if(inRect(x,z,plazaStairs)){
+  const h=(501-z)/(501-462)*rise;return Math.abs(h-previous)<.34?h:null;
+ }
+ if(inRect(x,z,plazaBounds)||inRect(x,z,plazaLink))return Math.abs(previous-rise)<.34?rise:null;
+ if(Math.abs(previous)>.34 || anchorWalls.some(edge=>nearSegment(x,z,edge)))return null;
+ if(districtBuildings.some(b=>inRect(x,z,b.bounds)))return null;
+ if(streetCars.some(({p,angle})=>{
+  const a=x-p[0],b=z-p[1],c=Math.cos(angle),s=Math.sin(angle);
+  return Math.abs(c*a-s*b)<8.4 && Math.abs(s*a+c*b)<3.2;
+ }))return null;
+ if(streetTrees.some(p=>(p[0]-x)**2+(p[1]-z)**2<1.6**2))return null;
+ const onRoad=(z>boulevard.ventura[0]&&z<boulevard.ventura[1])||(x>boulevard.sepulveda[0]&&x<boulevard.sepulveda[1]);
+ return onRoad?-.11:0;
+}

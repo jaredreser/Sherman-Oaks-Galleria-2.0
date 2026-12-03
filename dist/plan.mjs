@@ -1,3 +1,4 @@
+import {districtHeight,nearSegment,streetPlaces} from './district-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
 // The retail directory is diagrammatic. Metres and elevations are estimates.
 export const SCALE = 0.31;
@@ -9,6 +10,13 @@ export const outer = [
  [[0,57],[214,57],[240,83],[240,153],[251,167],[251,188],[272,193],[284,218],[284,429],[132,429],[132,407],[101,407]],
  [[0,57],[214,57],[239,82],[239,148],[282,192],[282,427],[109,427],[109,399],[98,399]]
 ];
+// Both the visible perimeter and collision use these exact door openings.
+export const mallWalls=outer.map((loop,f)=>loop.flatMap((a,i)=>{
+ const b=loop[(i+1)%loop.length];
+ if(f===0 && i===7)return [[a,[213,425]],[[187,425],b]];
+ if(f===1 && i===6)return [[a,[274.4,198]],[[280.16,210],b]];
+ return [[a,b]];
+}));
 export const holes = [[],[[118,146],[135,164],[149,168],[158,177],[182,198],[187,204],[187,244],[176,255],[162,242],[148,233],[132,213],[132,180],[112,160],[112,153]],[[118,135],[126,148],[140,157],[152,172],[163,176],[177,194],[190,207],[193,236],[176,258],[134,218],[131,207],[131,175],[110,157],[110,145]]];
 const suites = {
  "350": "Pacific Four Theatres",
@@ -183,7 +191,10 @@ export function heightAt(x,z,previous) {
  const nearby=stepped.filter(y=>Math.abs(y-previous)<.33).sort((a,b)=>Math.abs(a-previous)-Math.abs(b-previous));
  if(nearby.length) return nearby[0];
  const f=Math.round(previous/RISE);
- if(f<0||f>2||Math.abs(f*RISE-previous)>.34||!inside(x,z,outer[f]))return null;
+ if(f<0||f>2)return null;
+ if(mallWalls[f].some(edge=>nearSegment(x,z,edge)))return null;
+ if(!inside(x,z,outer[f]))return districtHeight(x,z,previous,RISE);
+ if(Math.abs(f*RISE-previous)>.34)return null;
  if(inside(x,z,bridge))return f*RISE;
  if(f && inside(x,z,holes[f]))return null;
  if(blocks[f].some(b=>b!==arcade&&inside(x,z,b.poly)))return null;
@@ -197,5 +208,6 @@ export const places=[
  {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[215,205],target:[247,197],pitch:.105},
- {id:"theatre",name:"Pacific Four Theatres",level:2,p:[134,298],target:[127,303],pitch:.035}
+ {id:"theatre",name:"Pacific Four Theatres",level:2,p:[134,298],target:[127,303],pitch:.035},
+ ...streetPlaces
 ];
