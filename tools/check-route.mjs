@@ -1,3 +1,4 @@
+import {nearProtector,protectorCenter,protectorStop,protectorWall} from '../dist/protector-display.mjs';
 import {freewayDeck,freewayRamps,rampSection,camarillo,camarilloExit,westLine} from '../dist/freeway-plan.mjs';
 import {arcadePortal,canyonCabinet,pacificAuditorium} from '../dist/plan.mjs';
 import {lowerEscalatorPoint,lowerOpening,plazaCover,plazaHalfWidth} from '../dist/lower-plaza-plan.mjs';
@@ -94,6 +95,15 @@ function walkPath(points,startY,liftY=0,openTunnel=false){
  }
  return h;
 }
+// Enter suite 109 through its storefront and circle the robot on foot.
+const demoLoop=[[208,315.5],[220,315.5],[222,311],[230,311],[230,321],[222,321],[220,315.5],[208,315.5]];
+assert.equal(walkPath(demoLoop,0),0);
+assert.equal(heightAt(...protectorCenter,0),null);
+assert.equal(heightAt(protectorWall.x,protectorWall.z,0),null);
+assert(nearProtector(...protectorStop.p,0));
+assert(!nearProtector(...protectorStop.p,RISE));
+assert(!nearProtector(214,315.5,0));
+
 const atriumToCorner=[[155,232],[177,274],[201,310],[201,390],[200,430],[200,512],[441,512],[441,623],[323,623]];
 const promenadeLoop=[[323,623],[441,623],[441,513],[322,513],[322,501],[322,462],[319,432],[320,204],[229,204]];
 assert.equal(walkPath(atriumToCorner,0),0);

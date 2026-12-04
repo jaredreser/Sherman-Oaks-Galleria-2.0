@@ -32,6 +32,7 @@ html,body{margin:0;height:100%}
 #galleria-window #walk:active{cursor:grabbing}
 #galleria-window #walk:focus-visible{outline:2px solid #f1ab78;outline-offset:-3px}
 #galleria-window .location{position:absolute;bottom:clamp(20px,4vh,45px);left:clamp(18px,3.4vw,57px);color:#fffaf0;pointer-events:none;z-index:1;text-shadow:0 2px 5px #26363180}
+#galleria-window #bot-message{display:table;background:#21352f;color:#fff4d8;padding:.4em .7em;margin-top:.45em;font:600 15px/1.25 monospace;text-shadow:none}
 #galleria-window .level-line{display:flex;align-items:center;gap:9px;font:bold 11px/1.5 Arial;letter-spacing:.18em;margin-bottom:5px}
 #galleria-window .level-line b{width:26px;height:3px;background:#f7b081}
 #galleria-window .location h2{font:italic 500 clamp(35px,4.5vw,68px)/1 Georgia,serif;letter-spacing:-.045em}

@@ -1,4 +1,5 @@
 import {buildRoofWalk,ribStations,roofAt,roofPlan} from './roof-walk.mjs';
+import {buildSecurityShowroom} from './security-showroom.mjs';
 import {buildHistoryWall} from './history-wall.mjs';
 import {buildWindowBooth,isBoothWindow} from './window-booth.mjs';
 import {buildAuditorium} from './auditorium.mjs';
@@ -143,6 +144,7 @@ export function buildMall(scene) {
  const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering});
  const windowMerchandise=createWindowMerchandise({scene,at,wood,black,cream,brass,trim,goods});
  displays.electronics();
+ const setBotScan=buildSecurityShowroom({add,at,material,panel,box,pot,trim,black,wood,glow,reflections});
  const drawFoodCounter=createFoodCounterDetails({add,at,material,trim});
  let setCinemaProgram,showProjection;
  function mountedLettering(start,end,y,height,id,name,faceType){
@@ -833,7 +835,7 @@ export function buildMall(scene) {
  setFinish(true);
  [boxG,cylG,roundG,...temps].forEach(g=>g.dispose());
  return {
-  windowBooth,
+  setBotScan,windowBooth,
   bankCanyonSeat,
   setFreewayVisible(visible){freewayGroup.visible=visible},
   setFinish,setCinemaProgram,showProjection,redrawStorefrontSigns:storefrontSigns.redraw,

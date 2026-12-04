@@ -1,3 +1,4 @@
+import {protectorStop,protectorBlocks} from './protector-display.mjs';
 import {roofWalkHeight,roofAccess,roofSkylight} from './roof-walk.mjs';
 import {boothView,boothFurniture} from './window-booth.mjs';
 import {makeAuditoriumPlan} from './auditorium.mjs';
@@ -416,6 +417,7 @@ export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
  if(Math.abs(f*RISE-previous)>.34)return null;
  if(lookouts.some(p=>Math.hypot(x-p[0],z-p[1])<1.12))return null;
  if(f===1&&boothFurniture(x,z))return null;
+ if(f===0 && protectorBlocks(x,z))return null;
  if(f===0 && courtBenches.some(b=>atBench(x,z,b)))return null;
  if(f===2&&pacificAuditorium.blocked(x,z))return null;
  if(retailRooms.some(r=>r.level===f && inRect(x,z,r.bounds) && r.racks.some(s=>s.blocks(x,z))))return null;
@@ -435,7 +437,7 @@ export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
 }
 export const places=[
  {id:"atrium",name:"Central atrium",level:0,p:[155,232],target:[124,146],pitch:.21},
- roofAccess,roofSkylight,
+ roofAccess,roofSkylight,protectorStop,
  {id:"photo-north-stairs",name:"North stairs · 1981 photograph",level:0,p:[162,228],target:[154.4673,198.9611],pitch:.0659211,fov:109.64,lensShift:.56},
  {id:"photo-elevator-court",name:"Elevator court · renovation photograph",level:0,p:[157.5,199],target:[164.4341,228.1876],pitch:.14522885,fov:83.362},
  {id:"north-stairs",name:"North stairs",level:0,p:stairPoint(-50,1.5),target:northPier,pitch:.24},

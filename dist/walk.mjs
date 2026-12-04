@@ -1,3 +1,4 @@
+import {protectorStop,nearProtector} from './protector-display.mjs';
 import {roofPlan,roofAccess,roofSkylight,roofServiceLanding,isOnMallRoof,atRoofKeepsake} from './roof-walk.mjs';
 import {drawRoofTape} from './roof-keepsake.mjs';
 import {boothSeat,atWindowBooth} from './window-booth.mjs';
@@ -274,7 +275,8 @@ function nearestPlace(f,x,z,radius=Infinity){
 const electronicsShop={id:'electronics',view:{name:'Inside Robinson’s electronics'}};
 const showTradeCounter=wireTradeCounter($);
 const keepsakeStop={id:'roof-keepsake'};
-const visitActions={'roof-keepsake':'Inspect the mixtape · E','canyon-flight':'Play Thunder Blade · E',theatre:'Box office · showtimes','galleria-history':'Read the history · E'};
+let botGreeted=false,scanStart=null;
+const visitActions={'chopping-mall-bot':'Greet the bot · E','roof-keepsake':'Inspect the mixtape · E','canyon-flight':'Play Thunder Blade · E',theatre:'Box office · showtimes','galleria-history':'Read the history · E'};
 const visitStops=places.filter(p=>archiveViews[p.id]||p.id==='theatre'||p.id==='canyon-flight'||p.id==='galleria-history');
 let currentShop=null;
 let browsing=null;
@@ -333,6 +335,10 @@ function updateLabels(){
   }
  }
  if(onRoof&&atRoofKeepsake(gx,gz,y)){nearVisit=keepsakeStop;name=roofServiceLanding.name}
+ const atBot=nearProtector(gx,gz,y);
+ if(atBot){nearVisit=protectorStop;name=protectorStop.name}
+ else botGreeted=false;
+ $('bot-message').hidden=!botGreeted;
  const visitButton=$('visit-action');visitButton.hidden=!nearVisit;
  if(nearVisit)visitButton.textContent=visitActions[nearVisit.id]||'Compare photograph';
  $('level').textContent=onRoof?'MALL ROOF':outside?'STREET & PLAZA':f===-1?'LOWER PLAZA':'LEVEL '+(f+1);$('location-name').textContent=name;
@@ -460,6 +466,12 @@ $('flip-tape').onclick=()=>showTape(tapeSide==='A'?'B':'A');
 function openVisit(){
  if(!nearVisit)return;
  const p=nearVisit;
+ if(p===protectorStop){
+  botGreeted=true;
+  if(ready){scanStart=performance.now();model.setBotScan(0);dirty=true}
+  $('bot-message').hidden=false;
+  canvas.focus({preventScroll:true});return;
+ }
  if(p.id==='roof-keepsake'){openPanel('keepsake');return}
  if(p.id==='canyon-flight'){openPanel('canyon');return}
  if(p.id==='theatre'){openPanel('cinema');return}
@@ -656,6 +668,10 @@ function tick(time){
    const dx=ahead*Math.sin(yaw)+side*Math.cos(yaw),dz=-ahead*Math.cos(yaw)+side*Math.sin(yaw);
    const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.07));for(let i=0;i<n;i++)step(dx/n,dz/n);dirty=true;
   }
+ }
+ if(scanStart!==null){
+  const phase=Math.max(0,Math.min(1,(time-scanStart)/1100));
+  model.setBotScan(phase);dirty=true;if(phase===1)scanStart=null;
  }
  if(model.windowBooth.advance(dt))dirty=true;
  const [gx,gz]=grid([x,z]),frame=Math.floor(time/300);

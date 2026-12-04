@@ -22,7 +22,7 @@
   <div id="bike-controls" hidden><span id="bike-status"></span><button type="button" id="bike-action" aria-keyshortcuts="E">Ride red bike · E</button><button type="button" id="bike-park" hidden>Leave bike</button></div>
   <div id="car-controls" hidden><span id="car-status"></span><button type="button" id="car-action" aria-keyshortcuts="E">Drive coupe · E</button></div>
   <div class="compass" aria-hidden="true"><span id="needle">▲</span><b>N</b></div>
-  <div class="location"><div class="level-line"><b></b><span id="level">LEVEL 1</span></div><h2 id="location-name">Central atrium</h2><button id="browse-stock" hidden>Browse shelves</button><button id="visit-action" hidden></button><button type="button" id="roof-next" hidden></button><button id="booth-seat" aria-keyshortcuts="E" hidden>Sit at window · E</button><button id="pop-fries" aria-keyshortcuts="F" hidden>Pop the fries · F</button></div>
+  <div class="location"><div class="level-line"><b></b><span id="level">LEVEL 1</span></div><h2 id="location-name">Central atrium</h2><button id="browse-stock" hidden>Browse shelves</button><button id="visit-action" hidden></button><span id="bot-message" role="status" hidden>“Have a nice day!”</span><button type="button" id="roof-next" hidden></button><button id="booth-seat" aria-keyshortcuts="E" hidden>Sit at window · E</button><button id="pop-fries" aria-keyshortcuts="F" hidden>Pop the fries · F</button></div>
   <div class="touchpad" aria-label="Movement controls"><button data-move="forward" aria-label="Move forward">▲</button><button data-move="left" aria-label="Step left">◀</button><button data-move="back" aria-label="Move back">▼</button><button data-move="right" aria-label="Step right">▶</button><button data-move="brake" aria-label="Brake" hidden>Brake</button></div>
  </section>
  <footer><div class="walk-status"><i></i><span id="walk-pace" aria-live="polite">Walkthrough</span></div><div class="hint"><span id="drive-hint" hidden></span><span class="desktop-hint"><kbd>W</kbd><span class="keyrow"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> <span>Move</span><b>·</b> Drag to look<b>·</b> Wheel to stride</span><span class="mobile-hint">Use the pad to walk · Drag to look</span></div><div class="foot-actions"><button class="footbutton" id="sound-switch" aria-pressed="false" title="Mall footsteps and Time-Out arcade sounds">Sound off</button><button class="footbutton" id="film-view" aria-keyshortcuts="H" title="Hide controls for recording. Press H, Esc, or tap to restore.">Hide controls</button><button class="footbutton" id="reset">Reset view</button></div></footer>
@@ -76,6 +76,7 @@
    <i id="photo-north-stairs-files" data-model="./photo-views/north-stairs-model.webp" data-archive="./photo-views/north-stairs.webp"></i>
    <i id="photo-elevator-court-files" data-model="./photo-views/elevator-court-model.webp" data-archive="./photo-views/elevator-court.webp"></i>
    <img id="projected-title" alt="" src="./photo-views/galleria-title.webp">
+   <i id="chopping-mall-bot-files" data-times="era" data-model="./photo-views/chopping-mall-bot.webp"></i>
    <i id="roof-skylight-files" data-times="era" data-model="./photo-views/roof-skylight.webp"></i>
    <i id="roof-service-landing-files" data-model="./photo-views/roof-service-landing.webp"></i>
    <i id="mall-roof-access-files" data-model="./photo-views/mall-roof-access.webp"></i>
