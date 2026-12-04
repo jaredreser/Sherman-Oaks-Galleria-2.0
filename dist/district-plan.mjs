@@ -1,9 +1,26 @@
 // Shared plan-grid measurements for the street scene and pedestrian collision.
 // The block arrangement comes from the 1981 site plan. Distances are estimated.
+import {mayBounds,northGarageBounds,northParkedCars,northParkingPlaces,northArrivalBlocked} from './north-parking.mjs';
 export const gridMetres=.31;
 export const boulevard = {ventura:[529,609], sepulveda:[463,539]};
 export const districtBounds = [-132,-165,805,795];
 export const anchorBounds = [55,425,301,501];
+// Width and depth of each sales island are in metres. The main route stays at x=200.
+export const robinsonsIslands = [
+ {p:[184,477],dept:'watches'}, {p:[216,477],dept:'perfume'},
+ {p:[184,455],dept:'jewelry'}, {p:[216,455],dept:'cologne'},
+ {p:[121,469],dept:'jewelry'}, {p:[263,469],dept:'cologne'}
+];
+function wallBay(p,yaw,type){
+ const dx=(yaw===0?3.70:.45)/gridMetres,dz=(yaw===0?.45:3.70)/gridMetres;
+ return {p,yaw,type,bounds:[p[0]-dx,p[1]-dz,p[0]+dx,p[1]+dz]};
+}
+export const robinsonsWallBays=[
+ ...[87,126,163,239,276].map((x,i)=>wallBay([x,425.57],0,i)),
+ ...[442,476].flatMap((z,i)=>[wallBay([55.57,z],Math.PI/2,i),wallBay([300.43,z],-Math.PI/2,i+1)])
+];
+export const robinsonsCaseSize=[4.0,1.05];
+export const robinsonsRackBounds=[172,504.3,183.2,509.5];
 export const plazaBounds = [305,176,340,462];
 export const plazaLink = [272,196,309,212];
 export const plazaStairs = [309,462,334,501];
@@ -30,10 +47,11 @@ export const districtBuildings = [
  {id:'valley',label:'Valley Center',bounds:[296,639,448,722],floors:5},
  {id:'garage',label:'Parking',bounds:[125,640,284,726],floors:4},
  {id:'union',label:'Union Bank Plaza',bounds:[583,373,698,468],floors:13},
- {id:'may',bounds:[-17,-49,215,57],floors:3},
- {id:'north-garage',bounds:[-49,-149,238,-55],floors:5}
+ {id:'may',bounds:mayBounds,floors:3},
+ {id:'north-garage',bounds:northGarageBounds,floors:5}
 ];
 export const streetCars = [
+ ...northParkedCars,
  {p:[255,544],angle:0,tint:0},{p:[82,545],angle:0,tint:1},{p:[348,594],angle:Math.PI,tint:2},
  {p:[566,548],angle:0,tint:3},{p:[516,387],angle:Math.PI/2,tint:1},{p:[479,281],angle:-Math.PI/2,tint:2},
  {p:[518,656],angle:Math.PI/2,tint:0},{p:[63,595],angle:Math.PI,tint:3}
@@ -45,6 +63,7 @@ export const streetTrees = [
  [559,268],[559,169],[615,618],[681,618]
 ];
 export const streetPlaces = [
+ ...northParkingPlaces,
  {id:'ventura-view',name:'Across Ventura Boulevard',level:0,p:[344,625],target:[300,480],pitch:.16,outdoor:true},
  {id:'robinsons-sign',name:'Robinson’s on Ventura',level:0,p:[241,616],target:[263,502],pitch:.31,outdoor:true},
  {id:'corner-sign',name:'Galleria corner sign',level:0,p:[452,527],target:[438,503],pitch:.46,outdoor:true},
@@ -52,6 +71,8 @@ export const streetPlaces = [
  {id:'valley-executive-tower',name:'Valley Executive Tower',directoryName:'Valley Executive Tower · southeast corner',level:0,p:[406,525],target:[673,676],pitch:.405,outdoor:true},
  {id:'valley-center',name:'Valley Center Freeway Building',level:0,p:[373,513],target:[369,662],pitch:.19,outdoor:true},
  {id:'promenade',name:'Raised promenade',level:1,p:[319,432],target:[321,263],pitch:.045,outdoor:true},
+ {id:'robinsons-bikes',name:'Bicycles at the Ventura entrance',level:0,p:[184,517],target:[177.5,507],pitch:-.26,outdoor:true},
+ {id:'robinsons-counters',name:'Robinson’s watch & fragrance counters',level:0,p:[204,485],target:[216,477],pitch:-.18},
  {id:'doors',name:'Robinson’s street entrance',level:0,p:[200,511],target:[200,458],pitch:.13,outdoor:true}
 ];
 export const inRect=(x,z,[x0,z0,x1,z1])=>x>=x0&&x<=x1&&z>=z0&&z<=z1;
@@ -80,7 +101,15 @@ export function districtHeight(x,z,previous,rise){
  }
  if(inRect(x,z,plazaBounds)||inRect(x,z,plazaLink))return Math.abs(previous-rise)<.34?rise:null;
  if(Math.abs(previous)>.34 || anchorWalls.some(edge=>nearSegment(x,z,edge)))return null;
- for(const {bounds,outline} of districtBuildings){
+ if(inRect(x,z,robinsonsRackBounds))return null;
+ if(inRect(x,z,anchorBounds)){
+  if(robinsonsIslands.some(({p})=>Math.abs(x-p[0])*gridMetres<robinsonsCaseSize[0]/2+.18 &&
+    Math.abs(z-p[1])*gridMetres<robinsonsCaseSize[1]/2+.18))return null;
+  if(robinsonsWallBays.some(b=>inRect(x,z,b.bounds)))return null;
+ }
+ if(northArrivalBlocked(x,z,nearSegment))return null;
+ for(const {id,bounds,outline} of districtBuildings){
+  if(id==='may'||id==='north-garage')continue;
   if(!inRect(x,z,bounds))continue;
   if(!outline||pointInOutline(x,z,outline))return null;
   if(outline.some((p,i)=>nearSegment(x,z,p,outline[(i+1)%outline.length],.5)))return null;

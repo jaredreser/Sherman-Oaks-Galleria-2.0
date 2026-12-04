@@ -5,9 +5,9 @@ const dist=new URL('../dist/',import.meta.url);
 const read=name=>readFile(new URL(name,dist),'utf8');
 const [html,css,three]=await Promise.all(['index.html','style.css','vendor/three.module.min.js'].map(read));
 const names=[
- 'district-plan.mjs','arcade-art.mjs','plan.mjs','valley-executive.mjs','exterior.mjs','atrium-finishes.mjs',
- 'time-out-room.mjs','shop-signs.mjs','pacific-theater.mjs','stock-comics.mjs','stock-games.mjs','stock-shoes.mjs','stock-toys.mjs',
- 'wheel-walk.mjs','visits.mjs','food-counter-details.mjs','stock-specialty.mjs','store-stock.mjs','store-windows.mjs','architecture.mjs','walk.mjs'
+ 'north-parking.mjs','district-plan.mjs','lower-plaza-plan.mjs','arcade-art.mjs','plan.mjs','valley-executive.mjs','robinsons-front.mjs','exterior.mjs','atrium-finishes.mjs','lower-plaza.mjs',
+ 'time-out-room.mjs','shop-signs.mjs','cinema-programs.mjs','pacific-theater.mjs','stock-comics.mjs','stock-games.mjs','stock-shoes.mjs','stock-toys.mjs',
+ 'wheel-walk.mjs','visits.mjs','food-counter-details.mjs','stock-specialty.mjs','store-stock.mjs','store-windows.mjs','architecture.mjs','mall-lighting.mjs','walk.mjs'
 ];
 const modules=await Promise.all(names.map(read));
 const declaration=/export\s*\{([^}]+)\};?\s*$/;
@@ -20,10 +20,20 @@ const members=exported[1].split(',').map(alias=>{
 const lib=three.slice(0,exported.index)+'return {'+members.join(',')+'};';
 const local=source=>source.replace(/^import .*?;\s*$/gm,'').replace(/^export (?=const|function)/gm,'');
 const script=process.argv.find(arg=>arg.startsWith('--script='));
+// Preserve each module's local scope. Only names that another module imports
+// need to cross the boundary in the single-file build.
+const imports=new Map();
+for(const source of modules){
+ for(const match of source.matchAll(/^import \{([^}]+)\} from '\.\/([^']+)';/gm)){
+  const names=imports.get(match[2])||new Set();
+  for(const name of match[1].split(','))names.add(name.trim());
+  imports.set(match[2],names);
+ }
+}
 const code=script?await readFile(script.slice(9),'utf8'):'(()=>{const T=(()=>{'+lib+'})();\n'+modules.map((source,i)=>{
- if(!names[i].startsWith('stock-')&&names[i]!=='food-counter-details.mjs')return local(source);
- const name=source.match(/^export (?:const|function) (\w+)/m)[1];
- return 'const '+name+'=(()=>{'+local(source)+';return '+name+'})();';
+ const namesUsed=[...(imports.get(names[i])||[])].join(',');
+ if(!namesUsed)return '(()=>{'+local(source)+'})();';
+ return 'const {'+namesUsed+'}=(()=>{'+local(source)+';return {'+namesUsed+'}})();';
 }).join('\n')+'\n})();';
 const fragment=process.argv.includes('--fragment');
 const markup=html.match(/<main[\s\S]+?<\/main>/)[0];

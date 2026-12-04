@@ -5,6 +5,8 @@ import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
 import {createFoodCounterDetails} from './food-counter-details.mjs';
 import {createFavoriteDisplays} from './store-windows.mjs';
 import {buildPacificTheater} from './pacific-theater.mjs';
+import {buildLowerPlaza} from './lower-plaza.mjs';
+import {lowerOpening} from './lower-plaza-plan.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
 import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
@@ -259,7 +261,7 @@ export function buildMall(scene) {
    variant(original,()=>shape(outer[f],cut,y,redCarpet));
    variant(renovated,()=>shape(outer[f],cut,y,carpet));
   }else{
-   shape(outer[0],[],0,tiles);
+   shape(outer[0],[lowerOpening],0,tiles);
    variant(original,()=>{
     // The inset brick court sits inside a pale border and carpeted shopping aisles.
     const ring=(sx,sz)=>holes[1].map(([x,z])=>[155+(x-155)*sx,205+(z-205)*sz]);
@@ -292,6 +294,7 @@ export function buildMall(scene) {
   });
   for(const room of retailRooms.filter(r=>r.level===f))displays.interior(room,y);
   for(const [name,z,side,xx] of [['MAY CO.',59,1,119],['ROBINSON’S',376,-1,200]]){
+   if(f===0 && name==='MAY CO.')continue; // The open north hall has its own entrance sign.
    if(f===0 && name==='ROBINSON’S'){
     panel([183,z],[217,z],4.08,1.52,.30,cream);
     sign([214,z-.6],[186,z-.6],3.98,.75,'Robinson’s',3);
@@ -618,6 +621,7 @@ export function buildMall(scene) {
  for(const z of [208,221,232]){panel([245,z],[256,z],arcadeBase+4.20,.075,.12,teal);}
  buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,trim,brass});
  buildExterior({material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles});
+ buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,railBetween,quad,cream,black,glow,trim});
  atlasTex.needsUpdate=true;
  const earlyGroup=new T.Group(),photoGroup=new T.Group();scene.add(earlyGroup,photoGroup);
  for(const p of [[202,248],[141,238]]){

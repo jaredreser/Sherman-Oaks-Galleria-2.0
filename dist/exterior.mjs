@@ -1,6 +1,9 @@
+import {lowerOpening} from './lower-plaza-plan.mjs';
 import * as T from './vendor/three.module.min.js';
+import {buildRobinsonsFront} from './robinsons-front.mjs';
 import {buildExecutiveTower} from './valley-executive.mjs';
 import {SCALE,RISE} from './plan.mjs';
+import {buildNorthArrival} from './north-parking.mjs';
 import {boulevard,anchorBounds,anchorWalls,plazaBounds,plazaLink,plazaStairs,districtBuildings,rectOutline,streetCars,streetTrees} from './district-plan.mjs';
 
 export function buildExterior({material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles}){
@@ -43,13 +46,16 @@ export function buildExterior({material,box,panel,beam,cylinder,shape,sign,add,a
   const angle=-Math.atan2(q.z-p.z,q.x-p.x);add(g,mat,p.add(q).multiplyScalar(.5),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),angle));g.dispose();
  }
  const terrain=[-1250,-1250,1350,1400];
- shape(rectOutline(terrain),[],-.19,green);
+ shape(rectOutline(terrain),[lowerOpening],-.19,green);
  const [vn,vs]=boulevard.ventura,[sw,se]=boulevard.sepulveda;
  shape(rectOutline([-1250,vn,1350,vs]),[],-.111,asphalt);
  shape(rectOutline([sw,-1250,se,vn]),[],-.111,asphalt);shape(rectOutline([sw,vs,se,1400]),[],-.111,asphalt);
  // Keep the four pedestrian corners separate so the intersection remains fully open.
  const urbanLots=[[-132,-165,sw,vn],[se,-165,850,vn],[-132,vs,sw,798],[se,vs,850,798]];
- urbanLots.forEach(b=>slab(b,-.006,.12,curb));
+ urbanLots.forEach((b,i)=>{
+  if(i===0)shape(rectOutline(b),[lowerOpening],-.006,curb);
+  else slab(b,-.006,.12,curb);
+ });
  // Expansion joints and concrete gutter on both boulevards.
  for(const z of [vn,vs])for(const [w,e] of [[-132,sw],[se,850]]){
   const dir=z===vn?-1:1;panel([w,z+dir*.45],[e,z+dir*.45],-.055,.11,.22,buff);
@@ -97,11 +103,7 @@ export function buildExterior({material,box,panel,beam,cylinder,shape,sign,add,a
  lettering([228,502.12],[297,502.12],14.24,2.83,'Robinson’s',{ink:'#332e2c',face:'italic bold 107px Georgia, serif',wordWidth:.76});
  sign([188,430],[212,430],3.05,.56,'VENTURA BOULEVARD',1);
  sign([211,495],[189,495],3.0,.54,'GALLERIA  •  ATRIUM',1);
- for(const xx of [111,150,246,272])for(const zz of [442,475]){
-  box([xx,zz],.46,2.9,.88,1.13,wood);box([xx,zz],.94,3.06,.12,1.24,buff);
-  for(let k=-1;k<2;k++)box([xx+k*2.4,zz],1.1,.42,.22,.35,white);
-  box([xx,zz],4.33,2.6,.06,.25,glow);
- }
+ buildRobinsonsFront({material,box,beam,cylinder,add,at,canvasMap,wood,trim,metal,iron,black,glow,cream,white,buff});
  // The raised plaza has an at-grade mall door on level two and stairs down to Ventura.
  for(const r of [plazaBounds,plazaLink])slab(r,RISE,RISE+.02,buff);
  for(let i=0;i<26;i++){
@@ -169,8 +171,11 @@ export function buildExterior({material,box,panel,beam,cylinder,shape,sign,add,a
    }
    continue;
   }
-  if(b.id==='garage'||b.id==='north-garage'){parking(b,b.id==='garage');continue}
-  if(b.id==='may'){slab(b.bounds,3*RISE,3*RISE,white);lettering([40,-49.5],[1,-49.5],9,1.7,'May Co.');continue}
+  if(b.id==='garage'){parking(b,true);continue}
+  if(b.id==='may'||b.id==='north-garage'){
+   buildNorthArrival(b.id,{slab,box,panel,cylinder,lettering,material,white,buff,curb,iron,asphalt,paint,gold,glow,bronze,smoked,wood,tiles,cream,metal,rise:RISE});
+   continue;
+  }
   office(b);
  }
  // The pylon outside the corner office is visible in contemporary imagery.

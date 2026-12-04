@@ -1,3 +1,5 @@
+import {mayDoor} from './north-parking.mjs';
+import {lowerPlazaHeight,lowerPlaces} from './lower-plaza-plan.mjs';
 import {cabinetGames} from './arcade-art.mjs';
 import {districtHeight,nearSegment,streetPlaces,inRect,pointInOutline,gridMetres} from './district-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
@@ -14,6 +16,7 @@ export const outer = [
 // Both the visible perimeter and collision use these exact door openings.
 export const mallWalls=outer.map((loop,f)=>loop.flatMap((a,i)=>{
  const b=loop[(i+1)%loop.length];
+ if(f===0 && i===0)return [[a,[mayDoor[0],57]],[[mayDoor[1],57],b]];
  if(f===0 && i===7)return [[a,[213,425]],[[187,425],b]];
  if(f===1 && i===6)return [[a,[274.4,198]],[[280.16,210],b]];
  return [[a,b]];
@@ -232,7 +235,7 @@ export const retailRooms=retailBays.map(([id,slug,half,left,right,ld,rd])=>{
  return {id,slug,level,front,pos,poly,racks,bounds,view};
 });
 export const courtBenches=[
- {p:[128,147],yaw:-.54},{p:[148,221],yaw:-.62},
+ {p:[128,147],yaw:-.54},{p:[147,224],yaw:-.62},
  {p:[155,247],yaw:-.53},{p:[191,253],yaw:.14}
 ];
 function atBench(x,z,{p,yaw}){
@@ -342,6 +345,8 @@ const onPad=(x,z,poly)=>inside(x,z,poly)||poly.some((a,i)=>nearSegment(x,z,[a,po
 export const isDeck=(x,z,f)=>landings[f].some(p=>onPad(x,z,p))||onPad(x,z,liftDock)||escalatorDocks.some(p=>onPad(x,z,p))||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
 
 export function heightAt(x,z,previous,liftY=0) {
+ const lower=lowerPlazaHeight(x,z,previous,RISE);
+ if(lower!==undefined)return lower;
  const [ax,az]=escalatorEnds[0],[bx,bz]=escalatorEnds[1],dx=bx-ax,dz=bz-az,d2=dx*dx+dz*dz;
  const u=((x-ax)*dx+(z-az)*dz)/d2,offset=Math.abs((x-ax)*dz-(z-az)*dx)/Math.sqrt(d2);
  if(u>=0&&u<=1&&offset<1.85){
@@ -400,7 +405,7 @@ export const places=[
  {id:"orange-julius",name:"Orange Julius counter",level:2,p:[226,231.3],target:[226,240],pitch:-.12},
  {id:"food-court-signs",name:"Food court storefronts",level:2,p:[172,144],target:[198,156],pitch:.14},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[243.6,192.4],target:[254,202],pitch:.14},
- {id:"theatre",name:suiteName(350),directoryName:"Pacific Four Theaters · beside Kay Jewelers",level:2,p:[137,223.8],target:[130.5,239],pitch:.17},
+ {id:"theatre",name:suiteName(350),directoryName:"Pacific Four Theaters · beside Kay Jewelers",level:2,p:[123,216.2],target:[123.5,235],pitch:.11},
  {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},
  {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[252,218],target:[266,221],pitch:-.02},
  {id:"arcade-favorites",name:"Time-Out multiplayer cabinets",level:2,p:[258,212],target:[247,218],pitch:-.045},
@@ -419,6 +424,7 @@ export const places=[
   ['sam-goody',375,2,[143,130],[143,115],.27],
   ['chipyard',352,2,[122,205],[109,204.5],.30]
  ].map(([id,suite,level,p,target,pitch])=>({id,name:suiteName(suite),level,p,target,pitch})),
+ ...lowerPlaces,
  ...retailRooms.map(r=>r.view),
  ...streetPlaces
 ];

@@ -1,3 +1,4 @@
+import {lowerEscalatorPoint} from '../dist/lower-plaza-plan.mjs';
 import assert from 'node:assert/strict';
 import {createWheelWalk} from '../dist/wheel-walk.mjs';
 import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,SCALE,retailRooms,courtBenches,places,suiteName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,escalatorEnds,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
@@ -24,11 +25,11 @@ for(const f of [1,2]){
  assert.equal(heightAt(...northPier,f*RISE),null);
 }
 function reach(a,b,f){
- const s=2,rows=220,cols=156,q=[],seen=new Uint8Array(cols*rows),id=(x,z)=>Math.round(z/s)*cols+Math.round(x/s);
+ const s=2,zMin=f===0?-56:0,rows=f===0?285:220,cols=156,q=[],seen=new Uint8Array(cols*rows),id=(x,z)=>Math.round((z-zMin)/s)*cols+Math.round(x/s);
  q.push(id(...a));seen[q[0]]=1;
- for(let k=0;k<q.length;k++){const at=q[k],x=at%cols*s,z=Math.floor(at/cols)*s;if(Math.hypot(x-b[0],z-b[1])<3)return true;
+ for(let k=0;k<q.length;k++){const at=q[k],x=at%cols*s,z=zMin+Math.floor(at/cols)*s;if(Math.hypot(x-b[0],z-b[1])<3)return true;
  for(const [xx,zz] of [[x+s,z],[x-s,z],[x,z+s],[x,z-s]]){
-  if(xx<0||xx>=cols*s||zz<0||zz>=rows*s)continue;const i=id(xx,zz);if(seen[i])continue;seen[i]=1;
+  if(xx<0||xx>=cols*s||zz<zMin||zz>=zMin+rows*s)continue;const i=id(xx,zz);if(seen[i])continue;seen[i]=1;
   const next=heightAt(xx,zz,f*RISE);if(next!==null&&Math.abs(next-f*RISE)<.08)q.push(i);
  }}return false;
 }
@@ -43,7 +44,7 @@ for(const flight of flights){
 }
 for(const p of places){
  assert.equal(heightAt(...p.p,p.level*RISE),p.level*RISE);
- if(!p.outdoor)assert(reach(floorStarts[p.level],p.p,p.level),p.id+' unreachable');
+ if(!p.outdoor)assert(reach(p.level<0?places.find(stop=>stop.id==='lower-plaza').p:floorStarts[p.level],p.p,p.level),p.id+' unreachable');
 }
 for(const [level,suite,name] of [
  [0,144,'Comic City'],[0,114,'Foot Locker'],[0,106,'KB Toys'],[0,133,"Miller's Outpost"],
@@ -201,3 +202,26 @@ assert.equal(walkPath([...towerApproach].reverse(),0),0);
 for(const p of [[665,643],[705,702],[690,752]])assert.equal(heightAt(...p,0),null,'Walked into tower or garage');
 for(const p of [[584,626],[605,629],[647,621]])assert.equal(heightAt(...p,0),0,'Blocked on tower sidewalk');
 console.log('Verified both tower crossings, the walkable facade recesses and the parking footprint.');
+
+// Follow the signed route from the rear garage through both May Co. doors.
+const rearWalk=[[211,-66],[213,-114],[205,-119],[95,-119],[116,-119],[116,-49],
+ [116,57],[121,86],[121,120],[116,130],[116,138],[123,154],[131,165],
+ [145,178],[151,190],[157.5,199]];
+assert.equal(walkPath(rearWalk,0),0);
+assert.equal(walkPath([...rearWalk].reverse(),0),0);
+for(const point of [[-44,-85],[105,-52],[23,-21],[-34,-137],[20,-49],[20,57]]){
+ assert.equal(heightAt(...point,0),null,'North parking obstacle '+point);
+}
+console.log('Verified the rear garage crossing and both May Co. entrances in each direction.');
+
+// Walk from the elevator doors to dinner and parking, then return on either lane.
+const lobby=[[165,232],[167,226],[172,224]];
+const downstairs=[[135,214],[137,223],[148,223],[139,233],[126,232],[139,233],[152,246],[152,264],[151,268]];
+for(const side of [-.64,.64]){
+ const axis=[lowerEscalatorPoint(-.09,side),lowerEscalatorPoint(0,side),lowerEscalatorPoint(1,side),lowerEscalatorPoint(1.08,side)];
+ const path=[...lobby,...axis,...downstairs];
+ assert.equal(walkPath(path,0),-RISE);assert.equal(walkPath([...path].reverse(),-RISE),0);
+ assert.equal(heightAt(...lowerEscalatorPoint(.55,side),0),null);
+ assert.equal(heightAt(...lowerEscalatorPoint(.55,0),-.55*RISE),null);
+}
+console.log('Verified both Lower Plaza lanes to the restaurant and parking and back to Level 1.');
