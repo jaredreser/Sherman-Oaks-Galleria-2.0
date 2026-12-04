@@ -1,3 +1,4 @@
+import {motorInnBounds,motorInnWing,motorInnFixture} from './motor-inn.mjs';
 import {SCALE,RISE,heightAt} from './plan.mjs';
 import {boulevard,districtBounds,inRect,streetCars} from './district-plan.mjs';
 import {camarillo,freewayVehicleHeight} from './freeway-plan.mjs';
@@ -45,6 +46,7 @@ function support(x,z,previous,blocked,offroad=false){
  const highway=freewayVehicleHeight(x,z,previous);
  if(highway!==undefined)return highway;
  if(!inRect(x,z,districtBounds))return null;
+ if(inRect(x,z,motorInnBounds)||inRect(x,z,motorInnWing)||motorInnFixture(x,z))return null;
  if(parkedCarAt(x,z,previous))return null;
  if(inRect(x,z,northGarageBounds))return northGarageHeight(x,z,previous)??null;
  if(onParkingDrive(x,z)||inRect(x,z,lowerParking))return lowerPlazaHeight(x,z,previous,RISE)??null;

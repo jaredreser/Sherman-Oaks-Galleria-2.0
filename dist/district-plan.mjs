@@ -1,5 +1,6 @@
 // Shared plan-grid measurements for the street scene and pedestrian collision.
 // The block arrangement comes from the 1981 site plan. Distances are estimated.
+import {motorInnBounds,motorInnWing,motorInnFixture} from './motor-inn.mjs';
 import {freewayHeight} from './freeway-plan.mjs';
 import {mayBounds,northGarageBounds,northParkedCars,northParkingPlaces,northArrivalBlocked} from './north-parking.mjs';
 export const gridMetres=.31;
@@ -16,8 +17,10 @@ function wallBay(p,yaw,type){
  const dx=(yaw===0?3.70:.45)/gridMetres,dz=(yaw===0?.45:3.70)/gridMetres;
  return {p,yaw,type,bounds:[p[0]-dx,p[1]-dz,p[0]+dx,p[1]+dz]};
 }
+const electronicsCenter=[276,425.57];
+export const electronicsStop={id:'robinsons-electronics',name:'Robinson’s electronics',level:0,p:[276,441],target:electronicsCenter,pitch:.015};
 export const robinsonsWallBays=[
- ...[87,126,163,239,276].map((x,i)=>wallBay([x,425.57],0,i)),
+ ...[87,126,163,239,276].map((x,i)=>wallBay([x,425.57],0,x===electronicsCenter[0]?'electronics':i)),
  ...[442,476].flatMap((z,i)=>[wallBay([55.57,z],Math.PI/2,i),wallBay([300.43,z],-Math.PI/2,i+1)])
 ];
 export const robinsonsCaseSize=[4.0,1.05];
@@ -44,6 +47,8 @@ export const districtBuildings = [
  {id:'corner',label:'Corner offices',bounds:[341,320,447,495],floors:3},
  {id:'middle',bounds:[341,215,448,316],floors:4},
  {id:'north-office',bounds:[342,111,448,211],floors:5},
+ {id:'motor-inn-777',label:'777 Motor Inn',bounds:motorInnBounds,floors:2},
+ {id:'motor-inn-wing',bounds:motorInnWing,floors:2},
  {id:'imperial',label:'Imperial Bank',bounds:[324,3,445,98],floors:16},
  {id:'valley',label:'Valley Center',bounds:[296,639,448,722],floors:5},
  {id:'garage',label:'Parking',bounds:[125,640,284,726],floors:4},
@@ -53,6 +58,7 @@ export const districtBuildings = [
 ];
 export const streetCars = [
  ...northParkedCars,
+ {p:[390,-92.1],angle:Math.PI/2,tint:2},{p:[420,-92.1],angle:Math.PI/2,tint:0},
  {p:[255,544],angle:0,tint:0},{p:[82,545],angle:0,tint:1},{p:[348,594],angle:Math.PI,tint:2},
  {p:[566,548],angle:0,tint:3},{p:[516,387],angle:Math.PI/2,tint:1},{p:[479,281],angle:-Math.PI/2,tint:2},
  {p:[518,656],angle:Math.PI/2,tint:0},{p:[63,595],angle:Math.PI,tint:3}
@@ -64,9 +70,11 @@ export const streetTrees = [
  [559,268],[559,169],[615,618],[681,618]
 ];
 export const streetPlaces = [
+ {id:'bike-trip',name:'Red bike · Camarillo',directoryName:'Ride the red bike · 1981 Camarillo route',level:0,p:[-270,-156],target:[-264,-162.2],pitch:-.36,fov:72,outdoor:true},
  {id:'drive',name:'West drive · coupe pickup',directoryName:'Drive a coupe · west parking drive',level:0,p:[-72,305.1],target:[-64,299],pitch:-.32,fov:83,outdoor:true},
  {id:'north-coupe',name:'East apron · teal coupe',level:0,p:[280,-90.2],target:[274,-98],pitch:-.32,fov:82,outdoor:true},
  ...northParkingPlaces,
+ {id:'motor-inn-777',name:'777 Motor Inn',directoryName:'777 Motor Inn · Camarillo & Sepulveda',level:0,p:[456,-68],target:[420,-140],pitch:.089,fov:51,outdoor:true},
  {id:'camarillo-tunnel',name:'Camarillo pedestrian tunnel',level:0,p:[-89,-170],target:[-168,-168],pitch:.07,fov:66,outdoor:true},
  {id:'freeway-ramps',name:'Ventura Boulevard · I-405 ramps',level:0,p:[-49,515],target:[-111,477],pitch:.08,outdoor:true},
  {id:'west-parking-drive',name:'West drive · underground parking',level:0,p:[-71,288],target:[12,278],pitch:-.16,fov:64,outdoor:true},
@@ -78,6 +86,7 @@ export const streetPlaces = [
  {id:'valley-center',name:'Valley Center Freeway Building',level:0,p:[373,513],target:[369,662],pitch:.19,outdoor:true},
  {id:'promenade',name:'Raised promenade',level:1,p:[319,432],target:[321,263],pitch:.045,outdoor:true},
  {id:'robinsons-bikes',name:'Bicycles at the Ventura entrance',level:0,p:[184,517],target:[177.5,507],pitch:-.26,outdoor:true},
+ electronicsStop,
  {id:'robinsons-counters',name:'Robinson’s watch & fragrance counters',level:0,p:[204,485],target:[216,477],pitch:-.18},
  {id:'doors',name:'Robinson’s street entrance',level:0,p:[200,511],target:[200,458],pitch:.13,outdoor:true}
 ];
@@ -115,7 +124,7 @@ export function districtHeight(x,z,previous,rise,openTunnel=false){
     Math.abs(z-p[1])*gridMetres<robinsonsCaseSize[1]/2+.18))return null;
   if(robinsonsWallBays.some(b=>inRect(x,z,b.bounds)))return null;
  }
- if(northArrivalBlocked(x,z,nearSegment))return null;
+ if(motorInnFixture(x,z)||northArrivalBlocked(x,z,nearSegment))return null;
  for(const {id,bounds,outline} of districtBuildings){
   if(id==='may'||id==='north-garage')continue;
   if(!inRect(x,z,bounds))continue;

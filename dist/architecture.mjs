@@ -1,3 +1,4 @@
+import {buildWindowBooth,isBoothWindow} from './window-booth.mjs';
 import {buildAuditorium} from './auditorium.mjs';
 import {pacificAuditorium} from './plan.mjs';
 import * as T from './vendor/three.module.min.js';
@@ -9,6 +10,7 @@ import {createFavoriteDisplays} from './store-windows.mjs';
 import {buildPacificTheater} from './pacific-theater.mjs';
 import {buildLowerPlaza} from './lower-plaza.mjs';
 import {lowerOpening} from './lower-plaza-plan.mjs';
+import {buildCanyonCabinet} from './canyon-cabinet.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
 import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
@@ -134,6 +136,7 @@ export function buildMall(scene) {
  }
  const storefrontSigns=createShopSigns();
  const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder});
+ displays.electronics();
  const drawFoodCounter=createFoodCounterDetails({add,at,material,trim});
  let setCinemaProgram,showProjection;
  function mountedLettering(start,end,y,height,id,name,menu=false){
@@ -228,6 +231,8 @@ export function buildMall(scene) {
    const {point,open,w,windows}=shopFace(b,i);
    const a=point(0),c=point(1);
    const id=b.ids[i],name=suiteName(id),wall=palette[id%palette.length],isArc=b===arcade;
+   // Suite 251's east face is a window opening in the perimeter wall.
+   if(id===251&&b.front[i][0]===250&&b.front[i+1][0]===250)continue;
    if(b===cinema && i===cinemaEntrance){
     showProjection=buildAuditorium({room:pacificAuditorium,base,box,panel,at,add});
     setCinemaProgram=buildPacificTheater({point,w,base,windows,panel,box,cylinder,at,add,mountedLettering,trim,black,material});
@@ -247,7 +252,12 @@ export function buildMall(scene) {
     }
     panel(point(0,.14),point(1,.14),base+3.34,.055,.10,brass);
    }
-   if(!drawFoodCounter(id,point,w,base,windows))for(const [lo,hi] of windows){
+   if(id===251){
+    for(const [lo,hi] of windows){
+     panel(point(lo,-.13),point(hi,-.13),base+1.83,3.60,.035,shopGlass);
+     panel(point(lo,-.13),point(hi,-.13),base+.29,.54,.12,wood);
+    }
+   }else if(!drawFoodCounter(id,point,w,base,windows))for(const [lo,hi] of windows){
     const pt=(u,depth)=>point(lo+(hi-lo)*u,depth);
     panel(pt(0,-.82),pt(1,-.82),base+1.96,3.91,.14,wall);
     panel(pt(0,-.04),pt(1,-.04),base+.28,.45,.13,stairMat);
@@ -313,7 +323,7 @@ export function buildMall(scene) {
     shape(outsideEdge,[insideEdge],.006,paving);
    });
   }
-  for(const [a,b] of mallWalls[f])panel(a,b,y+RISE/2,RISE,.16,cream);
+  for(const [a,b] of mallWalls[f])if(f!==1||!isBoothWindow(a,b))panel(a,b,y+RISE/2,RISE,.16,cream);
   if(f){
    for(const [a,b] of edges(holes[f])){
     panel(a,b,y-.18,.4,.16,cream);
@@ -766,7 +776,9 @@ export function buildMall(scene) {
   box(off(0,.434),y+.395,.08,.04,.014,trim,yaw);
  }
  arcadeCabinets.forEach(cabinet);
+ const bankCanyonSeat=buildCanyonCabinet({scene,box,at,add,black,trim,material});
  for(const z of [208,221,232]){panel([245,z],[256,z],arcadeBase+4.20,.075,.12,teal);}
+ const windowBooth=buildWindowBooth({scene,add,base:RISE,box,panel,cylinder,shape,material,cream,trim,wood,black,glow,shopGlass,sign,at});
  buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,trim,brass});
  const freewayGroup=new T.Group(),openRoad=new T.Group(),closedRoad=new T.Group();
  freewayGroup.name='West freeway';freewayGroup.add(openRoad,closedRoad);scene.add(freewayGroup);
@@ -802,9 +814,11 @@ export function buildMall(scene) {
  setFinish(true);
  [boxG,cylG,roundG,...temps].forEach(g=>g.dispose());
  return {
+  windowBooth,
+  bankCanyonSeat,
   setFreewayVisible(visible){freewayGroup.visible=visible},
   setFinish,setCinemaProgram,showProjection,redrawStorefrontSigns:storefrontSigns.redraw,
-  refreshScreens(frame){screenTextures.forEach((tex,i)=>tex.offset.x=((frame+i)%4)/4)},
+  refreshScreens(frame){bankCanyonSeat(Math.sin(frame*.33)*.4);screenTextures.forEach((tex,i)=>tex.offset.x=((frame+i)%4)/4)},
   moveCabin(height){car.position.y=height;indicateFloor(height)}
  };
 }

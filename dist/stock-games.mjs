@@ -45,6 +45,12 @@ export const gameStock = (() => {
   };
  }
  const paint={
+  trilogy({oval,polygon,line}){
+   oval('#24212a',108,105,62,62);oval('#dfa44c',108,105,58,58);oval('#863929',108,105,52,52);
+   polygon('#201d25',[72,143],[82,113],[105,94],[124,90],[124,86],[111,83],[124,81],[107,76],[96,77],[105,65],[96,54],[113,61],[118,55],[123,66],[140,75],[150,89],[142,98],[128,99],[122,106],[135,110],[144,104],[140,119],[127,121],[112,111],[102,114],[93,126],[90,151]);
+   for(const [x,y] of [[83,115],[92,102],[106,91]])polygon('#201d25',[x,y],[x-9,y-15],[x+7,y-5]);
+   line('#eeaf53',2,[129,80],[135,82]);
+  },
   castle({oval,rect,polygon,line,stars}){stars('#e0c9bf');oval('#f1dfc3',125,77,49,49);
    for(const [x,y,a] of [[30,108,23],[61,94,16],[84,69,19],[105,108,23],[135,85,22],[166,120,17]]){
     rect('#292333',x,y,a,172-y);polygon('#332132',[x-4,y],[x+a/2,y-a],[x+a+4,y]);
@@ -141,5 +147,6 @@ export const gameStock = (() => {
  for(const [platform,name,year] of [[ps,'Sony PlayStation',1995],[sat,'Sega Saturn',1995],[nes,'Nintendo Entertainment System',1985],[gen,'Sega Genesis',1989]]){
   stock.push({name,detail:'US hardware · '+year,size:[.29,.10,.35],art:cover(platform,name,'',['#7b9296','#323e4b','#fff3c0'],paint.hardware),model:consoleModel(platform)});
  }
+ game(ps,'Mortal Kombat Trilogy',1996,'MORTAL KOMBAT','TRILOGY',['#6e211d','#181a25','#ffe09a'],'trilogy');
  return stock;
 })();

@@ -4,12 +4,16 @@ import {readFile,writeFile} from 'node:fs/promises';
 const dist=new URL('../dist/',import.meta.url);
 const read=name=>readFile(new URL(name,dist),'utf8');
 const [html,css,three]=await Promise.all(['index.html','style.css','vendor/three.module.min.js'].map(read));
-const names=[
- 'freeway-plan.mjs','north-parking.mjs','district-plan.mjs','lower-plaza-plan.mjs','arcade-art.mjs','auditorium.mjs','plan.mjs','valley-executive.mjs','robinsons-front.mjs','freeway.mjs','exterior.mjs','atrium-finishes.mjs','lower-plaza.mjs',
- 'time-out-room.mjs','shop-signs.mjs','cinema-programs.mjs','pacific-theater.mjs','stock-comics.mjs','stock-games.mjs','stock-shoes.mjs','stock-toys.mjs',
- 'wheel-walk.mjs','visits.mjs','food-counter-details.mjs','stock-specialty.mjs','store-stock.mjs','camera-window.mjs','store-windows.mjs','architecture.mjs','mall-lighting.mjs','driving.mjs','motorcars.mjs','walk.mjs'
-];
-const modules=await Promise.all(names.map(read));
+// Keep the offline export in dependency order as the walkthrough grows.
+const sources=new Map();
+async function collect(name){
+ if(sources.has(name))return;
+ const source=await read(name);
+ for(const [,dependency] of source.matchAll(/^import [^;]+? from ['"]\.\/([^'"]+\.mjs)['"];/gm))await collect(dependency);
+ sources.set(name,source);
+}
+await collect('walk.mjs');
+const names=[...sources.keys()],modules=[...sources.values()];
 const declaration=/export\s*\{([^}]+)\};?\s*$/;
 const exported=three.match(declaration);
 if(!exported)throw Error('Unexpected Three.js module export format');

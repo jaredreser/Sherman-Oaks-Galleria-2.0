@@ -1,3 +1,4 @@
+import {buildMotorInn} from './motor-inn.mjs';
 import {buildFreeway} from './freeway.mjs';
 import {lowerOpening,parkingDriveCut,parkingDrive} from './lower-plaza-plan.mjs';
 import * as T from './vendor/three.module.min.js';
@@ -65,7 +66,9 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
   for(let x=w+8;x<e;x+=10)if(runs.some(([lo,hi])=>x>lo&&x<hi))panel([x,z+dir],[x,z+dir*10],.001,.006,.021,joint);
  }
  for(const x of [sw,se])for(const [n,s] of [[-165,vn],[vs,798]]){
-  const dir=x===sw?-1:1;panel([x+dir*.45,n],[x+dir*.45,s],-.055,.11,.22,buff);
+  const dir=x===sw?-1:1;
+  const runs=x===sw&&n===-165?[[-158,-127],[-100,s]]:[[n,s]];
+  for(const [lo,hi] of runs)panel([x+dir*.45,lo],[x+dir*.45,hi],-.055,.11,.22,buff);
   for(let z=n+8;z<s;z+=10)panel([x+dir,z],[x+dir*10,z],.001,.006,.021,joint);
  }
  const stripe=(a,b,width,m)=>panel(a,b,-.102,.012,width,m);
@@ -186,6 +189,10 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
   }
  }
  for(const b of districtBuildings){
+  if(b.id==='motor-inn-wing')continue; // Drawn with the motor inn and its covered court entrance.
+  if(b.id==='motor-inn-777'){
+   buildMotorInn({canvasMap,material,slab,box,beam,panel,add,at,quad,iron,white,wood,curb,dark,paint});continue;
+  }
   if(b.id==='valley-executive'){
    buildExecutiveTower(b,{material,canvasMap,add,at,shape,panel,box,lettering,trim,dark});continue;
   }
@@ -245,7 +252,7 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
   const g=new T.CircleGeometry(1,24);g.rotateX(-Math.PI/2);add(g,mat,at(p,y),q,new T.Vector3(w,1,d));g.dispose();
  }
  // Globe clusters, trees and benches line the public second-story promenade.
- for(const z of [238,291,345,398,447]){
+ for(const z of [193,238,291,345,398,447]){
   const x=z%2?332:309,mid=[x,z];
   cylinder(mid,RISE+.32,.64,.64,clay,true);cylinder(mid,RISE+.65,.55,.06,green,true);
   cylinder(mid,RISE+1.6,.09,2.0,bark);
@@ -258,7 +265,7 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
   const bp=[x===332?309:336,z-7];
   box(bp,RISE+.42,.56,.13,1.7,wood);box(bp,RISE+.19,.27,.38,1.2,bronze);
  }
- for(const z of [256,311,366,421]){
+ for(const z of [195,256,311,366,421]){
   const p=[335,z];beam(p,RISE,p,RISE+2.85,.06,metal);
   for(const side of [-1,1]){const end=[335+side*1.1,z];beam(p,RISE+2.28,end,RISE+2.53,.042,metal);ellipsoid(end,RISE+2.75,[.21,.23,.21],glow);}
   ellipsoid(p,RISE+3.04,[.24,.27,.24],glow);

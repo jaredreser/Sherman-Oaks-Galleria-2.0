@@ -1,3 +1,4 @@
+import {boothView,boothFurniture} from './window-booth.mjs';
 import {makeAuditoriumPlan} from './auditorium.mjs';
 import {mayDoor,northGarageHeight} from './north-parking.mjs';
 import {lowerPlazaHeight,lowerPlaces} from './lower-plaza-plan.mjs';
@@ -261,6 +262,7 @@ export const arcadePortal={w:arcadeFront.w,point:(u,depth=0)=>arcadeFront.point(
 export const arcadeJambWidth=.60;
 const jambFraction=arcadeJambWidth/arcadePortal.w;
 const arcadeJambs=[[0,jambFraction],[1-jambFraction,1]].map(([a,b])=>[arcadePortal.point(a,.05),arcadePortal.point(b,.05)]);
+export const canyonCabinet=[255.8,205.8];
 export const arcadeChanger={p:[261,199],yaw:-1.94};
 export const arcadeCounterBounds=[237,219,238.6,228];
 export const shopWalls=blocks.map(floor=>floor.flatMap(b=>{
@@ -407,6 +409,7 @@ export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
  if(!inside(x,z,outer[f]))return districtHeight(x,z,previous,RISE,openTunnel);
  if(Math.abs(f*RISE-previous)>.34)return null;
  if(lookouts.some(p=>Math.hypot(x-p[0],z-p[1])<1.12))return null;
+ if(f===1&&boothFurniture(x,z))return null;
  if(f===0 && courtBenches.some(b=>atBench(x,z,b)))return null;
  if(f===2&&pacificAuditorium.blocked(x,z))return null;
  if(retailRooms.some(r=>r.level===f && inRect(x,z,r.bounds) && r.racks.some(s=>s.blocks(x,z))))return null;
@@ -415,6 +418,7 @@ export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
  if(shopWalls[f].some(edge=>nearSegment(x,z,edge,.55)))return null;
  if(f===2 && Math.hypot(x-boxOfficeCenter[0],z-boxOfficeCenter[1])*SCALE<cinemaBooth.radius+.08)return null;
  if(f===2 && (inRect(x,z,arcadeCounterBounds)||Math.hypot(x-arcadeChanger.p[0],z-arcadeChanger.p[1])<1.6||arcadeJambs.some(line=>nearSegment(x,z,line,.72))))return null;
+ if(f===2 && Math.abs(x-canyonCabinet[0])*SCALE<.74 && Math.abs(z-canyonCabinet[1])*SCALE<1.13)return null;
  if(f===2 && arcadeCabinets.some(({p,yaw,width})=>{
   const a=(x-p[0])*SCALE,b=(z-p[1])*SCALE;
   return Math.abs(a*Math.cos(yaw)-b*Math.sin(yaw))<width/2+.015 && Math.abs(a*Math.sin(yaw)+b*Math.cos(yaw))<.52;
@@ -427,6 +431,7 @@ export const places=[
  {id:"photo-north-stairs",name:"North stairs · 1981 photograph",level:0,p:[162,228],target:[154.4673,198.9611],pitch:.0659211,fov:109.64,lensShift:.56},
  {id:"photo-elevator-court",name:"Elevator court · renovation photograph",level:0,p:[157.5,199],target:[164.4341,228.1876],pitch:.14522885,fov:83.362},
  {id:"north-stairs",name:"North stairs",level:0,p:stairPoint(-50,1.5),target:northPier,pitch:.24},
+ boothView,
  {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
  {id:"perrys-pizza",name:"Perry’s Pizza counter",level:2,p:[197.1,179],target:[201,180],pitch:-.10},
@@ -437,6 +442,7 @@ export const places=[
  {id:"escalator-landing",name:"Escalator landing",level:1,p:[171,193.1],target:[182.7,229],pitch:-.38,fov:76},
  {id:"ritz-camera",name:"Ritz Camera · 35 mm film window",level:0,p:[130.6538,152.7397],target:[137.7961,150.8719],pitch:.085,fov:48},
  {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},
+ {id:"canyon-flight",name:"Time-Out · Canyon Relay",level:2,p:[262.6,212.3],target:[255.8,205.1],pitch:-.15,fov:68},
  {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[252,218],target:[266,221],pitch:-.02},
  {id:"arcade-favorites",name:"Time-Out multiplayer cabinets",level:2,p:[258,212],target:[247,218],pitch:-.045},
  {id:"arcade-fighters",name:"Time-Out fighting games",level:2,p:[241.5,211.4],target:[245.4,220],pitch:-.03},

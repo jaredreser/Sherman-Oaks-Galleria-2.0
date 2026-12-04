@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {SCALE} from './plan.mjs';
 import {createCameraWindow} from './camera-window.mjs';
+import {electronicsStop} from './district-plan.mjs';
 import {storeStock} from './store-stock.mjs';
 
 // Window merchandise, shelf fronts and close-up browsing share the same original artwork.
@@ -65,6 +66,36 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   }
   return true;
  }
+ function electronics(){
+  const item=storeStock.electronics.items[0],[cx,cz]=electronicsStop.target;
+  const pt=(x,z)=>[cx+x/SCALE,cz+z/SCALE];
+  const block=(x,y,z,w,h,d,col)=>box(pt(x,z),y,w,h,d,paint(col));
+  block(0,1.65,.08,7.0,3.22,.15,'#6c5245');
+  block(0,1.61,.18,6.82,2.76,.07,'#44454a');
+  block(0,2.93,.24,6.86,.40,.09,'#d9cbb2');
+  sign(pt(-1.64,.30),pt(1.64,.30),2.93,.245,'ROBINSON’S  /  ELECTRONICS',0);
+  for(const y of [.58,1.42])block(0,y,.22,6.8,.082,.41,'#e3d9c4');
+  for(const x of [-2.28,2.28]){
+   block(x,1.18,.23,1.44,1.12,.36,'#272930');block(x-.09,1.21,.418,1.00,.72,.035,'#80898a');
+   // A few bands of pixel art suggest the shop's CRT demo feed.
+   const screenX=x-.09;
+   block(screenX,1.22,.439,.93,.66,.008,'#31394c');
+   block(screenX,1.00,.446,.93,.20,.008,'#465346');
+   for(let j=0;j<11;j++){
+    const ht=.03+((j*7+(x>0?2:5))%9)*.024;
+    block(screenX-.414+j*.083,.99+ht/2,.453,.084,ht,.009,'#74824e');
+   }
+   block(screenX+.21,1.43,.452,.105,.062,.009,'#ecb468');
+   for(const y of [.91,1.05])block(x+.57,y,.425,.09,.06,.024,'#b9b9ae');
+   for(let i=0;i<5;i++)block(x+.53,1.22+i*.038,.425,.17,.013,.016,'#55565b');
+  }
+  for(let i=-2;i<=2;i++){
+   const x=i*.34;block(x,.795,.28,.26,.35,.08,edge);
+   card(item,'art',pt(x,.324),.795,0,.257,.348);
+  }
+  block(0,1.995,.265,.74,.99,.09,edge);card(item,'art',pt(0,.315),1.995,0,.73,.98);
+  card(item,'tag',pt(0,.437),1.425,0,1.18,.15);
+ }
  const light=material('Retail strip lights',0xffe5b5,{emissive:0xffe8c6,emissiveIntensity:.88});
  // Stock below the eye-level shelves gives each shop its own display furniture.
  function bins(id,item,rack,u,y,k){
@@ -124,7 +155,20 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    const binsAcross=Math.max(2,Math.floor((length-.65)/.58));
    for(let i=0;i<binsAcross;i++){
     const u=.5+((i+.5)/binsAcross-.5)*(1-1.02/length);
+    if(id===238&&side===1)continue; // The hardware wall has a used-game counter here.
     bins(id,items[indices[i%indices.length]],rack,u,base+.477,i);
+    if(id===144&&side===1&&i===0){
+     box(point(u,.20),base+.93,.42,.13,.025,paint('#fdedb6'),yaw);
+     sign(point(u-.18/length,.215),point(u+.18/length,.215),base+.93,.071,'INFERNO  /  BACK ISSUES',0);
+    }
+   }
+   if(id===238&&side===1){
+    const top=.89;
+    span(.62,.45,.49,.24,paint('#33435a'),.06,.94);
+    span(top,.08,.54,.25,paint('#d6d2bf'),.055,.945);
+    sign(point(.5-.94/length,.50),point(.5+.94/length,.50),base+.67,.18,'USED GAME TRADE-IN',1);
+    // Loose jewel cases on the laminate within the existing shelf footprint.
+    for(let i=0;i<4;i++)box(point(.5+(.14+i*.006)/length,.33),base+top+.05+i*.022,.15,.022,.15,paint(i%2?'#e3d9c4':'#595b61'),yaw);
    }
    span(2.80,.34,.16,.09,paint(trim));
    const headerHalf=Math.min(.43,1.58/length);
@@ -144,6 +188,10 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
       const w=Math.min(.32,step*length*.63),h=.39;
       box(point(u,.10),base+shelf+h/2,w,h,.075,paint(trim),yaw);
       card(item,'art',point(u,.14),base+shelf+h/2,yaw,w-.01,h-.01);
+      if(item===items[6]){
+       box(point(u,.117),base+shelf+h+.028,.14,.075,.025,paint('#827647'),yaw);
+       box(point(u,.145),base+shelf+h+.029,.033,.018,.16,paint('#b3b1a2'),yaw);
+      }
      }
      card(item,'tag',point(u,.497),base+shelf-.062,yaw,tagWidth,.115);
      if(!item.model && (id===144||id===238||id===375)){
@@ -188,5 +236,5 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    box(p,base+3.37,1.78,.025,.14,light,racks[1].yaw);
   }
  }
- return {window:windowDisplay,interior};
+ return {window:windowDisplay,interior,electronics};
 }

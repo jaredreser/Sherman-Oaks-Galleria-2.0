@@ -108,6 +108,11 @@ export const comicStock=(()=>{
   issue('Spawn',1,1992,'Image Comics','Todd McFarlane',['#3c625c','#eb716a'],spawn),
   issue('Spider-Man',1,1990,'Marvel','Torment • Part One',['#355251','#ffde62'],spider),
   issue('X-Men',1,1991,'Marvel','Mutant Genesis',['#6789a2','#ffce38'],xmen),
-  issue('The Avengers',273,1986,'Marvel','Rites of Conquest!',['#9e7e57','#e75344'],avengers)
+  issue('The Avengers',273,1986,'Marvel','Rites of Conquest!',['#9e7e57','#e75344'],avengers),
+  {...issue('Uncanny X-Men',241,1989,'Marvel','Inferno',['#a44236','#ffd154'],g=>{
+   skyline(g,172,'#403345');
+   for(let i=0;i<12;i++){const x=i*18-8,y=150+i*39%77;shape(g,'#ef8c37',[[x-14,257],[x+3,y+34],[x+1,y],[x+16,y+26],[x+11,y+13],[x+32,256]])}
+   g.save();g.translate(19,43);g.scale(.83,.82);xmen(g);g.restore();
+  }),name:'Uncanny X-Men #241 · Inferno',detail:'Marvel · February 1989 cover date. An issue from the crossover Jared remembers finding in the back-issue bins years later.'}
  ];
 })();

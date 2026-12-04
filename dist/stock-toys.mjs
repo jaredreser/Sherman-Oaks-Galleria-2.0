@@ -139,11 +139,27 @@ function toyPackage(model,boxSize,bg,accent,headline,footer,publisher,theme){
 function toyProduct(name,detail,size,model,style){
  return {name,detail,size,model,art:toyPackage(model,size,...style)};
 }
+function toyMuckman({oval:o,box:b}){
+ const olive='#74763a',slime='#9faa4e',dark='#373a31',eye='#f4dcb8';
+ for(const side of [-1,1]){
+  o(side*.019,.035,0,.016,.028,.014,olive);o(side*.020,.011,.009,.019,.011,.024,dark);
+  o(side*.045,.083,.002,.015,.031,.015,olive);o(side*.048,.062,.009,.012,.015,.013,slime);
+ }
+ o(0,.084,0,.037,.039,.025,olive);o(0,.132,0,.023,.024,.019,slime);
+ for(const [x,y] of [[-.022,.087],[.008,.071],[.018,.097],[-.016,.137]])b(x,y,.023,.010,.009,.004,'#bd9768');
+ for(const x of [-.008,.009]){o(x,.137,.017,.006,.006,.003,eye);o(x,.137,.020,.003,.003,.002,dark)}
+ b(0,.12,.017,.019,.004,.002,dark);o(-.007,.154,-.001,.027,.008,.023,'#3f5055');
+ // Joe peeks from the ribbed trash barrel above the figure's shoulder.
+ b(.030,.098,-.017,.034,.047,.032,'#53706b');
+ for(const y of [.082,.101,.118])b(.030,y,-.016,.037,.004,.035,'#84938a');
+ o(.032,.132,-.014,.013,.013,.012,'#deaa7d');o(.033,.136,-.003,.009,.009,.006,eye);o(.034,.136,.003,.004,.004,.002,'#452c28');
+}
 export const toyStock=[
  toyProduct('Optimus Prime','Hasbro · 1984',[.19,.202,.08],toyPrime,['#882d39','#efab76','TRANSFORMERS','OPTIMUS PRIME','AUTOBOT COMMANDER','grid']),
  toyProduct('Leonardo','Playmates · 1988',[.13,.126,.09],toyTurtle,['#374d31','#e7c746','NINJA TURTLES','LEONARDO','PLAYMATES TOYS','slash']),
  toyProduct('He-Man','Mattel · 1982',[.12,.153,.07],toyHeMan,['#833e38','#b2d9e0','MASTERS OF THE UNIVERSE','HE-MAN','MATTEL','slash']),
  toyProduct('Cotton Candy','My Little Pony · Hasbro · 1983',[.132,.123,.054],toyPony,['#805887','#eac5dd','MY LITTLE PONY','COTTON CANDY','HASBRO','rainbow']),
  toyProduct('Teddy Ruxpin','Worlds of Wonder · 1985',[.24,.32,.17],toyTeddy,['#585c72','#e5bd77','TEDDY RUXPIN','STORYTELLING BEAR','WORLDS OF WONDER','stars']),
- toyProduct('Rubik’s Cube','Ideal · 1980 U.S. release',[.062,.062,.062],toyCube,['#323138','#ebbc4b','RUBIK’S CUBE','THE 3 × 3 CUBE','IDEAL','grid'])
+ toyProduct('Rubik’s Cube','Ideal · 1980 U.S. release',[.062,.062,.062],toyCube,['#323138','#ebbc4b','RUBIK’S CUBE','THE 3 × 3 CUBE','IDEAL','grid']),
+ toyProduct('Muckman & Joe Eyeball','Playmates · 1990 · The slime-covered TMNT figure Jared chose at Kay-Bee with his father.',[.13,.164,.08],toyMuckman,['#4e552a','#e9ca47','NINJA TURTLES','MUCKMAN','WITH JOE EYEBALL','slash'])
 ];

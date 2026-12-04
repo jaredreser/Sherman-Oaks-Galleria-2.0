@@ -152,7 +152,7 @@ export function buildRobinsonsFront({material,box,beam,cylinder,add,at,canvasMap
   }
   B(0,3.38,.15,length+.12,.095,.22,brass);
  }
- for(const {p,yaw,type} of robinsonsWallBays)wallDisplay(p,yaw,type);
+ for(const {p,yaw,type} of robinsonsWallBays)if(type!=='electronics')wallDisplay(p,yaw,type);
 
  // Road bikes share a pair of bolted galvanized Sheffield stands outside the entrance.
  const hoop=new T.TorusGeometry(.316,.025,5,36),rim=new T.TorusGeometry(.289,.012,5,36);
@@ -205,11 +205,5 @@ export function buildRobinsonsFront({material,box,beam,cylinder,add,at,canvasMap
  }
  rack(176.1,506.25);rack(180.1,508.21);
  bike([175.3,505.75],.07,petrol,false);
- bike([179.7,508.68],-.10,rose,true);
- const lockAnchor=[179,508.48];
- const lockPoint=(x,z)=>shift(lockAnchor,x,z);
- for(const x of [-.087,.087])beam(lockPoint(x,-.09),.70,lockPoint(x,.10),.763,.009,iron);
- beam(lockPoint(-.087,.1),.763,lockPoint(.087,.1),.763,.009,iron);
- box(lockPoint(0,-.09),.70,.205,.025,.026,black);
  for(const geo of [hoop,rim,chainring,rimStripe,soft,unitBox,...departmentPrint,...dialPrint])geo.dispose();
 }

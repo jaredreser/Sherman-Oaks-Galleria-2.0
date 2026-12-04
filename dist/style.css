@@ -122,7 +122,7 @@ html,body{margin:0;height:100%}
 #galleria-window #store-still{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #galleria-window #loading.still-notice{top:13px;left:15px;transform:none;padding:6px 10px;font-size:12px}
 
-#galleria-window #visit-action{pointer-events:auto;margin-top:8px;padding:9px 14px;font-size:14px;font-weight:bold;color:#fff9ed;background:#713526;border:1px solid #efd8b8;border-radius:3px}
+#galleria-window #booth-seat,#galleria-window #pop-fries,#galleria-window #visit-action{pointer-events:auto;margin-top:8px;padding:9px 14px;font-size:14px;font-weight:bold;color:#fff9ed;background:#713526;border:1px solid #efd8b8;border-radius:3px}
 #galleria-window #visit-action:hover{background:#8c422e}
 #galleria-window .view-pair{position:relative;display:grid;place-items:center;margin:0;background:#2b302c}
 #galleria-window .view-pair img{grid-area:1/1;width:100%;height:min(47vh,420px);object-fit:contain}
@@ -175,11 +175,28 @@ html,body{margin:0;height:100%}
 #galleria-window.filming #walk,#galleria-window.filming #walk:focus-visible{outline:0;cursor:none}
 @media(max-width:410px){#galleria-window footer .mobile-hint{font-size:11px;max-width:130px}}
 
-#galleria-window #car-controls{position:absolute;top:16px;left:16px;z-index:1;display:flex;align-items:center;gap:10px;padding:6px 7px 6px 12px;border-radius:4px;color:#223e36;background:#fcf8ec;box-shadow:0 2px 8px #183d3433;font:600 13px/1.25 Arial}
+#galleria-window #bike-controls,#galleria-window #car-controls{position:absolute;top:16px;left:16px;z-index:1;display:flex;align-items:center;gap:10px;padding:6px 7px 6px 12px;border-radius:4px;color:#223e36;background:#fcf8ec;box-shadow:0 2px 8px #183d3433;font:600 13px/1.25 Arial}
 #galleria-window #car-status{font-variant-numeric:tabular-nums}
-#galleria-window #car-action{padding:9px 12px;border-radius:3px;background:#74392e;color:#fff8e9;font-weight:bold}
+#galleria-window #bike-controls button,#galleria-window #car-action{padding:9px 12px;border-radius:3px;background:#74392e;color:#fff8e9;font-weight:bold}
 #galleria-window #car-action:disabled{color:#4c6357;background:#e0dfcf;cursor:default}
-#galleria-window.driving .desktop-hint,#galleria-window.driving .mobile-hint,#galleria-window.filming #car-controls{display:none}
+#galleria-window.driving .desktop-hint,#galleria-window.driving .mobile-hint,#galleria-window.filming #car-controls,#galleria-window.filming #bike-controls{display:none}
 #galleria-window .touchpad button[data-move=brake]{grid-row:1;grid-column:3;font:bold 11px Arial}
 #galleria-window #find-car{color:var(--ink);font-weight:bold}
 @media(pointer:coarse),(max-width:620px){#galleria-window #car-controls{top:9px;left:9px}#galleria-window #car-action{min-height:44px}#galleria-window #drive-hint{font-size:12px}}
+
+#galleria-window #trade-counter{margin:16px 0 0;padding:15px 0 0;border-top:1px solid #b8ac91}
+#galleria-window #trade-counter p{margin:7px 0 12px;line-height:1.4}
+#galleria-window #trade-counter input{width:100%;margin:8px 0;accent-color:#8a462e}
+#galleria-window #trade-counter #trade-receipt{background:#f1ecd9;padding:10px 13px;color:#294b43;font-weight:bold}
+#galleria-window #bike-controls{max-width:calc(100% - 85px);flex-wrap:wrap}
+#galleria-window #bike-park{background:#365745}
+#galleria-window.cycling .desktop-hint,#galleria-window.cycling .mobile-hint{display:none}
+#galleria-window.cycling .hint:after{content:"W/S pedal · A/D steer · Space brakes"}
+@media(pointer:coarse),(max-width:620px){#galleria-window #bike-controls{top:9px;left:9px;gap:5px}#galleria-window #bike-controls button{min-height:42px}#galleria-window.cycling .hint:after{content:"Arrows to cycle · Brake to stop";font-size:11px}}
+#galleria-window #canyon-screen{width:100%;height:auto;max-height:44vh;object-fit:contain;background:#132b34;display:block;image-rendering:pixelated}
+#galleria-window #canyon-rules{font-size:14px;line-height:1.45;margin-top:10px}
+#galleria-window .canyon-controls{justify-content:center}
+#galleria-window .canyon-controls button{min-height:44px;touch-action:none;user-select:none}
+#galleria-window #canyon-start{background:#294c4e;color:#fff8dc}
+#galleria-window #canyon-score{font:600 13px/1.4 monospace;color:var(--ink)}
+#galleria-window .canyon-note{font-size:13px;line-height:1.4;margin-top:12px}

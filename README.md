@@ -9,6 +9,15 @@ For a close-up, visit `#ritz-camera` on Level 1 to see the 35 mm cameras, film a
 
 The west parking drive links Ventura Boulevard to the underground lot, the rear parking garage and Camarillo Street. Open `?finish=1981#camarillo-tunnel` to explore the narrow east-west pedestrian passage beneath I-405, or `#freeway-ramps` for the approach from Ventura. The 1990s finish seals the passage. The open and closed configurations follow Jared’s recollection. Road widths, ramp curves and tunnel furnishings are interpretive.
 
+### Ride the red bike and revisit Jared’s favorite stops
+
+- `#bike-trip` starts the red bike west of the freeway and selects **1981 Original**. Press E or tap the bike button to ride. Walk the bike through the Camarillo passage, follow the west drive south, lock it at Robinson’s, and go inside for a cologne sample.
+- At `#canyon-flight` in Time-Out, choose **Play Canyon Relay** and fly through eight gates. The seat, game and artwork are an original interpretation of the moving helicopter cabinet Jared recalls playing with Chris. Steer with A/D, the arrow keys or the on-screen buttons.
+- Visit `#window-booth` for the McDonald’s booth on Level 2. Press E to sit facing the open-air promenade. Tap the fries carton or press F to make it jump.
+- Browse the Rambo NES box at `#robinsons-electronics`, Muckman at `#inside-kb-toys`, and *Uncanny X-Men* #241 from *Inferno* at `#inside-comic-city`. At `#inside-software-etc` the trade-in counter quotes illustrative store credit against a copy of *Mortal Kombat Trilogy*.
+- Select **Sound on** in the footer for footsteps and nearby arcade sounds. The audio is synthesized on demand. The original carpet muffles footsteps, while the restored tile produces a short reflection.
+- Visit `#motor-inn-777` at Camarillo and Sepulveda. The footprint and signage are interpretations informed by the aerial in [Jared’s blog](https://www.observedimpulse.com/2025/05/lets-digitally-recreate-original.html) and [the surviving motel](https://www.777motorinn.com/).
+
 ### Drive the neighborhood
 
 [Start beside the west drive coupe](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/#drive). The teal coupe is on the east apron of the north garage at `#north-coupe`. Walk up to either car and press **E** or tap **Drive coupe**. Use **W/S** to accelerate, brake or reverse, **A/D** to steer, and **Space** to brake. The arrow keys and touch controls work too. Stop and press **E** to step out. The guide’s **Return to west coupe pickup** button brings the cars back to their starting places.
