@@ -1,3 +1,4 @@
+import {christmasCourt,holidayObstacle,holidayTreePoint,santaPoint} from '../dist/holiday-court.mjs';
 import {movieStops,publicPhones,filmObstacle} from '../dist/movie-locations.mjs';
 import {nearProtector,protectorCenter,protectorStop,protectorWall} from '../dist/protector-display.mjs';
 import {freewayDeck,freewayRamps,rampSection,camarillo,camarilloExit,westLine} from '../dist/freeway-plan.mjs';
@@ -29,14 +30,25 @@ for(const f of [1,2]){
  assert.equal(walkPath([stairPoint(1,-17),stairPoint(-3,0),stairPoint(1,18)],f*RISE),f*RISE);
  assert.equal(heightAt(...northPier,f*RISE),null);
 }
-function reach(a,b,f,finish='photo'){
+function reach(a,b,f,finish='photo',christmas=false){
  const s=2,zMin=f===0?-56:0,rows=f===0?285:220,cols=156,q=[],seen=new Uint8Array(cols*rows),id=(x,z)=>Math.round((z-zMin)/s)*cols+Math.round(x/s);
  q.push(id(...a));seen[q[0]]=1;
  for(let k=0;k<q.length;k++){const at=q[k],x=at%cols*s,z=zMin+Math.floor(at/cols)*s;if(Math.hypot(x-b[0],z-b[1])<3)return true;
  for(const [xx,zz] of [[x+s,z],[x-s,z],[x,z+s],[x,z-s]]){
   if(xx<0||xx>=cols*s||zz<zMin||zz>=zMin+rows*s)continue;const i=id(xx,zz);if(seen[i])continue;seen[i]=1;
-  const next=heightAt(xx,zz,f*RISE);if(next!==null&&Math.abs(next-f*RISE)<.08&&!filmObstacle(xx,zz,next,finish))q.push(i);
+  const next=heightAt(xx,zz,f*RISE);if(next!==null&&Math.abs(next-f*RISE)<.08&&!filmObstacle(xx,zz,next,finish)&&!(christmas&&holidayObstacle(xx,zz,next)))q.push(i);
  }}return false;
+}
+for(const point of [holidayTreePoint,santaPoint]){
+ assert(holidayObstacle(...point,0));
+ assert(!holidayObstacle(...point,RISE));
+}
+assert(!holidayObstacle(...christmasCourt.p,0));
+assert.equal(heightAt(...christmasCourt.p,0),0);
+for(const finish of ['brick','photo']){
+ for(const target of [liftCenter,foot,escalatorEnds[0],places.find(p=>p.id==='atrium').p]){
+  assert(reach(christmasCourt.p,target,0,finish,true),'Christmas court route to '+target);
+ }
 }
 for(const floor of [1,2]){
  assert(reach(floorStarts[floor],stairPoint(-3,0),floor),'The north bridge must connect to the stair exit');

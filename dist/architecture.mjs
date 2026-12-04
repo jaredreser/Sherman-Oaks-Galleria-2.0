@@ -25,7 +25,34 @@ import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
 import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
 
+import {holidayTreePoint,santaPoint,santaYaw} from './holiday-court.mjs';
+import {buildHolidayTree} from './holiday-tree.mjs';
+import {buildHolidayTrim} from './holiday-trim.mjs';
+import {buildSanta} from './holiday-santa.mjs';
+
 export function buildMall(scene) {
+ const balconyRuns=[];
+ let holidayGroup;
+ function setChristmas(enabled){
+  if(enabled&&!holidayGroup){
+   const display=new T.Group();
+   display.name='Christmas in the Galleria';
+   const tree=buildHolidayTree(T),santa=buildSanta(T);
+   tree.position.copy(at(holidayTreePoint,.016));
+   santa.position.copy(at(santaPoint,.016));santa.rotation.y=santaYaw;
+   display.add(tree,santa,buildHolidayTrim(T,balconyRuns));
+   holidayGroup=display;scene.add(display);
+  }
+  if(holidayGroup)holidayGroup.visible=enabled;
+ }
+ function dressedBalcony(a,b,y){
+  railBetween(a,b,y);
+  const [ax,az]=world(a),[bx,bz]=world(b),length=Math.hypot(bx-ax,bz-az);
+  if(length<2.5)return;
+  const count=Math.max(1,Math.round(length/4.2));
+  const dx=(bx-ax)/count,dz=(bz-az)/count;
+  for(let i=0;i<count;i++)balconyRuns.push([ax+i*dx,az+i*dz,ax+(i+1)*dx,az+(i+1)*dz,y+.97]);
+ }
  const shared=new Map(),original=new Map(),renovated=new Map(),materials={},temps=[];
  let batches=shared;
  function variant(batch,draw){const prior=batches;batches=batch;draw();batches=prior}
@@ -351,7 +378,7 @@ export function buildMall(scene) {
      // The panel extends half a segment to each side of its sample point.
      const allowed=k<parts&&!isDeck(...middle,f)&&!nearEscalatorDock(...middle,f,.46/SCALE);
      if(allowed&&start===null)start=k;
-     if(!allowed&&start!==null){railBetween(mix(a,b,start/parts),mix(a,b,k/parts),y);start=null}
+     if(!allowed&&start!==null){dressedBalcony(mix(a,b,start/parts),mix(a,b,k/parts),y);start=null}
     }
    }
    // Underside is visible from the level below.
@@ -846,7 +873,7 @@ export function buildMall(scene) {
  setFinish(true);
  [boxG,cylG,roundG,...temps].forEach(g=>g.dispose());
  return {
-  setBotScan,windowBooth,
+  setChristmas,setBotScan,windowBooth,
   bankCanyonSeat,
   setFreewayVisible(visible){freewayGroup.visible=visible},
   setFinish,setCinemaProgram,showProjection,redrawStorefrontSigns:storefrontSigns.redraw,

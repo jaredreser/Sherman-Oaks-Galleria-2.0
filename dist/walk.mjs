@@ -5,6 +5,7 @@ import {drawRoofTape} from './roof-keepsake.mjs';
 import {boothSeat,atWindowBooth} from './window-booth.mjs';
 import {camarilloExit,freewayDeck,footPassage,freewayRamps,rampSection,westShift,westStrip} from './freeway-plan.mjs';
 import {onParkingDrive,parkingDrive,lowerBounds,lowerOutline,lowerOpening,lowerRestaurant,lowerParking,lowerWalls,boothBlocks,tableCenters} from './lower-plaza-plan.mjs';
+import {christmasCourt,holidayObstacle} from './holiday-court.mjs';
 import {createMallLighting} from './mall-lighting.mjs';
 import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
@@ -141,7 +142,7 @@ function toggleCar(){
  walkFov=69;lensShift=0;leavingPhoto=false;projectView();dirty=true;updateLabels();canvas.focus({preventScroll:true});
 }
 function otherObstacle(gx,gz,h){
- return filmObstacle(gx,gz,h,finishChoice.value)||cars.some((c,i)=>i!==driving&&carContains(c,gx,gz,h));
+ return (timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))||filmObstacle(gx,gz,h,finishChoice.value)||cars.some((c,i)=>i!==driving&&carContains(c,gx,gz,h));
 }
 $('car-action').onclick=toggleCar;
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,applyLighting,model,lastArcadeFrame=-1,ready=false,first=true;
@@ -211,7 +212,18 @@ for(const button of eraButtons)button.onclick=()=>changeFinish(button.dataset.fi
 finishChoice.onchange=()=>changeFinish(finishChoice.value,true);
 let redrawStill=null,viewId=null;
 function changeTime(time,bookmark=false){
- timeChoice.value=['day','cloudy','sunset','night'].includes(time)?time:'day';
+ const festive=time==='xmas';
+ timeChoice.value=['day','cloudy','sunset','night','xmas'].includes(time)?time:'day';
+ model?.setChristmas(festive);
+ // A visitor may be standing on the display floor when they first open it.
+ if(festive&&viewId&&holidayObstacle(...grid([x,z]),y)){
+  go(christmasCourt,false);
+ }
+ if(!festive&&viewId===christmasCourt.id){
+  viewId='elevator-court';
+ }
+ if(renderer)renderer.shadowMap.needsUpdate=true;
+ if(viewId)updateLabels();
  root.dataset.light=timeChoice.value;dirty=true;redrawStill?.();if(bookmark)updateBookmark();
 }
 timeChoice.onchange=()=>changeTime(timeChoice.value,true);
@@ -275,7 +287,7 @@ const exteriorShopViews=new Set(retailRooms.map(room=>room.slug));
 const roofPlaces=[roofAccess,roofSkylight];
 const mapFloors=new Map([-2,-1,0,1,2].map(f=>[f,[...places,publicPhones].filter(p=>f===-2?p.outdoor&&!roofPlaces.includes(p):!p.outdoor&&p.level===f&&!exteriorShopViews.has(p.id))]));
 mapFloors.set(-3,roofPlaces);
-const mapPlaces=f=>mapFloors.get(f);
+const mapPlaces=f=>f===0&&timeChoice.value==='xmas'?[christmasCourt,...mapFloors.get(f)]:mapFloors.get(f);
 function nearestPlace(f,x,z,radius=Infinity){
  let nearest=null,best=radius*radius;
  for(const p of mapPlaces(f)){
@@ -356,6 +368,7 @@ function updateLabels(){
  const film=movieById.get(viewId);
  const atFilm=film&&driving<0&&Math.abs(y-(film.height??film.level*RISE))<.35&&Math.hypot(gx-film.p[0],gz-film.p[1])<4.5;
  $('movie-next').hidden=!atFilm;
+ $('holiday-visit').hidden=timeChoice.value!=='xmas'||(viewId===christmasCourt.id&&f===0&&Math.hypot(gx-christmasCourt.p[0],gz-christmasCourt.p[1])<3);
  if(atFilm&&(!film.finish||film.finish===finishChoice.value)&&film.id!==protectorStop.id)name=film.name;
  $('level').textContent=onRoof?'MALL ROOF':outside?'STREET & PLAZA':f===-1?'LOWER PLAZA':'LEVEL '+(f+1);$('location-name').textContent=name;
  $('street-switch').textContent=outside?'Atrium':'Street view';
@@ -533,6 +546,7 @@ $('directory').onclick=()=>openPanel('directory');$('help').onclick=()=>openPane
 panel.addEventListener('close',()=>{canyon.close();visits.reset();keys.clear();held.clear();canvas.focus({preventScroll:true})});
 panel.addEventListener('click',e=>{if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()});
 $('street-switch').onclick=()=>go(currentMap()<=-2?places.find(p=>p.id==='elevator-court'):places.find(p=>p.id==='ventura-view'));
+$('holiday-visit').onclick=()=>go(christmasCourt);
 $('movie-next').onclick=()=>{
  const i=movieStops.findIndex(p=>p.id===viewId);
  if(i>=0)go(movieStops[(i+1)%movieStops.length]);
@@ -611,7 +625,7 @@ function initialise(){
  scene=new T.Scene();applyLighting=createMallLighting(scene,renderer);
  camera=new T.PerspectiveCamera(69,1,.065,2250);camera.rotation.order='YXZ';
  showBike=createBikeModel(scene);syncBike();
- model=buildMall(scene);motors=createMotorcars(scene);
+ model=buildMall(scene);model.setChristmas(timeChoice.value==='xmas');motors=createMotorcars(scene);
  const projection=$('projected-title');
  const lightScreen=()=>{model.showProjection(projection);dirty=true};
  if(projection.complete&&projection.naturalWidth)lightScreen();
@@ -726,6 +740,7 @@ changeTime(settings.get('time')||root.dataset.initialTime);
 const initialFinish=settings.get('finish')||root.dataset.initialFinish;
 changeFinish(['1980s','1981'].includes(initialFinish)?'brick':'photo');
 function linkedPlace(id){
+ if(id===christmasCourt.id&&timeChoice.value==='xmas')return christmasCourt;
  if(id===roofServiceLanding.id)return roofServiceLanding;
  return movieById.get(id)||(id===publicPhones.id?publicPhones:null)||places.find(p=>p.id===(id==='thunder-blade'?'canyon-flight':id));
 }
@@ -757,14 +772,15 @@ function openStillViews(){
  redrawStill=()=>{
   const next=roofHops.get(viewId);
   roofNext.hidden=!next;if(next)roofNext.textContent=next[1];
-  const courtyard=viewId==='elevator-court',weather=courtyard||viewId==='ventura-view';
-  const plazaIndex=plazaIds.indexOf(viewId),originalFinish=finishChoice.value==='brick';
+  const holidayFile=timeChoice.value==='xmas'?$('xmas-'+viewId+'-files'):null;
+  const courtyard=viewId==='elevator-court',weather=!holidayFile&&(courtyard||viewId==='ventura-view');
+  const plazaIndex=holidayFile?-1:plazaIds.indexOf(viewId),originalFinish=finishChoice.value==='brick';
   const sunsetKey=viewId==='camarillo-tunnel'?(originalFinish?'camarillo-original':'camarillo-renovated'):viewId;
   const sunsetIndex=timeChoice.value==='sunset'?sunsetViews.indexOf(sunsetKey):-1;
   const sheetId=weather?'weather-files':sunsetIndex!==-1?'street-sunset-files':plazaIndex!==-1?'plaza-files':viewId+'-files';
-  const asset=$(sheetId)?.dataset,extra=asset?.model;
+  const asset=(holidayFile||$(sheetId))?.dataset,extra=asset?.model;
   const localWeather=!!asset?.times,eraWeather=asset?.times==='era';
-  still.classList.toggle('rendered-light',weather||localWeather||sunsetIndex!==-1||viewId==='cinema-screen');
+  still.classList.toggle('rendered-light',!!holidayFile||weather||localWeather||sunsetIndex!==-1||viewId==='cinema-screen');
   let i=views.indexOf(viewId);
   if(viewId==='theatre')i=originalFinish?10:9;
   if(viewId==='elevator-court'&&originalFinish)i=11;
@@ -782,7 +798,7 @@ function openStillViews(){
   if(separate?.naturalWidth&&(weather||localWeather||sunsetIndex!==-1||plazaIndex!==-1)){
    const columns=localWeather&&!eraWeather?2:4,rows=weather?3:sunsetIndex!==-1?Math.ceil(sunsetViews.length/columns):2;
    const sw=separate.naturalWidth/columns,sh=separate.naturalHeight/rows;
-   const moment=weatherModes.indexOf(timeChoice.value);
+   const moment=timeChoice.value==='xmas'?1:Math.max(0,weatherModes.indexOf(timeChoice.value));
    const index=weather?(courtyard?(originalFinish?1:0):2)*4+moment:localWeather?moment+(eraWeather&&originalFinish?4:0):sunsetIndex!==-1?sunsetIndex:plazaIndex;
    const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
    still.getContext('2d').drawImage(separate,(index%columns)*sw,Math.floor(index/columns)*sh,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;

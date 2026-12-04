@@ -12,7 +12,7 @@
    <button type="button" data-finish="brick" aria-pressed="false"><span>1980s</span><small>Original</small></button>
    <button type="button" data-finish="photo" aria-pressed="true"><span>1990s</span><small>Renovated</small></button>
   </div>
-  <nav aria-label="Explorer tools"><button id="street-switch">Street view</button><select id="time-choice" aria-label="Time of day" title="Time of day"><option value="day">Day</option><option value="night">Night</option><option value="cloudy">Cloudy</option><option value="sunset">Sunset</option></select><button id="directory" aria-label="Open floor directory"><span class="map-glyph" aria-hidden="true">▥</span><span>Directory</span></button><button class="round" id="help" aria-label="Controls and reconstruction notes">?</button></nav>
+  <nav aria-label="Explorer tools"><button id="street-switch">Street view</button><select id="time-choice" aria-label="Time of day" title="Lighting and seasonal decorations"><option value="day">Day</option><option value="night">Night</option><option value="cloudy">Cloudy</option><option value="sunset">Sunset</option><option value="xmas">Xmas</option></select><button id="directory" aria-label="Open floor directory"><span class="map-glyph" aria-hidden="true">▥</span><span>Directory</span></button><button class="round" id="help" aria-label="Controls and reconstruction notes">?</button></nav>
  </header>
  <section class="view" aria-label="Three-dimensional mall walkthrough">
   <canvas id="walk" tabindex="0" aria-label="Interactive mall. Move with W A S D or arrow keys and drag to look."></canvas>
@@ -22,7 +22,7 @@
   <div id="bike-controls" hidden><span id="bike-status"></span><button type="button" id="bike-action" aria-keyshortcuts="E">Ride red bike · E</button><button type="button" id="bike-park" hidden>Leave bike</button></div>
   <div id="car-controls" hidden><span id="car-status"></span><button type="button" id="car-action" aria-keyshortcuts="E">Drive coupe · E</button></div>
   <div class="compass" aria-hidden="true"><span id="needle">▲</span><b>N</b></div>
-  <div class="location"><div class="level-line"><b></b><span id="level">LEVEL 1</span></div><h2 id="location-name">Central atrium</h2><button id="browse-stock" hidden>Browse shelves</button><button id="visit-action" hidden></button><span id="bot-message" role="status" hidden>“Have a nice day!”</span><button type="button" id="movie-next" hidden>Next movie prop</button><button type="button" id="roof-next" hidden></button><button id="booth-seat" aria-keyshortcuts="E" hidden>Sit at window · E</button><button id="pop-fries" aria-keyshortcuts="F" hidden>Pop the fries · F</button></div>
+  <div class="location"><div class="level-line"><b></b><span id="level">LEVEL 1</span></div><h2 id="location-name">Central atrium</h2><button id="browse-stock" hidden>Browse shelves</button><button id="visit-action" hidden></button><span id="bot-message" role="status" hidden>“Have a nice day!”</span><button type="button" id="holiday-visit" hidden>Visit Christmas court</button><button type="button" id="movie-next" hidden>Next movie prop</button><button type="button" id="roof-next" hidden></button><button id="booth-seat" aria-keyshortcuts="E" hidden>Sit at window · E</button><button id="pop-fries" aria-keyshortcuts="F" hidden>Pop the fries · F</button></div>
   <div class="touchpad" aria-label="Movement controls"><button data-move="forward" aria-label="Move forward">▲</button><button data-move="left" aria-label="Step left">◀</button><button data-move="back" aria-label="Move back">▼</button><button data-move="right" aria-label="Step right">▶</button><button data-move="brake" aria-label="Brake" hidden>Brake</button></div>
  </section>
  <footer><div class="walk-status"><i></i><span id="walk-pace" aria-live="polite">Walkthrough</span></div><div class="hint"><span id="drive-hint" hidden></span><span class="desktop-hint"><kbd>W</kbd><span class="keyrow"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> <span>Move</span><b>·</b> Drag to look<b>·</b> Wheel to stride</span><span class="mobile-hint">Use the pad to walk · Drag to look</span></div><div class="foot-actions"><button class="footbutton" id="sound-switch" aria-pressed="false" title="Mall footsteps and Time-Out arcade sounds">Sound off</button><button class="footbutton" id="film-view" aria-keyshortcuts="H" title="Hide controls for recording. Press H, Esc, or tap to restore.">Hide controls</button><button class="footbutton" id="reset">Reset view</button></div></footer>
@@ -114,6 +114,13 @@
    <i id="camarillo-tunnel-files" data-paired="true" data-model="./photo-views/camarillo-tunnel.webp"></i>
    <i id="freeway-ramps-files" data-model="./photo-views/freeway-ramps.webp"></i>
    <i id="west-parking-drive-files" data-model="./photo-views/west-parking-drive.webp"></i>
+   <i id="xmas-christmas-court-files" data-paired="true" data-model="./photo-views/xmas-christmas-court.webp"></i>
+   <i id="xmas-elevator-court-files" data-paired="true" data-model="./photo-views/xmas-elevator-court.webp"></i>
+   <i id="xmas-atrium-files" data-paired="true" data-model="./photo-views/xmas-atrium.webp"></i>
+   <i id="xmas-court-overlook-files" data-paired="true" data-model="./photo-views/xmas-court-overlook.webp"></i>
+   <i id="xmas-north-stairs-files" data-paired="true" data-model="./photo-views/xmas-north-stairs.webp"></i>
+   <i id="xmas-commando-phone-files" data-paired="true" data-model="./photo-views/xmas-commando-phone.webp"></i>
+   <i id="xmas-roof-skylight-files" data-paired="true" data-model="./photo-views/xmas-roof-skylight.webp"></i>
    <i id="weather-files" data-model="./photo-views/weather-atrium-street.webp"></i>
   <i id="rubins-red-hot-files" data-times="true" data-model="./photo-views/rubins-red-hot.webp"></i>
   <i id="north-garage-stairs-files" data-model="./photo-views/north-garage-stairs.webp"></i>
