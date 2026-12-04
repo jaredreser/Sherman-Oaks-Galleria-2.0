@@ -9,7 +9,7 @@ import {wireTradeCounter} from './trade-counter.mjs';
 import {storeStock} from './store-stock.mjs';
 import {shopFontFamilies} from './shop-signs.mjs';
 import {buildMall} from './architecture.mjs';
-import {world,grid,RISE,canyonCabinet,outer,holes,blocks,inside,retailRooms,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin} from './plan.mjs';
+import {world,grid,RISE,canyonCabinet,arcade,outer,holes,blocks,inside,retailRooms,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
 import {carContains,createDriveState,advanceCar,canEnterCar,carExitPoint} from './driving.mjs';
 import {createMotorcars} from './motorcars.mjs';
@@ -306,13 +306,14 @@ function updateLabels(){
  if(!outside&&!currentShop&&Math.abs(y-f*RISE)<.32){
   let closest=Infinity;
   for(const p of visitStops){
+   if(p.id==='canyon-flight'&&!inside(gx,gz,arcade.poly))continue;
    const p0=p.id==='canyon-flight'?canyonCabinet:p.p;
    const d=Math.hypot(gx-p0[0],gz-p0[1]);
    if(p.level===f&&d<(p.id==='canyon-flight'?10:p.id==='theatre'?25:18)&&d<closest){closest=d;nearVisit=p}
   }
  }
  const visitButton=$('visit-action');visitButton.hidden=!nearVisit;
- if(nearVisit)visitButton.textContent=nearVisit.id==='canyon-flight'?'Play Canyon Relay · E':nearVisit.id==='theatre'?'Box office · showtimes':'Compare photograph';
+ if(nearVisit)visitButton.textContent=nearVisit.id==='canyon-flight'?'Play Thunder Blade · E':nearVisit.id==='theatre'?'Box office · showtimes':'Compare photograph';
  $('level').textContent=outside?'STREET & PLAZA':f===-1?'LOWER PLAZA':'LEVEL '+(f+1);$('location-name').textContent=name;
  $('street-switch').textContent=outside?'Atrium':'Street view';
  const seat=$('booth-seat');seat.hidden=!ready||(!boothReturn&&(Math.abs(y-RISE)>.05||!atWindowBooth(gx,gz)));
@@ -425,13 +426,13 @@ function openPanel(type){
  for(const name of ['directory','help','stock','photo','cinema','canyon'])$(name+'-content').hidden=name!==type;
  $('panel-title').textContent=dir?'Floor directory':stock?currentShop.view.name.slice(7):'Visitor guide';$('panel-kicker').textContent='SHERMAN OAKS GALLERIA';
  if(type==='photo'){$('panel-title').textContent=archiveViews[viewId].label;$('panel-kicker').textContent='PHOTOGRAPHIC VIEWPOINT'}
- if(type==='canyon'){$('panel-title').textContent='Canyon Relay';$('panel-kicker').textContent='TIME-OUT · MOTION CABINET';canyon.ready()}
+ if(type==='canyon'){$('panel-title').textContent='Thunder Blade';$('panel-kicker').textContent='TIME-OUT · MOTION CABINET';canyon.ready()}
  if(type==='cinema'){$('panel-title').textContent='Pacific Four box office';$('panel-kicker').textContent='THIRD FLOOR · SHERMAN OAKS';visits.cinema()}
  if(stock){
   browsing=currentShop;
   $('panel-kicker').textContent='SHOP COLLECTION';
   $('stock-select').replaceChildren(...storeStock[browsing.id].items.map(item=>{
-   const option=document.createElement('option');option.textContent=item.name;return option;
+   const option=document.createElement('option');option.textContent=item.artist?item.artist+' · '+item.name:item.name;return option;
   }));
   showTradeCounter(browsing.id===238);
   showItem(storeStock[browsing.id].featured??0);
@@ -630,17 +631,20 @@ const settings=new URLSearchParams(window.location.search);
 changeTime(settings.get('time')||root.dataset.initialTime);
 const initialFinish=settings.get('finish')||root.dataset.initialFinish;
 changeFinish(initialFinish==='1981'?'brick':'photo');
-const requestedView=window.location.hash.slice(1)||root.dataset.start;
-go(places.find(p=>p.id===requestedView)||places[0],false);
+function linkedPlace(id){
+ return places.find(p=>p.id===(id==='thunder-blade'?'canyon-flight':id));
+}
+go(linkedPlace(window.location.hash.slice(1)||root.dataset.start)||places[0],false);
 window.addEventListener('hashchange',()=>{
- const destination=places.find(p=>p.id===window.location.hash.slice(1));
+ const destination=linkedPlace(window.location.hash.slice(1));
  if(destination)go(destination,false);
 });
 function openStillViews(){
  soundButton.hidden=true;
  const sheet=new Image(),still=$('store-still'),notice=$('loading');
  const views=['elevator-court','inside-comic-city','inside-kb-toys','inside-foot-locker','inside-millers-outpost',
-  'inside-software-etc','inside-metropolis-clothing','inside-sam-goody','inside-radio-shack'];
+  'inside-software-etc','inside-metropolis-clothing','inside-sam-goody','inside-radio-shack',
+  'theatre',null,null,'comic-city','arcade','arcade-floor','arcade-fighters','arcade-favorites'];
  const plazaIds=['lower-plaza','peye-mcflys','lower-parking','north-parking','may-north-entrance','robinsons-bikes','robinsons-counters','atrium'];
  const weatherModes=['day','night','cloudy','sunset'];
  const extraViews=new Map();
@@ -678,7 +682,7 @@ function openStillViews(){
    const dw=scale*sw,dh=scale*sh,ctx=still.getContext('2d');
    ctx.fillStyle='#2b302c';ctx.fillRect(0,0,w,h);ctx.drawImage(separate,0,paired&&originalFinish?sh:0,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;
   }
-  const sw=sheet.naturalWidth/3,sh=sheet.naturalHeight/4;
+  const sw=sheet.naturalWidth/3,sh=sheet.naturalHeight/Math.ceil(views.length/3);
   const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
   still.getContext('2d').drawImage(sheet,i%3*sw,Math.floor(i/3)*sh,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);
  };

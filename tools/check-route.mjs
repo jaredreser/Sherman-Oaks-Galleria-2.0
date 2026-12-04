@@ -1,5 +1,5 @@
 import {freewayDeck,freewayRamps,rampSection,camarillo,camarilloExit} from '../dist/freeway-plan.mjs';
-import {pacificAuditorium} from '../dist/plan.mjs';
+import {arcadePortal,canyonCabinet,pacificAuditorium} from '../dist/plan.mjs';
 import {lowerEscalatorPoint,lowerOpening,plazaCover,plazaHalfWidth} from '../dist/lower-plaza-plan.mjs';
 import assert from 'node:assert/strict';
 import {createWheelWalk} from '../dist/wheel-walk.mjs';
@@ -76,7 +76,7 @@ assert.equal(heightAt(...theaterFace.point(cinemaBooth.u,cinemaBooth.offset),2*R
 assert.equal(walkPath([theaterFace.point(.5,3.6),theaterFace.point(.5,-3)],2*RISE),2*RISE);
 assert.equal(arcadeCabinets.length,17);
 assert.equal(new Set(arcadeCabinets.map(c=>c.game.title)).size,17);
-assert(inside(252,220,arcade.poly));assert(reach(places.find(p=>p.id==='arcade').p,[252,220],2));assert.equal(heightAt(169,218,RISE),null);
+assert(inside(245.4,220,arcade.poly));assert(reach(places.find(p=>p.id==='arcade').p,[245.4,220],2));assert.equal(heightAt(169,218,RISE),null);
 
 // Simulate a continuous walk in both directions, including curb and stair height changes.
 function walkPath(points,startY,liftY=0,openTunnel=false){
@@ -150,7 +150,21 @@ for(const cabinet of arcadeCabinets){
  assert.equal(heightAt(...controls,2*RISE),2*RISE);
  assert(reach(places.find(p=>p.id==='arcade').p,controls,2),cabinet.game.title+' controls unreachable');
 }
-console.log('Verified both escalator runs in both directions, all elevator landings, and walking access to the controls of all 17 cabinets.');
+// Walk both edges of a three-metre-wide clear path down each side of the island.
+const aisleCenters=[245.4,261.6],arcadeY=2*RISE;
+for(const x of aisleCenters){
+ for(const side of [-1,0,1]){
+  const lane=x+side*1.5/SCALE;
+  walkPath([[lane,211],[lane,231.5]],arcadeY);
+ }
+}
+const aisleLoop=[[245.4,207.5],[245.4,234.2],[261.6,234.2],[261.6,207.5],[245.4,207.5]];
+walkPath(aisleLoop,arcadeY);walkPath([...aisleLoop].reverse(),arcadeY);
+const welcome=[places.find(p=>p.id==='arcade').p,arcadePortal.point(.5)];
+walkPath([...welcome,[252.2,206],aisleLoop[0]],arcadeY);
+const [simX,simZ]=canyonCabinet;
+walkPath([...welcome,[254.4,202.1],[simX-8,simZ],[simX-3.9,simZ]],arcadeY);
+console.log('Verified both escalator runs in both directions, all elevator landings, controls of all 17 cabinets, and two three-metre-wide arcade aisles with crossovers at both ends.');
 
 // Test the visitor's path through the glass frontage to each department and back.
 for(const room of retailRooms){

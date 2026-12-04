@@ -173,18 +173,20 @@ export const blocks=[
  ]
 ];
 export const arcade = blocks[2][7];
-// The original machines line the back and east walls. The two banks in the
-// center face away from one another, leaving aisles on both sides.
+// The classics follow three walls. Back-to-back multiplayer machines share the
+// centerline of the rectangular play floor (x = 253.5), clear of both aisles.
+const westWall=238.6,eastWall=268.4,bankCenter=253.5,bankOffset=1.3;
+const westFacing=-Math.PI/2,eastFacing=Math.PI/2;
+const stationZ=[212.6,218.2,223.8,229.4];
 export const arcadeCabinets=[
- ...[0,1,2,3].map(i=>({p:[266,215+i*5.4],yaw:-Math.PI/2})),
- ...[0,1,2,3,4].map(i=>({p:[240+i*5.4,236],yaw:Math.PI})),
- {p:[266,202.6],yaw:-Math.PI/2},
- ...[215,221,227].map(z=>({p:[245.4,z],yaw:-Math.PI/2})),
- {p:[266,208.8],yaw:-Math.PI/2},
- ...[215,221,227].map(z=>({p:[248.6,z],yaw:Math.PI/2}))
-].map((position,i)=>{
+ ...[212.6,218.2,223.8,229.4].map((z,i)=>[i,[eastWall,z],westFacing]),
+ ...[216.8,231.4,236.0].map((z,i)=>[4+i,[westWall,z],eastFacing]),
+ ...[245.4,261.6].map((x,i)=>[7+i,[x,238.4],Math.PI]),
+ ...[10,12,13,16].map((i,station)=>[i,[bankCenter-bankOffset,stationZ[station]],westFacing]),
+ ...[9,11,14,15].map((i,station)=>[i,[bankCenter+bankOffset,stationZ[station]],eastFacing])
+].map(([i,p,yaw])=>{
  const game=cabinetGames[i],width=[.87,1.12,1.37,1.59][(game.players||1)-1];
- return {...position,game,width};
+ return {p,yaw,game,width};
 });
 export const inside=pointInOutline;
 // One frontage definition cuts the same doorway in display glass and collision.
@@ -257,13 +259,16 @@ export function backWalls(b){
 export const cinemaBooth={u:.68,offset:1.60,radius:.80};
 const boxOfficeCenter=cinemaFace.point(cinemaBooth.u,cinemaBooth.offset);
 const arcadeFront=shopFace(arcade,2);
-// Recess the striped arch into the suite; the directory front faces a narrow passage.
-export const arcadePortal={w:arcadeFront.w,point:(u,depth=0)=>arcadeFront.point(u,depth-3.35)};
+// The public passage is narrow. Recess the arch enough to read from across the
+// passage, ending its jambs before the visitor reaches the two play aisles.
+const portalRecess=2.35;
+export const arcadePortal={w:arcadeFront.w,recess:portalRecess,point:(u,depth=0)=>arcadeFront.point(u,depth-portalRecess)};
 export const arcadeJambWidth=.60;
 const jambFraction=arcadeJambWidth/arcadePortal.w;
 const arcadeJambs=[[0,jambFraction],[1-jambFraction,1]].map(([a,b])=>[arcadePortal.point(a,.05),arcadePortal.point(b,.05)]);
-export const canyonCabinet=[255.8,205.8];
-export const arcadeChanger={p:[261,199],yaw:-1.94};
+export const canyonCabinet=[266.4,201.6];
+export const canyonCabinetYaw=westFacing;
+export const arcadeChanger={p:[263.55,191.02],yaw:-Math.atan2(11,10)};
 export const arcadeCounterBounds=[237,219,238.6,228];
 export const shopWalls=blocks.map(floor=>floor.flatMap(b=>{
  const walls=[];
@@ -418,10 +423,11 @@ export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
  if(shopWalls[f].some(edge=>nearSegment(x,z,edge,.55)))return null;
  if(f===2 && Math.hypot(x-boxOfficeCenter[0],z-boxOfficeCenter[1])*SCALE<cinemaBooth.radius+.08)return null;
  if(f===2 && (inRect(x,z,arcadeCounterBounds)||Math.hypot(x-arcadeChanger.p[0],z-arcadeChanger.p[1])<1.6||arcadeJambs.some(line=>nearSegment(x,z,line,.72))))return null;
- if(f===2 && Math.abs(x-canyonCabinet[0])*SCALE<.74 && Math.abs(z-canyonCabinet[1])*SCALE<1.13)return null;
+ if(f===2 && Math.abs(x-canyonCabinet[0])*SCALE<1.13 && Math.abs(z-canyonCabinet[1])*SCALE<.74)return null;
  if(f===2 && arcadeCabinets.some(({p,yaw,width})=>{
   const a=(x-p[0])*SCALE,b=(z-p[1])*SCALE;
-  return Math.abs(a*Math.cos(yaw)-b*Math.sin(yaw))<width/2+.015 && Math.abs(a*Math.sin(yaw)+b*Math.cos(yaw))<.52;
+  const depth=a*Math.sin(yaw)+b*Math.cos(yaw);
+  return Math.abs(a*Math.cos(yaw)-b*Math.sin(yaw))<width/2+.015 && depth>-.405 && depth<.57;
  }))return null;
 
  return f*RISE;
@@ -437,15 +443,15 @@ export const places=[
  {id:"perrys-pizza",name:"Perry’s Pizza counter",level:2,p:[197.1,179],target:[201,180],pitch:-.10},
  {id:"orange-julius",name:"Orange Julius counter",level:2,p:[226,231.3],target:[226,240],pitch:-.12},
  {id:"food-court-signs",name:"Food court storefronts",level:2,p:[172,144],target:[198,156],pitch:.14},
- {id:"arcade",name:"Time-Out arcade",level:2,p:[243.6,192.4],target:[254,202],pitch:.14},
+ {id:"arcade",name:"Time-Out arcade",level:2,p:[243.1,191.7],target:[251.5,199.7],pitch:.11,fov:80},
  {id:"theatre",name:suiteName(350),directoryName:"Pacific Four Theaters · beside Kay Jewelers",level:2,p:[123,216.2],target:[123.5,235],pitch:.11},
  {id:"escalator-landing",name:"Escalator landing",level:1,p:[171,193.1],target:[182.7,229],pitch:-.38,fov:76},
  {id:"ritz-camera",name:"Ritz Camera · 35 mm film window",level:0,p:[130.6538,152.7397],target:[137.7961,150.8719],pitch:.085,fov:48},
  {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},
- {id:"canyon-flight",name:"Time-Out · Canyon Relay",level:2,p:[262.6,212.3],target:[255.8,205.1],pitch:-.15,fov:68},
- {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[252,218],target:[266,221],pitch:-.02},
- {id:"arcade-favorites",name:"Time-Out multiplayer cabinets",level:2,p:[258,212],target:[247,218],pitch:-.045},
- {id:"arcade-fighters",name:"Time-Out fighting games",level:2,p:[241.5,211.4],target:[245.4,220],pitch:-.03},
+ {id:"canyon-flight",name:"Time-Out · Thunder Blade",level:2,p:[258.5,205.4],target:[268,201.6],pitch:-.16,fov:68},
+ {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[247.0,203.0],target:[254.0,222],pitch:-.055,fov:80},
+ {id:"arcade-favorites",name:"Time-Out multiplayer cabinets",level:2,p:[262.5,210.5],target:[254.8,218.4],pitch:-.045,fov:74},
+ {id:"arcade-fighters",name:"Time-Out fighting games",level:2,p:[244.5,210.5],target:[252.2,218.4],pitch:-.045,fov:74},
  {id:"court-overlook",name:"Elevator court overlook",level:2,p:[142,191],target:[175,232],pitch:-.11},
  {id:"elevator-court",name:"Elevator court",level:0,p:[149,201],target:[175,232],pitch:.14},
  // Eye-level approaches to the remembered shops keep each name in the floor directory.

@@ -135,19 +135,26 @@ export function buildMall(scene) {
   const ang=-Math.atan2(vb.z-va.z,vb.x-va.x);add(geo,signMat,va.add(vb).multiplyScalar(.5),qYaw(ang));geo.dispose();
  }
  const storefrontSigns=createShopSigns();
- const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder});
+ const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering});
  displays.electronics();
  const drawFoodCounter=createFoodCounterDetails({add,at,material,trim});
  let setCinemaProgram,showProjection;
- function mountedLettering(start,end,y,height,id,name,menu=false){
+ function mountedLettering(start,end,y,height,id,name,faceType){
   const a=at(start,y),b=at(end,y),width=a.distanceTo(b);
-  const {mat,u,v,du,dv}=storefrontSigns.allocate(id,name,width/height,menu);
+  const {mat,u,v,du,dv}=storefrontSigns.allocate(id,name,width/height,faceType);
   const face=new T.PlaneGeometry(width,height),uv=face.attributes.uv;
   for(let k=0;k<uv.count;k++)uv.setXY(k,u+du*uv.getX(k),v+dv*uv.getY(k));
   const angle=-Math.atan2(b.z-a.z,b.x-a.x);
   add(face,mat,a.add(b).multiplyScalar(.5),qYaw(angle));face.dispose();
  }
  function storefrontSign(point,w,base,id,name){
+  if(id===144){
+   const width=Math.min(w*.78,4.1),half=width/(2*w),height=Math.min(.56,width/4.1);
+   const left=.5-half,right=.5+half,y=base+3.84;
+   panel(point(left,.13),point(right,.13),y,height,.10,material('Comic City blue',0x1c405e));
+   mountedLettering(point(left,.182),point(right,.182),y,height,id,name);
+   return;
+  }
   const {finish}=storefrontTreatment(id);
   const woodwork=['wood','kaboby','fiesta'].includes(finish);
   const frame=woodwork?wood:finish==='fine'?brass:finish==='rivets'?trim:black;
@@ -295,7 +302,7 @@ export function buildMall(scene) {
      const width=Math.min(2.7,w*.75),half=width/(2*w),lo=.5-half,hi=.5+half;
      const y=base+2.72;
      panel(point(lo,-1.75),point(hi,-1.75),y,.59,.19,wood);
-     mountedLettering(point(lo,-1.64),point(hi,-1.64),y,.54,id,name,true);
+     mountedLettering(point(lo,-1.64),point(hi,-1.64),y,.54,id,name,'counter-menu');
      for(const t of [lo+.04,hi-.04]){
       const p=point(t,-1.75);beam(p,y+.28,p,base+RISE-.20,.018,black);
      }
@@ -777,7 +784,7 @@ export function buildMall(scene) {
  }
  arcadeCabinets.forEach(cabinet);
  const bankCanyonSeat=buildCanyonCabinet({scene,box,at,add,black,trim,material});
- for(const z of [208,221,232]){panel([245,z],[256,z],arcadeBase+4.20,.075,.12,teal);}
+ for(const z of [208,221,232]){panel([244.8,z],[262.2,z],arcadeBase+4.20,.075,.12,teal);}
  const windowBooth=buildWindowBooth({scene,add,base:RISE,box,panel,cylinder,shape,material,cream,trim,wood,black,glow,shopGlass,sign,at});
  buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,trim,brass});
  const freewayGroup=new T.Group(),openRoad=new T.Group(),closedRoad=new T.Group();

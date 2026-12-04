@@ -5,7 +5,7 @@ import {electronicsStop} from './district-plan.mjs';
 import {storeStock} from './store-stock.mjs';
 
 // Window merchandise, shelf fronts and close-up browsing share the same original artwork.
-export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder}){
+export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering}){
  const colors=new Map();
  function paint(color){
   if(!colors.has(color))colors.set(color,material('Retail '+color,color));
@@ -15,15 +15,19 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
  const rotation=angle=>new T.Quaternion().setFromAxisAngle(up,angle);
  const blank='#e3d9c4',edge='#484541';
  const items=Object.values(storeStock).flatMap(store=>store.items);
- const atlas=document.createElement('canvas');atlas.width=2048;atlas.height=Math.ceil(items.length/8)*256;
+ // Keep shelf art in a single texture that fits the minimum WebGL 2 texture limit.
+ // The browse panel draws the original artwork directly at its own resolution.
+ const columns=Math.ceil(Math.sqrt(items.length)),cell=Math.min(256,Math.floor(2048/columns)),tileScale=cell/256;
+ const atlas=document.createElement('canvas');atlas.width=columns*cell;atlas.height=Math.ceil(items.length/columns)*cell;
  const g=atlas.getContext('2d'),tiles=new Map();
  function faceGeometry(x,y,w,h){
   const face=new T.PlaneGeometry(1,1),uv=face.attributes.uv;
-  for(let i=0;i<uv.count;i++)uv.setXY(i,(x+.5+uv.getX(i)*(w-1))/atlas.width,1-(y+.5+(1-uv.getY(i))*(h-1))/atlas.height);
+  for(let i=0;i<uv.count;i++)uv.setXY(i,(x+.5+uv.getX(i)*(w-1))*tileScale/atlas.width,1-(y+.5+(1-uv.getY(i))*(h-1))*tileScale/atlas.height);
   return face;
  }
+ g.scale(tileScale,tileScale);
  items.forEach((item,index)=>{
-  const x=index%8*256+2,y=Math.floor(index/8)*256+2;
+  const x=index%columns*256+2,y=Math.floor(index/columns)*256+2;
   g.save();g.translate(x,y);g.beginPath();g.rect(0,0,252,196);g.clip();g.fillStyle='#f4ecd6';g.fillRect(0,0,252,196);
   item.art(g,252,196);g.restore();
   g.fillStyle='#fff6df';g.fillRect(x,y+199,252,52);
@@ -172,7 +176,10 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    }
    span(2.80,.34,.16,.09,paint(trim));
    const headerHalf=Math.min(.43,1.58/length);
-   sign(point(.5-headerHalf,.185),point(.5+headerHalf,.185),base+2.80,.252,headers[side],wood?0:1);
+   if(id===144&&side===1){
+    const half=1.22/length;
+    mountedLettering(point(.5-half,.185),point(.5+half,.185),base+2.89,.45,id,'Comic City','comic-masthead');
+   }else sign(point(.5-headerHalf,.185),point(.5+headerHalf,.185),base+2.80,.252,headers[side],wood?0:1);
    span(2.60,.026,.048,.16,light,.035,.965);
    span(3.27,.11,.29,.15,paint(blank));
    const rows=2,columns=Math.max(Math.ceil(indices.length/rows),Math.floor((length-1.04)/.84),2);

@@ -83,7 +83,7 @@ export function canyonPicture(canvas,run,reduced=false){
  }
  drawHelicopter(g,run,reduced);
  g.fillStyle='#152e38';g.fillRect(0,0,W,20);g.fillRect(0,H-18,W,18);
- g.font='bold 11px monospace';g.fillStyle='#f6d795';g.textAlign='left';g.fillText('CANYON RELAY',10,14);
+ g.font='bold 11px monospace';g.fillStyle='#f6d795';g.textAlign='left';g.fillText('THUNDER BLADE',10,14);
  g.textAlign='center';g.fillStyle='#c5e3d4';g.fillText('GATE '+Math.min(course.length,run.gate+1)+' / '+course.length,W/2,14);
  g.textAlign='right';g.fillStyle='#f6d795';g.fillText(Math.min(24,Math.max(0,Math.ceil(24-run.time)))+' SEC',W-10,14);
  g.textAlign='left';g.fillText(run.last||'FLY THROUGH THE GOLD RINGS',10,H-5);g.textAlign='right';g.fillText(String(run.score).padStart(4,'0')+' PTS',W-10,H-5);

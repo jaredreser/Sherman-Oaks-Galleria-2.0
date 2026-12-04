@@ -78,7 +78,7 @@ export function buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,
  for(const u of [.012, .988])for(let j=0;j<11;j++)add(bulb,lamplight,at(jambLight(u),floor+.23+j*.28));
  bulb.dispose();
  panel(point(.24,.18),point(.76,.18),floor+3.82,.76,.14,enamel);
- for(const u of [.012,.988])panel(point(u,.02),point(u,3.30),floor+4.13,.24,.18,enamel);
+ for(const u of [.012,.988])panel(point(u,.02),point(u,arcadePortal.recess),floor+4.13,.24,.18,enamel);
  const logo=roomGraphic(824,152,entranceClock);
  picture(point(.245,.255),point(.755,.255),3.82,.72,logo);
  // The return sign faces visitors approaching from the food court along the shorter frontage.
@@ -130,7 +130,7 @@ export function buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,
  box(changerPoint(0,.40),floor+.32,.39,.13,.10,black,changerAngle);
  box(changerPoint(0,.445),floor+.25,.40,.026,.08,trim,changerAngle);
  // Small pools of amber light are suggested by the shades' luminous undersides.
- for(const p of [[241,223],[262,206],[257,228]]){
+ for(const p of [[245.4,215],[261.6,215],[245.4,228],[261.6,228]]){
   cylinder(p,floor+4.11,.015,.50,black);cylinder(p,floor+3.82,.21,.13,enamel,true);
   cylinder(p,floor+3.75,.185,.018,lamplight,true);
  }

@@ -210,7 +210,10 @@ function paintStore(g,width,id,name,style){
  const h=128,w=width,{finish,ground,edge,ink}=style;
  g.fillStyle=ground;g.fillRect(0,0,w,h);
  if(id===350){pacificMarquee(g,w,style);return}
- if(id===144){comicCitySign(g,w,style);return}
+ if(id===144){
+  g.fillStyle='#ffffff';g.font='80px '+blockFace;g.textAlign='center';g.textBaseline='middle';
+  g.fillText('COMIC CITY',w/2,65,w*.80);return;
+ }
  if(id===106){toyTrainSign(g,w,style);return}
  if(id===375){samGoodySign(g,w,style);return}
  if(finish==='deco'){
@@ -297,12 +300,15 @@ export function createShopSigns(){
  const sheetSize=2048,cellW=512,cellH=128,columns=sheetSize/cellW,capacity=columns*sheetSize/cellH;
  const sheets=[],entries=[];
  function paint(entry){
-  const {sheet,px,py,id,name,width,style,menu}=entry,{ctx}=sheet;
+  const {sheet,px,py,id,name,width,style,face}=entry,{ctx}=sheet;
   ctx.save();ctx.beginPath();ctx.rect(px,py,cellW,cellH);ctx.clip();ctx.translate(px,py);ctx.scale(cellW/width,1);
-  if(menu)paintMenu(ctx,width,id,style);else paintStore(ctx,width,id,name,style);
+  if(face==='counter-menu')paintMenu(ctx,width,id,style);
+  else if(face==='comic-masthead'){
+   ctx.fillStyle=style.ground;ctx.fillRect(0,0,width,128);comicCitySign(ctx,width,style);
+  }else paintStore(ctx,width,id,name,style);
   ctx.restore();
  }
- function allocate(id,name,aspect,menu=false){
+ function allocate(id,name,aspect,face){
   const index=entries.length,slot=index%capacity;
   if(slot===0){
    const c=document.createElement('canvas');c.width=c.height=sheetSize;
@@ -310,7 +316,7 @@ export function createShopSigns(){
    sheets.push({ctx:c.getContext('2d'),tex,mat:new T.MeshBasicMaterial({map:tex,toneMapped:false})});
   }
   const sheet=sheets[sheets.length-1],px=(slot%columns)*cellW,py=Math.floor(slot/columns)*cellH;
-  const entry={id,name,menu,width:cellH*aspect,style:storefrontTreatment(id),sheet,px,py};
+  const entry={id,name,face,width:cellH*aspect,style:storefrontTreatment(id),sheet,px,py};
   entries.push(entry);paint(entry);sheet.tex.needsUpdate=true;
   return {mat:sheet.mat,u:(px+1)/sheetSize,v:1-(py+cellH-1)/sheetSize,du:(cellW-2)/sheetSize,dv:(cellH-2)/sheetSize};
  }
