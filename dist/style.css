@@ -164,6 +164,13 @@ html,body{margin:0;height:100%}
  #galleria-window .era-switch span{font-size:17px}#galleria-window .era-switch small{font-size:10px}
  #galleria-window #street-switch{grid-area:street;justify-self:end}#galleria-window #time-choice{grid-area:light;font-size:13px;padding:4px}
 }
-#galleria-window[data-light=sunset] #store-still:not(.rendered-light){filter:sepia(.33) saturate(1.14) brightness(.87)}
+#galleria-window[data-light=sunset] #store-still:not(.rendered-light){filter:sepia(.46) saturate(1.35) brightness(.93)}
 #galleria-window[data-light=cloudy] #store-still:not(.rendered-light){filter:saturate(.73) brightness(.85)}
 #galleria-window[data-light=night] #store-still:not(.rendered-light){filter:saturate(.79) brightness(.57)}
+
+#galleria-window .foot-actions{display:flex;align-items:center;gap:clamp(10px,2vw,24px)}
+#galleria-window.filming .mast,#galleria-window.filming footer,#galleria-window.filming .view:after,
+#galleria-window.filming .location,#galleria-window.filming .compass,#galleria-window.filming .touchpad,
+#galleria-window.filming #lift-controls,#galleria-window.filming #loading.still-notice{display:none}
+#galleria-window.filming #walk,#galleria-window.filming #walk:focus-visible{outline:0;cursor:none}
+@media(max-width:410px){#galleria-window footer .mobile-hint{font-size:11px;max-width:130px}}

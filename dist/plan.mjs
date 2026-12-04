@@ -1,3 +1,4 @@
+import {makeAuditoriumPlan} from './auditorium.mjs';
 import {mayDoor} from './north-parking.mjs';
 import {lowerPlazaHeight,lowerPlaces} from './lower-plaza-plan.mjs';
 import {cabinetGames} from './arcade-art.mjs';
@@ -236,7 +237,7 @@ export const retailRooms=retailBays.map(([id,slug,half,left,right,ld,rd])=>{
 });
 export const courtBenches=[
  {p:[128,147],yaw:-.54},{p:[147,224],yaw:-.62},
- {p:[155,247],yaw:-.53},{p:[191,253],yaw:.14}
+ {p:[169,245],yaw:-.53},{p:[191,253],yaw:.14}
 ];
 function atBench(x,z,{p,yaw}){
  const dx=(x-p[0])*SCALE,dz=(z-p[1])*SCALE;
@@ -246,6 +247,7 @@ function atBench(x,z,{p,yaw}){
 export const cinema=blocks[2][1];
 export const cinemaEntrance=cinema.ids.indexOf(350);
 export const cinemaFace=shopFace(cinema,cinemaEntrance);
+export const pacificAuditorium=makeAuditoriumPlan(cinemaFace,SCALE);
 export function backWalls(b){
  // Kay already supplies the full party wall on the east side of the theaters.
  const first=b.front.length-1+(b===cinema?1:0);
@@ -328,21 +330,38 @@ function apron(f){
  return [[outsideEnd,-halfWidth],[outsideEnd,halfWidth],[outsideEnd+8,halfWidth],[outsideEnd+8,-halfWidth]].map(([r,s])=>flightPoint(f,r,s));
 }
 export const landings=[[apron(flights[0])],[bridgeOutline,apron(flights[1]),apron(flights[2])],[bridgeOutline,apron(flights[3])]];
-export const holes=[[],...[1,2].map(f=>[
- // The middle-floor east gallery needs a continuous strip past the upper stair mouth.
- ...(f===1?[stairPoint(21,-13.4),stairPoint(9,-12.6),stairPoint(-12,-13.3),[175,207],[187,213]]:
-  [stairPoint(21,-15.8),stairPoint(9,-17),stairPoint(-12,-16),[193,206]]),
- [f===1?187:193,241],[176,f===1?255:258],[134,219],
- stairPoint(-12,17),stairPoint(9,17.5),stairPoint(21,16.3)
-])];
+export const escalatorEnds=[[185,236],[173.5,201]];
+// The axial coordinate runs uphill from the first comb plate to the second.
+// Side offsets are metres so the floor opening tracks the actual balustrades.
+export function escalatorPoint(t,side=0){
+ const [a,b]=escalatorEnds,dx=b[0]-a[0],dz=b[1]-a[1],span=Math.hypot(dx,dz)*SCALE;
+ return [a[0]+t*dx-dz*side/span,a[1]+t*dz+dx*side/span];
+}
+function atriumOpening(f,landingRim){
+ return [
+  ...(f===1?[stairPoint(21,-13.4),stairPoint(9,-12.6),stairPoint(-12,-13.3),...landingRim,[187,213]]:
+   [stairPoint(21,-15.8),stairPoint(9,-17),stairPoint(-12,-16),[193,206]]),
+  [f===1?187:193,241],[176,f===1?255:258],[134,219],
+  stairPoint(-12,17),stairPoint(9,17.5),stairPoint(21,16.3)
+ ];
+}
+// The edge follows both balustrades to the top tread so neither the fascia
+// nor the floor slab crosses a rider's path before the comb plate.
+const middleLandingRim=[[.85,-.83],[1,-.83],[1,.83],[.72,.83]].map(([t,s])=>escalatorPoint(t,s));
+export const holes=[[],atriumOpening(1,middleLandingRim),atriumOpening(2)];
+export const groundCourtOutline=atriumOpening(1,[[175,207]]);
 export const liftCenter=[175,232];
 export function inCabin(x,z){return x>=170.95&&x<=178.4&&Math.abs(z-232)<=3.44}
 export const lookouts=[[111,152],stairPoint(9,17.8),[132,213],[159,193],[191,213],[189,241]];
-export const escalatorEnds=[[185,236],[176,201]];
 export const liftDock=[[142,229],[171.4,229],[171.4,235],[142,235]];
-export const escalatorDocks=[[[182,235],[199,235],[199,241],[182,241]],[[173,196],[196,196],[196,202],[173,202]]];
-const onPad=(x,z,poly)=>inside(x,z,poly)||poly.some((a,i)=>nearSegment(x,z,[a,poly[(i+1)%poly.length]],.09));
-export const isDeck=(x,z,f)=>landings[f].some(p=>onPad(x,z,p))||onPad(x,z,liftDock)||escalatorDocks.some(p=>onPad(x,z,p))||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
+function escalatorLanding(start,end,left,right){
+ return [[start,left],[start,right],[end,right],[end,left]].map(([t,s])=>escalatorPoint(t,s));
+}
+export const escalatorDocks=[escalatorLanding(0,-.20,-.84,1.85),escalatorLanding(1,1.25,-.84,.84)];
+export function floorEscalatorDocks(f){return f===0?[escalatorDocks[0]]:f===2?[escalatorDocks[1]]:escalatorDocks}
+const onPad=(x,z,poly,margin=.09)=>inside(x,z,poly)||poly.some((a,i)=>nearSegment(x,z,[a,poly[(i+1)%poly.length]],margin));
+export const nearEscalatorDock=(x,z,f,margin=.09)=>floorEscalatorDocks(f).some(p=>onPad(x,z,p,margin));
+export const isDeck=(x,z,f)=>landings[f].some(p=>onPad(x,z,p))||onPad(x,z,liftDock)||nearEscalatorDock(x,z,f)||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
 
 export function heightAt(x,z,previous,liftY=0) {
  const lower=lowerPlazaHeight(x,z,previous,RISE);
@@ -381,6 +400,7 @@ export function heightAt(x,z,previous,liftY=0) {
  if(Math.abs(f*RISE-previous)>.34)return null;
  if(lookouts.some(p=>Math.hypot(x-p[0],z-p[1])<1.12))return null;
  if(f===0 && courtBenches.some(b=>atBench(x,z,b)))return null;
+ if(f===2&&pacificAuditorium.blocked(x,z))return null;
  if(retailRooms.some(r=>r.level===f && inRect(x,z,r.bounds) && r.racks.some(s=>s.blocks(x,z))))return null;
  if(isDeck(x,z,f))return f*RISE;
  if(f && inside(x,z,holes[f]))return null;
@@ -406,6 +426,7 @@ export const places=[
  {id:"food-court-signs",name:"Food court storefronts",level:2,p:[172,144],target:[198,156],pitch:.14},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[243.6,192.4],target:[254,202],pitch:.14},
  {id:"theatre",name:suiteName(350),directoryName:"Pacific Four Theaters · beside Kay Jewelers",level:2,p:[123,216.2],target:[123.5,235],pitch:.11},
+ {id:"escalator-landing",name:"Escalator landing",level:1,p:[171,193.1],target:[182.7,229],pitch:-.38,fov:76},
  {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},
  {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[252,218],target:[266,221],pitch:-.02},
  {id:"arcade-favorites",name:"Time-Out multiplayer cabinets",level:2,p:[258,212],target:[247,218],pitch:-.045},
@@ -424,6 +445,8 @@ export const places=[
   ['sam-goody',375,2,[143,130],[143,115],.27],
   ['chipyard',352,2,[122,205],[109,204.5],.30]
  ].map(([id,suite,level,p,target,pitch])=>({id,name:suiteName(suite),level,p,target,pitch})),
+ {id:"slavicks-plaza",name:"Slavick’s · Lower Plaza entrance",level:0,p:[173,263],target:[149,254.5],pitch:.07},
+ pacificAuditorium.view,
  ...lowerPlaces,
  ...retailRooms.map(r=>r.view),
  ...streetPlaces

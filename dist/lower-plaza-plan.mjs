@@ -1,14 +1,14 @@
 import {gridMetres,inRect,nearSegment,rectOutline} from './district-plan.mjs';
 
-// The remembered escalator was on the left of the glass elevator. The lower
-// floor's dimensions are interpretive. Distances across the escalators are metres.
-const head=[167,220],foot=[139,213],dx=foot[0]-head[0],dz=foot[1]-head[1];
+// The Level 1 landing is beside Slavick's, clear of the public shop aisle.
+// The mall floor covers the lower flight once there is full walking headroom.
+const head=[160,258.8],foot=[145,232.8],dx=foot[0]-head[0],dz=foot[1]-head[1];
 const length=Math.hypot(dx,dz),ux=dx/length,uz=dz/length;
-export const plazaTreads=32,plazaHalfWidth=1.30;
+export const plazaTreads=32,plazaHalfWidth=.78,plazaCover=18/plazaTreads;
 export function lowerEscalatorPoint(t,side=0){
  return [head[0]+t*dx-uz*side/gridMetres,head[1]+t*dz+ux*side/gridMetres];
 }
-export const lowerOpening=[[0,-plazaHalfWidth],[0,plazaHalfWidth],[1,plazaHalfWidth],[1,-plazaHalfWidth]].map(([t,s])=>lowerEscalatorPoint(t,s));
+export const lowerOpening=[[0,-plazaHalfWidth],[0,plazaHalfWidth],[plazaCover,plazaHalfWidth],[plazaCover,-plazaHalfWidth]].map(([t,s])=>lowerEscalatorPoint(t,s));
 export const lowerBounds=[99,193,181,315];
 export const lowerRestaurant=[99,193,132,257],lowerParking=[99,262,181,315];
 export const lowerOutline=rectOutline(lowerBounds);
@@ -38,14 +38,16 @@ export function lowerPlazaHeight(x,z,previous,rise){
  if(previous>.34)return undefined;
  const t=((x-head[0])*ux+(z-head[1])*uz)/length;
  const side=Math.abs((z-head[1])*ux-(x-head[0])*uz)*gridMetres;
+ // At concourse height the covered half is ordinary, continuous walking floor.
+ if(previous>=0 && t>plazaCover+.014)return undefined;
  if(t>=0 && t<=1 && side<=plazaHalfWidth+.07){
   const step=Math.min(plazaTreads,Math.floor(t*plazaTreads));
   const h=step===0?0:-rise*step/plazaTreads;
-  if(side<plazaHalfWidth-.10 && side>.085 && Math.abs(previous-h)<.34)return h;
+  if(side<plazaHalfWidth-.10 && Math.abs(previous-h)<.34)return h;
   if(previous>-rise+.34 || h < -rise+2.1)return null;
  }
  // Fixed balcony guards at the two sides and at the far end protect the well.
- if(previous>=-.34 && t>0 && t<1.018 && side<plazaHalfWidth+.15)return null;
+ if(previous>=-.34 && t>0 && t<plazaCover+.014 && side<plazaHalfWidth+.15)return null;
  if(previous>=-.34)return undefined;
  if(Math.abs(previous+rise)>.34 || !inRect(x,z,lowerBounds))return null;
  if(lowerWalls.some(edge=>nearSegment(x,z,edge,.75)))return null;

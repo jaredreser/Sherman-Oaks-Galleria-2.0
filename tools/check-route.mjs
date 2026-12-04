@@ -1,7 +1,8 @@
-import {lowerEscalatorPoint} from '../dist/lower-plaza-plan.mjs';
+import {pacificAuditorium} from '../dist/plan.mjs';
+import {lowerEscalatorPoint,lowerOpening,plazaCover,plazaHalfWidth} from '../dist/lower-plaza-plan.mjs';
 import assert from 'node:assert/strict';
 import {createWheelWalk} from '../dist/wheel-walk.mjs';
-import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,SCALE,retailRooms,courtBenches,places,suiteName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,escalatorEnds,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
+import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,SCALE,retailRooms,courtBenches,places,suiteName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,holes,escalatorEnds,escalatorPoint,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
 const [entry,leftLower,rightUpper,leftUpper]=flights;
 const foot=flightPoint(entry,entry.start+2),middle=stairPoint(24,0),top=stairPoint(24,0);
 const floorStarts=[foot,middle,top];
@@ -120,6 +121,19 @@ for(let f=0;f<2;f++){
  assert.equal(walkPath(ridePath,f*RISE),(f+1)*RISE);
  assert.equal(walkPath([...ridePath].reverse(),(f+1)*RISE),f*RISE);
 }
+// A walking-height test alone cannot detect a rail or slab across the incline.
+// The full body lane stays inside the Level 2 opening until the last tread.
+for(const side of [-.42,0,.42]){
+ for(let i=0;i<24;i++){
+  const t=.53+i*.02;
+  assert(inside(...escalatorPoint(t,side),holes[1]),'Level 2 balcony crosses the escalator');
+ }
+ const through=[-.10,0,1,1.30].map(t=>escalatorPoint(t,side));
+ for(const f of [0,1]){
+  assert.equal(walkPath(through,f*RISE),(f+1)*RISE);
+  assert.equal(walkPath([...through].reverse(),(f+1)*RISE),f*RISE);
+ }
+}
 for(let f=0;f<3;f++){
  const y=f*RISE,route=[[143,232],liftCenter];
  assert.equal(walkPath(route,y,y),y);
@@ -214,14 +228,38 @@ for(const point of [[-44,-85],[105,-52],[23,-21],[-34,-137],[20,-49],[20,57]]){
 }
 console.log('Verified the rear garage crossing and both May Co. entrances in each direction.');
 
-// Walk from the elevator doors to dinner and parking, then return on either lane.
-const lobby=[[165,232],[167,226],[172,224]];
-const downstairs=[[135,214],[137,223],[148,223],[139,233],[126,232],[139,233],[152,246],[152,264],[151,268]];
-for(const side of [-.64,.64]){
- const axis=[lowerEscalatorPoint(-.09,side),lowerEscalatorPoint(0,side),lowerEscalatorPoint(1,side),lowerEscalatorPoint(1.08,side)];
- const path=[...lobby,...axis,...downstairs];
- assert.equal(walkPath(path,0),-RISE);assert.equal(walkPath([...path].reverse(),-RISE),0);
- assert.equal(heightAt(...lowerEscalatorPoint(.55,side),0),null);
- assert.equal(heightAt(...lowerEscalatorPoint(.55,0),-.55*RISE),null);
+// Reach the compact escalator from the glass lift or from the jewelry store.
+const lowerApproach=[[165,232],[161,238],[162,244],[166,254],[166,264]];
+const lowerFoot=lowerEscalatorPoint(1.07);
+const downstairs=[lowerFoot,[139,233],[126,232],[139,233],[139,245],[143,252],[152,256],[152,264],[151,268]];
+for(const side of [-.36,0,.36]){
+ const axis=[-.09,0,1,1.055].map(t=>lowerEscalatorPoint(t,side));
+ const path=[...lowerApproach,...axis,...downstairs];
+ assert.equal(walkPath(path,0),-RISE);
+ assert.equal(walkPath([...path].reverse(),-RISE),0);
+ assert.equal(heightAt(...lowerEscalatorPoint(.37,side),0),null);
+ assert.equal(heightAt(...lowerEscalatorPoint(plazaCover+.05,side),0),0);
 }
-console.log('Verified both Lower Plaza lanes to the restaurant and parking and back to Level 1.');
+const jewelers=blocks[0].find(row=>row.ids.includes(126)),door=shopFace(jewelers,jewelers.ids.indexOf(126));
+const jewelersRoute=[door.point(.5,1.05),[154,264],[162,264],lowerEscalatorPoint(-.09)];
+assert.equal(walkPath(jewelersRoute,0),0);
+assert(Math.hypot(...door.point(.5).map((v,i)=>v-lowerEscalatorPoint(0)[i]))*SCALE<3.50);
+const wellLength=Math.hypot(...lowerOpening[2].map((v,i)=>v-lowerOpening[1][i]))*SCALE;
+assert(wellLength*2*plazaHalfWidth<8.5);
+console.log('Verified the compact Lower Plaza opening, nearby storefront aisle, covered floor and walk to dinner and parking.');
+
+// The center aisle runs from the ticket opening through the foyer to the screen.
+const screenRoom=pacificAuditorium;
+const foyerToScreen=[theaterView.p,theaterFace.point(.5,1.1),theaterFace.point(.5,-3),
+ screenRoom.point(0,6.1),screenRoom.view.p,screenRoom.point(screenRoom.middle,19.65)];
+assert.equal(walkPath(foyerToScreen,2*RISE),2*RISE);
+assert.equal(walkPath([...foyerToScreen].reverse(),2*RISE),2*RISE);
+for(const [x,d] of screenRoom.seats){
+ assert.equal(heightAt(...screenRoom.point(x,d),2*RISE),null);
+}
+for(const x of [screenRoom.left+.57,screenRoom.right-.57]){
+ const aisle=[screenRoom.point(screenRoom.middle,7.10),screenRoom.point(x,7.10),
+  screenRoom.point(x,16.35),screenRoom.point(screenRoom.middle,16.35)];
+ assert.equal(walkPath(aisle,2*RISE),2*RISE);
+}
+console.log('Verified both directions through the Pacific Four foyer, both side aisles, all seats and the projection-screen approach.');

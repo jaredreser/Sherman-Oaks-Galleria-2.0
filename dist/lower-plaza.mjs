@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {RISE} from './plan.mjs';
 import {rectOutline} from './district-plan.mjs';
-import {lowerEscalatorPoint,plazaTreads,plazaHalfWidth,lowerOpening,lowerOutline,lowerRestaurant,lowerParking,lowerWalls,boothRows,tableCenters,lowerCars,lowerColumns} from './lower-plaza-plan.mjs';
+import {lowerEscalatorPoint,plazaTreads,plazaHalfWidth,plazaCover,lowerOpening,lowerOutline,lowerRestaurant,lowerParking,lowerWalls,boothRows,tableCenters,lowerCars,lowerColumns} from './lower-plaza-plan.mjs';
 
 export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,railBetween,quad,cream,black,glow,trim}){
  const floor=-RISE;
@@ -71,7 +71,7 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
  }
  wayfinding(1,'Lower Plaza','P. EYE McFLY’S    •    COVERED PARKING');
  wayfinding(2,'PARKING','LOWER PLAZA    •    PEDESTRIAN ENTRY');
- wayfinding(3,'GALLERIA','▲   ESCALATORS TO THE ATRIUM');
+ wayfinding(3,'GALLERIA','▲   ESCALATOR TO SLAVICK’S');
  design(4,()=>{
   card('#e2cf9c','#563d2d');ink('THE PRIVATE EYE',390,65,'bold 62px Georgia','#392b26');
   ink('Midnight on Ventura',390,135,'italic 45px Georgia','#67432f');magnifier(91,109,22,'#51382c');
@@ -101,35 +101,32 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
   panel(a,b,floor+.85,.055,.21,brass);
  }
  const pair=lowerEscalatorPoint,w=plazaHalfWidth;
- for(const [a,b] of lines(lowerOpening))panel(a,b,-.17,.34,.06,trim);
+ // Leave the entrance flush. The parapet ends where the flight passes under Level 1.
  for(const s of [-w,w]){
-  railBetween(pair(0,s),pair(1,s),.01);
-  // Side plates follow the full flight without a wall across the lower exit.
+  panel(pair(0,s),pair(plazaCover,s),-.17,.34,.065,trim);
+  railBetween(pair(0,s),pair(plazaCover,s),.01);
   const a=pair(0,s),b=pair(1,s);
   quad([at(a,.69),at(b,floor+.69),at(b,floor-.21),at(a,-.21)],concrete);
-  beam(a,.81,b,floor+.81,.076,black);
+  beam(a,.81,b,floor+.81,.061,black);
+  beam(a,.12,b,floor+.12,.04,trim);
  }
- railBetween(pair(1,-w),pair(1,w),.01);
- beam(pair(0),.76,pair(1),floor+.76,.067,black);
- beam(pair(0),.55,pair(1),floor+.55,.10,trim,true);
+ panel(pair(plazaCover,-w),pair(plazaCover,w),-.17,.34,.065,trim);
+ railBetween(pair(plazaCover,-w),pair(plazaCover,w),.01);
  for(let i=0;i<plazaTreads;i++){
-  const t=i/plazaTreads,next=(i+1)/plazaTreads,h=floor*t;
-  for(const [left,right] of [[-w+.04,-.035],[.035,w-.04]]){
-   shape([pair(t,left),pair(t,right),pair(next,right),pair(next,left)],[],h+.003,concrete);
-   panel(pair(next,left),pair(next,right),h+floor/plazaTreads*.5,-floor/plazaTreads,.018,black);
-   panel(pair(next,left),pair(next,right),h+.007,.012,.033,trim);
-  }
+  const t=i/plazaTreads,next=(i+1)/plazaTreads,h=floor*t,left=-w+.04,right=w-.04;
+  shape([pair(t,left),pair(t,right),pair(next,right),pair(next,left)],[],h+.003,concrete);
+  panel(pair(next,left),pair(next,right),h+floor/plazaTreads*.5,-floor/plazaTreads,.018,black);
+  panel(pair(next,left),pair(next,right),h+.007,.012,.033,brass);
  }
  for(const t of [0,1]){
   const a=t===0?-.042:1,b=t===0?0:1.042;
   shape([pair(a,-w),pair(a,w),pair(b,w),pair(b,-w)],[],floor*t+.012,trim);
  }
- const marker=pair(-.09,1.93);
- box(marker,.74,.15,1.45,.13,brass);
- const [mx,mz]=marker;
- panel([mx-1.75,mz],[mx+1.75,mz],1.37,.5,.10,blue);
- placard([mx+1.75,mz-.19],[mx-1.75,mz-.19],1.37,.46,1);
- placard([mx-1.75,mz+.19],[mx+1.75,mz+.19],1.37,.46,1);
+ // A small double-sided guide is mounted on the outside of the handrail.
+ const guideSide=w+.10,a=pair(.035,guideSide),b=pair(.20,guideSide);
+ panel(a,b,.77,.37,.056,blue);
+ placard(pair(.035,guideSide+.10),pair(.20,guideSide+.10),.77,.32,1);
+ placard(pair(.20,guideSide-.10),pair(.035,guideSide-.10),.77,.32,1);
 
  // Paneled restaurant front, broad open doorway, leaded panes and brass jambs.
  fill(lowerRestaurant,floor+.009,diningFloor);
@@ -190,9 +187,9 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
    cylinder([x,z],floor+3.0,.25,.045,brass,true);
   }
  }
- for(const z of [205,229,250]){
-  panel([139,z],[175,z],ceiling-.13,.105,.3,trim);
-  panel([140,z],[174,z],ceiling-.192,.022,.2,glow);
+ for(const [z,start] of [[205,139],[229,139],[250,162]]){
+  panel([start,z],[175,z],ceiling-.13,.105,.3,trim);
+  panel([start+1,z],[174,z],ceiling-.192,.022,.2,glow);
  }
  placard([160.7,261.64],[147.3,261.64],floor+3.12,.66,2);
  panel([147,262],[161,262],floor+3.14,1.02,.16,stone);

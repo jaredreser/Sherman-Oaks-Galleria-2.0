@@ -5,7 +5,7 @@ import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaLink,districtBu
 import {storeStock} from './store-stock.mjs';
 import {shopFontFamilies} from './shop-signs.mjs';
 import {buildMall} from './architecture.mjs';
-import {world,grid,RISE,outer,holes,blocks,inside,retailRooms,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,escalatorDocks,liftCenter,inCabin} from './plan.mjs';
+import {world,grid,RISE,outer,holes,blocks,inside,retailRooms,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
 import {createWheelWalk} from './wheel-walk.mjs';
 const root=document.getElementById('galleria-window');
@@ -117,7 +117,7 @@ function updateLabels(){
  const site=nearestPlace(outside?-2:f,gx,gz);
  let name=['Ground concourse','Second-floor concourse','Third-floor concourse'][f];
  if(outside)name=site&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<12?site.name:streetLocation(gx,gz);
- else if(y<-.05)name=y> -RISE+.2?'Lower Plaza escalators':inRect(gx,gz,lowerRestaurant)?'P. Eye McFly’s restaurant':inRect(gx,gz,lowerParking)?'Lower Plaza parking':'Lower Plaza';
+ else if(y<-.05)name=y> -RISE+.2?'Lower Plaza escalator':inRect(gx,gz,lowerRestaurant)?'P. Eye McFly’s restaurant':inRect(gx,gz,lowerParking)?'Lower Plaza parking':'Lower Plaza';
  else if(f===0&&gz>=376)name=site?.id==='robinsons-counters'&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<22?site.name:'Robinson’s';
  else if(f===0&&gz<56)name='May Co.';
  else if(inCabin(gx,gz))name='Glass elevator';
@@ -180,7 +180,7 @@ function renderMap(){
    draw(lowerOpening,'#c2ad92','#897760');
   }
   if(f)draw(holes[f],'#fcf8ec','#a49b83');
-  for(const deck of [...landings[f],liftDock,...escalatorDocks])draw(deck,'#e3d6ba','#b4a98f');
+  for(const deck of [...landings[f],liftDock,...floorEscalatorDocks(f)])draw(deck,'#e3d6ba','#b4a98f');
   for(const platform of halfLandings.filter(p=>Math.abs(p.height-f*RISE)<=RISE*.51))draw(platform.poly,'#e5d2b5','#99856e');
   for(const flight of flights.filter(r=>Math.abs(r.base+RISE/4-f*RISE)<.76*RISE)){
    const {start,end,halfWidth:w}=flight;
@@ -225,6 +225,7 @@ function openVisit(){
 }
 $('visit-action').onclick=openVisit;
 function openPanel(type){
+ if(root.classList.contains('filming'))setFilming(false);
  wheel.clear();keys.clear();held.clear();const dir=type==='directory',stock=type==='stock';
  if(stock&&!currentShop)return;
  for(const name of ['directory','help','stock','photo','cinema'])$(name+'-content').hidden=name!==type;
@@ -251,13 +252,25 @@ $('map').onclick=e=>{const r=e.target.getBoundingClientRect();
  const scale=Math.min(r.width/340,r.height/435),frame=mapFrame(mapLevel),px=((e.clientX-r.left-(r.width-340*scale)/2)/scale-frame.x)/frame.s,pz=((e.clientY-r.top-(r.height-435*scale)/2)/scale-frame.y)/frame.s;
  const match=nearestPlace(mapLevel,px,pz,15/frame.s);if(match)go(match);
 };
-let pointer=null,lx=0,ly=0;
-canvas.addEventListener('pointerdown',e=>{if(pointer!==null)return;canvas.focus({preventScroll:true});pointer=e.pointerId;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(pointer)});
-canvas.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;yaw+=(e.clientX-lx)*.0042;pitch=T.MathUtils.clamp(pitch-(e.clientY-ly)*.0036,-1.15,1.28);lx=e.clientX;ly=e.clientY;dirty=true});
+function setFilming(on){
+ root.classList.toggle('filming',on);
+ canvas.setAttribute('aria-label',on?'Recording view. Press H or Escape to show controls.':'Interactive mall. Move with W A S D or arrow keys and drag to look.');
+ canvas.focus({preventScroll:true});dirty=true;
+}
+$('film-view').onclick=()=>setFilming(true);
+let pointer=null,lx=0,ly=0,pointerTravel=0;
+canvas.addEventListener('pointerdown',e=>{if(pointer!==null)return;canvas.focus({preventScroll:true});pointer=e.pointerId;pointerTravel=0;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(pointer)});
+canvas.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;pointerTravel+=Math.hypot(e.clientX-lx,e.clientY-ly);yaw+=(e.clientX-lx)*.0042;pitch=T.MathUtils.clamp(pitch-(e.clientY-ly)*.0036,-1.15,1.28);lx=e.clientX;ly=e.clientY;dirty=true});
+canvas.addEventListener('pointerup',e=>{
+ if(pointer===e.pointerId&&pointerTravel<5&&root.classList.contains('filming'))setFilming(false);
+});
 canvas.addEventListener('lostpointercapture',()=>pointer=null);
 const movementKeys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'];
 root.addEventListener('keydown',e=>{if(panel.open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.target instanceof HTMLSelectElement)return;
+ if(e.code==='KeyH'||(e.code==='Escape'&&root.classList.contains('filming'))){
+  e.preventDefault();if(!e.repeat)setFilming(e.code==='KeyH'&&!root.classList.contains('filming'));return;
+ }
  if(movementKeys.includes(e.code)){e.preventDefault();keys.add(e.code)}
  if(e.code==='KeyE'&&(currentShop||nearVisit)&&!e.repeat){e.preventDefault();if(currentShop)openPanel('stock');else openVisit()}
  if(e.code==='KeyM'){e.preventDefault();openPanel('directory')}
@@ -292,7 +305,12 @@ function initialise(){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  scene=new T.Scene();applyLighting=createMallLighting(scene,renderer);
  camera=new T.PerspectiveCamera(69,1,.065,2250);camera.rotation.order='YXZ';
- model=buildMall(scene);changeFinish(finishChoice.value,true);ready=true;
+ model=buildMall(scene);
+ const projection=$('projected-title');
+ const lightScreen=()=>{model.showProjection(projection);dirty=true};
+ if(projection.complete&&projection.naturalWidth)lightScreen();
+ else projection.addEventListener('load',lightScreen,{once:true});
+ changeFinish(finishChoice.value,true);ready=true;
  if(document.fonts){
   Promise.allSettled(shopFontFamilies.map(family=>document.fonts.load('72px "'+family+'"'))).then(()=>{
    model.redrawStorefrontSigns();dirty=true;
@@ -366,7 +384,7 @@ function openStillViews(){
   const plazaIndex=plazaIds.indexOf(viewId),tiled=weather||plazaIndex!==-1;
   const sheetId=weather?'weather-files':plazaIndex!==-1?'plaza-files':viewId+'-files';
   const extra=$(sheetId)?.dataset.model;
-  still.classList.toggle('rendered-light',weather);
+  still.classList.toggle('rendered-light',weather||viewId==='cinema-screen');
   const originalFinish=finishChoice.value==='brick';
   let i=views.indexOf(viewId);
   if(viewId==='theatre')i=originalFinish?10:9;
@@ -389,9 +407,11 @@ function openStillViews(){
    still.getContext('2d').drawImage(separate,(index%columns)*sw,Math.floor(index/columns)*sh,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;
   }
   if(separate?.naturalWidth){
-   const scale=Math.min(w/separate.naturalWidth,h/separate.naturalHeight);
-   const dw=scale*separate.naturalWidth,dh=scale*separate.naturalHeight,ctx=still.getContext('2d');
-   ctx.fillStyle='#2b302c';ctx.fillRect(0,0,w,h);ctx.drawImage(separate,(w-dw)/2,(h-dh)/2,dw,dh);return;
+   const paired=viewId==='slavicks-plaza'||viewId==='escalator-landing';
+   const sw=separate.naturalWidth,sh=separate.naturalHeight/(paired?2:1);
+   const scale=Math.min(w/sw,h/sh);
+   const dw=scale*sw,dh=scale*sh,ctx=still.getContext('2d');
+   ctx.fillStyle='#2b302c';ctx.fillRect(0,0,w,h);ctx.drawImage(separate,0,paired&&originalFinish?sh:0,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;
   }
   const sw=sheet.naturalWidth/3,sh=sheet.naturalHeight/4;
   const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;

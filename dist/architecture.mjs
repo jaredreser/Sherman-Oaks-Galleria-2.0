@@ -1,3 +1,5 @@
+import {buildAuditorium} from './auditorium.mjs';
+import {pacificAuditorium} from './plan.mjs';
 import * as T from './vendor/three.module.min.js';
 import {attractStrip,cabinetMarquee} from './arcade-art.mjs';
 import {polishedStone,courtReflection,rustCarpet} from './atrium-finishes.mjs';
@@ -9,7 +11,7 @@ import {buildLowerPlaza} from './lower-plaza.mjs';
 import {lowerOpening} from './lower-plaza-plan.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
-import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
+import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
 
 export function buildMall(scene) {
  const shared=new Map(),original=new Map(),renovated=new Map(),materials={},temps=[];
@@ -106,7 +108,7 @@ export function buildMall(scene) {
  const storefrontSigns=createShopSigns();
  const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder});
  const drawFoodCounter=createFoodCounterDetails({add,at,material,trim});
- let setCinemaProgram;
+ let setCinemaProgram,showProjection;
  function mountedLettering(start,end,y,height,id,name,menu=false){
   const a=at(start,y),b=at(end,y),width=a.distanceTo(b);
   const {mat,u,v,du,dv}=storefrontSigns.allocate(id,name,width/height,menu);
@@ -187,6 +189,7 @@ export function buildMall(scene) {
    const a=point(0),c=point(1);
    const id=b.ids[i],name=suiteName(id),wall=palette[id%palette.length],isArc=b===arcade;
    if(b===cinema && i===cinemaEntrance){
+    showProjection=buildAuditorium({room:pacificAuditorium,base,box,panel,at,add});
     setCinemaProgram=buildPacificTheater({point,w,base,windows,panel,box,cylinder,at,add,mountedLettering,trim,black,material});
     continue;
    }
@@ -264,9 +267,9 @@ export function buildMall(scene) {
    shape(outer[0],[lowerOpening],0,tiles);
    variant(original,()=>{
     // The inset brick court sits inside a pale border and carpeted shopping aisles.
-    const ring=(sx,sz)=>holes[1].map(([x,z])=>[155+(x-155)*sx,205+(z-205)*sz]);
+    const ring=(sx,sz)=>groundCourtOutline.map(([x,z])=>[155+(x-155)*sx,205+(z-205)*sz]);
     const insideEdge=ring(1.14,1.11),outsideEdge=ring(1.23,1.17);
-    shape(outer[0],[outsideEdge],.006,redCarpet);
+    shape(outer[0],[outsideEdge,lowerOpening],.006,redCarpet);
     shape(outsideEdge,[insideEdge],.006,paving);
    });
   }
@@ -277,7 +280,9 @@ export function buildMall(scene) {
     variant(renovated,()=>panel(a,b,y-.28,.53,.19,cream));
     const parts=Math.max(1,Math.ceil(at(a,y).distanceTo(at(b,y))/0.85));let start=null;
     for(let k=0;k<=parts;k++){
-     const allowed=k<parts&&!isDeck(...mix(a,b,(k+.5)/parts),f);
+     const middle=mix(a,b,(k+.5)/parts);
+     // The panel extends half a segment to each side of its sample point.
+     const allowed=k<parts&&!isDeck(...middle,f)&&!nearEscalatorDock(...middle,f,.46/SCALE);
      if(allowed&&start===null)start=k;
      if(!allowed&&start!==null){railBetween(mix(a,b,start/parts),mix(a,b,k/parts),y);start=null}
     }
@@ -315,7 +320,7 @@ export function buildMall(scene) {
    const y=f*RISE;cylinder(p,y-.18,1.23,.4,cream,true);
    for(let j=0;j<14;j++){
     const arc=k=>[p[0]+Math.cos(k/14*Math.PI*2)*3.86,p[1]+Math.sin(k/14*Math.PI*2)*3.86];
-    if(inside(...arc(j+.5),holes[f])&&!landings[f].some(deck=>inside(...arc(j+.5),deck)))railBetween(arc(j),arc(j+1),y);
+    if(inside(...arc(j+.5),holes[f])&&![...landings[f],...floorEscalatorDocks(f)].some(deck=>inside(...arc(j+.5),deck)))railBetween(arc(j),arc(j+1),y);
    }
   }
  }
@@ -326,7 +331,7 @@ export function buildMall(scene) {
    const count=Math.floor(length/3.5),y=level*RISE;
    for(let i=0;i<count;i++){
     const edge=mix(a,b,(i+.5)/count);
-    if(edge[1]<199||isDeck(...edge,level)||lookouts.some(q=>Math.hypot(q[0]-edge[0],q[1]-edge[1])<5))continue;
+    if(edge[1]<199||isDeck(...edge,level)||nearEscalatorDock(...edge,level,.94/SCALE)||lookouts.some(q=>Math.hypot(q[0]-edge[0],q[1]-edge[1])<5))continue;
     let nx=-Math.sin(angle),nz=Math.cos(angle);
     if(!inside(edge[0]+nx,edge[1]+nz,holes[level])){nx=-nx;nz=-nz}
     const p=[edge[0]+nx*.57,edge[1]+nz*.57],r=qYaw(-angle);
@@ -404,7 +409,7 @@ export function buildMall(scene) {
  }
  for(let f=0;f<3;f++){
   const y=f*RISE;
-  for(const deck of [liftDock,...escalatorDocks]){
+  for(const deck of [liftDock,...floorEscalatorDocks(f)]){
    variant(original,()=>shape(deck,[],y+.011,f?redCarpet:tiles));
    variant(renovated,()=>shape(deck,[],y+.002,cream));
    if(f)for(const [a,b] of edges(deck))panel(a,b,y-.10,.2,.085,cream);
@@ -475,6 +480,17 @@ export function buildMall(scene) {
  const escalatorSkirt=material('escalator enamel',0xf0eee8,{side:T.DoubleSide,roughness:.39});
  const [ea,eb]=escalatorEnds,angle=-Math.atan2(eb[1]-ea[1],eb[0]-ea[0]);
  for(let f=0;f<2;f++){
+  // Short fluted landing plates and a brass comb make the step-off visible.
+  for(const [end,direction] of [[0,-1],[1,1]]){
+   const y=(f+end)*RISE+.026;
+   const comb=escalatorPoint(end),apron=escalatorPoint(end+direction*.065);
+   panel(comb,apron,y,.021,1.22,stairMat);
+   for(let rib=-4;rib<=4;rib++){
+    const s=rib*.126;
+    panel(escalatorPoint(end+direction*.006,s),escalatorPoint(end+direction*.058,s),y+.014,.009,.016,trim);
+   }
+   panel(escalatorPoint(end,-.60),escalatorPoint(end,.60),y+.017,.013,.045,brass);
+  }
   for(let i=0;i<30;i++){
    const p=mix(ea,eb,(i+.5)/30),h=(f+(i+1)/30)*RISE;
    box(p,h-RISE/60,.39,RISE/30,1.21,stairMat,angle);
@@ -648,7 +664,7 @@ export function buildMall(scene) {
  setFinish(true);
  [boxG,cylG,roundG,...temps].forEach(g=>g.dispose());
  return {
-  setFinish,setCinemaProgram,redrawStorefrontSigns:storefrontSigns.redraw,
+  setFinish,setCinemaProgram,showProjection,redrawStorefrontSigns:storefrontSigns.redraw,
   refreshScreens(frame){screenTextures.forEach((tex,i)=>tex.offset.x=((frame+i)%4)/4)},
   moveCabin(height){car.position.y=height}
  };
