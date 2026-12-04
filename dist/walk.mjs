@@ -10,23 +10,31 @@ const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,sun,hemisphere,bounce,lastLightMode,model,lastArcadeFrame=-1,ready=false,first=true;
 const finishChoice=$('finish-choice');
 const eraButtons=Array.from(root.querySelectorAll('[data-finish]'));
-function changeFinish(finish){
+// On the public walkthrough the address doubles as a bookmark for a directory stop.
+function updateBookmark(){
+ if(window.self!==window.top || !/^https?:$/.test(location.protocol) || !viewId)return;
+ const url=new URL(location.href);url.hash=viewId;
+ if(finishChoice.value==='brick')url.searchParams.set('finish','1981');
+ else url.searchParams.delete('finish');
+ if(url.href!==location.href)history.replaceState(history.state,'',url);
+}
+function changeFinish(finish,bookmark=false){
  const photo=finish==='photo';
  finishChoice.value=finish;
  for(const button of eraButtons)button.setAttribute('aria-pressed',String(button.dataset.finish===finish));
  if(model){model.setFinish(photo);renderer.shadowMap.needsUpdate=true}
- lastLightMode=undefined;dirty=true;redrawStill?.();
+ lastLightMode=undefined;dirty=true;redrawStill?.();if(bookmark)updateBookmark();
 }
-for(const button of eraButtons)button.onclick=()=>changeFinish(button.dataset.finish);
-finishChoice.onchange=()=>changeFinish(finishChoice.value);
+for(const button of eraButtons)button.onclick=()=>changeFinish(button.dataset.finish,true);
+finishChoice.onchange=()=>changeFinish(finishChoice.value,true);
 let redrawStill=null,viewId=null;
 let liftY=0,liftTarget=0,eyeY=0;
 const liftMoving=()=>liftY!==liftTarget;
 const level=()=>Math.max(0,Math.min(2,Math.round(y/RISE)));
-const go=p=>{
+const go=(p,bookmark=true)=>{
  viewId=p.id;[x,z]=world(p.p);y=p.level*RISE;eyeY=y;
  yaw=Math.atan2(p.target[0]-p.p[0],-(p.target[1]-p.p[1]));pitch=p.pitch;dirty=true;updateLabels();if(panel.open)panel.close();
- redrawStill?.();canvas.focus({preventScroll:true});
+ if(bookmark)updateBookmark();redrawStill?.();canvas.focus({preventScroll:true});
 };
 function isOutside(gx,gz){
  const f=level();
@@ -43,7 +51,16 @@ function streetLocation(gx,gz){
 }
 function currentMap(){const [gx,gz]=grid([x,z]);return isOutside(gx,gz)?-1:level()}
 const exteriorShopViews=new Set(retailRooms.map(room=>room.slug));
-function mapPlaces(f){return places.filter(p=>f===-1?p.outdoor:!p.outdoor&&p.level===f&&!exteriorShopViews.has(p.id))}
+const mapFloors=[-1,0,1,2].map(f=>places.filter(p=>f===-1?p.outdoor:!p.outdoor&&p.level===f&&!exteriorShopViews.has(p.id)));
+const mapPlaces=f=>mapFloors[f+1];
+function nearestPlace(f,x,z,radius=Infinity){
+ let nearest=null,best=radius*radius;
+ for(const p of mapPlaces(f)){
+  const dx=p.p[0]-x,dz=p.p[1]-z,d=dx*dx+dz*dz;
+  if(d<best){nearest=p;best=d}
+ }
+ return nearest;
+}
 let currentShop=null;
 let browsing=null;
 function updateLift(gx,gz){
@@ -71,7 +88,7 @@ for(const b of $('lift-levels').querySelectorAll('button'))b.onclick=()=>{
 };
 function updateLabels(){
  const f=level(),[gx,gz]=grid([x,z]),outside=isOutside(gx,gz);
- const site=mapPlaces(outside?-1:f).sort((a,b)=>Math.hypot(a.p[0]-gx,a.p[1]-gz)-Math.hypot(b.p[0]-gx,b.p[1]-gz))[0];
+ const site=nearestPlace(outside?-1:f,gx,gz);
  let name=['Ground concourse','Second-floor concourse','Third-floor concourse'][f];
  if(outside)name=['corner-sign','robinsons-sign'].includes(site?.id)&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<12?site.name:streetLocation(gx,gz);
  else if(f===0&&gz>=376)name='Robinson’s';
@@ -120,7 +137,7 @@ function renderMap(){
  g.restore();
  root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===f)));
  const listEl=$('places');listEl.replaceChildren();
- list.forEach((p,i)=>{const b=document.createElement('button'),n=document.createElement('span');n.className='place-index';n.textContent=i+1;b.append(n,document.createTextNode(p.name));b.onclick=()=>go(p);listEl.append(b)});
+ list.forEach((p,i)=>{const b=document.createElement('button'),n=document.createElement('span');n.className='place-index';n.textContent=i+1;b.append(n,document.createTextNode(p.directoryName||p.name));b.onclick=()=>go(p);listEl.append(b)});
 }
 function showItem(index){
  const list=storeStock[browsing.id].items;
@@ -164,7 +181,7 @@ $('reset').onclick=()=>go(places[0]);
 root.querySelectorAll('[data-floor]').forEach(b=>b.onclick=()=>{mapLevel=+b.dataset.floor;renderMap()});
 $('map').onclick=e=>{const r=e.target.getBoundingClientRect();
  const scale=Math.min(r.width/340,r.height/435),frame=mapFrame(mapLevel),px=((e.clientX-r.left-(r.width-340*scale)/2)/scale-frame.x)/frame.s,pz=((e.clientY-r.top-(r.height-435*scale)/2)/scale-frame.y)/frame.s;
- const match=mapPlaces(mapLevel).sort((a,b)=>Math.hypot(px-a.p[0],pz-a.p[1])-Math.hypot(px-b.p[0],pz-b.p[1])).find(p=>Math.hypot(px-p.p[0],pz-p.p[1])<=15/frame.s);if(match)go(match);
+ const match=nearestPlace(mapLevel,px,pz,15/frame.s);if(match)go(match);
 };
 let pointer=null,lx=0,ly=0;
 canvas.addEventListener('pointerdown',e=>{if(pointer!==null)return;canvas.focus({preventScroll:true});pointer=e.pointerId;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(pointer)});
@@ -214,7 +231,7 @@ function initialise(){
    gl_FragColor=vec4(mix(sky,cloudColor,density*.94),1.);}`
  });
  scene.add(new T.Mesh(new T.SphereGeometry(1750,48,24),sky));
- model=buildMall(scene);changeFinish(finishChoice.value);ready=true;
+ model=buildMall(scene);changeFinish(finishChoice.value,true);ready=true;
  if(document.fonts){
   Promise.allSettled(shopFontFamilies.map(family=>document.fonts.load('72px "'+family+'"'))).then(()=>{
    model.redrawStorefrontSigns();dirty=true;
@@ -271,23 +288,27 @@ function tick(time){
 const initialFinish=new URLSearchParams(window.location.search).get('finish')||root.dataset.initialFinish;
 changeFinish(initialFinish==='1981'?'brick':'photo');
 const requestedView=window.location.hash.slice(1)||root.dataset.start;
-go(places.find(p=>p.id===requestedView)||places[0]);
+go(places.find(p=>p.id===requestedView)||places[0],false);
 window.addEventListener('hashchange',()=>{
  const destination=places.find(p=>p.id===window.location.hash.slice(1));
- if(destination)go(destination);
+ if(destination)go(destination,false);
 });
 function openStillViews(){
  const sheet=new Image(),still=$('store-still'),notice=$('loading');
  const views=['elevator-court','inside-comic-city','inside-kb-toys','inside-foot-locker','inside-millers-outpost',
   'inside-software-etc','inside-metropolis-clothing','inside-sam-goody','inside-radio-shack'];
  redrawStill=()=>{
-  const i=views.indexOf(viewId),available=i>=0&&sheet.naturalWidth>0&&(i!==0||finishChoice.value==='photo');
+  const originalFinish=finishChoice.value==='brick';
+  let i=views.indexOf(viewId);
+  if(viewId==='theatre')i=originalFinish?10:9;
+  if(viewId==='elevator-court'&&originalFinish)i=11;
+  const available=i>=0&&sheet.naturalWidth>0;
   still.hidden=!available;notice.classList.toggle('still-notice',available);
   notice.textContent=available?'Still view · 3D walking requires WebGL':'3D walking requires WebGL. Open the directory to visit the shops.';
   if(!available)return;
   const w=still.clientWidth,h=still.clientHeight;if(!w||!h)return;
   still.width=w;still.height=h;
-  const sw=sheet.naturalWidth/3,sh=sheet.naturalHeight/3;
+  const sw=sheet.naturalWidth/3,sh=sheet.naturalHeight/4;
   const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
   still.getContext('2d').drawImage(sheet,i%3*sw,Math.floor(i/3)*sh,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);
  };

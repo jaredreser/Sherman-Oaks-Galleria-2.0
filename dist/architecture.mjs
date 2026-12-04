@@ -6,7 +6,7 @@ import {createFavoriteDisplays} from './store-windows.mjs';
 import {buildPacificTheater} from './pacific-theater.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
-import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance} from './plan.mjs';
+import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
 
 export function buildMall(scene) {
  const shared=new Map(),original=new Map(),renovated=new Map(),materials={},temps=[];
@@ -282,8 +282,7 @@ export function buildMall(scene) {
   }
   blocks[f].forEach(b=>{
    shopRow(b,f,y);
-   if(b!==arcade)for(let i=b.front.length-1;i<b.poly.length;i++){
-    const a=b.poly[i],c=b.poly[(i+1)%b.poly.length];
+   if(b!==arcade)for(const [a,c] of backWalls(b)){
     panel(a,c,y+2.25,4.5,.13,cream);
     panel(a,c,y+.15,.28,.17,wood);
    }

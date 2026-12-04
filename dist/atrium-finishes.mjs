@@ -30,7 +30,7 @@ export function rustCarpet(){
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
   const i=(y*size+x)*4,tuft=(seed>>>24)/9-14+((x+y%2)%3-1)*4;
-  pixels.data[i]=151+tuft;pixels.data[i+1]=66+tuft*.7;pixels.data[i+2]=40+tuft*.5;pixels.data[i+3]=255;
+  pixels.data[i]=155+tuft;pixels.data[i+1]=63+tuft*.7;pixels.data[i+2]=41+tuft*.5;pixels.data[i+3]=255;
  }
  ctx.putImageData(pixels,0,0);
  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;

@@ -140,6 +140,8 @@ export const suiteName=id=>suites[id]||'';
 // Each row lists its public frontage in walking order, then the back boundary.
 // Breaks in a frontage are retained even where the next suite changes angle.
 const block=(front,back,ids)=>({front,poly:[...front,...back],ids});
+// Pacific Four and Kay share this corner on the atrium walk in the 1981 top-level sketch.
+const kayCorner=[138,239],kayRear=[137,370];
 export const blocks=[
  [
  block([[56,64],[93,64],[105,81],[105,101],[105,121],[105,142],[105,166],[114,177],[128,195],[128,213]],[[73,213],[73,196],[48,196],[17,83],[56,83]],[182,178,170,162,154,162,150,146,142]),
@@ -155,8 +157,8 @@ export const blocks=[
  block([[244,222],[251,217],[261,208],[270,209],[279,222]],[[279,284],[244,284]],[245,245,245,245])
  ],[
  block([[26,64],[93,64],[109,81],[109,101],[109,121],[109,131],[98,144],[98,165],[87,178],[60,178]],[[60,193],[46,193],[17,85],[26,84]],[384,380,376,372,368,368,364,364,364]),
- block([[71,217],[91,217],[91,192],[102,180],[109,190],[109,219],[109,238],[129,238],[129,361],[99,361]],[[50,200],[71,200]],[354,354,352,352,352,354,350,350,350]),
- block([[138,239],[157,258],[172,275],[172,285],[172,297],[172,309],[172,319],[172,331],[180,343],[180,355],[180,370]],[[137,370]],[322,322,318,318,314,312,310,308,306,302]),
+ block([[71,217],[91,217],[91,192],[102,180],[109,190],[109,219],[109,231],kayCorner],[kayRear,[99,361],[50,200],[71,200]],[354,354,352,352,352,354,350]),
+ block([kayCorner,[157,258],[172,275],[172,285],[172,297],[172,309],[172,319],[172,331],[180,343],[180,355],[180,370]],[kayRear],[322,322,318,318,314,312,310,308,306,302]),
  block([[126,61],[126,78],[126,91],[151,91],[173,91],[201,91],[201,86],[219,86],[231,86]],[[212,60]],[383,379,379,379,379,379,379,379]),
  block([[126,97],[126,106],[133,115],[153,115],[161,124],[172,124],[185,124],[198,124],[209,114],[230,114]],[[230,92],[207,92],[207,97]],[375,375,375,361,363,365,369,367,399]),
  block([[230,120],[211,120],[201,133],[201,140],[192,147],[192,159],[201,167],[201,178],[201,193],[224,193],[231,200],[238,196],[254,180]],[[226,149],[221,149],[221,135],[230,135]],[399,357,357,357,359,359,355,355,353,353,353,353]),
@@ -246,9 +248,15 @@ function atBench(x,z,{p,yaw}){
   Math.abs(dx*Math.sin(yaw)+dz*Math.cos(yaw))<.38;
 }
 export const cinema=blocks[2][1];
-export const cinemaEntrance=cinema.front.length-2;
-export const cinemaBooth={u:.84,offset:1.60,radius:.80};
-const boxOfficeCenter=shopFace(cinema,cinemaEntrance).point(cinemaBooth.u,cinemaBooth.offset);
+export const cinemaEntrance=cinema.ids.indexOf(350);
+export const cinemaFace=shopFace(cinema,cinemaEntrance);
+export function backWalls(b){
+ // Kay already supplies the full party wall on the east side of the theaters.
+ const first=b.front.length-1+(b===cinema?1:0);
+ return b.poly.slice(first).map((p,j)=>[p,b.poly[(first+j+1)%b.poly.length]]);
+}
+export const cinemaBooth={u:.68,offset:1.60,radius:.80};
+const boxOfficeCenter=cinemaFace.point(cinemaBooth.u,cinemaBooth.offset);
 const arcadeFront=shopFace(arcade,2);
 // Recess the striped arch into the suite; the directory front faces a narrow passage.
 export const arcadePortal={w:arcadeFront.w,point:(u,depth=0)=>arcadeFront.point(u,depth-3.35)};
@@ -265,8 +273,7 @@ export const shopWalls=blocks.map(floor=>floor.flatMap(b=>{
    walls.push([point(from,-.12),point(to,-.12)],[point(from,-.82),point(to,-.82)]);
   }
  }
- for(let i=b.front.length-1;i<b.poly.length;i++){
-  const a=b.poly[i],q=b.poly[(i+1)%b.poly.length];
+ for(const [a,q] of backWalls(b)){
   if(Math.hypot(q[0]-a[0],q[1]-a[1])>.01)walls.push([a,q]);
  }
  return walls;
@@ -394,7 +401,7 @@ export const places=[
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
  {id:"food-court-signs",name:"Food court storefronts",level:2,p:[172,144],target:[198,156],pitch:.14},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[243.6,192.4],target:[254,202],pitch:.14},
- {id:"theatre",name:suiteName(350),level:2,p:[104,382],target:[115,361],pitch:.15},
+ {id:"theatre",name:suiteName(350),directoryName:"Pacific Four Theaters · beside Kay Jewelers",level:2,p:[137,223.8],target:[130.5,239],pitch:.17},
  {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},
  {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[252,218],target:[266,221],pitch:-.02},
  {id:"arcade-favorites",name:"Time-Out multiplayer cabinets",level:2,p:[258,212],target:[247,218],pitch:-.045},

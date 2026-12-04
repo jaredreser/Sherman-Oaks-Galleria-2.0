@@ -11,7 +11,7 @@ Serve the app from the repository root:
 python -m http.server 8000 --directory dist
 ```
 
-Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes indoor and outdoor starting points. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
+Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes indoor and outdoor starting points. On the public site, selecting a starting point or changing the atrium finish updates the address so you can bookmark or share that combination. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
 
 ### Browse the shops
 
@@ -61,7 +61,7 @@ The later elevator-court photograph guides the polished ivory floor, charcoal an
 
 The floor directory includes direct visits to Comic City (144), Foot Locker (114), KB Toys (106), and Miller’s Outpost (133) on Level 1. On Level 2, Metropolis Clothing (279) and Software Etc. (238) follow Jared’s placements. Level 3 includes Radio Shack (380), Sam Goody Records at the former Chipyard storefront (375), and The Chipyard in the west-side bay formerly shown as a second Amir’s Falafel. The food court retains a single Amir’s. Unidentified storefronts are unlettered. These placements combine the directory with Jared’s recollections.
 
-Open `#theatre` for the Pacific Four box office in the southwest corner of Level 3. Its red facade, amber fanlights, blue “PACIFIC 4 THEATRES” lettering, rounded ticket booth, and two poster titles draw on Gary Fimbres’s 1985 entrance photograph. [Los Angeles Theatres photo reference](https://losangelestheatres.blogspot.com/2023/12/sherman-oaks-galleria.html)
+Open `#theatre` for the Pacific Four box office on the Level 3 atrium walk beside Kay Jewelers. The theater and Kay’s angled storefront meet at one corner. The circular booth stands in front of the theater, as shown in the [1981 upper-floor sketch](https://github.com/jaredreser/ShermanOaksGalleria1980s-recreation/blob/main/Sherman%20Oaks%20Galleria%20layout%201981%20(top%20level).jpg). Its red facade, amber fanlights, blue “PACIFIC 4 THEATRES” lettering, rounded ticket booth, and two poster titles draw on Gary Fimbres’s 1985 entrance photograph. [Los Angeles Theatres photo reference](https://losangelestheatres.blogspot.com/2023/12/sherman-oaks-galleria.html)
 
 Game references include the [Museum of the Moving Image arcade collection](https://movingimage.org/archived-events/arcade-classics-video-games-from-the-collection/), [Midway’s 1980 Space Invaders Deluxe flyer](https://flyers.arcade-museum.com/videogames/show/982), and [Atari’s Missile Command history](https://atari.com/pages/missilecommand).
 

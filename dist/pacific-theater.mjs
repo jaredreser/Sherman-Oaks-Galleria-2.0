@@ -100,8 +100,8 @@ export function buildPacificTheater({point,w,base,windows,panel,box,cylinder,at,
   }
  });
  const border=material('cinema tile edging',0xc59e75);
- floorSurface(w+.08,-.55,5.35,.027,border,1);
- floorSurface(w-.16,-.40,5.21,.032,brick,1.17,true);
+ floorSurface(w+.08,-.55,3.26,.027,border,1);
+ floorSurface(w-.16,-.40,3.12,.032,brick,1.17,true);
  floorSurface(w-.13,-5.68,-.26,.034,carpet,1.2);
  const ceiling=material('cinema foyer ceiling',0xa68a72,{roughness:.9});
  slab(.025,.975,-2.99,3.13,.13,5.50,ceiling);

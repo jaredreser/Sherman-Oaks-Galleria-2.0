@@ -54,7 +54,20 @@ for(const [level,suite,name] of [
 }
 assert(blocks.flat().every(b=>b.ids.every(id=>!/^suite\s+\d+/i.test(suiteName(id)))));
 const theaterFace=shopFace(cinema,cinemaEntrance);
-assert(theaterFace.open && theaterFace.point(.5)[0]<135 && theaterFace.point(.5)[1]>350);
+const kayBlock=blocks[2].find(b=>b.ids.includes(322));
+const kayFace=shopFace(kayBlock,kayBlock.ids.indexOf(322));
+assert.deepEqual(theaterFace.point(0),kayFace.point(1),'The public frontages of Pacific Four and Kay must meet');
+assert.equal(cinema.ids.filter(id=>id===350).length,1);
+assert.equal(theaterFace.open,true);
+const betweenShops=[kayFace.point(.5,-1.5),kayFace.point(.5,1.1),kayFace.point(.96,1.0),
+ theaterFace.point(.20,1.1),theaterFace.point(.5,1.1),theaterFace.point(.5,-3)];
+assert.equal(walkPath(betweenShops,2*RISE),2*RISE);
+assert.equal(walkPath([...betweenShops].reverse(),2*RISE),2*RISE);
+const theaterView=places.find(p=>p.id==='theatre');
+assert.equal(walkPath([theaterView.p,theaterFace.point(.5,1.1),theaterFace.point(.5,-3)],2*RISE),2*RISE);
+for(const u of [0,.25,.5,.75,1]){
+ assert.equal(heightAt(...theaterFace.point(u,3.26),2*RISE),2*RISE,'The box-office apron must stay on the balcony');
+}
 assert.equal(heightAt(...theaterFace.point(cinemaBooth.u,cinemaBooth.offset),2*RISE),null);
 assert.equal(walkPath([theaterFace.point(.5,3.6),theaterFace.point(.5,-3)],2*RISE),2*RISE);
 assert.equal(arcadeCabinets.length,17);
