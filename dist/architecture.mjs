@@ -6,7 +6,7 @@ import {createFavoriteDisplays} from './store-windows.mjs';
 import {buildPacificTheater} from './pacific-theater.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
-import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance} from './plan.mjs';
+import {world,grid,SCALE,RISE,outer,mallWalls,holes,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,escalatorDocks,escalatorEnds,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance} from './plan.mjs';
 
 export function buildMall(scene) {
  const shared=new Map(),original=new Map(),renovated=new Map(),materials={},temps=[];
@@ -101,7 +101,7 @@ export function buildMall(scene) {
   const ang=-Math.atan2(vb.z-va.z,vb.x-va.x);add(geo,signMat,va.add(vb).multiplyScalar(.5),qYaw(ang));geo.dispose();
  }
  const storefrontSigns=createShopSigns();
- const drawFavoriteDisplay=createFavoriteDisplays({add,at,box,material});
+ const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder});
  function mountedLettering(start,end,y,height,id,name,menu=false){
   const a=at(start,y),b=at(end,y),width=a.distanceTo(b);
   const {mat,u,v,du,dv}=storefrontSigns.allocate(id,name,width/height,menu);
@@ -205,7 +205,7 @@ export function buildMall(scene) {
     panel(pt(0,-.04),pt(1,-.04),base+.28,.45,.13,stairMat);
     const nw=w*(hi-lo),spans=Math.max(1,Math.ceil(nw/2.5));
     const ang=-Math.atan2(c[1]-a[1],c[0]-a[0]);
-    const dedicated=drawFavoriteDisplay(id,pt,nw,spans,ang,base);
+    const dedicated=displays.window(id,pt,nw,spans,ang,base);
     for(let j=0;j<spans;j++){
      const u=(j+.5)/spans;
      panel(pt(j/spans,-.13),pt((j+1)/spans,-.13),base+1.92,2.86,.025,shopGlass);
@@ -288,6 +288,7 @@ export function buildMall(scene) {
     panel(a,c,y+.15,.28,.17,wood);
    }
   });
+  for(const room of retailRooms.filter(r=>r.level===f))displays.interior(room,y);
   for(const [name,z,side,xx] of [['MAY CO.',59,1,119],['ROBINSON’S',376,-1,200]]){
    if(f===0 && name==='ROBINSON’S'){
     panel([183,z],[217,z],4.08,1.52,.30,cream);
@@ -511,7 +512,7 @@ export function buildMall(scene) {
    }
   }
  }
- for(const [p,sz] of [[[122,201],1.45],[[168,220],1.50],[[193,248],1.50],[[174,163],1.46],[[115,109],1.49],[[194,276],1.52]]){
+ for(const [p,sz] of [[[122,201],1.45],[[168,220],1.50],[[193,248],1.50],[[132,157],1.46],[[115,109],1.49],[[194,276],1.52]]){
   if(p[0]===168||p[0]===193)variant(original,()=>tree(p,0,sz));else tree(p,0,sz);
  }
  // Broad-leaved plants sit in low pots at the edges of the elevator court.
@@ -534,7 +535,7 @@ export function buildMall(scene) {
   for(let k=0;k<4;k++)box(rot(0,-.23+k*.125),.48,2.40,.065,.10,wood,angle);
   for(let k=0;k<3;k++)box(rot(0,.21),.65+k*.13,2.40,.10,.055,wood,angle);
  }
- bench([191,253],.14);bench([147,219],-.62);bench([169,173],-.54);bench([150,224],-.53);
+ for(const {p,yaw} of courtBenches)bench(p,yaw);
  // Food court and the arcade fit-out are period-inspired interpretations.
  for(const p of [[146,154],[152,158],[171,175],[179,179],[185,187],[190,193],[197,199],[155,150]]){
   cylinder(p,2*RISE+.78,.58,.08,cream,true);cylinder(p,2*RISE+.38,.06,.76,trim);

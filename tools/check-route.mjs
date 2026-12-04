@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,places,suiteName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,escalatorEnds,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
+import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,SCALE,retailRooms,courtBenches,places,suiteName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,escalatorEnds,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
 const [entry,leftLower,rightUpper,leftUpper]=flights;
 const foot=flightPoint(entry,entry.start+2),middle=stairPoint(24,0),top=stairPoint(24,0);
 const floorStarts=[foot,middle,top];
@@ -121,3 +121,35 @@ for(const cabinet of arcadeCabinets){
  assert(reach(places.find(p=>p.id==='arcade').p,controls,2),cabinet.game.title+' controls unreachable');
 }
 console.log('Verified both escalator runs in both directions, all elevator landings, and walking access to the controls of all 17 cabinets.');
+
+// Test the visitor's path through the glass frontage to each department and back.
+for(const room of retailRooms){
+ const y=room.level*RISE,entry=room.front.point(.5,.55),door=room.view.p;
+ assert(inside(...door,room.poly));
+ const center=[0,1].map(i=>room.poly.reduce((sum,p)=>sum+p[i]/4,0));
+ walkPath([entry,door,center],y);
+ for(const rack of room.racks){
+  assert.equal(heightAt(...rack.point(.5,.25),y),null,'Walked into shelving in '+room.slug);
+  for(const u of [.30,.5,.70]){
+   const stop=rack.point(u,.93);
+   assert(inside(...stop,room.poly),'Shelf approach outside '+room.slug);
+   walkPath([center,stop,center],y);
+  }
+ }
+ walkPath([center,door,entry],y);
+}
+// Bound the full bench rectangle by its circumcircle to guarantee minimum open floor.
+for(const [i,bench] of courtBenches.entries()){
+ assert.equal(heightAt(...bench.p,0),null);
+ for(const previous of courtBenches.slice(0,i)){
+  const distance=Math.hypot(bench.p[0]-previous.p[0],bench.p[1]-previous.p[1])*SCALE;
+  assert(distance-2*Math.hypot(1.2,.29)>4,'Bench clearance narrower than four metres');
+ }
+ for(const x of [-1.5,1.5])for(const z of [-.53,.53]){
+  const p=[bench.p[0]+(x*Math.cos(bench.yaw)+z*Math.sin(bench.yaw))/SCALE,
+   bench.p[1]+(-x*Math.sin(bench.yaw)+z*Math.cos(bench.yaw))/SCALE];
+  assert.equal(heightAt(...p,0),0);
+  assert(!blocks[0].some(b=>inside(...p,b.poly)));
+ }
+}
+console.log('Checked eight shop entrances and 72 shelf approaches, plus open floor around all four court benches.');

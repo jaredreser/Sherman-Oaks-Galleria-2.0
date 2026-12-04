@@ -1,8 +1,9 @@
 import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
+import {storeStock} from './store-stock.mjs';
 import {shopFontFamilies} from './shop-signs.mjs';
 import {buildMall} from './architecture.mjs';
-import {world,grid,RISE,outer,holes,blocks,inside,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,escalatorDocks,liftCenter,inCabin} from './plan.mjs';
+import {world,grid,RISE,outer,holes,blocks,inside,retailRooms,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,escalatorDocks,liftCenter,inCabin} from './plan.mjs';
 const root=document.getElementById('galleria-window');
 const $=id=>root.querySelector('#'+id);
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
@@ -14,17 +15,18 @@ function changeFinish(finish){
  finishChoice.value=finish;
  for(const button of eraButtons)button.setAttribute('aria-pressed',String(button.dataset.finish===finish));
  if(model){model.setFinish(photo);renderer.shadowMap.needsUpdate=true}
- lastLightMode=undefined;dirty=true;
+ lastLightMode=undefined;dirty=true;redrawStill?.();
 }
 for(const button of eraButtons)button.onclick=()=>changeFinish(button.dataset.finish);
 finishChoice.onchange=()=>changeFinish(finishChoice.value);
+let redrawStill=null,viewId=null;
 let liftY=0,liftTarget=0,eyeY=0;
 const liftMoving=()=>liftY!==liftTarget;
 const level=()=>Math.max(0,Math.min(2,Math.round(y/RISE)));
 const go=p=>{
- [x,z]=world(p.p);y=p.level*RISE;eyeY=y;
+ viewId=p.id;[x,z]=world(p.p);y=p.level*RISE;eyeY=y;
  yaw=Math.atan2(p.target[0]-p.p[0],-(p.target[1]-p.p[1]));pitch=p.pitch;dirty=true;updateLabels();if(panel.open)panel.close();
- canvas.focus({preventScroll:true});
+ redrawStill?.();canvas.focus({preventScroll:true});
 };
 function isOutside(gx,gz){
  const f=level();
@@ -40,7 +42,10 @@ function streetLocation(gx,gz){
  return 'Galleria grounds';
 }
 function currentMap(){const [gx,gz]=grid([x,z]);return isOutside(gx,gz)?-1:level()}
-function mapPlaces(f){return places.filter(p=>f===-1?p.outdoor:!p.outdoor&&p.level===f)}
+const exteriorShopViews=new Set(retailRooms.map(room=>room.slug));
+function mapPlaces(f){return places.filter(p=>f===-1?p.outdoor:!p.outdoor&&p.level===f&&!exteriorShopViews.has(p.id))}
+let currentShop=null;
+let browsing=null;
 function updateLift(gx,gz){
  const aboard=inCabin(gx,gz),near=aboard||(gx>159&&gx<171.4&&Math.abs(gz-232)<3);
  const controls=$('lift-controls');controls.hidden=!near;
@@ -72,7 +77,10 @@ function updateLabels(){
  else if(f===0&&gz>=376)name='Robinson’s';
  else if(inCabin(gx,gz))name='Glass elevator';
  else if(Math.abs(y-f*RISE)>.32)name=gx>173?'Escalators':'North stairs';
- else if(site&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<36)name=site.name;
+ else if(site&&!site.id.startsWith('inside-')&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<36)name=site.name;
+ currentShop=outside?null:retailRooms.find(room=>room.level===f && inside(gx,gz,room.poly));
+ if(currentShop)name=currentShop.view.name.slice(7);
+ $('browse-stock').hidden=!currentShop;
  $('level').textContent=outside?'STREET & PLAZA':'LEVEL '+(f+1);$('location-name').textContent=name;
  $('street-switch').textContent=outside?'Atrium':'Street view';
  updateLift(gx,gz);
@@ -114,11 +122,39 @@ function renderMap(){
  const listEl=$('places');listEl.replaceChildren();
  list.forEach((p,i)=>{const b=document.createElement('button'),n=document.createElement('span');n.className='place-index';n.textContent=i+1;b.append(n,document.createTextNode(p.name));b.onclick=()=>go(p);listEl.append(b)});
 }
+function showItem(index){
+ const list=storeStock[browsing.id].items;
+ const i=(index+list.length)%list.length,item=list[i];
+ $('stock-select').selectedIndex=i;
+ $('stock-name').textContent=item.name;
+ $('stock-detail').textContent=item.detail;
+ $('stock-count').textContent=(i+1)+' of '+list.length;
+ const art=$('stock-art');
+ const ratio=browsing.id===144?.72:browsing.id===238&&!item.model?item.size[0]/item.size[1]:1;
+ art.width=Math.round(560*ratio);art.height=560;
+ art.setAttribute('aria-label',item.name+' illustrated display card');
+ const ctx=art.getContext('2d');ctx.fillStyle='#f5ecd7';ctx.fillRect(0,0,art.width,art.height);
+ ctx.save();item.art(ctx,art.width,art.height);ctx.restore();
+}
+$('stock-select').onchange=()=>showItem($('stock-select').selectedIndex);
+$('stock-prev').onclick=()=>showItem($('stock-select').selectedIndex-1);
+$('stock-next').onclick=()=>showItem($('stock-select').selectedIndex+1);
+$('browse-stock').onclick=()=>openPanel('stock');
 function openPanel(type){
- keys.clear();held.clear();const dir=type==='directory';
- $('panel-title').textContent=dir?'Floor directory':'Visitor guide';$('panel-kicker').textContent='SHERMAN OAKS GALLERIA';
- $('directory-content').hidden=!dir;$('help-content').hidden=dir;
- if(dir){mapLevel=currentMap();renderMap()}if(!panel.open)panel.showModal();$('close').focus();
+ keys.clear();held.clear();const dir=type==='directory',stock=type==='stock';
+ if(stock&&!currentShop)return;
+ $('stock-content').hidden=!stock;
+ $('panel-title').textContent=dir?'Floor directory':stock?currentShop.view.name.slice(7):'Visitor guide';$('panel-kicker').textContent='SHERMAN OAKS GALLERIA';
+ $('directory-content').hidden=!dir;$('help-content').hidden=dir||stock;
+ if(stock){
+  browsing=currentShop;
+  $('panel-kicker').textContent='SHOP COLLECTION';
+  $('stock-select').replaceChildren(...storeStock[browsing.id].items.map(item=>{
+   const option=document.createElement('option');option.textContent=item.name;return option;
+  }));
+  showItem(0);
+ }
+ if(dir){mapLevel=currentMap();renderMap()}if(!panel.open)panel.showModal();(stock?$('stock-select'):$('close')).focus();
 }
 $('directory').onclick=()=>openPanel('directory');$('help').onclick=()=>openPanel('help');$('close').onclick=()=>panel.close();
 panel.addEventListener('close',()=>{keys.clear();held.clear();canvas.focus({preventScroll:true})});
@@ -137,6 +173,7 @@ canvas.addEventListener('lostpointercapture',()=>pointer=null);
 const movementKeys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'];
 root.addEventListener('keydown',e=>{if(panel.open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(movementKeys.includes(e.code)){e.preventDefault();keys.add(e.code)}
+ if(e.code==='KeyE'&&currentShop){e.preventDefault();openPanel('stock')}
  if(e.code==='KeyM'){e.preventDefault();openPanel('directory')}
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));
@@ -239,4 +276,22 @@ window.addEventListener('hashchange',()=>{
  const destination=places.find(p=>p.id===window.location.hash.slice(1));
  if(destination)go(destination);
 });
-try{initialise();requestAnimationFrame(tick)}catch(error){console.error(error);$('loading').textContent='3D requires WebGL. You can still explore the floor directory.'}
+function openStillViews(){
+ const sheet=new Image(),still=$('store-still'),notice=$('loading');
+ const views=['elevator-court','inside-comic-city','inside-kb-toys','inside-foot-locker','inside-millers-outpost',
+  'inside-software-etc','inside-metropolis-clothing','inside-sam-goody','inside-radio-shack'];
+ redrawStill=()=>{
+  const i=views.indexOf(viewId),available=i>=0&&sheet.naturalWidth>0&&(i!==0||finishChoice.value==='photo');
+  still.hidden=!available;notice.classList.toggle('still-notice',available);
+  notice.textContent=available?'Still view · 3D walking requires WebGL':'3D walking requires WebGL. Open the directory to visit the shops.';
+  if(!available)return;
+  const w=still.clientWidth,h=still.clientHeight;if(!w||!h)return;
+  still.width=w;still.height=h;
+  const sw=sheet.naturalWidth/3,sh=sheet.naturalHeight/3;
+  const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
+  still.getContext('2d').drawImage(sheet,i%3*sw,Math.floor(i/3)*sh,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);
+ };
+ sheet.onload=redrawStill;sheet.src=root.dataset.fallbackViews;
+ new ResizeObserver(redrawStill).observe(canvas);redrawStill();
+}
+try{initialise();requestAnimationFrame(tick)}catch(error){console.error(error);openStillViews()}

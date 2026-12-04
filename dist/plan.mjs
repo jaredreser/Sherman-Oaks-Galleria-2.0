@@ -203,6 +203,48 @@ export function shopFace(b,i){
  const windows=open?[[0,.5-half],[.5+half,1]]:[[0,1]];
  return {point,open,w,windows};
 }
+// Clearances are in metres. The tapered bays follow the angled directory frontage.
+const retailBays=[
+ [144,'comic-city',3.05,-3.05,3.05,5.10,5.10],
+ [106,'kb-toys',2.18,-2.85,.62,3.95,3.95],
+ [114,'foot-locker',2.18,-.58,2.80,3.95,3.95],
+ [133,'millers-outpost',3.12,-3.12,3.12,5.20,5.20],
+ [238,'software-etc',2.36,-2.36,2.36,5.10,3.30],
+ [279,'metropolis-clothing',2.04,-2.04,2.04,4.70,4.70],
+ [375,'sam-goody',2.48,-2.48,2.48,4.65,4.65],
+ [380,'radio-shack',2.31,-2.31,2.31,4.65,4.65]
+];
+function shelfEdge(a,b){
+ const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz)*SCALE;
+ const tx=dx*SCALE/length,tz=dz*SCALE/length;
+ const point=(u,depth=0)=>[a[0]+dx*u-tz*depth/SCALE,a[1]+dz*u+tx*depth/SCALE];
+ return {a,b,length,point,yaw:-Math.atan2(dz,dx),blocks(x,z){
+  const px=(x-a[0])*SCALE,pz=(z-a[1])*SCALE,along=px*tx+pz*tz;
+  const depth=-px*tz+pz*tx;
+  return along>-.12 && along<length+.12 && depth>-.12 && depth<.57;
+ }};
+}
+export const retailRooms=retailBays.map(([id,slug,half,left,right,ld,rd])=>{
+ const level=blocks.findIndex(rows=>rows.some(b=>b.ids.includes(id)));
+ const b=blocks[level].find(b=>b.ids.includes(id));
+ const front=b.ids.flatMap((suite,i)=>suite===id?[shopFace(b,i)]:[]).filter(f=>f.open).sort((a,b)=>b.w-a.w)[0];
+ const pos=(x,z)=>front.point(.5+x/front.w,z);
+ const poly=[pos(-half,-.94),pos(left,-ld),pos(right,-rd),pos(half,-.94)];
+ const racks=poly.slice(0,3).map((p,i)=>shelfEdge(p,poly[i+1]));
+ const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]);
+ const bounds=[Math.min(...xs)-2,Math.min(...zs)-2,Math.max(...xs)+2,Math.max(...zs)+2];
+ const view={id:'inside-'+slug,name:'Inside '+suiteName(id),level,p:pos(0,-1.08),target:pos((left+right)/2,-(ld+rd)/2),pitch:-.07};
+ return {id,slug,level,front,pos,poly,racks,bounds,view};
+});
+export const courtBenches=[
+ {p:[128,147],yaw:-.54},{p:[148,221],yaw:-.62},
+ {p:[155,247],yaw:-.53},{p:[191,253],yaw:.14}
+];
+function atBench(x,z,{p,yaw}){
+ const dx=(x-p[0])*SCALE,dz=(z-p[1])*SCALE;
+ return Math.abs(dx*Math.cos(yaw)-dz*Math.sin(yaw))<1.30 &&
+  Math.abs(dx*Math.sin(yaw)+dz*Math.cos(yaw))<.38;
+}
 export const cinema=blocks[2][1];
 export const cinemaEntrance=cinema.front.length-2;
 export const cinemaBooth={u:.84,offset:1.60,radius:.80};
@@ -331,6 +373,8 @@ export function heightAt(x,z,previous,liftY=0) {
  if(!inside(x,z,outer[f]))return districtHeight(x,z,previous,RISE);
  if(Math.abs(f*RISE-previous)>.34)return null;
  if(lookouts.some(p=>Math.hypot(x-p[0],z-p[1])<1.12))return null;
+ if(f===0 && courtBenches.some(b=>atBench(x,z,b)))return null;
+ if(retailRooms.some(r=>r.level===f && inRect(x,z,r.bounds) && r.racks.some(s=>s.blocks(x,z))))return null;
  if(isDeck(x,z,f))return f*RISE;
  if(f && inside(x,z,holes[f]))return null;
  if(shopWalls[f].some(edge=>nearSegment(x,z,edge,.55)))return null;
@@ -369,5 +413,6 @@ export const places=[
   ['sam-goody',375,2,[143,130],[143,115],.27],
   ['chipyard',352,2,[122,205],[109,204.5],.30]
  ].map(([id,suite,level,p,target,pitch])=>({id,name:suiteName(suite),level,p,target,pitch})),
+ ...retailRooms.map(r=>r.view),
  ...streetPlaces
 ];

@@ -13,6 +13,20 @@ python -m http.server 8000 --directory dist
 
 Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes indoor and outdoor starting points. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
 
+### Browse the shops
+
+Open the directory and select **Inside Comic City**, **Inside Software Etc.**, **Inside Foot Locker**, or **Inside KB Toys**. Each doorway also opens from its concourse. At the shelves, press **E** or select **Browse shelves** to inspect an item, see its name and date where known, and flip through the collection. This viewer also works through the directory in browsers without WebGL.
+
+| Shop | On display |
+| --- | --- |
+| Comic City | Eight individual issues, including Batman #404, Superman #75, Justice League #1, Wolverine #1, Spawn #1, Spider-Man #1, X-Men #1, and The Avengers #273 |
+| Software Etc. | Fourteen games and four consoles with controllers. PlayStation and Saturn cases include Final Fantasy VII, Tekken 3, Daytona USA, and NiGHTS into Dreams…. NES and Genesis shelves include Metroid and Streets of Rage 2. |
+| Foot Locker | Six modeled shoes, from the adidas Forum High and Air Jordan 1 to the Reebok Pump Omni Zone II and Nike Air Max 95 |
+| KB Toys | Optimus Prime, Leonardo, He-Man, Cotton Candy, Teddy Ruxpin, and Rubik’s Cube, with modeled samples and illustrated packaging |
+| Sam Goody, Radio Shack, Miller’s Outpost, Metropolis Clothing | Vinyl sleeves, TRS-80 computers, western denim, and colorblock sportswear |
+
+These shops combine memories from different years. The items are representative selections and use original illustrations. The fixtures, displays, and stock arrangements are interpretations. Product references include [The Henry Ford’s boxed Saturn copy of Daytona USA](https://www.thehenryford.org/collections/explore/artifact/492302), [Nike’s Air Jordan 1 history](https://www.nike.com/jordan/air-jordan-1), [The Strong's Transformers history](https://www.museumofplay.org/toys/transformers/), and [Image Comics’ original Spawn issue](https://imagecomics.com/comics/releases/spawn-1).
+
 ### Walk outside
 
 From the atrium, follow the ground-floor concourse south to Robinson’s. Walk under its sign and through the department store to the glass doors on Ventura Boulevard. Turn left along the sidewalk to reach the signalized intersection at Sepulveda. You can cross either boulevard on foot. From the mall side of Ventura, climb the exterior steps beside the corner office, follow the raised plaza north, then turn left at the opening into the second-floor concourse. The same route works in reverse.
