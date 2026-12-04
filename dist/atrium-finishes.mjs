@@ -48,3 +48,17 @@ export function courtReflection(){
  for(const x of [24,87,158,222]){g.fillStyle='#ef9692';g.fillRect(x,72,10,2)}
  const tex=new T.CanvasTexture(c);tex.mapping=T.EquirectangularReflectionMapping;tex.colorSpace=T.SRGBColorSpace;return tex;
 }
+
+// Shallow undulating grain and a few long pores read as varnished hardwood
+// in a close-up. One small map supplies every seat in the court.
+export function benchTimber(){
+ const c=document.createElement('canvas');c.width=256;c.height=64;
+ const g=c.getContext('2d'),image=g.createImageData(c.width,c.height);
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
+  const i=4*(y*c.width+x),wave=y+.8*Math.sin(x*.034+y*.1)+1.2*Math.sin(x*.016-y*.23);
+  const grain=6*Math.sin(wave*1.8)+4*Math.sin(wave*.53)+2*Math.cos(wave*2.7+x*.019);
+  image.data.set([143+grain,76+grain*.82,48+grain*.52,255],i);
+ }
+ g.putImageData(image,0,0);
+ const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex;
+}

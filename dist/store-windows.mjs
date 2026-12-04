@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {SCALE} from './plan.mjs';
+import {createCameraWindow} from './camera-window.mjs';
 import {storeStock} from './store-stock.mjs';
 
 // Window merchandise, shelf fronts and close-up browsing share the same original artwork.
@@ -49,7 +50,12 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    card(item,'art',pos(0,d/2+.002),y+h/2,angle,w,h);
   }
  }
- function windowDisplay(id,point,length,spans,yaw,base){
+ let dressCameraWindow;
+ function windowDisplay(id,point,length,spans,yaw,base,side){
+  if(id===149){
+   dressCameraWindow??=createCameraWindow({add,at,box,paint});
+   dressCameraWindow(point,length,yaw,base,side);return true;
+  }
   const stock=storeStock[id];if(!stock)return false;
   const rack={point,length,yaw};
   const start=Math.round(Math.abs(point(0)[0]))%stock.items.length;

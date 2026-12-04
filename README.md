@@ -5,6 +5,8 @@ Intended as a faithful recreation / simulation of the 1980s Sherman Oaks Galleri
 
 A first-person Three.js reconstruction of the original three-level mall. The floor plan follows the early-1980s directory. The default view faces the elevator court in its later white-tile finish. Use **1981 Original** and **1990s Restored** at the top of the walkthrough to switch finishes in place. The 1981 version has white tubular rails, rust-red carpet, and brick paving edged with pale tile. Open `?finish=1981#court-overlook` for the third-floor view across the elevator court. The north staircase turns around a central column. Four short flights connect the three concourses, with rounded lookouts between floors and bridges at Levels 2 and 3. Open `#north-stairs` for the ground-floor approach. Time-Out in suite 337 has a walk-in arcade interior.
 
+For a close-up, visit `#ritz-camera` on Level 1 to see the 35 mm cameras, film and original window prints. At `#glass-lift`, the amber numerals inside the car and above each landing follow the elevator. From `#court-overlook`, the skylight trusses frame a view across the planted central court. The shop merchandise and fittings are period interpretations.
+
 Serve the app from the repository root:
 
 ```sh

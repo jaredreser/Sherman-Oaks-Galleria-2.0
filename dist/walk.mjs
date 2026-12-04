@@ -383,7 +383,7 @@ function openStillViews(){
   const courtyard=viewId==='elevator-court',weather=courtyard||viewId==='ventura-view';
   const plazaIndex=plazaIds.indexOf(viewId),tiled=weather||plazaIndex!==-1;
   const sheetId=weather?'weather-files':plazaIndex!==-1?'plaza-files':viewId+'-files';
-  const extra=$(sheetId)?.dataset.model;
+  const asset=$(sheetId)?.dataset,extra=asset?.model;
   still.classList.toggle('rendered-light',weather||viewId==='cinema-screen');
   const originalFinish=finishChoice.value==='brick';
   let i=views.indexOf(viewId);
@@ -407,7 +407,7 @@ function openStillViews(){
    still.getContext('2d').drawImage(separate,(index%columns)*sw,Math.floor(index/columns)*sh,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;
   }
   if(separate?.naturalWidth){
-   const paired=viewId==='slavicks-plaza'||viewId==='escalator-landing';
+   const paired=asset.paired==='true';
    const sw=separate.naturalWidth,sh=separate.naturalHeight/(paired?2:1);
    const scale=Math.min(w/sw,h/sh);
    const dw=scale*sw,dh=scale*sh,ctx=still.getContext('2d');

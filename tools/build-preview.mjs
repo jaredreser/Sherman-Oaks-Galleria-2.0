@@ -7,7 +7,7 @@ const [html,css,three]=await Promise.all(['index.html','style.css','vendor/three
 const names=[
  'north-parking.mjs','district-plan.mjs','lower-plaza-plan.mjs','arcade-art.mjs','auditorium.mjs','plan.mjs','valley-executive.mjs','robinsons-front.mjs','exterior.mjs','atrium-finishes.mjs','lower-plaza.mjs',
  'time-out-room.mjs','shop-signs.mjs','cinema-programs.mjs','pacific-theater.mjs','stock-comics.mjs','stock-games.mjs','stock-shoes.mjs','stock-toys.mjs',
- 'wheel-walk.mjs','visits.mjs','food-counter-details.mjs','stock-specialty.mjs','store-stock.mjs','store-windows.mjs','architecture.mjs','mall-lighting.mjs','walk.mjs'
+ 'wheel-walk.mjs','visits.mjs','food-counter-details.mjs','stock-specialty.mjs','store-stock.mjs','camera-window.mjs','store-windows.mjs','architecture.mjs','mall-lighting.mjs','walk.mjs'
 ];
 const modules=await Promise.all(names.map(read));
 const declaration=/export\s*\{([^}]+)\};?\s*$/;

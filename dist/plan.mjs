@@ -427,11 +427,12 @@ export const places=[
  {id:"arcade",name:"Time-Out arcade",level:2,p:[243.6,192.4],target:[254,202],pitch:.14},
  {id:"theatre",name:suiteName(350),directoryName:"Pacific Four Theaters · beside Kay Jewelers",level:2,p:[123,216.2],target:[123.5,235],pitch:.11},
  {id:"escalator-landing",name:"Escalator landing",level:1,p:[171,193.1],target:[182.7,229],pitch:-.38,fov:76},
+ {id:"ritz-camera",name:"Ritz Camera · 35 mm film window",level:0,p:[130.6538,152.7397],target:[137.7961,150.8719],pitch:.085,fov:48},
  {id:"glass-lift",name:"Glass elevator",level:0,p:[165,232],target:[175,232],pitch:.04},
  {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[252,218],target:[266,221],pitch:-.02},
  {id:"arcade-favorites",name:"Time-Out multiplayer cabinets",level:2,p:[258,212],target:[247,218],pitch:-.045},
  {id:"arcade-fighters",name:"Time-Out fighting games",level:2,p:[241.5,211.4],target:[245.4,220],pitch:-.03},
- {id:"court-overlook",name:"Elevator court overlook",level:2,p:[142,191],target:[175,232],pitch:-.32},
+ {id:"court-overlook",name:"Elevator court overlook",level:2,p:[142,191],target:[175,232],pitch:-.11},
  {id:"elevator-court",name:"Elevator court",level:0,p:[149,201],target:[175,232],pitch:.14},
  // Eye-level approaches to the remembered shops keep each name in the floor directory.
  ...[

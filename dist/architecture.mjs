@@ -2,7 +2,7 @@ import {buildAuditorium} from './auditorium.mjs';
 import {pacificAuditorium} from './plan.mjs';
 import * as T from './vendor/three.module.min.js';
 import {attractStrip,cabinetMarquee} from './arcade-art.mjs';
-import {polishedStone,courtReflection,rustCarpet} from './atrium-finishes.mjs';
+import {polishedStone,courtReflection,rustCarpet,benchTimber} from './atrium-finishes.mjs';
 import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
 import {createFoodCounterDetails} from './food-counter-details.mjs';
 import {createFavoriteDisplays} from './store-windows.mjs';
@@ -28,7 +28,34 @@ export function buildMall(scene) {
  const wood=material('walnut',0x89442e), black=material('rubber',0x242d29), stairMat=material('treads',0x92857c);
  const brass=material('brass',0xcb9e56,{metalness:.47,roughness:.39}), soil=material('soil',0x302923);
  const pot=material('pots',0x263f43,{roughness:.28,metalness:.16}),bark=material('bark',0x77604a);
- const leaf=[0x284b39,0x406246,0x5d794c,0x759354,0x9ea467].map((c,i)=>material('leaves'+i,c,{side:T.DoubleSide}));
+ // One leaf texture and two folded blade profiles serve every court planter.
+ const leafCanvas=document.createElement('canvas');leafCanvas.width=128;leafCanvas.height=64;
+ const leafInk=leafCanvas.getContext('2d'),leafWash=leafInk.createLinearGradient(0,0,0,64);
+ for(const [stop,tint] of [[0,'#d3debe'],[.45,'#f2efdf'],[.50,'#feffca'],[.53,'#edf0de'],[1,'#d5dddd']])leafWash.addColorStop(stop,tint);
+ leafInk.fillStyle=leafWash;leafInk.fillRect(0,0,128,64);
+ leafInk.strokeStyle='rgba(170,190,145,.52)';leafInk.lineWidth=.82;
+ for(let x=13;x<103;x+=11)for(const side of [-1,1]){
+  leafInk.beginPath();leafInk.moveTo(x,32);leafInk.quadraticCurveTo(x+5,32+side*12,x+17,32+side*26);leafInk.stroke();
+ }
+ const leafMap=new T.CanvasTexture(leafCanvas);leafMap.colorSpace=T.SRGBColorSpace;
+ const leaf=[0x365844,0x456d46,0x5c8050,0x7c9556,0x90a668].map((c,i)=>material('leaves'+i,c,{side:T.DoubleSide,map:leafMap,roughness:.48}));
+ function bladeGeometry(rows){
+  const points=[],uv=[],indices=[];
+  for(const [i,[x,height,width,fold]] of rows.entries()){
+   for(const side of [-1,0,1]){points.push(x,height+(side===0?fold:0),side*width);uv.push(x,(side+1)/2)}
+   if(i===0)continue;
+   const a=(i-1)*3,b=i*3;
+   for(const j of [0,1]){
+    if(rows[i-1][2]>0)indices.push(a+j,a+j+1,b+j);
+    if(width>0)indices.push(a+j+1,b+j+1,b+j);
+   }
+  }
+  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(points,3));
+  geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geometry.setIndex(indices);geometry.computeVertexNormals();temps.push(geometry);return geometry;
+ }
+ const figBlade=bladeGeometry([[0,0,0,0],[.32,.16,.20,.045],[.64,.15,.193,.046],[1,-.17,0,0]]);
+ const lilyBlade=bladeGeometry([[0,0,0,0],[.17,.55,.025,.012],[.42,.93,.138,.046],[.63,1,.19,.057],[.82,.82,.133,.032],[1,.54,0,0]]);
+ const branchStem=new T.CylinderGeometry(.52,1,1,5,1,true);temps.push(branchStem);
  const glow=material('incandescent',0xfff5d3,{emissive:0xffdd9d,emissiveIntensity:.8});
  const pink=material('arcade red',0xf27362,{emissive:0xfe5230,emissiveIntensity:.68}), teal=material('arcade teal',0x91eee0,{emissive:0x3bd8cb,emissiveIntensity:.8});
  const glass=material('lift glass',0x96c3c6,{transparent:true,opacity:.24,depthWrite:false,metalness:.15,roughness:.2,side:T.DoubleSide});
@@ -174,10 +201,23 @@ export function buildMall(scene) {
    if(i===8)continue;
    const v=(i+1)/8,q=roofAt(t,w*(2*v-1));
    beam(p,yy,q,altitude(w,v),.14,cream,true);
-   if(k<ribStations.length-1)quad([at(p,yy),at(q,altitude(w,v)),at(roofAt(nt,nw*(2*v-1)),altitude(nw,v)),at(n,altitude(nw,u))],skylightG);
+   if(k<ribStations.length-1){
+    const next=roofAt(nt,nw*(2*v-1));
+    quad([at(p,yy),at(q,altitude(w,v)),at(next,altitude(nw,v)),at(n,altitude(nw,u))],skylightG);
+    // A light glazing bar subdivides the long bay halfway between the trusses.
+    beam(mid(p,n),(yy+altitude(nw,u))*.5,mid(q,next),(altitude(w,v)+altitude(nw,v))*.5,.043,rail,true);
+   }
   }
-  beam(roofAt(t,-w),roofBase,roofAt(t,w),roofBase,.14,rail,true);
-  for(const s of [-.5,0,.5])beam(roofAt(t,w*s),roofBase,roofAt(t,w*(s+.22)),altitude(w,(s+.22+1)/2),.065,trim,true);
+  // The bowstring truss closes at the eaves. Its diagonal webs meet at
+  // alternately high and low joints, visible in silhouette through the glass.
+  const tie=altitude(w,0);
+  beam(roofAt(t,-w),tie,roofAt(t,w),tie,.12,rail,true);
+  for(let j=0;j<8;j++){
+   const a=j/8,b=(j+1)/8;
+   beam(roofAt(t,w*(2*a-1)),j%2?altitude(w,a):tie,roofAt(t,w*(2*b-1)),j%2?tie:altitude(w,b),.064,rail,true);
+  }
+  beam(roofAt(t,0),tie,roofAt(t,0),altitude(w,.5),.054,rail,true);
+  for(const eave of [-w,w])box(roofAt(t,eave),roofBase+.14,.32,.32,.30,cream);
  }
  // The same direction is used for displays and collision geometry.
  function shopRow(b,level,base){
@@ -213,7 +253,7 @@ export function buildMall(scene) {
     panel(pt(0,-.04),pt(1,-.04),base+.28,.45,.13,stairMat);
     const nw=w*(hi-lo),spans=Math.max(1,Math.ceil(nw/2.5));
     const ang=-Math.atan2(c[1]-a[1],c[0]-a[0]);
-    const dedicated=displays.window(id,pt,nw,spans,ang,base);
+    const dedicated=displays.window(id,pt,nw,spans,ang,base,lo);
     for(let j=0;j<spans;j++){
      const u=(j+.5)/spans;
      panel(pt(j/spans,-.13),pt((j+1)/spans,-.13),base+1.92,2.86,.025,shopGlass);
@@ -336,14 +376,13 @@ export function buildMall(scene) {
     if(!inside(edge[0]+nx,edge[1]+nz,holes[level])){nx=-nx;nz=-nz}
     const p=[edge[0]+nx*.57,edge[1]+nz*.57],r=qYaw(-angle);
     add(roundG,trough,at(p,y+.04),r,new T.Vector3(.75,.37,.24));
-    add(roundG,soil,at(p,y+.225),r,new T.Vector3(.70,.025,.20));
-    for(let j=0;j<23;j++){
-     const u=Math.sin(j*17.2)*.61,v=Math.cos(j*8.6)*.12;
-     const base=at(p,y+.235).add(new T.Vector3(Math.cos(angle)*u+nx*v,0,Math.sin(angle)*u+nz*v));
-     const dir=j*2.4,tip=new T.Vector3(.20*Math.cos(dir),.07+.115*(j%3),.20*Math.sin(dir));
-     const mid=base.clone().addScaledVector(tip,.57);mid.y+=.06;
-     const side=new T.Vector3(-.046*Math.sin(dir),0,.046*Math.cos(dir));
-     quad([base,mid.clone().add(side),base.clone().add(tip),mid.clone().sub(side)],leaf[j%4]);
+    add(roundG,soil,at(p,y+.227),r,new T.Vector3(.70,.025,.20));
+    for(let clump=-1;clump<=1;clump++){
+     const u=clump*.41,root=at(p,y+.24);root.x+=Math.cos(angle)*u;root.z+=Math.sin(angle)*u;
+     for(let j=0;j<8;j++){
+      const dir=j*2.4+clump*.74+angle,reach=.16+.16*((j+2)%3)/2;
+      add(lilyBlade,leaf[(j+clump+5)%4],root,qYaw(-dir),new T.Vector3(reach,.12+.15*(j%3)/2,reach*.88));
+     }
     }
    }
   }
@@ -465,18 +504,70 @@ export function buildMall(scene) {
    }
   }
  });
- const car=new T.Group();scene.add(car);const cp=at(liftCenter,0);car.position.copy(cp);
- function cabinBox(x,y,z,w,h,d,m){
-  const part=new T.Mesh(new T.BoxGeometry(w,h,d),m);part.position.set(x,y,z);car.add(part);
+ // A common position display serves every landing and the inside of the car.
+ const lens=document.createElement('canvas');lens.width=256;lens.height=64;
+ const lensInk=lens.getContext('2d'),lensMap=new T.CanvasTexture(lens);
+ lensMap.colorSpace=T.SRGBColorSpace;lensMap.anisotropy=4;
+ const lensFace=new T.MeshBasicMaterial({map:lensMap,toneMapped:false});
+ let indicatedFloor=-1;
+ function indicateFloor(height){
+  const floor=Math.round(height/RISE);if(indicatedFloor===floor)return;
+  indicatedFloor=floor;
+  lensInk.fillStyle='#241e19';lensInk.fillRect(0,0,256,64);
+  lensInk.textAlign='center';lensInk.textBaseline='middle';lensInk.font='bold 46px Arial';
+  for(let i=0;i<3;i++){
+   const x=12+i*79,lit=i===floor;
+   lensInk.fillStyle='#544437';lensInk.fillRect(x,6,74,52);
+   lensInk.fillStyle=lit?'#e6a550':'#36302b';lensInk.fillRect(x+2,8,70,48);
+   lensInk.fillStyle=lit?'#fff4cb':'#938071';lensInk.fillText(String(i+1),x+37,34);
+  }
+  lensMap.needsUpdate=true;
  }
- cabinBox(0,-.075,0,2.42,.15,2.42,wood);cabinBox(0,2.46,0,2.42,.15,2.42,cream);
- for(const side of [-1,1]){
-  cabinBox(0,1.25,side*1.18,2.36,2.38,.028,glass);
-  cabinBox(0,.97,side*1.14,2.29,.047,.055,brass);
-  for(const xx of [-1.17,1.17])cabinBox(xx,1.22,side*1.17,.045,2.44,.045,brass);
+ indicateFloor(0);
+ // All dimensions below are in metres relative to the centre of the car.
+ const liftPoint=(east,south)=>[liftCenter[0]+east/SCALE,liftCenter[1]+south/SCALE];
+ const liftPart=(x,y,z,w,h,d,mat)=>box(liftPoint(x,z),y,w,h,d,mat);
+ const lensGeo=new T.PlaneGeometry(.67,.168);
+ function positionLens(x,y){
+  add(lensGeo,lensFace,at(liftPoint(x,0),y),qYaw(-Math.PI/2));
  }
- cabinBox(1.17,1.22,0,.025,2.44,2.31,glass);
- cabinBox(0,2.35,0,1.18,.03,.38,glow);
+ for(let f=0;f<3;f++){
+  const y=f*RISE;
+  for(const z of [-1.16,1.16]){
+   liftPart(-1.265,y+1.23,z,.12,2.46,.16,brass);
+   liftPart(-1.332,y+1.23,z,.018,2.46,.043,trim);
+  }
+  liftPart(-1.265,y+2.57,0,.14,.29,2.48,brass);
+  liftPart(-1.343,y+2.57,0,.027,.215,1.01,darkRail);
+  positionLens(-1.36,y+2.57);
+ }
+ // Batch the moving fixtures on their own parent so that they ride together.
+ const car=new T.Group(),carParts=new Map();scene.add(car);
+ variant(carParts,()=>{
+  liftPart(0,-.04,0,2.42,.15,2.42,brass);
+  liftPart(0,.044,0,2.28,.016,2.28,black);
+  for(let k=0;k<4;k++)liftPart(-1.164+k*.028,.053,0,.012,.009,2.25,trim);
+  liftPart(0,2.47,0,2.42,.15,2.42,cream);
+  liftPart(0,2.393,0,2.33,.015,2.33,brass);
+  liftPart(0,2.38,0,2.19,.023,2.19,underside);
+  for(const side of [-1,1]){
+   liftPart(0,1.25,side*1.18,2.36,2.38,.028,glass);
+   liftPart(0,.16,side*1.167,2.34,.235,.037,brass);
+   liftPart(0,.97,side*1.095,2.25,.047,.055,brass);
+   for(const xx of [-.82,.82])liftPart(xx,.97,side*1.137,.043,.042,.078,brass);
+   for(const xx of [-1.17,1.17])liftPart(xx,1.22,side*1.17,.045,2.44,.045,brass);
+   liftPart(0,2.36,side*.89,1.87,.03,.16,glow);
+  }
+  liftPart(1.17,1.22,0,.025,2.44,2.31,glass);
+  liftPart(1.15,.16,0,.04,.235,2.32,brass);
+  liftPart(1.06,.97,0,.055,.047,2.17,brass);
+  for(const z of [-.82,.82])liftPart(1.115,.97,z,.11,.042,.043,brass);
+  liftPart(1.145,2.12,0,.046,.265,.90,brass);
+  liftPart(1.115,2.12,0,.02,.214,.83,darkRail);
+  positionLens(1.102,2.12);
+ });
+ lensGeo.dispose();
+ emit(carParts,car);
  const escalatorSkirt=material('escalator enamel',0xf0eee8,{side:T.DoubleSide,roughness:.39});
  const [ea,eb]=escalatorEnds,angle=-Math.atan2(eb[1]-ea[1],eb[0]-ea[0]);
  for(let f=0;f<2;f++){
@@ -512,24 +603,38 @@ export function buildMall(scene) {
    beam(a,f*RISE+.42,b,(f+1)*RISE+.42,.23,trim,true);
   }
  }
+ // Tapered, footed pots with an inset soil surface and a rolled-over glaze edge.
+ const potProfile=[[.62,0],[.62,.075],[.69,.08],[.84,.24],[.96,.72],[1,.83],[1,.94],[.97,1],[.91,1],[.88,.94],[.88,.82]];
+ const potShell=new T.LatheGeometry(potProfile.map(v=>new T.Vector2(...v)),32);temps.push(potShell);
+ function plantedPot(p,y,r,h,finish){
+  add(potShell,finish,at(p,y),qYaw(0),new T.Vector3(r,h,r));
+  cylinder(p,y+h*.86,r*.891,h*.035,soil,true);
+ }
+ function twig(a,b,radius){
+  const delta=b.clone().sub(a),length=delta.length();
+  add(branchStem,bark,a.clone().lerp(b,.5),new T.Quaternion().setFromUnitVectors(up,delta.normalize()),new T.Vector3(radius,length,radius));
+ }
  function tree(p,y,size){
-  cylinder(p,y+.35,size*.38,.70,pot,true);cylinder(p,y+.67,size*.43,.13,pot,true);cylinder(p,y+.74,size*.37,.04,soil,true);
-  const top=y+size*1.43;beam(p,y+.64,p,top,.065*size,bark);
-  const crown=[];
+  plantedPot(p,y,size*.43,.75,pot);
+  const root=at(p,y+.65),top=at(p,y+size*1.63);
+  top.x+=.07*size;twig(root,top,.064*size);
   for(let i=0;i<13;i++){
-   const a=random()*Math.PI*2,r=(.20+.65*random())*size;
-   const q=[p[0]+Math.cos(a)*r/SCALE,p[1]+Math.sin(a)*r/SCALE],h=top+(.2+random())*size;
-   beam(p,top-size*.4,q,h,.027*size,bark);crown.push([q,h]);
-  }
-  // Every leaf originates on a twig. Keep ground-floor crowns below the soffit.
-  for(const [q,h] of crown)for(let j=0;j<7;j++){
-   const ang=random()*Math.PI*2,reach=size*(.18+.25*random());
-   const end=[q[0]+Math.cos(ang)*reach/SCALE,q[1]+Math.sin(ang)*reach/SCALE],ey=h+size*(random()-.5)*.42;
-   beam(q,h,end,ey,.009*size,bark);
-   for(let k=1;k<=5;k++)for(const side of [-1,1]){
-    const u=k/6,v=at(mix(q,end,u),h+(ey-h)*u),l=size*(.075+random()*.05);
-    const heading=ang+side*.87,dx=Math.cos(heading)*l,dz=Math.sin(heading)*l;
-    quad([v,v.clone().add(new T.Vector3(dx*.55-dz*.26,.036,dz*.55+dx*.26)),v.clone().add(new T.Vector3(dx,-.028,dz)),v.clone().add(new T.Vector3(dx*.55+dz*.26,.01,dz*.55-dx*.26))],leaf[(k+j)%leaf.length]);
+   const heading=i*2.4+.43*random(),layer=i/12;
+   const reach=(.65+.3*Math.sin(Math.PI*layer)+.14*random())*size,dx=Math.cos(heading),dz=Math.sin(heading);
+   const fork=root.clone().lerp(top,.4+.55*layer);
+   const crown=fork.clone().add(new T.Vector3(dx*reach,size*(.70+.23*random()),dz*reach));
+   const elbow=fork.clone().lerp(crown,.57);elbow.y+=size*.12;
+   twig(fork,elbow,size*.027);twig(elbow,crown,size*.015);
+   for(let j=0;j<6;j++){
+    const stem=elbow.clone().lerp(crown,j/5);
+    const dir=heading+(j%2?1:-1)*(.53+.96*random()),span=size*(.31+.22*random());
+    const tip=stem.clone().add(new T.Vector3(Math.cos(dir)*span,size*(random()*.22-.23),Math.sin(dir)*span));
+    twig(stem,tip,.008*size);
+    for(let k=1;k<=4;k++)for(const side of [-1,1]){
+     const length=size*(.13+.10*random()),bearing=dir+side*(.57+k*.12);
+     const leafRoot=stem.clone().lerp(tip,(k-.48+(side+1)*.13)/4);
+     add(figBlade,leaf[(i+j+k)%leaf.length],leafRoot,qYaw(-bearing),new T.Vector3(length,length,length));
+    }
    }
   }
  }
@@ -539,22 +644,49 @@ export function buildMall(scene) {
  // Broad-leaved plants sit in low pots at the edges of the elevator court.
  variant(renovated,()=>{
   for(const p of [[143,216],[194,245]]){
-   cylinder(p,.22,.34,.44,trough,true);cylinder(p,.43,.32,.035,soil,true);
-   for(let i=0;i<38;i++){
-    const a=i*2.4,r=.23+.27*(i%7)/6,h=.27+.28*(i%5)/4;
-    const base=at(p,.44).add(new T.Vector3(.13*Math.cos(a),0,.13*Math.sin(a)));
-    const along=new T.Vector3(Math.cos(a),0,Math.sin(a)),side=new T.Vector3(-Math.sin(a),0,Math.cos(a)).multiplyScalar(.055);
-    const middle=base.clone().addScaledVector(along,r*.54);middle.y+=h;
-    const tip=base.clone().addScaledVector(along,r);tip.y+=h*.70;
-    quad([base,middle.clone().add(side),tip,middle.clone().sub(side)],leaf[i%4]);
+   plantedPot(p,0,.36,.47,trough);
+   // Three crowns break the radial silhouette. Every blade starts inside the soil.
+   for(let clump=0;clump<3;clump++){
+    const phase=clump*2.08+p[0],root=at(p,.413);
+    root.x+=Math.cos(phase)*.12;root.z+=Math.sin(phase)*.12;
+    for(let j=0;j<10;j++){
+     const dir=j*2.4+phase,reach=.25+.27*(j%5)/4,rise=.31+.24*((j+2)%5)/4;
+     add(lilyBlade,leaf[(clump+j)%leaf.length],root,qYaw(-dir),new T.Vector3(reach,rise,reach*1.05));
+    }
    }
   }
  });
+ // A single rounded plank is reused for the seat and the tilted back. Keeping
+ // its UVs in metres makes the grain run along the full length of each slat.
+ const seatWood=material('bench timber',0xffffff,{map:benchTimber(),roughness:.43});
+ const plankProfile=new T.Shape();
+ const halfLength=1.17,halfWidth=.050,r=.029;
+ plankProfile.moveTo(-halfLength+r,-halfWidth);
+ plankProfile.lineTo(halfLength-r,-halfWidth);
+ plankProfile.quadraticCurveTo(halfLength,-halfWidth,halfLength,-halfWidth+r);
+ plankProfile.lineTo(halfLength,halfWidth-r);
+ plankProfile.quadraticCurveTo(halfLength,halfWidth,halfLength-r,halfWidth);
+ plankProfile.lineTo(-halfLength+r,halfWidth);
+ plankProfile.quadraticCurveTo(-halfLength,halfWidth,-halfLength,halfWidth-r);
+ plankProfile.lineTo(-halfLength,-halfWidth+r);
+ plankProfile.quadraticCurveTo(-halfLength,-halfWidth,-halfLength+r,-halfWidth);
+ const plank=new T.ExtrudeGeometry(plankProfile,{depth:.042,steps:1,curveSegments:2,bevelThickness:.009,bevelSize:.009,bevelSegments:1});
+ plank.translate(0,0,-.021);plank.rotateX(-Math.PI/2);temps.push(plank);
+ const coords=plank.attributes.position,grain=plank.attributes.uv;
+ for(let i=0;i<coords.count;i++)grain.setXY(i,coords.getX(i)/2.40+.5,.50+coords.getZ(i)*6+coords.getY(i)*2.4);
+ const tiltBack=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-1.37);
  function bench(p,angle){
   const rot=(u,v)=>[p[0]+(Math.cos(angle)*u+Math.sin(angle)*v)/SCALE,p[1]+(-Math.sin(angle)*u+Math.cos(angle)*v)/SCALE];
-  for(const x of [-.78,.78]){box(rot(x,0),.22,.11,.44,.52,black,angle);box(rot(x,.19),.57,.07,.48,.07,black,angle)}
-  for(let k=0;k<4;k++)box(rot(0,-.23+k*.125),.48,2.40,.065,.10,wood,angle);
-  for(let k=0;k<3;k++)box(rot(0,.21),.65+k*.13,2.40,.10,.055,wood,angle);
+  const frame=qYaw(angle),back=frame.clone().multiply(tiltBack);
+  for(const x of [-.81,.81]){
+   box(rot(x,0),.035,.19,.055,.55,black,angle);
+   beam(rot(x,-.19),.055,rot(x,-.06),.414,.074,black,true);
+   beam(rot(x,.19),.055,rot(x,.07),.414,.074,black,true);
+   box(rot(x,0),.41,.09,.056,.53,black,angle);
+   beam(rot(x,.18),.405,rot(x,.29),.91,.054,black,true);
+  }
+  for(let j=0;j<4;j++)add(plank,seatWood,at(rot(0,-.195+j*.128),.469),frame);
+  for(let j=0;j<3;j++)add(plank,seatWood,at(rot(0,.198+j*.024),.595+j*.125),back);
  }
  for(const {p,yaw} of courtBenches)bench(p,yaw);
  // Food court and the arcade fit-out are period-inspired interpretations.
@@ -657,6 +789,7 @@ export function buildMall(scene) {
   carpet.color.set(photo?0xb5b4b4:0x974528);paving.color.set(photo?0xe1e0db:0xc7bda9);
   skylightG.color.set(photo?0xb8e3ee:0xf4f3e9);skylightG.opacity=photo ? .13 : .48;
   underside.color.set(photo?0xe1e0dc:0xddd5cb);cream.color.set(photo?0xf2f0e9:0xf4f1ea);
+  seatWood.color.set(photo?0xfff5e1:0xf5c8b1);
   rail.color.set(photo?0xfaf3e5:0xf7f7f3);
   glass.color.set(photo?0x728797:0x96c3c6);glass.opacity=photo ? .40 : .24;
   brass.color.set(photo?0xbdc5ce:0xcb9e56);northTread.color.set(photo?0x727176:0x785f58);
@@ -666,6 +799,6 @@ export function buildMall(scene) {
  return {
   setFinish,setCinemaProgram,showProjection,redrawStorefrontSigns:storefrontSigns.redraw,
   refreshScreens(frame){screenTextures.forEach((tex,i)=>tex.offset.x=((frame+i)%4)/4)},
-  moveCabin(height){car.position.y=height}
+  moveCabin(height){car.position.y=height;indicateFloor(height)}
  };
 }
