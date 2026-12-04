@@ -198,15 +198,27 @@ export function createMotorcars(scene){
  const shade=new T.InstancedMesh(patch,new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}),fleetHomes.length);
  shade.name='Tire contact shadows';shade.frustumCulled=false;shade.instanceMatrix.setUsage(T.DynamicDrawUsage);fleet.add(shade);
  const hidden=new T.Matrix4().makeScale(0,0,0);
+ let wilderness=false;
+ const grounded=fleetHomes.map(()=>true),priorVisibility=[];
  function shadow(slot,mesh,show){
+  show=show&&mesh.visible&&(!wilderness||mesh===timeMachine.root);
   if(show)mesh.updateMatrix();
   shade.setMatrixAt(slot,show?mesh.matrix:hidden);shade.instanceMatrix.needsUpdate=true;
  }
  const cars=fleetHomes.map(car);
  function setPlayer(x,z,y,yaw,pitch=0,slot=0,onGround=true){
   const mesh=cars[slot],[wx,wz]=world([x,z]);mesh.position.set(wx,y,wz);
-  mesh.rotation.set(pitch,-yaw,0,'YXZ');shadow(slot,mesh,onGround);
+  mesh.rotation.set(pitch,-yaw,0,'YXZ');grounded[slot]=onGround;shadow(slot,mesh,onGround);
+ }
+ function setWilderness(enabled){
+  enabled=!!enabled;if(enabled===wilderness)return;
+  wilderness=enabled;
+  for(const [slot,mesh] of cars.entries()){
+   if(enabled){priorVisibility[slot]=mesh.visible;mesh.visible=mesh===timeMachine.root}
+   else mesh.visible=priorVisibility[slot];
+   shadow(slot,mesh,grounded[slot]);
+  }
  }
  for(const [i,home] of fleetHomes.entries())setPlayer(...home.p,home.y??0,home.yaw,0,i);
- return {setPlayer,setFinish:timeMachine.setFinish,setDriver(slot){timeMachine.setOccupied(cars[slot]===timeMachine.root)}};
+ return {setPlayer,setWilderness,setFinish:timeMachine.setFinish,setDriver(slot){timeMachine.setOccupied(cars[slot]===timeMachine.root)}};
 }

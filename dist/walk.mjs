@@ -7,6 +7,9 @@ import {camarilloExit,freewayDeck,footPassage,freewayRamps,rampSection,westShift
 import {onParkingDrive,parkingDrive,lowerBounds,lowerOutline,lowerOpening,lowerRestaurant,lowerParking,lowerWalls,boothBlocks,tableCenters} from './lower-plaza-plan.mjs';
 import {christmasCourt,holidayObstacle} from './holiday-court.mjs';
 import {createMallLighting} from './mall-lighting.mjs';
+import {createTimeTravelState,requestEraChange,unlockTimeTravel} from './time-travel.mjs';
+import {createWilderness,wildernessHeightAt,wildernessObstacle} from './wilderness.mjs';
+import {deloreanHome,deloreanStop} from './delorean.mjs';
 import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
 import {electronicsStop} from './district-plan.mjs';
@@ -14,9 +17,9 @@ import {wireTradeCounter} from './trade-counter.mjs';
 import {storeStock} from './store-stock.mjs';
 import {shopFontFamilies} from './shop-signs.mjs';
 import {buildMall} from './architecture.mjs';
-import {world,grid,RISE,canyonCabinet,arcade,outer,holes,blocks,inside,retailRooms,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin} from './plan.mjs';
+import {world,grid,RISE,canyonCabinet,arcade,outer,holes,blocks,inside,retailRooms,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
-import {carContains,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes} from './driving.mjs';
+import {carContains,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes} from './driving.mjs';
 import {createMotorcars} from './motorcars.mjs';
 import {northGarageBounds,northRoofLaunch} from './north-parking.mjs';
 import {northStair} from './north-garage-stairs.mjs';
@@ -29,6 +32,16 @@ const root=document.getElementById('galleria-window');
 const $=id=>root.querySelector('#'+id);
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
 const wheel=createWheelWalk(),sound=createMallSound();
+let timeTravel=createTimeTravelState(),modernReturn=null,noticeTimer=null;
+const inWilderness=()=>timeTravel.era==='wilderness';
+const deloreanSlot=fleetHomes.findIndex(home=>home.profile==='DeLorean');
+function travelNotice(message,detail=''){
+ clearTimeout(noticeTimer);
+ $('time-travel-message').textContent=message;$('time-travel-detail').textContent=detail;
+ $('time-travel-notice').hidden=false;
+ noticeTimer=setTimeout(()=>{$('time-travel-notice').hidden=true},14000);
+}
+$('time-travel-dismiss').onclick=()=>{$('time-travel-notice').hidden=true;clearTimeout(noticeTimer);canvas.focus({preventScroll:true})};
 const soundButton=$('sound-switch');
 soundButton.onclick=async()=>{
  soundButton.disabled=true;
@@ -58,6 +71,7 @@ function updateBikePad(){
  }
 }
 function bikePrompt(gx,gz){
+ if(inWilderness()){bikeAction='';$('bike-controls').hidden=true;return}
  const open=finishChoice.value==='brick',active=bike.active();
  bikeAction=ready&&driving<0?bike.action(gx,gz,y):'';
  const sampled=ready&&driving<0&&bike.s.sampled&&bike.nearScent(gx,gz,y);
@@ -91,6 +105,9 @@ $('bike-park').onclick=()=>{
 };
 const cars=fleetHomes.map(createDriveState);
 let motors=null,driving=-1,carNearby=-1;
+function nearbyCar(gx,gz){
+ return inWilderness()?(canEnterCar(cars[deloreanSlot],gx,gz,y)?deloreanSlot:-1):nearestParkedCar(cars,gx,gz,y);
+}
 const touchControls=Array.from(root.querySelectorAll('[data-move]'));
 const pressed=(...codes)=>codes.some(code=>keys.has(code));
 const moveLabels={forward:['Move forward','Accelerate'],back:['Move back','Brake or reverse'],left:['Step left','Steer left'],right:['Step right','Steer right'],brake:['Brake','Brake']};
@@ -115,12 +132,12 @@ function park(){
  car.speed=0;car.steer=0;showCar(driving);driveMode(-1);
 }
 function updateCarPrompt(gx,gz){
- carNearby=driving<0&&ready?nearestParkedCar(cars,gx,gz,y):-1;
+ carNearby=driving<0&&ready?nearbyCar(gx,gz):-1;
  const on=driving>=0,visible=on||carNearby>=0;
  $('car-controls').hidden=!visible;if(!visible)return;
  const car=cars[on?driving:carNearby],button=$('car-action');
  const stop=on&&(car.airborne||Math.abs(car.speed)>.25);
- const noSpace=on&&!stop&&!carExitPoint(car,finishChoice.value==='brick',otherObstacle);
+ const noSpace=on&&!stop&&!carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness());
  const spec=fleetHomes[on?driving:carNearby];
  const text=on?(stop?'Stop to exit':noSpace?'Move to exit':'Exit '+spec.profile+' · E'):'Drive '+spec.profile+' · E';
  if(button.textContent!==text)button.textContent=text;
@@ -131,21 +148,26 @@ function updateCarPrompt(gx,gz){
 function toggleCar(){
  if(!ready)return;
  if(driving>=0){
-  const car=cars[driving],exit=carExitPoint(car,finishChoice.value==='brick',otherObstacle);
+  const car=cars[driving],exit=carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness());
   if(!exit||otherObstacle(...exit.p,exit.height))return;
   [x,z]=world(exit.p);eyeY=y=exit.height;
   yaw=Math.atan2(car.x-exit.p[0],exit.p[1]-car.z);pitch=-.19;park();
  }else{
-  const nearby=nearestParkedCar(cars,...grid([x,z]),y);if(nearby<0)return;
+  const nearby=nearbyCar(...grid([x,z]));if(nearby<0)return;
   const car=cars[nearby];driveMode(nearby);[x,z]=world([car.x,car.z]);eyeY=y=car.y;yaw=car.yaw;
+  if(nearby===deloreanSlot&&!timeTravel.unlocked){
+   timeTravel=unlockTimeTravel(timeTravel);syncTimeControls();
+   travelNotice('Time circuits unlocked.','Travel between eras as often as you like. The new 1800s button opens the natural landscape.');
+  }
  }
  walkFov=69;lensShift=0;leavingPhoto=false;projectView();dirty=true;updateLabels();canvas.focus({preventScroll:true});
 }
-function otherObstacle(gx,gz,h){
+function otherObstacle(gx,gz,h,margin=0){
+ if(inWilderness())return wildernessObstacle(gx,gz,h,Math.max(margin,driving>=0?.3:0))||(driving!==deloreanSlot&&carContains(cars[deloreanSlot],gx,gz,h,margin));
  return (timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))||filmObstacle(gx,gz,h,finishChoice.value)||cars.some((c,i)=>i!==driving&&carContains(c,gx,gz,h));
 }
 $('car-action').onclick=toggleCar;
-let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,applyLighting,model,lastArcadeFrame=-1,ready=false,first=true;
+let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,applyLighting,model,lastArcadeFrame=-1,ready=false,first=true;
 let walkFov=69,lensShift=0,leavingPhoto=false,nearVisit=null;
 let lastSeatBank=0;
 const canyon=createCanyonGame($,bank=>{
@@ -175,18 +197,70 @@ $('booth-seat').onclick=changeBoothSeat;
 $('pop-fries').onclick=()=>{if(boothReturn){model.windowBooth.pop();dirty=true;canvas.focus({preventScroll:true})}};
 const finishChoice=$('finish-choice'),timeChoice=$('time-choice');
 const eraButtons=Array.from(root.querySelectorAll('[data-finish]'));
+function syncTimeControls(){
+ finishChoice.value=timeTravel.era;
+ for(const button of eraButtons){
+  button.setAttribute('aria-pressed',String(button.dataset.finish===timeTravel.era));
+  if(button.dataset.finish==='wilderness')button.hidden=!timeTravel.unlocked;
+ }
+ const oldEra=finishChoice.querySelector('[value="wilderness"]');oldEra.hidden=!timeTravel.unlocked;oldEra.disabled=!timeTravel.unlocked;
+ const xmas=timeChoice.querySelector('[value="xmas"]');xmas.hidden=inWilderness();xmas.disabled=inWilderness();
+ root.classList.toggle('wilderness',inWilderness());
+ $('directory').hidden=inWilderness();
+ root.dataset.era=timeTravel.era;
+}
+function walkHeight(gx,gz,previous=y){
+ return inWilderness()?wildernessHeightAt(gx,gz):heightAt(gx,gz,previous,liftY,finishChoice.value==='brick');
+}
+function enterWilderness(previousEra){
+ if(boothReturn){[x,z,yaw,pitch]=boothReturn;boothReturn=null}
+ if(bike.active())leaveBike();
+ const previousDriver=driving;park();
+ // Retain a safe return pose, including the deck height that is about to vanish.
+ if(previousDriver>=0){const car=cars[previousDriver];[x,z]=world([car.x,car.z]);eyeY=y=car.y;yaw=car.yaw}
+ modernReturn={x,z,y,eyeY,yaw,pitch,viewId,walkFov,lensShift,leavingPhoto,driver:previousDriver,car:{...cars[deloreanSlot]},time:timeChoice.value,era:previousEra};
+ Object.assign(cars[deloreanSlot],createDriveState({...deloreanHome,y:0}));showCar(deloreanSlot);
+ modernWorld.visible=false;wilderness.setVisible(true);motors.setWilderness(true);
+ if(previousDriver===deloreanSlot){
+  driveMode(deloreanSlot);[x,z]=world(deloreanHome.p);yaw=deloreanHome.yaw;
+ }else{
+  [x,z]=world(deloreanStop.p);yaw=Math.atan2(deloreanHome.p[0]-deloreanStop.p[0],deloreanStop.p[1]-deloreanHome.p[1]);
+ }
+ eyeY=y=0;pitch=-.12;viewId='1800s';walkFov=69;lensShift=0;leavingPhoto=false;projectView();
+ changeTime('day');releaseMovement();
+ if(panel.open)panel.close();
+ travelNotice('Welcome to the 1800s.','Explore on foot or drive the DeLorean. Select 1980s or 1990s whenever you want to return.');
+}
+function leaveWilderness(){
+ park();modernWorld.visible=true;wilderness.setVisible(false);motors.setWilderness(false);
+ if(modernReturn){
+  const saved=modernReturn;Object.assign(cars[deloreanSlot],saved.car,{speed:0,steer:0});showCar(deloreanSlot);
+  ({x,z,y,eyeY,yaw,pitch,viewId,walkFov,lensShift,leavingPhoto}=saved);driveMode(saved.driver);
+  modernReturn=null;changeTime(saved.time);
+ }
+ releaseMovement();projectView();
+}
 // On the public walkthrough the address doubles as a bookmark for a directory stop.
 function updateBookmark(){
  if(window.self!==window.top || !/^https?:$/.test(location.protocol) || !viewId)return;
  const url=new URL(location.href);url.hash=viewId;
- if(finishChoice.value==='brick')url.searchParams.set('finish','1980s');
+ if(inWilderness())url.searchParams.set('finish','1800s');
+ else if(finishChoice.value==='brick')url.searchParams.set('finish','1980s');
  else url.searchParams.delete('finish');
  if(timeChoice.value==='day')url.searchParams.delete('time');else url.searchParams.set('time',timeChoice.value);
  if(url.href!==location.href)history.replaceState(history.state,'',url);
 }
 function changeFinish(finish,bookmark=false){
+ const wasWilderness=inWilderness(),previous=wasWilderness?modernReturn?.era||'brick':timeTravel.era;
+ const transition=requestEraChange(timeTravel,finish,{count:ready});
+ if(!transition.allowed){
+  syncTimeControls();travelNotice(transition.message,'Shortcut: walk into the Back to the Sherman Oaks Galleria screen inside Pacific Four.');return false;
+ }
+ timeTravel=transition.state;
+ if(wasWilderness&&!inWilderness())leaveWilderness();
+ else if(!wasWilderness&&inWilderness())enterWilderness(previous);
  const photo=finish==='photo';
- if(photo&&finishChoice.value==='brick'){
+ if(photo&&previous==='brick'){
   bike.closeTunnel();syncBike();
   const exit=camarilloExit(...grid([x,z]),y);
   if(exit){
@@ -194,24 +268,25 @@ function changeFinish(finish,bookmark=false){
   }
  }
  // When the 1990s window appears around a walker, move them to its viewing side.
- if(viewId&&finish!==finishChoice.value){
+ if(!inWilderness()&&viewId&&finish!==previous){
   const [gx,gz]=grid([x,z]);
-  if(filmObstacle(gx,gz,y,finish)&&!filmObstacle(gx,gz,y,finishChoice.value)){
+  if(filmObstacle(gx,gz,y,finish)&&!filmObstacle(gx,gz,y,previous)){
    const stop=movieStops.filter(p=>p.finish===finish&&Math.abs((p.height??p.level*RISE)-y)<.35)
     .sort((a,b)=>Math.hypot(a.p[0]-gx,a.p[1]-gz)-Math.hypot(b.p[0]-gx,b.p[1]-gz))[0];
    if(stop){[x,z]=world(stop.p);yaw=Math.atan2(stop.target[0]-stop.p[0],stop.p[1]-stop.target[1]);pitch=stop.pitch;viewId=stop.id}
   }
  }
- finishChoice.value=finish;
- for(const button of eraButtons)button.setAttribute('aria-pressed',String(button.dataset.finish===finish));
+ syncTimeControls();
  motors?.setFinish(photo);
  if(model){model.setFinish(photo);renderer.shadowMap.needsUpdate=true}
- visits.setFinish(finish);dirty=true;if(redrawStill){updateLabels();redrawStill()}if(bookmark)updateBookmark();
+ visits.setFinish(inWilderness()?'brick':finish);dirty=true;if(redrawStill){updateLabels();redrawStill()}if(bookmark)updateBookmark();
+ return true;
 }
 for(const button of eraButtons)button.onclick=()=>changeFinish(button.dataset.finish,true);
 finishChoice.onchange=()=>changeFinish(finishChoice.value,true);
 let redrawStill=null,viewId=null;
 function changeTime(time,bookmark=false){
+ if(inWilderness()&&time==='xmas')time='day';
  const festive=time==='xmas';
  timeChoice.value=['day','cloudy','sunset','night','xmas'].includes(time)?time:'day';
  model?.setChristmas(festive);
@@ -229,12 +304,19 @@ function changeTime(time,bookmark=false){
 timeChoice.onchange=()=>changeTime(timeChoice.value,true);
 let liftY=0,liftTarget=0,eyeY=0;
 const liftMoving=()=>liftY!==liftTarget;
-const atLiftElevation=()=>y>=-.05&&y<=2*RISE+.05;
+const atLiftElevation=()=>!inWilderness()&&y>=-.05&&y<=2*RISE+.05;
 const level=()=>Math.max(-1,Math.min(2,Math.round(y/RISE)));
 const go=(p,bookmark=true)=>{
+ // Directory visits obey the same era rule as the buttons, before moving anyone.
+ const requested=p.id==='bike-trip'?'brick':p.finish||archiveViews[p.id]?.finish;
+ if(requested&&!changeFinish(requested,false))return false;
+ if(inWilderness()){
+  if(p.id==='time-machine'){findWildernessCar();return true}
+  if(!changeFinish('brick',false))return false;
+ }
  boothReturn=null;
  park();if(bike.active())leaveBike();wheel.clear();viewId=p.id;
- if(p.id==='bike-trip'){bike.startAtCamarillo();syncBike();changeFinish('brick')}
+ if(p.id==='bike-trip'){bike.startAtCamarillo();syncBike()}
  let point=p.p,target=p.target,height=p.height??p.level*RISE;
  if(p.id==='drive'||p.id==='north-coupe'||p.id==='time-machine'){
   const slot=p.id==='time-machine'?fleetHomes.findIndex(h=>h.profile==='DeLorean'):p.id==='drive'?0:1,car=cars[slot],home=createDriveState(fleetHomes[slot]);
@@ -246,13 +328,29 @@ const go=(p,bookmark=true)=>{
  }
  [x,z]=world(point);eyeY=y=height;
  leavingPhoto=false;walkFov=p.fov||69;lensShift=p.lensShift||0;projectView();
- if(p.finish)changeFinish(p.finish);
- if(archiveViews[p.id])changeFinish(archiveViews[p.id].finish);
  yaw=Math.atan2(target[0]-point[0],-(target[1]-point[1]));pitch=p.pitch;dirty=true;updateLabels();if(panel.open)panel.close();
  if(bookmark)updateBookmark();redrawStill?.();canvas.focus({preventScroll:true});
+ return true;
 };
+function findWildernessCar(){
+ park();const car=cars[deloreanSlot];
+ const exit=carExitPoint(car,true,(gx,gz,h)=>wildernessObstacle(gx,gz,h),true);
+ if(!exit)return;
+ [x,z]=world(exit.p);eyeY=y=0;yaw=Math.atan2(car.x-exit.p[0],exit.p[1]-car.z);pitch=-.19;
+ viewId='1800s';releaseMovement();dirty=true;updateLabels();updateBookmark();
+ if(panel.open)panel.close();canvas.focus({preventScroll:true});
+}
+function screenPortal(fromX,fromZ,toX,toZ){
+ if(inWilderness()||driving>=0||bike.active()||Math.abs(y-2*RISE)>.2||!pacificAuditorium.portalEntered(fromX,fromZ,toX,toZ))return false;
+ // The screen brings both visitor and time machine to the original rooftop bay.
+ Object.assign(cars[deloreanSlot],createDriveState(deloreanHome));showCar(deloreanSlot);
+ releaseMovement();go(deloreanStop);
+ travelNotice('Back to the parking roof.','The DeLorean is right in front of you. Walk up and press E or tap Drive DeLorean to enter.');
+ return true;
+}
 const mayFootprint=districtBuildings.find(b=>b.id==='may').bounds;
 function isOutside(gx,gz){
+ if(inWilderness())return true;
  if(isOnMallRoof(gx,gz,y))return true;
  const f=level();
  if(f<0||y<-.18)return false;
@@ -328,6 +426,13 @@ for(const b of $('lift-levels').querySelectorAll('button'))b.onclick=()=>{
  liftTarget=Number(b.value)*RISE;dirty=true;canvas.focus({preventScroll:true});
 };
 function updateLabels(){
+ if(inWilderness()){
+  currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
+  for(const id of ['browse-stock','visit-action','bot-message','holiday-visit','movie-next','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])$(id).hidden=true;
+  $('level').textContent='1800s';$('location-name').textContent='The valley before the Galleria';
+  $('street-switch').textContent='Find DeLorean';
+  updateCarPrompt(...grid([x,z]));$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
+ }
  const f=level(),[gx,gz]=grid([x,z]),outside=isOutside(gx,gz);
  const onRoof=isOnMallRoof(gx,gz,y);
  const site=nearestPlace(onRoof?-3:outside?-2:f,gx,gz);
@@ -375,6 +480,7 @@ function updateLabels(){
  const seat=$('booth-seat');seat.hidden=!ready||(!boothReturn&&(Math.abs(y-RISE)>.05||!atWindowBooth(gx,gz)));
  seat.textContent=boothReturn?'Stand up · E':'Sit at window · E';
  $('pop-fries').hidden=!boothReturn;
+ $('screen-portal-hint').hidden=!ready||f!==2||driving>=0||Math.hypot(gx-pacificAuditorium.view.p[0],gz-pacificAuditorium.view.p[1])>38;
  updateLift(gx,gz);updateCarPrompt(gx,gz);bikePrompt(gx,gz);
  $('needle').style.transform='rotate('+(-yaw)+'rad)';
 }
@@ -508,10 +614,12 @@ function openVisit(){
  if(p.id==='canyon-flight'){openPanel('canyon');return}
  if(p.id==='theatre'){openPanel('cinema');return}
  if(p.id==='galleria-history'){openPanel('history');return}
- go(p);visits.photo(p.id);openPanel('photo');
+ if(!go(p))return;
+ visits.photo(p.id);openPanel('photo');
 }
 $('visit-action').onclick=openVisit;
 function openPanel(type){
+ if(inWilderness()&&type==='directory'){findWildernessCar();return}
  if(root.classList.contains('filming'))setFilming(false);
  wheel.clear();keys.clear();held.clear();const dir=type==='directory',stock=type==='stock';
  if(stock&&!currentShop)return;
@@ -545,14 +653,15 @@ function openPanel(type){
 $('directory').onclick=()=>openPanel('directory');$('help').onclick=()=>openPanel('help');$('close').onclick=()=>panel.close();
 panel.addEventListener('close',()=>{canyon.close();visits.reset();keys.clear();held.clear();canvas.focus({preventScroll:true})});
 panel.addEventListener('click',e=>{if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()});
-$('street-switch').onclick=()=>go(currentMap()<=-2?places.find(p=>p.id==='elevator-court'):places.find(p=>p.id==='ventura-view'));
+$('street-switch').onclick=()=>inWilderness()?findWildernessCar():go(currentMap()<=-2?places.find(p=>p.id==='elevator-court'):places.find(p=>p.id==='ventura-view'));
 $('holiday-visit').onclick=()=>go(christmasCourt);
 $('movie-next').onclick=()=>{
  const i=movieStops.findIndex(p=>p.id===viewId);
  if(i>=0)go(movieStops[(i+1)%movieStops.length]);
 };
-$('reset').onclick=()=>go(places[0]);
+$('reset').onclick=()=>inWilderness()?findWildernessCar():go(places[0]);
 $('find-car').onclick=()=>{
+ if(inWilderness())changeFinish('brick');
  park();cars.forEach((car,i)=>{Object.assign(car,createDriveState(fleetHomes[i]));showCar(i)});
  go(places.find(p=>p.id==='drive'));
 };
@@ -614,8 +723,10 @@ root.querySelectorAll('[data-move]').forEach(b=>{
  b.onlostpointercapture=()=>held.delete(b.dataset.move);
 });
 function step(dx,dz){
- const attempt=(xx,zz)=>{const [a,b]=grid([xx,zz]);if(otherObstacle(a,b,y)||(atLiftElevation()&&liftMoving()&&inCabin(a,b)))return false;const h=heightAt(a,b,y,liftY,finishChoice.value==='brick');if(h===null)return false;x=xx;z=zz;y=h;return true};
+ if(screenPortal(...grid([x,z]),...grid([x+dx,z+dz])))return true;
+ const attempt=(xx,zz)=>{const [a,b]=grid([xx,zz]);if(otherObstacle(a,b,y)||(atLiftElevation()&&liftMoving()&&inCabin(a,b)))return false;const h=walkHeight(a,b);if(h===null)return false;x=xx;z=zz;y=h;return true};
  if(!attempt(x+dx,z+dz)){attempt(x+dx,z);attempt(x,z+dz)}
+ return false;
 }
 function initialise(){
  renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false});
@@ -624,8 +735,10 @@ function initialise(){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  scene=new T.Scene();applyLighting=createMallLighting(scene,renderer);
  camera=new T.PerspectiveCamera(69,1,.065,2250);camera.rotation.order='YXZ';
- showBike=createBikeModel(scene);syncBike();
- model=buildMall(scene);model.setChristmas(timeChoice.value==='xmas');motors=createMotorcars(scene);
+ modernWorld=new T.Group();modernWorld.name='Galleria and modern neighborhood';scene.add(modernWorld);
+ showBike=createBikeModel(modernWorld);syncBike();
+ model=buildMall(modernWorld);model.setChristmas(timeChoice.value==='xmas');motors=createMotorcars(scene);
+ wilderness=createWilderness(scene);
  const projection=$('projected-title');
  const lightScreen=()=>{model.showProjection(projection);dirty=true};
  if(projection.complete&&projection.naturalWidth)lightScreen();
@@ -644,7 +757,7 @@ const gaze=new T.Vector3();
 function positionCarCamera(car){
  const sn=Math.sin(yaw),cs=Math.cos(yaw),garage=inRect(car.x,car.z,northGarageBounds);
  // Use a driver's-eye view under low ceilings. A tail camera would pass through the deck above.
- const covered=(garage&&car.y<northRoofLaunch.roof-.18)||(car.y<-.22&&car.z<parkingDrive.cover+13);
+ const covered=!inWilderness()&&((garage&&car.y<northRoofLaunch.roof-.18)||(car.y<-.22&&car.z<parkingDrive.cover+13));
  if(covered){
   camera.position.set(x+sn*.70,y+1.48,z-cs*.70);
   camera.rotation.set(car.pitch-.055,-yaw,0,'YXZ');return;
@@ -654,7 +767,7 @@ function positionCarCamera(car){
  for(let d=1;d<=distance;d+=.45){
   const [a,b]=grid([x-sn*d,z+cs*d]);
   if(car.airborne)break;
-  const h=heightAt(a,b,y,0,finishChoice.value==='brick');
+  const h=walkHeight(a,b);
   if(h===null||Math.abs(h-y)>1.55){distance=Math.max(1.1,d-.44);break}
  }
  camera.position.set(x-sn*distance,y+1.45+distance*.31,z+cs*distance);
@@ -666,7 +779,7 @@ function tick(time){
  const startX=x,startZ=z;
  const dt=Math.min(.05,Math.max(0,(time-prevTime)/1000));prevTime=time;
  const riding=atLiftElevation()&&liftMoving()&&inCabin(...grid([x,z]));
- if(liftMoving()){
+ if(!inWilderness()&&liftMoving()){
   const remaining=liftTarget-liftY;
   liftY=Math.abs(remaining)<=dt*1.95?liftTarget:liftY+Math.sign(remaining)*dt*1.95;
   model.moveCabin(liftY);if(riding)y=liftY;dirty=true;
@@ -676,7 +789,7 @@ function tick(time){
   const controls={forward:pressed('KeyW','ArrowUp')||held.has('forward'),reverse:pressed('KeyS','ArrowDown')||held.has('back'),
    left:pressed('KeyA','ArrowLeft')||held.has('left'),right:pressed('KeyD','ArrowRight')||held.has('right'),brake:keys.has('Space')||held.has('brake')};
   if(car.speed||car.airborne||controls.forward||controls.reverse){
-   advanceCar(car,controls,dt,finishChoice.value==='brick',otherObstacle);showCar(driving);
+   advanceCar(car,controls,dt,finishChoice.value==='brick',otherObstacle,inWilderness());showCar(driving);
    [x,z]=world([car.x,car.z]);y=car.y;yaw=car.yaw;dirty=true;
   }
  }else if(!panel.open&&bike.active()){
@@ -703,16 +816,16 @@ function tick(time){
    const speed=wheel.rate*(keys.has('ShiftLeft')||keys.has('ShiftRight')?5.2:2.9)*dt/Math.max(1,Math.hypot(f,r));
    const ahead=f*speed+stride,side=r*speed;
    const dx=ahead*Math.sin(yaw)+side*Math.cos(yaw),dz=-ahead*Math.cos(yaw)+side*Math.sin(yaw);
-   const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.07));for(let i=0;i<n;i++)step(dx/n,dz/n);dirty=true;
+   const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.07));for(let i=0;i<n;i++)if(step(dx/n,dz/n))break;dirty=true;
   }
  }
- if(scanStart!==null){
+ if(!inWilderness()&&scanStart!==null){
   const phase=Math.max(0,Math.min(1,(time-scanStart)/1100));
   model.setBotScan(phase);dirty=true;if(phase===1)scanStart=null;
  }
- if(model.windowBooth.advance(dt))dirty=true;
+ if(!inWilderness()&&model.windowBooth.advance(dt))dirty=true;
  const [gx,gz]=grid([x,z]),frame=Math.floor(time/300);
- if(level()===2 && gx>190 && gz>176 && gz<262 && !panel.open && frame!==lastArcadeFrame){
+ if(!inWilderness()&&level()===2 && gx>190 && gz>176 && gz<262 && !panel.open && frame!==lastArcadeFrame){
   model.refreshScreens(frame);lastArcadeFrame=frame;dirty=true;
  }
  if(Math.abs(eyeY-y)>.001){eyeY+=(y-eyeY)*(1-Math.exp(-dt*16));dirty=true}
@@ -721,7 +834,7 @@ function tick(time){
   const area=isOutside(gx,gz)?'outdoor':y<-.5?'lower':'interior';
   // The enclosed shopping floors have no sightline to the freeway.
   model.setFreewayVisible(area==='outdoor'||gx<0||gz<57||gz>425);
-  applyLighting(timeChoice.value,area,finishChoice.value==='photo');
+  applyLighting(timeChoice.value,area,finishChoice.value==='photo',inWilderness());
   if(driving>=0)positionCarCamera(cars[driving]);
   else if(bike.active()){
    const side=bike.s.mode==='pushing'?-.27:0,back=bike.s.mode==='pushing'?.54:.49;
@@ -732,7 +845,7 @@ function tick(time){
  }
  if(sound.enabled&&!panel.open){
   const distance=driving<0&&!riding&&bike.s.mode!=='riding'?Math.hypot(x-startX,z-startZ):0;
-  sound.update(distance,gx,gz,y,finishChoice.value==='brick',isOutside(gx,gz));
+  sound.update(distance,gx,gz,y,inWilderness()||finishChoice.value==='brick',isOutside(gx,gz));
  }
 }
 const settings=new URLSearchParams(window.location.search);
@@ -744,10 +857,12 @@ function linkedPlace(id){
  if(id===roofServiceLanding.id)return roofServiceLanding;
  return movieById.get(id)||(id===publicPhones.id?publicPhones:null)||places.find(p=>p.id===(id==='thunder-blade'?'canyon-flight':id));
 }
-go(linkedPlace(window.location.hash.slice(1)||root.dataset.start)||places[0],false);
+const requestedPast=initialFinish==='1800s'||window.location.hash==='#1800s';
+go(requestedPast?deloreanStop:linkedPlace(window.location.hash.slice(1)||root.dataset.start)||places[0],false);
+if(requestedPast)travelNotice('Enter the DeLorean to unlock the 1800s.','A new visit begins beside the time machine. Press E or tap Drive DeLorean to activate the time circuits.');
 window.addEventListener('hashchange',()=>{
  const destination=linkedPlace(window.location.hash.slice(1));
- if(destination)go(destination,false);
+ if(destination&&!go(destination,false))updateBookmark();
 });
 function openStillViews(){
  soundButton.hidden=true;

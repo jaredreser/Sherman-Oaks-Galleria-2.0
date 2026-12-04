@@ -1,0 +1,35 @@
+// Era travel is separate from the daylight and Christmas controls. State lives
+// for the current visit; entering the DeLorean keeps it unlocked after exiting.
+export const DELOREAN_MESSAGE='If you wanna go back to the future, you have to find the DeLorean.';
+export const WILDERNESS_LOCKED_MESSAGE='Enter the DeLorean to unlock the 1800s.';
+export const TIME_TRAVEL_LIMIT=5;
+const years=Object.freeze({wilderness:1800,brick:1980,photo:1990});
+
+function checkEra(era){
+ if(!Object.hasOwn(years,era))throw new RangeError('Unknown time travel era: '+era);
+}
+
+export function createTimeTravelState(initialEra='photo'){
+ checkEra(initialEra);
+ if(initialEra==='wilderness')throw new RangeError('The 1800s must be unlocked by entering the DeLorean.');
+ return {era:initialEra,switches:0,unlocked:false};
+}
+
+export function unlockTimeTravel(state){
+ return state.unlocked?state:{...state,unlocked:true};
+}
+
+// Evaluate before changing scenery, URL, vehicle placement, or the selected
+// control. Assign result.state only after the requested scene change succeeds.
+// count:false is for initial loading, and does not bypass either travel lock.
+export function requestEraChange(state,era,{count=true}={}){
+ checkEra(era);
+ if(era===state.era)return {allowed:true,changed:false,message:null,state};
+ if(!state.unlocked){
+  const message=era==='wilderness'?WILDERNESS_LOCKED_MESSAGE:
+   state.switches>=TIME_TRAVEL_LIMIT&&years[era]>years[state.era]?DELOREAN_MESSAGE:null;
+  if(message)return {allowed:false,changed:false,message,state};
+ }
+ return {allowed:true,changed:true,message:null,
+  state:{...state,era,switches:state.switches+(count?1:0)}};
+}

@@ -18,6 +18,16 @@ Open **Directory → Movie props** to visit the props by film, or start at [Sull
 - Select the 1980s for the *Commando* prop case inside the pedestrian tunnel. The *Buffy* mirror at Cherokee and the liquid-metal face on the skylight walk appear in the 1990s. Directory stops select the required era.
 - The drivable DeLorean is in the westernmost painted stall on the north garage roof. Its little dashboard sign changes from Twin Pines to Lone Pine with the finish. The DeLorean, liquid-metal T-1000 and *Night of the Comet* lobby cabinet are crossovers, as distinguished in [Jared’s filming-location notes](https://www.observedimpulse.com/2025/05/lets-digitally-recreate-original.html).
 
+### Find the DeLorean and travel to the 1800s
+
+The first five successful changes between the **1980s** and **1990s** are free. After that, trying to travel forward displays: “If you wanna go back to the future, you have to find the DeLorean.” Traveling backward remains available. Changing the lighting, selecting the current era, and loading the page do not use a switch.
+
+Walk up to the DeLorean and press **E** or tap **Drive DeLorean** to unlock unlimited time travel and the new **1800s** button. The unlock lasts for the current page session, including after you leave the car. Reloading starts a fresh session.
+
+Choose **1800s** to arrive in daylight on green grass among trees, with distant mountains, sky, sun and clouds. The mall, roads, parking structures, other vehicles and decorations disappear. The DeLorean comes with you, and you can drive it or step out to explore on foot. Selecting **1980s** or **1990s** restores the modern world, your saved modern location and its lighting.
+
+For a shortcut to the car, enter Pacific Four on Level 3 and walk down the auditorium’s center aisle into the screen showing *Back to the Sherman Oaks Galleria*. The screen is a portal to the parking roof, placing you beside the DeLorean and facing it. Arriving through the portal does not unlock time travel; you still need to enter the car. You can start inside the auditorium at `#cinema-screen`.
+
 ### Ride the red bike and revisit Jared’s favorite stops
 
 - `#bike-trip` starts the red bike west of the freeway and selects **1980s Original**. Press E or tap the bike button to ride. Walk the bike through the Camarillo passage, follow the west drive south, lock it at Robinson’s, and go inside for a cologne sample.

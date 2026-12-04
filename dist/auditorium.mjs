@@ -24,6 +24,18 @@ export function makeAuditoriumPlan(front,scale){
  const bounds=[point(left,0),point(right,0),point(left,frontWall),point(right,frontWall)];
  const xmin=Math.min(...bounds.map(p=>p[0]))-1,xmax=Math.max(...bounds.map(p=>p[0]))+1;
  const zmin=Math.min(...bounds.map(p=>p[1]))-1,zmax=Math.max(...bounds.map(p=>p[1]))+1;
+ // The screen's collision begins .53 m from the front wall. Catch the walker
+ // just ahead of it, within the projected picture and clear of both curtains.
+ // Sweep across this plane so a long frame cannot skip the entry region.
+ const portal={depth:frontWall-.72,halfWidth:4.34};
+ portal.p=point(middle,portal.depth);
+ function portalEntered(fromX,fromZ,toX,toZ){
+  const [x0,d0]=local(fromX,fromZ),[x1,d1]=local(toX,toZ),travel=d1-d0;
+  if(travel<=1e-8||d1<portal.depth||d0<rear+.20||d0>frontWall-.53)return false;
+  if(x0<=left+.20||x0>=right-.20)return false;
+  const t=Math.max(0,(portal.depth-d0)/travel);
+  return Math.abs(x0+(x1-x0)*t-middle)<=portal.halfWidth;
+ }
  function blocked(gx,gz){
   if(gx<xmin||gx>xmax||gz<zmin||gz>zmax)return false;
   const [x,z]=local(gx,gz),pad=.20;
@@ -33,7 +45,7 @@ export function makeAuditoriumPlan(front,scale){
   if(z>frontWall-.53&&z<=frontWall&&x>=left&&x<=right)return true;
   return seats.some(([sx,sz])=>Math.abs(x-sx)<.39&&Math.abs(z-sz)<.45);
  }
- return {point,left,right,middle,rear,frontWall,walls,seats,view,blocked};
+ return {point,left,right,middle,rear,frontWall,walls,seats,view,blocked,portal,portalEntered};
 }
 
 export function buildAuditorium({room,base,box,panel,at,add}){

@@ -16,12 +16,12 @@ export function createMallLighting(scene,renderer){
  fill.position.set(14,12,25);
  scene.add(hemi,sun,sun.target,fill);
  const color=()=>({value:new T.Vector3()});
- const uniforms={horizon:color(),zenith:color(),litCloud:color(),darkCloud:color(),lightDir:color(),cover:{value:.49},night:{value:0},dusk:{value:0}};
+ const uniforms={horizon:color(),zenith:color(),litCloud:color(),darkCloud:color(),lightDir:color(),cover:{value:.49},night:{value:0},dusk:{value:0},daySun:{value:0}};
  const sky=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms,
   vertexShader:'varying vec3 ray; void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`varying vec3 ray;
    uniform vec3 horizon,zenith,litCloud,darkCloud,lightDir;
-   uniform float cover,night,dusk;
+   uniform float cover,night,dusk,daySun;
    float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
    float noise(vec2 p){vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
     return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
@@ -33,6 +33,7 @@ export function createMallLighting(scene,renderer){
     float glow=pow(facing,35.);
     sky+=dusk*(vec3(.19,.12,.035)*glow+vec3(.46,.48,.32)*smoothstep(.99989,.99997,facing));
     sky+=vec3(.60,.64,.70)*night*smoothstep(.9997,.99986,facing);
+    sky+=daySun*(vec3(.16,.13,.06)*pow(facing,180.)+vec3(1.50,1.30,.86)*smoothstep(.99989,.99997,facing));
     vec2 p=d.xz*(2.1/max(.12,h+.10))+vec2(17.3,9.6);
     p*=mix(vec2(1.),vec2(.83,1.34),dusk);
     float field=cloud(p),density=smoothstep(cover,cover+.19,field)*smoothstep(.02,.17,h);
@@ -42,21 +43,21 @@ export function createMallLighting(scene,renderer){
  scene.add(new T.Mesh(new T.SphereGeometry(1750,48,24),sky));
  let last='';
  function setColor(uniform,hex){uniform.value.set((hex>>16)/255,((hex>>8)&255)/255,(hex&255)/255)}
- return function apply(mode,area,photo){
-  const outside=area==='outdoor',lower=area==='lower',key=[mode,area,photo].join('/');
+ return function apply(mode,area,photo,natural=false){
+  const outside=natural||area==='outdoor',lower=!natural&&area==='lower',key=[mode,area,photo,natural].join('/');
   if(key===last)return;
   last=key;
   const p=palettes[mode]||palettes.day;
   const tileDay=mode==='day'&&photo&&!outside;
-  hemi.color.set(p.sky);hemi.groundColor.set(tileDay?0xbfc5ca:p.ground);
+  hemi.color.set(p.sky);hemi.groundColor.set(natural?(mode==='night'?0x364131:mode==='sunset'?0x87765c:0x748761):tileDay?0xbfc5ca:p.ground);
   hemi.intensity=lower?1.35:p.ambient;
-  fill.color.set(lower&&mode!=='sunset'?0xffddae:tileDay?0xeef2fa:p.fill);
-  fill.intensity=lower?1.05:outside?p.outdoor:p.indoor;
+  fill.color.set(natural?p.sky:lower&&mode!=='sunset'?0xffddae:tileDay?0xeef2fa:p.fill);
+  fill.intensity=natural?0:lower?1.05:outside?p.outdoor:p.indoor;
   sun.color.set(tileDay?0xfff8ec:p.sun);sun.intensity=lower?.38:p.key;
   renderer.toneMappingExposure=p.exposure;
   scene.background=new T.Color(p.horizon);
   scene.fog=outside?new T.Fog(p.fog,mode==='cloudy'?70:140,mode==='night'?730:1500):new T.FogExp2(p.haze,lower?.010:.0053);
-  const span=outside?138:38,focus=outside?world([365,405]):[0,-2];
+  const span=outside?138:38,focus=natural?world([-27,-139]):outside?world([365,405]):[0,-2];
   const dir=new T.Vector3(...p.direction);
   if(outside&&mode==='day')dir.set(-51,106,78);
   else if(outside)dir.multiplyScalar(2.8);
@@ -67,5 +68,6 @@ export function createMallLighting(scene,renderer){
   setColor(uniforms.litCloud,p.cloud);setColor(uniforms.darkCloud,p.shade);
   uniforms.lightDir.value.copy(dir).normalize();uniforms.cover.value=p.cover;
   uniforms.night.value=mode==='night'?1:0;uniforms.dusk.value=mode==='sunset'?1:0;
+  uniforms.daySun.value=natural&&mode==='day'?1:0;
  };
 }

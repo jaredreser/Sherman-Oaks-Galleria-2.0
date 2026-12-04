@@ -62,8 +62,9 @@ function onStreet(x,z){
   inRect(x-westShift(z),z,westDrive)||inRect(x,z,garageMouth)||inRect(x,z,eastApron)||inRect(x,z,eastSpur);
 }
 // x and z use the original tracing grid. Heights, velocities and car dimensions use metres.
-function support(x,z,previous,blocked,offroad=false){
- if(blocked(x,z,previous))return null;
+function support(x,z,previous,blocked,offroad=false,wilderness=false){
+ if(blocked(x,z,wilderness?0:previous))return null;
+ if(wilderness)return inRect(x,z,districtBounds)?0:null;
  const highway=freewayVehicleHeight(x,z,previous);
  if(highway!==undefined)return highway;
  if(!inRect(x,z,districtBounds))return null;
@@ -85,17 +86,17 @@ function launchHeight(x){
  const ramp=northRoofLaunch;
  return ramp.roof+ramp.lift*clamp((x-ramp.start)/(ramp.lip-ramp.start),0,1);
 }
-function bodyGround(x,z,yaw,previous,blocked,offroad){
- const ground=support(x,z,previous,blocked,offroad);
+function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false){
+ const ground=support(x,z,previous,blocked,offroad,wilderness);
  if(ground===null)return null;
  const s=Math.sin(yaw)/SCALE,c=Math.cos(yaw)/SCALE;
- const approachingLip=ground>=northRoofLaunch.roof&&x>=northRoofLaunch.start&&x<=northRoofLaunch.lip;
+ const approachingLip=!wilderness&&ground>=northRoofLaunch.roof&&x>=northRoofLaunch.start&&x<=northRoofLaunch.lip;
  // Probe both edges and the centre at five stations, using the adjoining station's
  // height to cross ramp crests without accidentally selecting another garage deck.
  const sample=(along,side,near)=>{
   const px=x+s*along+c*side,pz=z-c*along+s*side;
   if(approachingLip&&beyondLip(px,pz)&&!blocked(px,pz,near))return launchHeight(px);
-  return support(px,pz,near,blocked,offroad);
+  return support(px,pz,near,blocked,offroad,wilderness);
  };
  if(sample(0,-halfWidth,ground)===null||sample(0,halfWidth,ground)===null)return null;
  let front=ground,rear=ground;
@@ -120,7 +121,9 @@ function moveAirborne(car,dt){
  car.y=0;car.airborne=false;car.verticalSpeed=0;car.pitch=0;car.speed*=.79;
  car.landedOffroad=true;
 }
-function driveStep(car,controls,dt,blocked){
+function driveStep(car,controls,dt,blocked,wilderness=false){
+ // The garage, ramps and streets do not exist in the landscape era.
+ if(wilderness){car.y=0;car.pitch=0;car.airborne=false;car.verticalSpeed=0;car.landedOffroad=false}
  if(car.airborne){moveAirborne(car,dt);return}
  const gas=Number(controls.forward||0)-Number(controls.reverse||0);
  const turn=Number(controls.right||0)-Number(controls.left||0);
@@ -137,31 +140,31 @@ function driveStep(car,controls,dt,blocked){
  const distance=car.speed*dt,rotation=distance*Math.tan(car.steer)/wheelbase;
  const mid=car.yaw+rotation*.5,nextYaw=car.yaw+rotation;
  const x=car.x+distance*Math.sin(mid)/SCALE,z=car.z-distance*Math.cos(mid)/SCALE;
- if(car.y>=northRoofLaunch.roof&&car.x<=northRoofLaunch.lip&&beyondLip(x,z)){
+ if(!wilderness&&car.y>=northRoofLaunch.roof&&car.x<=northRoofLaunch.lip&&beyondLip(x,z)){
   car.airborne=true;
   const grade=northRoofLaunch.lift/((northRoofLaunch.lip-northRoofLaunch.start)*SCALE);
   car.verticalSpeed=Math.sin(mid)*car.speed*grade;
   car.x=x;car.z=z;car.y=launchHeight(x);car.yaw=nextYaw;return;
  }
- const ground=bodyGround(x,z,nextYaw,car.y,blocked,car.landedOffroad);
+ const ground=bodyGround(x,z,nextYaw,car.y,blocked,car.landedOffroad,wilderness);
  if(!ground){car.speed=0;return}
  car.x=x;car.z=z;car.y=ground.y;car.yaw=nextYaw;
  car.pitch=approach(car.pitch,ground.pitch,dt*1.35);
  if(car.landedOffroad&&inRect(x,z,[east+8,eastApron[1]+8,eastApron[2]-8,eastApron[3]-8]))car.landedOffroad=false;
 }
 // Small swept increments keep fast cars behind bollards and narrow barriers at any frame rate.
-export function advanceCar(car,controls,dt,openTunnel,blocked=clear){
+export function advanceCar(car,controls,dt,openTunnel,blocked=clear,wilderness=false){
  if(!Number.isFinite(dt)||dt<=0)return car;
  const elapsed=Math.min(dt,.25);
  const steps=Math.max(1,Math.ceil(elapsed*120));
- for(let i=0;i<steps;i++)driveStep(car,controls,elapsed/steps,blocked);
+ for(let i=0;i<steps;i++)driveStep(car,controls,elapsed/steps,blocked,wilderness);
  return car;
 }
 export function canEnterCar(car,x,z,y){
  return !car.airborne&&Math.abs(car.speed)<.25&&Math.abs(y-car.y)<.65&&
   Math.hypot(x-car.x,z-car.z)*SCALE<3.25;
 }
-export function carExitPoint(car,openTunnel,blocked=clear){
+export function carExitPoint(car,openTunnel,blocked=clear,wilderness=false){
  if(car.airborne||Math.abs(car.speed)>.25)return null;
  const s=Math.sin(car.yaw),c=Math.cos(car.yaw);
  for(const [side,along] of [[-1.42,0],[1.42,0],[-1.42,-.85],[1.42,-.85],[0,-2.68],[0,2.68]]){
@@ -170,7 +173,7 @@ export function carExitPoint(car,openTunnel,blocked=clear){
   for(let i=1;i<=6;i++){
    const px=car.x+dx*i/6,pz=car.z+dz*i/6;
    if(blocked(px,pz,h)){reachable=false;break}
-   const next=heightAt(px,pz,h,0,openTunnel);
+   const next=wilderness?(inRect(px,pz,districtBounds)?0:null):heightAt(px,pz,h,0,openTunnel);
    if(next===null||next===undefined||Math.abs(next-h)>.34){reachable=false;break}
    h=next;
   }
