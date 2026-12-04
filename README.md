@@ -67,6 +67,12 @@ On Level 1, look for the green Lower Plaza sign beside **Slavick’s Jewelers** 
 
 At the north end, walk through May Co. on any of the three mall levels to the exterior stairs. Landings meet the north garage at its own deck heights. The ground-floor pedestrian crossing remains accessible. Open `#north-garage-stairs` to start outside at the foot of the stairs. The garage bays, cars, and department store interior are reconstructed details.
 
+### Look through the atrium skylight
+
+From Level 3, follow the May Co. passage to the north garage stairs. Climb to deck N5 and take the stair marked **Mall Roof**, then follow the handrails over the glass. At the overlook, drag to look into the elevator court, or use **Page Down** and **Page Up**. You can switch eras from above and return by the same route. The roof service walk is an imagined addition for exploring the reconstruction.
+
+[Start at the skylight](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/#roof-skylight) or choose **Directory → Roof** for the stair entrance. Something was left up on the service landing. Walk close to inspect it. Browsers without WebGL can follow the same stops in still views.
+
 ### Walk outside
 
 From the atrium, follow the ground-floor concourse south to Robinson’s. Walk under its sign and through the department store to the glass doors on Ventura Boulevard. A bicycle rack outside the doors holds Jared’s red bike. Inside, the watch and fragrance counters flank the aisle. Turn left along the sidewalk to reach the signalized intersection at Sepulveda. You can cross either boulevard on foot. From the mall side of Ventura, climb the exterior steps beside the corner office, follow the raised plaza north, then turn left at the opening into the second-floor concourse. The same route works in reverse.

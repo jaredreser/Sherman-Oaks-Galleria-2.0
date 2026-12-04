@@ -46,7 +46,8 @@ for(const flight of flights){
  }
 }
 for(const p of places){
- assert.equal(heightAt(...p.p,p.level*RISE),p.level*RISE);
+ const arrival=p.height??p.level*RISE;
+ assert.equal(heightAt(...p.p,arrival),arrival,p.id+' has no floor at its arrival height');
  if(!p.outdoor)assert(reach(p.level<0?places.find(stop=>stop.id==='lower-plaza').p:floorStarts[p.level],p.p,p.level),p.id+' unreachable');
 }
 for(const [level,suite,name] of [

@@ -36,7 +36,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   tiles.set(item,{art:faceGeometry(x,y,252,196),tag:faceGeometry(x,y+199,252,52)});
  });
  const tex=new T.CanvasTexture(atlas);tex.name='Shop merchandise and shelf labels';tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
- const print=new T.MeshBasicMaterial({map:tex,toneMapped:false,side:T.DoubleSide});
+ const print=new T.MeshBasicMaterial({map:tex,toneMapped:false});
  function card(item,type,p,y,yaw,w,h){
   add(tiles.get(item)[type],print,at(p,y),rotation(yaw),new T.Vector3(w,h,1));
  }

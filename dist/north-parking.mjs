@@ -87,7 +87,7 @@ export function northGarageHeight(x,z,previous){
  return atLevel?level*deckRise:null;
 }
 
-export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,sign,at,quad,beam,material,white,buff,curb,iron,
+export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,sign,signboard,at,quad,beam,material,white,buff,curb,iron,
  asphalt,paint,gold,glow,bronze,smoked,wood,tiles,cream,metal,rise}){
  if(id==='north-garage'){
   slab([west,north,east,mn],.003,.012,asphalt);
@@ -173,14 +173,13 @@ export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,sign,at,
   }
   const launchSignZ=launch.north-2;
   for(const x of [launch.start-8,launch.start+7])box([x,launchSignZ],launch.roof+.32,.06,.64,.06,iron);
-  sign([launch.start-9,launchSignZ],[launch.start+8,launchSignZ],launch.roof+.75,.46,'EAST LAUNCH  →',7);
+  signboard([launch.start-9,launchSignZ],[launch.start+8,launchSignZ],launch.roof+.75,.46,'EAST LAUNCH  →','←  EAST LAUNCH');
   // Signs are mounted clear of the lane on the uprights, including on the roof.
   for(let level=0;level<deckCount-1;level++){
    const h=level*deckRise;
    const z=ramp.north-.40;
    for(const x of [ramp.start-3,ramp.start+14])box([x,z],h+.39,.06,.78,.06,iron);
-   panel([ramp.start-4,z],[ramp.start+15,z],h+.85,.48,.14,iron);
-   sign([ramp.start-4,ramp.north],[ramp.start+15,ramp.north],h+.85,.46,'UP RAMP  →',7);
+   signboard([ramp.start-4,z],[ramp.start+15,z],h+.85,.46,'UP RAMP  →','←  UP RAMP');
    if(level){
     // Painted arrows continue the loop to the next uphill flight.
     const arrows=[[101,-114,0,-1],[63,-127,-1,0],[-12,-127,-1,0],[-26,-113,0,1]];

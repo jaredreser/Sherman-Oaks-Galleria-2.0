@@ -1,3 +1,4 @@
+import {roofWalkHeight,roofAccess,roofSkylight} from './roof-walk.mjs';
 import {boothView,boothFurniture} from './window-booth.mjs';
 import {makeAuditoriumPlan} from './auditorium.mjs';
 import {mayDoor,northGarageHeight} from './north-parking.mjs';
@@ -373,6 +374,8 @@ export const nearEscalatorDock=(x,z,f,margin=.09)=>floorEscalatorDocks(f).some(p
 export const isDeck=(x,z,f)=>landings[f].some(p=>onPad(x,z,p))||onPad(x,z,liftDock)||nearEscalatorDock(x,z,f)||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
 
 export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
+ const roof=roofWalkHeight(x,z,previous);
+ if(roof!==undefined)return roof;
  const northLink=northLinkHeight(x,z,previous);
  if(northLink!==undefined)return northLink;
  const garage=northGarageHeight(x,z,previous);
@@ -432,6 +435,7 @@ export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
 }
 export const places=[
  {id:"atrium",name:"Central atrium",level:0,p:[155,232],target:[124,146],pitch:.21},
+ roofAccess,roofSkylight,
  {id:"photo-north-stairs",name:"North stairs · 1981 photograph",level:0,p:[162,228],target:[154.4673,198.9611],pitch:.0659211,fov:109.64,lensShift:.56},
  {id:"photo-elevator-court",name:"Elevator court · renovation photograph",level:0,p:[157.5,199],target:[164.4341,228.1876],pitch:.14522885,fov:83.362},
  {id:"north-stairs",name:"North stairs",level:0,p:stairPoint(-50,1.5),target:northPier,pitch:.24},

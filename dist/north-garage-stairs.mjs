@@ -41,7 +41,7 @@ export function northLinkHeight(x,z,previous){
   for(const h of levels){
    if(Math.abs(previous-h)<stepReach){
     if(h>0&&(x<west+outerMargin||x>east-outerMargin))return null;
-    // The roof flight serves the west half. A guard closes the unused half.
+    // The west flight ends here. The east side rises on the mall roof service stair.
     if(h===garageLandings[2]&&z>first-outerMargin&&x>center-outerMargin)return null;
     return h;
    }
@@ -92,9 +92,7 @@ export function buildNorthGarageStairs({slab,panel,box,beam,material,curb,white,
    panel([west,landing],[east,landing],h-.18,.12,.16,white);
   }
  }
- // Edge of the last landing faces an open stairwell beside its top tread.
- for(const y of [.25,.61,.98])panel([center+.12,first],[east-.15,first],4*garageDeckRise+y,.045,.045,metal);
- for(const x of [center+.15,east-.15])box([x,first],4*garageDeckRise+.48,.045,.97,.045,metal);
+ // The last landing opens into the mall roof stair on the east side.
  for(const z of [first+.5,last-.5]){
   const h=z===first+.5?4*garageDeckRise:2*mallFloorRise;
   for(const x of [west+.45,east-.45])box([x,z],h/2,.24,h,.28,white);

@@ -1,3 +1,4 @@
+import {buildRoofWalk,ribStations,roofAt,roofPlan} from './roof-walk.mjs';
 import {buildHistoryWall} from './history-wall.mjs';
 import {buildWindowBooth,isBoothWindow} from './window-booth.mjs';
 import {buildAuditorium} from './auditorium.mjs';
@@ -121,7 +122,8 @@ export function buildMall(scene) {
  const signHeight=56;
  const ctx=atlas.getContext('2d'),cache=new Map();let slot=0;
  const atlasTex=new T.CanvasTexture(atlas);atlasTex.colorSpace=T.SRGBColorSpace;atlasTex.anisotropy=8;
- const signMat=new T.MeshBasicMaterial({map:atlasTex,side:T.DoubleSide,toneMapped:false});
+ atlasTex.name='Wayfinding and counter labels';
+ const signMat=new T.MeshBasicMaterial({map:atlasTex,toneMapped:false});
  function sign(a,b,y,h,label,style=0){
   const key=label+'|'+style;
   if(!cache.has(key)){
@@ -195,13 +197,10 @@ export function buildMall(scene) {
   });
  }
  // Arched glass over the long diagonal courtyard, with tapered and stepped ends.
- const roofBase=3*RISE+.1,roofOrigin=[109,128],roofEnd=[183,257];
- const roofDirection=new T.Vector2(roofEnd[0]-roofOrigin[0],roofEnd[1]-roofOrigin[1]).normalize();
- const ribStations=[[-.10,12],[0,21],[.12,24],[.24,26],[.36,26],[.48,26],[.60,26],[.72,26],[.84,25],[.95,22],[1.06,13]];
- const roofAt=(t,w)=>{const p=mix(roofOrigin,roofEnd,t);return [p[0]+roofDirection.y*w,p[1]-roofDirection.x*w]};
- const roofHole=[...ribStations.map(([t,w])=>roofAt(t,-w)),...ribStations.slice().reverse().map(([t,w])=>roofAt(t,w))];
+ const roofBase=3*RISE+.1,roofHole=roofPlan.glassOutline;
  const altitude=(w,k)=>roofBase+.34+Math.sin(k*Math.PI)*w*SCALE*.57;
- const skylightG=material('skylight',0xb8e3ee,{transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false,roughness:.25});
+ const skylightG=material('skylight',0xb8e3ee,{transparent:true,opacity:.13,side:T.FrontSide,depthWrite:false,roughness:.25});
+ const roofGlazing=material('skylight outer face',0xbbdce0,{transparent:true,opacity:.085,side:T.BackSide,depthWrite:false,roughness:.33});
  function quad(points,mat){
   const geo=new T.BufferGeometry(),arr=[];
   for(const i of [0,1,2,0,2,3])arr.push(...points[i].toArray());
@@ -217,7 +216,8 @@ export function buildMall(scene) {
    beam(p,yy,q,altitude(w,v),.14,cream,true);
    if(k<ribStations.length-1){
     const next=roofAt(nt,nw*(2*v-1));
-    quad([at(p,yy),at(q,altitude(w,v)),at(next,altitude(nw,v)),at(n,altitude(nw,u))],skylightG);
+    const pane=[at(p,yy),at(q,altitude(w,v)),at(next,altitude(nw,v)),at(n,altitude(nw,u))];
+    quad(pane,skylightG);quad(pane,roofGlazing);
     // A light glazing bar subdivides the long bay halfway between the trusses.
     beam(mid(p,n),(yy+altitude(nw,u))*.5,mid(q,next),(altitude(w,v)+altitude(nw,v))*.5,.043,rail,true);
    }
@@ -369,14 +369,17 @@ export function buildMall(scene) {
     panel([183,z],[217,z],4.08,1.52,.30,cream);
     sign([214,z-.6],[186,z-.6],3.98,.75,'Robinson’s',3);
     sign([209,z-.7],[191,z-.7],3.40,.32,'EXIT TO VENTURA BLVD',1);
+    sign([186,z+.6],[214,z+.6],3.87,.63,'GALLERIA  •  ATRIUM',1);
     for(const xx of [184,216])box([xx,z],1.67,.22,3.34,.22,trim);
     continue;
    }
-   const a=[xx-side*12,z],b=[xx+side*12,z];panel(a,b,y+2.1,4.2,.3,palette[0]);sign(a,b,y+3.2,.73,name,3);
+   const a=[xx-side*12,z],b=[xx+side*12,z];panel(a,b,y+2.1,4.2,.3,palette[0]);
+   sign([a[0],z+side*.53],[b[0],z+side*.53],y+3.2,.73,name,3);
    for(let i=-2;i<=2;i++)box([xx+i*4,z+side*.7],y+1,.07,2,.08,brass);
   }
  }
  underside.side=T.DoubleSide;shape(outer[2],[roofHole],roofBase-.08,underside);
+ buildRoofWalk({add,at,material,box,panel,beam,quad,sign,trim});
  // Rounded lookouts and the vertical columns visible in the 1981 atrium photo.
  for(const p of lookouts){
   cylinder(p,roofBase/2,.35,roofBase,cream,true);

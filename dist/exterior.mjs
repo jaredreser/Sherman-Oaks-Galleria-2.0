@@ -21,6 +21,16 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
  const goGreen=material('green signal',0x75c49c,{emissive:0x30805b});
  let state=1981;const rnd=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
  const slab=(bounds,top,h,mat)=>{const [w,n,e,s]=bounds;box([(w+e)/2,(n+s)/2],top-h/2,(e-w)*SCALE,h,(s-n)*SCALE,mat)};
+ // Each side has a printed face outside the housing. Reversing the endpoints
+ // keeps the type upright and allows separate destinations and arrows.
+ function signboard(a,b,y,h,front,back=front,style=7){
+  const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+  const depth=.085,offset=(depth/2+.004)/(length*SCALE);
+  const face=(p,side)=>[p[0]-side*dz*offset,p[1]+side*dx*offset];
+  panel(a,b,y,h+.038,depth,iron);
+  sign(face(a,1),face(b,1),y,h,front,style);
+  sign(face(b,-1),face(a,-1),y,h,back,style);
+ }
  function canvasMap(w,h,paintFn){const c=document.createElement('canvas');c.width=w;c.height=h;paintFn(c.getContext('2d'),w,h);
   const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex;}
  const asphaltMap=canvasMap(128,128,(ctx,w,h)=>{
@@ -109,8 +119,7 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
   sign([drive.west,drive.cover+.87],[drive.east,drive.cover+.87],.16,.49,'LOWER PARKING',7);
   for(const [z,caption] of [[-103,'NORTH PARKING'],[drive.apronSouth+3,'LOWER PARKING']]){
    box(westPoint([-49,z]),1.12,.09,2.24,.09,metal);
-   panel(westPoint([-53,z]),westPoint([-45,z]),2.03,.48,.075,iron);
-   sign(westPoint([-53,z+.16]),westPoint([-45,z+.16]),2.03,.42,caption+'  →',7);
+   signboard(westPoint([-53,z]),westPoint([-45,z]),2.03,.42,caption+'  →','←  '+caption);
   }
  });
  // Ground-level Robinson's vestibule and the projecting, mostly solid white frontage.
@@ -139,8 +148,10 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
  for(const [w,e] of [[58,173],[224,299]])for(const y of (e===299?[4.1,12.26]:[4.1,12.26,14.8]))panel([w,501.68],[e,501.68],y,.055,.08,buff);
  slab([223,498,300,505],11.85,6.75,white);
  lettering([228,502.12],[297,502.12],14.24,2.83,'Robinson’s',{ink:'#332e2c',face:'italic bold 107px Georgia, serif',wordWidth:.76});
- sign([188,430],[212,430],3.05,.56,'VENTURA BOULEVARD',1);
- sign([211,495],[189,495],3.0,.54,'GALLERIA  •  ATRIUM',1);
+ for(const [z,half,y] of [[430,12,3.05],[495,11,3.00]]){
+  signboard([200-half,z],[200+half,z],y,.55,'GALLERIA  •  ATRIUM','VENTURA BOULEVARD',1);
+  for(const x of [201-half,199+half])beam([x,z],y+.29,[x,z],4.33,.022,bronze);
+ }
  buildRobinsonsFront({material,box,beam,cylinder,add,at,canvasMap,wood,trim,metal,iron,black,glow,cream,white,buff});
  // The raised plaza has an at-grade mall door on level two and stairs down to Ventura.
  for(const r of [plazaBounds,plazaLink])slab(r,RISE,RISE+.02,buff);
@@ -200,7 +211,7 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
   if(b.id==='ventura-commercial'){buildVenturaNeighbor(b,{slab,shape,box,panel,material,smoked,buff,trim,dark,curb});continue}
   if(b.id==='rubins'){buildRubins({canvasMap,material,slab,box,beam,add,at,quad,iron,trim,dark,curb});continue}
   if(b.id==='may'||b.id==='north-garage'){
-   buildNorthArrival(b.id,{sign,at,quad,beam,slab,box,panel,cylinder,lettering,material,white,buff,curb,iron,asphalt,paint,gold,glow,bronze,smoked,wood,tiles,cream,metal,rise:RISE});
+   buildNorthArrival(b.id,{sign,signboard,at,quad,beam,slab,box,panel,cylinder,lettering,material,white,buff,curb,iron,asphalt,paint,gold,glow,bronze,smoked,wood,tiles,cream,metal,rise:RISE});
    continue;
   }
   office(b);
@@ -297,7 +308,8 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
    }
   }
   const label=street==='VENTURA BLVD'?'Ventura Blvd':'Sepulveda Blvd';
-  sign([x-6,z+.7],[x+6,z+.7],4.1,.48,label,7);
+  const blade=t=>[x+dx*t,z+dz*t];
+  signboard(blade(.24),blade(12.24),4.1,.48,label);
  }
  signal(457,523,1,0,'VENTURA BLVD');signal(546,614,-1,0,'VENTURA BLVD');signal(545,523,0,1,'SEPULVEDA BLVD');signal(457,615,0,-1,'SEPULVEDA BLVD');
  for(const [x,z] of [[148,524],[266,615],[381,524],[555,275],[451,152],[699,615]]){
