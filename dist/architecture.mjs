@@ -2,6 +2,7 @@ import * as T from './vendor/three.module.min.js';
 import {attractStrip,cabinetMarquee} from './arcade-art.mjs';
 import {polishedStone,courtReflection,rustCarpet} from './atrium-finishes.mjs';
 import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
+import {createFoodCounterDetails} from './food-counter-details.mjs';
 import {createFavoriteDisplays} from './store-windows.mjs';
 import {buildPacificTheater} from './pacific-theater.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
@@ -102,6 +103,8 @@ export function buildMall(scene) {
  }
  const storefrontSigns=createShopSigns();
  const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder});
+ const drawFoodCounter=createFoodCounterDetails({add,at,material,trim});
+ let setCinemaProgram;
  function mountedLettering(start,end,y,height,id,name,menu=false){
   const a=at(start,y),b=at(end,y),width=a.distanceTo(b);
   const {mat,u,v,du,dv}=storefrontSigns.allocate(id,name,width/height,menu);
@@ -182,7 +185,7 @@ export function buildMall(scene) {
    const a=point(0),c=point(1);
    const id=b.ids[i],name=suiteName(id),wall=palette[id%palette.length],isArc=b===arcade;
    if(b===cinema && i===cinemaEntrance){
-    buildPacificTheater({point,w,base,windows,panel,box,cylinder,at,add,mountedLettering,trim,black,material});
+    setCinemaProgram=buildPacificTheater({point,w,base,windows,panel,box,cylinder,at,add,mountedLettering,trim,black,material});
     continue;
    }
    panel(point(0,-.01),point(1,-.01),base+RISE-.44,.86,.28,isArc?black:cream);
@@ -199,7 +202,7 @@ export function buildMall(scene) {
     }
     panel(point(0,.14),point(1,.14),base+3.34,.055,.10,brass);
    }
-   for(const [lo,hi] of windows){
+   if(!drawFoodCounter(id,point,w,base,windows))for(const [lo,hi] of windows){
     const pt=(u,depth)=>point(lo+(hi-lo)*u,depth);
     panel(pt(0,-.82),pt(1,-.82),base+1.96,3.91,.14,wall);
     panel(pt(0,-.04),pt(1,-.04),base+.28,.45,.13,stairMat);
@@ -641,7 +644,7 @@ export function buildMall(scene) {
  setFinish(true);
  [boxG,cylG,roundG,...temps].forEach(g=>g.dispose());
  return {
-  setFinish,redrawStorefrontSigns:storefrontSigns.redraw,
+  setFinish,setCinemaProgram,redrawStorefrontSigns:storefrontSigns.redraw,
   refreshScreens(frame){screenTextures.forEach((tex,i)=>tex.offset.x=((frame+i)%4)/4)},
   moveCabin(height){car.position.y=height}
  };

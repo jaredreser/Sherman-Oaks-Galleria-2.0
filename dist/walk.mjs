@@ -4,10 +4,20 @@ import {storeStock} from './store-stock.mjs';
 import {shopFontFamilies} from './shop-signs.mjs';
 import {buildMall} from './architecture.mjs';
 import {world,grid,RISE,outer,holes,blocks,inside,retailRooms,places,heightAt,landings,halfLandings,flights,flightPoint,liftDock,escalatorDocks,liftCenter,inCabin} from './plan.mjs';
+import {archiveViews,createVisits} from './visits.mjs';
+import {createWheelWalk} from './wheel-walk.mjs';
 const root=document.getElementById('galleria-window');
 const $=id=>root.querySelector('#'+id);
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
+const wheel=createWheelWalk();
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,sun,hemisphere,bounce,lastLightMode,model,lastArcadeFrame=-1,ready=false,first=true;
+let walkFov=69,lensShift=0,leavingPhoto=false,nearVisit=null;
+const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,film);dirty=true});
+function projectView(){
+ if(!camera)return;
+ camera.fov=walkFov;camera.updateProjectionMatrix();camera.projectionMatrix.elements[9]+=lensShift;
+ camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+}
 const finishChoice=$('finish-choice');
 const eraButtons=Array.from(root.querySelectorAll('[data-finish]'));
 // On the public walkthrough the address doubles as a bookmark for a directory stop.
@@ -32,7 +42,9 @@ let liftY=0,liftTarget=0,eyeY=0;
 const liftMoving=()=>liftY!==liftTarget;
 const level=()=>Math.max(0,Math.min(2,Math.round(y/RISE)));
 const go=(p,bookmark=true)=>{
- viewId=p.id;[x,z]=world(p.p);y=p.level*RISE;eyeY=y;
+ wheel.clear();viewId=p.id;[x,z]=world(p.p);y=p.level*RISE;eyeY=y;
+ leavingPhoto=false;walkFov=p.fov||69;lensShift=p.lensShift||0;projectView();
+ if(archiveViews[p.id])changeFinish(archiveViews[p.id].finish);
  yaw=Math.atan2(p.target[0]-p.p[0],-(p.target[1]-p.p[1]));pitch=p.pitch;dirty=true;updateLabels();if(panel.open)panel.close();
  if(bookmark)updateBookmark();redrawStill?.();canvas.focus({preventScroll:true});
 };
@@ -61,6 +73,7 @@ function nearestPlace(f,x,z,radius=Infinity){
  }
  return nearest;
 }
+const visitStops=places.filter(p=>archiveViews[p.id]||p.id==='theatre');
 let currentShop=null;
 let browsing=null;
 function updateLift(gx,gz){
@@ -98,6 +111,16 @@ function updateLabels(){
  currentShop=outside?null:retailRooms.find(room=>room.level===f && inside(gx,gz,room.poly));
  if(currentShop)name=currentShop.view.name.slice(7);
  $('browse-stock').hidden=!currentShop;
+ nearVisit=null;
+ if(!outside&&!currentShop&&Math.abs(y-f*RISE)<.32){
+  let closest=Infinity;
+  for(const p of visitStops){
+   const d=Math.hypot(gx-p.p[0],gz-p.p[1]);
+   if(p.level===f&&d<(p.id==='theatre'?25:18)&&d<closest){closest=d;nearVisit=p}
+  }
+ }
+ const visitButton=$('visit-action');visitButton.hidden=!nearVisit;
+ if(nearVisit)visitButton.textContent=nearVisit.id==='theatre'?'Box office · showtimes':'Compare photograph';
  $('level').textContent=outside?'STREET & PLAZA':'LEVEL '+(f+1);$('location-name').textContent=name;
  $('street-switch').textContent=outside?'Atrium':'Street view';
  updateLift(gx,gz);
@@ -157,12 +180,20 @@ $('stock-select').onchange=()=>showItem($('stock-select').selectedIndex);
 $('stock-prev').onclick=()=>showItem($('stock-select').selectedIndex-1);
 $('stock-next').onclick=()=>showItem($('stock-select').selectedIndex+1);
 $('browse-stock').onclick=()=>openPanel('stock');
+function openVisit(){
+ if(!nearVisit)return;
+ const p=nearVisit;
+ if(p.id==='theatre'){openPanel('cinema');return}
+ go(p);visits.photo(p.id);openPanel('photo');
+}
+$('visit-action').onclick=openVisit;
 function openPanel(type){
- keys.clear();held.clear();const dir=type==='directory',stock=type==='stock';
+ wheel.clear();keys.clear();held.clear();const dir=type==='directory',stock=type==='stock';
  if(stock&&!currentShop)return;
- $('stock-content').hidden=!stock;
+ for(const name of ['directory','help','stock','photo','cinema'])$(name+'-content').hidden=name!==type;
  $('panel-title').textContent=dir?'Floor directory':stock?currentShop.view.name.slice(7):'Visitor guide';$('panel-kicker').textContent='SHERMAN OAKS GALLERIA';
- $('directory-content').hidden=!dir;$('help-content').hidden=dir||stock;
+ if(type==='photo'){$('panel-title').textContent=archiveViews[viewId].label;$('panel-kicker').textContent='PHOTOGRAPHIC VIEWPOINT'}
+ if(type==='cinema'){$('panel-title').textContent='Pacific Four box office';$('panel-kicker').textContent='THIRD FLOOR · SHERMAN OAKS';visits.cinema()}
  if(stock){
   browsing=currentShop;
   $('panel-kicker').textContent='SHOP COLLECTION';
@@ -171,10 +202,10 @@ function openPanel(type){
   }));
   showItem(0);
  }
- if(dir){mapLevel=currentMap();renderMap()}if(!panel.open)panel.showModal();(stock?$('stock-select'):$('close')).focus();
+ if(dir){mapLevel=currentMap();renderMap()}if(!panel.open)panel.showModal();(stock?$('stock-select'):type==='photo'?$('photo-hold'):type==='cinema'?$('program-date'):$('close')).focus();
 }
 $('directory').onclick=()=>openPanel('directory');$('help').onclick=()=>openPanel('help');$('close').onclick=()=>panel.close();
-panel.addEventListener('close',()=>{keys.clear();held.clear();canvas.focus({preventScroll:true})});
+panel.addEventListener('close',()=>{visits.reset();keys.clear();held.clear();canvas.focus({preventScroll:true})});
 panel.addEventListener('click',e=>{if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()});
 $('street-switch').onclick=()=>go(currentMap()===-1?places[0]:places.find(p=>p.id==='ventura-view'));
 $('reset').onclick=()=>go(places[0]);
@@ -190,11 +221,24 @@ canvas.addEventListener('lostpointercapture',()=>pointer=null);
 const movementKeys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'];
 root.addEventListener('keydown',e=>{if(panel.open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(movementKeys.includes(e.code)){e.preventDefault();keys.add(e.code)}
- if(e.code==='KeyE'&&currentShop){e.preventDefault();openPanel('stock')}
+ if(e.code==='KeyE'&&(currentShop||nearVisit)&&!e.repeat){e.preventDefault();if(currentShop)openPanel('stock');else openVisit()}
  if(e.code==='KeyM'){e.preventDefault();openPanel('directory')}
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));
-window.addEventListener('blur',()=>{keys.clear();held.clear()});
+function releaseMovement(){keys.clear();held.clear();wheel.clear()}
+window.addEventListener('blur',releaseMovement);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseMovement()});
+const walkingKeys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown'];
+canvas.addEventListener('wheel',event=>{
+ if(!ready||panel.open||event.ctrlKey||event.metaKey||event.altKey||!event.deltaY||Math.abs(event.deltaX)>Math.abs(event.deltaY))return;
+ if(window.self!==window.top&&document.activeElement!==canvas)return;
+ event.preventDefault();
+ if(liftMoving()&&inCabin(...grid([x,z])))return;
+ const unit=event.deltaMode===1?30:event.deltaMode===2?canvas.clientHeight:1;
+ const before=wheel.rate;
+ wheel.roll(Math.max(-300,Math.min(300,event.deltaY*unit)),walkingKeys.some(key=>keys.has(key))||held.size>0);
+ if(wheel.rate!==before)$('walk-pace').textContent='Walk '+wheel.rate+'×';
+},{passive:false});
 root.querySelectorAll('[data-move]').forEach(b=>{
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held.add(b.dataset.move)};
  b.onlostpointercapture=()=>held.delete(b.dataset.move);
@@ -238,7 +282,7 @@ function initialise(){
   });
  }
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);dirty=true}
+  camera.aspect=w/h;projectView();renderer.setSize(w,h,false);dirty=true}
  new ResizeObserver(resize).observe(canvas);resize();
 }
 let prevTime=0;
@@ -256,9 +300,17 @@ function tick(time){
   const r=Number(keys.has('KeyD')||held.has('right'))-Number(keys.has('KeyA')||held.has('left'));
   const turn=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft'));
   if(turn){yaw+=turn*dt*1.55;dirty=true}
-  if(!riding&&(f||r)){
-   const speed=(keys.has('ShiftLeft')||keys.has('ShiftRight')?5.2:2.9)*dt/Math.max(1,Math.hypot(f,r));
-   const dx=(f*Math.sin(yaw)+r*Math.cos(yaw))*speed,dz=(-f*Math.cos(yaw)+r*Math.sin(yaw))*speed;
+  const stride=wheel.advance(dt);
+  if(walkFov!==69&&(riding||f||r||turn||stride||pointer!==null))leavingPhoto=true;
+  if(leavingPhoto){
+   const decay=Math.exp(-dt*9);walkFov=69+(walkFov-69)*decay;lensShift*=decay;
+   if(Math.abs(walkFov-69)<.05){walkFov=69;lensShift=0;leavingPhoto=false}
+   projectView();dirty=true;
+  }
+  if(!riding&&(f||r||stride)){
+   const speed=wheel.rate*(keys.has('ShiftLeft')||keys.has('ShiftRight')?5.2:2.9)*dt/Math.max(1,Math.hypot(f,r));
+   const ahead=f*speed+stride,side=r*speed;
+   const dx=ahead*Math.sin(yaw)+side*Math.cos(yaw),dz=-ahead*Math.cos(yaw)+side*Math.sin(yaw);
    const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.07));for(let i=0;i<n;i++)step(dx/n,dz/n);dirty=true;
   }
  }
@@ -297,17 +349,28 @@ function openStillViews(){
  const sheet=new Image(),still=$('store-still'),notice=$('loading');
  const views=['elevator-court','inside-comic-city','inside-kb-toys','inside-foot-locker','inside-millers-outpost',
   'inside-software-etc','inside-metropolis-clothing','inside-sam-goody','inside-radio-shack'];
+ const extraViews=new Map();
  redrawStill=()=>{
+  const extra=$(viewId+'-files')?.dataset.model;
   const originalFinish=finishChoice.value==='brick';
   let i=views.indexOf(viewId);
   if(viewId==='theatre')i=originalFinish?10:9;
   if(viewId==='elevator-court'&&originalFinish)i=11;
-  const available=i>=0&&sheet.naturalWidth>0;
+  if(extra&&!extraViews.has(extra)){
+   const img=new Image();extraViews.set(extra,img);img.onload=redrawStill;img.src=extra;
+  }
+  const separate=extraViews.get(extra);
+  const available=separate?.naturalWidth>0||(i>=0&&sheet.naturalWidth>0);
   still.hidden=!available;notice.classList.toggle('still-notice',available);
   notice.textContent=available?'Still view · 3D walking requires WebGL':'3D walking requires WebGL. Open the directory to visit the shops.';
   if(!available)return;
   const w=still.clientWidth,h=still.clientHeight;if(!w||!h)return;
   still.width=w;still.height=h;
+  if(separate?.naturalWidth){
+   const scale=Math.min(w/separate.naturalWidth,h/separate.naturalHeight);
+   const dw=scale*separate.naturalWidth,dh=scale*separate.naturalHeight,ctx=still.getContext('2d');
+   ctx.fillStyle='#2b302c';ctx.fillRect(0,0,w,h);ctx.drawImage(separate,(w-dw)/2,(h-dh)/2,dw,dh);return;
+  }
   const sw=sheet.naturalWidth/3,sh=sheet.naturalHeight/4;
   const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
   still.getContext('2d').drawImage(sheet,i%3*sw,Math.floor(i/3)*sh,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);

@@ -7,7 +7,7 @@ const [html,css,three]=await Promise.all(['index.html','style.css','vendor/three
 const names=[
  'district-plan.mjs','arcade-art.mjs','plan.mjs','exterior.mjs','atrium-finishes.mjs',
  'time-out-room.mjs','shop-signs.mjs','pacific-theater.mjs','stock-comics.mjs','stock-games.mjs','stock-shoes.mjs','stock-toys.mjs',
- 'stock-specialty.mjs','store-stock.mjs','store-windows.mjs','architecture.mjs','walk.mjs'
+ 'wheel-walk.mjs','visits.mjs','food-counter-details.mjs','stock-specialty.mjs','store-stock.mjs','store-windows.mjs','architecture.mjs','walk.mjs'
 ];
 const modules=await Promise.all(names.map(read));
 const declaration=/export\s*\{([^}]+)\};?\s*$/;
@@ -19,16 +19,22 @@ const members=exported[1].split(',').map(alias=>{
 });
 const lib=three.slice(0,exported.index)+'return {'+members.join(',')+'};';
 const local=source=>source.replace(/^import .*?;\s*$/gm,'').replace(/^export (?=const|function)/gm,'');
-const code='(()=>{const T=(()=>{'+lib+'})();\n'+modules.map((source,i)=>{
- if(!names[i].startsWith('stock-'))return local(source);
- const name=source.match(/^export const (\w+)/m)[1];
+const script=process.argv.find(arg=>arg.startsWith('--script='));
+const code=script?await readFile(script.slice(9),'utf8'):'(()=>{const T=(()=>{'+lib+'})();\n'+modules.map((source,i)=>{
+ if(!names[i].startsWith('stock-')&&names[i]!=='food-counter-details.mjs')return local(source);
+ const name=source.match(/^export (?:const|function) (\w+)/m)[1];
  return 'const '+name+'=(()=>{'+local(source)+';return '+name+'})();';
 }).join('\n')+'\n})();';
 const fragment=process.argv.includes('--fragment');
 const markup=html.match(/<main[\s\S]+?<\/main>/)[0];
 const imageFile=fragment?'shop-views/court-and-shops-small.avif':'shop-views/court-and-shops.webp';
 const image=await readFile(new URL(imageFile,dist));
-const body=markup.replace('./shop-views/court-and-shops.webp','data:image/'+(fragment?'avif':'webp')+';base64,'+image.toString('base64'));
+let body=markup.replace('./shop-views/court-and-shops.webp','data:image/'+(fragment?'avif':'webp')+';base64,'+image.toString('base64'));
+for(const match of markup.matchAll(/\.\/photo-views\/[\w-]+\.webp/g)){
+ const ext=fragment?'avif':'webp',path=match[0].replace(/webp$/,ext);
+ const bytes=await readFile(new URL(path,dist));
+ body=body.replace(match[0],'data:image/'+ext+';base64,'+bytes.toString('base64'));
+}
 let packedCss=css;
 for(const face of ['court-block','court-script','court-geometric']){
  const path='./vendor/shop-type/'+face+'.woff';
@@ -45,6 +51,6 @@ const bundledLicense=notices.every(n=>n.includes(marker))&&new Set(terms).size==
 packedCss+='\n/* '+bundledLicense.replace(/\*\//g,'* /')+' */';
 const style=fragment?packedCss.replace('html,body{margin:0;height:100%}','')+'\n#galleria-window{height:clamp(420px,66vw,650px)}':packedCss;
 const contents='<style>'+style+'</style>\n'+body+'\n<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>';
-const out=process.argv.slice(2).find(x=>x!=='--fragment');
+const out=process.argv.slice(2).find(x=>!x.startsWith('--'));
 if(!out)throw Error('Supply an output HTML path');
 await writeFile(out,fragment?contents:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sherman Oaks Galleria</title></head><body>'+contents+'</body></html>');

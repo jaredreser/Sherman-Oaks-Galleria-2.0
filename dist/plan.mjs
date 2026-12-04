@@ -151,7 +151,7 @@ export const blocks=[
  ],[
  block([[26,71],[91,71],[107,87],[107,106],[107,124],[107,139],[101,148],[101,160],[101,174],[101,188],[115,205],[121,218]],[[94,218],[94,188],[60,188],[60,201],[49,201],[19,94],[26,92]],[270,264,260,258,256,254,250,246,242,238,234]),
  block([[74,226],[121,226],[138,246],[150,260],[160,272],[174,284],[174,303],[174,324],[174,344],[181,355],[184,378]],[[103,378],[53,208],[74,208]],[230,230,226,222,218,215,214,210,206,202]),
- block([[129,71],[129,91],[129,111],[129,126],[129,142],[140,155],[153,170],[167,185],[182,202]],[[197,202],[197,130],[237,130],[237,91],[218,71]],[295,291,289,283,279,275,267,263]),
+ block([[129,71],[129,91],[129,111],[129,126],[132,140],[145,152],[157,167],[170,182],[187,200]],[[197,202],[197,130],[237,130],[237,91],[218,71]],[295,291,289,283,279,275,267,263]),
  block([[202,201],[218,201],[238,201],[250,190],[250,170]],[[240,156],[240,135],[205,135]],[258,251,251,251]),
  block([[235,220],[215,220],[204,234],[204,248],[204,258],[197,268],[197,285],[197,300],[197,320],[197,340],[207,351],[216,363],[216,382]],[[280,382],[280,295],[236,295]],[233,233,229,225,223,219,215,213,211,207,205,201]),
  block([[244,222],[251,217],[261,208],[270,209],[279,222]],[[279,284],[244,284]],[245,245,245,245])
@@ -333,8 +333,10 @@ function apron(f){
 }
 export const landings=[[apron(flights[0])],[bridgeOutline,apron(flights[1]),apron(flights[2])],[bridgeOutline,apron(flights[3])]];
 export const holes=[[],...[1,2].map(f=>[
- stairPoint(21,-15.8),stairPoint(9,-17),stairPoint(-12,-16),
- [f===1?187:193,206],[f===1?187:193,241],[176,f===1?255:258],[134,219],
+ // The middle-floor east gallery needs a continuous strip past the upper stair mouth.
+ ...(f===1?[stairPoint(21,-13.4),stairPoint(9,-12.6),stairPoint(-12,-13.3),[175,207],[187,213]]:
+  [stairPoint(21,-15.8),stairPoint(9,-17),stairPoint(-12,-16),[193,206]]),
+ [f===1?187:193,241],[176,f===1?255:258],[134,219],
  stairPoint(-12,17),stairPoint(9,17.5),stairPoint(21,16.3)
 ])];
 export const liftCenter=[175,232];
@@ -396,9 +398,13 @@ export function heightAt(x,z,previous,liftY=0) {
 }
 export const places=[
  {id:"atrium",name:"Central atrium",level:0,p:[155,232],target:[124,146],pitch:.21},
+ {id:"photo-north-stairs",name:"North stairs · 1981 photograph",level:0,p:[162,228],target:[154.4673,198.9611],pitch:.0659211,fov:109.64,lensShift:.56},
+ {id:"photo-elevator-court",name:"Elevator court · renovation photograph",level:0,p:[157.5,199],target:[164.4341,228.1876],pitch:.14522885,fov:83.362},
  {id:"north-stairs",name:"North stairs",level:0,p:stairPoint(-50,1.5),target:northPier,pitch:.24},
  {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
+ {id:"perrys-pizza",name:"Perry’s Pizza counter",level:2,p:[197.1,179],target:[201,180],pitch:-.10},
+ {id:"orange-julius",name:"Orange Julius counter",level:2,p:[226,231.3],target:[226,240],pitch:-.12},
  {id:"food-court-signs",name:"Food court storefronts",level:2,p:[172,144],target:[198,156],pitch:.14},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[243.6,192.4],target:[254,202],pitch:.14},
  {id:"theatre",name:suiteName(350),directoryName:"Pacific Four Theaters · beside Kay Jewelers",level:2,p:[137,223.8],target:[130.5,239],pitch:.17},

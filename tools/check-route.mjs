@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createWheelWalk} from '../dist/wheel-walk.mjs';
 import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,SCALE,retailRooms,courtBenches,places,suiteName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,escalatorEnds,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
 const [entry,leftLower,rightUpper,leftUpper]=flights;
 const foot=flightPoint(entry,entry.start+2),middle=stairPoint(24,0),top=stairPoint(24,0);
@@ -166,3 +167,28 @@ for(const [i,bench] of courtBenches.entries()){
  }
 }
 console.log('Checked eight shop entrances and 72 shelf approaches, plus open floor around all four court benches.');
+
+// Follow the storefronts continuously from the north gallery to the escalator court.
+// Sampling multiple parallel lanes catches a railing that leaves only a hairline route.
+const eastGallery=blocks[1].find(b=>b.ids.includes(279));
+for(const distance of [.50,1.1,1.65,2.25]){
+ const route=[];
+ for(const suite of [283,279,275,267,263]){
+  const face=shopFace(eastGallery,eastGallery.ids.indexOf(suite));
+  route.push(face.point(0,distance),face.point(.5,distance),face.point(1,distance));
+ }
+ assert.equal(walkPath(route,RISE),RISE);
+ assert.equal(walkPath(route.reverse(),RISE),RISE);
+}
+console.log('Verified continuous level walking along both directions of the Metropolis gallery.');
+
+walkPath([[190,178],[195,192],[195,205],[207,208],[207,223],[226,226],[226,231.3]],2*RISE);
+const wheel=createWheelWalk();
+wheel.roll(-100,false);assert(wheel.advance(.05)>0);
+wheel.roll(100,false);assert(wheel.advance(.05)<0);
+wheel.clear();assert.equal(wheel.advance(.05),0);
+for(let i=0;i<5;i++)wheel.roll(-15,true);
+assert.equal(wheel.rate,1.5);assert.equal(wheel.advance(.05),0);
+wheel.roll(-300,true);assert.equal(wheel.rate,3);
+wheel.roll(300,true);assert.equal(wheel.rate,.65);
+console.log('Verified the Orange Julius walking route, wheel strides, reversals and trackpad speed changes.');

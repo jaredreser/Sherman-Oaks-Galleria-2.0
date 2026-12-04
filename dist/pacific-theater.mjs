@@ -128,12 +128,14 @@ export function buildPacificTheater({point,w,base,windows,panel,box,cylinder,at,
  slab(l-.013,r+.013,.098,midY,.88,.19,black);
  slab(l-.008,r+.008,.174,midY,.855,.069,railGold);
  mountedLettering(point(l,.214),point(r,.214),base+midY,.81,350,'Pacific Four Theaters');
+ const posterMaps=[];
  for(const [u,breakfast] of [[.145,true],[.855,false]]){
   const width=Math.min(1.35,w*.146);
   const lo=u-width/(2*w),hi=u+width/(2*w),h=1.54;
   slab(lo-.006,hi+.006,.012,1.75,h+.12,.15,black);
   slab(lo,hi,.088,1.75,h+.04,.052,railGold);
   const art=print(222,264,(ctx,x,y)=>filmPoster(ctx,x,y,breakfast));
+  posterMaps.push(art.map);
   billboard(u,.122,1.75,width-.09,h-.08,art);
   billboard(u,.088,2.91,width+.09,.71,fan);
   slab(lo-.004,hi+.004,.086,2.566,.051,.084,railGold);
@@ -152,4 +154,24 @@ export function buildPacificTheater({point,w,base,windows,panel,box,cylinder,at,
  box(point(boothU,boothOffset+.04),base+1.266,.30,.095,.14,trim,yaw);
  const tickets=print(280,55,(g,W,H)=>{g.fillStyle='#582d29';g.fillRect(0,0,W,H);g.strokeStyle='#edd19a';g.lineWidth=2;g.strokeRect(4,4,W-8,H-8);g.textAlign='center';g.textBaseline='middle';g.font='bold 27px Georgia';g.fillStyle='#ffe6ab';g.fillText('T I C K E T S',W/2,H/2)});
  billboard(boothU,boothOffset+.735,.69,.60,.12,tickets);
+ // The two poster frames share the visitor’s selected Friday with the box office.
+ return (program,film)=>{
+  posterMaps.forEach((tex,index)=>{
+   const c=tex.image,g=c.getContext('2d'),W=c.width,H=c.height;
+   g.fillStyle=index?'#602723':'#efe1bc';g.fillRect(0,0,W,H);
+   const ink=index?'#f7e4ba':'#542920';
+   g.strokeStyle=ink;g.lineWidth=2;g.strokeRect(8,8,W-16,H-16);
+   g.textAlign='center';g.textBaseline='middle';g.fillStyle=ink;
+   const line=(title,y,size,font='Georgia')=>{g.font='bold '+size+'px '+font;g.fillText(title,W/2,y,W-31)};
+   line('PACIFIC FOUR',39,25);line(program.short,68,16,'sans-serif');
+   g.fillRect(20,87,W-40,2);
+   line(index?'FEATURE PRESENTATION':'NOW SHOWING',110,15,'sans-serif');
+   if(index){
+    line(film.name,153,23);
+    const times=film.times||[];
+    if(times.length){line(times.slice(0,3).join('  •  '),192,14);line(times.slice(3).join('  •  '),214,14)}
+   }else program.films.forEach((it,i)=>line(it.name,150+i*23,19));
+   tex.needsUpdate=true;
+  });
+ };
 }

@@ -11,7 +11,15 @@ Serve the app from the repository root:
 python -m http.server 8000 --directory dist
 ```
 
-Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Touch devices have directional controls. The directory opens with **M** and includes indoor and outdoor starting points. On the public site, selecting a starting point or changing the atrium finish updates the address so you can bookmark or share that combination. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
+Open <http://localhost:8000>. Use **WASD** to move and drag to look. The up and down arrows walk, the left and right arrows turn, and Shift increases walking speed. Scroll up over the scene to stride forward and down to step back. Scroll while holding a movement key to change your walking pace, up to 3×. Touch devices have directional controls. The directory opens with **M** and includes indoor and outdoor starting points. On the public site, selecting a starting point or changing the atrium finish updates the address so you can bookmark or share that combination. Select **Street view** to look back at the mall from across Ventura or append `#ventura-view` to the URL. WebGL is required for the 3D view. The floor directory also works without WebGL.
+
+### Photo stops, Pacific Four and the food court
+
+On Level 1, choose **North stairs · 1981 photograph** or **Elevator court · renovation photograph** in the directory. Select **Compare photograph**, then hold the button or the space bar to see the original. Release to see the model from the same viewpoint. The elevator and stair photographs come from [Jared’s Galleria collection](https://www.observedimpulse.com/2025/05/lets-digitally-recreate-original.html).
+
+At Pacific Four on Level 3, select **Box office · showtimes**. Choose an archival Friday, a film and an available performance. The poster frames display your selection and the box office issues a souvenir ticket you can save. Each Friday links to its source. Timed programs include *Flash Gordon* from the opening-day advertisement and two 1982 Fridays. The UCLA Daily Bruin printed the venue’s times for [*Partners*](https://archive.org/details/ucladailybruin88losa/page/n328/mode/1up) and [*The Road Warrior*](https://archive.org/details/ucladailybruin88losa/page/n649/mode/1up).
+
+The Level 3 directory also opens directly at **Perry’s Pizza counter** and **Orange Julius counter**. The pizzas, menus and printed paper goods are period-inspired illustrations. The counters share one texture atlas.
 
 ### Browse the shops
 
