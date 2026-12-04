@@ -1,9 +1,10 @@
 import * as T from './vendor/three.module.min.js';
 import {SCALE,world} from './plan.mjs';
 import {districtBounds,inRect} from './district-plan.mjs';
+import {venturaTrailZ,venturaTrailHalfWidth,trailSign,createVenturaTrail} from './ventura-trail.mjs';
 
-// The pre-mall valley is an imagined landscape. Its crowns, bark and distant
-// ridgelines use the same shapes and palette as the existing street scenery.
+// An interpretive oak landscape, not a survey of the site in a specific year.
+// Broad crowns and low forks suggest native valley oaks with shared geometry.
 // Keep the tree positions shared by rendering and collision.
 const clearing=[-27,-139],clearingRadius=14;
 const random=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -11,9 +12,11 @@ const rnd=random(1800),trees=[];
 const nearClearing=(x,z)=>Math.hypot(x-clearing[0],z-clearing[1])*SCALE<clearingRadius;
 function plant(x,z,distant=false){
  if(nearClearing(x,z))return false;
+ if(Math.abs(z-venturaTrailZ(x))*SCALE<venturaTrailHalfWidth(x)+2.4)return false;
+ if(Math.hypot(x-trailSign.x,z-trailSign.z)*SCALE<4.2)return false;
  if(trees.some(t=>Math.hypot(t.x-x,t.z-z)*SCALE<(distant?7.5:5.4)))return false;
  const size=.82+rnd()*.52,height=(3.35+rnd()*.8)*size;
- trees.push(Object.freeze({x,z,size,height,radius:.17*size,distant,seed:Math.floor(rnd()*4294967296)}));
+ trees.push(Object.freeze({x,z,size,height,radius:.25*size,distant,seed:Math.floor(rnd()*4294967296)}));
  return true;
 }
 const [west,north,east,south]=districtBounds;
@@ -42,7 +45,9 @@ for(const tree of trees){
 }
 export function wildernessObstacle(gx,gz,height=0,margin=0){
  if(height<-.3||height>6||!Number.isFinite(gx)||!Number.isFinite(gz))return false;
- const padding=.18+Math.max(0,margin),range=Math.max(1,Math.ceil((padding+.24)/(SCALE*cell)));
+ const padding=.18+Math.max(0,margin),range=Math.max(1,Math.ceil((padding+.34)/(SCALE*cell)));
+ if(height<trailSign.y+trailSign.height/2&&Math.abs(gx-trailSign.x)*SCALE<trailSign.width/2+padding&&
+    Math.abs(gz-trailSign.z)*SCALE<trailSign.depth/2+padding)return true;
  const cx=Math.floor(gx/cell),cz=Math.floor(gz/cell);
  for(let ix=cx-range;ix<=cx+range;ix++)for(let iz=cz-range;iz<=cz+range;iz++){
   for(const tree of buckets.get(ix+','+iz)||[]){
@@ -53,7 +58,7 @@ export function wildernessObstacle(gx,gz,height=0,margin=0){
  return false;
 }
 
-export function createWilderness(scene){
+export function createWilderness(scene,makeCanvas){
  const root=new T.Group();root.name='1800s valley';root.visible=false;scene.add(root);
  const grassPixels=new Uint8Array(128*128*4),grassRandom=random(1864);
  for(let z=0;z<128;z++)for(let x=0;x<128;x++){
@@ -68,6 +73,7 @@ export function createWilderness(scene){
  grassMap.generateMipmaps=true;grassMap.needsUpdate=true;
  const grass=new T.Mesh(new T.PlaneGeometry(3300,3300),new T.MeshStandardMaterial({map:grassMap,roughness:1}));
  grass.name='Open grassland';grass.rotation.x=-Math.PI/2;grass.receiveShadow=true;root.add(grass);
+ createVenturaTrail(root,makeCanvas);
 
  const barkMaterial=new T.MeshStandardMaterial({color:0x6f6354,roughness:.76});
  const crownMaterial=new T.MeshStandardMaterial({color:0xffffff,roughness:.76});
@@ -76,23 +82,19 @@ export function createWilderness(scene){
  for(const tree of trees){
   const {x,z,size,height,distant}=tree,randomLobe=random(tree.seed);
   const [wx,wz]=world([x,z]);
-  stems.push({from:[wx,0,wz],to:[wx,height,wz],radius:tree.radius});
-  const count=distant?7:10;
+  const fork=[wx+(randomLobe()-.5)*.55*size,height*.63,wz+(randomLobe()-.5)*.55*size];
+  stems.push({from:[wx,0,wz],to:fork,radius:tree.radius});
+  const count=distant?5:8,turn=randomLobe()*Math.PI*2;
   for(let j=0;j<count;j++){
-   const a=j*2.4,rr=(.6+randomLobe())*size;
-   const px=wx+Math.cos(a)*rr*3.2*SCALE,pz=wz+Math.sin(a)*rr*3.2*SCALE;
-   const cy=height+(.35+randomLobe()*1.85)*size;
-   if(j<4)stems.push({from:[wx,height*.64,wz],to:[px,cy,pz],radius:.077*size});
-   crowns.push({p:[px,cy,pz],scale:[(1.05+randomLobe()*.66)*size,(1.1+randomLobe()*.67)*size,(1.1+randomLobe()*.56)*size],color:palette[j%4]});
-   // Small lobes soften the same faceted crowns used along the boulevards.
-   if(!distant&&j<4){
-    const az=j*1.57;
-    crowns.push({p:[px+Math.cos(az)*2.35*SCALE*size,cy+(.40+randomLobe()*.32)*size,pz+Math.sin(az)*2.35*SCALE*size],
-     scale:[(.48+randomLobe()*.29)*size,(.48+randomLobe()*.30)*size,(.55+randomLobe()*.31)*size],color:palette[(j+1)%4]});
-   }
+   const a=turn+j*2.4,rr=(j===0?.3:1.25+randomLobe()*1.2)*size;
+   const px=wx+Math.cos(a)*rr,pz=wz+Math.sin(a)*rr;
+   const cy=height+(randomLobe()*.8-(j>4?.45:0))*size;
+   if(j<4)stems.push({from:fork,to:[px,cy-.35*size,pz],radius:.11*size});
+   // Fewer, wider lobes give an irregular spreading oak canopy at lower cost.
+   crowns.push({p:[px,cy,pz],scale:[(1.6+randomLobe()*.5)*size,(.75+randomLobe()*.38)*size,(1.45+randomLobe()*.5)*size],color:palette[j%4]});
   }
  }
- const stemMesh=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,7),barkMaterial,stems.length);
+ const stemMesh=new T.InstancedMesh(new T.CylinderGeometry(.55,1,1,7),barkMaterial,stems.length);
  const crownMesh=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),crownMaterial,crowns.length);
  stemMesh.name='Valley tree trunks and branches';crownMesh.name='Valley tree crowns';
  const matrix=new T.Matrix4(),position=new T.Vector3(),rotation=new T.Quaternion(),scale=new T.Vector3(),up=new T.Vector3(0,1,0);

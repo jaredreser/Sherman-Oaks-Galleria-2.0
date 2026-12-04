@@ -26,6 +26,8 @@ Walk up to the DeLorean and press **E** or tap **Drive DeLorean** to unlock unli
 
 Choose **1800s** to arrive in daylight on green grass among trees, with distant mountains, sky, sun and clouds. The mall, roads, parking structures, other vehicles and decorations disappear. The DeLorean comes with you, and you can drive it or step out to explore on foot. Selecting **1980s** or **1990s** restores the modern world, your saved modern location and its lighting.
 
+The static oaks have broad, irregular crowns and low branching, informed by the [National Park Service description of valley oak savanna](https://www.nps.gov/samo/learn/nature/valleyoaksavanna.htm). They reuse two instanced meshes. A narrow brown dirt path follows the approximate Ventura corridor; head south from the DeLorean's arrival clearing to find its small interpretive sign. The [Fernandeño Tataviam Band of Mission Indians identifies today's Ventura Boulevard as a traditional trade route](https://www.tataviam-nsn.us/community/places-to-visit/los-encinos-state-historic-park/). The path's exact alignment, width and appearance at the Galleria site are artistic interpretations. The sign is an explanatory marker, not a reconstructed historic object. The path and sign are static, with no added animation or simulation.
+
 For a shortcut to the car, enter Pacific Four on Level 3 and walk down the auditorium’s center aisle into the screen showing *Back to the Sherman Oaks Galleria*. The screen is a portal to the parking roof, placing you beside the DeLorean and facing it. Arriving through the portal does not unlock time travel; you still need to enter the car. You can start inside the auditorium at `#cinema-screen`.
 
 ### Ride the red bike and revisit Jared’s favorite stops

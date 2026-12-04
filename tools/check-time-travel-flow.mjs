@@ -78,7 +78,7 @@ function harness(){
  });
  const calls={photos:0,labels:0,bookmarks:0,renderMap:0};
  const scene=new T.Scene(),modernWorld=new T.Group();scene.add(modernWorld);
- const wilderness=nature.createWilderness(scene);
+ const wilderness=nature.createWilderness(scene,()=>({getContext:()=>({fillRect(){},fillText(){}})}));
  const cars=driving.fleetHomes.map(driving.createDriveState);
  const motors={natural:false,driver:-1,positions:new Map(),
   setPlayer(x,z,y,yaw,pitch,slot){this.positions.set(slot,{x,z,y,yaw,pitch})},

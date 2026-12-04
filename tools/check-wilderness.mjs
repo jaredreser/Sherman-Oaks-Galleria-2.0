@@ -3,6 +3,7 @@ import * as T from '../dist/vendor/three.module.min.js';
 import {SCALE,world} from '../dist/plan.mjs';
 import {districtBounds} from '../dist/district-plan.mjs';
 import {createWilderness,wildernessTrees,wildernessHeightAt,wildernessObstacle} from '../dist/wilderness.mjs';
+import {venturaTrailZ,venturaTrailHalfWidth,trailSign} from '../dist/ventura-trail.mjs';
 import {createMallLighting} from '../dist/mall-lighting.mjs';
 
 const [west,north,east,south]=districtBounds;
@@ -16,8 +17,15 @@ assert(wildernessObstacle(tree.x,tree.z,0),'Visible tree trunk blocks movement.'
 assert(!wildernessObstacle(tree.x,tree.z,tree.height+1),'A trunk does not create an invisible vertical wall.');
 assert.equal(wildernessObstacle(tree.x+(tree.radius+.4)/SCALE,tree.z,0),false);
 assert.equal(wildernessObstacle(tree.x+(tree.radius+.4)/SCALE,tree.z,0,.3),true);
+for(let x=west;x<=east;x+=2){
+ for(const side of [-1,0,1])assert.equal(wildernessObstacle(x,venturaTrailZ(x)+side*venturaTrailHalfWidth(x)/SCALE,0,.3),false,'The dirt path remains clear of trunks and the sign.');
+}
+assert(wildernessObstacle(trailSign.x,trailSign.z,0),'The visible sign blocks walking and driving.');
+assert(!wildernessObstacle(trailSign.x,trailSign.z,trailSign.y+trailSign.height/2+.1));
 
-const scene=new T.Scene(),landscape=createWilderness(scene),count=landscape.root.children.length;
+const labelText=[],makeCanvas=()=>({getContext:()=>({fillRect(){},fillText(text){labelText.push(text)}})});
+const scene=new T.Scene(),landscape=createWilderness(scene,makeCanvas),count=landscape.root.children.length;
+assert(labelText.some(text=>text.includes('Approximate route')),'The interpretive sign identifies the route as approximate.');
 assert.equal(landscape.root.visible,false);
 landscape.setVisible(true);assert.equal(landscape.root.visible,true);
 landscape.setVisible(false);landscape.setVisible(true);
@@ -29,6 +37,10 @@ landscape.root.updateMatrixWorld(true);
 const ground=landscape.root.getObjectByName('Open grassland');
 const ray=new T.Raycaster(new T.Vector3(wx,10,wz),new T.Vector3(0,-1,0));
 assert(Math.abs(ray.intersectObject(ground)[0].point.y)<1e-6,'Visible grass and walking collision share ground height.');
+const path=landscape.root.getObjectByName('Approximate Ventura dirt path');
+const [tx,tz]=world([trailSign.x,venturaTrailZ(trailSign.x)]);
+ray.ray.origin.set(tx,10,tz);
+assert(Math.abs(ray.intersectObject(path)[0].point.y-.012)<1e-6,'The dirt ribbon faces upward just above the grass.');
 
 const litScene=new T.Scene(),renderer={shadowMap:{}},apply=createMallLighting(litScene,renderer);
 const [hemi,sun,,fill,sky]=litScene.children;
@@ -47,4 +59,4 @@ apply('day','outdoor',false);
 assert.equal(fill.intensity,modern.fill);assert.equal(hemi.groundColor.getHex(),modern.ground);
 assert(sun.target.position.equals(modern.target),'Returning to the modern era restores its shadow coverage.');
 assert.equal(sky.material.uniforms.daySun.value,0);
-console.log('Verified wooded landscape, DeLorean clearing, tree collision, ground height, natural sunlight and modern lighting restoration.');
+console.log('Verified oak landscape, clear dirt path, interpretive sign, DeLorean clearing, collisions, ground height, natural sunlight and modern lighting restoration.');
