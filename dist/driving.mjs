@@ -1,24 +1,51 @@
 import {motorInnBounds,motorInnWing,motorInnFixture} from './motor-inn.mjs';
 import {SCALE,RISE,heightAt} from './plan.mjs';
 import {boulevard,districtBounds,inRect,streetCars} from './district-plan.mjs';
-import {camarillo,freewayVehicleHeight} from './freeway-plan.mjs';
-import {lowerParking,lowerPlazaHeight,onParkingDrive} from './lower-plaza-plan.mjs';
+import {camarillo,freewayVehicleHeight,westShift,westPoint} from './freeway-plan.mjs';
+import {lowerParking,lowerPlazaHeight,onParkingDrive,lowerCars} from './lower-plaza-plan.mjs';
 import {northGarageBounds,northGarageHeight,northRoofLaunch} from './north-parking.mjs';
 
-export const playerCarSpawn={p:[-64,299],yaw:0};
+export const playerCarSpawn={p:westPoint([-64,431]),yaw:0};
 const halfLength=2.18,halfWidth=.98,wheelbase=2.42;
 const [west,north,east,south]=northGarageBounds;
 const westDrive=[-78,camarillo.center,-52,boulevard.ventura[0]];
 const garageMouth=[-52,-128,west,-106];
 const eastApron=[east,-142,boulevard.sepulveda[0],-91];
 const eastSpur=[255,camarillo.south,290,eastApron[1]];
-const parkedFootprints=streetCars.map(({p:[x,z],angle})=>({x,z,c:Math.cos(angle),s:Math.sin(angle)}));
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
 const approach=(from,to,step)=>from+clamp(to-from,-step,step);
 const clear=()=>false;
-export function createDriveState(){
- return {x:playerCarSpawn.p[0],z:playerCarSpawn.p[1],y:0,yaw:playerCarSpawn.yaw,speed:0,steer:0,pitch:0,
+const paints=[0xcfbd8a,0x8d503e,0x7696a1,0xdbd7bd];
+const roofs=[0xeee2bd,0xdcba9d,0xcdd8d1,0xdad1bc];
+const finishes=['Champagne','Copper','Slate blue','Ivory'];
+const undergroundPaint={burgundy:0x834255,teal:0x418081,cream:0xd9c8a2};
+export const fleetHomes=[
+ {...playerCarSpawn,profile:'coupe',paint:0x993548,roof:0xf0dbb8,name:'Garnet touring coupe'},
+ {p:[274,-98],yaw:-Math.PI/2,profile:'coupe',paint:0x45777d,roof:0xe0d7b9,name:'Pacific teal touring coupe'},
+ ...streetCars.map(({p,angle,tint,y},i)=>{
+  const onBoulevard=p[1]>=boulevard.ventura[0]&&p[1]<=boulevard.ventura[1]||
+   p[0]>=boulevard.sepulveda[0]&&p[0]<=boulevard.sepulveda[1];
+  const profile=i%3===1?'wagon':'sedan';
+  return {p,y:y??(onBoulevard?-.11:0),yaw:Math.PI/2-angle,profile,paint:paints[tint],roof:roofs[tint],name:finishes[tint]+' '+profile};
+ }),
+ ...lowerCars.map(({p,color,yaw=0},i)=>{
+  const profile=i%3===0?'wagon':'sedan';
+  return {p,y:-RISE,yaw,profile,paint:undergroundPaint[color],roof:0xe1d8c1,name:color[0].toUpperCase()+color.slice(1)+' '+profile};
+ })
+];
+export function createDriveState(home=playerCarSpawn){
+ return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,
   airborne:false,verticalSpeed:0,landedOffroad:false};
+}
+export function nearestParkedCar(cars,x,z,y){
+ let nearest=-1,distance=Infinity;
+ for(let i=0;i<cars.length;i++){
+  const car=cars[i];
+  if(!canEnterCar(car,x,z,y))continue;
+  const d=(car.x-x)**2+(car.z-z)**2;
+  if(d<distance){nearest=i;distance=d}
+ }
+ return nearest;
 }
 export function carContains(car,x,z,y,margin=0){
  const dx=(x-car.x)*SCALE,dz=(z-car.z)*SCALE;
@@ -30,15 +57,7 @@ function onStreet(x,z){
  return (z>=boulevard.ventura[0]&&z<=boulevard.ventura[1])||
   (x>=boulevard.sepulveda[0]&&x<=boulevard.sepulveda[1])||
   (z>=camarillo.north&&z<=camarillo.south&&x>=camarillo.west&&x<=camarillo.east)||
-  inRect(x,z,westDrive)||inRect(x,z,garageMouth)||inRect(x,z,eastApron)||inRect(x,z,eastSpur);
-}
-function parkedCarAt(x,z,y){
- if(Math.abs(y)>.45)return false;
- for(const p of parkedFootprints){
-  const dx=x-p.x,dz=z-p.z;
-  if(Math.abs(dx)<9&&Math.abs(dz)<9&&Math.abs(p.c*dx-p.s*dz)<8.4&&Math.abs(p.s*dx+p.c*dz)<3.2)return true;
- }
- return false;
+  inRect(x-westShift(z),z,westDrive)||inRect(x,z,garageMouth)||inRect(x,z,eastApron)||inRect(x,z,eastSpur);
 }
 // x and z use the original tracing grid. Heights, velocities and car dimensions use metres.
 function support(x,z,previous,blocked,offroad=false){
@@ -47,7 +66,6 @@ function support(x,z,previous,blocked,offroad=false){
  if(highway!==undefined)return highway;
  if(!inRect(x,z,districtBounds))return null;
  if(inRect(x,z,motorInnBounds)||inRect(x,z,motorInnWing)||motorInnFixture(x,z))return null;
- if(parkedCarAt(x,z,previous))return null;
  if(inRect(x,z,northGarageBounds))return northGarageHeight(x,z,previous)??null;
  if(onParkingDrive(x,z)||inRect(x,z,lowerParking))return lowerPlazaHeight(x,z,previous,RISE)??null;
  if(Math.abs(previous)>.4)return null;

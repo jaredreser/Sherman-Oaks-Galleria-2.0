@@ -1,3 +1,4 @@
+import {buildHistoryWall} from './history-wall.mjs';
 import {buildWindowBooth,isBoothWindow} from './window-booth.mjs';
 import {buildAuditorium} from './auditorium.mjs';
 import {pacificAuditorium} from './plan.mjs';
@@ -7,6 +8,7 @@ import {polishedStone,courtReflection,rustCarpet,benchTimber} from './atrium-fin
 import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
 import {createFoodCounterDetails} from './food-counter-details.mjs';
 import {createFavoriteDisplays} from './store-windows.mjs';
+import {createWindowMerchandise} from './window-merchandise.mjs';
 import {buildPacificTheater} from './pacific-theater.mjs';
 import {buildLowerPlaza} from './lower-plaza.mjs';
 import {lowerOpening} from './lower-plaza-plan.mjs';
@@ -134,8 +136,10 @@ export function buildMall(scene) {
   for(let i=0;i<uv.count;i++)uv.setXY(i,(px+1+uv.getX(i)*510)/2048,1-(py+1+(1-uv.getY(i))*(signHeight-2))/2048);
   const ang=-Math.atan2(vb.z-va.z,vb.x-va.x);add(geo,signMat,va.add(vb).multiplyScalar(.5),qYaw(ang));geo.dispose();
  }
+ buildHistoryWall({base:2*RISE,panel,add,at,trim});
  const storefrontSigns=createShopSigns();
  const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering});
+ const windowMerchandise=createWindowMerchandise({scene,at,wood,black,cream,brass,trim,goods});
  displays.electronics();
  const drawFoodCounter=createFoodCounterDetails({add,at,material,trim});
  let setCinemaProgram,showProjection;
@@ -277,10 +281,8 @@ export function buildMall(scene) {
      box(pt(j/spans,-.12),base+1.99,.07,3.83,.08,trim);
      box(pt(u,-.48),base+3.24,.46,.045,.23,glow,ang);
      box(pt(u,-.52),base+.75,nw/spans*.65,.14,.45,wood,ang);
-     for(let n=0;n<3;n++){
-      const h=.22+random()*.45;
-      if(!dedicated)box(pt((j+.25+n*.24)/spans,-.5),base+.82+h/2,.20,h,.2,goods[(id+j+n)%7],ang);
-     }
+     const variation=[random(),random(),random()];
+     if(!dedicated)windowMerchandise.dress(id,pt,nw,j,spans,ang,base,2*(i-b.ids.indexOf(id))+(lo===0?0:1),variation);
     }
    }
    if(open){
@@ -356,7 +358,13 @@ export function buildMall(scene) {
   });
   for(const room of retailRooms.filter(r=>r.level===f))displays.interior(room,y);
   for(const [name,z,side,xx] of [['MAY CO.',59,1,119],['ROBINSON’S',376,-1,200]]){
-   if(f===0 && name==='MAY CO.')continue; // The open north hall has its own entrance sign.
+   if(name==='MAY CO.'){
+    if(f){
+     panel([107,z],[125,z],y+3.61,.77,.31,cream);
+     sign([108,z+.56],[124,z+.56],y+3.60,.53,'MAY CO.  /  NORTH PARKING',7);
+    }
+    continue;
+   }
    if(f===0 && name==='ROBINSON’S'){
     panel([183,z],[217,z],4.08,1.52,.30,cream);
     sign([214,z-.6],[186,z-.6],3.98,.75,'Robinson’s',3);
@@ -792,6 +800,7 @@ export function buildMall(scene) {
  const roadBatches=new Map(),openBatches=new Map(),closedBatches=new Map();
  buildExterior({freewayScenery:draw=>variant(roadBatches,draw),original:draw=>variant(openBatches,draw),renovated:draw=>variant(closedBatches,draw),material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles});
  buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,railBetween,quad,cream,black,glow,trim});
+ windowMerchandise.finish();
  atlasTex.needsUpdate=true;
  const earlyGroup=new T.Group(),photoGroup=new T.Group();scene.add(earlyGroup,photoGroup);
  for(const p of [[202,248],[141,238]]){

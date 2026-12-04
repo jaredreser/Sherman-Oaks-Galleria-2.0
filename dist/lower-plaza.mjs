@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {RISE,SCALE} from './plan.mjs';
 import {rectOutline} from './district-plan.mjs';
-import {lowerEscalatorPoint,plazaTreads,plazaHalfWidth,plazaCover,lowerOpening,lowerOutline,lowerRestaurant,lowerParking,lowerWalls,boothRows,tableCenters,lowerCars,lowerColumns,parkingDrive,parkingDriveFloor} from './lower-plaza-plan.mjs';
+import {lowerEscalatorPoint,plazaTreads,plazaHalfWidth,plazaCover,lowerOpening,lowerOutline,lowerRestaurant,lowerParking,lowerWalls,boothRows,tableCenters,lowerColumns,parkingDrive,parkingDriveFloor} from './lower-plaza-plan.mjs';
 
 export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,railBetween,quad,cream,black,glow,trim}){
  const floor=-RISE;
@@ -200,30 +200,44 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
  fill(lowerParking,floor+.012,asphalt);
  fill(lowerParking,floor+3.18,concrete);
  const drive=parkingDrive,n=drive.north,s=drive.south;
- const h=x=>parkingDriveFloor(x,RISE);
- // Positive-y winding keeps the pitched driveway visible from above.
- function driveStrip(x1,x2,z1,z2,lift,ink){
-  quad([at([x1,z1],h(x1)+lift),at([x1,z2],h(x1)+lift),at([x2,z2],h(x2)+lift),at([x2,z1],h(x2)+lift)],ink);
+ const {west:rampWest,east:e,start,foot,cover}=drive;
+ const h=z=>parkingDriveFloor(z,RISE);
+ function rampPatch(x1,x2,z1,z2,lift,ink){
+  quad([at([x1,z1],h(z1)+lift),at([x1,z2],h(z2)+lift),at([x2,z2],h(z2)+lift),at([x2,z1],h(z1)+lift)],ink);
  }
- for(const [a,b] of [[drive.start,drive.cover],[drive.cover,drive.foot],[drive.foot,drive.end]]){
-  driveStrip(a,b,n,s,.006,asphalt);
-  for(const z of [n+.65,s-.95])driveStrip(a,b,z,z+.30,.013,parchment);
-  const top=a<drive.cover?.34:-.28;
-  for(const z of [n,s]){
-   quad([at([a,z],h(a)),at([b,z],h(b)),at([b,z],top),at([a,z],top)],concrete);
+ fill([drive.apronWest,start,e,drive.apronSouth],.014,asphalt);
+ // Painted on the flat apron, the arrows are visible before the slope drops away.
+ for(const [x,z,dir] of [[rampWest+5.5,start+13,1],[e-5.5,start+10,-1]]){
+  const arrow=[[0,7],[2.5,1.5],[.72,2.7],[.72,-6],[-.72,-6],[-.72,2.7],[-2.5,1.5]];
+  shape(arrow.map(([dx,dz])=>[x+dx,z+dz*dir]),[],.025,parchment);
+ }
+ for(const [front,back] of [[start,cover],[cover,foot],[foot,s],[s,n]]){
+  rampPatch(rampWest,e,back,front,.012,asphalt);
+  for(const x of [rampWest,e]){
+   if(x===e&&front<=s)continue; // Turn east off the bottom landing.
+   const a=[x,back],b=[x,front],top=front>cover?.35:-.23;
+   const wall=[at(a,h(back)),at(b,h(front)),at(b,top),at(a,top)];
+   quad(x===e?wall.reverse():wall,concrete);
   }
  }
- for(let x=drive.start+4;x<drive.end-6;x+=13)driveStrip(x,x+5.8,279.84,280.16,.018,yellow);
- for(const z of [n,s]){
-  panel([drive.start,z],[drive.cover,z],.34,.09,.18,stone);
-  panel([drive.start,z],[drive.cover,z],.66,.10,.07,trim);
-  for(let x=drive.start+2;x<drive.cover;x+=11)box([x,z],.47,.05,.48,.05,trim);
+ fill([e,n,drive.end,s],floor+.012,asphalt);
+ for(const [a,b] of [[[rampWest,n],[drive.end,n]],[[e,s],[drive.end,s]]])panel(a,b,(floor-.26)/2,-floor-.26,.15,concrete);
+ for(const x of [rampWest,e]){
+  for(const y of [.34,.65])panel([x,cover],[x,start],y,.08,.10,trim);
+  for(let z=cover;z<=start;z+=10)box([x,z],.38,.055,.68,.055,trim);
  }
- // End the portal header well above a standing visitor. The enclosed segment
- // has a soffit of its own even where opaque terrain lies immediately above it.
- box([(drive.cover+drive.end)/2,280],-.28,(drive.end-drive.cover)*SCALE,.34,(s-n)*SCALE,concrete);
- panel([drive.cover,n],[drive.cover,s],.12,.65,.22,stone);
- for(const x of [25,47,69,91])box([x,280],-.475,.18,.04,1.35,glow);
+ for(let z=foot+6;z<start-4;z+=13)rampPatch((rampWest+e)/2-.14,(rampWest+e)/2+.14,z,z+5.5,.025,yellow);
+ for(const x of [rampWest+.9,e-1.2])rampPatch(x,x+.32,foot,start,.023,parchment);
+ box([(rampWest+e)/2,(cover+n)/2],-.30,(e-rampWest)*SCALE,.32,(cover-n)*SCALE,concrete);
+ box([(e+drive.end)/2,(s+n)/2],-.30,(drive.end-e)*SCALE,.32,(s-n)*SCALE,concrete);
+ panel([rampWest,cover],[e,cover],.12,.65,.22,stone);
+ // The low clearance band faces the approaching driver, below the green sign.
+ panel([rampWest,cover+.52],[e,cover+.52],-.236,.14,.17,yellow);
+ for(let x=rampWest+.8;x<e-1.2;x+=2.05){
+  const points=[[x,-.303],[x+.70,-.303],[x+1.14,-.170],[x+.44,-.170]];
+  quad(points.map(([px,y])=>at([px,cover+.82],y)),black);
+ }
+ for(const [x,z] of [[61,330],[61,307],[61,281],[83,280]])box([x,z],-.48,1.35,.04,.18,glow);
  for(const [a,b] of [...lines(rectOutline(lowerParking)).slice(1,3),[[99,315],[99,s]],[[99,n],[99,262]]])panel(a,b,floor+1.18,.38,.24,yellow);
  for(const x of [105,137,169]){
   panel([x,263],[x,314],floor+3.01,.32,.34,concrete);
@@ -239,24 +253,4 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
   if(x<173)centered(x+5.5,308.7,.075,1.54,.13,.26,concrete);
  }
  placard([152,314.50],[138,314.50],floor+2.04,.76,7);
- const paint={burgundy:oxblood,teal:bottle,cream:parchment};
- const tireShape=new T.CylinderGeometry(1,1,1,12);
- const axle=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2);
- for(const {p:[x,z],color} of lowerCars){
-  const exterior=paint[color];
-  centered(x,z,.58,1.72,.55,4.38,exterior);centered(x,z-.6,1.025,1.47,.54,2.05,blue);
-  centered(x,z-.50,1.34,1.47,.09,1.8,exterior);
-  for(const d of [-1,1]){
-   centered(x,z+d*7.04,.42,1.71,.13,.14,trim);
-   centered(x,z+d*7.11,.54,.31,.12,.055,parchment);
-   if(d<0)centered(x,z-7.11,.68,.54,.14,.06,black);
-   for(const s of [-1,1]){
-    centered(x+s*2.05,z+d*7.04,.68,.38,.15,.055,d<0?parchment:oxblood);
-    add(tireShape,black,at([x+s*2.64,z+d*4.15],floor+.32),axle,new T.Vector3(.32,.18,.32));
-    add(tireShape,trim,at([x+s*2.98,z+d*4.15],floor+.32),axle,new T.Vector3(.16,.055,.16));
-   }
-  }
-  for(const s of [-1,1])centered(x+s*2.35,z-.5,1.05,.07,.48,.105,exterior);
- }
- tireShape.dispose();
 }

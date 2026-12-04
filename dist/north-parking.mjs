@@ -1,11 +1,12 @@
+import {garageDeckRise,mayGallery,northStair,stairDecks,buildMayGallery,buildNorthGarageStairs} from './north-garage-stairs.mjs';
 // The rear arrival is interpretive. Coordinates follow the mall tracing grid.
 export const northGarageBounds = [-49,-149,238,-80];
 export const mayBounds = [-17,-49,215,57];
-export const mayDoor = [108,124];
+export const mayDoor = [mayGallery.west,mayGallery.east];
 const [west,north,east,south] = northGarageBounds;
 const [mw,mn,me,ms] = mayBounds;
 const [left,right] = mayDoor;
-const deckRise = 2.91;
+const deckRise = garageDeckRise;
 const deckCount = 5;
 const garageRamp = {start:-5,end:90,north:-110,south:-87};
 export const northRoofLaunch = {start:200,lip:east,north:-129,south:-107,roof:(deckCount-1)*deckRise,lift:1.55};
@@ -13,7 +14,8 @@ const rampFraction = x=>(x-garageRamp.start)/(garageRamp.end-garageRamp.start);
 const launchFraction = x=>(x-northRoofLaunch.start)/(northRoofLaunch.lip-northRoofLaunch.start);
 
 const mayWalls = [
- [[mw,mn],[left,mn]],[[right,mn],[me,mn]],[[mw,mn],[mw,ms]],[[me,mn],[me,ms]],
+ [[mw,mn],[left,mn]],[[right,mn],[northStair.west,mn]],[[northStair.east,mn],[me,mn]],
+ [[mw,mn],[mw,ms]],[[me,mn],[me,ms]],
  [[mw,ms],[0,ms]]
 ]; // The mall perimeter supplies the remaining south wall.
 const garageWalls = [
@@ -27,10 +29,15 @@ const lightPosts = [[-19,-55],[188,-55]];
 const stallStarts = [-39,133];
 const parkingRows = [-137,-93];
 export const northParkedCars = [
- [-34,-137,1],[-14,-137,2],[26,-137,0],[66,-137,3],[138,-137,2],[178,-137,1],
+ [-34,-137,1],[-14,-137,2],[26,-137,0],[66,-137,3],[148,-137,2],[178,-137,1],
  [208,-137,3],[-35,-93,3],[46,-137,1],[86,-137,0],[158,-93,2],[198,-93,0]
 ].map(([x,z,tint],i)=>({p:[x,z],angle:i%3===1?Math.PI/2:-Math.PI/2,tint}));
+for(const [deck,x,tint] of [[1,151,1],[2,175,0],[3,151,2],[4,175,3]]){
+ northParkedCars.push({p:[x,-138],angle:-Math.PI/2,tint,y:deck*deckRise});
+}
 export const northParkingPlaces = [
+ {id:'north-garage-stairs',name:'North garage stairs',level:0,p:[212,-62],target:[154,-65],pitch:.24,fov:68,outdoor:true},
+ {id:'north-garage-landing',name:'North garage stairs · Level 3 landing',level:2,p:[151,-50.4],target:[151,-89],pitch:-.07,fov:74,outdoor:true},
  {id:'north-parking',name:'North parking garage',level:0,p:[211,-66],target:[126,-92],pitch:.07,outdoor:true},
  {id:'may-north-entrance',name:'May Co. north entrance',level:0,p:[115,-76],target:[116,-42],pitch:.105,outdoor:true}
 ];
@@ -129,7 +136,9 @@ export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,sign,at,
    if(level){
     for(const bounds of [[west,north,east,ramp.north],[west,ramp.south,east,south],
       [west,ramp.north,ramp.start,ramp.south],[ramp.end,ramp.north,east,ramp.south]])slab(bounds,h,.26,curb);
-    for(const z of [north,south])panel([west,z],[east,z],h+.33,.68,.24,white);
+    panel([west,north],[east,north],h+.33,.68,.24,white);
+    const openings=stairDecks.includes(level)?[[west,northStair.west],[northStair.east,east]]:[[west,east]];
+    for(const [a,b] of openings)panel([a,south],[b,south],h+.33,.68,.24,white);
     panel([west,north],[west,south],h+.33,.68,.24,white);
     if(roof){
      panel([east,north],[east,launch.north],h+.33,.68,.24,white);
@@ -206,11 +215,11 @@ export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,sign,at,
    panel([x,z],[x,z-5],5.59,.14,.12,bronze);box([x,z-5],5.51,.56,.17,.76,iron);
    box([x,z-5],5.40,.50,.07,.68,glow);
   }
+  buildNorthGarageStairs({slab,panel,box,beam,material,curb,white,metal,gold,iron,sign});
   return;
  }
- // May Co. keeps its original upper mass. Both ends of the public ground floor are open.
- const ceiling=4.28,roof=3*rise;
- slab(mayBounds,roof,roof-ceiling,white);
+ const ceiling=4.28;
+ buildMayGallery({slab,panel,box,sign,white,tiles,buff,bronze,glow},mayBounds,ceiling);
  slab(mayBounds,.013,.018,tiles);
  for(const [a,b] of mayWalls)panel(a,b,ceiling/2,ceiling,.29,buff);
  const hallFloor=material('May Co. cream terrazzo',0xc8b89f,{roughness:.49});
@@ -234,7 +243,7 @@ export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,sign,at,
   panel([left-.8,z],[right+.8,z],3.26,.18,.41,bronze);
  }
  // Set the glazing on the open north face just forward of its envelope.
- for(const [x0,x1] of [[71,left-1],[right+1,161]]){
+ for(const [x0,x1] of [[71,left-1],[right+1,northStair.west-1]]){
   panel([x0,mn-.57],[x1,mn-.57],1.52,2.53,.08,smoked);
   for(let x=x0;x<x1;x+=8)panel([x,mn-.73],[x+.45,mn-.73],1.51,2.60,.065,bronze);
   panel([x0,mn-.70],[x1,mn-.70],.86,.064,.11,bronze);
@@ -246,4 +255,5 @@ export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,sign,at,
  lettering([104,ms+.78],[128,ms+.78],3.32,.52,'MAY CO.  /  PARKING',guide);
  lettering([128,ms-.78],[104,ms-.78],3.32,.54,'GALLERIA  ↑',guide);
  lettering([104,mn+.84],[128,mn+.84],3.31,.50,'NORTH PARKING  ↑',guide);
+ lettering([northStair.west,mn+.84],[northStair.east,mn+.84],3.12,.43,'PARKING STAIRS  ↑',guide);
 }

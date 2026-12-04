@@ -200,3 +200,9 @@ html,body{margin:0;height:100%}
 #galleria-window #canyon-start{background:#294c4e;color:#fff8dc}
 #galleria-window #canyon-score{font:600 13px/1.4 monospace;color:var(--ink)}
 #galleria-window .canyon-note{font-size:13px;line-height:1.4;margin-top:12px}
+
+#galleria-window #galleria-timeline{margin:16px 0 24px;max-width:62ch;padding:0 0 0 16px;border-left:4px solid #d77937}
+#galleria-window #galleria-timeline dt{color:#923f25;font:bold 21px Georgia,serif;margin:18px 0 4px}
+#galleria-window #galleria-timeline dd{margin:0;color:#1d4036;line-height:1.5}
+#galleria-window .history-sources{font-size:14px;line-height:1.6}
+#galleria-window .history-sources a{color:#315749;text-underline-offset:2px}

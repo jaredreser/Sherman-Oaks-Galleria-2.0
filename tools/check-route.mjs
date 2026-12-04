@@ -1,8 +1,9 @@
-import {freewayDeck,freewayRamps,rampSection,camarillo,camarilloExit} from '../dist/freeway-plan.mjs';
+import {freewayDeck,freewayRamps,rampSection,camarillo,camarilloExit,westLine} from '../dist/freeway-plan.mjs';
 import {arcadePortal,canyonCabinet,pacificAuditorium} from '../dist/plan.mjs';
 import {lowerEscalatorPoint,lowerOpening,plazaCover,plazaHalfWidth} from '../dist/lower-plaza-plan.mjs';
 import assert from 'node:assert/strict';
 import {createWheelWalk} from '../dist/wheel-walk.mjs';
+import {carContains,createDriveState,fleetHomes} from '../dist/driving.mjs';
 import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,SCALE,retailRooms,courtBenches,places,suiteName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,holes,escalatorEnds,escalatorPoint,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
 const [entry,leftLower,rightUpper,leftUpper]=flights;
 const foot=flightPoint(entry,entry.start+2),middle=stairPoint(24,0),top=stairPoint(24,0);
@@ -238,9 +239,12 @@ const rearWalk=[[211,-66],[213,-114],[205,-119],[95,-119],[116,-119],[116,-49],
  [145,178],[151,190],[157.5,199]];
 assert.equal(walkPath(rearWalk,0),0);
 assert.equal(walkPath([...rearWalk].reverse(),0),0);
-for(const point of [[-44,-85],[105,-52],[23,-21],[-34,-137],[20,-49],[20,57]]){
+for(const point of [[-44,-85],[105,-52],[23,-21],[20,-49],[20,57]]){
  assert.equal(heightAt(...point,0),null,'North parking obstacle '+point);
 }
+const northStall=[-34,-137];
+assert.equal(heightAt(...northStall,0),0,'The stall can be crossed after the car leaves');
+assert(fleetHomes.some(home=>carContains(createDriveState(home),...northStall,0)),'The parked car occupies its stall');
 console.log('Verified the rear garage crossing and both May Co. entrances in each direction.');
 
 // Reach the compact escalator from the glass lift or from the jewelry store.
@@ -279,9 +283,9 @@ for(const x of [screenRoom.left+.57,screenRoom.right-.57]){
 }
 console.log('Verified both directions through the Pacific Four foyer, both side aisles, all seats and the projection-screen approach.');
 
-const westDrive=[[-65,523],[-65,-169],[-100,-169]];
+const westDrive=[...westLine([-65,523],[-65,-169]),[freewayDeck.east+4,-169]];
 const garageEntry=[[-65,-117],[116,-117],[116,65]];
-const undergroundDrive=[[-65,280],[-52,280],[48,280],[101,280],[151,280],[151,268]];
+const undergroundDrive=[[31,420],[51,416],[61,400],[61,303],[61,280],[101,280],[151,280],[151,268]];
 for(const openTunnel of [true,false]){
  for(const [route,end] of [[westDrive,0],[garageEntry,0],[undergroundDrive,-RISE]]){
   assert.equal(walkPath(route,0,0,openTunnel),end);
@@ -296,7 +300,7 @@ for(const openTunnel of [true,false]){
 const tunnelPath=[[-65,camarillo.center],[-258,camarillo.center]];
 assert.equal(walkPath(tunnelPath,0,0,true),0);
 assert.equal(walkPath([...tunnelPath].reverse(),0,0,true),0);
-for(const x of [freewayDeck.west,freewayDeck.east,-165]){
+for(const x of [freewayDeck.west,freewayDeck.east,(freewayDeck.west+freewayDeck.east)/2]){
  assert.equal(heightAt(x,camarillo.center,0,0,false),null);
  assert.equal(heightAt(x,camarillo.center,freewayDeck.height,0,false),freewayDeck.height);
  assert.equal(heightAt(...camarilloExit(x,camarillo.center,0),0,0,false),0);

@@ -12,14 +12,17 @@ export const lowerOpening=[[0,-plazaHalfWidth],[0,plazaHalfWidth],[plazaCover,pl
 export const lowerBounds=[99,193,181,315];
 export const lowerRestaurant=[99,193,132,257],lowerParking=[99,262,181,315];
 export const lowerOutline=rectOutline(lowerBounds);
-// Vehicle entrance from the west service street. The upper part of the ramp is
-// open to the sky, then it passes beneath the west grounds and into the P1 aisle.
-export const parkingDrive={start:-52,cover:20,foot:48,end:99,north:270,south:290};
+// Enter from the side street, turn north on level pavement, and descend
+// beside the mall before turning east into the existing underground aisle.
+export const parkingDrive={west:50,east:72,start:400,cover:338,foot:302,end:99,north:270,south:290,
+ apronWest:43,apronSouth:424};
 const drive=parkingDrive;
-export const parkingDriveCut=rectOutline([drive.start,drive.north,drive.cover,drive.south]);
-export const parkingDriveFloor=(x,rise)=>-rise*Math.max(0,Math.min(1,(x-drive.start)/(drive.foot-drive.start)));
+export const parkingDriveCut=rectOutline([drive.west,drive.cover,drive.east,drive.start]);
+export const parkingDriveFloor=(z,rise)=>z>=drive.start?0:-rise*Math.min(1,(drive.start-z)/(drive.start-drive.foot));
 export function onParkingDrive(x,z){
- return x>=drive.start&&x<drive.end&&z>=drive.north&&z<=drive.south;
+ return x>=drive.apronWest&&x<=drive.east&&z>=drive.start&&z<=drive.apronSouth ||
+  x>=drive.west&&x<=drive.east&&z>=drive.north&&z<=drive.start ||
+  x>drive.east&&x<drive.end&&z>=drive.north&&z<=drive.south;
 }
 export const lowerWalls=[
  ...lowerOutline.slice(0,3).map((a,i)=>[a,lowerOutline[i+1]]),
@@ -33,7 +36,7 @@ export const tableCenters=[[119,203],[119,216],[119,249]];
 export const counterBounds=[121,194,131,199];
 export const lowerCars=[
  {p:[108,300],color:'burgundy'},{p:[119,300],color:'teal'},{p:[141,300],color:'cream'},
- {p:[163,300],color:'teal'},{p:[173,269],color:'burgundy'}
+ {p:[163,300],color:'teal'},{p:[173,272],color:'burgundy',yaw:Math.PI}
 ];
 export const lowerColumns=[[124,288],[156,288]];
 export const lowerPlaces=[
@@ -46,17 +49,17 @@ export const lowerPlaces=[
 // move. Entry is possible only at a comb plate, never over the side of the well.
 export function lowerPlazaHeight(x,z,previous,rise){
  if(previous>.34)return undefined;
- if(x>=drive.start&&x<drive.end){
-  const deck=x>=drive.cover && previous>=-.34;
-  if(!deck){
-   // Solid retaining walls bound the slopes on both sides.
-   if(Math.abs(z-drive.north)<.7 || Math.abs(z-drive.south)<.7)return null;
-   if(onParkingDrive(x,z)){
-    const h=parkingDriveFloor(x,rise);
-    return Math.abs(h-previous)<.34?h:null;
-   }
+ if(onParkingDrive(x,z)){
+  const overhead=z<drive.cover&&previous>=-.34;
+  if(!overhead){
+   const h=parkingDriveFloor(z,rise);
+   if(z<drive.start&&(x<drive.west+.42 || x>drive.east-.42&&x<=drive.east&&z>drive.south-.45 ||
+      z<drive.north+.45||x>drive.east&&z>drive.south-.45))return null;
+   return Math.abs(h-previous)<.34?h:null;
   }
  }
+ // Guard the exposed shaft on the ground plane from both sides.
+ if(z>=drive.cover&&z<drive.start && (Math.abs(x-drive.west)<.65||Math.abs(x-drive.east)<.65))return null;
  const t=((x-head[0])*ux+(z-head[1])*uz)/length;
  const side=Math.abs((z-head[1])*ux-(x-head[0])*uz)*gridMetres;
  // At concourse height the covered half is ordinary, continuous walking floor.
@@ -75,6 +78,5 @@ export function lowerPlazaHeight(x,z,previous,rise){
  if(boothBlocks.some(b=>inRect(x,z,b)) || inRect(x,z,counterBounds))return null;
  if(tableCenters.some(([a,b])=>Math.abs(x-a)<3.35&&Math.abs(z-b)<3.30))return null;
  if(lowerColumns.some(([a,b])=>Math.hypot(x-a,z-b)<1.45))return null;
- if(lowerCars.some(({p:[a,b]})=>Math.abs(x-a)<3.15&&Math.abs(z-b)<7.55))return null;
  return -rise;
 }

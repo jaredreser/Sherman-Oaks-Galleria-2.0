@@ -1,3 +1,5 @@
+import {freewayDeck,westLine} from '../dist/freeway-plan.mjs';
+const {west,east}=freewayDeck;
 import {createDriveState,carContains} from '../dist/driving.mjs';
 import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
@@ -24,22 +26,22 @@ function rideTo(x,z,brick=true){
 assert.equal(s.mode,'locked');
 assert.equal(b.action(182,512,0),'mount');
 b.perform('mount');assert.equal(heightAt(s.x,s.z,s.h),0);
-b.startAtCamarillo();assert.equal(b.action(-270,-156,0),'mount');
-b.perform('mount');rideTo(-217,-169);
+b.startAtCamarillo();assert.equal(b.action(west-59,-156,0),'mount');
+b.perform('mount');rideTo(west-6,-169);
 for(let n=0;n<200;n++)b.advance(dt,1,0,false,true,blocked);
-assert(s.x< -211,'Mounted bike cannot enter narrow underpass');
-b.perform('push');rideTo(-175,-169);
+assert(s.x<west,'Mounted bike cannot enter narrow underpass');
+b.perform('push');rideTo((west+east)/2,-169);
 assert.equal(b.action(s.x,s.z,s.h),'');
-b.closeTunnel();assert(s.x<=-220||s.x>=-110,'Switching eras moves bicycle outside blockwork');
+b.closeTunnel();assert(s.x<=west-9||s.x>=east+9,'Switching eras moves bicycle outside blockwork');
 for(const brick of [false,true]){
- b.startAtCamarillo();b.perform('mount');rideTo(-218,-169);b.perform('push');
+ b.startAtCamarillo();b.perform('mount');rideTo(west-7,-169);b.perform('push');
  if(!brick){
   for(let n=0;n<260;n++)b.advance(dt,1,0,false,false,blocked);
-  assert(s.x< -211,'Sealed portal stops rider and bicycle');
+  assert(s.x<west,'Sealed portal stops rider and bicycle');
   continue;
  }
- rideTo(-112,-169);assert.equal(b.action(s.x,s.z,s.h),'remount');b.perform('remount');
- for(const [x,z] of [[-72,-169],[-72,515],[-60,523],[180,523],[180,514]])rideTo(x,z);
+ rideTo(east+7,-169);assert.equal(b.action(s.x,s.z,s.h),'remount');b.perform('remount');
+ for(const [x,z] of [...westLine([-72,-169],[-72,515]),[36,523],[180,523],[180,514]])rideTo(x,z);
  assert.equal(b.action(s.x,s.z,s.h),'lock');b.perform('lock');assert.equal(s.mode,'locked');
  // Walk from the rack through the actual entrance and onto the sales floor.
  let x=184.5,z=513,h=0;

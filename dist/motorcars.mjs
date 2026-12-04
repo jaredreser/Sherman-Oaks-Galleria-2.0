@@ -1,8 +1,8 @@
 import * as T from './vendor/three.module.min.js';
-import {SCALE,world} from './plan.mjs';
-import {freewayDeck} from './freeway-plan.mjs';
+import {world} from './plan.mjs';
+import {fleetHomes} from './driving.mjs';
 
-// One mesh per moving car. Paint, glass, brightwork, lenses and wheels are
+// Paint, glass, brightwork, lenses and wheels are
 // colored vertices; all models share a material and use no image downloads.
 function automobile(profile) {
  const paint=0xff00ff,roof=0x00ff00;
@@ -157,21 +157,25 @@ function automobile(profile) {
 export function createMotorcars(scene){
  const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.46,metalness:.16});
  const fleet=new T.Group();fleet.name='Galleria motorcars';scene.add(fleet);
- const forms=new Map();
- function car(profile,paint,roof,name){
-  if(!forms.has(profile))forms.set(profile,automobile(profile));
-  const form=forms.get(profile),geometry=new T.BufferGeometry();
-  geometry.setAttribute('position',form.attributes.position);
-  geometry.setAttribute('normal',form.attributes.normal);
-  geometry.boundingSphere=form.boundingSphere;
-  const colors=form.attributes.color.array.slice();
-  const bodyColor=new T.Color(paint),roofColor=new T.Color(roof);
-  for(let i=0;i<colors.length;i+=3){
-   const ink=colors[i]===255&&colors[i+2]===255?bodyColor:colors[i+1]===255&&colors[i]===0?roofColor:null;
-   if(ink){colors[i]=Math.round(ink.r*255);colors[i+1]=Math.round(ink.g*255);colors[i+2]=Math.round(ink.b*255)}
+ const forms=new Map(),variants=new Map();
+ function car({profile,paint,roof,name}){
+  const key=profile+'/'+paint+'/'+roof;
+  if(!variants.has(key)){
+   if(!forms.has(profile))forms.set(profile,automobile(profile));
+   const form=forms.get(profile),geometry=new T.BufferGeometry();
+   geometry.setAttribute('position',form.attributes.position);
+   geometry.setAttribute('normal',form.attributes.normal);
+   geometry.boundingSphere=form.boundingSphere;
+   const colors=form.attributes.color.array.slice();
+   const bodyColor=new T.Color(paint),roofColor=new T.Color(roof);
+   for(let i=0;i<colors.length;i+=3){
+    const ink=colors[i]===255&&colors[i+2]===255?bodyColor:colors[i+1]===255&&colors[i]===0?roofColor:null;
+    if(ink){colors[i]=Math.round(ink.r*255);colors[i+1]=Math.round(ink.g*255);colors[i+2]=Math.round(ink.b*255)}
+   }
+   geometry.setAttribute('color',new T.Uint8BufferAttribute(colors,3,true));
+   variants.set(key,geometry);
   }
-  geometry.setAttribute('color',new T.Uint8BufferAttribute(colors,3,true));
-  const mesh=new T.Mesh(geometry,material);
+  const mesh=new T.Mesh(variants.get(key),material);
   mesh.name=name;mesh.rotation.order='YXZ';fleet.add(mesh);return mesh;
  }
  // A pooled transparent footprint grounds parked cars without a dynamic shadow map.
@@ -188,117 +192,18 @@ export function createMotorcars(scene){
  }
  const patch=new T.BufferGeometry();
  patch.setAttribute('position',new T.Float32BufferAttribute(verts,3));patch.setAttribute('color',new T.Float32BufferAttribute(tints,4));
- const shade=new T.InstancedMesh(patch,new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}),6);
+ const shade=new T.InstancedMesh(patch,new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}),fleetHomes.length);
  shade.name='Tire contact shadows';shade.frustumCulled=false;shade.instanceMatrix.setUsage(T.DynamicDrawUsage);fleet.add(shade);
  const hidden=new T.Matrix4().makeScale(0,0,0);
  function shadow(slot,mesh,show){
   if(show)mesh.updateMatrix();
   shade.setMatrixAt(slot,show?mesh.matrix:hidden);shade.instanceMatrix.needsUpdate=true;
  }
- const coupes=[car('coupe',0x993548,0xf0dbb8,'Garnet and champagne touring coupe'),
-  car('coupe',0x45777d,0xe0d7b9,'Pacific teal touring coupe')];
- const grounded=[true,true];
- for(let i=0;i<coupes.length;i++){coupes[i].visible=false;shadow(i,coupes[i],false)}
+ const cars=fleetHomes.map(car);
  function setPlayer(x,z,y,yaw,pitch=0,slot=0,onGround=true){
-  const coupe=coupes[slot],[wx,wz]=world([x,z]);coupe.position.set(wx,y,wz);
-  coupe.rotation.set(pitch,-yaw,0,'YXZ');coupe.visible=true;
-  grounded[slot]=onGround;shadow(slot,coupe,onGround);
+  const mesh=cars[slot],[wx,wz]=world([x,z]);mesh.position.set(wx,y,wz);
+  mesh.rotation.set(pitch,-yaw,0,'YXZ');shadow(slot,mesh,onGround);
  }
-
- // A stadium-shaped path follows the marked U-turns at the model's ends.
- // Distances along the centerline are in plan units. Traffic slows for the bends.
- const mid=(freewayDeck.west+freewayDeck.east)/2,radius=23;
- const north=freewayDeck.north+36,south=freewayDeck.south-36;
- const leg=south-north,arc=Math.PI*radius,loop=2*(leg+arc);
- function highwayFrame(c){
-  const s=c.p;
-  if(s<leg){c.x=mid+radius;c.z=south-s;c.dx=0;c.dz=-1;return}
-  if(s<leg+arc){
-   const angle=(s-leg)/radius,cs=Math.cos(angle),sn=Math.sin(angle);
-   c.x=mid+radius*cs;c.z=north-radius*sn;c.dx=-sn;c.dz=-cs;return;
-  }
-  if(s<2*leg+arc){c.x=mid-radius;c.z=north+s-leg-arc;c.dx=0;c.dz=1;return}
-  const angle=(s-2*leg-arc)/radius,cs=Math.cos(angle),sn=Math.sin(angle);
-  c.x=mid-radius*cs;c.z=south+radius*sn;c.dx=sn;c.dz=cs;
- }
- function highwayProjection(x,z){
-  const dx=x-mid;
-  if(z<north)return [leg+radius*Math.atan2(north-z,dx),Math.abs(Math.hypot(dx,north-z)-radius)];
-  if(z>south)return [2*leg+arc+radius*Math.atan2(z-south,-dx),Math.abs(Math.hypot(dx,z-south)-radius)];
-  return [dx>0?south-z:leg+arc+z-north,Math.abs(Math.abs(dx)-radius)];
- }
- // The two Ventura routes wrap far beyond the playable district. Their inner
- // through lanes clear all parked curbside cars. The 405's merge lane stays free.
- const cars=[
-  {lane:558,dir:-1,p:299,speed:8.1,paint:0x879592,roof:0xcccebd,type:'wagon'},
-  {lane:579,dir:1,p:-166,speed:9.1,paint:0x9e674f,roof:0xe0c6a1,type:'sedan'},
-  {p:south-674,speed:16.5,paint:0x637b8a,roof:0xcbd0ca,type:'sedan'},
-  {p:leg+arc+118-north,speed:15.8,paint:0xaca67b,roof:0xd9d3b9,type:'wagon'},
- ];
- function pose(c){
-  if(c.lane){c.x=c.p;c.z=c.lane;c.dx=c.dir;c.dz=0}
-  else highwayFrame(c);
-  c.mesh.position.set((c.x-150)*SCALE,c.y,(c.z-195)*SCALE);
-  c.mesh.rotation.y=-Math.atan2(c.dx,-c.dz);shadow(c.slot,c.mesh,true);
- }
- for(const [i,c] of cars.entries()){
-  c.slot=i+2;c.y=c.lane?-.11:freewayDeck.height;c.velocity=c.speed;
-  c.mesh=car(c.type,c.paint,c.roof,c.type==='wagon'?'Estate wagon':'Two-tone sedan');
-  pose(c);
- }
- let active=true;
- function updateTraffic(dt,visible=true,player=null,parked=[]){
-  const changed=active!==visible;
-  if(changed){active=visible;for(const c of cars){c.mesh.visible=visible;shadow(c.slot,c.mesh,visible)}}
-  if(!visible||dt<=0)return changed;
-  const elapsed=Math.min(dt,.25),obstacles=player?[...parked,player]:parked;
-  let moved=false;
-  for(const c of cars){
-   let gap=Infinity,target=c.speed;
-   if(!c.lane){
-    const toTurn=c.p<leg?leg-c.p:c.p>=leg+arc&&c.p<2*leg+arc?2*leg+arc-c.p:0;
-    target=Math.min(target,Math.sqrt(4.3**2+2*3.4*toTurn*SCALE));
-    for(const other of cars)if(other!==c&&!other.lane){
-     const distance=(other.p-c.p+loop)%loop;
-     gap=Math.min(gap,Math.max(0,distance*SCALE-5.25));
-    }
-   }
-   for(const o of obstacles){
-    if(!o||Math.abs(o.y-c.y)>=1.7)continue;
-    let ahead,offset;
-    if(c.lane){ahead=(o.x-c.p)*c.dir;offset=Math.abs(o.z-c.lane)}
-    else{
-     const projection=highwayProjection(o.x,o.z);
-     ahead=(projection[0]-c.p+loop)%loop;offset=projection[1];
-    }
-    if(ahead>=0&&offset*SCALE<3.35)gap=Math.min(gap,Math.max(0,ahead*SCALE-5.25));
-   }
-   target=Math.min(target,Math.sqrt(2*3.4*gap));
-   c.velocity+=Math.max(-8*elapsed,Math.min(2.4*elapsed,target-c.velocity));
-   const advance=Math.min(gap,c.velocity*elapsed)/SCALE;
-   if(advance<.0001)continue;
-   if(c.lane){
-    let next=c.p+c.dir*advance;
-    if(next>1332||next< -1234){
-     next=c.dir===1?-1234:1332;
-     if(obstacles.some(o=>o&&Math.abs(o.y-c.y)<1.7&&Math.abs(o.z-c.lane)*SCALE<3.35
-      &&Math.abs(o.x-next)*SCALE<5.3))continue;
-    }
-    c.p=next;
-   }else c.p=(c.p+advance)%loop;
-   pose(c);moved=true;
-  }
-  return moved||changed;
- }
- // Test in the car's own axes. Curving through a freeway turnaround rotates the
- // collision footprint with the body. Callers can sample a pedestrian or car corners.
- function trafficBlocked(x,z,y,extra=0){
-  if(!active)return false;
-  return cars.some(c=>{
-   if(Math.abs(y-c.y)>=1.7)return false;
-   const ox=(x-c.x)*SCALE,oz=(z-c.z)*SCALE;
-   return Math.abs(ox*c.dx+oz*c.dz)<2.19+extra&&Math.abs(ox*c.dz-oz*c.dx)<.98+extra;
-  });
- }
- return {setPlayer,setVisible(visible,slot=0){coupes[slot].visible=visible;shadow(slot,coupes[slot],visible&&grounded[slot])},updateTraffic,trafficBlocked};
+ for(const [i,home] of fleetHomes.entries())setPlayer(...home.p,home.y??0,home.yaw,0,i);
+ return {setPlayer};
 }

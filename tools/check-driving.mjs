@@ -1,10 +1,17 @@
 // Run with node tools/check-driving.mjs. All trajectories use the same throttle,
 // steering, braking, collision probes and time integration as the browser.
 import assert from 'node:assert/strict';
-import {advanceCar,createDriveState,canEnterCar,carContains,carExitPoint} from '../dist/driving.mjs';
-import {camarillo,freewayDeck,freewayRamps,rampSection} from '../dist/freeway-plan.mjs';
+import {advanceCar,createDriveState,canEnterCar,carContains,carExitPoint,fleetHomes,nearestParkedCar} from '../dist/driving.mjs';
+import {camarillo,freewayDeck,freewayRamps,rampSection,westShift,westPoint} from '../dist/freeway-plan.mjs';
 import {RISE,SCALE,heightAt} from '../dist/plan.mjs';
-import {northRoofLaunch} from '../dist/north-parking.mjs';
+import {northGarageBounds,northRoofLaunch} from '../dist/north-parking.mjs';
+import {anchorBounds} from '../dist/district-plan.mjs';
+
+for(const [west,north,,south] of [northGarageBounds,anchorBounds]){
+ const z=(north+south)/2;
+ const shoulderGap=(west-westPoint([freewayDeck.east,z])[0])*SCALE;
+ assert(shoulderGap>=12&&shoulderGap<=18,'Garage and anchor should sit a few car lengths from the 405');
+}
 
 const tick=1/40;
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
@@ -76,23 +83,24 @@ function follow(car,path,{reverse=false,visit=()=>{},speed=()=>3.6}={}){
 }
 function underground(){
  const car=createDriveState();
- assert(canEnterCar(car,-68,299,0));assert(carContains(car,car.x,car.z,car.y));
+ assert(canEnterCar(car,car.x-4,car.z,0));assert(carContains(car,car.x,car.z,car.y));
  assert(carExitPoint(car,true));assert.equal(carExitPoint(car,true,()=>true),null);
- for(const [x,z,v,r] of [[-64,293,2.4,1],[-61.5,285.5,2.4,1.1],[-57,281.5,2.4,1],[-48,280,2.4,1.4],
-   [110,280,5,2.4],[146,280,4,2.4]])driveTo(car,x,z,v,r);
- stop(car);assert.equal(car.y,-RISE);
+ const route=track(car.x,car.z,-Math.PI/2);
+ route.bend(29,17);route.line(route.points.at(-1)[1]-299);
+ route.arc(Math.PI/2,19);route.line(146-route.x);
+ follow(car,route.points,{speed:()=>2.7});stop(car);assert.equal(car.y,-RISE);
  const exit=carExitPoint(car,false);assert(exit);assert(canEnterCar(car,...exit.p,exit.height));
- driveTo(car,110,280,3.4,2.2,true);driveTo(car,-63,280,3.4,2.2,true);
+ follow(car,[...route.points].reverse(),{reverse:true,speed:()=>2.5});
  stop(car);assert(Math.abs(car.y)<.02);
 }
 function onAndOff(){
- const car=pose(-87,552,0,-.11);
+ const car=pose(...westPoint([-86,552]),0,-.11);
  const on=freewayRamps.find(r=>r.id==='ventura-on');
  const off=freewayRamps.find(r=>r.id==='parking-exit');
- driveTo(car,-87,529,4);
+ driveTo(car,...westPoint([-86,529]),4);
  for(let i=1;i<=16;i++){const p=rampSection(on,i/16);driveTo(car,p.x,p.z,6,2.2)}
  assert(Math.abs(car.y-freewayDeck.height)<.01);
- driveTo(car,-129,off.end,10);
+ driveTo(car,freewayDeck.east-10+westShift(off.end),off.end,10);
  for(let i=15;i>=0;i--){const p=rampSection(off,i/16);driveTo(car,p.x,p.z,5,2.2)}
  driveTo(car,-61,-102,4);stop(car);
  assert(Math.abs(car.y)<.02);assert(carExitPoint(car,true));
@@ -136,13 +144,13 @@ function boundaries(){
   }
   assert.equal(passed,open);
   for(const eastbound of [true,false]){
-   const car=pose(eastbound?-250:-90,camarillo.center,eastbound?Math.PI/2:-Math.PI/2);
+   const car=pose(eastbound?freewayDeck.west-38:freewayDeck.east+32,camarillo.center,eastbound?Math.PI/2:-Math.PI/2);
    for(let i=0;i<250;i++)advanceCar(car,{forward:true},tick,open);
    assert(eastbound?car.x<freewayDeck.west-12:car.x>freewayDeck.east+12);
    assert.equal(car.speed,0);
   }
  }
- const car=pose(-65,110,0),peer=pose(-65,88,0);
+ const car=pose(...westPoint([-65,110]),-.312),peer=pose(...westPoint([-65,88]),-.312);
  for(let i=0;i<160;i++)advanceCar(car,{forward:true},tick,true,(x,z,y)=>carContains(peer,x,z,y,.12));
  assert(car.z>101);assert.equal(car.speed,0);
  const shop=pose(501,200,-Math.PI/2,-.11);
@@ -150,21 +158,52 @@ function boundaries(){
  assert(shop.x>462);assert.equal(shop.speed,0);
  for(const northbound of [true,false]){
   const edge=northbound?freewayDeck.north:freewayDeck.south;
-  const ending=pose(northbound?-134:-194,edge+(northbound?80:-80),northbound?0:Math.PI,freewayDeck.height);
+  const localCenter=(freewayDeck.west+freewayDeck.east)/2;
+  const ending=pose(...westPoint([localCenter+(northbound?31:-29),edge+(northbound?80:-80)]),northbound?0:Math.PI,freewayDeck.height);
   ending.speed=18;
   for(let i=0;i<80;i++)advanceCar(ending,{forward:true},.2,true);
   assert.equal(ending.y,freewayDeck.height);assert.equal(ending.speed,0);
   assert(northbound?ending.z>edge+6:ending.z<edge-6);
   assert(Math.abs(ending.z-edge)<21);assert(carExitPoint(ending,true));
-  const turnaround=pose(northbound?-140:-190,edge+(northbound?38:-38),northbound?0:Math.PI,freewayDeck.height);
+  const turnaround=pose(...westPoint([localCenter+(northbound?25:-25),edge+(northbound?38:-38)]),northbound?0:Math.PI,freewayDeck.height);
   const u=track(turnaround.x,turnaround.z,northbound?-Math.PI/2:Math.PI/2);
   u.arc(-Math.PI,25);u.line(50);
   follow(turnaround,u.points);
-  assert(northbound?turnaround.x<-180:turnaround.x>-150);
+  assert(northbound?turnaround.x-westShift(turnaround.z)<localCenter-15:turnaround.x-westShift(turnaround.z)>localCenter+15);
   assert.equal(turnaround.y,freewayDeck.height);
   for(let i=0;i<60;i++)advanceCar(ending,{reverse:true},tick,true);
   assert(ending.speed<0);
  }
 }
-for(const test of [underground,onAndOff,garage,boundaries])test();
-console.log('Driving passed: P1, I-405 on/off ramps and ends, garage ascent/descent, rooftop jump, safe exits, traffic and the pedestrian passage.');
+// Each visible car needs a reachable pickup, enough room to leave its original
+// space, and collision at its new position after the player parks it.
+function allParkedCars(){
+ const fleet=fleetHomes.map(createDriveState),homes=fleet.map(c=>({...c}));
+ for(const [i,car] of fleet.entries()){
+  const peers=(x,z,y)=>fleet.some((other,j)=>i!==j&&carContains(other,x,z,y));
+  const pickup=carExitPoint(car,true,peers);
+  const label=fleetHomes[i].name+' at '+fleetHomes[i].p;
+  assert(pickup,label+' lacks a walkable door');
+  assert.equal(nearestParkedCar(fleet,...pickup.p,pickup.height),i,label+' cannot be selected');
+  const drives=[];
+  for(const reverse of [false,true]){
+   const moved={...car};
+   for(let k=0;k<110;k++)advanceCar(moved,{forward:!reverse,reverse},1/60,true,peers);
+   drives.push(moved);
+  }
+  const travelled=c=>SCALE*Math.hypot(c.x-car.x,c.z-car.z);
+  const moved=drives.sort((a,b)=>travelled(b)-travelled(a))[0];
+  assert(travelled(moved)>3,label+' cannot clear its parking space');
+  for(let k=0;k<100;k++)advanceCar(moved,{brake:true},1/60,true,peers);
+  const newExit=carExitPoint(moved,true,peers);
+  assert(newExit,label+' has no safe exit after driving');
+  assert(!carContains(moved,car.x,car.z,car.y),label+' still blocks its old space');
+  assert(carContains(moved,moved.x,moved.z,moved.y),label+' does not block its new space');
+  const relocated=fleet.slice();relocated[i]=moved;
+  assert.equal(nearestParkedCar(relocated,...newExit.p,newExit.height),i,label+' cannot be reentered');
+  assert.deepEqual(fleet,homes,'another car moved while parked');
+ }
+ console.log('Checked pickup, driving, parking and re-entry for all '+fleet.length+' cars.');
+}
+for(const test of [underground,onAndOff,garage,boundaries,allParkedCars])test();
+console.log('Driving passed: P1, I-405 on/off ramps and ends, garage ascent/descent, rooftop jump, safe exits, parked cars and the pedestrian passage.');

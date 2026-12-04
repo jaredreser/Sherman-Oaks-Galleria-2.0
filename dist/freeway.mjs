@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import {camarillo,footPassage,freewayDeck,freewayRamps,rampSection,eastParapets,medianEnds} from './freeway-plan.mjs';
+import {camarillo,footPassage,freewayDeck,freewayRamps,localRampSection,westLine,westPoint,westStrip,eastParapets,medianEnds} from './freeway-plan.mjs';
 
 // One small print sheet supplies every freeway shield, portal name, closure
 // marker and hidden keepsake. All surfaces join the existing static batches.
@@ -88,7 +88,29 @@ function linePassage(add,at,passage,deck){
  face([[w,0,n],[e,0,n],[e,roof,n],[w,roof,n]],[[0,99],[1,99],[1,40],[0,40]]);
  face([[e,0,s],[w,0,s],[w,roof,s],[e,roof,s]],[[1,99],[0,99],[0,40],[1,40]]);
 }
-export function buildFreeway({add,at,quad,slab,box,beam,panel,shape,asphalt,curb,buff,joint,iron,metal,gold,paint,glow,clay,original,renovated}){
+export function buildFreeway(api){
+ const {add,quad,asphalt,curb,buff,joint,iron,metal,gold,paint,glow,clay,original,renovated}=api;
+ const at=(p,y)=>api.at(westPoint(p),y),box=(p,...rest)=>api.box(westPoint(p),...rest);
+ function panel(a,b,...rest){
+  const pts=westLine(a,b);for(let i=1;i<pts.length;i++)api.panel(pts[i-1],pts[i],...rest);
+ }
+ const beam=(a,ay,b,by,...rest)=>api.beam(westPoint(a),ay,westPoint(b),by,...rest);
+ function slab([w,n,e,s],top,h,mat){
+  const ring=westStrip(w,n,e,s);
+  api.shape(ring,[],top,mat);
+  for(let i=0;i<ring.length;i++){
+   const a=ring[i],b=ring[(i+1)%ring.length];
+   quad([api.at(a,top-h),api.at(b,top-h),api.at(b,top),api.at(a,top)],mat);
+  }
+  // Ventura passes under this deck.
+  const side=westLine([w,n],[w,s]);
+  for(let i=1;i<side.length;i++){
+   const [x1,z1]=side[i-1],[x2,z2]=side[i],width=e-w;
+   quad([[x1,z1],[x1+width,z1],[x2+width,z2],[x2,z2]].map(p=>api.at(p,top-h)),mat);
+  }
+ }
+ // Every flat filled polygon in this assembly is an axis-aligned road surface.
+ const shape=(points,holes,y,mat)=>api.shape(westStrip(points[0][0],points[0][1],points[2][0],points[2][1]),holes,y,mat);
  const {west,east,north,south,height}=freewayDeck;
  const road=camarillo,clear=height-.91,center=(west+east)/2;
  const print=freewayPrints(add,at);
@@ -103,7 +125,7 @@ export function buildFreeway({add,at,quad,slab,box,beam,panel,shape,asphalt,curb
   slab([a,road.north-3,b,road.north+.9],.11,.13,curb);
  for(const [a,b] of [[road.west,west],[east,-78],[-52,road.east]])
   slab([a,road.south-.9,b,road.south+3],.11,.13,curb);
- for(const [a,b] of [[road.west,west-foot.apron-4],[east+foot.apron+4,-79],[-51,road.east-6]]){
+ for(const [a,b] of [[road.west,west-foot.apron-4],[east+foot.apron+2,-79],[-51,road.east-6]]){
   for(const z of [road.center-.36,road.center+.36])stripe([a,z],[b,z],.032,.082,gold);
  }
  for(const [x,dir] of [[west,-1],[east,1]]){
@@ -218,7 +240,7 @@ export function buildFreeway({add,at,quad,slab,box,beam,panel,shape,asphalt,curb
  for(const [index,ramp] of freewayRamps.entries()){
   const paving=[],uv=[],triangles=[];
   for(let i=0;i<=20;i++){
-   const cross=rampSection(ramp,i/20);
+   const cross=localRampSection(ramp,i/20);
    for(const side of [-1,1]){
     const point=at([cross.x+side*cross.halfWidth,cross.z],cross.height+.033);
     paving.push(point.x,point.y,point.z);uv.push(point.x,point.z);
@@ -234,7 +256,7 @@ export function buildFreeway({add,at,quad,slab,box,beam,panel,shape,asphalt,curb
   ribbon.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   ribbon.setIndex(triangles);ribbon.computeVertexNormals();add(ribbon,asphalt);ribbon.dispose();
   for(let i=0;i<20;i++){
-   const a=rampSection(ramp,i/20),b=rampSection(ramp,(i+1)/20);
+   const a=localRampSection(ramp,i/20),b=localRampSection(ramp,(i+1)/20);
    for(const side of [-1,1]){
     const p=[a.x+side*a.halfWidth,a.z],q=[b.x+side*b.halfWidth,b.z];
     if((p[0]+q[0])*.5<east-.2)continue;
@@ -245,7 +267,7 @@ export function buildFreeway({add,at,quad,slab,box,beam,panel,shape,asphalt,curb
     beam([p[0]-inset,p[1]],a.height+.048,[q[0]-inset,q[1]],b.height+.048,.076,side<0?gold:paint,true);
    }
   }
-  const isEntry=ramp.id==='ventura-on', s=rampSection(ramp,isEntry ? .13 : .96);
+  const isEntry=ramp.id==='ventura-on', s=localRampSection(ramp,isEntry ? .13 : .96);
   const x=Math.max(east+1.75,s.x+s.halfWidth+4),z=s.z;
   // Mount the exit blades above deck level before the traffic diverges.
   const base=isEntry?0:height;

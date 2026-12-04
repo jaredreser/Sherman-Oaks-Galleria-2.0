@@ -5,7 +5,7 @@ import {northGarageBounds,mayBounds} from './north-parking.mjs';
 import {camarillo,freewayDeck,footPassage,camarilloExit} from './freeway-plan.mjs';
 
 const rack={x:179.7,z:508.68,h:0,yaw:Math.PI/2+.10};
-const start={x:-264,z:camarillo.south-4.2,h:0,yaw:Math.atan2(freewayDeck.west+6+264,camarillo.south-4.2-camarillo.center)};
+const start={x:freewayDeck.west-53,z:camarillo.south-4.2,h:0,yaw:Math.atan2(59,camarillo.south-4.2-camarillo.center)};
 const actionCopy={mount:'Ride red bike',push:'Walk the bike',remount:'Get back on',lock:'Lock at rack',sample:'Take cologne sample'};
 const distance=(a,b,c,d)=>Math.hypot(a-c,b-d)*SCALE;
 const approach=(v,target,amount)=>v+Math.sign(target-v)*Math.min(amount,Math.abs(target-v));

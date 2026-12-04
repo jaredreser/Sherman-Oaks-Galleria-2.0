@@ -1,13 +1,15 @@
 import {boothView,boothFurniture} from './window-booth.mjs';
 import {makeAuditoriumPlan} from './auditorium.mjs';
 import {mayDoor,northGarageHeight} from './north-parking.mjs';
+import {northLinkHeight,mallFloorRise} from './north-garage-stairs.mjs';
 import {lowerPlazaHeight,lowerPlaces} from './lower-plaza-plan.mjs';
+import {historyWallStop} from './history-wall.mjs';
 import {cabinetGames} from './arcade-art.mjs';
-import {districtHeight,nearSegment,streetCars,streetPlaces,inRect,pointInOutline,gridMetres} from './district-plan.mjs';
+import {districtHeight,nearSegment,streetPlaces,inRect,pointInOutline,gridMetres} from './district-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
 // The retail directory is diagrammatic. Metres and elevations are estimates.
 export const SCALE = gridMetres;
-export const RISE = 5.15;
+export const RISE = mallFloorRise;
 export const world = ([x,z]) => [(x-150)*SCALE,(z-195)*SCALE];
 export const grid = ([x,z]) => [x/SCALE+150,z/SCALE+195];
 export const outer = [
@@ -18,7 +20,7 @@ export const outer = [
 // Both the visible perimeter and collision use these exact door openings.
 export const mallWalls=outer.map((loop,f)=>loop.flatMap((a,i)=>{
  const b=loop[(i+1)%loop.length];
- if(f===0 && i===0)return [[a,[mayDoor[0],57]],[[mayDoor[1],57],b]];
+ if(i===0)return [[a,[mayDoor[0],57]],[[mayDoor[1],57],b]];
  if(f===0 && i===7)return [[a,[213,425]],[[187,425],b]];
  if(f===1 && i===6)return [[a,[274.4,198]],[[280.16,210],b]];
  return [[a,b]];
@@ -371,14 +373,10 @@ export const nearEscalatorDock=(x,z,f,margin=.09)=>floorEscalatorDocks(f).some(p
 export const isDeck=(x,z,f)=>landings[f].some(p=>onPad(x,z,p))||onPad(x,z,liftDock)||nearEscalatorDock(x,z,f)||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
 
 export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
+ const northLink=northLinkHeight(x,z,previous);
+ if(northLink!==undefined)return northLink;
  const garage=northGarageHeight(x,z,previous);
- if(garage!==undefined){
-  if(garage!==null&&Math.abs(garage)<.05&&streetCars.some(({p,angle})=>{
-   const dx=x-p[0],dz=z-p[1],c=Math.cos(angle),s=Math.sin(angle);
-   return Math.abs(c*dx-s*dz)<8.4&&Math.abs(s*dx+c*dz)<3.2;
-  }))return null;
-  return garage;
- }
+ if(garage!==undefined)return garage;
  const lower=lowerPlazaHeight(x,z,previous,RISE);
  if(lower!==undefined)return lower;
  const [ax,az]=escalatorEnds[0],[bx,bz]=escalatorEnds[1],dx=bx-ax,dz=bz-az,d2=dx*dx+dz*dz;
@@ -453,6 +451,7 @@ export const places=[
  {id:"arcade-favorites",name:"Time-Out multiplayer cabinets",level:2,p:[262.5,210.5],target:[254.8,218.4],pitch:-.045,fov:74},
  {id:"arcade-fighters",name:"Time-Out fighting games",level:2,p:[244.5,210.5],target:[252.2,218.4],pitch:-.045,fov:74},
  {id:"court-overlook",name:"Elevator court overlook",level:2,p:[142,191],target:[175,232],pitch:-.11},
+ historyWallStop,
  {id:"elevator-court",name:"Elevator court",level:0,p:[149,201],target:[175,232],pitch:.14},
  // Eye-level approaches to the remembered shops keep each name in the floor directory.
  ...[

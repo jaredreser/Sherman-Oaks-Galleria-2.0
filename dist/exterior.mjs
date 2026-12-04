@@ -1,4 +1,6 @@
+import {buildRubins,buildVenturaNeighbor} from './ventura-frontage.mjs';
 import {buildMotorInn} from './motor-inn.mjs';
+import {westLine,westPoint,westStrip,westShift} from './freeway-plan.mjs';
 import {buildFreeway} from './freeway.mjs';
 import {lowerOpening,parkingDriveCut,parkingDrive} from './lower-plaza-plan.mjs';
 import * as T from './vendor/three.module.min.js';
@@ -6,12 +8,12 @@ import {buildRobinsonsFront} from './robinsons-front.mjs';
 import {buildExecutiveTower} from './valley-executive.mjs';
 import {SCALE,RISE} from './plan.mjs';
 import {buildNorthArrival} from './north-parking.mjs';
-import {boulevard,anchorBounds,anchorWalls,plazaBounds,plazaLink,plazaStairs,districtBuildings,rectOutline,streetCars,streetTrees} from './district-plan.mjs';
+import {boulevard,anchorBounds,anchorWalls,plazaBounds,plazaLink,plazaStairs,districtBuildings,rectOutline,streetTrees} from './district-plan.mjs';
 
 export function buildExterior({freewayScenery,original,renovated,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles}){
  const white=material('enamel cladding',0xebe4d4), buff=material('precast limestone',0xcebda6);
  const curb=material('sidewalk concrete',0xd5c8b1),joint=material('pavement seams',0xa79d89);
- const rubber=material('road tires',0x222522),metal=material('streetlight aluminum',0x919d9b,{metalness:.38,roughness:.44});
+ const metal=material('streetlight aluminum',0x919d9b,{metalness:.38,roughness:.44});
  const gold=material('traffic paint',0xe5b04b),paint=material('crosswalk paint',0xe7e0cb);
  const bronze=material('bronze mullions',0x524f48,{roughness:.43,metalness:.25});
  const clay=material('planter bricks',0xb79073), green=material('planted strips',0x778363);
@@ -61,7 +63,7 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
  // Expansion joints and concrete gutter on both boulevards.
  for(const z of [vn,vs])for(const [w,e] of [[-132,sw],[se,850]]){
   const dir=z===vn?-1:1;
-  const runs=w>=0?[[w,e]]:z===vn?[[w,-94],[-52,e]]:[[w,-94],[-80,e]];
+  const runs=w>=0?[[w,e]]:z===vn?[[w,-94+westShift(z)],[-52+westShift(z),e]]:[[w,-94+westShift(z)],[-78+westShift(z),e]];
   for(const [lo,hi] of runs)panel([lo,z+dir*.45],[hi,z+dir*.45],-.055,.11,.22,buff);
   for(let x=w+8;x<e;x+=10)if(runs.some(([lo,hi])=>x>lo&&x<hi))panel([x,z+dir],[x,z+dir*10],.001,.006,.021,joint);
  }
@@ -85,29 +87,30 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
   // West access street between the mall and the freeway. Interrupt the
   // sidewalk and curb at the west-facing garage mouths.
   const drive=parkingDrive;
-  shape(rectOutline([-78,-159,-52,vn]),[],.008,asphalt);
-  for(const [n,s] of [[-158,-128],[-106,drive.north],[drive.south,vn-3]]){
-   slab([-52,n,-49.7,s],.091,.09,curb);
-   panel([-52,n],[-52,s],.05,.09,.12,buff);
+  shape(westStrip(-78,-159,-52,vn),[],.008,asphalt);
+  function roadside(a,b,y,h,d,mat){
+   const line=westLine(a,b);for(let i=1;i<line.length;i++)panel(line[i-1],line[i],y,h,d,mat);
   }
-  for(const [n,s] of [[-158,-60],[-27,vn-3]])slab([-81,n,-78,s],.091,.09,curb);
+  for(const [n,s] of [[-158,-128],[-106,drive.start],[drive.apronSouth,vn-3]]){
+   shape(westStrip(-52,n,-49.7,s),[],.091,curb);
+   roadside([-52,n],[-52,s],.05,.09,.12,buff);
+  }
+  for(const [n,s] of [[-158,-68],[-29,vn-3]])shape(westStrip(-81,n,-78,s),[],.091,curb);
   for(let z=-145;z<vn-11;z+=27){
-   if(z>drive.north-12&&z<drive.south||z< -105&&z> -134)continue;
-   panel([-65,z],[-65,z+9],.017,.01,.10,gold);
+   if(z>drive.start-12&&z<drive.apronSouth||z< -105&&z> -134)continue;
+   roadside([-65,z],[-65,z+9],.017,.01,.10,gold);
   }
-  panel([-64.4,-151],[-53,-151],.022,.012,.30,paint);
-  panel([-77,vn-4],[-65.6,vn-4],.022,.012,.30,paint);
-  // Garage thresholds are short concrete aprons, both flush with the street.
+  panel(westPoint([-64.4,-151]),westPoint([-53,-151]),.022,.012,.30,paint);
+  panel(westPoint([-77,vn-4]),westPoint([-65.6,vn-4]),.022,.012,.30,paint);
   slab([-52,-128,-48,-106],.021,.020,curb);
-  for(const [z1,z2,caption] of [[-128,-106,'NORTH PARKING'],[drive.north,drive.south,'LOWER PARKING']]){
-   const x=z1<0?-49:drive.cover-.5,z=(z1+z2)/2;
-   const y=z1<0?3.23:.16;
-   panel([x,z1],[x,z2],y,.57,.17,iron);
-   sign([x-.35,z1],[x-.35,z2],y,.49,caption,7);
-   // A roadside blade faces drivers approaching from Ventura.
-   box([-49,z2+2.7],1.12,.09,2.24,.09,metal);
-   panel([-53,z2+2.7],[-45,z2+2.7],2.03,.48,.075,iron);
-   sign([-53,z2+2.86],[-45,z2+2.86],2.03,.42,caption+'  →',7);
+  panel([-49,-128],[-49,-106],3.23,.57,.17,iron);
+  sign([-49.35,-128],[-49.35,-106],3.23,.49,'NORTH PARKING',7);
+  panel([drive.west,drive.cover+.5],[drive.east,drive.cover+.5],.16,.57,.17,iron);
+  sign([drive.west,drive.cover+.87],[drive.east,drive.cover+.87],.16,.49,'LOWER PARKING',7);
+  for(const [z,caption] of [[-103,'NORTH PARKING'],[drive.apronSouth+3,'LOWER PARKING']]){
+   box(westPoint([-49,z]),1.12,.09,2.24,.09,metal);
+   panel(westPoint([-53,z]),westPoint([-45,z]),2.03,.48,.075,iron);
+   sign(westPoint([-53,z+.16]),westPoint([-45,z+.16]),2.03,.42,caption+'  →',7);
   }
  });
  // Ground-level Robinson's vestibule and the projecting, mostly solid white frontage.
@@ -172,22 +175,6 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
   if(union)lettering([w-.4,n+7],[w-.4,s-8],fh+.29,.8,'UNION BANK PLAZA',{face:'bold 78px Arial'});
   if(valley||union||tower)slab([w+8,n+11,w+(e-w)*.43,n+(s-n)*.48],floors*fh+1.08,1.08,sill);
  }
- function parking(b,slatted){
-  const [w,n,e,s]=b.bounds,r=slatted?15:0;
-  const outline=[[w,n],[e-r,n]];
-  for(let j=0;j<=8;j++){const theta=-Math.PI/2+j*Math.PI/16;outline.push([e-r+r*Math.cos(theta),n+r+r*Math.sin(theta)])}
-  outline.push([e,s],[w,s]);
-  for(let f=0;f<b.floors;f++){
-   const y=.35+f*2.75;shape(outline,[],y,curb);
-   for(let i=0;i<outline.length;i++){const a=outline[i],q=outline[(i+1)%outline.length];panel(a,q,y+.25,.65,.28,white);}
-   for(let x=w+5;x<e-3;x+=18)for(const z of [n+4,s-4])box([x,z],y+1.30,.42,2.6,.42,cream);
-  }
-  if(slatted){
-   const h=b.floors*2.75-.65;
-   for(let i=0;i<outline.length;i++){const a=outline[i],q=outline[(i+1)%outline.length];const steps=Math.ceil(Math.hypot(q[0]-a[0],q[1]-a[1])*.42);
-    for(let j=0;j<steps;j++){const f=j/steps;box([a[0]+(q[0]-a[0])*f,a[1]+(q[1]-a[1])*f],h/2+.32,.145,h,.22,wood);}}
-  }
- }
  for(const b of districtBuildings){
   if(b.id==='motor-inn-wing')continue; // Drawn with the motor inn and its covered court entrance.
   if(b.id==='motor-inn-777'){
@@ -210,7 +197,8 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
    }
    continue;
   }
-  if(b.id==='garage'){parking(b,true);continue}
+  if(b.id==='ventura-commercial'){buildVenturaNeighbor(b,{slab,shape,box,panel,material,smoked,buff,trim,dark,curb});continue}
+  if(b.id==='rubins'){buildRubins({canvasMap,material,slab,box,beam,add,at,quad,iron,trim,dark,curb});continue}
   if(b.id==='may'||b.id==='north-garage'){
    buildNorthArrival(b.id,{sign,at,quad,beam,slab,box,panel,cylinder,lettering,material,white,buff,curb,iron,asphalt,paint,gold,glow,bronze,smoked,wood,tiles,cream,metal,rise:RISE});
    continue;
@@ -279,18 +267,6 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
    for(let twig=0;twig<4;twig++){const az=twig*1.57+j,tip=[p[0]+Math.cos(az)*2.35,p[1]+Math.sin(az)*2.35];
     ellipsoid(tip,cy+.40+rnd()*.32,[.48+rnd()*.29,.48+rnd()*.3,.55+rnd()*.31],greens[(j+twig)%4]);}}
  }
- // Stationary early-1980s sedan shapes keep both marked crossings clear.
- const bodies=[0xcfbd8a,0x8d503e,0x7696a1,0xdbd7bd].map((v,i)=>material('sedan '+i,v,{roughness:.44,metalness:.22}));
- const tire=new T.CylinderGeometry(.32,.32,.18,12);tire.rotateX(Math.PI/2);
- for(const car of streetCars){
-  const [x,z]=car.p,yaw=car.angle,c=Math.cos(yaw),sn=Math.sin(yaw),color=bodies[car.tint];
-  const pt=(u,v)=>[x+(c*u+sn*v)/SCALE,z+(-sn*u+c*v)/SCALE];
-  box(pt(0,0),.54,4.72,.63,1.75,color,yaw);box(pt(-.22,0),1.03,2.44,.63,1.55,smoked,yaw);box(pt(-.22,0),1.38,2.49,.10,1.60,color,yaw);
-  for(const side of [-1,1]){box(pt(side*2.33,0),.38,.12,.14,1.75,metal,yaw);
-   for(const v of [-.64,.64])box(pt(side*2.37,v),.61,.045,.17,.33,side>0?glow:scarlet,yaw);
-   box(pt(-.32,side*.79),1.04,.085,.56,.05,metal,yaw);
-   for(const u of [-1.43,1.43])add(tire,rubber,at(pt(u,side*.83),.22),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw));}
- }
  // The long view out of the west portal ends on a small residential block.
  // Reuse the street materials, with a few simple rooflines and tree crowns.
  freewayScenery(()=>{
@@ -310,7 +286,7 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
    }
   }
  });
- tire.dispose();crown.dispose();
+ crown.dispose();
  function signal(x,z,dx,dz,street){
   const p=[x,z],tip=[x+dx*37,z+dz*37];
   beam(p,0,p,5.9,.104,metal);beam(p,5.82,tip,5.52,.12,metal,true);

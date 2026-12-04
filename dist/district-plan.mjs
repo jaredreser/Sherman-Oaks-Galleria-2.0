@@ -1,7 +1,8 @@
+import {rubinsBounds,rubinsView,rubinsFixture} from './ventura-frontage.mjs';
 // Shared plan-grid measurements for the street scene and pedestrian collision.
 // The block arrangement comes from the 1981 site plan. Distances are estimated.
 import {motorInnBounds,motorInnWing,motorInnFixture} from './motor-inn.mjs';
-import {freewayHeight} from './freeway-plan.mjs';
+import {freewayHeight,freewayDeck,westPoint} from './freeway-plan.mjs';
 import {mayBounds,northGarageBounds,northParkedCars,northParkingPlaces,northArrivalBlocked} from './north-parking.mjs';
 export const gridMetres=.31;
 export const boulevard = {ventura:[529,609], sepulveda:[463,539]};
@@ -51,14 +52,15 @@ export const districtBuildings = [
  {id:'motor-inn-wing',bounds:motorInnWing,floors:2},
  {id:'imperial',label:'Imperial Bank',bounds:[324,3,445,98],floors:16},
  {id:'valley',label:'Valley Center',bounds:[296,639,448,722],floors:5},
- {id:'garage',label:'Parking',bounds:[125,640,284,726],floors:4},
+ {id:'ventura-commercial',label:'Ventura commercial building',bounds:[125,640,284,726],floors:3},
+ {id:'rubins',label:'Rubin’s Red Hot',bounds:rubinsBounds,floors:1},
  {id:'union',label:'Union Bank Plaza',bounds:[583,373,698,468],floors:13},
  {id:'may',bounds:mayBounds,floors:3},
  {id:'north-garage',bounds:northGarageBounds,floors:5}
 ];
 export const streetCars = [
  ...northParkedCars,
- {p:[390,-92.1],angle:Math.PI/2,tint:2},{p:[420,-92.1],angle:Math.PI/2,tint:0},
+ {p:[390,-102.5],angle:Math.PI/2,tint:2},{p:[420,-102.5],angle:Math.PI/2,tint:0},
  {p:[255,544],angle:0,tint:0},{p:[82,545],angle:0,tint:1},{p:[348,594],angle:Math.PI,tint:2},
  {p:[566,548],angle:0,tint:3},{p:[516,387],angle:Math.PI/2,tint:1},{p:[479,281],angle:-Math.PI/2,tint:2},
  {p:[518,656],angle:Math.PI/2,tint:0},{p:[63,595],angle:Math.PI,tint:3}
@@ -70,14 +72,15 @@ export const streetTrees = [
  [559,268],[559,169],[615,618],[681,618]
 ];
 export const streetPlaces = [
- {id:'bike-trip',name:'Red bike · Camarillo',directoryName:'Ride the red bike · 1981 Camarillo route',level:0,p:[-270,-156],target:[-264,-162.2],pitch:-.36,fov:72,outdoor:true},
- {id:'drive',name:'West drive · coupe pickup',directoryName:'Drive a coupe · west parking drive',level:0,p:[-72,305.1],target:[-64,299],pitch:-.32,fov:83,outdoor:true},
+ {id:'bike-trip',name:'Red bike · Camarillo',directoryName:'Ride the red bike · 1980s Camarillo route',level:0,p:[freewayDeck.west-59,-156],target:[freewayDeck.west-53,-162.2],pitch:-.36,fov:72,outdoor:true},
+ {id:'drive',name:'West drive · coupe pickup',directoryName:'Drive a coupe · west parking drive',level:0,p:westPoint([-72,437.1]),target:westPoint([-64,431]),pitch:-.32,fov:83,outdoor:true},
  {id:'north-coupe',name:'East apron · teal coupe',level:0,p:[280,-90.2],target:[274,-98],pitch:-.32,fov:82,outdoor:true},
  ...northParkingPlaces,
  {id:'motor-inn-777',name:'777 Motor Inn',directoryName:'777 Motor Inn · Camarillo & Sepulveda',level:0,p:[456,-68],target:[420,-140],pitch:.089,fov:51,outdoor:true},
- {id:'camarillo-tunnel',name:'Camarillo pedestrian tunnel',level:0,p:[-89,-170],target:[-168,-168],pitch:.07,fov:66,outdoor:true},
- {id:'freeway-ramps',name:'Ventura Boulevard · I-405 ramps',level:0,p:[-49,515],target:[-111,477],pitch:.08,outdoor:true},
- {id:'west-parking-drive',name:'West drive · underground parking',level:0,p:[-71,288],target:[12,278],pitch:-.16,fov:64,outdoor:true},
+ {id:'camarillo-tunnel',name:'Camarillo pedestrian tunnel',level:0,p:[freewayDeck.east+26,-170],target:[freewayDeck.east-30,-168],pitch:.07,fov:66,outdoor:true},
+ {id:'freeway-ramps',name:'Ventura Boulevard · I-405 ramps',level:0,p:westPoint([-47,517]),target:westPoint([-100,481]),pitch:.08,outdoor:true},
+ {id:'west-parking-drive',name:'West drive · underground parking',level:0,p:[43,427],target:[61,382],pitch:-.12,fov:64,outdoor:true},
+ rubinsView,
  {id:'ventura-view',name:'Across Ventura Boulevard',level:0,p:[344,625],target:[300,480],pitch:.16,outdoor:true},
  {id:'robinsons-sign',name:'Robinson’s on Ventura',level:0,p:[241,616],target:[263,502],pitch:.31,outdoor:true},
  {id:'corner-sign',name:'Galleria corner sign',level:0,p:[452,527],target:[438,503],pitch:.46,outdoor:true},
@@ -124,17 +127,13 @@ export function districtHeight(x,z,previous,rise,openTunnel=false){
     Math.abs(z-p[1])*gridMetres<robinsonsCaseSize[1]/2+.18))return null;
   if(robinsonsWallBays.some(b=>inRect(x,z,b.bounds)))return null;
  }
- if(motorInnFixture(x,z)||northArrivalBlocked(x,z,nearSegment))return null;
+ if(motorInnFixture(x,z)||rubinsFixture(x,z)||northArrivalBlocked(x,z,nearSegment))return null;
  for(const {id,bounds,outline} of districtBuildings){
   if(id==='may'||id==='north-garage')continue;
   if(!inRect(x,z,bounds))continue;
   if(!outline||pointInOutline(x,z,outline))return null;
   if(outline.some((p,i)=>nearSegment(x,z,p,outline[(i+1)%outline.length],.5)))return null;
  }
- if(streetCars.some(({p,angle})=>{
-  const a=x-p[0],b=z-p[1],c=Math.cos(angle),s=Math.sin(angle);
-  return Math.abs(c*a-s*b)<8.4 && Math.abs(s*a+c*b)<3.2;
- }))return null;
  if(streetTrees.some(p=>(p[0]-x)**2+(p[1]-z)**2<1.6**2))return null;
  const onRoad=(z>boulevard.ventura[0]&&z<boulevard.ventura[1])||(x>boulevard.sepulveda[0]&&x<boulevard.sepulveda[1]);
  return onRoad?-.11:0;
