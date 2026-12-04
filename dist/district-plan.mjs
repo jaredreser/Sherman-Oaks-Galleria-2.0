@@ -1,9 +1,10 @@
 // Shared plan-grid measurements for the street scene and pedestrian collision.
 // The block arrangement comes from the 1981 site plan. Distances are estimated.
+import {freewayHeight} from './freeway-plan.mjs';
 import {mayBounds,northGarageBounds,northParkedCars,northParkingPlaces,northArrivalBlocked} from './north-parking.mjs';
 export const gridMetres=.31;
 export const boulevard = {ventura:[529,609], sepulveda:[463,539]};
-export const districtBounds = [-132,-165,805,795];
+export const districtBounds = [-300,-245,805,795];
 export const anchorBounds = [55,425,301,501];
 // Width and depth of each sales island are in metres. The main route stays at x=200.
 export const robinsonsIslands = [
@@ -64,6 +65,9 @@ export const streetTrees = [
 ];
 export const streetPlaces = [
  ...northParkingPlaces,
+ {id:'camarillo-tunnel',name:'Camarillo Street · I-405 underpass',level:0,p:[-89,-170],target:[-168,-168],pitch:.07,fov:66,outdoor:true},
+ {id:'freeway-ramps',name:'Ventura Boulevard · I-405 ramps',level:0,p:[-49,515],target:[-111,477],pitch:.08,outdoor:true},
+ {id:'west-parking-drive',name:'West drive · underground parking',level:0,p:[-71,288],target:[12,278],pitch:-.16,fov:64,outdoor:true},
  {id:'ventura-view',name:'Across Ventura Boulevard',level:0,p:[344,625],target:[300,480],pitch:.16,outdoor:true},
  {id:'robinsons-sign',name:'Robinson’s on Ventura',level:0,p:[241,616],target:[263,502],pitch:.31,outdoor:true},
  {id:'corner-sign',name:'Galleria corner sign',level:0,p:[452,527],target:[438,503],pitch:.46,outdoor:true},
@@ -94,8 +98,10 @@ export const anchorWalls=[
  [[55,425],[187,425]],[[213,425],[301,425]],[[55,425],[55,501]],[[301,425],[301,501]],
  [[55,501],[193,501]],[[207,501],[301,501]]
 ];
-export function districtHeight(x,z,previous,rise){
+export function districtHeight(x,z,previous,rise,openTunnel=false){
  if(!inRect(x,z,districtBounds))return null;
+ const highway=freewayHeight(x,z,previous,openTunnel);
+ if(highway!==undefined)return highway;
  if(inRect(x,z,plazaStairs)){
   const h=(501-z)/(501-462)*rise;return Math.abs(h-previous)<.34?h:null;
  }

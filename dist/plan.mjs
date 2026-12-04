@@ -363,7 +363,7 @@ const onPad=(x,z,poly,margin=.09)=>inside(x,z,poly)||poly.some((a,i)=>nearSegmen
 export const nearEscalatorDock=(x,z,f,margin=.09)=>floorEscalatorDocks(f).some(p=>onPad(x,z,p,margin));
 export const isDeck=(x,z,f)=>landings[f].some(p=>onPad(x,z,p))||onPad(x,z,liftDock)||nearEscalatorDock(x,z,f)||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
 
-export function heightAt(x,z,previous,liftY=0) {
+export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
  const lower=lowerPlazaHeight(x,z,previous,RISE);
  if(lower!==undefined)return lower;
  const [ax,az]=escalatorEnds[0],[bx,bz]=escalatorEnds[1],dx=bx-ax,dz=bz-az,d2=dx*dx+dz*dz;
@@ -396,7 +396,7 @@ export function heightAt(x,z,previous,liftY=0) {
  const f=Math.round(previous/RISE);
  if(f<0||f>2)return null;
  if(mallWalls[f].some(edge=>nearSegment(x,z,edge)))return null;
- if(!inside(x,z,outer[f]))return districtHeight(x,z,previous,RISE);
+ if(!inside(x,z,outer[f]))return districtHeight(x,z,previous,RISE,openTunnel);
  if(Math.abs(f*RISE-previous)>.34)return null;
  if(lookouts.some(p=>Math.hypot(x-p[0],z-p[1])<1.12))return null;
  if(f===0 && courtBenches.some(b=>atBench(x,z,b)))return null;

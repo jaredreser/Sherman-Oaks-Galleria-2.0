@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.min.js';
-import {RISE} from './plan.mjs';
+import {RISE,SCALE} from './plan.mjs';
 import {rectOutline} from './district-plan.mjs';
-import {lowerEscalatorPoint,plazaTreads,plazaHalfWidth,plazaCover,lowerOpening,lowerOutline,lowerRestaurant,lowerParking,lowerWalls,boothRows,tableCenters,lowerCars,lowerColumns} from './lower-plaza-plan.mjs';
+import {lowerEscalatorPoint,plazaTreads,plazaHalfWidth,plazaCover,lowerOpening,lowerOutline,lowerRestaurant,lowerParking,lowerWalls,boothRows,tableCenters,lowerCars,lowerColumns,parkingDrive,parkingDriveFloor} from './lower-plaza-plan.mjs';
 
 export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,railBetween,quad,cream,black,glow,trim}){
  const floor=-RISE;
@@ -199,7 +199,32 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
  // Parking bay numbers, wall bands, structural beams and fluorescent luminaires.
  fill(lowerParking,floor+.012,asphalt);
  fill(lowerParking,floor+3.18,concrete);
- for(const [a,b] of lines(rectOutline(lowerParking)).slice(1))panel(a,b,floor+1.18,.38,.24,yellow);
+ const drive=parkingDrive,n=drive.north,s=drive.south;
+ const h=x=>parkingDriveFloor(x,RISE);
+ // Positive-y winding keeps the pitched driveway visible from above.
+ function driveStrip(x1,x2,z1,z2,lift,ink){
+  quad([at([x1,z1],h(x1)+lift),at([x1,z2],h(x1)+lift),at([x2,z2],h(x2)+lift),at([x2,z1],h(x2)+lift)],ink);
+ }
+ for(const [a,b] of [[drive.start,drive.cover],[drive.cover,drive.foot],[drive.foot,drive.end]]){
+  driveStrip(a,b,n,s,.006,asphalt);
+  for(const z of [n+.65,s-.95])driveStrip(a,b,z,z+.30,.013,parchment);
+  const top=a<drive.cover?.34:-.28;
+  for(const z of [n,s]){
+   quad([at([a,z],h(a)),at([b,z],h(b)),at([b,z],top),at([a,z],top)],concrete);
+  }
+ }
+ for(let x=drive.start+4;x<drive.end-6;x+=13)driveStrip(x,x+5.8,279.84,280.16,.018,yellow);
+ for(const z of [n,s]){
+  panel([drive.start,z],[drive.cover,z],.34,.09,.18,stone);
+  panel([drive.start,z],[drive.cover,z],.66,.10,.07,trim);
+  for(let x=drive.start+2;x<drive.cover;x+=11)box([x,z],.47,.05,.48,.05,trim);
+ }
+ // End the portal header well above a standing visitor. The enclosed segment
+ // has a soffit of its own even where opaque terrain lies immediately above it.
+ box([(drive.cover+drive.end)/2,280],-.28,(drive.end-drive.cover)*SCALE,.34,(s-n)*SCALE,concrete);
+ panel([drive.cover,n],[drive.cover,s],.12,.65,.22,stone);
+ for(const x of [25,47,69,91])box([x,280],-.475,.18,.04,1.35,glow);
+ for(const [a,b] of [...lines(rectOutline(lowerParking)).slice(1,3),[[99,315],[99,s]],[[99,n],[99,262]]])panel(a,b,floor+1.18,.38,.24,yellow);
  for(const x of [105,137,169]){
   panel([x,263],[x,314],floor+3.01,.32,.34,concrete);
   for(const z of [273,298]){

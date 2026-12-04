@@ -12,8 +12,18 @@ export const lowerOpening=[[0,-plazaHalfWidth],[0,plazaHalfWidth],[plazaCover,pl
 export const lowerBounds=[99,193,181,315];
 export const lowerRestaurant=[99,193,132,257],lowerParking=[99,262,181,315];
 export const lowerOutline=rectOutline(lowerBounds);
+// Vehicle entrance from the west service street. The upper part of the ramp is
+// open to the sky, then it passes beneath the west grounds and into the P1 aisle.
+export const parkingDrive={start:-52,cover:20,foot:48,end:99,north:270,south:290};
+const drive=parkingDrive;
+export const parkingDriveCut=rectOutline([drive.start,drive.north,drive.cover,drive.south]);
+export const parkingDriveFloor=(x,rise)=>-rise*Math.max(0,Math.min(1,(x-drive.start)/(drive.foot-drive.start)));
+export function onParkingDrive(x,z){
+ return x>=drive.start&&x<drive.end&&z>=drive.north&&z<=drive.south;
+}
 export const lowerWalls=[
- ...lowerOutline.map((a,i)=>[a,lowerOutline[(i+1)%4]]),
+ ...lowerOutline.slice(0,3).map((a,i)=>[a,lowerOutline[i+1]]),
+ [[99,315],[99,drive.south]],[[99,drive.north],[99,193]],
  [[132,193],[132,226]],[[132,240],[132,257]],[[99,257],[132,257]],
  [[99,262],[147,262]],[[161,262],[181,262]]
 ];
@@ -36,6 +46,17 @@ export const lowerPlaces=[
 // move. Entry is possible only at a comb plate, never over the side of the well.
 export function lowerPlazaHeight(x,z,previous,rise){
  if(previous>.34)return undefined;
+ if(x>=drive.start&&x<drive.end){
+  const deck=x>=drive.cover && previous>=-.34;
+  if(!deck){
+   // Solid retaining walls bound the slopes on both sides.
+   if(Math.abs(z-drive.north)<.7 || Math.abs(z-drive.south)<.7)return null;
+   if(onParkingDrive(x,z)){
+    const h=parkingDriveFloor(x,rise);
+    return Math.abs(h-previous)<.34?h:null;
+   }
+  }
+ }
  const t=((x-head[0])*ux+(z-head[1])*uz)/length;
  const side=Math.abs((z-head[1])*ux-(x-head[0])*uz)*gridMetres;
  // At concourse height the covered half is ordinary, continuous walking floor.

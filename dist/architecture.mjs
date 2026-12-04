@@ -768,7 +768,10 @@ export function buildMall(scene) {
  arcadeCabinets.forEach(cabinet);
  for(const z of [208,221,232]){panel([245,z],[256,z],arcadeBase+4.20,.075,.12,teal);}
  buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,trim,brass});
- buildExterior({material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles});
+ const freewayGroup=new T.Group(),openRoad=new T.Group(),closedRoad=new T.Group();
+ freewayGroup.name='West freeway';freewayGroup.add(openRoad,closedRoad);scene.add(freewayGroup);
+ const roadBatches=new Map(),openBatches=new Map(),closedBatches=new Map();
+ buildExterior({freewayScenery:draw=>variant(roadBatches,draw),original:draw=>variant(openBatches,draw),renovated:draw=>variant(closedBatches,draw),material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles});
  buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,railBetween,quad,cream,black,glow,trim});
  atlasTex.needsUpdate=true;
  const earlyGroup=new T.Group(),photoGroup=new T.Group();scene.add(earlyGroup,photoGroup);
@@ -783,7 +786,9 @@ export function buildMall(scene) {
   }
  }
  emit(shared,scene);emit(original,earlyGroup);emit(renovated,photoGroup);
+ emit(roadBatches,freewayGroup);emit(openBatches,openRoad);emit(closedBatches,closedRoad);
  function setFinish(photo){
+  openRoad.visible=!photo;closedRoad.visible=photo;
   earlyGroup.visible=!photo;photoGroup.visible=photo;
   tiles.map=photo?stoneMap:brickMap;tiles.color.set(photo?0xffffff:0xd3cac3);tiles.roughness=photo ? .23 : .75;tiles.envMapIntensity=photo ? .52 : 0;
   carpet.color.set(photo?0xb5b4b4:0x974528);paving.color.set(photo?0xe1e0db:0xc7bda9);
@@ -797,6 +802,7 @@ export function buildMall(scene) {
  setFinish(true);
  [boxG,cylG,roundG,...temps].forEach(g=>g.dispose());
  return {
+  setFreewayVisible(visible){freewayGroup.visible=visible},
   setFinish,setCinemaProgram,showProjection,redrawStorefrontSigns:storefrontSigns.redraw,
   refreshScreens(frame){screenTextures.forEach((tex,i)=>tex.offset.x=((frame+i)%4)/4)},
   moveCabin(height){car.position.y=height;indicateFloor(height)}

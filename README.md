@@ -7,6 +7,8 @@ A first-person Three.js reconstruction of the original three-level mall. The flo
 
 For a close-up, visit `#ritz-camera` on Level 1 to see the 35 mm cameras, film and original window prints. At `#glass-lift`, the amber numerals inside the car and above each landing follow the elevator. From `#court-overlook`, the skylight trusses frame a view across the planted central court. The shop merchandise and fittings are period interpretations.
 
+The west parking drive links Ventura Boulevard to the underground lot, the rear parking garage and Camarillo Street. Open `?finish=1981#camarillo-tunnel` to explore the east-west passage beneath I-405, or `#freeway-ramps` for the approach from Ventura. The 1990s finish seals the passage. The open and closed configurations follow Jared’s recollection. Road widths, ramp curves and tunnel furnishings are interpretive.
+
 Serve the app from the repository root:
 
 ```sh

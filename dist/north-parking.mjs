@@ -10,7 +10,7 @@ const mayWalls = [
  [[mw,ms],[0,ms]]
 ]; // The mall perimeter supplies the remaining south wall.
 const garageWalls = [
- [[west,north],[east,north]],[[west,north],[west,south]],
+ [[west,north],[east,north]],[[west,north],[west,-128]],[[west,-106],[west,south]],
  [[east,north],[east,-127]],[[east,-110],[east,south]]
 ];
 const garageCols = [-44,4,52,99,137,185,233].flatMap(x=>[-144,-85].map(z=>[x,z]));

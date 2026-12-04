@@ -1,3 +1,4 @@
+import {freewayDeck,freewayRamps,rampSection,camarillo,camarilloExit} from '../dist/freeway-plan.mjs';
 import {pacificAuditorium} from '../dist/plan.mjs';
 import {lowerEscalatorPoint,lowerOpening,plazaCover,plazaHalfWidth} from '../dist/lower-plaza-plan.mjs';
 import assert from 'node:assert/strict';
@@ -78,13 +79,13 @@ assert.equal(new Set(arcadeCabinets.map(c=>c.game.title)).size,17);
 assert(inside(252,220,arcade.poly));assert(reach(places.find(p=>p.id==='arcade').p,[252,220],2));assert.equal(heightAt(169,218,RISE),null);
 
 // Simulate a continuous walk in both directions, including curb and stair height changes.
-function walkPath(points,startY,liftY=0){
+function walkPath(points,startY,liftY=0,openTunnel=false){
  let h=startY;
  for(let k=1;k<points.length;k++){
   const a=points[k-1],b=points[k],samples=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.2);
   for(let i=1;i<=samples;i++){
    const x=a[0]+(b[0]-a[0])*i/samples,z=a[1]+(b[1]-a[1])*i/samples;
-   const next=heightAt(x,z,h,liftY);
+   const next=heightAt(x,z,h,liftY,openTunnel);
    assert.notEqual(next,null,'Blocked route at '+x.toFixed(1)+', '+z.toFixed(1)+' from height '+h.toFixed(2));
    assert(Math.abs(next-h)<.20);h=next;
   }
@@ -263,3 +264,28 @@ for(const x of [screenRoom.left+.57,screenRoom.right-.57]){
  assert.equal(walkPath(aisle,2*RISE),2*RISE);
 }
 console.log('Verified both directions through the Pacific Four foyer, both side aisles, all seats and the projection-screen approach.');
+
+const westDrive=[[-65,523],[-65,-169],[-100,-169]];
+const garageEntry=[[-65,-117],[116,-117],[116,65]];
+const undergroundDrive=[[-65,280],[-52,280],[48,280],[101,280],[151,280],[151,268]];
+for(const openTunnel of [true,false]){
+ for(const [route,end] of [[westDrive,0],[garageEntry,0],[undergroundDrive,-RISE]]){
+  assert.equal(walkPath(route,0,0,openTunnel),end);
+  assert.equal(walkPath([...route].reverse(),end,0,openTunnel),0);
+ }
+ for(const ramp of freewayRamps){
+  const curve=Array.from({length:65},(_,i)=>{const {x,z}=rampSection(ramp,i/64);return [x,z]});
+  assert.equal(walkPath(curve,0,0,openTunnel),freewayDeck.height);
+  assert.equal(walkPath(curve.reverse(),freewayDeck.height,0,openTunnel),0);
+ }
+}
+const tunnelPath=[[-65,camarillo.center],[-258,camarillo.center]];
+assert.equal(walkPath(tunnelPath,0,0,true),0);
+assert.equal(walkPath([...tunnelPath].reverse(),0,0,true),0);
+for(const x of [freewayDeck.west,freewayDeck.east,-165]){
+ assert.equal(heightAt(x,camarillo.center,0,0,false),null);
+ assert.equal(heightAt(x,camarillo.center,freewayDeck.height,0,false),freewayDeck.height);
+ assert.equal(heightAt(...camarilloExit(x,camarillo.center,0),0,0,false),0);
+ assert.equal(camarilloExit(x,camarillo.center,freewayDeck.height),null);
+}
+console.log('Verified the west drive, both garages, both freeway ramps, and the open and sealed Camarillo crossings.');

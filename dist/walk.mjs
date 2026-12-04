@@ -1,4 +1,5 @@
-import {lowerBounds,lowerOutline,lowerOpening,lowerRestaurant,lowerParking,lowerWalls,lowerCars,boothBlocks,tableCenters} from './lower-plaza-plan.mjs';
+import {camarilloExit,freewayDeck,camarillo,freewayRamps,rampSection} from './freeway-plan.mjs';
+import {onParkingDrive,parkingDrive,lowerBounds,lowerOutline,lowerOpening,lowerRestaurant,lowerParking,lowerWalls,lowerCars,boothBlocks,tableCenters} from './lower-plaza-plan.mjs';
 import {createMallLighting} from './mall-lighting.mjs';
 import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
@@ -33,6 +34,12 @@ function updateBookmark(){
 }
 function changeFinish(finish,bookmark=false){
  const photo=finish==='photo';
+ if(photo&&finishChoice.value==='brick'){
+  const exit=camarilloExit(...grid([x,z]),y);
+  if(exit){
+   [x,z]=world(exit);y=0;eyeY=0;wheel.clear();yaw=exit[0]<freewayDeck.west?Math.PI/2:-Math.PI/2;pitch=.04;viewId='camarillo-tunnel';
+  }
+ }
  finishChoice.value=finish;
  for(const button of eraButtons)button.setAttribute('aria-pressed',String(button.dataset.finish===finish));
  if(model){model.setFinish(photo);renderer.shadowMap.needsUpdate=true}
@@ -64,7 +71,10 @@ function isOutside(gx,gz){
  return !inside(gx,gz,outer[f]);
 }
 function streetLocation(gx,gz){
- if(gz<=-78&&gx<240)return 'North parking';
+ if(gx<=-77 && y>.4)return 'Interstate 405';
+ if(Math.abs(gz+169)<14&&gx<463)return gx>=-212&&gx<=-118?'Camarillo tunnel':'Camarillo Street';
+ if(Math.abs(gx+65)<13&&gz>=-156&&gz<529)return 'West parking drive';
+ if(gz<=-78&&gx>=-49&&gx<240)return 'North parking';
  if(gz< -46&&gx<235)return 'May Co. forecourt';
  if(inRect(gx,gz,plazaStairs))return 'Promenade steps';
  if(inRect(gx,gz,plazaBounds)||inRect(gx,gz,plazaLink))return 'Raised promenade';
@@ -117,6 +127,7 @@ function updateLabels(){
  const site=nearestPlace(outside?-2:f,gx,gz);
  let name=['Ground concourse','Second-floor concourse','Third-floor concourse'][f];
  if(outside)name=site&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<12?site.name:streetLocation(gx,gz);
+ else if(y<-.05&&onParkingDrive(gx,gz))name='Lower parking entrance ramp';
  else if(y<-.05)name=y> -RISE+.2?'Lower Plaza escalator':inRect(gx,gz,lowerRestaurant)?'P. Eye McFly’s restaurant':inRect(gx,gz,lowerParking)?'Lower Plaza parking':'Lower Plaza';
  else if(f===0&&gz>=376)name=site?.id==='robinsons-counters'&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<22?site.name:'Robinson’s';
  else if(f===0&&gz<56)name='May Co.';
@@ -142,11 +153,12 @@ function updateLabels(){
  $('needle').style.transform='rotate('+(-yaw)+'rad)';
 }
 function mapFrame(f){
- if(f===-2)return {x:52,y:101,s:.335};
+ if(f===-2)return {x:96,y:136,s:.288};
  if(f===-1){const s=3;return {x:(340-s*(lowerBounds[0]+lowerBounds[2]))/2,y:(435-s*(lowerBounds[1]+lowerBounds[3]))/2,s}}
  return f===0?{x:48,y:45,s:.77}:{x:14,y:-18,s:1};
 }
 function drawLowerMap(g,draw){
+ draw(rectOutline([parkingDrive.start,parkingDrive.north,parkingDrive.end,parkingDrive.south]),'#c9cdc3');
  draw(lowerOutline,'#eee3ca','#746d59');
  draw(rectOutline(lowerRestaurant),'#e5c6a8');draw(rectOutline(lowerParking),'#c9cdc3');
  draw(lowerOpening,'#d5bea0','#91826c');
@@ -165,11 +177,22 @@ function renderMap(){
   draw(rectOutline(districtBounds),'#efe9d8','#828f7c');
   const [w,n,e,s]=districtBounds,[vn,vs]=boulevard.ventura,[sw,se]=boulevard.sepulveda;
   draw(rectOutline([w,vn,e,vs]),'#abb8af');draw(rectOutline([sw,n,se,s]),'#abb8af');
+  draw(rectOutline([-77,-169,-53,vn]),'#a3aca0');
+  draw(rectOutline([-300,-180,sw,-158]),'#b3bcb1');
+  for(const ramp of freewayRamps){
+   const slices=Array.from({length:13},(_,i)=>rampSection(ramp,i/12));
+   draw([...slices.map(p=>[p.x-p.halfWidth,p.z]),...slices.reverse().map(p=>[p.x+p.halfWidth,p.z])],'#89988c');
+  }
+  draw(rectOutline([freewayDeck.west,n,freewayDeck.east,s]),'#89988c','#718276');
+  draw(rectOutline([freewayDeck.west,camarillo.north,freewayDeck.east,camarillo.south]),finishChoice.value==='brick'?'#ddd8c1':'#718276');
+  draw(rectOutline([parkingDrive.start,parkingDrive.north,parkingDrive.end,parkingDrive.south]),'#c4b79a');draw(rectOutline([-55,-126,-49,-108]),'#b3bcb1');
   draw(outer[0],'#b2bea8','#607261');draw(rectOutline(anchorBounds),'#b2bea8','#607261');
   for(const b of districtBuildings)draw(b.outline||rectOutline(b.bounds),'#c4c8b7','#86917e');
   draw(rectOutline(plazaBounds),'#d9bba0','#8c7156');draw(rectOutline(plazaStairs),'#d9bba0');
   g.textAlign='center';g.font='bold 25px Arial';g.fillStyle='#314a40';
   g.fillText('GALLERIA',149,290);g.fillText('VENTURA BLVD',170,580);
+  g.font='bold 21px Arial';g.fillText('CAMARILLO ST',180,-175);
+  g.save();g.translate(-164,145);g.rotate(-Math.PI/2);g.fillText('I-405',0,0);g.restore();
   g.save();g.translate(511,235);g.rotate(-Math.PI/2);g.fillText('SEPULVEDA BLVD',0,0);g.restore();
  }else if(f===-1){
   drawLowerMap(g,draw);
@@ -295,7 +318,7 @@ root.querySelectorAll('[data-move]').forEach(b=>{
  b.onlostpointercapture=()=>held.delete(b.dataset.move);
 });
 function step(dx,dz){
- const attempt=(xx,zz)=>{const [a,b]=grid([xx,zz]);if(y>=-.05&&liftMoving()&&inCabin(a,b))return false;const h=heightAt(a,b,y,liftY);if(h===null)return false;x=xx;z=zz;y=h;return true};
+ const attempt=(xx,zz)=>{const [a,b]=grid([xx,zz]);if(y>=-.05&&liftMoving()&&inCabin(a,b))return false;const h=heightAt(a,b,y,liftY,finishChoice.value==='brick');if(h===null)return false;x=xx;z=zz;y=h;return true};
  if(!attempt(x+dx,z+dz)){attempt(x+dx,z);attempt(x,z+dz)}
 }
 function initialise(){
@@ -357,6 +380,8 @@ function tick(time){
  else eyeY=y;
  if(dirty){
   const area=isOutside(gx,gz)?'outdoor':y<-.5?'lower':'interior';
+  // The enclosed shopping floors have no sightline to the freeway.
+  model.setFreewayVisible(area==='outdoor'||gx<0||gz<57||gz>425);
   applyLighting(timeChoice.value,area,finishChoice.value==='photo');
   camera.position.set(x,eyeY+1.64,z);camera.rotation.set(pitch,-yaw,0,'YXZ');renderer.render(scene,camera);
   updateLabels();dirty=false;if(first){$('loading').hidden=true;first=false}
