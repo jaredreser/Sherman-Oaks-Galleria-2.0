@@ -22,12 +22,12 @@
   <div id="bike-controls" hidden><span id="bike-status"></span><button type="button" id="bike-action" aria-keyshortcuts="E">Ride red bike · E</button><button type="button" id="bike-park" hidden>Leave bike</button></div>
   <div id="car-controls" hidden><span id="car-status"></span><button type="button" id="car-action" aria-keyshortcuts="E">Drive coupe · E</button></div>
   <div class="compass" aria-hidden="true"><span id="needle">▲</span><b>N</b></div>
-  <div class="location"><div class="level-line"><b></b><span id="level">LEVEL 1</span></div><h2 id="location-name">Central atrium</h2><button id="browse-stock" hidden>Browse shelves</button><button id="visit-action" hidden></button><span id="bot-message" role="status" hidden>“Have a nice day!”</span><button type="button" id="roof-next" hidden></button><button id="booth-seat" aria-keyshortcuts="E" hidden>Sit at window · E</button><button id="pop-fries" aria-keyshortcuts="F" hidden>Pop the fries · F</button></div>
+  <div class="location"><div class="level-line"><b></b><span id="level">LEVEL 1</span></div><h2 id="location-name">Central atrium</h2><button id="browse-stock" hidden>Browse shelves</button><button id="visit-action" hidden></button><span id="bot-message" role="status" hidden>“Have a nice day!”</span><button type="button" id="movie-next" hidden>Next movie prop</button><button type="button" id="roof-next" hidden></button><button id="booth-seat" aria-keyshortcuts="E" hidden>Sit at window · E</button><button id="pop-fries" aria-keyshortcuts="F" hidden>Pop the fries · F</button></div>
   <div class="touchpad" aria-label="Movement controls"><button data-move="forward" aria-label="Move forward">▲</button><button data-move="left" aria-label="Step left">◀</button><button data-move="back" aria-label="Move back">▼</button><button data-move="right" aria-label="Step right">▶</button><button data-move="brake" aria-label="Brake" hidden>Brake</button></div>
  </section>
  <footer><div class="walk-status"><i></i><span id="walk-pace" aria-live="polite">Walkthrough</span></div><div class="hint"><span id="drive-hint" hidden></span><span class="desktop-hint"><kbd>W</kbd><span class="keyrow"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> <span>Move</span><b>·</b> Drag to look<b>·</b> Wheel to stride</span><span class="mobile-hint">Use the pad to walk · Drag to look</span></div><div class="foot-actions"><button class="footbutton" id="sound-switch" aria-pressed="false" title="Mall footsteps and Time-Out arcade sounds">Sound off</button><button class="footbutton" id="film-view" aria-keyshortcuts="H" title="Hide controls for recording. Press H, Esc, or tap to restore.">Hide controls</button><button class="footbutton" id="reset">Reset view</button></div></footer>
  <dialog id="panel"><div class="panel-head"><div><p class="eyebrow" id="panel-kicker"></p><h2 id="panel-title">Floor directory</h2></div><button class="round" id="close" aria-label="Close panel">×</button></div>
-  <section id="directory-content"><div class="level-tabs" aria-label="Choose directory level"><button data-floor="0">Level 1</button><button data-floor="1">Level 2</button><button data-floor="2">Level 3</button><button data-floor="-1">Lower Plaza</button><button data-floor="-2">Outside</button><button data-floor="-3">Roof</button></div><div class="map-layout"><canvas id="map" width="340" height="435" aria-label="Floor plan with viewpoint markers"></canvas><div class="place-list"><h3>Visit a location</h3><div id="places"></div></div></div></section>
+  <section id="directory-content"><div class="level-tabs" aria-label="Choose directory level"><button data-floor="0">Level 1</button><button data-floor="1">Level 2</button><button data-floor="2">Level 3</button><button data-floor="-1">Lower Plaza</button><button data-floor="-2">Outside</button><button data-floor="-3">Roof</button><button data-floor="-4">Movie props</button></div><div id="movie-directory" hidden></div><div class="map-layout" id="mall-map-layout"><canvas id="map" width="340" height="435" aria-label="Floor plan with viewpoint markers"></canvas><div class="place-list"><h3>Visit a location</h3><div id="places"></div></div></div></section>
   <section id="stock-content" hidden>
    <div class="stock-view"><div class="stock-art"><canvas id="stock-art" width="480" height="560" role="img"></canvas></div>
     <div class="stock-info"><label for="stock-select">On the shelves</label><select id="stock-select"></select><h3 id="stock-name"></h3><p id="stock-detail"></p>
@@ -76,6 +76,23 @@
    <i id="photo-north-stairs-files" data-model="./photo-views/north-stairs-model.webp" data-archive="./photo-views/north-stairs.webp"></i>
    <i id="photo-elevator-court-files" data-model="./photo-views/elevator-court-model.webp" data-archive="./photo-views/elevator-court.webp"></i>
    <img id="projected-title" alt="" src="./photo-views/galleria-title.webp">
+   <i id="commando-phone-files" data-paired="true" data-model="./photo-views/commando-phone.webp"></i>
+   <i id="tunnel-prop-case-files" data-paired="true" data-model="./photo-views/tunnel-prop-case.webp"></i>
+   <i id="damones-tickets-files" data-paired="true" data-model="./photo-views/damones-tickets.webp"></i>
+   <i id="perrys-shift-files" data-paired="true" data-model="./photo-views/perrys-shift.webp"></i>
+   <i id="spicolis-vans-files" data-paired="true" data-model="./photo-views/spicolis-vans.webp"></i>
+   <i id="valley-shopping-files" data-paired="true" data-model="./photo-views/valley-shopping.webp"></i>
+   <i id="plimsouls-single-files" data-paired="true" data-model="./photo-views/plimsouls-single.webp"></i>
+   <i id="julies-prom-dress-files" data-paired="true" data-model="./photo-views/julies-prom-dress.webp"></i>
+   <i id="phantom-window-files" data-paired="true" data-model="./photo-views/phantom-window.webp"></i>
+   <i id="phantom-grille-files" data-paired="true" data-model="./photo-views/phantom-grille.webp"></i>
+   <i id="innerspace-pod-files" data-paired="true" data-model="./photo-views/innerspace-pod.webp"></i>
+   <i id="protective-ice-files" data-paired="true" data-model="./photo-views/protective-ice.webp"></i>
+   <i id="time-machine-files" data-paired="true" data-model="./photo-views/time-machine.webp"></i>
+   <i id="liquid-metal-files" data-paired="true" data-model="./photo-views/liquid-metal.webp"></i>
+   <i id="missing-reflection-files" data-paired="true" data-model="./photo-views/missing-reflection.webp"></i>
+   <i id="tempest-lobby-files" data-paired="true" data-model="./photo-views/tempest-lobby.webp"></i>
+   <i id="public-phones-files" data-paired="true" data-model="./photo-views/public-phones.webp"></i>
    <i id="chopping-mall-bot-files" data-times="era" data-model="./photo-views/chopping-mall-bot.webp"></i>
    <i id="roof-skylight-files" data-times="era" data-model="./photo-views/roof-skylight.webp"></i>
    <i id="roof-service-landing-files" data-model="./photo-views/roof-service-landing.webp"></i>

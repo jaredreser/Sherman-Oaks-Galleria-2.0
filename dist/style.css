@@ -210,3 +210,12 @@ html,body{margin:0;height:100%}
 
 #galleria-window #tape-art{display:block;width:100%;height:auto}
 #galleria-window #tape-inscription{font:16px/1.5 Georgia,serif;margin:12px 0;color:var(--ink)}
+
+#galleria-window #movie-next{pointer-events:auto;display:table;margin-top:6px;padding:7px 13px;color:#fff7e8;background:#1c3932e8;border:1px solid #efe7d599;border-radius:3px;font:600 13px Arial}
+#galleria-window #movie-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px 24px;padding:15px 0 6px}
+#galleria-window #movie-directory h3{font:italic 20px Georgia,serif;margin:0 0 5px}
+#galleria-window #movie-directory button{display:block;width:100%;padding:8px 2px;border:0;border-bottom:1px solid #c8caba;background:transparent;text-align:left;font-size:14px;color:var(--ink)}
+#galleria-window #movie-directory button:hover,#galleria-window #movie-directory button:focus-visible{background:#e7e5d6}
+#galleria-window #movie-directory small{display:block;margin-top:2px;color:#526259;font-size:12px}
+
+#galleria-window #movie-directory h3 small{font:12px Arial;color:#596257}

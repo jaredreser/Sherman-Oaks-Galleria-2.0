@@ -1,3 +1,4 @@
+import {deloreanHome} from './delorean.mjs';
 import {motorInnBounds,motorInnWing,motorInnFixture} from './motor-inn.mjs';
 import {SCALE,RISE,heightAt} from './plan.mjs';
 import {boulevard,districtBounds,inRect,streetCars} from './district-plan.mjs';
@@ -31,7 +32,8 @@ export const fleetHomes=[
  ...lowerCars.map(({p,color,yaw=0},i)=>{
   const profile=i%3===0?'wagon':'sedan';
   return {p,y:-RISE,yaw,profile,paint:undergroundPaint[color],roof:0xe1d8c1,name:color[0].toUpperCase()+color.slice(1)+' '+profile};
- })
+ }),
+ deloreanHome
 ];
 export function createDriveState(home=playerCarSpawn){
  return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,

@@ -1,3 +1,4 @@
+import {movieStops,publicPhones,filmObstacle} from '../dist/movie-locations.mjs';
 import {nearProtector,protectorCenter,protectorStop,protectorWall} from '../dist/protector-display.mjs';
 import {freewayDeck,freewayRamps,rampSection,camarillo,camarilloExit,westLine} from '../dist/freeway-plan.mjs';
 import {arcadePortal,canyonCabinet,pacificAuditorium} from '../dist/plan.mjs';
@@ -28,13 +29,13 @@ for(const f of [1,2]){
  assert.equal(walkPath([stairPoint(1,-17),stairPoint(-3,0),stairPoint(1,18)],f*RISE),f*RISE);
  assert.equal(heightAt(...northPier,f*RISE),null);
 }
-function reach(a,b,f){
+function reach(a,b,f,finish='photo'){
  const s=2,zMin=f===0?-56:0,rows=f===0?285:220,cols=156,q=[],seen=new Uint8Array(cols*rows),id=(x,z)=>Math.round((z-zMin)/s)*cols+Math.round(x/s);
  q.push(id(...a));seen[q[0]]=1;
  for(let k=0;k<q.length;k++){const at=q[k],x=at%cols*s,z=zMin+Math.floor(at/cols)*s;if(Math.hypot(x-b[0],z-b[1])<3)return true;
  for(const [xx,zz] of [[x+s,z],[x-s,z],[x,z+s],[x,z-s]]){
   if(xx<0||xx>=cols*s||zz<zMin||zz>=zMin+rows*s)continue;const i=id(xx,zz);if(seen[i])continue;seen[i]=1;
-  const next=heightAt(xx,zz,f*RISE);if(next!==null&&Math.abs(next-f*RISE)<.08)q.push(i);
+  const next=heightAt(xx,zz,f*RISE);if(next!==null&&Math.abs(next-f*RISE)<.08&&!filmObstacle(xx,zz,next,finish))q.push(i);
  }}return false;
 }
 for(const floor of [1,2]){
@@ -51,6 +52,15 @@ for(const p of places){
  assert.equal(heightAt(...p.p,arrival),arrival,p.id+' has no floor at its arrival height');
  if(!p.outdoor)assert(reach(p.level<0?places.find(stop=>stop.id==='lower-plaza').p:floorStarts[p.level],p.p,p.level),p.id+' unreachable');
 }
+for(const p of [...movieStops,publicPhones]){
+ const arrival=p.height??p.level*RISE;
+ for(const finish of p.finish?[p.finish]:['brick','photo']){
+  assert.equal(heightAt(...p.p,arrival,0,finish==='brick'),arrival,p.id+' must land on a floor');
+  assert(!filmObstacle(...p.p,arrival,finish),p.id+' arrival intersects a film prop');
+  if(!p.outdoor)assert(reach(floorStarts[p.level],p.p,p.level,finish),p.id+' must be reachable on foot');
+ }
+}
+console.log('Verified film-prop visits, payphone clearances and routes through the shops and Pacific Four.');
 for(const [level,suite,name] of [
  [0,144,'Comic City'],[0,114,'Foot Locker'],[0,106,'KB Toys'],[0,133,"Miller's Outpost"],
  [1,279,'Metropolis Clothing'],[1,238,'Software Etc.'],[2,350,'Pacific Four Theaters'],

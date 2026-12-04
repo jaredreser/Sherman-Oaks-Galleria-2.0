@@ -1,3 +1,9 @@
+import {buildFilmShopping} from './film-shopping.mjs';
+import {buildFilmReflections} from './film-reflections.mjs';
+import {buildFilmPhones} from './film-phones.mjs';
+import {buildFilmCurios} from './film-curios.mjs';
+import {buildFilmTempest} from './film-tempest.mjs';
+import {createFilmKit} from './film-kit.mjs';
 import {buildRoofWalk,ribStations,roofAt,roofPlan} from './roof-walk.mjs';
 import {buildSecurityShowroom} from './security-showroom.mjs';
 import {buildHistoryWall} from './history-wall.mjs';
@@ -814,10 +820,15 @@ export function buildMall(scene) {
  function emit(source,parent){
   for(const [m,b] of source){
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
+   if(b.colors)g.setAttribute('color',new T.Float32BufferAttribute(b.colors,3));
    g.computeBoundingSphere();const mesh=new T.Mesh(g,m);mesh.castShadow=!m.transparent&&m!==signMat;mesh.receiveShadow=!m.transparent;
    parent.add(mesh);
   }
  }
+ const filmKit=createFilmKit({add,at,variant,material,reflections});
+ filmKit.build(buildFilmPhones,46);
+ for(const build of [buildFilmShopping,buildFilmCurios,buildFilmReflections,buildFilmTempest])filmKit.build(build,28);
+ filmKit.finishBuild(emit,{shared:scene,brick:earlyGroup,photo:photoGroup});
  emit(shared,scene);emit(original,earlyGroup);emit(renovated,photoGroup);
  emit(roadBatches,freewayGroup);emit(openBatches,openRoad);emit(closedBatches,closedRoad);
  function setFinish(photo){

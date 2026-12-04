@@ -1,3 +1,4 @@
+import {createTimeMachine} from './delorean.mjs';
 import * as T from './vendor/three.module.min.js';
 import {world} from './plan.mjs';
 import {fleetHomes} from './driving.mjs';
@@ -158,7 +159,9 @@ export function createMotorcars(scene){
  const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.46,metalness:.16});
  const fleet=new T.Group();fleet.name='Galleria motorcars';scene.add(fleet);
  const forms=new Map(),variants=new Map();
+ const timeMachine=createTimeMachine();
  function car({profile,paint,roof,name}){
+  if(profile==='DeLorean'){fleet.add(timeMachine.root);return timeMachine.root}
   const key=profile+'/'+paint+'/'+roof;
   if(!variants.has(key)){
    if(!forms.has(profile))forms.set(profile,automobile(profile));
@@ -205,5 +208,5 @@ export function createMotorcars(scene){
   mesh.rotation.set(pitch,-yaw,0,'YXZ');shadow(slot,mesh,onGround);
  }
  for(const [i,home] of fleetHomes.entries())setPlayer(...home.p,home.y??0,home.yaw,0,i);
- return {setPlayer};
+ return {setPlayer,setFinish:timeMachine.setFinish,setDriver(slot){timeMachine.setOccupied(cars[slot]===timeMachine.root)}};
 }

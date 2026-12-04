@@ -9,6 +9,15 @@ For a close-up, visit `#ritz-camera` on Level 1 to see the 35 mm cameras, film a
 
 The west parking drive links Ventura Boulevard to the underground lot, the rear parking garage and Camarillo Street. Open `?finish=1980s#camarillo-tunnel` to explore the narrow east-west pedestrian passage beneath I-405, or `#freeway-ramps` for the approach from Ventura. The 1990s finish seals the passage. The open and closed configurations follow Jared’s recollection. Road widths, ramp curves and tunnel furnishings are interpretive.
 
+### Movie props and public phones
+
+Open **Directory → Movie props** to visit the props by film, or start at [Sully’s telephone booth](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#commando-phone). **Next movie prop** moves between close-up views. You can also find the objects on foot. Each view has a shareable bookmark and a photographic fallback. The intact payphones are beside Robinson’s Ventura entrance.
+
+- *Fast Times at Ridgemont High* and *Valley Girl* appear in the ticket window, Perry’s Pizza, Foot Locker, Metropolis, Sam Goody and Windsor Fashion.
+- Look for the paired mannequin and service grille at Robinson’s, the magnified *Innerspace* pod at Ritz Camera and the frosted *Mother* carton at Swenson’s. The *Chopping Mall* robot still greets visitors at Incredible Machine.
+- Select the 1980s for the *Commando* prop case inside the pedestrian tunnel. The *Buffy* mirror at Cherokee and the liquid-metal face on the skylight walk appear in the 1990s. Directory stops select the required era.
+- The drivable DeLorean is in the westernmost painted stall on the north garage roof. Its little dashboard sign changes from Twin Pines to Lone Pine with the finish. The DeLorean, liquid-metal T-1000 and *Night of the Comet* lobby cabinet are crossovers, as distinguished in [Jared’s filming-location notes](https://www.observedimpulse.com/2025/05/lets-digitally-recreate-original.html).
+
 ### Ride the red bike and revisit Jared’s favorite stops
 
 - `#bike-trip` starts the red bike west of the freeway and selects **1980s Original**. Press E or tap the bike button to ride. Walk the bike through the Camarillo passage, follow the west drive south, lock it at Robinson’s, and go inside for a cologne sample.
