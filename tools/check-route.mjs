@@ -192,3 +192,12 @@ assert.equal(wheel.rate,1.5);assert.equal(wheel.advance(.05),0);
 wheel.roll(-300,true);assert.equal(wheel.rate,3);
 wheel.roll(300,true);assert.equal(wheel.rate,.65);
 console.log('Verified the Orange Julius walking route, wheel strides, reversals and trackpad speed changes.');
+
+// Both crosswalks lead to the tower's folded Ventura frontage; its recessed
+// corners are open pavement, even inside the facade's bounding rectangle.
+const towerApproach=[[406,525],[441,524],[441,623],[551,623],[573,631],[595,631],[640,625],[658,616],[708,614]];
+assert.equal(walkPath(towerApproach,0),0);
+assert.equal(walkPath([...towerApproach].reverse(),0),0);
+for(const p of [[665,643],[705,702],[690,752]])assert.equal(heightAt(...p,0),null,'Walked into tower or garage');
+for(const p of [[584,626],[605,629],[647,621]])assert.equal(heightAt(...p,0),0,'Blocked on tower sidewalk');
+console.log('Verified both tower crossings, the walkable facade recesses and the parking footprint.');

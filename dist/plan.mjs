@@ -1,8 +1,8 @@
 import {cabinetGames} from './arcade-art.mjs';
-import {districtHeight,nearSegment,streetPlaces,inRect} from './district-plan.mjs';
+import {districtHeight,nearSegment,streetPlaces,inRect,pointInOutline,gridMetres} from './district-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
 // The retail directory is diagrammatic. Metres and elevations are estimates.
-export const SCALE = 0.31;
+export const SCALE = gridMetres;
 export const RISE = 5.15;
 export const world = ([x,z]) => [(x-150)*SCALE,(z-195)*SCALE];
 export const grid = ([x,z]) => [x/SCALE+150,z/SCALE+195];
@@ -181,14 +181,7 @@ export const arcadeCabinets=[
  const game=cabinetGames[i],width=[.87,1.12,1.37,1.59][(game.players||1)-1];
  return {...position,game,width};
 });
-export function inside(x,z,path) {
- let odd=false;
- for(let i=0,j=path.length-1;i<path.length;j=i++){
-  const [ax,az]=path[i],[bx,bz]=path[j];
-  if((az>z)!==(bz>z) && x<(bx-ax)*(z-az)/(bz-az)+ax) odd=!odd;
- }
- return odd;
-}
+export const inside=pointInOutline;
 // One frontage definition cuts the same doorway in display glass and collision.
 export function shopFace(b,i){
  let a=b.front[i],c=b.front[i+1];

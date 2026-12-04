@@ -57,6 +57,7 @@ function streetLocation(gx,gz){
  if(inRect(gx,gz,plazaStairs))return 'Promenade steps';
  if(inRect(gx,gz,plazaBounds)||inRect(gx,gz,plazaLink))return 'Raised promenade';
  if(gx>425&&gx<580&&gz>498&&gz<650)return 'Ventura & Sepulveda';
+ if(gx>539&&gx<775&&gz>=609&&gz<=740)return 'Valley Executive Tower plaza';
  if(gz>502)return gz>609?'Across Ventura Boulevard':'Ventura Boulevard';
  if(gx>445)return 'Sepulveda Boulevard';
  return 'Galleria grounds';
@@ -103,7 +104,7 @@ function updateLabels(){
  const f=level(),[gx,gz]=grid([x,z]),outside=isOutside(gx,gz);
  const site=nearestPlace(outside?-1:f,gx,gz);
  let name=['Ground concourse','Second-floor concourse','Third-floor concourse'][f];
- if(outside)name=['corner-sign','robinsons-sign'].includes(site?.id)&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<12?site.name:streetLocation(gx,gz);
+ if(outside)name=['corner-sign','robinsons-sign','valley-executive-tower'].includes(site?.id)&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<12?site.name:streetLocation(gx,gz);
  else if(f===0&&gz>=376)name='Robinson’s';
  else if(inCabin(gx,gz))name='Glass elevator';
  else if(Math.abs(y-f*RISE)>.32)name=gx>173?'Escalators':'North stairs';
@@ -136,7 +137,7 @@ function renderMap(){
   const [w,n,e,s]=districtBounds,[vn,vs]=boulevard.ventura,[sw,se]=boulevard.sepulveda;
   draw(rectOutline([w,vn,e,vs]),'#abb8af');draw(rectOutline([sw,n,se,s]),'#abb8af');
   draw(outer[0],'#b2bea8','#607261');draw(rectOutline(anchorBounds),'#b2bea8','#607261');
-  for(const b of districtBuildings)draw(rectOutline(b.bounds),'#c4c8b7','#86917e');
+  for(const b of districtBuildings)draw(b.outline||rectOutline(b.bounds),'#c4c8b7','#86917e');
   draw(rectOutline(plazaBounds),'#d9bba0','#8c7156');draw(rectOutline(plazaStairs),'#d9bba0');
   g.textAlign='center';g.font='bold 25px Arial';g.fillStyle='#314a40';
   g.fillText('GALLERIA',149,290);g.fillText('VENTURA BLVD',170,580);
@@ -360,7 +361,8 @@ function openStillViews(){
    const img=new Image();extraViews.set(extra,img);img.onload=redrawStill;img.src=extra;
   }
   const separate=extraViews.get(extra);
-  const available=separate?.naturalWidth>0||(i>=0&&sheet.naturalWidth>0);
+  if(!extra&&i>=0&&!sheet.src)sheet.src=root.dataset.fallbackViews;
+  const available=extra?separate?.naturalWidth>0:i>=0&&sheet.naturalWidth>0;
   still.hidden=!available;notice.classList.toggle('still-notice',available);
   notice.textContent=available?'Still view · 3D walking requires WebGL':'3D walking requires WebGL. Open the directory to visit the shops.';
   if(!available)return;
@@ -375,7 +377,7 @@ function openStillViews(){
   const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
   still.getContext('2d').drawImage(sheet,i%3*sw,Math.floor(i/3)*sh,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);
  };
- sheet.onload=redrawStill;sheet.src=root.dataset.fallbackViews;
+ sheet.onload=redrawStill;
  new ResizeObserver(redrawStill).observe(canvas);redrawStill();
 }
 try{initialise();requestAnimationFrame(tick)}catch(error){console.error(error);openStillViews()}

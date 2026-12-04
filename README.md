@@ -31,7 +31,8 @@ Open the directory and select **Inside Comic City**, **Inside Software Etc.**, *
 | Software Etc. | Fourteen games and four consoles with controllers. PlayStation and Saturn cases include Final Fantasy VII, Tekken 3, Daytona USA, and NiGHTS into Dreams…. NES and Genesis shelves include Metroid and Streets of Rage 2. |
 | Foot Locker | Six modeled shoes, from the adidas Forum High and Air Jordan 1 to the Reebok Pump Omni Zone II and Nike Air Max 95 |
 | KB Toys | Optimus Prime, Leonardo, He-Man, Cotton Candy, Teddy Ruxpin, and Rubik’s Cube, with modeled samples and illustrated packaging |
-| Sam Goody, Radio Shack, Miller’s Outpost, Metropolis Clothing | Vinyl sleeves, TRS-80 computers, western denim, and colorblock sportswear |
+| Sam Goody Records | Five illustrated LP sleeves: Prince and the Revolution’s *Purple Rain*, Daryl Hall & John Oates’ *H2O*, Luther Vandross’ *Never Too Much*, Huey Lewis and the News’ *Sports*, and René & Angela’s *Street Called Desire* |
+| Radio Shack, Miller’s Outpost, Metropolis Clothing | TRS-80 computers, western denim, and colorblock sportswear |
 
 These shops combine memories from different years. The items are representative selections and use original illustrations. The fixtures, displays, and stock arrangements are interpretations. Product references include [The Henry Ford’s boxed Saturn copy of Daytona USA](https://www.thehenryford.org/collections/explore/artifact/492302), [Nike’s Air Jordan 1 history](https://www.nike.com/jordan/air-jordan-1), [The Strong's Transformers history](https://www.museumofplay.org/toys/transformers/), and [Image Comics’ original Spawn issue](https://imagecomics.com/comics/releases/spawn-1).
 
@@ -40,6 +41,8 @@ These shops combine memories from different years. The items are representative 
 From the atrium, follow the ground-floor concourse south to Robinson’s. Walk under its sign and through the department store to the glass doors on Ventura Boulevard. Turn left along the sidewalk to reach the signalized intersection at Sepulveda. You can cross either boulevard on foot. From the mall side of Ventura, climb the exterior steps beside the corner office, follow the raised plaza north, then turn left at the opening into the second-floor concourse. The same route works in reverse.
 
 Across Ventura is the five-story Valley Center Freeway Building and its slatted parking garage. Union Bank Plaza stands across Sepulveda. The corner office, Galleria pylon and Imperial Bank tower are on the mall side. The outdoor map in the directory shows the sidewalks, building footprints, and viewpoints. Open `#corner-sign` to see the double-sided Sherman Oaks Galleria sign from the corner sidewalk.
+
+Choose **Outside → Valley Executive Tower** or open `#valley-executive-tower` to look southeast across the intersection from the mall sidewalk. The tower at 15260 Ventura was completed in 1984 and rises 91.8 metres over 21 stories. Both atrium finishes share this exterior. The faceted outline, ribbon windows and stone bands follow the mapped footprint and street photographs. The lower garage and lobby detailing are approximate. [Building data](https://www.skyscrapercenter.com/building/valley-executive-tower/39263) · [Street photograph](https://s3.us-east-2.amazonaws.com/media.myelisting.com/listings/9/228271/15260venturablvd03-26-21-XcQ-ATI.pdf) · [Los Angeles County building footprints](https://dpw.gis.lacounty.gov/dpw/rest/services/buildingfootprints/MapServer/0) · [Tower perimeter](https://www.openstreetmap.org/way/340025430), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 For a standalone HTML file that opens directly from disk, use Node.js:
 

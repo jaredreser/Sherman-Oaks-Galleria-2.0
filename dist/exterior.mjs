@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import {buildExecutiveTower} from './valley-executive.mjs';
 import {SCALE,RISE} from './plan.mjs';
 import {boulevard,anchorBounds,anchorWalls,plazaBounds,plazaLink,plazaStairs,districtBuildings,rectOutline,streetCars,streetTrees} from './district-plan.mjs';
 
@@ -151,6 +152,23 @@ export function buildExterior({material,box,panel,beam,cylinder,shape,sign,add,a
   }
  }
  for(const b of districtBuildings){
+  if(b.id==='valley-executive'){
+   buildExecutiveTower(b,{material,canvasMap,add,at,shape,panel,box,lettering,trim,dark});continue;
+  }
+  if(b.id==='executive-garage'){
+   // Open parking decks sit behind the shaft on its Dickens Street side.
+   const ring=b.outline,[w,n,e,s]=b.bounds;
+   slab([w+(e-w)*.35,n+18,e-10,s-10],b.floors*2.8-.25,b.floors*2.8-.25,sill);
+   for(let i=0;i<b.floors;i++){
+    const y=(i+1)*2.8;shape(ring,[],y,curb);
+    ring.forEach((p,k)=>{
+     const end=ring[(k+1)%ring.length];panel(p,end,y+.23,.72,.28,buff);
+     const columns=Math.ceil(Math.hypot(p[0]-end[0],p[1]-end[1])*SCALE/7);
+     for(let j=0;j<columns;j++)box([p[0]+(end[0]-p[0])*j/columns,p[1]+(end[1]-p[1])*j/columns],y-1.4,.42,2.8,.42,buff);
+    });
+   }
+   continue;
+  }
   if(b.id==='garage'||b.id==='north-garage'){parking(b,b.id==='garage');continue}
   if(b.id==='may'){slab(b.bounds,3*RISE,3*RISE,white);lettering([40,-49.5],[1,-49.5],9,1.7,'May Co.');continue}
   office(b);
@@ -247,7 +265,7 @@ export function buildExterior({material,box,panel,beam,cylinder,shape,sign,add,a
   const p=[x,z],a=[x+5,z+6],b=[x+7,z+8];beam(p,0,p,6.6,.09,metal);beam(p,6.6,a,7.18,.075,metal);beam(a,7.18,b,7.2,.07,metal);box(b,7.12,.58,.18,.32,sill);
  }
  // Background frontage and ridge profiles provide depth past the walkable block.
- for(const [x,z,w,d,h] of [[-200,674,80,85,6],[-325,667,120,85,8],[-508,665,152,96,6],[875,446,120,81,9],[1035,411,140,80,8],[874,677,100,72,6],[1043,674,162,80,11],[318,873,150,88,8],[596,914,130,77,6]]){
+ for(const [x,z,w,d,h] of [[-200,674,80,85,6],[-325,667,120,85,8],[-508,665,152,96,6],[875,446,120,81,9],[1035,411,140,80,8],[874,677,100,72,6],[1043,674,162,80,11],[318,873,150,88,8],[596,1040,130,77,6]]){
   const x0=x-w/2,x1=x+w/2,z0=z-d/2,z1=z+d/2;slab([x0,z0,x1,z1],h,h,clay);
   slab([x0-1,z0-1,x1+1,z1+1],h+.12,.35,white);
   panel([x0+3,z0-.5],[x1-3,z0-.5],1.83,2.11,.18,smoked);

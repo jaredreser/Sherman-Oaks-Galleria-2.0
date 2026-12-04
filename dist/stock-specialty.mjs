@@ -6,7 +6,7 @@ function specialtyArt(paint){
   const path=(color,points)=>{g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=color;g.fill()};
   const disc=(color,x,y,r)=>{g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fillStyle=color;g.fill()};
   const type=(word,x,y,px,color,face='bold')=>{g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.font=face+' '+px+'px sans-serif';g.fillText(word,x,y,111)};
-  paint({rect,path,disc,type});g.restore();
+  paint({g,rect,path,disc,type});g.restore();
  };
 }
 const specialtyLP=[.315,.315,.009];
@@ -19,18 +19,56 @@ const specialtyAlbums=[
   path('#774db3',[[27,85],[45,76],[55,80],[64,69],[76,68],[86,86],[76,89],[66,78],[57,92],[36,92]]);
   path('#dbc9df',[[74,73],[82,61],[85,62],[79,75]]);type('PRINCE',60,14,16,'#fff2da');type('Purple Rain',60,106,18,'#e3befb','italic bold');
  })},
- {name:'Rio',detail:'Duran Duran · LP · 1982',size:specialtyLP,art:specialtyArt(({rect,path,disc,type})=>{
-  rect('#aa216c',0,0,120,120);rect('#175e83',0,72,120,48);
-  path('#182349',[[4,96],[23,51],[44,35],[82,35],[98,53],[87,74],[112,103],[74,88],[58,109],[31,83]]);
-  path('#f6b6a0',[[35,59],[65,43],[83,49],[78,71],[65,87],[50,82],[40,72]]);path('#1b2245',[[58,62],[69,56],[75,58],[66,60]]);
-  path('#da395d',[[56,72],[70,69],[63,76]]);disc('#e7c65f',79,75,4);
-  type('DURAN DURAN',60,17,15,'#fff0c8');type('RIO',96,105,22,'#ffe475','italic bold');
+ {name:'H2O',detail:'Daryl Hall & John Oates · LP · 1982',size:specialtyLP,art:specialtyArt(({g,rect,disc,type})=>{
+  rect('#142e43',0,0,120,120);
+  const blue=g.createLinearGradient(0,25,0,120);blue.addColorStop(0,'#163d52');blue.addColorStop(1,'#42798b');rect(blue,0,34,120,86);
+  g.strokeStyle='#6fadb6';g.lineWidth=1.15;
+  for(let i=0;i<4;i++){g.beginPath();g.ellipse(60,96,15+i*17,2+i*2.5,0,0,2*Math.PI);g.stroke()}
+  g.fillStyle='#88c9d2';g.beginPath();g.moveTo(61,37);g.bezierCurveTo(54,52,38,65,38,77);g.bezierCurveTo(38,102,82,101,82,77);g.bezierCurveTo(82,65,69,53,61,37);g.fill();
+  g.fillStyle='#40849a';g.beginPath();g.moveTo(63,51);g.bezierCurveTo(82,76,78,88,66,90);g.bezierCurveTo(77,78,66,62,63,51);g.fill();
+  disc('#d9f2ec',47,73,3);type('H₂O',60,77,37,'#102b44','italic bold');
+  type('DARYL HALL',60,10,16,'#f8f1d8');type('& JOHN OATES',60,25,15,'#f8f1d8');rect('#ed5947',11,33,98,2);
  })},
- {name:'Violator',detail:'Depeche Mode · LP · 1990',size:specialtyLP,art:specialtyArt(({rect,path,disc,type})=>{
-  rect('#17191e',0,0,120,120);path('#3d8662',[[17,106],[59,69],[78,47],[80,49],[62,73],[18,110]]);
-  path('#498c66',[[49,80],[39,59],[47,62],[53,76]]);path('#548b70',[[60,70],[73,65],[84,66],[74,73]]);
-  for(const [x,y,r,c] of [[77,48,11,'#b41934'],[86,41,10,'#db3343'],[78,37,9,'#ec4a4c'],[69,42,7,'#c02739'],[78,43,5,'#8a1830']])disc(c,x,y,r);
-  type('DEPECHE MODE',60,13,11,'#e5dfd2');type('violator',91,102,14,'#df3b47','italic');
+ {name:'Never Too Much',detail:'Luther Vandross · LP · 1981',size:specialtyLP,art:specialtyArt(({g,rect,path,disc,type})=>{
+  rect('#432839',0,0,120,120);const light=g.createRadialGradient(58,57,6,58,57,55);
+  light.addColorStop(0,'#ddb47c');light.addColorStop(.79,'#975757');light.addColorStop(1,'#603341');rect(light,6,31,108,69);
+  // A profile at a studio microphone, cut in warm ink and paper tones.
+  path('#342334',[[19,102],[30,85],[48,76],[51,68],[45,62],[44,50],[48,43],[59,39],[68,43],[71,49],[71,54],[77,59],[73,62],[72,70],[66,74],[63,82],[77,88],[83,101]]);
+  g.fillStyle='#744a40';g.beginPath();g.moveTo(53,48);g.quadraticCurveTo(61,44,70,49);g.lineTo(70,55);g.lineTo(76,59);g.lineTo(71,61);g.lineTo(70,67);g.quadraticCurveTo(65,73,60,68);g.lineTo(56,57);g.fill();
+  disc('#5e3840',52,56,4);path('#bb8166',[[65,61],[69,60],[72,61],[68,62]]);
+  path('#edc593',[[49,78],[59,82],[64,77],[69,86],[59,93]]);path('#643b3f',[[43,79],[50,76],[57,99],[49,91]]);
+  g.save();g.translate(84,65);g.rotate(.53);rect('#422a38',-2,1,4,30);
+  rect('#d1b1a1',-2,0,4,13);g.fillStyle='#54414d';g.beginPath();g.ellipse(0,-1,4.2,5.4,0,0,Math.PI*2);g.fill();for(let i=-2;i<=2;i+=2)rect('#ceaba1',-3,i-1,6,.7);g.restore();
+  type('LUTHER',60,11,20,'#f7ddb0');type('VANDROSS',60,25,13,'#f7ddb0');rect('#d6a77e',21,35,78,.8);
+  rect('#442737',0,99,120,21);type('Never Too Much',60,109,14,'#f9d9a4','italic bold');
+ })},
+ {name:'Sports',detail:'Huey Lewis and the News · LP · 1983',size:specialtyLP,art:specialtyArt(({g,rect,path,disc,type})=>{
+  rect('#162624',0,0,120,120);rect('#384737',2,38,116,60);
+  for(let i=0;i<5;i++)rect(i%2?'#3c4334':'#4e4737',3+i*24,38,22,59);
+  rect('#694e34',0,66,120,4);rect('#cda465',0,67,120,1);
+  // The pool-room motif reads even where jackets are only a few pixels wide.
+  path('#221e22',[[-7,106],[27,63],[89,63],[128,96],[128,122],[-7,122]]);
+  path('#c08d51',[[-6,103],[28,64],[90,64],[124,95],[124,103],[0,117]]);
+  path('#39857a',[[0,101],[30,67],[89,67],[117,94]]);
+  path('#e2c38b',[[14,102],[86,73],[87,73],[16,104]]);
+  for(const [x,y,c] of [[63,78,'#e4b341'],[68,79,'#a45148'],[65,82,'#1c272a'],[30,92,'#faf1cf']]){disc(c,x,y,2.7);disc('#f8e8ce',x-1,y-.7,.55)}
+  rect('#ae966d',63,34,1.3,6);path('#1b5449',[[56,41],[70,41],[79,49],[47,49]]);
+  path('#eed58b',[[47,49],[79,49],[74,51],[51,51]]);
+  type('HUEY LEWIS',60,12,18,'#e9d4ab');type('AND THE NEWS',60,28,12,'#efe6d1');
+  rect('#a74238',0,102,120,18);type('SPORTS',60,111,20,'#fff0cf','italic bold');
+ })},
+ {name:'Street Called Desire',detail:'René & Angela · LP · 1985',size:specialtyLP,art:specialtyArt(({g,rect,path,disc,type})=>{
+  rect('#172941',0,0,120,120);
+  const dusk=g.createLinearGradient(0,18,0,86);dusk.addColorStop(0,'#24334c');dusk.addColorStop(1,'#9e596b');rect(dusk,0,24,120,70);
+  disc('#d8948b',85,49,16);
+  path('#243047',[[0,35],[15,38],[15,47],[31,51],[31,59],[45,63],[45,70],[56,72],[61,77],[0,96]]);
+  path('#34283a',[[120,37],[108,39],[108,47],[98,49],[96,58],[84,60],[84,68],[71,71],[66,77],[120,94]]);
+  const road=g.createLinearGradient(0,74,0,103);road.addColorStop(0,'#be8078');road.addColorStop(1,'#44364c');path(road,[[59,74],[67,74],[120,100],[0,100]]);
+  for(const [x,y] of [[6,48],[13,50],[20,55],[24,57],[104,54],[112,51],[90,64]])rect('#f0bc86',x,y,2,4);
+  path('#fcd8ae',[[62,78],[63,78],[62,83],[60,83]]);path('#f1b19d',[[59,89],[61,89],[59,98],[55,98]]);
+  rect('#e7ad90',17,58,1.6,30);path('#24544e',[[7,54],[31,58],[31,64],[7,60]]);path('#e9bd9f',[[9,56],[28,59],[28,60],[9,57]]);
+  type('RENÉ & ANGELA',60,13,14,'#ffdfc1');rect('#db9187',13,25,94,1.4);
+  rect('#263147',0,97,120,23);type('Street Called Desire',60,108,13,'#ffc8af','italic bold');
  })}
 ];
 function specialtyComputer(name,detail,kind,w,h,d){

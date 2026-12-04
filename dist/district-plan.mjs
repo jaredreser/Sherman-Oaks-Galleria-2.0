@@ -1,12 +1,28 @@
 // Shared plan-grid measurements for the street scene and pedestrian collision.
 // The block arrangement comes from the 1981 site plan. Distances are estimated.
+export const gridMetres=.31;
 export const boulevard = {ventura:[529,609], sepulveda:[463,539]};
 export const districtBounds = [-132,-165,805,795];
 export const anchorBounds = [55,425,301,501];
 export const plazaBounds = [305,176,340,462];
 export const plazaLink = [272,196,309,212];
 export const plazaStairs = [309,462,334,501];
+// Tower perimeter in metres east and south of the Ventura/Sepulveda centerlines.
+// LARIAC building 420790878546 and OpenStreetMap way 340025430 distinguish the
+// faceted high-rise from its much lower rear garage.
+const fromJunction=([east,south])=>[501+east/gridMetres,569+south/gridMetres];
+const executiveOutline=[[50.8,15.7],[80,15.7],[81.7,17.5],[81.6,38.7],[76,44.4],
+ [67.5,44.2],[61.8,49.8],[50.7,49.5],[25.7,49.7],[23.5,47.3],[23.4,25.8],
+ [29,20.3],[45.3,20.4]].map(fromJunction);
+const executiveGarage=[[25.7,49.7],[50.7,49.5],[61.8,49.8],[67.5,44.2],[76,44.4],
+ [76,125],[38.5,125],[38.5,98],[25.7,98]].map(fromJunction);
+function officeFootprint(id,label,outline,floors){
+ const xs=outline.map(p=>p[0]),zs=outline.map(p=>p[1]);
+ return {id,label,outline,floors,bounds:[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)]};
+}
 export const districtBuildings = [
+ officeFootprint('valley-executive','Valley Executive Tower',executiveOutline,21),
+ officeFootprint('executive-garage','Tower parking',executiveGarage,5),
  {id:'corner',label:'Corner offices',bounds:[341,320,447,495],floors:3},
  {id:'middle',bounds:[341,215,448,316],floors:4},
  {id:'north-office',bounds:[342,111,448,211],floors:5},
@@ -33,12 +49,21 @@ export const streetPlaces = [
  {id:'robinsons-sign',name:'Robinson’s on Ventura',level:0,p:[241,616],target:[263,502],pitch:.31,outdoor:true},
  {id:'corner-sign',name:'Galleria corner sign',level:0,p:[452,527],target:[438,503],pitch:.46,outdoor:true},
  {id:'intersection',name:'Ventura & Sepulveda',level:0,p:[568,631],target:[427,470],pitch:.20,outdoor:true},
+ {id:'valley-executive-tower',name:'Valley Executive Tower',directoryName:'Valley Executive Tower · southeast corner',level:0,p:[406,525],target:[673,676],pitch:.405,outdoor:true},
  {id:'valley-center',name:'Valley Center Freeway Building',level:0,p:[373,513],target:[369,662],pitch:.19,outdoor:true},
  {id:'promenade',name:'Raised promenade',level:1,p:[319,432],target:[321,263],pitch:.045,outdoor:true},
  {id:'doors',name:'Robinson’s street entrance',level:0,p:[200,511],target:[200,458],pitch:.13,outdoor:true}
 ];
 export const inRect=(x,z,[x0,z0,x1,z1])=>x>=x0&&x<=x1&&z>=z0&&z<=z1;
 export const rectOutline=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
+export function pointInOutline(x,z,path) {
+ let odd=false;
+ for(let i=0,j=path.length-1;i<path.length;j=i++){
+  const [ax,az]=path[i],[bx,bz]=path[j];
+  if((az>z)!==(bz>z) && x<(bx-ax)*(z-az)/(bz-az)+ax) odd=!odd;
+ }
+ return odd;
+}
 export function nearSegment(x,z,[a,b],r=1.0) {
  const dx=b[0]-a[0],dz=b[1]-a[1],d=dx*dx+dz*dz;
  const t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/d));
@@ -55,7 +80,11 @@ export function districtHeight(x,z,previous,rise){
  }
  if(inRect(x,z,plazaBounds)||inRect(x,z,plazaLink))return Math.abs(previous-rise)<.34?rise:null;
  if(Math.abs(previous)>.34 || anchorWalls.some(edge=>nearSegment(x,z,edge)))return null;
- if(districtBuildings.some(b=>inRect(x,z,b.bounds)))return null;
+ for(const {bounds,outline} of districtBuildings){
+  if(!inRect(x,z,bounds))continue;
+  if(!outline||pointInOutline(x,z,outline))return null;
+  if(outline.some((p,i)=>nearSegment(x,z,p,outline[(i+1)%outline.length],.5)))return null;
+ }
  if(streetCars.some(({p,angle})=>{
   const a=x-p[0],b=z-p[1],c=Math.cos(angle),s=Math.sin(angle);
   return Math.abs(c*a-s*b)<8.4 && Math.abs(s*a+c*b)<3.2;

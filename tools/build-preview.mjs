@@ -5,7 +5,7 @@ const dist=new URL('../dist/',import.meta.url);
 const read=name=>readFile(new URL(name,dist),'utf8');
 const [html,css,three]=await Promise.all(['index.html','style.css','vendor/three.module.min.js'].map(read));
 const names=[
- 'district-plan.mjs','arcade-art.mjs','plan.mjs','exterior.mjs','atrium-finishes.mjs',
+ 'district-plan.mjs','arcade-art.mjs','plan.mjs','valley-executive.mjs','exterior.mjs','atrium-finishes.mjs',
  'time-out-room.mjs','shop-signs.mjs','pacific-theater.mjs','stock-comics.mjs','stock-games.mjs','stock-shoes.mjs','stock-toys.mjs',
  'wheel-walk.mjs','visits.mjs','food-counter-details.mjs','stock-specialty.mjs','store-stock.mjs','store-windows.mjs','architecture.mjs','walk.mjs'
 ];
