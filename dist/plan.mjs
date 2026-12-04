@@ -1,8 +1,8 @@
 import {makeAuditoriumPlan} from './auditorium.mjs';
-import {mayDoor} from './north-parking.mjs';
+import {mayDoor,northGarageHeight} from './north-parking.mjs';
 import {lowerPlazaHeight,lowerPlaces} from './lower-plaza-plan.mjs';
 import {cabinetGames} from './arcade-art.mjs';
-import {districtHeight,nearSegment,streetPlaces,inRect,pointInOutline,gridMetres} from './district-plan.mjs';
+import {districtHeight,nearSegment,streetCars,streetPlaces,inRect,pointInOutline,gridMetres} from './district-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
 // The retail directory is diagrammatic. Metres and elevations are estimates.
 export const SCALE = gridMetres;
@@ -364,6 +364,14 @@ export const nearEscalatorDock=(x,z,f,margin=.09)=>floorEscalatorDocks(f).some(p
 export const isDeck=(x,z,f)=>landings[f].some(p=>onPad(x,z,p))||onPad(x,z,liftDock)||nearEscalatorDock(x,z,f)||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
 
 export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
+ const garage=northGarageHeight(x,z,previous);
+ if(garage!==undefined){
+  if(garage!==null&&Math.abs(garage)<.05&&streetCars.some(({p,angle})=>{
+   const dx=x-p[0],dz=z-p[1],c=Math.cos(angle),s=Math.sin(angle);
+   return Math.abs(c*dx-s*dz)<8.4&&Math.abs(s*dx+c*dz)<3.2;
+  }))return null;
+  return garage;
+ }
  const lower=lowerPlazaHeight(x,z,previous,RISE);
  if(lower!==undefined)return lower;
  const [ax,az]=escalatorEnds[0],[bx,bz]=escalatorEnds[1],dx=bx-ax,dz=bz-az,d2=dx*dx+dz*dz;

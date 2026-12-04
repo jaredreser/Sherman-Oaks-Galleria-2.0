@@ -174,3 +174,12 @@ html,body{margin:0;height:100%}
 #galleria-window.filming #lift-controls,#galleria-window.filming #loading.still-notice{display:none}
 #galleria-window.filming #walk,#galleria-window.filming #walk:focus-visible{outline:0;cursor:none}
 @media(max-width:410px){#galleria-window footer .mobile-hint{font-size:11px;max-width:130px}}
+
+#galleria-window #car-controls{position:absolute;top:16px;left:16px;z-index:1;display:flex;align-items:center;gap:10px;padding:6px 7px 6px 12px;border-radius:4px;color:#223e36;background:#fcf8ec;box-shadow:0 2px 8px #183d3433;font:600 13px/1.25 Arial}
+#galleria-window #car-status{font-variant-numeric:tabular-nums}
+#galleria-window #car-action{padding:9px 12px;border-radius:3px;background:#74392e;color:#fff8e9;font-weight:bold}
+#galleria-window #car-action:disabled{color:#4c6357;background:#e0dfcf;cursor:default}
+#galleria-window.driving .desktop-hint,#galleria-window.driving .mobile-hint,#galleria-window.filming #car-controls{display:none}
+#galleria-window .touchpad button[data-move=brake]{grid-row:1;grid-column:3;font:bold 11px Arial}
+#galleria-window #find-car{color:var(--ink);font-weight:bold}
+@media(pointer:coarse),(max-width:620px){#galleria-window #car-controls{top:9px;left:9px}#galleria-window #car-action{min-height:44px}#galleria-window #drive-hint{font-size:12px}}

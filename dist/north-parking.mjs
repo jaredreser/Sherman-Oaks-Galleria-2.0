@@ -5,6 +5,13 @@ export const mayDoor = [108,124];
 const [west,north,east,south] = northGarageBounds;
 const [mw,mn,me,ms] = mayBounds;
 const [left,right] = mayDoor;
+const deckRise = 2.91;
+const deckCount = 5;
+const garageRamp = {start:-5,end:90,north:-110,south:-87};
+export const northRoofLaunch = {start:200,lip:east,north:-129,south:-107,roof:(deckCount-1)*deckRise,lift:1.55};
+const rampFraction = x=>(x-garageRamp.start)/(garageRamp.end-garageRamp.start);
+const launchFraction = x=>(x-northRoofLaunch.start)/(northRoofLaunch.lip-northRoofLaunch.start);
+
 const mayWalls = [
  [[mw,mn],[left,mn]],[[right,mn],[me,mn]],[[mw,mn],[mw,ms]],[[me,mn],[me,ms]],
  [[mw,ms],[0,ms]]
@@ -21,7 +28,7 @@ const stallStarts = [-39,133];
 const parkingRows = [-137,-93];
 export const northParkedCars = [
  [-34,-137,1],[-14,-137,2],[26,-137,0],[66,-137,3],[138,-137,2],[178,-137,1],
- [208,-137,3],[-14,-93,3],[46,-93,1],[76,-93,0],[158,-93,2],[198,-93,0]
+ [208,-137,3],[-35,-93,3],[46,-137,1],[86,-137,0],[158,-93,2],[198,-93,0]
 ].map(([x,z,tint],i)=>({p:[x,z],angle:i%3===1?Math.PI/2:-Math.PI/2,tint}));
 export const northParkingPlaces = [
  {id:'north-parking',name:'North parking garage',level:0,p:[211,-66],target:[126,-92],pitch:.07,outdoor:true},
@@ -38,16 +45,57 @@ export function northArrivalBlocked(x,z,nearSegment){
   || lightPosts.some(p=>overlaps(x,z,p,1.5,1.5));
 }
 
-export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,material,white,buff,curb,iron,
+// Return the closest connected deck or ramp. Columns and edge guards apply to both
+// walkers and cars. The caller handles parked cars at their current positions.
+export function northGarageHeight(x,z,previous){
+ const margin=1.35;
+ if(x<west-margin||x>east+margin||z<north-margin||z>south+margin)return undefined;
+ const level=Math.round(previous/deckRise);
+ const onGround=Math.abs(previous)<.38;
+ const atLevel=level>=0&&level<deckCount&&Math.abs(previous-level*deckRise)<.38;
+ const launch=northRoofLaunch;
+ const atLaunch=x>=launch.start&&z>=launch.north&&z<=launch.south&&previous>launch.roof-.38;
+ if(x>east&&atLaunch)return undefined;
+ const westGate=onGround&&z>=-128+margin&&z<=-106-margin;
+ const eastGate=onGround&&z>=-127+margin&&z<=-110-margin;
+ if(z<north+margin || (z>south-margin&&!onGround) || (x<west+margin&&!westGate)
+   || (x>east-margin&&!eastGate&&!atLaunch))return null;
+ if(x<west||x>east||z>south)return undefined;
+ if(previous<launch.roof-.38&&garageCols.some(p=>overlaps(x,z,p,1.65,1.65)))return null;
+ if(atLaunch){
+  if(z<launch.north+.7||z>launch.south-.7)return null;
+  const h=launch.roof+launchFraction(x)*launch.lift;
+  return Math.abs(h-previous)<.38?h:null;
+ }
+ const ramp=garageRamp;
+ if(x>=ramp.start&&x<=ramp.end&&z>=ramp.north-.55&&z<=ramp.south+.55){
+  const fraction=rampFraction(x),slope=fraction*deckRise;
+  // There is room to walk or park beneath the high end of the first flight.
+  if(onGround&&slope>=2.28)return 0;
+  if(z<=ramp.north+.55||z>=ramp.south-.55)return null;
+  const flight=Math.round((previous-slope)/deckRise);
+  const h=flight*deckRise+slope;
+  return flight>=0&&flight<deckCount-1&&Math.abs(h-previous)<.38?h:null;
+ }
+ return atLevel?level*deckRise:null;
+}
+
+export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,sign,at,quad,beam,material,white,buff,curb,iron,
  asphalt,paint,gold,glow,bronze,smoked,wood,tiles,cream,metal,rise}){
  if(id==='north-garage'){
   slab([west,north,east,mn],.003,.012,asphalt);
+  // The east gate and rooftop landing share a paved return to Camarillo and Sepulveda.
+  slab([east,-142,463,-91],.003,.012,asphalt);
+  slab([255,-158,290,-142],.003,.012,asphalt);
   const line=(a,b,ink=paint,thick=.082)=>panel(a,b,.014,.012,thick,ink);
   for(const start of stallStarts){
    const count=start<0?14:10;
    for(let i=0;i<=count;i++){
     const x=start+i*10;
-    for(const z of parkingRows)line([x,z-9],[x,z+9]);
+    for(const z of parkingRows){
+     if(z===-93&&x>=garageRamp.start&&x<=garageRamp.end)continue;
+     line([x,z-9],[x,z+9]);
+    }
    }
    for(const z of [-146,-84])line([start,z],[start+count*10,z]);
   }
@@ -63,15 +111,81 @@ export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,material
    box(p,5.83,.63,11.66,.63,curb);
    box(p,.87,.65,.25,.65,gold);
   }
-  const deck=2.91;
-  for(let level=1;level<5;level++){
-   const h=level*deck;
-   slab(northGarageBounds,h,.26,curb);
-   for(const z of [north,south])panel([west,z],[east,z],h+.33,.68,.24,white);
-   for(const x of [west,east])panel([x,north],[x,south],h+.33,.68,.24,white);
+  const ramp=garageRamp,launch=northRoofLaunch;
+  // Up-facing winding in the world's x/z grid. Draw the underside as well so the
+  // ramps are visible from the floor below. Both faces share the static batches.
+  function incline(x0,x1,z0,z1,y0,y1){
+   const a=[x0,z0],b=[x0,z1],c=[x1,z1],d=[x1,z0],depth=.19;
+   quad([at(a,y0),at(b,y0),at(c,y1),at(d,y1)],curb);
+   quad([at(d,y1-depth),at(c,y1-depth),at(b,y0-depth),at(a,y0-depth)],buff);
+   for(const z of [z0,z1]){
+    beam([x0,z],y0+.08,[x1,z],y1+.08,.18,gold,true);
+    beam([x0,z],y0+.43,[x1,z],y1+.43,.08,iron,true);
+    for(const t of [0,.25,.5,.75,1])box([x0+t*(x1-x0),z],y0+t*(y1-y0)+.24,.075,.50,.075,iron);
+   }
   }
+  for(let level=0;level<deckCount;level++){
+   const h=level*deckRise,roof=level===deckCount-1;
+   if(level){
+    for(const bounds of [[west,north,east,ramp.north],[west,ramp.south,east,south],
+      [west,ramp.north,ramp.start,ramp.south],[ramp.end,ramp.north,east,ramp.south]])slab(bounds,h,.26,curb);
+    for(const z of [north,south])panel([west,z],[east,z],h+.33,.68,.24,white);
+    panel([west,north],[west,south],h+.33,.68,.24,white);
+    if(roof){
+     panel([east,north],[east,launch.north],h+.33,.68,.24,white);
+     panel([east,launch.south],[east,south],h+.33,.68,.24,white);
+    }else panel([east,north],[east,south],h+.33,.68,.24,white);
+    for(const z of [ramp.north,ramp.south]){
+     panel([ramp.start,z],[ramp.end,z],h+.31,.63,.17,buff);
+     panel([ramp.start,z],[ramp.end,z],h+.64,.045,.19,gold);
+    }
+    for(let x=-33;x<east-6;x+=12){
+     panel([x,north+2],[x,north+13],h+.009,.014,.076,paint);
+    }
+   }
+   if(!roof){
+    incline(ramp.start,ramp.end,ramp.north,ramp.south,h,h+deckRise);
+    const middle=(ramp.north+ramp.south)/2;
+    for(let x=ramp.start+5;x<ramp.end-3;x+=15){
+     beam([x,middle],h+rampFraction(x)*deckRise+.012,
+       [x+5,middle],h+rampFraction(x+5)*deckRise+.012,.065,paint,true);
+    }
+   }
+   if(level>0){
+    sign([30,north+.8],[50,north+.8],h+.40,.49,roof?'ROOF PARKING':`N${level+1}  •  PARKING`,7);
+   }
+  }
+  incline(launch.start,launch.lip,launch.north,launch.south,launch.roof,launch.roof+launch.lift);
+  const midZ=(launch.north+launch.south)/2;
+  for(let x=launch.start+4;x<launch.lip-4;x+=8){
+   const y=launch.roof+launchFraction(x)*launch.lift+.026;
+   const yTip=launch.roof+launchFraction(x+3)*launch.lift+.026;
+   for(const dz of [-5.4,5.4])beam([x,midZ+dz],y,[x+3,midZ],yTip,.14,gold,true);
+  }
+  const launchSignZ=launch.north-2;
+  for(const x of [launch.start-8,launch.start+7])box([x,launchSignZ],launch.roof+.32,.06,.64,.06,iron);
+  sign([launch.start-9,launchSignZ],[launch.start+8,launchSignZ],launch.roof+.75,.46,'EAST LAUNCH  →',7);
+  // Signs are mounted clear of the lane on the uprights, including on the roof.
+  for(let level=0;level<deckCount-1;level++){
+   const h=level*deckRise;
+   const z=ramp.north-.40;
+   for(const x of [ramp.start-3,ramp.start+14])box([x,z],h+.39,.06,.78,.06,iron);
+   panel([ramp.start-4,z],[ramp.start+15,z],h+.85,.48,.14,iron);
+   sign([ramp.start-4,ramp.north],[ramp.start+15,ramp.north],h+.85,.46,'UP RAMP  →',7);
+   if(level){
+    // Painted arrows continue the loop to the next uphill flight.
+    const arrows=[[101,-114,0,-1],[63,-127,-1,0],[-12,-127,-1,0],[-26,-113,0,1]];
+    for(const [x,az,dx,dz] of arrows){
+     const tip=[x+4*dx,az+4*dz];
+     panel([x-4*dx,az-4*dz],tip,h+.018,.022,.13,gold);
+     for(const side of [-2.2,2.2])panel([x+side*dz,az-side*dx],tip,h+.018,.022,.13,gold);
+    }
+   }
+  }
+  for(let x=east+14;x<455;x+=22)line([x,-112],[x+9,-112],gold,.09);
   for(const x of [-19,38,84,116,167,212]){
    for(const z of [-134,-116,-91]){
+    if(x>=ramp.start-4&&x<=ramp.end+4&&z>=ramp.north&&z<=ramp.south)continue;
     box([x,z],2.735,1.80,.07,.26,iron);
     box([x,z],2.675,1.65,.05,.16,glow);
    }

@@ -7,7 +7,15 @@ A first-person Three.js reconstruction of the original three-level mall. The flo
 
 For a close-up, visit `#ritz-camera` on Level 1 to see the 35 mm cameras, film and original window prints. At `#glass-lift`, the amber numerals inside the car and above each landing follow the elevator. From `#court-overlook`, the skylight trusses frame a view across the planted central court. The shop merchandise and fittings are period interpretations.
 
-The west parking drive links Ventura Boulevard to the underground lot, the rear parking garage and Camarillo Street. Open `?finish=1981#camarillo-tunnel` to explore the east-west passage beneath I-405, or `#freeway-ramps` for the approach from Ventura. The 1990s finish seals the passage. The open and closed configurations follow Jared’s recollection. Road widths, ramp curves and tunnel furnishings are interpretive.
+The west parking drive links Ventura Boulevard to the underground lot, the rear parking garage and Camarillo Street. Open `?finish=1981#camarillo-tunnel` to explore the narrow east-west pedestrian passage beneath I-405, or `#freeway-ramps` for the approach from Ventura. The 1990s finish seals the passage. The open and closed configurations follow Jared’s recollection. Road widths, ramp curves and tunnel furnishings are interpretive.
+
+### Drive the neighborhood
+
+[Start beside the west drive coupe](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/#drive). The teal coupe is on the east apron of the north garage at `#north-coupe`. Walk up to either car and press **E** or tap **Drive coupe**. Use **W/S** to accelerate, brake or reverse, **A/D** to steer, and **Space** to brake. The arrow keys and touch controls work too. Stop and press **E** to step out. The guide’s **Return to west coupe pickup** button brings the cars back to their starting places.
+
+- Turn east off the west drive at **Lower Parking** to drive down into the underground lot and back out.
+- Enter **North Parking** and follow the arrows around each deck to the roof. Take the yellow launch ramp to land on the east apron, or drive back down. The rooftop jump is a playful addition.
+- From Ventura Boulevard, take the **405 North** on-ramp, follow the right lane and take the signed exit to the west parking drive. Camarillo’s narrow underpass is for pedestrians. Park outside and switch to **1981 Original** to explore it on foot.
 
 Serve the app from the repository root:
 
@@ -92,5 +100,6 @@ Game references include the [Museum of the Moving Image arcade collection](https
 - `dist/architecture.mjs` builds the Three.js scene and batches static meshes by material.
 - `dist/district-plan.mjs` shares the street network, pedestrian boundaries and landmarks between the 3D model and directory.
 - `dist/exterior.mjs` builds the façades, public plaza, intersection and neighborhood.
+- `node tools/check-driving.mjs` drives the parking and freeway routes, checks turnarounds and both Camarillo portals, and tests the rooftop landing with the full vehicle footprint.
 - `dist/walk.mjs` handles movement, viewpoints and the interactive directory.
 - `node tools/check-route.mjs` checks the two stair climbs and descents, connectivity from the stairs to every viewpoint, the atrium void, storefront thresholds, escalator treads, elevator landings, access to the arcade interior, both boulevard crossings, the street-level doors and the exterior stairs in both directions.

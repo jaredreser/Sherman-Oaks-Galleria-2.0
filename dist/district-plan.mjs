@@ -64,8 +64,10 @@ export const streetTrees = [
  [559,268],[559,169],[615,618],[681,618]
 ];
 export const streetPlaces = [
+ {id:'drive',name:'West drive · coupe pickup',directoryName:'Drive a coupe · west parking drive',level:0,p:[-72,305.1],target:[-64,299],pitch:-.32,fov:83,outdoor:true},
+ {id:'north-coupe',name:'East apron · teal coupe',level:0,p:[280,-90.2],target:[274,-98],pitch:-.32,fov:82,outdoor:true},
  ...northParkingPlaces,
- {id:'camarillo-tunnel',name:'Camarillo Street · I-405 underpass',level:0,p:[-89,-170],target:[-168,-168],pitch:.07,fov:66,outdoor:true},
+ {id:'camarillo-tunnel',name:'Camarillo pedestrian tunnel',level:0,p:[-89,-170],target:[-168,-168],pitch:.07,fov:66,outdoor:true},
  {id:'freeway-ramps',name:'Ventura Boulevard · I-405 ramps',level:0,p:[-49,515],target:[-111,477],pitch:.08,outdoor:true},
  {id:'west-parking-drive',name:'West drive · underground parking',level:0,p:[-71,288],target:[12,278],pitch:-.16,fov:64,outdoor:true},
  {id:'ventura-view',name:'Across Ventura Boulevard',level:0,p:[344,625],target:[300,480],pitch:.16,outdoor:true},

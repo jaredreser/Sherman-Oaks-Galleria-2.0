@@ -288,4 +288,4 @@ for(const x of [freewayDeck.west,freewayDeck.east,-165]){
  assert.equal(heightAt(...camarilloExit(x,camarillo.center,0),0,0,false),0);
  assert.equal(camarilloExit(x,camarillo.center,freewayDeck.height),null);
 }
-console.log('Verified the west drive, both garages, both freeway ramps, and the open and sealed Camarillo crossings.');
+console.log('Verified the west drive, both garages, all three freeway ramps, and the open and sealed Camarillo crossings.');

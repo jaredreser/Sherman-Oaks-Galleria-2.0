@@ -60,9 +60,9 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
  // Expansion joints and concrete gutter on both boulevards.
  for(const z of [vn,vs])for(const [w,e] of [[-132,sw],[se,850]]){
   const dir=z===vn?-1:1;
-  const runs=z===vn&&w<0?[[w,-78],[-52,e]]:[[w,e]];
+  const runs=w>=0?[[w,e]]:z===vn?[[w,-94],[-52,e]]:[[w,-94],[-80,e]];
   for(const [lo,hi] of runs)panel([lo,z+dir*.45],[hi,z+dir*.45],-.055,.11,.22,buff);
-  for(let x=w+8;x<e;x+=10)if(z!==vn||x< -78||x> -52)panel([x,z+dir],[x,z+dir*10],.001,.006,.021,joint);
+  for(let x=w+8;x<e;x+=10)if(runs.some(([lo,hi])=>x>lo&&x<hi))panel([x,z+dir],[x,z+dir*10],.001,.006,.021,joint);
  }
  for(const x of [sw,se])for(const [n,s] of [[-165,vn],[vs,798]]){
   const dir=x===sw?-1:1;panel([x+dir*.45,n],[x+dir*.45,s],-.055,.11,.22,buff);
@@ -87,7 +87,7 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
    slab([-52,n,-49.7,s],.091,.09,curb);
    panel([-52,n],[-52,s],.05,.09,.12,buff);
   }
-  slab([-81,-158,-78,vn-3],.091,.09,curb);
+  for(const [n,s] of [[-158,-60],[-27,vn-3]])slab([-81,n,-78,s],.091,.09,curb);
   for(let z=-145;z<vn-11;z+=27){
    if(z>drive.north-12&&z<drive.south||z< -105&&z> -134)continue;
    panel([-65,z],[-65,z+9],.017,.01,.10,gold);
@@ -205,7 +205,7 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
   }
   if(b.id==='garage'){parking(b,true);continue}
   if(b.id==='may'||b.id==='north-garage'){
-   buildNorthArrival(b.id,{slab,box,panel,cylinder,lettering,material,white,buff,curb,iron,asphalt,paint,gold,glow,bronze,smoked,wood,tiles,cream,metal,rise:RISE});
+   buildNorthArrival(b.id,{sign,at,quad,beam,slab,box,panel,cylinder,lettering,material,white,buff,curb,iron,asphalt,paint,gold,glow,bronze,smoked,wood,tiles,cream,metal,rise:RISE});
    continue;
   }
   office(b);
@@ -310,7 +310,7 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
   for(const k of [.76,1]){
    const h=[x+(tip[0]-x)*k,z+(tip[1]-z)*k];box(h,4.98,.47,1.2,.46,iron);
    for(let j=0;j<3;j++){
-    const a=[h[0]+(dx?0:1)*.78,h[1]+(dz?0:1)*.78];box(a,5.32-j*.34,.25,.23,.10,j===(dx?2:0)?(dx?goGreen:scarlet):black,dx?0:Math.PI/2);
+    const a=[h[0]+(dx?0:1)*.78,h[1]+(dz?0:1)*.78];box(a,5.32-j*.34,.25,.23,.10,j===(dx?0:2)?(dx?scarlet:goGreen):black,dx?0:Math.PI/2);
    }
   }
   const label=street==='VENTURA BLVD'?'Ventura Blvd':'Sepulveda Blvd';
