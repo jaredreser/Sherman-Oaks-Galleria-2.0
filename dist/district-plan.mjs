@@ -9,6 +9,7 @@ import {hayvenhurstEstate,hayvenhurstSurfaceHeight} from './hayvenhurst-estate-p
 import {sevenEleven,sevenElevenFixture} from './seven-eleven-plan.mjs';
 import {castlePark,castleParkHeight,castleParkStops} from './castle-park-plan.mjs';
 import {laReinaPlan,laReinaHeight} from './la-reina-plan.mjs';
+import {encinoCarWash,carWashGroundBlocked} from './encino-car-wash-plan.mjs';
 import {mobilStation,mobilGroundBlocked} from './mobil-station-plan.mjs';
 import {fireStationPlan,fireStationHeight} from './fire-station-plan.mjs';
 // Shared plan-grid measurements for the street scene and pedestrian collision.
@@ -99,6 +100,7 @@ export const streetTrees = [
 export const regionalPlaces=[
  ...castleParkStops,
  {...laReinaPlan.visitorStop,outdoor:true,regional:true},
+ encinoCarWash.visitorStop,
  {...mobilStation.visitorStop,outdoor:true,regional:true},
  {...fireStationPlan.visitorStop,height:0,outdoor:true,regional:true},
  {id:'interchange-overlook',name:'101 / 405 interchange',directoryName:'101 / 405 interchange · north view',level:0,p:[449,-387],target:[-230,-650],pitch:.075,fov:70,outdoor:true,regional:true},
@@ -163,7 +165,7 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(pointNearRiver(x,z)&&!onSepulveda(x,z))return null;
  const castle=castleParkHeight(x,z,previous);
  if(castle!==undefined)return castle;
- if(mobilGroundBlocked(x,z,previous))return null;
+ if(mobilGroundBlocked(x,z,previous)||carWashGroundBlocked(x,z,previous))return null;
  const theatre=laReinaHeight(x,z,previous);
  if(theatre!==undefined)return theatre;
  const station=fireStationHeight(x,z,previous);

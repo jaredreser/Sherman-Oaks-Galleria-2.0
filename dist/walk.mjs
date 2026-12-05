@@ -16,6 +16,7 @@ import {deloreanHome,deloreanStop} from './delorean.mjs';
 import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaNorthStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
 import {laReinaPlan,laReinaPoint,laReinaHeight} from './la-reina-plan.mjs';
+import {encinoCarWash} from './encino-car-wash-plan.mjs';
 import {mobilStation} from './mobil-station-plan.mjs';
 import {electronicsStop,regionalPlaces} from './district-plan.mjs';
 import {wireTradeCounter} from './trade-counter.mjs';
@@ -785,10 +786,13 @@ function isOutside(gx,gz){
  if((f===0&&inRect(gx,gz,anchorBounds))||inRect(gx,gz,mayFootprint))return false;
  return !inside(gx,gz,outer[f]);
 }
+const streetLandmarks=[laReinaPlan,mobilStation,encinoCarWash];
 function streetLocation(gx,gz){
- for(const {visitorStop} of [laReinaPlan,mobilStation]){
+ if(!in2000s()&&Math.hypot(gx-publicPhones.target[0],gz-publicPhones.target[1])<13)return publicPhones.name;
+ for(const {visitorStop} of streetLandmarks){
   if(Math.hypot(gx-visitorStop.p[0],gz-visitorStop.p[1])<12)return visitorStop.name;
  }
+ if(inRect(gx,gz,encinoCarWash.lot)&&inside(gx,gz,encinoCarWash.lotOutline))return encinoCarWash.visitorStop.name;
  if(inRect(gx,gz,mobilStation.lot))return mobilStation.visitorStop.name;
  if(laReinaHeight(gx,gz,0)!==undefined)return laReinaPlan.name;
  if(insideCastlePark(gx,gz,y))return finishChoice.value==='brick'?'Malibu Castle':'Sherman Oaks Castle Park';
@@ -1020,6 +1024,7 @@ function drawLowerMap(g,draw,frame){
  g.font='11px Arial';g.fillText('Both ramps connect to the same garage.',17,415);g.textAlign='right';g.fillText('N ↑',322,42);g.restore();
 }
 function drawPropertyMap(draw){
+ draw(encinoCarWash.buildingOutline,'#c3c7b3','#83917a');
  draw(rectOutline(mobilStation.bounds),'#c3c7b3','#83917a');
  const {outside,wingStart,depth}=laReinaPlan;
  draw([[-outside,wingStart],[outside,wingStart],[outside,depth],[-outside,depth]].map(([u,v])=>laReinaPoint(u,v)),'#c3c7b3','#83917a');
@@ -1651,7 +1656,7 @@ function openStillViews(){
    notice.textContent='Castle Park’s castle and miniature-golf gardens need WebGL. The Region map shows its location. Inside the castle, Arcade lineup lets you browse both decades and play Felix pinball or Thunder Blade.';return;
   }
   if(viewId===towerRoofStop.id||viewId===towerLobbyStop.id||viewId===towerEntranceStop.id){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The tower elevator and bird’s-eye view need WebGL. Use the view selector to return to the Galleria or outside.';return}
-  if(in2000s()&&!['la-reina-theatre','mobil-station'].includes(viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
+  if(in2000s()&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
   if(['ghostbusters-car','a-team-van','courtyard-marriott'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
    notice.textContent='The neighborhood landmarks and hidden movie vehicles need WebGL. Open Directory for the main starting points.';return;

@@ -18,6 +18,7 @@ import {castleParkVehicleBlocked} from './castle-park-plan.mjs';
 import {fireStationPlan,fireStationVehicleBlocked} from './fire-station-plan.mjs';
 import {liberaceSurfaceHeight} from './liberace-house-plan.mjs';
 import {laReinaVehicleBlocked} from './la-reina-plan.mjs';
+import {carWashGroundBlocked,carWashCanopyCeiling} from './encino-car-wash-plan.mjs';
 import {mobilGroundBlocked,mobilCanopyCeiling} from './mobil-station-plan.mjs';
 import {hayvenhurstSurfaceHeight} from './hayvenhurst-estate-plan.mjs';
 import {fireTruckSpec} from './fire-truck-plan.mjs';
@@ -40,8 +41,7 @@ const roofs=[0xeee2bd,0xdcba9d,0xcdd8d1,0xdad1bc];
 const finishes=['Champagne','Copper','Slate blue','Ivory'];
 const undergroundPaint={burgundy:0x834255,teal:0x418081,cream:0xd9c8a2};
 export const fireTruckHome=Object.freeze({...fireTruckSpec,...fireStationPlan.truckHome});
-export const angelyneCorvetteHome=Object.freeze({...angelyneCorvetteSpec,
- p:Object.freeze([166,516.9]),y:-.11,yaw:-Math.PI/2+Math.atan(.06)});
+export const angelyneCorvetteHome=angelyneCorvetteSpec;
 export const fleetHomes=[
  {...playerCarSpawn,profile:'coupe',paint:0x993548,roof:0xf0dbb8,name:'Garnet touring coupe'},
  {p:[274,-98],yaw:-Math.PI/2,profile:'coupe',paint:0x45777d,roof:0xe0d7b9,name:'Pacific teal touring coupe'},
@@ -130,6 +130,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(liberace!==undefined)return existingSurface(liberace);
  const hayvenhurst=hayvenhurstSurfaceHeight(x,z,previous,{vehicleHeight:bodyHeight});
  if(hayvenhurst!==undefined)return existingSurface(hayvenhurst);
+ if(carWashGroundBlocked(x,z,previous)||previous+bodyHeight+.05>carWashCanopyCeiling(x,z))return passage??null;
  if(mobilGroundBlocked(x,z,previous)||previous+bodyHeight+.05>mobilCanopyCeiling(x,z)||laReinaVehicleBlocked(x,z,bodyHeight))return passage??null;
  if(castleParkVehicleBlocked(x,z)||fireStationVehicleBlocked(x,z))return passage??null;
  if(groundBuilding(x,z,modern))return passage??null;

@@ -1,15 +1,18 @@
 import * as T from './vendor/three.module.min.js';
+import {buildOutdoorPhoneFixtures,outdoorKeyFaces,paintOutdoorKeys} from './outdoor-payphone.mjs';
 import {mallFloorRise} from './north-garage-stairs.mjs';
 import {footPassage} from './freeway-plan.mjs';
 
 const upstairs=2*mallFloorRise;
 const sully={p:[135.4,224.5],y:upstairs,yaw:-.86};
-const entrancePhones=[[216,502.2],[220,502.2]];
+// The Ventura doors span x=193..207. Use the solid return wall east of the
+// glazed entrance, leaving the doorway and its view from the pavement clear.
+const entrancePhones=[[229,502.45],[233,502.45]];
 const tunnelCase=[-155,footPassage.north+.18];
 
 export const phoneStops=[
  {id:'commando-phone',film:'Commando',where:'Atrium railing beside Pacific Four',name:'Sully’s telephone booth',directoryName:'Commando · Telephone booth near Pacific Four',level:2,p:[125.5,226.5],target:sully.p,pitch:-.12,fov:59},
- {id:'public-phones',where:'Robinson’s entrance on Ventura',name:'Robinson’s entrance payphones',level:0,height:-.11,p:[215.8,513.1],target:[218,502.2],pitch:-.12,fov:56,outdoor:true},
+ {id:'public-phones',where:'Robinson’s entrance on Ventura',name:'Robinson’s entrance payphones',level:0,height:-.11,p:[228.8,513.35],target:[231,502.45],pitch:-.12,fov:56,outdoor:true},
  {id:'tunnel-prop-case',film:'Commando',where:'Camarillo pedestrian tunnel',name:'Camarillo tunnel · Prop case',level:0,p:[-158.3,-167.6],target:tunnelCase,pitch:-.10,fov:65,height:.025,outdoor:true,finish:'brick'}
 ];
 export const phoneSolids=[
@@ -17,7 +20,7 @@ export const phoneSolids=[
  ...entrancePhones.map(p=>({p,y:0,yaw:0,w:.88,d:.49}))
 ];
 
-function phoneFace(g,w,h){
+function phoneFace(g,w,h,withKeys=true){
  const m=g.createLinearGradient(0,0,w,0);
  m.addColorStop(0,'#757b79');m.addColorStop(.12,'#aeb4af');m.addColorStop(.55,'#ccd1c9');m.addColorStop(.88,'#9ba29d');m.addColorStop(1,'#737b77');
  g.fillStyle=m;g.fillRect(0,0,w,h);
@@ -27,14 +30,16 @@ function phoneFace(g,w,h){
  g.fillStyle='#434e51';g.font='bold 11px Arial';g.fillText('COIN RELEASE',146,98);
  g.fillStyle='#dee4d6';g.fillRect(83,111,113,27);g.lineWidth=2;g.strokeStyle='#657770';g.strokeRect(83,111,113,27);
  g.fillStyle='#263c3c';g.textAlign='center';g.font='bold 14px monospace';g.fillText('213  555-0164',139,131);
- const keys=['1','2','3','4','5','6','7','8','9','✱','0','#'];
- const letters=['','ABC','DEF','GHI','JKL','MNO','PRS','TUV','WXY','','OPER',''];
- g.fillStyle='#394244';g.fillRect(79,149,124,146);
- for(let i=0;i<keys.length;i++){
-  const x=84+i%3*40,y=154+Math.floor(i/3)*35;
-  g.fillStyle='#727a7b';g.fillRect(x,y,34,29);g.fillStyle='#e8ece6';g.fillRect(x,y,31,25);
-  g.fillStyle='#1e2b2f';g.font='bold 16px Arial';g.fillText(keys[i],x+15,y+15);
-  g.font='bold 7px Arial';g.fillText(letters[i],x+15,y+22);
+ if(withKeys){
+  const keys=['1','2','3','4','5','6','7','8','9','✱','0','#'];
+  const letters=['','ABC','DEF','GHI','JKL','MNO','PRS','TUV','WXY','','OPER',''];
+  g.fillStyle='#394244';g.fillRect(79,149,124,146);
+  for(let i=0;i<keys.length;i++){
+   const x=84+i%3*40,y=154+Math.floor(i/3)*35;
+   g.fillStyle='#727a7b';g.fillRect(x,y,34,29);g.fillStyle='#e8ece6';g.fillRect(x,y,31,25);
+   g.fillStyle='#1e2b2f';g.font='bold 16px Arial';g.fillText(keys[i],x+15,y+15);
+   g.font='bold 7px Arial';g.fillText(letters[i],x+15,y+22);
+  }
  }
  g.fillStyle='#162025';g.fillRect(29,170,26,88);
  g.fillStyle='#34464b';g.fillRect(94,313,104,62);g.fillStyle='#181f22';g.fillRect(103,336,86,25);
@@ -52,8 +57,8 @@ function phoneHeader(g,w,h){
  g.fillRect(40,43,8,3);g.fillStyle='#194878';g.font='bold 47px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('PHONE',297,h/2+2);
 }
 function directoryCover(g,w,h){
- g.fillStyle='#d9bc56';g.fillRect(0,0,w,h);g.fillStyle='#373527';g.font='bold 20px Arial';g.fillText('SHERMAN OAKS',8,32);
- g.font='15px Arial';g.fillText('AREA DIRECTORY',8,55);g.fillRect(8,67,w-16,3);g.font='bold 31px Georgia';g.fillText('Yellow Pages',8,109);
+ g.fillStyle='#d9bc56';g.fillRect(0,0,w,h);g.fillStyle='#373527';g.font='bold 24px Arial';g.fillText('PHONE BOOK',8,32);
+ g.font='15px Arial';g.fillText('AREA DIRECTORY',8,55);g.fillRect(8,67,w-16,3);g.font='bold 24px Georgia';g.fillText('Yellow Pages',8,109,w-16);
 }
 function propLabel(g,w,h){
  g.fillStyle='#212626';g.fillRect(0,0,w,h);
@@ -81,6 +86,9 @@ export function buildFilmPhones(kit){
  const lit=mat('booth ceiling diffuser',0xffebc2,{emissive:0xffdda4,emissiveIntensity:.36});
  const legend=print('Bell telephone header',512,64,phoneHeader);
  const dial=print('coin telephone and keypad',256,472,phoneFace);
+ const exteriorDial=print('outdoor coin telephone',256,472,(g,w,h)=>phoneFace(g,w,h,false));
+ const keyPrint=print('outdoor telephone keys',144,176,paintOutdoorKeys);
+ const keyFaces=outdoorKeyFaces(144,176,[0,0,144,176]);
  const cover=print('telephone directory cover',192,128,directoryCover);
  const slate=print('film prop inventory card',512,128,propLabel);
  const repair=print('telephone repair slip',256,128,(g,w,h)=>{
@@ -156,9 +164,12 @@ export function buildFilmPhones(kit){
   }
   b.box(0,2.04,.043,.86,.075,.43,metal);b.box(0,1.96,.217,.84,.105,.028,blue);
   b.art(0,1.96,.233,.78,.093,legend);
-  b.box(0,.727,.069,.81,.054,.42,metal);coinPhone(b,1.39,.008,false);
-  b.box(.195,.861,.012,.23,.188,.050,book);b.art(.195,.861,.039,.205,.15,cover);
+  b.box(0,.727,.069,.81,.054,.42,metal);
+  const front=(name,x,y,z,w,h)=>b.art(x,y,z,w,h,name==='dial'?exteriorDial:cover);
+  buildOutdoorPhoneFixtures(b,{metal:edge,dark,pages:book},front,()=>b.mesh(keyFaces,keyPrint,0,0,0));
  }
+
+ keyFaces.dispose();
 
  // A shallow locked case mounts to the concrete. Its solid rubber film dummy is one casting.
  kit.mode('brick',()=>{

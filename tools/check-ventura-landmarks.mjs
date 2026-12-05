@@ -1,13 +1,19 @@
 // Follow the public routes in the same coordinates and with the same physics as the player.
 import assert from 'node:assert/strict';
 import {heightAt,places} from '../dist/plan.mjs';
-import {venturaCenterZ} from '../dist/road-grid.mjs';
+import {hayvenhurstRoad,venturaCenterZ} from '../dist/road-grid.mjs';
 import {createDriveState,advanceCar} from '../dist/driving.mjs';
 import {flightSolidHeight} from '../dist/delorean-flight.mjs';
 import {laReinaPlan,laReinaPoint,laReinaVehicleBlocked} from '../dist/la-reina-plan.mjs';
 import {mobilStation,mobilCanopyCeiling} from '../dist/mobil-station-plan.mjs';
+import {encinoCarWash,carWashPoint,carWashCanopyCeiling} from '../dist/encino-car-wash-plan.mjs';
+import {roadsideDisplays} from '../dist/tribute-residential-and-roadside.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 
+const deanStation=roadsideDisplays.find(display=>display.id==='dean');
+assert(encinoCarWash.lot[0]>hayvenhurstRoad.centerX+hayvenhurstRoad.halfWidth);
+assert(encinoCarWash.lot[2]<deanStation.p[0]);
+assert(encinoCarWash.lotOutline.every(([x,z])=>z>=venturaCenterZ(x)+40-.001));
 let walks=0,drives=0;
 for(const era of ['brick','photo','modern']){
  const brick=era==='brick',modern=era==='modern';worldDamage.setEra(era);
@@ -26,7 +32,7 @@ for(const era of ['brick','photo','modern']){
   }
   assert.fail(era+' car stopped at '+[car.x,car.z]+' going to '+b);
  }
- for(const {visitorStop} of [laReinaPlan,mobilStation]){
+ for(const {visitorStop} of [laReinaPlan,mobilStation,encinoCarWash]){
   assert(places.some(p=>p.id===visitorStop.id));
   assert.equal(floor(visitorStop.p),visitorStop.height);
  }
@@ -39,6 +45,19 @@ for(const era of ['brick','photo','modern']){
  assert(laReinaVehicleBlocked(...laReinaPoint(3,2),4.1));
  assert(flightSolidHeight(...laReinaPoint(0,1),modern)>=laReinaPlan.canopyRoof);
  assert.equal(flightSolidHeight(...laReinaPoint(-12,2),modern)>15,brick);
+ const {route,arch,sign}=encinoCarWash;
+ // Follow both wash bays and the return lane with the game's full vehicle footprint.
+ for(const center of arch.centers){
+  drive(carWashPoint(center,-5),carWashPoint(center,32));
+  walk(carWashPoint(center,-5),carWashPoint(center,32));
+  const underDryer=carWashPoint(center,19);
+  assert.equal(carWashCanopyCeiling(...underDryer),3.95);
+  assert(flightSolidHeight(...underDryer,modern)>carWashCanopyCeiling(...underDryer));
+ }
+ drive(route[3],route[4]);drive(route[4],route[5]);
+ walk(encinoCarWash.visitorStop.p,carWashPoint(-15,-1));
+ assert.equal(floor(sign.p),null);
+ assert(flightSolidHeight(...sign.p,modern)>=sign.roofTop);
  const [cx,cz]=mobilStation.canopies[0],lane=cx-10;
  assert.equal(floor([cx,cz]),null);assert.equal(floor([lane,cz]),0);
  assert.equal(mobilCanopyCeiling(lane,cz),mobilStation.canopyBottom);

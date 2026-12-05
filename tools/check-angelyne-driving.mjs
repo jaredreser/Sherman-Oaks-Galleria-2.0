@@ -1,9 +1,14 @@
 // Exercise the actual curbside placement, walking route, vehicle controls,
 // discovery credit and era visibility of Angelyne's pink Corvette.
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import * as T from '../dist/vendor/three.module.min.js';
 import {SCALE,heightAt,world} from '../dist/plan.mjs';
 import {onVentura,venturaCenterZ} from '../dist/road-grid.mjs';
+import {roadsideDisplays} from '../dist/tribute-residential-and-roadside.mjs';
+import {busStops} from '../dist/bus-stops.mjs';
+import {intersectionFurnitureSolids} from '../dist/intersection-furniture-plan.mjs';
 import {filmObstacle} from '../dist/movie-locations.mjs';
 import {modernSiteObstacle} from '../dist/modern-galleria-plan.mjs';
 import {angelyneCorvetteSpec} from '../dist/angelyne-corvette-plan.mjs';
@@ -34,7 +39,15 @@ assert.deepEqual(fleetHomes.slice(0,33).map(vehicleProgressId),Array.from({lengt
 assert.strictEqual(home.body,angelyneCorvetteSpec.body);
 assert(onVentura(...home.p),'The Corvette belongs on the existing Ventura road surface');
 near(home.y,-.11,'Curbside road height');
-near(home.p[1],venturaCenterZ(home.p[0])-32,'Park parallel to the north curb');
+const cleaners=roadsideDisplays.find(site=>site.id==='eastwood'),[parkX,parkZ]=home.p;
+assert(parkX>770&&parkX<=850,'Park east of Sepulveda beside the developed north sidewalk');
+assert(parkX<cleaners.p[0]-20&&Math.hypot(parkX-cleaners.p[0],parkZ-cleaners.p[1])*SCALE<26,
+ 'The Corvette sits along the dry cleaner’s block, to the west of its window sightline');
+const curbGap=(parkZ-venturaCenterZ(parkX)+40)*SCALE/Math.hypot(1,.06)-home.body.halfWidth;
+assert(curbGap>.14&&curbGap<.45,'The passenger side is parked close and parallel to the actual curb');
+for(const fixture of [...busStops,...intersectionFurnitureSolids]){
+ assert(Math.hypot(parkX-fixture.p[0],parkZ-fixture.p[1])*SCALE>7,'The car and its pullout leave '+fixture.id+' clear');
+}
 near(home.yaw,-Math.PI/2+Math.atan(.06),'Westbound heading follows Ventura geometry');
 for(const group of ['cars','specials']){
  assert.equal(explorationCatalog[group].filter(entry=>entry.id===home.id).length,1,`One stable ${group} discovery ID`);
@@ -72,7 +85,9 @@ function pathThrough(points){
  }
  path.push(points.at(-1));return path;
 }
-const mergePath=pathThrough([home.p,[145,venturaCenterZ(145)-22],[115,venturaCenterZ(115)-10],[40,venturaCenterZ(40)-10]]);
+const westboundLane=x=>[x,venturaCenterZ(x)-10];
+const mergePath=pathThrough([home.p,[parkX-22,venturaCenterZ(parkX-22)-25],
+ westboundLane(parkX-51),westboundLane(544)]);
 function merge(car,original,blocked,modern){
  let nearest=0,stalled=0;
  for(let frame=0;frame<4000&&nearest<mergePath.length-3;frame++){
@@ -86,7 +101,7 @@ function merge(car,original,blocked,modern){
   stalled=car.speed===0?stalled+1:0;
   assert(stalled<20,`Curb-to-Ventura drive stalled at ${[car.x,car.z]}`);
  }
- assert(nearest>=mergePath.length-3,'The Corvette must merge into Ventura and pass the existing parked wagon');
+ assert(nearest>=mergePath.length-3,'The Corvette must pull into westbound Ventura, pass the parked sedan and approach Sepulveda');
 }
 
 let walks=0,trips=0,merges=0,discoveries=0;
@@ -100,9 +115,10 @@ for(const era of ['brick','photo','modern']){
  assert(canEnterCar(car,...pickup.p,pickup.height));
  assert(!carContains(car,...pickup.p,pickup.height),'Door point lies outside the full visible body');
  assert.equal(nearestParkedCar(fleet,...pickup.p,pickup.height),slot,'The nearby prompt selects the Corvette');
- // Begin at the curb beside Robinson's street entrance. Walk around the rear
- // bumper before approaching the actual driver-side door on the road side.
- const footpath=[[200,511],[184,512],point(car,-3.4,-home.body.halfWidth-.44),pickup.p];
+ // Leave the dry cleaner’s window, cross its forecourt, then round the rear
+ // bumper to reach the driver's door in the westbound curb lane.
+ const footpath=[[cleaners.p[0],cleaners.p[1]+7],[parkX+13,venturaCenterZ(parkX+13)-47],
+  point(car,-3.6,home.body.halfWidth+.44),point(car,-3.6,-home.body.halfWidth-.44),pickup.p];
  near(walk(footpath,era,fleet),pickup.height,`${era}: frontage-to-door walking height`);walks++;
 
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null}),observer=createExplorationObserver(progress);
@@ -142,6 +158,20 @@ for(const era of ['brick','photo','modern']){
  assert.deepEqual(fleet.slice(0,slot),others,'Testing the Corvette never moves another parked vehicle');
 }
 
+// Run the same Reset parked cars click handler used in the live controls.
+const walkSource=readFileSync(new URL('../dist/walk.mjs',import.meta.url),'utf8');
+const resetBinding=walkSource.match(/^\$\('find-car'\)\.onclick=\(\)=>\{[\s\S]*?^\};/m)?.[0];
+assert(resetBinding,'The UI binds the parked-car reset button');
+const button={},resetFleet=fleetHomes.map(createDriveState),shown=[];
+Object.assign(resetFleet[slot],{x:166,z:516.9,speed:7,yaw:0});
+runInNewContext(resetBinding,{
+ $:id=>{assert.equal(id,'find-car');return button},inWilderness:()=>false,park(){},go(){},
+ places:[{id:'drive'}],cars:resetFleet,fleetHomes,createDriveState,showCar:i=>shown.push(i)
+});
+button.onclick();
+assert.deepEqual(resetFleet[slot],createDriveState(home),'The reset control returns the moved Corvette to its new curb facing west');
+assert(shown.includes(slot),'The reset refreshes the visible car at the new home');
+
 // Production fleet rendering and its existing 1880s visibility switch.
 let canvases=0;
 const priorDocument=globalThis.document;
@@ -170,5 +200,5 @@ try{
 }finally{
  if(priorDocument===undefined)delete globalThis.document;else globalThis.document=priorDocument;
 }
-console.log('Angelyne Corvette integration passed: preserved fleet slots, clear Ventura curb home, frontage-to-cab walk, enter/drive/brake/exit/re-enter in all three developed eras, merge past existing parked cars, stable discovery credit, and 1880s hiding/restoration.');
+console.log('Angelyne Corvette integration passed: preserved fleet slots, clear Ventura curb home, frontage-to-cab walk, enter/drive/brake/exit/re-enter in all three developed eras, westbound merge past the parked sedan, functional car reset, stable discovery credit, and 1880s hiding/restoration.');
 console.log(JSON.stringify({slot,minimumCarDistance,walks,trips,merges,discoveries,canvases}));

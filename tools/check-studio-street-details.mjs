@@ -7,6 +7,8 @@ import {animationStudio,animationStudioDiscoveries} from '../dist/animation-stud
 import {animationAtlasRegions} from '../dist/animation-studio-art.mjs';
 import {intersectionPayphones,intersectionMailboxes,intersectionStreetlights,intersectionFurnitureSolids,intersectionFurnitureBlocked} from '../dist/intersection-furniture-plan.mjs';
 import {onBoulevard,venturaPoint} from '../dist/road-grid.mjs';
+import {phoneSolids} from '../dist/film-phones.mjs';
+import {filmObstacle,publicPhones} from '../dist/movie-locations.mjs';
 import {busStops} from '../dist/bus-stops.mjs';
 import {billboardSites} from '../dist/billboards.mjs';
 import {modernStairs} from '../dist/modern-galleria-plan.mjs';
@@ -86,6 +88,31 @@ for(const p of intersectionFurnitureSolids){
   assert(!onBoulevard(...local(p,x,z)),p.id+' intrudes into a traffic lane');
  assert.equal(intersectionFurnitureBlocked(...p.p,3),false,p.id+' must not block another floor');
 }
+// A local-facing ray from right in front of the hood also passes a phone
+// facing the wall. Start these rays on the actual adjacent boulevard instead.
+let streetPhoneRays=0;
+function verifyStreetPhone(phone,era,robinsons=false){
+ const id=phone.id||'Robinson’s entrance phone';
+ let roadDistance=0;
+ while(roadDistance<24&&!onBoulevard(...local(phone,0,roadDistance)))roadDistance+=.15;
+ assert(roadDistance<24,era+' '+id+' must face its boulevard');
+ const origin=v3(local(phone,0,roadDistance+1),1.56);
+ for(const [part,x,y,z,print] of [
+  ['receiver',-.148,1.573,.215,null],
+  ['keypad',.085,1.352,.148,'outdoor telephone keys'],
+  ['directory',.096,.885,.132,'telephone directory cover']
+ ]){
+  const target=v3(local(phone,x,z),y),hit=hitAt(origin,target);
+  assert(hit&&hit.point.distanceTo(target)<.042,era+' '+id+' '+part+' obscured from street');
+  if(print)assert.equal(hit.object.material.name,robinsons?print:'intersection shared printed details',id+' '+part+' legend');
+  streetPhoneRays++;
+ }
+ for(const side of [-.55,.55])walk(local(phone,side,roadDistance),local(phone,side,.70),era,id+' street approach');
+ if(robinsons){
+  assert(filmObstacle(...phone.p,0,era),id+' has a solid cabinet');
+  assert(!filmObstacle(...local(phone,0,.70),0,era),id+' has a clear standing position');
+ }
+}
 const crossings=[
  [[450,511.5],[552,511.5]],[[450,625.5],[552,625.5]],
  [[445.5,515],[445.5,625]].map(venturaPoint),[[558.5,515],[558.5,625]].map(venturaPoint)
@@ -127,6 +154,11 @@ for(const era of ['brick','photo','modern']){
   assert.equal(hit?.object.material?.name,expected,era+' '+p.id+' lacks a readable, outward-facing fixture');
   fixtureRays++;
   if(!streetlight)walk(local(p,0,2),local(p,0,.85),era,era+' '+p.id+' approach');
+ }
+ for(const p of intersectionPayphones)verifyStreetPhone(p,era);
+ if(era!=='modern'){
+  for(const p of phoneSolids.filter(p=>p.y===0))verifyStreetPhone(p,era,true);
+  assert.equal(heightAt(...publicPhones.p,publicPhones.height,0,era==='brick'),publicPhones.height,'Robinson’s public phone saved view');
  }
 }
 // Check the printed faces in the completed mall scene, including the gated
@@ -188,6 +220,8 @@ const blue=fixtureMaterials.find(m=>m.name==='intersection public-service blue')
 assert(blue.b>blue.g&&blue.g>blue.r,'Collection boxes must be blue');
 assert.equal(exteriorLights,0,'Street lamps and telephone hoods must add no GPU lights');
 assert(written.some(t=>t==='BATMAN')&&written.some(t=>t.includes('THE ANIMATED SERIES')),'The actual studio atlas contains named Batman artwork');
+assert.equal(streetPhoneRays,102,'Three street-facing details on ten common and two historic phones in their eras');
+assert(written.includes('PHONE BOOK')&&written.includes('WXY'),'Phone-book and keypad legends');
 assert(written.includes('U.S. MAIL')&&written.includes('POSTAL SERVICE'),'The mailbox atlas identifies postal collection boxes');
 const resources=()=>{
  const nodes=new Set(),geometries=new Set(),materials=new Set(),maps=new Set();
@@ -200,4 +234,4 @@ for(const [i,set] of resources().entries())assert.deepEqual(set,before[i],'Repea
 // The live wilderness transition hides this parent, so every new fixture must
 // remain a descendant and disappear together with the developed neighborhood.
 developedWorld.visible=false;assert.equal(meshes().length,0,'1880s hides all developed street fixtures');
-console.log(`Studio and street details passed: ${artworkRays} actual artwork rays, ${fixtureRays} fixture-face rays, ${walkingSamples} route samples, 10 phones, 4 blue mailboxes, 6 lamps, both classic Batman discoveries, all developed eras, no added GPU lights, and stable shared resources.`);
+console.log(`Studio and street details passed: ${artworkRays} actual artwork rays, ${fixtureRays} fixture-face rays, ${streetPhoneRays} street-to-phone sightlines, ${walkingSamples} route samples, 10 phones, 4 blue mailboxes, 6 lamps, both classic Batman discoveries, all developed eras, no added GPU lights, and stable shared resources.`);

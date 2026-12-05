@@ -1,11 +1,12 @@
 import * as T from './vendor/three.module.min.js';
+import {buildOutdoorPhoneFixtures,outdoorKeyFaces,paintOutdoorKeys} from './outdoor-payphone.mjs';
 import {SCALE} from './plan.mjs';
 import {intersectionPayphones,intersectionMailboxes,intersectionStreetlights} from './intersection-furniture-plan.mjs';
 
 // A single 512-square atlas supplies every printed face. The static geometry
 // joins the exterior's existing material batches, without individual meshes,
 // animation, transparent booth panes or additional real-time lights.
-const regions={telephone:[0,0,512,64],dial:[0,76,192,432],mail:[208,80,288,144],collection:[208,240,176,224],directory:[392,240,120,112]};
+const regions={telephone:[0,0,512,64],dial:[0,76,192,432],mail:[208,80,288,144],collection:[208,240,176,224],directory:[392,240,120,112],keys:[392,356,120,148]};
 function paintAtlas(g){
  g.fillStyle='#184c88';g.fillRect(0,0,512,512);
  g.fillStyle='#f5f4e6';g.textAlign='center';g.textBaseline='middle';
@@ -22,15 +23,6 @@ function paintAtlas(g){
   g.fillStyle='#424f51';g.fillRect(112,82,57,35);g.fillStyle='#142e3a';g.fillRect(121,88,38,6);
   g.font='bold 10px Arial';g.fillText('COINS',140,128);
   g.fillStyle='#f3eee0';g.fillRect(59,146,116,27);g.fillStyle='#243a49';g.font='bold 12px monospace';g.fillText('213 555 0198',117,160);
-  const keys=['1','2','3','4','5','6','7','8','9','*','0','#'];
-  const letters=['','ABC','DEF','GHI','JKL','MNO','PRS','TUV','WXY','','OPER',''];
-  g.fillStyle='#384b55';g.fillRect(60,187,116,144);
-  for(let i=0;i<12;i++){
-   const x=64+i%3*37,y=192+Math.floor(i/3)*34;
-   g.fillStyle='#82908e';g.fillRect(x,y,33,30);g.fillStyle='#ecede1';g.fillRect(x,y,30,27);
-   g.fillStyle='#173346';g.font='bold 16px Arial';g.fillText(keys[i],x+15,y+11);
-   g.font='bold 7px Arial';g.fillText(letters[i],x+15,y+22);
-  }
   g.fillStyle='#354e5d';g.fillRect(70,353,95,51);g.fillStyle='#152a36';g.fillRect(78,365,80,24);
   g.fillStyle='#e2e4da';g.fillRect(78,363,80,5);g.fillStyle='#354650';g.font='bold 9px Arial';g.fillText('COIN RETURN',116,417);
  });
@@ -45,8 +37,9 @@ function paintAtlas(g){
   g.fillRect(12,64,w-24,3);g.font='bold 14px Arial';g.fillText('MONDAY – SATURDAY',w/2,88,w-18);
   g.font='24px monospace';g.fillText('5:00 PM',w/2,122);g.font='11px Arial';g.fillText('UNITED STATES',w/2,166);g.fillText('POSTAL SERVICE',w/2,183);
  });
+ cell('keys',(w,h)=>paintOutdoorKeys(g,w,h));
  cell('directory',(w,h)=>{
-  g.fillStyle='#d8bd58';g.fillRect(0,0,w,h);g.fillStyle='#464338';g.font='bold 13px Arial';g.fillText('SHERMAN OAKS',w/2,21,w-8);
+  g.fillStyle='#d8bd58';g.fillRect(0,0,w,h);g.fillStyle='#464338';g.font='bold 17px Arial';g.fillText('PHONE BOOK',w/2,21,w-8);
   g.fillRect(7,39,w-14,2);g.font='bold 20px Georgia';g.fillText('Yellow',w/2,63);g.fillText('Pages',w/2,87);
  });
 }
@@ -59,6 +52,7 @@ export function buildIntersectionFurniture({material,box,beam,cylinder,add,at,me
  const ink=material('intersection shared printed details',0xffffff,{map,roughness:.69});
  const up=new T.Vector3(0,1,0),sphere=new T.SphereGeometry(1,8,5);
  const dome=new T.CylinderGeometry(.30,.30,.72,12,1,false,0,Math.PI);dome.rotateZ(Math.PI/2);
+ const keyFaces=outdoorKeyFaces(512,512,regions.keys);
  const faces=Object.fromEntries(Object.entries(regions).map(([name,[x,y,w,h]])=>{
   const geo=new T.PlaneGeometry(1,1),uv=geo.attributes.uv;
   for(let i=0;i<uv.count;i++)uv.setXY(i,(x+1+uv.getX(i)*(w-2))/512,1-(y+h-1-uv.getY(i)*(h-2))/512);
@@ -84,14 +78,7 @@ export function buildIntersectionFurniture({material,box,beam,cylinder,add,at,me
   p.box(0,2.07,0,.86,.075,.54,silver);p.box(0,1.98,.246,.80,.12,.035,blue);
   p.art('telephone',0,1.98,.265,.77,.104);
   p.box(0,.731,.015,.81,.055,.50,silver);
-  p.box(0,1.355,-.017,.34,.75,.12,iron);p.art('dial',0,1.355,.045,.317,.713);
-  p.box(-.127,1.55,.085,.058,.032,.07,silver);
-  const handle=[[-.124,1.32,.104],[-.109,1.365,.145],[-.108,1.49,.145],[-.124,1.535,.104]];
-  for(let i=1;i<handle.length;i++)p.rod(handle[i-1],handle[i],.022,iron);
-  for(const y of [1.317,1.539])p.ball(-.125,y,.10,.043,.042,.044,iron);
-  const cord=[[-.124,1.30,.132],[-.151,1.10,.16],[-.096,1.02,.18],[-.043,1.075,.15],[-.038,1.24,.09]];
-  for(let i=1;i<cord.length;i++)p.rod(cord[i-1],cord[i],.009,iron);
-  p.box(.234,.853,.03,.205,.17,.058,blue);p.art('directory',.234,.853,.061,.195,.15);
+  buildOutdoorPhoneFixtures(p,{metal:silver,dark:iron,pages:silver},p.art,()=>p.mesh(keyFaces,0,0,0,ink));
   // Reuse the existing fixture emission, which stays warm in night and snow.
   p.box(0,2.022,.015,.66,.018,.30,glow);
  }
@@ -113,6 +100,6 @@ export function buildIntersectionFurniture({material,box,beam,cylinder,add,at,me
   p.box(.70,7.13,2.5,.58,.18,.36,iron);
   p.box(.70,7.029,2.5,.49,.023,.30,glow);
  }
- for(const geometry of [sphere,dome,...Object.values(faces)])geometry.dispose();
+ for(const geometry of [sphere,dome,keyFaces,...Object.values(faces)])geometry.dispose();
  return {payphones:intersectionPayphones.length,mailboxes:intersectionMailboxes.length,streetlights:intersectionStreetlights.length,atlasSize:512};
 }

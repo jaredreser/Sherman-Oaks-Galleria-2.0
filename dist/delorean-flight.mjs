@@ -9,6 +9,7 @@ import {castleParkSolidHeight} from './castle-park-plan.mjs';
 import {fireStationSolidHeight} from './fire-station-plan.mjs';
 import {liberaceSolidHeight} from './liberace-house-plan.mjs';
 import {laReinaSolidHeight} from './la-reina-plan.mjs';
+import {carWashFlightHeight} from './encino-car-wash-plan.mjs';
 import {mobilFlightHeight} from './mobil-station-plan.mjs';
 import {hayvenhurstSolidHeight} from './hayvenhurst-estate-plan.mjs';
 import {roofSurfaceHeight} from './roof-walk.mjs';
@@ -96,6 +97,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
  lift(castleParkSolidHeight(x,z));
  lift(fireStationSolidHeight(x,z));
  lift(mobilFlightHeight(x,z));
+ lift(carWashFlightHeight(x,z));
  lift(laReinaSolidHeight(x,z,!modern&&worldDamage.activeEra==='brick'));
  lift(liberaceSolidHeight(x,z));
  lift(hayvenhurstSolidHeight(x,z));
