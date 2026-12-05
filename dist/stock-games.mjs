@@ -1,10 +1,12 @@
-// North American releases. The small illustrations are original shelf art.
-export const gameStock = (() => {
- const ps='PlayStation',sat='Sega Saturn',nes='Nintendo Entertainment System',gen='Sega Genesis',n64='Nintendo 64';
+// North American releases. Original illustrations, not downloaded game covers.
+// These are representative period selections, not a claim about a tenant's inventory.
+const gameInventory = (() => {
+ const ps='PlayStation',sat='Sega Saturn',nes='Nintendo Entertainment System',gen='Sega Genesis',n64='Nintendo 64',snes='Super Nintendo',sms='Sega Master System',pc='MS-DOS',atari='Atari 2600';
  function cover(platform,title,subtitle,colors,illustrate){
   return (g,w,h)=>{
-   const landscape=platform===n64,width=landscape?348:200;
+   const landscape=platform===n64||platform===snes,width=landscape?348:200;
    g.save();g.scale(w/width,h/248);
+   g.beginPath();g.rect(0,0,width,248);g.clip();
    const [sky,ground,letter]=colors;
    const gradient=g.createLinearGradient(0,0,170,220);gradient.addColorStop(0,sky);gradient.addColorStop(1,ground);
    g.fillStyle=gradient;g.fillRect(0,0,width,248);
@@ -26,21 +28,21 @@ export const gameStock = (() => {
    };
    const brush={g,platform,polygon,oval,rect,line,type,stars,fighter};
    if(landscape){
-    // The North American N64 carton is wide. Give its illustration and lettering separate space.
+    // North American SNES and N64 cartons are wide, unlike NES boxes and PC big boxes.
     g.save();g.translate(-18,-27);g.scale(1.32,1.32);illustrate(brush);g.restore();
     const vignette=g.createLinearGradient(154,0,252,0);
     vignette.addColorStop(0,'rgba(17,20,32,0)');vignette.addColorStop(1,'rgba(17,20,32,.86)');
     rect(vignette,154,0,194,248);
     rect('#352c32',0,0,348,28);type('NINTENDO',53,15,12,'#fff3d9','bold Arial',84);
     for(const [i,color] of ['#497ec8','#df4d37','#ebb84b','#52934e'].entries())rect(color,279+i*15,0,15,4);
-    type('NINTENDO 64',292,16,12,'#f8efd9','bold Arial',94);
+    type(platform===snes?'SUPER NINTENDO':'NINTENDO 64',282,16,12,'#f8efd9','bold Arial',112);
     rect(letter,201,89,28,3);rect('rgba(255,242,207,.45)',232,90,98,1);
     const isZelda=title==='ZELDA';
     if(isZelda)type('THE LEGEND OF',266,108,14,'#fff2c3','bold Georgia',129);
     type(title,263,134,isZelda?39:30,letter,isZelda?'bold Georgia':'italic 900 Arial',153);
     type(subtitle,264,166,23,'#fff6db',isZelda?'bold Georgia':'bold Arial',151);
     rect('#27262a',0,217,348,31);type('GAME PAK',52,233,12,'#f8eecf','bold Arial',78);
-    line('#877e73',1,[103,233],[185,233]);type('NINTENDO 64',274,233,13,'#f2e9ce','bold Arial',105);
+    line('#877e73',1,[103,233],[185,233]);type(platform===snes?'SUPER NINTENDO':'NINTENDO 64',270,233,13,'#f2e9ce','bold Arial',122);
     g.strokeStyle='rgba(255,255,255,.40)';g.lineWidth=2;g.strokeRect(1.5,1.5,345,245);g.restore();return;
    }
    illustrate(brush);
@@ -51,7 +53,8 @@ export const gameStock = (() => {
     if(platform===sat)for(let i=0;i<8;i++)rect('#a3a6ad',1,25+i*4,17,1);
     g.save();g.translate(10,124);g.rotate(-Math.PI/2);type(platform===ps?'PlayStation':'SEGA SATURN',0,0,14,platform===ps?'white':'#252c39','bold Arial',196);g.restore();
    }else{
-    rect('#15171b',0,0,200,24);type(platform===gen?'G E N E S I S':'Nintendo ENTERTAINMENT SYSTEM',100,12,13,'#eeeadd','bold Arial',181);
+    const masthead=platform===gen?'G E N E S I S':platform===sms?'SEGA MASTER SYSTEM':platform===pc?'IBM PC · MS-DOS':platform===atari?'ATARI 2600':'Nintendo ENTERTAINMENT SYSTEM';
+    rect(platform===sms?'#f2eee5':'#15171b',0,0,200,24);type(masthead,100,12,13,platform===sms?'#333841':'#eeeadd','bold Arial',181);
    }
    const x=cd?110:100;
    if(title==='ZELDA')rect('#b59a50',cd?20:0,165,200,83);
@@ -180,6 +183,75 @@ export const gameStock = (() => {
   streets({rect,line,fighter}){for(let j=0;j<10;j++){const y=53+(j*37)%55;rect('#292738',j*22,y,20,125-y);for(let k=0;k<3;k++)rect('#f19951',j*22+6,y+9+k*10,4,4);}fighter(78,121,1,'#dedbcc','#d7a67e','#dbc176','#c1433e',true);fighter(136,119,-1,'#b34644','#cf9b78','#443438',null,true);},
   dolphin({g,oval,polygon,line}){for(let j=0;j<6;j++)line(j%2?'#66b1be':'#428f9d',2,[-8,148+j*7],[49,142+j*8],[115,153+j*3],[192,139+j*6]);
    g.fillStyle='#a8ced6';g.beginPath();g.moveTo(36,142);g.bezierCurveTo(64,125,82,93,109,86);g.lineTo(106,73);g.lineTo(124,82);g.bezierCurveTo(144,79,149,91,154,95);g.lineTo(174,95);g.bezierCurveTo(166,110,144,104,129,109);g.lineTo(107,127);g.lineTo(111,113);g.bezierCurveTo(89,119,68,137,53,141);g.lineTo(41,153);g.lineTo(42,144);g.lineTo(28,140);g.fill();oval('#2c485f',145,94,2,2);},
+  plumber({rect,polygon,oval,type}){
+   for(const [x,y] of [[22,65],[141,53]]){oval('#e9f1d4',x,y,22,7);oval('#f7f6dc',x+8,y-5,12,8)}
+   polygon('#4d9160',[0,173],[34,112],[57,150],[93,102],[136,173]);
+   rect('#477d4c',143,119,35,55);rect('#6ca65d',140,115,41,10);
+   rect('#d15c38',42,155,30,19);rect('#e0a04d',45,157,24,3);rect('#dba64a',41,81,29,27);type('?',55,95,23,'#fff0b3');
+   // A small original block-cut illustration of a leaping plumber.
+   const pixels=['..rrrr..','...rrrrr','.hsss...','hhshss..','.hssss..','..rbbrr.','.rrbbrrr','wrrbbyww','wwbbb...','..bb.b..','.bbb.bb.','.hh..hhh'];
+   const ink={r:'#cb4030',h:'#624131',s:'#efbc7a',b:'#3d6295',w:'#fff2d4',y:'#f1ce61'};
+   pixels.forEach((row,y)=>[...row].forEach((p,x)=>{if(ink[p])rect(ink[p],75+x*6,78+y*6,6,6)}));
+  },
+  turnips({rect,polygon,oval,line,type}){
+   polygon('#66934d',[0,162],[43,118],[63,128],[105,106],[142,141],[200,112],[200,179],[0,179]);
+   for(const x of [30,155]){rect('#987a50',x,101,15,67);polygon('#6b9e60',[x-20,110],[x+8,72],[x+35,111])}
+   oval('#e7af7c',98,105,21,23);oval('#cc4438',96,84,24,10);rect('#c44434',89,82,35,8);rect('#684539',104,114,17,4);
+   oval('#3d6297',97,146,21,25);polygon('#d54537',[78,128],[64,109],[58,112],[67,137],[83,145]);
+   oval('#f4e5bf',57,102,11,10);polygon('#4c8745',[51,96],[39,81],[54,88],[56,74],[62,92]);
+   oval('#f4e5bf',133,135,12,14);line('#7da751',3,[131,123],[128,113],[139,120]);type('M',99,83,11,'#f2e2b8');
+  },
+  blueRobot({rect,polygon,oval,line}){
+   for(let i=0;i<9;i++){rect('#324863',i*24,90-i%3*13,18,87+i%3*13);rect('#e7ba63',i*24+5,98-i%3*13,4,5)}
+   oval('#347da8',100,89,27,29);oval('#83c2d3',99,79,20,21);rect('#286c98',92,61,11,30);oval('#edc9a3',101,97,18,17);
+   rect('#25405b',103,92,3,7);rect('#25405b',114,91,3,7);oval('#74bdd0',98,133,21,24);
+   polygon('#2a79a8',[83,145],[76,171],[92,173],[102,148]);polygon('#2a79a8',[109,146],[119,166],[136,168],[128,156],[117,138]);
+   polygon('#347ba9',[118,118],[141,112],[155,119],[153,135],[130,137],[116,131]);oval('#77c1d1',151,124,9,13);oval('#243c55',153,124,5,8);
+   line('#f4d67d',3,[167,124],[185,122]);
+  },
+  commandos({polygon,rect,fighter,line}){
+   for(let i=0;i<8;i++){const x=i*28;polygon(i%2?'#2c5b46':'#3c6c48',[x-12,177],[x+3,80],[x+7,126],[x+26,93],[x+13,151],[x+22,174]);}
+   polygon('#736343',[63,168],[84,127],[119,130],[151,176]);fighter(84,112,1,'#567b95','#c99972','#443428','#cb4940',true);fighter(139,121,-1,'#a34b3e','#c48a61','#3c3028',null,true);
+   rect('#252d32',66,134,82,7);rect('#a2a394',135,134,23,3);line('#edb65d',2,[164,135],[183,131]);
+  },
+  fallingBlocks({rect,line}){
+   const parts=[['#d0a041',[[0,0],[1,0],[0,1],[1,1]]],['#66b5b4',[[0,0],[0,1],[0,2],[0,3]]],['#b46183',[[0,0],[1,0],[2,0],[1,1]]],['#cb6c43',[[0,0],[0,1],[0,2],[1,2]]],['#759759',[[1,0],[2,0],[0,1],[1,1]]]];
+   for(let i=0;i<parts.length;i++){const [c,shape]=parts[i],ox=31+i*29,oy=64+i%3*21;shape.forEach(([x,y])=>{rect(c,ox+x*13,oy+y*13,12,12);line('#f7dbac',1,[ox+x*13,oy+y*13+11],[ox+x*13,oy+y*13],[ox+x*13+11,oy+y*13]);});}
+   for(let y=0;y<3;y++)for(let x=0;x<10;x++)if((x+y*3)%6)rect(['#507e94','#ad5d5e','#c99c43'][(x+y)%3],25+x*15,145+y*12,14,11);
+  },
+  galacticQuest({polygon,oval,line,stars}){
+   stars('#e7d7b3');oval('#cf795e',148,65,27,27);oval('#eab481',143,61,21,23);
+   polygon('#6d7291',[0,171],[30,121],[54,145],[87,103],[119,138],[153,123],[200,168]);
+   polygon('#ede1d2',[70,110],[101,100],[130,157],[99,151],[73,172]);
+   oval('#8e5748',91,88,18,24);oval('#e3b491',95,91,11,15);polygon('#bb5453',[78,109],[101,108],[113,141],[86,146]);
+   polygon('#485d82',[86,139],[94,166],[82,174],[76,171],[82,138]);polygon('#485d82',[101,139],[114,164],[115,173],[103,174],[95,146]);
+   line('#a8d3d1',4,[121,157],[145,96]);line('#e3c47f',4,[127,137],[143,143]);
+  },
+  royalQuest({rect,polygon,oval,line}){
+   oval('#efd390',148,66,31,31);polygon('#385a50',[0,157],[31,109],[54,130],[84,99],[128,137],[169,117],[200,161]);
+   rect('#d0b57e',45,102,93,66);for(const [x,y] of [[34,81],[119,73]]){rect('#c4a46e',x,y,27,89);polygon('#634b61',[x-6,y],[x+13,y-24],[x+33,y]);for(let k=0;k<3;k++)rect('#725a52',x+8,y+13+k*15,7,9);}
+   oval('#5b4c4b',90,151,13,22);rect('#5b4c4b',77,149,26,24);line('#c6b58b',10,[86,172],[65,184],[20,184]);
+   polygon('#e4ba52',[79,92],[77,72],[86,79],[92,66],[98,79],[108,72],[104,92]);
+  },
+  spaceJanitor({rect,polygon,oval,line,stars}){
+   stars('#f1e6c9');oval('#ba9e87',157,74,24,24);line('#e7c69e',3,[120,83],[150,69],[185,64]);
+   polygon('#697e8a',[16,168],[57,132],[119,141],[189,174]);oval('#6fadc0',100,91,31,32);oval('#1c354c',100,89,24,23);oval('#e7c092',100,93,16,18);
+   polygon('#cfdee0',[78,119],[102,112],[126,122],[129,151],[114,163],[82,158],[72,141]);rect('#586e83',88,129,23,14);rect('#a4b8bc',88,161,10,19);rect('#a4b8bc',110,159,10,21);
+   line('#d6bd8e',4,[145,93],[138,170]);for(let x=130;x<149;x+=4)line('#b6a587',3,[139,164],[x,178]);
+  },
+  yar({rect,polygon,oval,line,stars}){
+   stars('#eddbbd');for(let i=0;i<15;i++)rect(['#b85b62','#67a2ad','#bc9b66'][i%3],78,34+i*9,29,6);
+   oval('#cfce8a',61,102,13,28);polygon('#77a49b',[58,95],[27,67],[31,109],[56,116]);polygon('#90b3a1',[65,93],[92,60],[86,106],[64,119]);
+   oval('#c8cf8e',63,76,12,12);line('#ead7a4',2,[58,68],[49,53]);line('#ead7a4',2,[68,68],[78,53]);
+   for(let y=0;y<7;y++)for(let x=0;x<3;x++)if(x!==0||y%2===0)rect('#c96352',138+x*11,68+y*12,9,10);
+   line('#f3d480',3,[80,112],[124,111]);
+  },
+  dinosaurLand({rect,polygon,oval,type}){
+   for(let i=0;i<4;i++){const x=25+i*44;oval(i%2?'#75b592':'#8bbf8b',x,130,22,49);oval('#e5e9ba',x-6,116,3,7);oval('#e5e9ba',x+5,116,3,7);}
+   polygon('#d9b76e',[0,162],[200,162],[200,186],[0,186]);rect('#80a657',0,159,200,8);
+   oval('#4e9b5e',109,133,23,29);oval('#69b56b',128,106,31,24);oval('#e1e2b0',127,113,28,15);oval('#f5efd5',116,83,11,17);oval('#f5efd5',131,82,10,17);oval('#2d4540',120,84,3,7);oval('#2d4540',135,83,3,7);
+   oval('#e3b382',88,96,16,18);oval('#cd4938',88,81,21,8);rect('#cd4938',82,80,28,7);oval('#426b95',86,126,16,18);oval('#c94838',78,114,9,12);oval('#cc793a',99,160,20,9);oval('#c47940',131,157,17,8);type('M',91,81,9,'#f2e5bd');
+  },
   hardware({platform,rect,oval,polygon,line}){
    const cart=platform===nes,grey=cart||platform===ps,body=grey?'#a6a6a0':'#35383b',front=grey?'#737776':'#1f2126';
    polygon(body,[42,122],[59,78],[151,78],[172,122]);rect(front,42,122,130,17);
@@ -189,9 +261,14 @@ export const gameStock = (() => {
   }
  };
  const stock=[];
- function game(platform,name,year,title,sub,colors,scene){
-  const size=platform===n64?[.252,.178,.041]:platform===ps?[.155,.14,.016]:platform===sat?[.16,.23,.027]:[.17,.23,.04];
-  stock.push({name,detail:platform+' · '+year,size,art:cover(platform,title,sub,colors,paint[scene])});
+ function makeGame(platform,name,year,title,sub,colors,scene){
+  const wide=platform===n64||platform===snes;
+  const size=wide?[.252,.178,.041]:platform===ps?[.142,.125,.016]:platform===sat?[.16,.23,.027]:platform===pc?[.23,.28,.045]:platform===sms?[.14,.195,.025]:[.17,.23,.04];
+  const format=platform===ps?'CD jewel case':platform===sat?'CD longbox':platform===pc?'PC big box · floppy disks':platform===sms?'cartridge clamshell':'cartridge carton';
+  return {name,year,releaseYear:year,region:'North America',platform,format,detail:platform+' · '+year+' · '+format,size,art:cover(platform,title,sub,colors,paint[scene])};
+ }
+ function game(...args){
+  const item=makeGame(...args);stock.push(item);return item;
  }
  game(ps,'Final Fantasy VII',1997,'FINAL FANTASY','VII',['#efeee0','#839eaa','#fff5dc'],'meteor');
  game(ps,'Crash Bandicoot',1996,'CRASH','BANDICOOT',['#f3a139','#446d4a','#ffda50'],'bandicoot');
@@ -246,7 +323,7 @@ export const gameStock = (() => {
   };
  }
  for(const [platform,name,year] of [[ps,'Sony PlayStation',1995],[sat,'Sega Saturn',1995],[nes,'Nintendo Entertainment System',1985],[gen,'Sega Genesis',1989]]){
-  stock.push({name,detail:'US hardware · '+year,size:[.29,.10,.35],art:cover(platform,name,'',['#7b9296','#323e4b','#fff3c0'],paint.hardware),model:consoleModel(platform)});
+  stock.push({name,year,releaseYear:year,region:'North America',platform,format:'console and controller',detail:'US hardware · '+year+' · console and controller',size:[.29,.10,.35],art:cover(platform,name,'',['#7b9296','#323e4b','#fff3c0'],paint.hardware),model:consoleModel(platform)});
  }
  game(ps,'Mortal Kombat Trilogy',1996,'MORTAL KOMBAT','TRILOGY',['#6e211d','#181a25','#ffe09a'],'trilogy');
  game(nes,"Kirby's Adventure",1993,'KIRBY’S','ADVENTURE',['#8997d1','#d186b5','#ffe4a2'],'dreamLand');
@@ -255,5 +332,34 @@ export const gameStock = (() => {
  game(n64,'The Legend of Zelda: Ocarina of Time',1998,'ZELDA','OCARINA OF TIME',['#d3ae68','#746042','#edc96e'],'timeFlute');
  game(n64,'Super Mario 64',1996,'SUPER MARIO','64',['#75bcd3','#629c87','#ffdc75'],'castleCourtyard');
  game(gen,'Sonic the Hedgehog 2',1992,'SONIC','THE HEDGEHOG 2',['#87d4d4','#448da6','#ffdd70'],'twinTails');
- return stock;
+ const find=name=>stock.find(item=>item.name===name);
+ const original=[
+  makeGame(nes,'Super Mario Bros.',1985,'SUPER MARIO','BROS.',['#85b5bf','#47755b','#ffe39b'],'plumber'),
+  makeGame(nes,'Super Mario Bros. 2',1988,'SUPER MARIO','BROS. 2',['#90bdd3','#5d8764','#ffe1a0'],'turnips'),
+  find('The Legend of Zelda'),
+  find('Metroid'),
+  makeGame(nes,'Mega Man 2',1989,'MEGA MAN','2',['#3b537a','#252b4f','#bde5e9'],'blueRobot'),
+  makeGame(nes,'Castlevania',1987,'CASTLEVANIA','',['#514467','#232a3b','#e7c074'],'castle'),
+  makeGame(nes,'Contra',1988,'CONTRA','',['#68917b','#273a3b','#f8bc68'],'commandos'),
+  makeGame(nes,'Tetris',1989,'TETRIS','',['#435b85','#242f51','#efdb9b'],'fallingBlocks'),
+  makeGame(sms,'Phantasy Star',1988,'PHANTASY','STAR',['#536d9c','#303658','#f4d79f'],'galacticQuest'),
+  makeGame(pc,'King’s Quest IV: The Perils of Rosella',1988,'KING’S QUEST','IV · THE PERILS OF ROSELLA',['#a8b5a2','#3b4f50','#f6deb0'],'royalQuest'),
+  makeGame(pc,'Space Quest',1986,'SPACE QUEST','THE SARIEN ENCOUNTER',['#30486d','#242a45','#f4d6a8'],'spaceJanitor'),
+  makeGame(atari,'Yars’ Revenge',1982,'YARS’','REVENGE',['#3f394d','#1b2536','#f0d88f'],'yar'),
+  find('Nintendo Entertainment System'),
+  find('Sega Genesis')
+ ];
+ // Keep the remembered 1990s games and hardware; the old export retains its index order.
+ const later=[...stock.filter(item=>item.year>=1990),
+  makeGame(snes,'Super Mario World',1991,'SUPER MARIO','WORLD',['#88bdce','#5a936b','#ffe0a1'],'dinosaurLand'),
+  makeGame(pc,'Doom II',1994,'DOOM','II · IBM PC',['#473044','#ad522e','#ffd265'],'inferno')
+ ];
+ find('Mortal Kombat Trilogy').detail+=' · the game in Jared’s 1997 trade-in memory';
+ return {legacy:stock,original,later};
 })();
+
+// year/releaseYear describe this platform's North American release, not its Japanese debut.
+// In particular, Super Mario Bros. 3 remains in the 1990s despite its 1988 Japanese release.
+export const gameStock=gameInventory.legacy;
+export const gameStock1980s=gameInventory.original;
+export const gameStock1990s=gameInventory.later;

@@ -4,10 +4,15 @@ import {boothView,boothFurniture} from './window-booth.mjs';
 import {makeAuditoriumPlan} from './auditorium.mjs';
 import {mayDoor,northGarageHeight} from './north-parking.mjs';
 import {northLinkHeight,mallFloorRise} from './north-garage-stairs.mjs';
-import {lowerPlazaHeight,lowerPlaces} from './lower-plaza-plan.mjs';
+import {lowerPlazaHeight,lowerPlaces,onParkingDrive,lowerParking} from './lower-plaza-plan.mjs';
 import {historyWallStop} from './history-wall.mjs';
-import {cabinetGames} from './arcade-art.mjs';
+import {arcadeGamesForEra} from './arcade-art.mjs';
+import {retailTenantName} from './retail-tenants.mjs';
 import {districtHeight,nearSegment,streetPlaces,inRect,pointInOutline,gridMetres} from './district-plan.mjs';
+import {worldDamage} from './world-damage.mjs';
+import {vehicleRamp} from './vehicle-ramp-plan.mjs';
+import {freewayHeight} from './freeway-plan.mjs';
+import {regionalRoadHeight} from './regional-roads-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
 // The retail directory is diagrammatic. Metres and elevations are estimates.
 export const SCALE = gridMetres;
@@ -145,7 +150,19 @@ const suites = {
  "157": "Hoffman Barber & Beauty Supply",
  "399": "Rest Rooms"
 };
-export const suiteName=id=>suites[id]||'';
+// Documented early tenants and later recollections have separate identities.
+// The source notes in retail-tenants distinguish exact bays from nearby memories.
+export const suiteName=(id,finish='photo')=>retailTenantName(id,suites[id]||'',finish);
+export function placeName(place,finish='photo'){
+ if(place.suite)return (place.shopInterior?'Inside ':'')+suiteName(place.suite,finish);
+ const era=finish==='brick'?'1980s':'1990s';
+ if(place.id==='arcade')return 'Time-Out · '+era+' arcade';
+ if(place.id==='arcade-floor')return 'Inside Time-Out · '+era;
+ if(place.id==='arcade-favorites')return 'Time-Out · '+era+' multiplayer';
+ if(place.id==='arcade-fighters')return 'Time-Out · '+era+(finish==='brick'?' action games':' fighting games');
+ if(place.id==='canyon-flight')return 'Time-Out · '+(finish==='brick'?'Felix the Cat pinball':'Thunder Blade');
+ return place.name;
+}
 // Each row lists its public frontage in walking order, then the back boundary.
 // Breaks in a frontage are retained even where the next suite changes angle.
 const block=(front,back,ids)=>({front,poly:[...front,...back],ids});
@@ -177,21 +194,39 @@ export const blocks=[
  ]
 ];
 export const arcade = blocks[2][7];
-// The classics follow three walls. Back-to-back multiplayer machines share the
-// centerline of the rectangular play floor (x = 253.5), clear of both aisles.
+// Both eras use the same twenty positions. Larger multiplayer machines stay in
+// the back-to-back center bank, preserving the two three-metre play aisles.
 const westWall=238.6,eastWall=268.4,bankCenter=253.5,bankOffset=1.3;
 const westFacing=-Math.PI/2,eastFacing=Math.PI/2;
 const stationZ=[212.6,218.2,223.8,229.4];
-export const arcadeCabinets=[
- ...[212.6,218.2,223.8,229.4].map((z,i)=>[i,[eastWall,z],westFacing]),
- ...[216.8,231.4,236.0].map((z,i)=>[4+i,[westWall,z],eastFacing]),
- ...[245.4,261.6].map((x,i)=>[7+i,[x,238.4],Math.PI]),
- ...[10,12,13,16].map((i,station)=>[i,[bankCenter-bankOffset,stationZ[station]],westFacing]),
- ...[9,11,14,15].map((i,station)=>[i,[bankCenter+bankOffset,stationZ[station]],eastFacing])
-].map(([i,p,yaw])=>{
- const game=cabinetGames[i],width=[.87,1.12,1.37,1.59][(game.players||1)-1];
- return {p,yaw,game,width};
-});
+const arcadeWallSlots=[
+ ...stationZ.map(z=>({p:[eastWall,z],yaw:westFacing})),
+ ...[216.8,231.4,236.0].map(z=>({p:[westWall,z],yaw:eastFacing})),
+ ...[245.4,261.6].map(x=>({p:[x,238.4],yaw:Math.PI})),
+ {p:[eastWall,206.8],yaw:westFacing},
+ {p:[westWall,212.2],yaw:eastFacing},
+ {p:[bankCenter,238.4],yaw:Math.PI}
+];
+const arcadeCenterSlots=[
+ ...stationZ.map(z=>({p:[bankCenter-bankOffset,z],yaw:westFacing})),
+ ...stationZ.map(z=>({p:[bankCenter+bankOffset,z],yaw:eastFacing}))
+];
+function makeArcadeCabinets(finish){
+ const games=arcadeGamesForEra(finish),wide=games.filter(game=>game.players>2);
+ if(games.length!==arcadeWallSlots.length+arcadeCenterSlots.length||wide.length>arcadeCenterSlots.length)
+  throw new RangeError('Time-Out needs twenty games with at most eight large multiplayer cabinets.');
+ // Fill spare island positions with two-player games, then later single-player
+ // selections. This leaves the early classics available for the perimeter.
+ const centerGames=[...wide,...games.filter(game=>game.players===2),
+  ...games.filter(game=>(game.players||1)===1).reverse()].slice(0,arcadeCenterSlots.length);
+ const centerSet=new Set(centerGames),wallGames=games.filter(game=>!centerSet.has(game));
+ const fit=(slot,game)=>({...slot,game,width:[.87,1.12,1.37,1.59][(game.players||1)-1]});
+ return [...arcadeWallSlots.map((slot,i)=>fit(slot,wallGames[i])),
+  ...arcadeCenterSlots.map((slot,i)=>fit(slot,centerGames[i]))];
+}
+const arcadeLayouts={brick:makeArcadeCabinets('brick'),photo:makeArcadeCabinets('photo')};
+export const arcadeCabinetsForEra=(finish='photo')=>arcadeLayouts[finish==='brick'?'brick':'photo'];
+export const arcadeCabinets=arcadeCabinetsForEra();
 export const inside=pointInOutline;
 // One frontage definition cuts the same doorway in display glass and collision.
 export function shopFace(b,i){
@@ -211,15 +246,18 @@ export function shopFace(b,i){
 }
 // Clearances are in metres. The tapered bays follow the angled directory frontage.
 const retailBays=[
- [144,'comic-city',3.05,-3.05,3.05,5.10,5.10],
+ [144,'comic-city',3.05,-3.05,3.05,5.10,5.10,'photo'],
  [106,'kb-toys',2.18,-2.85,.62,3.95,3.95],
  [114,'foot-locker',2.18,-.58,2.80,3.95,3.95],
  [133,'millers-outpost',3.12,-3.12,3.12,5.20,5.20],
- [238,'software-etc',2.36,-2.36,2.36,5.10,3.30],
+ [238,'software-etc',2.36,-2.36,2.36,5.10,3.30,'photo'],
  [279,'metropolis-clothing',2.04,-2.04,2.04,4.70,4.70],
- [375,'sam-goody',2.48,-2.48,2.48,4.65,4.65],
- [380,'radio-shack',2.31,-2.31,2.31,4.65,4.65]
+ [375,'sam-goody',2.48,-2.48,2.48,4.65,4.65,'photo'],
+ [380,'radio-shack',2.31,-2.31,2.31,4.65,4.65],
+ [125,'licorice-pizza',2.55,-2.55,2.55,4.65,4.65,'brick'],
+ [121,'b-dalton',2.55,-2.55,2.55,4.65,4.65,'brick']
 ];
+export const retailRoomActive=(room,finish='photo')=>!room.finish||room.finish===finish;
 function shelfEdge(a,b){
  const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz)*SCALE;
  const tx=dx*SCALE/length,tz=dz*SCALE/length;
@@ -230,7 +268,7 @@ function shelfEdge(a,b){
   return along>-.12 && along<length+.12 && depth>-.12 && depth<.57;
  }};
 }
-export const retailRooms=retailBays.map(([id,slug,half,left,right,ld,rd])=>{
+export const retailRooms=retailBays.map(([id,slug,half,left,right,ld,rd,finish])=>{
  const level=blocks.findIndex(rows=>rows.some(b=>b.ids.includes(id)));
  const b=blocks[level].find(b=>b.ids.includes(id));
  const front=b.ids.flatMap((suite,i)=>suite===id?[shopFace(b,i)]:[]).filter(f=>f.open).sort((a,b)=>b.w-a.w)[0];
@@ -239,8 +277,8 @@ export const retailRooms=retailBays.map(([id,slug,half,left,right,ld,rd])=>{
  const racks=poly.slice(0,3).map((p,i)=>shelfEdge(p,poly[i+1]));
  const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]);
  const bounds=[Math.min(...xs)-2,Math.min(...zs)-2,Math.max(...xs)+2,Math.max(...zs)+2];
- const view={id:'inside-'+slug,name:'Inside '+suiteName(id),level,p:pos(0,-1.08),target:pos((left+right)/2,-(ld+rd)/2),pitch:-.07};
- return {id,slug,level,front,pos,poly,racks,bounds,view};
+ const view={id:'inside-'+slug,name:'Inside '+suiteName(id,finish),suite:id,shopInterior:true,finish,level,p:pos(0,-1.08),target:pos((left+right)/2,-(ld+rd)/2),pitch:-.07};
+ return {id,slug,level,finish,front,pos,poly,racks,bounds,view};
 });
 export const courtBenches=[
  {p:[128,147],yaw:-.54},{p:[147,224],yaw:-.62},
@@ -363,7 +401,10 @@ export const holes=[[],atriumOpening(1,middleLandingRim),atriumOpening(2)];
 export const groundCourtOutline=atriumOpening(1,[[175,207]]);
 export const liftCenter=[175,232];
 export function inCabin(x,z){return x>=170.95&&x<=178.4&&Math.abs(z-232)<=3.44}
-export const lookouts=[[111,152],stairPoint(9,17.8),[132,213],[159,193],[191,213],[189,241]];
+// Set the southeast support back onto the balcony so the whole approach to
+// the upper escalator remains clear. The same centers place the columns,
+// rounded lookout decks, curved guards, and walking obstacles.
+export const lookouts=[[111,152],stairPoint(9,17.8),[132,213],[159,193],[191,213],[194,243]];
 export const liftDock=[[142,229],[171.4,229],[171.4,235],[142,235]];
 function escalatorLanding(start,end,left,right){
  return [[start,left],[start,right],[end,right],[end,left]].map(([t,s])=>escalatorPoint(t,s));
@@ -374,7 +415,35 @@ const onPad=(x,z,poly,margin=.09)=>inside(x,z,poly)||poly.some((a,i)=>nearSegmen
 export const nearEscalatorDock=(x,z,f,margin=.09)=>floorEscalatorDocks(f).some(p=>onPad(x,z,p,margin));
 export const isDeck=(x,z,f)=>landings[f].some(p=>onPad(x,z,p))||onPad(x,z,liftDock)||nearEscalatorDock(x,z,f)||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
 
-export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
+export function heightAt(x,z,previous,liftY=0,openTunnel=false,modern=false) {
+ const ramp=vehicleRamp.heightAt(x,z,previous);
+ if(ramp!==undefined)return ramp;
+ const base=baseHeightAt(x,z,previous,liftY,openTunnel,modern);
+ if(Number.isFinite(base)){
+  const same=h=>Number.isFinite(h)&&Math.abs(h-base)<.001;
+  const support=Math.abs(base)<.26||same(northGarageHeight(x,z,previous))||
+   same(freewayHeight(x,z,previous,openTunnel))||same(regionalRoadHeight(x,z,previous))||
+   (onParkingDrive(x,z)||inRect(x,z,lowerParking))&&same(lowerPlazaHeight(x,z,previous,RISE,modern));
+  if(!worldDamage.surfaceRemoved(x,z,base,{support}))return base;
+ }
+ const passage=worldDamage.floorAt(x,z,previous);
+ if(passage!==undefined)return passage;
+ return null;
+}
+
+// Undamaged architecture is also used to validate a new temporary ramp.
+export function baseHeightAt(x,z,previous,liftY=0,openTunnel=false,modern=false) {
+ // The rebuilt property has its own circulation and elevations. Shared parking
+ // stays in exactly the same coordinates, while the vanished mall has no floors.
+ if(modern){
+  const north=z< -49?northLinkHeight(x,z,previous):undefined;
+  if(north!==undefined)return north;
+  const garage=northGarageHeight(x,z,previous);
+  if(garage!==undefined)return garage;
+  const lower=lowerPlazaHeight(x,z,previous,RISE,true);
+  if(lower!==undefined)return lower;
+  return districtHeight(x,z,previous,RISE,false,true);
+ }
  const roof=roofWalkHeight(x,z,previous);
  if(roof!==undefined)return roof;
  const northLink=northLinkHeight(x,z,previous);
@@ -411,7 +480,7 @@ export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
   }
  }
  const f=Math.round(previous/RISE);
- if(f<0||f>2)return null;
+ if(f<0||f>2)return districtHeight(x,z,previous,RISE,openTunnel);
  if(mallWalls[f].some(edge=>nearSegment(x,z,edge)))return null;
  if(!inside(x,z,outer[f]))return districtHeight(x,z,previous,RISE,openTunnel);
  if(Math.abs(f*RISE-previous)>.34)return null;
@@ -420,14 +489,14 @@ export function heightAt(x,z,previous,liftY=0,openTunnel=false) {
  if(f===0 && protectorBlocks(x,z))return null;
  if(f===0 && courtBenches.some(b=>atBench(x,z,b)))return null;
  if(f===2&&pacificAuditorium.blocked(x,z))return null;
- if(retailRooms.some(r=>r.level===f && inRect(x,z,r.bounds) && r.racks.some(s=>s.blocks(x,z))))return null;
+ if(retailRooms.some(r=>r.level===f && retailRoomActive(r,openTunnel?'brick':'photo') && inRect(x,z,r.bounds) && r.racks.some(s=>s.blocks(x,z))))return null;
  if(isDeck(x,z,f))return f*RISE;
  if(f && inside(x,z,holes[f]))return null;
  if(shopWalls[f].some(edge=>nearSegment(x,z,edge,.55)))return null;
  if(f===2 && Math.hypot(x-boxOfficeCenter[0],z-boxOfficeCenter[1])*SCALE<cinemaBooth.radius+.08)return null;
  if(f===2 && (inRect(x,z,arcadeCounterBounds)||Math.hypot(x-arcadeChanger.p[0],z-arcadeChanger.p[1])<1.6||arcadeJambs.some(line=>nearSegment(x,z,line,.72))))return null;
  if(f===2 && Math.abs(x-canyonCabinet[0])*SCALE<1.13 && Math.abs(z-canyonCabinet[1])*SCALE<.74)return null;
- if(f===2 && arcadeCabinets.some(({p,yaw,width})=>{
+ if(f===2 && arcadeCabinetsForEra(openTunnel?'brick':'photo').some(({p,yaw,width})=>{
   const a=(x-p[0])*SCALE,b=(z-p[1])*SCALE;
   const depth=a*Math.sin(yaw)+b*Math.cos(yaw);
   return Math.abs(a*Math.cos(yaw)-b*Math.sin(yaw))<width/2+.015 && depth>-.405 && depth<.57;
@@ -443,6 +512,7 @@ export const places=[
  {id:"north-stairs",name:"North stairs",level:0,p:stairPoint(-50,1.5),target:northPier,pitch:.24},
  boothView,
  {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
+ {id:'simply-italian',name:'Simply Italian · Pink neon sign',suite:205,level:1,p:[201.17741935483872,364.741935483871],target:[211.5,357],pitch:.50,fov:65},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
  {id:"perrys-pizza",name:"Perry’s Pizza counter",level:2,p:[197.1,179],target:[201,180],pitch:-.10},
  {id:"orange-julius",name:"Orange Julius counter",level:2,p:[226,231.3],target:[226,240],pitch:-.12},
@@ -455,7 +525,7 @@ export const places=[
  {id:"canyon-flight",name:"Time-Out · Thunder Blade",level:2,p:[258.5,205.4],target:[268,201.6],pitch:-.16,fov:68},
  {id:"arcade-floor",name:"Inside Time-Out",level:2,p:[247.0,203.0],target:[254.0,222],pitch:-.055,fov:80},
  {id:"arcade-favorites",name:"Time-Out multiplayer cabinets",level:2,p:[262.5,210.5],target:[254.8,218.4],pitch:-.045,fov:74},
- {id:"arcade-fighters",name:"Time-Out fighting games",level:2,p:[244.5,210.5],target:[252.2,218.4],pitch:-.045,fov:74},
+ {id:"arcade-fighters",name:"Time-Out fighting games",level:2,p:[261.6,214],target:[268.4,218.2],pitch:-.045,fov:74},
  {id:"court-overlook",name:"Elevator court overlook",level:2,p:[142,191],target:[175,232],pitch:-.11},
  historyWallStop,
  {id:"elevator-court",name:"Elevator court",level:0,p:[149,201],target:[175,232],pitch:.14},
@@ -470,7 +540,8 @@ export const places=[
   ['radio-shack',380,2,[111,63],[101,73],.29],
   ['sam-goody',375,2,[143,130],[143,115],.27],
   ['chipyard',352,2,[122,205],[109,204.5],.30]
- ].map(([id,suite,level,p,target,pitch])=>({id,name:suiteName(suite),level,p,target,pitch})),
+ ].map(([id,suite,level,p,target,pitch])=>({id,suite,name:suiteName(suite),level,p,target,pitch})),
+ ...retailRooms.filter(r=>[121,125].includes(r.id)).map(r=>({id:r.slug,suite:r.id,name:suiteName(r.id,'brick'),level:r.level,p:r.front.point(.5,1.8),target:r.front.point(.5,-1),pitch:.18})),
  {id:"slavicks-plaza",name:"Slavick’s · Lower Plaza entrance",level:0,p:[173,263],target:[149,254.5],pitch:.07},
  pacificAuditorium.view,
  ...lowerPlaces,

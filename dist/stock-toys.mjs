@@ -20,8 +20,8 @@ function toyPrime({box:b,oval:o}){
  b(0,.178,.002,.031,.030,.025,blue);b(0,.181,.016,.026,.004,.003,'#a3e7fa');
  b(0,.174,.017,.019,.011,.005,steel);
 }
-function toyTurtle({oval:o,box:b}){
- const green='#446d40',blue='#347eac',leather='#825232',yellow='#d29b49';
+function toyTurtle({oval:o,box:b},blue='#347eac',weapon='katana'){
+ const green='#446d40',leather='#825232',yellow='#d29b49';
  o(0,.064,-.010,.033,.038,.023,'#6c5836');o(0,.063,.006,.027,.033,.021,green);
  o(0,.064,.021,.022,.027,.008,yellow);b(0,.048,.023,.050,.008,.011,leather);
  o(0,.103,0,.023,.020,.019,green);o(0,.098,.014,.021,.012,.016,green);
@@ -31,7 +31,7 @@ function toyTurtle({oval:o,box:b}){
   o(s*.015,.031,.001,.011,.016,.011,green);o(s*.018,.021,.005,.011,.008,.010,blue);
   o(s*.019,.008,.009,.013,.008,.016,green);o(s*.031,.073,.002,.011,.014,.012,green);
   o(s*.037,.062,.012,.010,.008,.011,blue);o(s*.038,.056,.024,.010,.009,.013,green);
-  b(s*.039,.089,.029,.004,.059,.003,'#a96b34');b(s*.039,.065,.029,.013,.003,.008,leather);
+  if(weapon==='katana'){b(s*.039,.089,.029,.004,.059,.003,'#acb8c1');b(s*.039,.065,.029,.013,.003,.008,leather)}
  }
 }
 function toyHeMan({oval:o,box:b}){
@@ -136,8 +136,9 @@ function toyPackage(model,boxSize,bg,accent,headline,footer,publisher,theme){
   word(publisher,229,10,accent,'sans-serif');g.restore();
  };
 }
-function toyProduct(name,detail,size,model,style){
- return {name,detail,size,model,art:toyPackage(model,size,...style)};
+function toyProduct(name,year,maker,description,size,model,style){
+ // Year describes the original U.S. toy, not a later retro reissue.
+ return {name,year,era:year<1990?'1980s':'1990s',detail:maker+' · '+year+' original release. '+description,size,model,art:toyPackage(model,size,...style)};
 }
 function toyMuckman({oval:o,box:b}){
  const olive='#74763a',slime='#9faa4e',dark='#373a31',eye='#f4dcb8';
@@ -154,12 +155,191 @@ function toyMuckman({oval:o,box:b}){
  for(const y of [.082,.101,.118])b(.030,y,-.016,.037,.004,.035,'#84938a');
  o(.032,.132,-.014,.013,.013,.012,'#deaa7d');o(.033,.136,-.003,.009,.009,.006,eye);o(.034,.136,.003,.004,.004,.002,'#452c28');
 }
-export const toyStock=[
- toyProduct('Optimus Prime','Hasbro · 1984',[.19,.202,.08],toyPrime,['#882d39','#efab76','TRANSFORMERS','OPTIMUS PRIME','AUTOBOT COMMANDER','grid']),
- toyProduct('Leonardo','Playmates · 1988',[.13,.126,.09],toyTurtle,['#374d31','#e7c746','NINJA TURTLES','LEONARDO','PLAYMATES TOYS','slash']),
- toyProduct('He-Man','Mattel · 1982',[.12,.153,.07],toyHeMan,['#833e38','#b2d9e0','MASTERS OF THE UNIVERSE','HE-MAN','MATTEL','slash']),
- toyProduct('Cotton Candy','My Little Pony · Hasbro · 1983',[.132,.123,.054],toyPony,['#805887','#eac5dd','MY LITTLE PONY','COTTON CANDY','HASBRO','rainbow']),
- toyProduct('Teddy Ruxpin','Worlds of Wonder · 1985',[.24,.32,.17],toyTeddy,['#585c72','#e5bd77','TEDDY RUXPIN','STORYTELLING BEAR','WORLDS OF WONDER','stars']),
- toyProduct('Rubik’s Cube','Ideal · 1980 U.S. release',[.062,.062,.062],toyCube,['#323138','#ebbc4b','RUBIK’S CUBE','THE 3 × 3 CUBE','IDEAL','grid']),
- toyProduct('Muckman & Joe Eyeball','Playmates · 1990 · The slime-covered TMNT figure Jared chose at Kay-Bee with his father.',[.13,.164,.08],toyMuckman,['#4e552a','#e9ca47','NINJA TURTLES','MUCKMAN','WITH JOE EYEBALL','slash'])
+// Palette changes reuse the same primitive geometry; no imported meshes or images.
+function variant(model,palette={},sx=1,sy=1,sz=1){
+ return ({box,oval})=>model({
+  box:(x,y,z,w,h,d,c)=>box(x*sx,y*sy,z*sz,w*sx,h*sy,d*sz,palette[c]||c),
+  oval:(x,y,z,rx,ry,rz,c)=>oval(x*sx,y*sy,z*sz,rx*sx,ry*sy,rz*sz,palette[c]||c)
+ });
+}
+function figure({skin='#d99c68',shirt='#354351',pants=shirt,boots='#354351',gloves=skin,hair,mask,cape,belt='#825232',extra}){
+ return p=>{
+  const {box:b,oval:o}=p;
+  if(cape)b(0,.085,-.018,.087,.115,.006,cape);
+  for(const s of [-1,1]){
+   o(s*.013,.039,0,.011,.028,.010,pants);o(s*.014,.013,.004,.012,.013,.017,boots);
+   o(s*.028,.098,0,.011,.017,.011,shirt);o(s*.033,.077,.002,.010,.016,.010,shirt);
+   o(s*.034,.061,.006,.009,.009,.010,gloves);
+  }
+  o(0,.091,0,.024,.031,.015,shirt);b(0,.063,.001,.039,.010,.030,belt);
+  o(0,.135,0,.015,.020,.013,skin);
+  if(hair){o(0,.148,-.003,.017,.010,.014,hair);for(const s of [-1,1])o(s*.013,.139,-.003,.005,.010,.010,hair)}
+  if(mask)b(0,.140,.012,.029,.009,.004,mask);
+  for(const s of [-1,1])b(s*.006,.139,.014,.003,.002,.001,'#f4ecd6');
+  extra?.(p);
+ };
+}
+const toySnakeEyes=figure({skin:'#354351',shirt:'#354351',belt:'#535b65',mask:'#acb8c1',gloves:'#354351',extra:({box:b})=>{
+ b(-.009,.097,.016,.008,.044,.005,'#535b65');b(.038,.076,.008,.005,.059,.005,'#354351');b(.038,.080,.010,.014,.009,.009,'#535b65');
+}});
+const toyDuke=figure({shirt:'#baa779',pants:'#62764c',boots:'#825232',hair:'#dfaf48',extra:({box:b})=>{
+ for(const s of [-1,1])b(s*.010,.099,.016,.013,.012,.003,'#8f805b');b(.034,.086,.011,.006,.065,.006,'#354351');b(-.014,.097,.020,.005,.047,.004,'#62764c');
+}});
+const toyCobra=figure({skin:'#347eac',shirt:'#347eac',pants:'#347eac',mask:'#acb8c1',belt:'#354351',gloves:'#354351',extra:({box:b,oval:o})=>{
+ o(0,.149,-.001,.018,.012,.017,'#347eac');b(0,.136,.014,.021,.019,.003,'#acb8c1');o(0,.098,.017,.009,.011,.002,'#c74539');b(0,.093,.020,.003,.014,.002,'#347eac');
+}});
+const toySkeletor=figure({skin:'#b6ae62',shirt:'#71a9bb',pants:'#71a9bb',boots:'#694c88',gloves:'#71a9bb',hair:'#694c88',belt:'#694c88',extra:({box:b,oval:o})=>{
+ for(const s of [-1,1]){o(s*.006,.140,.013,.005,.005,.002,'#354351');b(s*.016,.101,.016,.007,.038,.004,'#694c88')}
+ b(0,.127,.012,.018,.006,.003,'#b6ae62');for(const x of [-.006,-.002,.002,.006])b(x,.126,.014,.001,.006,.001,'#354351');
+ b(.039,.100,.008,.004,.130,.004,'#694c88');o(.039,.162,.008,.012,.011,.008,'#acb8c1');for(const s of [-1,1])o(.039+s*.010,.168,.008,.005,.007,.004,'#acb8c1');
+}});
+const toySheRa=figure({shirt:'#f4ecd6',pants:'#d99c68',boots:'#dfaf48',hair:'#dfaf48',cape:'#c74539',belt:'#dfaf48',extra:({box:b,oval:o})=>{
+ b(0,.071,.002,.047,.020,.029,'#f4ecd6');b(0,.149,.014,.029,.006,.003,'#dfaf48');o(0,.149,.017,.004,.005,.002,'#c74539');
+ b(.035,.102,.010,.004,.077,.003,'#acb8c1');b(.035,.074,.010,.019,.004,.004,'#dfaf48');o(0,.103,.016,.008,.010,.003,'#dfaf48');
+}});
+const toyLionO=figure({skin:'#d99c68',shirt:'#347eac',pants:'#d99c68',boots:'#347eac',hair:'#c74539',belt:'#354351',extra:({box:b,oval:o})=>{
+ for(let i=0;i<5;i++)o((i-2)*.010,.147+Math.sin(i*.8)*.010,-.005,.009,.014,.014,'#c74539');
+ o(0,.091,.018,.010,.010,.003,'#354351');o(0,.091,.021,.006,.006,.002,'#c74539');
+ b(.035,.103,.010,.004,.076,.003,'#acb8c1');b(.035,.076,.010,.020,.004,.004,'#dfaf48');o(-.034,.064,.009,.015,.014,.014,'#dfaf48');
+}});
+const toyLuke=figure({shirt:'#354351',pants:'#354351',hair:'#825232',cape:'#825232',belt:'#354351',extra:({box:b})=>{
+ b(.035,.104,.008,.003,.085,.003,'#7dcc74');b(.035,.061,.008,.005,.014,.005,'#acb8c1');b(.005,.108,.016,.009,.011,.002,'#f4ecd6');
+}});
+const toyEgon=figure({shirt:'#baa779',boots:'#354351',hair:'#825232',belt:'#354351',extra:({box:b,oval:o})=>{
+ b(0,.097,-.021,.041,.042,.019,'#354351');o(-.011,.093,-.032,.010,.010,.005,'#c74539');b(.034,.084,.012,.008,.047,.008,'#354351');
+ for(const s of [-1,1])b(s*.007,.139,.015,.011,.008,.002,'#354351');b(0,.139,.015,.006,.002,.002,'#354351');b(.012,.102,.016,.011,.006,.002,'#c74539');
+}});
+function toyBumblebee({box:b,oval:o}){
+ const yellow='#e3bb33',black='#354351',steel='#acb8c1';
+ for(const s of [-1,1]){
+  b(s*.018,.011,.010,.030,.022,.044,yellow);b(s*.018,.040,0,.023,.038,.023,black);
+  b(s*.037,.081,0,.019,.032,.022,yellow);b(s*.040,.059,.007,.016,.018,.016,black);o(s*.030,.058,-.008,.011,.011,.008,black);
+ }
+ b(0,.074,0,.051,.038,.031,yellow);b(0,.083,.017,.040,.018,.004,'#81bac8');b(0,.102,0,.030,.010,.026,black);
+ b(0,.116,0,.024,.021,.021,yellow);b(0,.113,.012,.018,.012,.003,steel);b(0,.120,.013,.020,.003,.002,'#81bac8');
+ for(const s of [-1,1])b(s*.013,.128,-.001,.005,.012,.006,yellow);
+}
+const toyStarscream=p=>{
+ const {box:b}=p;variant(toyPrime,{'#c74539':'#acb8c1','#acb8c1':'#d5d9dc','#294b80':'#294b80'},1,.95,1)(p);
+ for(const s of [-1,1]){b(s*.065,.149,-.033,.072,.007,.085,'#acb8c1');b(s*.085,.150,-.033,.010,.009,.067,'#c74539');b(s*.076,.092,.005,.009,.071,.009,'#294b80')}
+ b(0,.144,.028,.027,.052,.009,'#c74539');b(0,.150,.035,.016,.037,.006,'#e3bb33');
+};
+const toyStorageDon=p=>{
+ toyTurtle(p,'#694c88','bo');const {box:b}=p;
+ b(0,.066,-.031,.037,.038,.007,'#825232');b(0,.052,-.036,.015,.004,.003,'#dfaf48');b(.041,.083,.026,.004,.102,.004,'#a96b34');
+};
+const toyRedRanger=figure({skin:'#c74539',shirt:'#c74539',boots:'#f4ecd6',gloves:'#f4ecd6',mask:'#354351',belt:'#f4ecd6',extra:({box:b,oval:o})=>{
+ for(const s of [-1,1]){b(s*.011,.101,.016,.015,.014,.003,'#f4ecd6');b(s*.013,.106,.019,.008,.006,.002,'#c74539')}
+ o(0,.064,.017,.006,.006,.002,'#dfaf48');b(0,.129,.012,.017,.005,.004,'#acb8c1');
+}});
+const toyMegazord=p=>{
+ const {box:b}=p;variant(toyPrime,{'#c74539':'#354351','#294b80':'#acb8c1','#acb8c1':'#c74539'},1.05,1.1,1.1)(p);
+ b(-.028,.035,.025,.042,.055,.038,'#e3bb33');b(.028,.035,.025,.042,.055,.038,'#294b80');
+ b(0,.165,.030,.063,.041,.014,'#c74539');b(0,.169,.038,.050,.009,.003,'#e3bb33');
+ for(const s of [-1,1])b(s*.020,.209,0,.010,.029,.009,'#e3bb33');b(0,.197,.021,.024,.015,.004,'#acb8c1');
+};
+function toyRex({box:b,oval:o}){
+ const hide='#a65d3b',belly='#d5ab72',dark='#593a2c';
+ o(-.013,.088,0,.068,.041,.028,hide);o(.044,.108,0,.035,.047,.025,hide);o(.072,.143,.001,.044,.026,.026,hide);
+ o(.084,.131,.003,.033,.012,.024,belly);b(.091,.139,.024,.045,.003,.002,dark);
+ for(const s of [-1,1]){
+  o(-.020,.056,s*.025,.026,.037,.020,hide);o(.001,.019,s*.027,.012,.025,.013,hide);o(.019,.009,s*.027,.028,.009,.017,hide);
+  o(.037,.089,s*.028,.016,.006,.006,hide);o(.048,.087,s*.028,.010,.005,.005,hide);
+  o(.060,.151,s*.024,.004,.004,.002,'#e3bb33');o(.060,.151,s*.026,.002,.003,.001,dark);
+ }
+ for(let i=0;i<5;i++)o(-.065-i*.019,.092-i*.006,0,.025-i*.003,.019-i*.003,.018-i*.003,hide);
+ for(const x of [.072,.085,.098,.108])b(x,.134,.023,.002,.006,.001,'#f4ecd6');
+ for(let i=0;i<6;i++)b(-.048+i*.018,.111+i*.005,.022,.008,.012,.003,dark);
+}
+const toyBatman=figure({skin:'#354351',shirt:'#354351',cape:'#354351',belt:'#dfaf48',extra:({box:b,oval:o})=>{
+ for(const s of [-1,1])b(s*.011,.158,-.003,.005,.016,.005,'#354351');b(0,.128,.012,.017,.009,.003,'#d99c68');
+ o(0,.105,.016,.013,.007,.002,'#dfaf48');b(0,.105,.019,.017,.004,.001,'#354351');b(0,.104,.020,.004,.008,.001,'#354351');
+}});
+const toyWolverine=figure({skin:'#e3bb33',shirt:'#e3bb33',pants:'#825232',boots:'#825232',gloves:'#825232',belt:'#c74539',extra:({box:b})=>{
+ for(const s of [-1,1]){
+  b(s*.013,.149,.003,.009,.025,.010,'#825232');b(s*.020,.100,.014,.010,.040,.004,'#825232');
+  for(const x of [-.004,0,.004])b(s*.034+x,.060,.031,.0015,.003,.038,'#acb8c1');
+ }
+ b(0,.127,.012,.015,.010,.003,'#d99c68');
+}});
+const toyCyclops=figure({shirt:'#294b80',pants:'#294b80',boots:'#e3bb33',gloves:'#e3bb33',hair:'#825232',mask:'#e3bb33',belt:'#e3bb33',extra:({box:b})=>{
+ b(0,.140,.015,.024,.003,.002,'#c74539');b(-.012,.096,.017,.008,.043,.003,'#e3bb33');
+}});
+const toySpiderMan=figure({skin:'#c74539',shirt:'#c74539',pants:'#294b80',boots:'#c74539',gloves:'#c74539',belt:'#c74539',extra:({box:b,oval:o})=>{
+ for(const s of [-1,1]){o(s*.007,.140,.012,.005,.007,.002,'#f4ecd6');b(s*.020,.088,.014,.007,.035,.004,'#294b80')}
+ o(0,.101,.016,.004,.007,.002,'#354351');for(const s of [-1,1])for(let i=0;i<3;i++)b(s*.006,.096+i*.004,.017,.009,.0015,.001,'#354351');
+ for(const y of [.130,.134,.146])b(0,y,.013,.024,.001,.001,'#354351');
+}});
+const toyPrimal=figure({skin:'#294b80',shirt:'#354351',pants:'#354351',boots:'#acb8c1',gloves:'#354351',mask:'#acb8c1',belt:'#c74539',extra:({box:b,oval:o})=>{
+ for(const s of [-1,1]){o(s*.032,.101,-.006,.019,.023,.017,'#354351');b(s*.022,.089,.014,.024,.041,.010,'#acb8c1');b(s*.017,.039,.013,.017,.023,.007,'#c74539')}
+ b(0,.105,.017,.019,.026,.006,'#294b80');b(0,.132,.016,.020,.012,.004,'#acb8c1');
+}});
+const toyGoliath=figure({skin:'#8b79a7',shirt:'#8b79a7',pants:'#8b79a7',boots:'#8b79a7',hair:'#354351',belt:'#825232',extra:({box:b,oval:o})=>{
+ b(0,.063,.003,.047,.024,.033,'#825232');
+ for(const s of [-1,1])for(let i=0;i<4;i++){b(s*(.031+i*.019),.127-i*.010,-.020,.022,.050-i*.008,.005,'#694c88');b(s*(.031+i*.019),.153-i*.014,-.022,.023,.005,.008,'#8b79a7')}
+ for(let i=0;i<4;i++)o(-.007-i*.011,.056-i*.009,-.021-i*.010,.010-i*.001,.009-i*.001,.014,'#8b79a7');
+}});
+const toyBuzz=figure({skin:'#d99c68',shirt:'#f4ecd6',pants:'#f4ecd6',boots:'#71a348',gloves:'#f4ecd6',hair:'#694c88',belt:'#694c88',extra:({box:b,oval:o})=>{
+ o(0,.113,0,.029,.009,.024,'#71a348');b(0,.100,.017,.039,.024,.009,'#71a348');b(0,.092,.023,.024,.007,.003,'#f4ecd6');
+ for(const s of [-1,1]){b(s*.049,.105,-.012,.050,.014,.006,'#f4ecd6');for(let i=0;i<3;i++)b(s*(.035+i*.014),.106,-.007,.006,.010,.002,'#c74539')}
+ for(const [x,c] of [[-.010,'#294b80'],[0,'#e3bb33'],[.010,'#c74539']])b(x,.104,.023,.005,.005,.003,c);
+}});
+const toyWoody=figure({shirt:'#e3bb33',pants:'#294b80',boots:'#825232',hair:'#825232',belt:'#825232',extra:({box:b,oval:o})=>{
+ o(0,.153,0,.031,.005,.024,'#825232');o(0,.161,-.002,.019,.010,.016,'#825232');
+ for(const s of [-1,1]){b(s*.015,.094,.017,.011,.039,.004,'#f4ecd6');for(let i=0;i<3;i++)b(s*.015,.082+i*.011,.020,.006,.007,.002,'#354351')}
+ b(0,.118,.010,.021,.007,.014,'#c74539');o(-.014,.104,.021,.005,.005,.002,'#dfaf48');
+}});
+const toySpawn=figure({skin:'#354351',shirt:'#354351',pants:'#354351',boots:'#c74539',gloves:'#c74539',cape:'#c74539',belt:'#acb8c1',extra:({box:b,oval:o})=>{
+ for(const s of [-1,1]){b(s*.008,.136,.013,.005,.028,.003,'#f4ecd6');b(s*.017,.102,.016,.007,.035,.004,'#f4ecd6');b(s*.007,.141,.016,.006,.003,.002,'#7dcc74')}
+ for(let i=0;i<5;i++)o((i-2)*.008,.067,.019,.005,.004,.002,'#acb8c1');
+}});
+const toyIronMan=figure({skin:'#c74539',shirt:'#c74539',pants:'#dfaf48',boots:'#c74539',gloves:'#c74539',belt:'#dfaf48',extra:({box:b,oval:o})=>{
+ // Red modular armor, gold faceplate and round chest light identify the 1994 figure.
+ b(0,.137,.013,.022,.025,.004,'#dfaf48');
+ for(const s of [-1,1]){
+  b(s*.006,.142,.017,.007,.0025,.002,'#354351');o(s*.028,.104,.003,.013,.013,.013,'#c74539');
+  o(s*.034,.061,.015,.004,.004,.002,'#dfaf48');b(s*.020,.093,.015,.007,.032,.004,'#dfaf48');
+ }
+ b(0,.129,.017,.011,.002,.002,'#354351');o(0,.103,.016,.010,.010,.003,'#dfaf48');o(0,.103,.020,.006,.006,.002,'#f4ecd6');
+ for(const y of [.077,.083])b(0,y,.015,.028,.003,.002,'#dfaf48');
+}});
+
+// Representative period stock, not a claim that every figure was stocked at this branch.
+// Primary chronology: Hasbro's 1984 Transformers anniversary history; Mattel's
+// original MOTU history; original Hasbro/Kenner and Toy Biz dealer catalogs;
+// McFarlane's Spawn brand history (first toys, 1994).
+export const toyStock80=[
+ toyProduct('Optimus Prime',1984,'Hasbro','Original Generation 1 Autobot commander.',[.19,.202,.08],toyPrime,['#882d39','#efab76','TRANSFORMERS','OPTIMUS PRIME','1984 · GENERATION 1','grid']),
+ toyProduct('Bumblebee',1984,'Hasbro','The original yellow Generation 1 Mini Vehicle.',[.10,.139,.07],toyBumblebee,['#882d39','#efab76','TRANSFORMERS','BUMBLEBEE','1984 · GENERATION 1','grid']),
+ toyProduct('Starscream',1984,'Hasbro','Generation 1 Decepticon jet in robot form.',[.22,.195,.14],toyStarscream,['#533c6d','#acb8c1','TRANSFORMERS','STARSCREAM','1984 · GENERATION 1','grid']),
+ toyProduct('Snake Eyes',1982,'Hasbro','First 3¾-inch G.I. Joe commando figure.',[.11,.159,.06],toySnakeEyes,['#415748','#dfaf48','G.I. JOE','SNAKE EYES','1982 · A REAL AMERICAN HERO','slash']),
+ toyProduct('Duke',1983,'Hasbro','Original first-sergeant figure, introduced as a 1983 mail-away.',[.11,.159,.06],toyDuke,['#415748','#dfaf48','G.I. JOE','DUKE','1983 · FIRST SERGEANT','slash']),
+ toyProduct('Cobra Commander',1982,'Hasbro','The original battle-helmet version, first offered by mail.',[.11,.166,.06],toyCobra,['#294b80','#c74539','G.I. JOE','COBRA COMMANDER','1982 · COBRA ENEMY','slash']),
+ toyProduct('He-Man',1982,'Mattel','Original Masters of the Universe figure with sword and shield.',[.12,.153,.07],toyHeMan,['#833e38','#b2d9e0','MASTERS OF THE UNIVERSE','HE-MAN','1982 · MATTEL','slash']),
+ toyProduct('Skeletor',1982,'Mattel','Original blue-bodied villain with ram-headed Havoc Staff.',[.12,.180,.07],toySkeletor,['#694c88','#b2d9e0','MASTERS OF THE UNIVERSE','SKELETOR','1982 · MATTEL','slash']),
+ toyProduct('She-Ra',1985,'Mattel','The original Princess of Power figure with golden crown.',[.12,.159,.07],toySheRa,['#805887','#eac5dd','PRINCESS OF POWER','SHE-RA','1985 · MATTEL','stars']),
+ toyProduct('Lion-O',1985,'LJN','ThunderCats leader with the Sword of Omens and claw shield.',[.13,.178,.07],toyLionO,['#294b80','#e3bb33','THUNDERCATS','LION-O','1985 · LJN','slash']),
+ toyProduct('Luke Skywalker',1983,'Kenner','Return of the Jedi, Jedi Knight outfit and green lightsaber.',[.12,.159,.07],toyLuke,['#354351','#acb8c1','RETURN OF THE JEDI','LUKE SKYWALKER','1983 · JEDI KNIGHT','stars']),
+ toyProduct('Egon Spengler',1986,'Kenner','Original Real Ghostbusters figure with proton pack.',[.12,.159,.09],toyEgon,['#294b80','#c74539','REAL GHOSTBUSTERS','EGON SPENGLER','1986 · KENNER','slash']),
+ toyProduct('Leonardo',1988,'Playmates','Original Teenage Mutant Ninja Turtles action figure.',[.13,.126,.09],toyTurtle,['#374d31','#e7c746','NINJA TURTLES','LEONARDO','1988 · PLAYMATES','slash']),
+ toyProduct('Cotton Candy',1983,'Hasbro','First-generation My Little Pony with pink mane.',[.132,.123,.054],toyPony,['#805887','#eac5dd','MY LITTLE PONY','COTTON CANDY','1983 · HASBRO','rainbow'])
 ];
+export const toyStock90=[
+ toyProduct('Muckman & Joe Eyeball',1990,'Playmates','The slime-covered TMNT figure Jared chose at Kay-Bee with his father.',[.13,.164,.08],toyMuckman,['#4e552a','#e9ca47','NINJA TURTLES','MUCKMAN','1990 · WITH JOE EYEBALL','slash']),
+ toyProduct('Storage Shell Donatello',1990,'Playmates','The purple-masked turtle with an opening accessory shell.',[.13,.138,.10],toyStorageDon,['#374d31','#e7c746','NINJA TURTLES','STORAGE SHELL DON','1990 · PLAYMATES','slash']),
+ toyProduct('Red Ranger',1993,'Bandai','Original Mighty Morphin Power Rangers action figure.',[.12,.159,.07],toyRedRanger,['#c74539','#e3bb33','POWER RANGERS','RED RANGER','1993 · BANDAI','slash']),
+ toyProduct('Dino Megazord',1993,'Bandai','Original Mighty Morphin transforming robot toy.',[.20,.229,.10],toyMegazord,['#354351','#c74539','POWER RANGERS','DINO MEGAZORD','1993 · BANDAI','grid']),
+ toyProduct('Tyrannosaurus Rex',1993,'Kenner','The original red Jurassic Park T. rex, represented in miniature.',[.30,.175,.11],toyRex,['#354351','#c74539','JURASSIC PARK','TYRANNOSAURUS REX','1993 · KENNER','slash']),
+ toyProduct('Batman Returns Batman',1992,'Kenner','Movie-era black-suited Batman with a yellow chest emblem.',[.12,.172,.07],toyBatman,['#354351','#e3bb33','BATMAN RETURNS','BATMAN','1992 · KENNER','stars']),
+ toyProduct('Wolverine',1991,'Toy Biz','Original Uncanny X-Men figure in his brown and yellow costume.',[.12,.165,.10],toyWolverine,['#294b80','#e3bb33','UNCANNY X-MEN','WOLVERINE','1991 · TOY BIZ','slash']),
+ toyProduct('Cyclops',1991,'Toy Biz','Original Uncanny X-Men figure with a red optic visor.',[.12,.159,.07],toyCyclops,['#294b80','#e3bb33','UNCANNY X-MEN','CYCLOPS','1991 · TOY BIZ','slash']),
+ toyProduct('Spider-Man',1994,'Toy Biz','Spider-Man: The Animated Series toy line.',[.12,.159,.07],toySpiderMan,['#c74539','#294b80','SPIDER-MAN','SPIDER-MAN','1994 · ANIMATED SERIES','grid']),
+ toyProduct('Optimus Primal',1996,'Kenner / Hasbro','Original Beast Wars gorilla-based Ultra figure in robot form.',[.14,.159,.08],toyPrimal,['#354351','#c74539','BEAST WARS','OPTIMUS PRIMAL','1996 · TRANSFORMERS','grid']),
+ toyProduct('Goliath',1995,'Kenner','Original Gargoyles figure with broad purple wings.',[.24,.170,.12],toyGoliath,['#533c6d','#acb8c1','GARGOYLES','GOLIATH','1995 · KENNER','stars']),
+ toyProduct('Buzz Lightyear',1995,'Thinkway','Toy Story space ranger with green trim and striped wings.',[.18,.163,.07],toyBuzz,['#694c88','#71a348','TOY STORY','BUZZ LIGHTYEAR','1995 · THINKWAY','stars']),
+ toyProduct('Woody',1995,'Thinkway','Toy Story cowboy with hat, checked shirt and cow-print vest.',[.12,.176,.07],toyWoody,['#294b80','#e3bb33','TOY STORY','WOODY','1995 · THINKWAY','stars']),
+ toyProduct('Spawn',1994,'Todd Toys','First-series Spawn action figure with a red cape.',[.13,.159,.07],toySpawn,['#354351','#c74539','SPAWN','SPAWN','1994 · TODD TOYS','slash']),
+ toyProduct('Iron Man',1994,'Toy Biz','Jared remembers being amazed by the detailed Iron Man figures from the new animated series at Kay-Bee in 1994.',[.12,.159,.07],toyIronMan,['#882d39','#dfaf48','IRON MAN','IRON MAN','1994 · ANIMATED SERIES','grid'])
+];
+// Existing consumers default to the later mall; era-aware consumers select explicitly.
+export const toyStock=toyStock90;

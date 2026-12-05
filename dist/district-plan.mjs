@@ -1,13 +1,29 @@
 import {rubinsBounds,rubinsView,rubinsFixture} from './ventura-frontage.mjs';
-import {busStopObstacle} from './bus-stops.mjs';
-import {billboardObstacle} from './billboards.mjs';
+import {modernSiteHeight} from './modern-galleria-plan.mjs';
+import {executiveTower,executiveTowerHeight,towerEntranceStop,towerLobbyStop,towerRoofStop} from './executive-tower-plan.mjs';
+import {movieVehicleStops} from './movie-vehicles-plan.mjs';
+import {courtyardHotel,courtyardHotelStop} from './courtyard-marriott-plan.mjs';
+import {pioneerChicken} from './pioneer-chicken-plan.mjs';
+import {liberaceHouse,liberaceSurfaceHeight} from './liberace-house-plan.mjs';
+import {hayvenhurstEstate,hayvenhurstSurfaceHeight} from './hayvenhurst-estate-plan.mjs';
+import {sevenEleven,sevenElevenFixture} from './seven-eleven-plan.mjs';
+import {castlePark,castleParkHeight,castleParkStops} from './castle-park-plan.mjs';
+import {fireStationPlan,fireStationHeight} from './fire-station-plan.mjs';
 // Shared plan-grid measurements for the street scene and pedestrian collision.
 // The block arrangement comes from the 1981 site plan. Distances are estimated.
+import {busStopObstacle} from './bus-stops.mjs';
+import {billboardObstacle} from './billboards.mjs';
 import {motorInnBounds,motorInnWing,motorInnFixture} from './motor-inn.mjs';
-import {freewayHeight,freewayDeck,westPoint} from './freeway-plan.mjs';
+import {freewayHeight,freewayDeck,westPoint,serviceStreet,camarillo} from './freeway-plan.mjs';
+import {streetGrid,onBoulevard,onSepulveda,venturaPoint} from './road-grid.mjs';
+import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
+import {sceneryBuildingBounds} from './district-scenery.mjs';
+import {animationStudioHeight,animationStudioStop} from './animation-studio-plan.mjs';
+import {cornerOfficeHeight} from './corner-office-plan.mjs';
+import {intersectionFurnitureBlocked} from './intersection-furniture-plan.mjs';
 import {mayBounds,northGarageBounds,northParkedCars,northParkingPlaces,northArrivalBlocked} from './north-parking.mjs';
 export const gridMetres=.31;
-export const boulevard = {ventura:[529,609], sepulveda:[463,539]};
+export const boulevard = streetGrid;
 export const districtBounds = [-300,-245,805,795];
 export const anchorBounds = [55,425,301,501];
 // Width and depth of each sales island are in metres. The main route stays at x=200.
@@ -31,20 +47,25 @@ export const robinsonsRackBounds=[172,504.3,183.2,509.5];
 export const plazaBounds = [305,176,340,462];
 export const plazaLink = [272,196,309,212];
 export const plazaStairs = [309,462,334,501];
+// The rear flight opens the office-side promenade onto the ground-level route
+// beside Imperial Bank and into the north garage's east entrance.
+export const plazaNorthStairs = {bounds:[309,137,334,176],steps:30};
 // Tower perimeter in metres east and south of the Ventura/Sepulveda centerlines.
 // LARIAC building 420790878546 and OpenStreetMap way 340025430 distinguish the
 // faceted high-rise from its much lower rear garage.
-const fromJunction=([east,south])=>[501+east/gridMetres,569+south/gridMetres];
-const executiveOutline=[[50.8,15.7],[80,15.7],[81.7,17.5],[81.6,38.7],[76,44.4],
- [67.5,44.2],[61.8,49.8],[50.7,49.5],[25.7,49.7],[23.5,47.3],[23.4,25.8],
- [29,20.3],[45.3,20.4]].map(fromJunction);
-const executiveGarage=[[25.7,49.7],[50.7,49.5],[61.8,49.8],[67.5,44.2],[76,44.4],
- [76,125],[38.5,125],[38.5,98],[25.7,98]].map(fromJunction);
+const executiveOutline=executiveTower.outline,executiveGarage=executiveTower.garage;
 function officeFootprint(id,label,outline,floors){
  const xs=outline.map(p=>p[0]),zs=outline.map(p=>p[1]);
  return {id,label,outline,floors,bounds:[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)]};
 }
 export const districtBuildings = [
+ {id:'courtyard-marriott',label:'Courtyard Marriott',bounds:courtyardHotel.bounds,floors:14},
+ {id:'pioneer-chicken',label:'Pioneer Chicken',bounds:pioneerChicken.bounds,floors:1},
+ {id:liberaceHouse.id,label:'Liberace house',bounds:liberaceHouse.bounds,outline:liberaceHouse.outline,floors:1},
+ {id:hayvenhurstEstate.id,label:'Jackson family Hayvenhurst estate',bounds:hayvenhurstEstate.bounds,outline:hayvenhurstEstate.outline,floors:2},
+ {id:'seven-eleven',label:'7-Eleven',bounds:sevenEleven.bounds,floors:1},
+ {id:'castle-park',label:'Castle Park',bounds:castlePark.castle,floors:1},
+ {id:fireStationPlan.id,label:fireStationPlan.name,bounds:fireStationPlan.building,floors:3},
  officeFootprint('valley-executive','Valley Executive Tower',executiveOutline,21),
  officeFootprint('executive-garage','Tower parking',executiveGarage,5),
  {id:'corner',label:'Corner offices',bounds:[341,320,447,495],floors:3},
@@ -64,18 +85,29 @@ export const streetCars = [
  ...northParkedCars,
  {p:[390,-102.5],angle:Math.PI/2,tint:2},{p:[420,-102.5],angle:Math.PI/2,tint:0},
  {p:[255,544],angle:0,tint:0},{p:[82,545],angle:0,tint:1},{p:[348,594],angle:Math.PI,tint:2},
- {p:[566,548],angle:0,tint:3},{p:[516,387],angle:Math.PI/2,tint:1},{p:[479,281],angle:-Math.PI/2,tint:2},
+ {p:[566,548],angle:0,tint:3},{p:[516,387],angle:Math.PI/2,tint:1},{p:[479,240],angle:-Math.PI/2,tint:2},
  {p:[518,656],angle:Math.PI/2,tint:0},{p:[63,595],angle:Math.PI,tint:3}
-];
+].map(car=>car.p[1]>=529&&car.p[1]<=609?{...car,p:venturaPoint(car.p),angle:car.angle-Math.atan(.06)}:car);
 export const streetTrees = [
  [82,516],[124,516],[264,516],[295,516],[357,516],[407,516],
- [451,458],[451,397],[451,335],[451,272],[451,218],[451,159],
+ [451,458],[451,397],[451,335],[451,244],[451,218],[451,159],
  [94,620],[180,621],[267,620],[326,621],[402,621],[553,441],[554,366],
  [559,268],[559,169],[615,618],[681,618]
+].map(p=>p[1]>=500?venturaPoint(p):p).filter(([x,z])=>!(x>=55&&x<=301&&z>=425&&z<502));
+export const regionalPlaces=[
+ ...castleParkStops,
+ {...fireStationPlan.visitorStop,height:0,outdoor:true,regional:true},
+ {id:'interchange-overlook',name:'101 / 405 interchange',directoryName:'101 / 405 interchange · north view',level:0,p:[449,-387],target:[-230,-650],pitch:.075,fov:70,outdoor:true,regional:true},
+ {id:'los-angeles-river',name:'Los Angeles River',directoryName:'Los Angeles River · Sepulveda bridge',level:0,height:-.11,p:[530,-785],target:[260,-840],pitch:-.13,fov:70,outdoor:true,regional:true}
 ];
+// The 1990s ride starts on the mall side of the sealed Camarillo passage.
+const bikeStartPoint=westPoint([serviceStreet.east-5,camarillo.center+14]);
+export const bikeTripStart=Object.freeze({x:bikeStartPoint[0],z:bikeStartPoint[1],h:0,yaw:Math.PI});
 export const streetPlaces = [
- {id:'bike-trip',name:'Red bike · Camarillo',directoryName:'Ride the red bike · 1980s Camarillo route',level:0,p:[freewayDeck.west-59,-156],target:[freewayDeck.west-53,-162.2],pitch:-.36,fov:72,outdoor:true},
- {id:'drive',name:'West drive · coupe pickup',directoryName:'Drive a coupe · west parking drive',level:0,p:westPoint([-72,437.1]),target:westPoint([-64,431]),pitch:-.32,fov:83,outdoor:true},
+ animationStudioStop,
+ ...movieVehicleStops,courtyardHotelStop,
+ {id:'bike-trip',name:'Red bike · Galleria Lane',directoryName:'Ride the red bike · 1990s Galleria Lane',finish:'photo',level:0,p:[bikeTripStart.x+5,bikeTripStart.z-3],target:bikeStartPoint,pitch:-.36,fov:72,outdoor:true},
+ {id:'drive',name:'Galleria Lane · coupe pickup',directoryName:'Drive a coupe · Galleria Lane',level:0,p:westPoint([-57,437.1]),target:westPoint([-64,431]),pitch:-.32,fov:83,outdoor:true},
  {id:'north-coupe',name:'East apron · teal coupe',level:0,p:[280,-90.2],target:[274,-98],pitch:-.32,fov:82,outdoor:true},
  ...northParkingPlaces,
  {id:'motor-inn-777',name:'777 Motor Inn',directoryName:'777 Motor Inn · Camarillo & Sepulveda',level:0,p:[456,-68],target:[420,-140],pitch:.089,fov:51,outdoor:true},
@@ -88,13 +120,15 @@ export const streetPlaces = [
  {id:'corner-sign',name:'Galleria corner sign',level:0,p:[452,527],target:[438,503],pitch:.46,outdoor:true},
  {id:'intersection',name:'Ventura & Sepulveda',level:0,p:[568,631],target:[427,470],pitch:.20,outdoor:true},
  {id:'valley-executive-tower',name:'Valley Executive Tower',directoryName:'Valley Executive Tower · southeast corner',level:0,p:[406,525],target:[673,676],pitch:.405,outdoor:true},
+ towerEntranceStop,towerLobbyStop,towerRoofStop,
  {id:'valley-center',name:'Valley Center Freeway Building',level:0,p:[373,513],target:[369,662],pitch:.19,outdoor:true},
- {id:'promenade',name:'Raised promenade',level:1,p:[319,432],target:[321,263],pitch:.045,outdoor:true},
- {id:'robinsons-bikes',name:'Bicycles at the Ventura entrance',level:0,p:[184,517],target:[177.5,507],pitch:-.26,outdoor:true},
+ {id:'promenade',name:'Raised promenade',directoryName:'Raised promenade · Ventura to north parking',level:1,p:[319,432],target:[321,263],pitch:.045,outdoor:true},
+ {id:'robinsons-bikes',name:'Bicycles at the Ventura entrance',finish:'photo',level:0,p:[184,517],target:[177.5,507],pitch:-.26,outdoor:true},
  electronicsStop,
  {id:'robinsons-counters',name:'Robinson’s watch & fragrance counters',level:0,p:[204,485],target:[216,477],pitch:-.18},
- {id:'doors',name:'Robinson’s street entrance',level:0,p:[200,511],target:[200,458],pitch:.13,outdoor:true}
-];
+ {id:'doors',name:'Robinson’s street entrance',level:0,p:[200,511],target:[200,458],pitch:.13,outdoor:true},
+ ...regionalPlaces
+].map(place=>place.level===0&&place.height===undefined&&onBoulevard(...place.p)?{...place,height:-.11}:place);
 export const inRect=(x,z,[x0,z0,x1,z1])=>x>=x0&&x<=x1&&z>=z0&&z<=z1;
 export const rectOutline=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
 export function pointInOutline(x,z,path) {
@@ -114,29 +148,62 @@ export const anchorWalls=[
  [[55,425],[187,425]],[[213,425],[301,425]],[[55,425],[55,501]],[[301,425],[301,501]],
  [[55,501],[193,501]],[[207,501],[301,501]]
 ];
-export function districtHeight(x,z,previous,rise,openTunnel=false){
- if(!inRect(x,z,districtBounds))return null;
+export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
+ if(!inRect(x,z,regionalBounds))return null;
+ const tower=executiveTowerHeight(x,z,previous);
+ if(tower!==undefined)return tower;
+ const regional=regionalRoadHeight(x,z,previous);
+ if(regional!==undefined)return regional;
  const highway=freewayHeight(x,z,previous,openTunnel);
  if(highway!==undefined)return highway;
- if(inRect(x,z,plazaStairs)){
+ if(pointNearRiver(x,z)&&!onSepulveda(x,z))return null;
+ const castle=castleParkHeight(x,z,previous);
+ if(castle!==undefined)return castle;
+ const station=fireStationHeight(x,z,previous);
+ if(station!==undefined)return station;
+ const liberace=liberaceSurfaceHeight(x,z,previous);
+ if(liberace!==undefined)return liberace;
+ const hayvenhurst=hayvenhurstSurfaceHeight(x,z,previous);
+ if(hayvenhurst!==undefined)return hayvenhurst;
+ if(intersectionFurnitureBlocked(x,z,previous))return null;
+ if(!modern&&Math.abs(previous)<=.34&&(busStopObstacle(x,z)||billboardObstacle(x,z,!openTunnel)))return null;
+ if(modern&&!onBoulevard(x,z)){
+  const rebuilt=modernSiteHeight(x,z,previous);
+  if(rebuilt!==undefined)return rebuilt;
+ }
+ if(!modern&&inRect(x,z,plazaStairs)){
   const h=(501-z)/(501-462)*rise;return Math.abs(h-previous)<.34?h:null;
  }
- if(inRect(x,z,plazaBounds)||inRect(x,z,plazaLink))return Math.abs(previous-rise)<.34?rise:null;
- if(Math.abs(previous)>.34 || anchorWalls.some(edge=>nearSegment(x,z,edge)))return null;
- if(inRect(x,z,robinsonsRackBounds))return null;
- if(inRect(x,z,anchorBounds)){
+ if(!modern&&inRect(x,z,plazaNorthStairs.bounds)){
+  const {bounds:[,north,,south],steps}=plazaNorthStairs;
+  const tread=Math.max(1,Math.min(steps,Math.ceil((z-north)/(south-north)*steps)));
+  const h=tread/steps*rise;return Math.abs(h-previous)<.34?h:null;
+ }
+ if(!modern&&(inRect(x,z,plazaBounds)||inRect(x,z,plazaLink)))return Math.abs(previous-rise)<.34?rise:null;
+ if(Math.abs(previous)>.34 || !modern&&anchorWalls.some(edge=>nearSegment(x,z,edge)))return null;
+ if(!modern){
+  const studio=animationStudioHeight(x,z,previous);
+  if(studio!==undefined)return studio;
+  const corner=cornerOfficeHeight(x,z,previous);
+  if(corner!==undefined)return corner;
+ }
+ if(!modern&&inRect(x,z,robinsonsRackBounds))return null;
+ if(!modern&&inRect(x,z,anchorBounds)){
   if(robinsonsIslands.some(({p})=>Math.abs(x-p[0])*gridMetres<robinsonsCaseSize[0]/2+.18 &&
     Math.abs(z-p[1])*gridMetres<robinsonsCaseSize[1]/2+.18))return null;
   if(robinsonsWallBays.some(b=>inRect(x,z,b.bounds)))return null;
  }
- if(busStopObstacle(x,z)||billboardObstacle(x,z)||motorInnFixture(x,z)||rubinsFixture(x,z)||northArrivalBlocked(x,z,nearSegment))return null;
+ // The garage apron bollards and lights remain, but the May Co. walls and
+ // display islands, and Rubin's building and fixtures, belong to the old eras.
+ if(motorInnFixture(x,z)||sevenElevenFixture(x,z)||!modern&&rubinsFixture(x,z)||
+   (!modern||z< -50.1)&&northArrivalBlocked(x,z,nearSegment))return null;
  for(const {id,bounds,outline} of districtBuildings){
-  if(id==='may'||id==='north-garage')continue;
+  if(id==='may'||id==='north-garage'||modern&&['corner','middle','north-office','imperial','rubins'].includes(id))continue;
   if(!inRect(x,z,bounds))continue;
   if(!outline||pointInOutline(x,z,outline))return null;
   if(outline.some((p,i)=>nearSegment(x,z,p,outline[(i+1)%outline.length],.5)))return null;
  }
  if(streetTrees.some(p=>(p[0]-x)**2+(p[1]-z)**2<1.6**2))return null;
- const onRoad=(z>boulevard.ventura[0]&&z<boulevard.ventura[1])||(x>boulevard.sepulveda[0]&&x<boulevard.sepulveda[1]);
- return onRoad?-.11:0;
+ if(sceneryBuildingBounds.some(bounds=>inRect(x,z,bounds)))return null;
+ return onBoulevard(x,z)?-.11:0;
 }

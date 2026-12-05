@@ -9,12 +9,38 @@ import * as travel from '../dist/time-travel.mjs';
 import * as plan from '../dist/plan.mjs';
 import * as driving from '../dist/driving.mjs';
 import * as nature from '../dist/wilderness.mjs';
+import {venturaTrailZ} from '../dist/ventura-trail.mjs';
+import * as modern from '../dist/modern-galleria-plan.mjs';
+import * as tower from '../dist/executive-tower-plan.mjs';
+import {roofAccess,roofSkylight,roofServiceLanding,isOnMallRoof} from '../dist/roof-walk.mjs';
+import * as district from '../dist/district-plan.mjs';
+const {regionalPlaces}=district;
 import {deloreanHome,deloreanStop} from '../dist/delorean.mjs';
 import {archiveViews} from '../dist/visits.mjs';
-import {movieStops,movieById,filmObstacle} from '../dist/movie-locations.mjs';
+import {movieStops,movieById,filmObstacle,publicPhones} from '../dist/movie-locations.mjs';
 import {christmasCourt,holidayObstacle} from '../dist/holiday-court.mjs';
 import {protectorStop} from '../dist/protector-display.mjs';
 import {camarilloExit,freewayDeck} from '../dist/freeway-plan.mjs';
+import {arcadeEraLabel} from '../dist/arcade-art.mjs';
+import {stockFor} from '../dist/store-stock.mjs';
+import {createBikeTrip} from '../dist/bike-trip.mjs';
+import {movieVehicleHomes,movieVehicleStops} from '../dist/movie-vehicles-plan.mjs';
+import {getDirectoryPlaces,directoryMapPlaces} from '../dist/curated-directory.mjs';
+import {createExplorationProgress} from '../dist/exploration-progress.mjs';
+import {explorationCatalog} from '../dist/exploration-catalog.mjs';
+import {insideTowerRecords} from '../dist/tower-records-plan.mjs';
+import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
+import {insideCornerOffice} from '../dist/corner-office-plan.mjs';
+import {createTapSpeed} from '../dist/tap-speed.mjs';
+import * as castleArcade from '../dist/castle-arcade-plan.mjs';
+import * as castleGrounds from '../dist/castle-park-plan.mjs';
+import {fireStationPlan} from '../dist/fire-station-plan.mjs';
+import {ladderCameraPose} from '../dist/fire-truck-camera.mjs';
+import {worldDamage} from '../dist/world-damage.mjs';
+import {vehicleRamp,rampIntersectsFootprint} from '../dist/vehicle-ramp-plan.mjs';
+import {abilityFor} from '../dist/vehicle-powers.mjs';
+import {flightSolidHeight,baseFlightSolidHeight} from '../dist/delorean-flight.mjs';
+import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 
 const source=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
 function controller(name,arrow=false){
@@ -24,6 +50,8 @@ function controller(name,arrow=false){
  // Preserve complete production bodies, including one-line functions, nested
  // blocks, quoted text and comments. These controller bodies use no templates.
  const opening=source.indexOf('{',start);
+ const semicolon=source.indexOf(';',start);
+ if(arrow&&semicolon<opening)return source.slice(start,semicolon+1);
  let depth=0,quote=null,comment=null;
  for(let i=opening;i<source.length;i++){
   const ch=source[i],next=source[i+1];
@@ -39,11 +67,33 @@ function controller(name,arrow=false){
  assert.fail('Missing controller terminator '+name);
 }
 const names=['travelNotice','syncTimeControls','walkHeight','enterWilderness','leaveWilderness',
- 'updateBookmark','changeFinish','changeTime','showCar','driveMode','park','nearbyCar',
- 'toggleCar','otherObstacle','findWildernessCar','screenPortal','step','releaseMovement',
- 'openVisit','openPanel'];
-const controllerSource=names.map(name=>controller(name)).join('\n')+'\n'+controller('go',true)+
- '\nglobalThis.flow={'+[...names,'go'].join(',')+'};';
+ 'updateBookmark','changeFinish','chooseEra','changeTime','showCar','driveMode','park','nearbyCar',
+ 'toggleCar','updateCarPrompt','isFlying','updateFlightControls','updateVehiclePowerControls','toggleFlightMode','otherObstacle','returnToTrail','screenPortal','step','releaseMovement',
+ 'rampOccupied','rampEnvironment','activateCurrentVehiclePower','settleRampForEra','restoreDamagedScenery',
+ 'openVisit','openPanel','closeArcadeGames','settleEraPose','legacyPlace','mapPlaces','recordDiscovery',
+ 'onTowerRoof','inTowerLobby','setTowerCabin','syncViewChoice','updateTowerControls','useTowerLift','isOutside',
+ 'advanceTowerRide','arriveTower','stopTowerRide','chooseView',
+ 'syncBike','bikePose','leaveBike','updateBikePad','bikePrompt','useBike','atCastleArcade','linkedPlace','positionCarCamera'];
+const pointerBinding=source.match(/^canvas\.addEventListener\('pointermove',e=>\{[\s\S]+?^\}\);/m)?.[0];
+assert(pointerBinding,'The production look-drag handler must exist');
+const eraBindings=[
+ source.match(/^for\(const button of eraButtons\)button\.onclick=[^\n]+/m)?.[0],
+ source.match(/^finishChoice\.onchange=[^\n]+/m)?.[0],
+ source.match(/^timeChoice\.onchange=[^\n]+/m)?.[0],
+ source.match(/^\$\('reset'\)\.onclick=[^\n]+/m)?.[0],
+ source.match(/^panel\.addEventListener\('close',[^\n]+/m)?.[0]
+];
+assert(eraBindings.every(Boolean),'The production era, lighting dropdown and reset handlers must exist');
+const arcadeBindings=[
+ source.match(/^\$\('canyon-start'\)\.addEventListener\('click',[^\n]+/m)?.[0],
+ source.match(/^const pinball=createFelixPinball\(\$,\(\)=>\{[\s\S]+?^\}\);/m)?.[0]?.replace('const pinball=','globalThis.pinball=')
+];
+assert(arcadeBindings.every(Boolean),'Both production game-discovery callbacks must exist');
+const inputHelpers=source.slice(source.indexOf('const tapSpeedKeys='),source.indexOf('const moveLabels='));
+assert(inputHelpers,'Production movement helpers must exist');
+const controllerSource=inputHelpers+'\n'+names.map(name=>controller(name)).join('\n')+'\n'+controller('bikeAvailable',true)+'\n'+controller('go',true)+'\n'+eraBindings.join('\n')+
+ '\n'+arcadeBindings.join('\n')+'\n'+pointerBinding+'\n'+controller('updateLabels').replace('function updateLabels(','function actualUpdateLabels(')+
+ '\nglobalThis.flow={'+[...names,'bikeAvailable','go','actualUpdateLabels'].join(',')+'};';
 
 function classes(){
  const entries=new Set();
@@ -53,61 +103,84 @@ function classes(){
  }};
 }
 function element(id=''){
- const attributes=new Map(),options=new Map();
+ const attributes=new Map(),options=new Map(),listeners=new Map();
  return {id,hidden:false,disabled:false,value:'',textContent:'',dataset:{},style:{},classList:classes(),
-  setAttribute:(name,value)=>attributes.set(name,String(value)),getAttribute:name=>attributes.get(name),
+  setAttribute:(name,value)=>attributes.set(name,String(value)),getAttribute:name=>attributes.get(name),removeAttribute:name=>attributes.delete(name),
+  addEventListener(type,listener){if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(listener)},
+  dispatchEvent(event){for(const listener of listeners.get(event.type)||[])listener(event);return true},
   focus(){},querySelector(selector){
    const value=selector.match(/^\[value="([^"]+)"\]$/)?.[1];
    assert(value,'Unexpected selector in test adapter: '+selector);
    if(!options.has(value))options.set(value,element());return options.get(value);
-  },querySelectorAll:()=>[],replaceChildren(){}};
+  },querySelectorAll:()=>[],replaceChildren(...children){this.children=children}};
 }
 function harness(){
+ worldDamage.setEra('brick');worldDamage.restoreCurrentEra();vehicleRamp.setEra('brick');vehicleRamp.clear({force:true});
  const nodes=new Map(),get=id=>{
   if(!nodes.has(id))nodes.set(id,element(id));return nodes.get(id);
  };
  const root=element('galleria-window'),canvas=get('walk'),panel=get('panel');
- panel.open=false;panel.showModal=()=>{panel.open=true};panel.close=()=>{panel.open=false};
+ panel.open=false;panel.showModal=()=>{panel.open=true};panel.close=()=>{panel.open=false;panel.dispatchEvent({type:'close'})};
  const finishChoice=get('finish-choice'),timeChoice=get('time-choice');
  finishChoice.value='photo';timeChoice.value='day';
- const eraButtons=['wilderness','brick','photo'].map(era=>{
+ const eraButtons=['wilderness','brick','photo','modern'].map(era=>{
   const node=element();node.dataset.finish=era;return node;
  });
+ const floorButtons=[0,1,2,-1,-2,-5,-3].map(f=>{const node=element();node.dataset.floor=String(f);return node});
+ root.querySelectorAll=selector=>selector==='[data-floor]'?floorButtons:[];
  const touchControls=['forward','back','left','right','brake'].map(move=>{
   const node=element();node.dataset.move=move;return node;
  });
  const calls={photos:0,labels:0,bookmarks:0,renderMap:0};
+ const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
+ const progressUI={render(snapshot){calls.progressPaints=(calls.progressPaints||0)+1;calls.progressSnapshot=snapshot}};
  const scene=new T.Scene(),modernWorld=new T.Group();scene.add(modernWorld);
  const wilderness=nature.createWilderness(scene,()=>({getContext:()=>({fillRect(){},fillText(){}})}));
  const cars=driving.fleetHomes.map(driving.createDriveState);
  const motors={natural:false,driver:-1,positions:new Map(),
   setPlayer(x,z,y,yaw,pitch,slot){this.positions.set(slot,{x,z,y,yaw,pitch})},
-  setDriver(slot){this.driver=slot},setWilderness(value){this.natural=value},setFinish(value){this.photo=value}};
+  setDriver(slot){this.driver=slot},setWilderness(value){this.natural=value},setEra(value){this.era=value}};
  const window={matchMedia:()=>({matches:false})};window.self=window.top=window;
  const location=new URL('https://example.test/');
- const ctx={...travel,...plan,...driving,...nature,T,deloreanHome,deloreanStop,archiveViews,
-  movieStops,movieById,filmObstacle,christmasCourt,holidayObstacle,protectorStop,camarilloExit,freewayDeck,
-  $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,
+ const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,insideCornerOffice,roofServiceLanding,
+  movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,protectorStop,camarilloExit,freewayDeck,
+  getDirectoryPlaces,directoryMapPlaces,progress,progressUI,
+  fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
+  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,regionalBounds,rampModel:null,
+  camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
+  clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
+  $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,bikeWorld:new T.Group(),floorButtons,
   timeTravel:travel.createTimeTravelState(),modernReturn:null,noticeTimer:null,
   deloreanSlot:driving.fleetHomes.findIndex(car=>car.profile==='DeLorean'),
   x:0,z:0,y:0,eyeY:0,yaw:0,pitch:0,viewId:null,driving:-1,carNearby:-1,
   walkFov:69,lensShift:0,leavingPhoto:false,boothReturn:null,dirty:false,ready:false,
   liftY:0,liftTarget:0,nearVisit:null,currentShop:null,browsing:null,botGreeted:false,scanStart:null,
-  keys:new Set(),held:new Set(),wheel:{rate:1,clear(){}},
-  bike:{active:()=>false,closeTunnel(){},startAtCamarillo(){}},syncBike(){},leaveBike(){},
+  towerRide:null,towerLiftY:0,executiveLift:{height:0,setHeight(value){this.height=value}},
+  mayFootprint:district.districtBuildings.find(b=>b.id==='may').bounds,
+  keys:new Set(),held:new Set(),buttonHolds:new Map(),tapSpeeds:createTapSpeed(),wheel:{rate:1,clear(){}},
+  bike:createBikeTrip(),bikeAction:'',showBike(){calls.bikeSync=(calls.bikeSync||0)+1},
   moveLabels:{forward:['Move forward','Accelerate'],back:['Move back','Reverse'],
    left:['Step left','Steer left'],right:['Step right','Steer right'],brake:['Brake','Brake']},
-  model:{setFinish(value){this.photo=value},setChristmas(value){this.christmas=value}},
+  model:{snow:false,setFinish(value){this.photo=value},setModern(value){this.modern=value},setChristmas(value){this.christmas=value},setSnow(value){this.snow=value}},
   renderer:{shadowMap:{needsUpdate:false}},projectView(){},redrawStill:null,
-  updateLabels(){calls.labels++},visits:{setFinish(){},photo(){calls.photos++},cinema(){}},
+  updateLabels(){calls.labels++},visits:{setFinish(){},photo(){calls.photos++},cinema(){},reset(){}},
   window,location,URL,history:{state:null,replaceState(state,title,url){calls.bookmarks++;location.href=url}},
   setTimeout:()=>1,clearTimeout(){},performance:{now:()=>1000},
   currentMap:()=>0,renderMap(){calls.renderMap++},setFilming(on){root.classList.toggle('filming',on)},
-  canyon:{ready(){}},showTape(){},historyEvents:[],document:{createElement:()=>element()},
-  showTradeCounter(){},storeStock:{},showItem(){},console};
+  canyon:{ready(){calls.canyonReady=(calls.canyonReady||0)+1;this.active=true},close(){calls.canyonClosed=(calls.canyonClosed||0)+1;this.active=false}},
+  pinball:{ready(){calls.pinballReady=(calls.pinballReady||0)+1;this.active=true},close(){calls.pinballClosed=(calls.pinballClosed||0)+1;this.active=false}},
+  createFelixPinball(selector,onPlay){calls.pinballOnPlay=onPlay;return ctx.pinball},
+  showTape(){},renderHistory(){},arcadeEraLabel,
+  renderArcadeLineup(container,finish){calls.arcadeReader=finish},
+  renderCastleArcadeLineup(container,handlers){calls.castleArcadeReader=handlers},document:{createElement:()=>element()},
+  showTradeCounter(value){calls.tradeCounter=value},stockFor,showItem(index){calls.itemIndex=index},console};
+ ctx.pressed=(...codes)=>codes.some(code=>ctx.keys.has(code));
  ctx.inWilderness=()=>ctx.timeTravel.era==='wilderness';
- ctx.atLiftElevation=()=>!ctx.inWilderness()&&ctx.y>=-.05&&ctx.y<=2*plan.RISE+.05;
+ ctx.in2000s=()=>ctx.timeTravel.era==='modern';
+ ctx.roofPlaces=[roofAccess,roofSkylight];
+ ctx.atLiftElevation=()=>!ctx.inWilderness()&&!ctx.in2000s()&&ctx.y>=-.05&&ctx.y<=2*plan.RISE+.05;
  ctx.liftMoving=()=>ctx.liftY!==ctx.liftTarget;
+ ctx.level=()=>Math.max(-1,Math.min(2,Math.round(ctx.y/plan.RISE)));
  vm.createContext(ctx);vm.runInContext(controllerSource,ctx,{filename:'walk-controller-flow.mjs'});
  return {ctx,get,calls,flow:ctx.flow};
 }
@@ -128,17 +201,21 @@ ctx.ready=true;
 for(let trip=1;trip<=5;trip++){
  const next=ctx.timeTravel.era==='photo'?'brick':'photo';
  assert(flow.changeFinish(next,true));assert.equal(ctx.timeTravel.switches,trip);
+ assert.equal(ctx.motors.era,next,'The dashboard receives the exact selected era');
 }
 assert.equal(ctx.timeTravel.era,'brick');
 assert(flow.changeFinish('brick',true));assert.equal(ctx.timeTravel.switches,5);
 flow.changeTime('night');flow.changeTime('sunset');flow.changeTime('day');
-assert.equal(ctx.timeTravel.switches,5,'Lighting must not consume era changes');
+assert.equal(ctx.timeTravel.switches,5,'Automatic lighting must neither consume nor replenish era changes');
 const beforeRejected=pose(),beforeUrl=ctx.location.href;
+get('time-travel-detail').textContent='A stale hint from an earlier notice';
 assert.equal(flow.changeFinish('photo',true),false);
 samePose(beforeRejected,'Rejected future trip changed player pose');
 assert.equal(ctx.location.href,beforeUrl);
 assert.equal(get('time-travel-message').textContent,travel.DELOREAN_MESSAGE);
+assert.equal(get('time-travel-detail').textContent,'','A locked future trip must clear old hints and reveal no car or portal location');
 assert.equal(ctx.finishChoice.value,'brick');
+assert.equal(ctx.motors.era,'brick','A rejected trip must leave the dashboard in the 1980s');
 assert.equal(ctx.eraButtons.find(b=>b.dataset.finish==='brick').getAttribute('aria-pressed'),'true');
 
 // A rejected historical photo visit must not continue into its photo dialog.
@@ -173,43 +250,103 @@ assert.equal(ctx.finishChoice.querySelector('[value="wilderness"]').disabled,fal
 
 // Xmas and a rooftop pose are restored even when returning to a different era.
 flow.changeTime('xmas');
-const beforePast=pose(),modernCar={...car};
+assert.equal(ctx.model.snow,true,'Christmas must snow over the classic mall');
+const beforePast=pose(),modernCar={...car},modernFleet=ctx.cars.map(c=>({...c}));
 assert(flow.changeFinish('wilderness',true));
 assert.equal(ctx.timeTravel.era,'wilderness');assert.equal(ctx.timeChoice.value,'day');
-assert.equal(ctx.y,0);assert.equal(ctx.eyeY,0);assert.equal(car.y,0);
-assert.equal(ctx.driving,ctx.deloreanSlot);
+const trailPoint=plan.world(nature.wildernessArrival.p);
+function atTrail(message){
+ assert.deepEqual([ctx.x,ctx.z],trailPoint,message+' position');
+ assert.equal(ctx.y,0);assert.equal(ctx.eyeY,0);assert.equal(ctx.driving,-1);
+ const arrival=nature.wildernessArrival,arrivalYaw=Math.atan2(arrival.target[0]-arrival.p[0],arrival.p[1]-arrival.target[1]);
+ assert.equal(ctx.viewId,'1800s');assert.equal(ctx.yaw,arrivalYaw,'The arrival faces the general-store frontage beside the trail');
+ assert.equal(ctx.pitch,nature.wildernessArrival.pitch);assert.equal(ctx.walkFov,nature.wildernessArrival.fov);
+}
+atTrail('The 1800s starts on foot beside the trail marker');
+const assertTrailCar=message=>{
+ assert.deepEqual([car.x,car.z],nature.wildernessCarHome.p,message+' position');
+ assert.equal(car.y,nature.wildernessCarHome.y??0,message+' height');
+ assert.equal(car.yaw,nature.wildernessCarHome.yaw,message+' heading');
+ assert.equal(car.flightMode,'drive');assert.equal(car.speed,0);
+ assert(!driving.carContains(car,...nature.wildernessArrival.p,0,.3),'The arrival stays outside the visible DeLorean');
+};
+assertTrailCar('The time machine arrives beside the trail');
 assert.equal(ctx.modernWorld.visible,false);assert.equal(ctx.wilderness.root.visible,true);
-assert.equal(ctx.motors.natural,true);assert.equal(ctx.model.christmas,false);
+assert.equal(ctx.motors.natural,true);assert.equal(ctx.motors.era,'wilderness','The landscape needs Many Pines');assert.equal(ctx.model.christmas,false);
+assert.equal(ctx.model.snow,false,'The natural landscape must clear the urban snow state');
 assert.equal(get('directory').hidden,true);
 assert.equal(ctx.timeChoice.querySelector('[value="xmas"]').disabled,true);
 assert.equal(flow.walkHeight(150,195),0,'Former mall floors and walls must not affect wilderness ground');
-flow.openPanel('directory');assert.equal(ctx.panel.open,false);assert.equal(calls.renderMap,0);
-// In the past, the map shortcut serves as Find DeLorean and leaves the visitor
-// beside the car. Reenter through the actual controller before driving.
-if(ctx.driving<0)flow.toggleCar();
-assert.equal(ctx.driving,ctx.deloreanSlot);
-
-// Other parked cars are absent from collision and selection in the past.
-const hiddenCar=ctx.cars.find((_,i)=>i!==ctx.deloreanSlot);
-assert.equal(flow.nearbyCar(hiddenCar.x,hiddenCar.z),-1);
-assert.equal(flow.otherObstacle(hiddenCar.x,hiddenCar.z,0),nature.wildernessObstacle(hiddenCar.x,hiddenCar.z,0,.3));
-for(let tick=0;tick<30;tick++)driving.advanceCar(car,{forward:true},1/60,true,ctx.flow.otherObstacle,true);
-for(let tick=0;tick<100;tick++)driving.advanceCar(car,{brake:true},1/60,true,ctx.flow.otherObstacle,true);
-assert.equal(car.speed,0);assert.equal(car.y,0);
-place([car.x,car.z],car.y);ctx.yaw=car.yaw;
-assert(driving.carExitPoint(car,true,flow.otherObstacle,true),'The stopped landscape car needs an exit: '+JSON.stringify(car));
-flow.toggleCar();assert.equal(ctx.driving,-1);assert(ctx.timeTravel.unlocked);
-assert.equal(ctx.y,0);assert(!driving.carContains(car,...plan.grid([ctx.x,ctx.z]),ctx.y),'Exiting the past car must place the walker outside its body');
+assert.equal(get('time-travel-message').textContent,'Welcome to the 1880s.');
+assert(/DeLorean/.test(get('time-travel-detail').textContent),'The natural arrival explains the available time machine');
+assert(!/parking|garage|theater/i.test(get('time-travel-detail').textContent),'The natural arrival does not direct visitors to absent modern buildings');
+flow.syncViewChoice();
+assert.equal(get('street-switch').querySelector('[value="outside"]').textContent,'Return to trail');
+// The other vehicles are absent from selection, prompts and collision at
+// their retained modern coordinates. Only the relocated DeLorean is usable.
+for(const [slot,hiddenCar] of ctx.cars.entries()){
+ if(slot===ctx.deloreanSlot)continue;
+ place([hiddenCar.x,hiddenCar.z],0);
+ assert.equal(flow.nearbyCar(hiddenCar.x,hiddenCar.z),-1);
+ flow.updateCarPrompt(hiddenCar.x,hiddenCar.z);
+ assert.equal(get('car-controls').hidden,true);assert.equal(ctx.carNearby,-1);
+ flow.toggleCar();assert.equal(ctx.driving,-1,'E cannot enter a hidden vehicle in the landscape');
+ assert.equal(flow.otherObstacle(hiddenCar.x,hiddenCar.z,0,.3),nature.wildernessObstacle(hiddenCar.x,hiddenCar.z,0,.3));
+}
+const trailDoor=driving.carExitPoint(car,false,nature.wildernessObstacle,true,false);
+assert(trailDoor,'The relocated time machine has a reachable door');
+place(trailDoor.p,trailDoor.height);
+assert.equal(flow.nearbyCar(...trailDoor.p),ctx.deloreanSlot);
+flow.updateCarPrompt(...trailDoor.p);
+assert.equal(get('car-controls').hidden,false);
+assert.equal(get('car-action').textContent,'Drive DeLorean · E');
+assert(flow.otherObstacle(car.x,car.z,0,.3),'The parked time machine has visible collision');
+flow.toggleCar();assert.equal(ctx.driving,ctx.deloreanSlot);
+assert.equal(get('flight-controls').hidden,false,'Flight stays available in the natural landscape');
+const trailCarStart=[car.x,car.z];
+for(let frame=0;frame<60;frame++)driving.advanceCar(car,{forward:true},1/60,false,flow.otherObstacle,true,false);
+assert(Math.hypot(car.x-trailCarStart[0],car.z-trailCarStart[1])*plan.SCALE>1,'The time machine can drive away from its natural arrival');
+for(let frame=0;frame<60;frame++)driving.advanceCar(car,{brake:true},1/60,false,flow.otherObstacle,true,false);
+flow.toggleFlightMode();assert.equal(car.flightMode,'hover');
+for(let frame=0;frame<180;frame++)driving.advanceCar(car,{},1/60,false,flow.otherObstacle,true,false);
+assert(car.y>.9,'Hover lifts from the 1800s ground without invisible future buildings');
+flow.toggleCar();assert.equal(ctx.driving,ctx.deloreanSlot,'Airborne exit remains blocked in the 1800s');
+flow.toggleFlightMode();assert.equal(car.flightMode,'landing');
+for(let frame=0;frame<360;frame++)driving.advanceCar(car,{},1/60,false,flow.otherObstacle,true,false);
+assert.equal(car.flightMode,'drive');assert.equal(car.y,0);
+flow.toggleCar();assert.equal(ctx.driving,-1);
+// The M/directory route, quick view, reset and an old time-machine destination
+// all return to the natural trail, with no garage or vehicle travel required.
+flow.openPanel('directory');atTrail('The map shortcut returns to the trail');
+assert.equal(ctx.panel.open,false);assert.equal(calls.renderMap,0);
+const walkTrail=direction=>{
+ const start=plan.grid([ctx.x,ctx.z])[0];
+ for(let step=1;step<=30;step++){
+  const gx=start+direction*step*2,target=plan.world([gx,venturaTrailZ(gx)]);
+  flow.step(target[0]-ctx.x,target[1]-ctx.z);
+  assert.deepEqual([ctx.x,ctx.z],target,'Both directions along the dirt path must be walkable');
+  assert.equal(ctx.y,0);
+ }
+};
+walkTrail(1);flow.chooseView('outside');atTrail('The outside quick view returns to the trail');
+walkTrail(-1);get('reset').onclick();atTrail('Reset returns to the trail');
+assertTrailCar('Reset also returns the time machine to the clearing');
+walkTrail(1);assert(flow.go(deloreanStop,false));atTrail('An old time-machine stop returns to the trail');
+assert.equal(ctx.timeTravel.era,'wilderness');assert(ctx.timeTravel.unlocked);
+for(const [slot,stored] of modernFleet.entries())if(slot!==ctx.deloreanSlot)
+ assert.deepEqual(ctx.cars[slot],stored,'Walking and trail shortcuts preserve the hidden modern fleet');
 flow.changeTime('night');
 assert(flow.changeFinish('photo',true));
 samePose(beforePast,'Returning from the 1800s must restore the saved modern pose');
 assert.equal(ctx.timeChoice.value,'xmas');assert.equal(ctx.model.christmas,true);
+assert.equal(ctx.model.snow,true,'Returning from the 1800s must restore the saved snow');
 assert.equal(ctx.timeTravel.era,'photo');assert(ctx.timeTravel.unlocked);
 assert.equal(ctx.modernWorld.visible,true);assert.equal(ctx.wilderness.root.visible,false);
-assert.equal(ctx.motors.natural,false);assert.equal(get('directory').hidden,false);
+assert.equal(ctx.motors.natural,false);assert.equal(ctx.motors.era,'photo','The return trip restores Lone Pine');assert.equal(get('directory').hidden,false);
 assert.equal(ctx.timeChoice.querySelector('[value="xmas"]').disabled,false);
 for(const key of ['x','z','y','yaw','pitch'])assert.equal(car[key],modernCar[key],'Restore the DeLorean '+key);
 assert.equal(car.speed,0);
+assert.deepEqual(ctx.cars,modernFleet,'Returning restores every stored modern vehicle exactly');
 
 // A later trip on foot retains the permanent run unlock and the walking pose.
 flow.toggleCar();assert.equal(ctx.driving,-1);
@@ -232,6 +369,1052 @@ assert.deepEqual([ctx.walkFov,ctx.lensShift,ctx.leavingPhoto],[69,0,false]);
 assert(flow.changeFinish('brick'));samePose(calibratedPose,'Calibrated viewpoint return');
 assert.deepEqual([ctx.walkFov,ctx.lensShift,ctx.leavingPhoto],calibratedLens,'Restore exact FOV, lens shift and photo-view blend state');
 
+// The new control exists on initial load, without unlocking the time machine.
+const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+const modernButton=html.match(/<button[^>]*data-finish="modern"[^>]*>/)?.[0];
+assert(modernButton&&!/\bhidden\b/.test(modernButton),'The 2000s button must be available initially');
+// Snow belongs to the Christmas weather choice in every mall era. Santa and
+// the original court display retain their earlier-era placement and collision.
+const seasonal=harness(),season=seasonal.ctx,sf=seasonal.flow;
+assert(sf.changeFinish('brick'));sf.changeTime('xmas');
+assert.equal(season.model.snow,true);assert.equal(season.model.christmas,true);
+assert(sf.changeFinish('photo'));assert.equal(season.model.snow,true);
+assert(sf.changeFinish('modern'));assert.equal(season.model.snow,true);
+assert.equal(season.model.christmas,false,'The old Christmas court must not appear in the rebuilt mall');
+sf.changeTime('day');assert.equal(season.model.snow,false);
+sf.changeTime('xmas');assert.equal(season.model.snow,true);
+season.timeTravel=travel.unlockTimeTravel(season.timeTravel);
+assert(sf.changeFinish('wilderness'));assert.equal(season.model.snow,false);
+assert.equal(season.timeChoice.value,'day');
+assert(sf.changeFinish('modern'));assert.equal(season.timeChoice.value,'xmas');
+assert.equal(season.model.snow,true);assert.equal(season.model.christmas,false);
+assert(sf.changeFinish('brick'));assert.equal(season.model.snow,true);assert.equal(season.model.christmas,true);
+sf.changeTime('cloudy');assert.equal(season.model.snow,false);assert.equal(season.model.christmas,false);
+console.log('Snow controller passed: Christmas in all three mall eras, separate classic decorations, Day/Cloudy clearing, and saved snow restored after the 1800s.');
+
+// Exercise the production lighting dropdown, including changes after lockout.
+// Each different setting restores exactly five switches without granting the
+// car unlock, moving an outside visitor, or altering the discovery journal.
+for(const era of ['brick','photo','modern']){
+ const refill=harness(),r=refill.ctx,rf=refill.flow;
+ rf.changeFinish(era);r.ready=true;
+ const outside=plan.places.find(p=>p.id==='intersection');
+ [r.x,r.z]=plan.world(outside.p);r.y=r.eyeY=0;r.viewId=outside.id;
+ r.progress.discover('areas','ventura-sepulveda');
+ for(const [from,to] of [['day','night'],['night','sunset'],['sunset','xmas'],['xmas','cloudy'],['cloudy','day']]){
+  r.timeTravel={era:r.timeTravel.era,switches:5,unlocked:false};
+  rf.changeTime(from);
+  assert.equal(r.timeTravel.switches,5,'Applying saved lighting cannot refill the budget');
+  const before={era:r.timeTravel.era,x:r.x,z:r.z,y:r.y,progress:r.progress.snapshot()};
+  rf.travelNotice(travel.DELOREAN_MESSAGE);
+  r.timeChoice.onchange();
+  assert.equal(r.timeTravel.switches,5,'Selecting the same lighting cannot refill the budget');
+  assert.equal(refill.get('time-travel-notice').hidden,false);
+  r.timeChoice.value=to;r.timeChoice.onchange();
+  assert.equal(r.timeTravel.switches,0,from+' to '+to+' restores five switches');
+  assert.equal(refill.get('time-travel-notice').hidden,true,'Dismiss an obsolete lockout notice');
+  assert.equal(r.root.dataset.light,to);assert.equal(r.timeChoice.value,to);
+  assert.deepEqual({era:r.timeTravel.era,x:r.x,z:r.z,y:r.y,progress:r.progress.snapshot()},before);
+  assert.equal(r.timeTravel.unlocked,false);
+  assert.equal(r.eraButtons.find(b=>b.dataset.finish==='wilderness').hidden,true);
+  assert.equal(travel.requestEraChange(r.timeTravel,'wilderness').allowed,false);
+  for(let trip=1;trip<=5;trip++){
+   assert(rf.changeFinish(r.timeTravel.era==='photo'?'brick':'photo',true));
+   assert.equal(r.timeTravel.switches,trip,'Each restored switch is counted exactly once');
+  }
+  assert.equal(rf.changeFinish(r.timeTravel.era==='brick'?'photo':'modern',true),false,'A refill is five switches, not unlimited travel');
+ }
+ r.timeTravel=travel.unlockTimeTravel(r.timeTravel);
+ const unlimited=r.timeTravel;
+ r.timeChoice.value='night';r.timeChoice.onchange();
+ assert.strictEqual(r.timeTravel,unlimited,'Changing lighting preserves permanent unlimited travel');
+ assert(rf.changeFinish('wilderness'));
+ assert.equal(r.timeTravel.switches,unlimited.switches+1,'Automatic wilderness daylight does not reset the counter');
+ assert(rf.changeFinish('photo'));
+ assert.equal(r.timeTravel.switches,unlimited.switches+2,'Restored lighting does not reset the counter');
+}
+console.log('Lighting refills passed: actual dropdown binding, all five settings, repeat refills, five-switch limits, quiet same-value/automatic changes, unchanged position/progress, cleared lockout notices, and preserved DeLorean/1800s rules.');
+
+// Bicycle availability belongs to the 1990s, including prompts, old bookmarks
+// and direct action calls. Leaving that era parks a moving bike. The public
+// directory no longer advertises vehicle shortcuts in any decade.
+const bikeRun=harness(),b=bikeRun.ctx,bf=bikeRun.flow;
+b.ready=true;b.timeTravel=travel.unlockTimeTravel(b.timeTravel);
+assert(bf.changeFinish('brick'));
+assert.equal(bf.bikeAvailable(),false);assert.equal(b.bikeWorld.visible,false);
+assert(!bf.mapPlaces(-2).some(p=>['bike-trip','robinsons-bikes'].includes(p.id)),'The 1980s directory must not advertise bicycles');
+bf.bikePrompt(b.bike.s.x,b.bike.s.z);
+assert.equal(bikeRun.get('bike-controls').hidden,true);assert.equal(b.bikeAction,'');
+const unavailableBike={...b.bike.s};bf.useBike('mount');
+assert.deepEqual({...b.bike.s},unavailableBike,'A stale bike action must not mount the hidden 1980s bicycle');
+assert(bf.changeFinish('photo'));
+assert.equal(bf.bikeAvailable(),true);assert.equal(b.bikeWorld.visible,true);
+assert(!bf.mapPlaces(-2).some(p=>['bike-trip','robinsons-bikes'].includes(p.id)),'The 1990s directory keeps vehicles as discoveries');
+const bikeStop=plan.places.find(p=>p.id==='bike-trip');assert(bikeStop);
+assert.equal(bikeStop.finish,'photo','The bike shortcut must select its actual era');
+assert(bf.changeFinish('brick'));
+assert(bf.go(bikeStop,true));assert.equal(b.timeTravel.era,'photo');
+assert.equal(b.location.searchParams.get('finish'),null,'The 1990s bike bookmark uses the default photo era');
+assert.equal(b.location.hash,'#bike-trip');
+assert.equal(plan.heightAt(b.bike.s.x,b.bike.s.z,b.bike.s.h,0,false),b.bike.s.h,'The 1990s bike start needs a real, open floor');
+bf.bikePrompt(...plan.grid([b.x,b.z]));
+assert.equal(b.bikeAction,'mount','An old bookmarked arrival must remain close enough to mount the bicycle');
+assert.equal(bikeRun.get('bike-controls').hidden,false);
+bf.useBike(b.bikeAction);assert(b.bike.active());assert(b.root.classList.contains('cycling'));
+const bikeStart={...b.bike.s};
+for(let frame=0;frame<60;frame++)b.bike.advance(1/60,1,0,false,false,bf.otherObstacle);
+assert(Math.hypot(b.bike.s.x-bikeStart.x,b.bike.s.z-bikeStart.z)>1,'The 1990s starting lane must allow a real ride');
+bf.bikePose();assert(bf.changeFinish('brick'));
+assert.equal(b.bike.active(),false);assert.equal(b.bike.s.speed,0);
+assert.equal(b.bikeWorld.visible,false);assert(!b.root.classList.contains('cycling'));
+bf.bikePrompt(...plan.grid([b.x,b.z]));assert.equal(bikeRun.get('bike-controls').hidden,true);
+const parkedBike={...b.bike.s};assert(bf.changeFinish('photo'));
+assert.equal(b.bikeWorld.visible,true);assert.deepEqual({...b.bike.s},parkedBike,'The parked 1990s bicycle must persist across an era visit');
+for(const destination of ['modern','wilderness']){
+ bf.useBike('mount');assert(b.bike.active());
+ assert(bf.changeFinish(destination));assert.equal(bf.bikeAvailable(),false);
+ assert.equal(b.bike.active(),false);assert.equal(b.bikeWorld.visible,false);
+ bf.bikePrompt(...plan.grid([b.x,b.z]));assert.equal(bikeRun.get('bike-controls').hidden,true);
+ assert(bf.changeFinish('photo'));assert.equal(b.bikeWorld.visible,true);
+}
+const lockedBike=harness(),lb=lockedBike.ctx,lbf=lockedBike.flow;
+lb.ready=true;lb.timeTravel={era:'brick',switches:5,unlocked:false};lb.finishChoice.value='brick';
+const beforeLockedBike={...lb.bike.s},beforeLockedPose=[lb.x,lb.z,lb.y];
+assert.equal(lbf.go(bikeStop,true),false,'A 1990s bike bookmark must obey the forward-travel lock');
+assert.deepEqual({...lb.bike.s},beforeLockedBike);assert.deepEqual([lb.x,lb.z,lb.y],beforeLockedPose);
+assert.equal(lockedBike.get('time-travel-message').textContent,travel.DELOREAN_MESSAGE);
+assert.equal(lockedBike.get('time-travel-detail').textContent,'');
+console.log('Bicycle controller passed: 1990s-only visibility and prompts, hidden directory shortcuts, working old bookmarks, safe parking across eras, and locked-bookmark protection without location hints.');
+const modernRun=harness(),m=modernRun.ctx,mf=modernRun.flow;
+const setModernPose=(p,h=0)=>{[m.x,m.z]=plan.world(p);m.eyeY=m.y=h};
+const assertModernSafe=label=>{
+ const [gx,gz]=plan.grid([m.x,m.z]),ground=mf.walkHeight(gx,gz,m.y);
+ assert.notEqual(ground,null,label+' has no target-era floor');
+ assert(Math.abs(ground-m.y)<.001,label+' is suspended above or below its floor');
+ assert(!mf.otherObstacle(gx,gz,m.y),label+' is inside an obstacle');
+};
+assert(mf.changeFinish('modern',true));
+assert.equal(m.timeTravel.unlocked,false);assert.equal(m.timeTravel.switches,0);
+assert.equal(m.model.modern,true);assert.equal(m.bikeWorld.visible,false);
+assert.equal(m.eraButtons.find(b=>b.dataset.finish==='modern').hidden,false);
+assert.equal(m.eraButtons.find(b=>b.dataset.finish==='wilderness').hidden,true);
+assert.equal(m.location.searchParams.get('finish'),'2000s');
+assert(m.floorButtons.find(b=>b.dataset.floor==='-3').hidden);
+assert(!m.floorButtons.some(b=>b.dataset.floor==='-4'));
+assert.deepEqual(mf.mapPlaces(1).map(p=>p.id),directoryMapPlaces('modern',1).map(p=>p.id));
+assert(!mf.mapPlaces(-2).some(p=>p.id==='rubins-red-hot'),'Removed Rubin’s must not remain in the 2000s directory');
+assert(!mf.mapPlaces(-2).some(p=>p.id==='time-machine'),'The DeLorean must remain a hidden discovery');
+assertModernSafe('Initial 2000s placement');
+
+// A fifth trip can arrive in the 2000s, then backward travel remains available.
+m.ready=true;m.timeTravel={era:'photo',switches:4,unlocked:false};m.finishChoice.value='photo';
+assert(mf.changeFinish('modern'));assert.equal(m.timeTravel.switches,5);
+assert(mf.changeFinish('photo'));assert.equal(m.timeTravel.switches,6);
+const deniedModern={x:m.x,z:m.z,y:m.y,era:m.timeTravel.era,url:m.location.href};
+assert.equal(mf.changeFinish('modern',true),false);
+assert.deepEqual({x:m.x,z:m.z,y:m.y,era:m.timeTravel.era,url:m.location.href},deniedModern);
+assert.equal(modernRun.get('time-travel-message').textContent,travel.DELOREAN_MESSAGE);
+assert.equal(modernRun.get('time-travel-detail').textContent,'','Later-era lockouts must not reveal the parking roof or theater shortcut');
+
+// Exercise the actual target-floor relocation from several occupied old spaces.
+m.timeTravel=travel.unlockTimeTravel(m.timeTravel);
+for(const id of ['elevator-court','robinsons-counters','arcade-floor','north-stairs']){
+ const p=plan.places.find(p=>p.id===id);assert(p,'Missing old test stop '+id);
+ assert(mf.changeFinish('photo'));assert(mf.go(p,false));
+ assert(mf.changeFinish('modern'));
+ assertModernSafe('Rebuilt-era arrival from '+id);
+}
+for(const id of ['modern-dsw','modern-pacific-16','modern-upper-gallery']){
+ const p=modern.modernPlaces.find(p=>p.id===id);assert(p);
+ assert(mf.go(p,false));assert.equal(m.timeTravel.era,'modern');
+ assert(mf.changeFinish('photo'));
+ assertModernSafe('Old-era arrival from '+id);
+}
+
+// Shared roads retain both the camera coordinates and a moved parked car.
+assert(mf.changeFinish('photo'));setModernPose([568,631]);m.viewId='intersection';
+const parked=m.cars[0];Object.assign(parked,{x:485,z:700,y:-.11,yaw:0,speed:0,steer:0});
+const roadPose=[m.x,m.z,m.y],parkedPose={...parked};
+assert(mf.changeFinish('modern'));
+assert.deepEqual([m.x,m.z,m.y],roadPose,'A valid shared-street camera must stay in place');
+assert.deepEqual({...parked},parkedPose,'A valid parked car must not be sent home');
+assert(mf.changeFinish('photo'));
+assert.deepEqual([m.x,m.z,m.y],roadPose);assert.deepEqual({...parked},parkedPose);
+assert(mf.go(modern.modernPlaces.find(p=>p.id==='modern-promenade'),true));
+assert.equal(m.location.searchParams.get('finish'),'2000s');
+assert.equal(m.location.hash,'#modern-promenade');
+setModernPose(from,2*plan.RISE);
+assert.equal(mf.screenPortal(...from,...to),false,'The vanished Pacific Four screen must not trigger in the 2000s');
+
+// Enter the real DeLorean in the new era, then round-trip through the landscape.
+const fresh=harness(),c=fresh.ctx,cf=fresh.flow;
+assert(cf.changeFinish('modern'));c.ready=true;
+assert.equal(c.motors.era,'modern','The rebuilt Galleria needs No Pines');
+assert(cf.go(deloreanStop,false));assert.equal(c.timeTravel.era,'modern');
+const timeCar=c.cars[c.deloreanSlot];
+const newExit=driving.carExitPoint(timeCar,false,(x,z,y)=>c.cars.some((other,i)=>i!==c.deloreanSlot&&driving.carContains(other,x,z,y)),false,true);
+assert(newExit);[c.x,c.z]=plan.world(newExit.p);c.y=c.eyeY=newExit.height;
+cf.toggleCar();assert.equal(c.driving,c.deloreanSlot);assert(c.timeTravel.unlocked);
+cf.toggleCar();assert.equal(c.driving,-1);
+const modernWide=modern.modernPlaces.find(p=>p.id==='modern-upper-gallery');
+assert(cf.go(modernWide,false));cf.changeTime('sunset');
+const beforeModernPast={x:c.x,z:c.z,y:c.y,yaw:c.yaw,pitch:c.pitch,viewId:c.viewId,walkFov:c.walkFov,lensShift:c.lensShift};
+assert(cf.changeFinish('wilderness'));assert.equal(c.modernWorld.visible,false);
+assert(cf.changeFinish('modern'));assert.equal(c.model.modern,true);assert.equal(c.modernWorld.visible,true);
+assert.equal(c.timeChoice.value,'sunset');assert(c.timeTravel.unlocked);
+for(const key of Object.keys(beforeModernPast))assert.equal(c[key],beforeModernPast[key],'Restore 2000s viewpoint '+key);
+assert.equal(cf.walkHeight(...plan.grid([c.x,c.z]),c.y),c.y);
+
+// Explicit 2000s controls use the safe exterior arrival. Run the handlers bound
+// by the production source, while the directory and saved-return checks above
+// continue to exercise changeFinish's ordinary pose-preserving behavior.
+const frontArrival=plan.places.find(p=>p.id==='intersection');assert(frontArrival);
+function modernControlHarness(from='photo'){
+ const test=harness();assert(test.flow.changeFinish(from));test.ctx.ready=true;
+ return test;
+}
+function clickModern(test){
+ const button=test.ctx.eraButtons.find(b=>b.dataset.finish==='modern');
+ assert.equal(typeof button.onclick,'function','The actual 2000s button must be wired');
+ return button.onclick();
+}
+function assertFrontArrival(test,label,shifted=false){
+ const q=test.ctx,f=test.flow,p=plan.grid([q.x,q.z]),distance=Math.hypot(p[0]-frontArrival.p[0],p[1]-frontArrival.p[1])*plan.SCALE;
+ assert.equal(q.timeTravel.era,'modern',label+' selects the 2000s');
+ assert.equal(q.viewId,'intersection',label+' identifies the exterior arrival');
+ if(shifted)assert(distance>0&&distance<5,label+' must stay close to the corner while avoiding a parked car');
+ else assert(distance<1e-8,label+' must use the corner anchor');
+ assert.equal(q.y,0,label+' must arrive at street level');assert.equal(q.eyeY,q.y);
+ assert.equal(f.walkHeight(...p,q.y),q.y,label+' needs a supported walking surface');
+ assert(!f.otherObstacle(...p,q.y),label+' must not overlap a car or building');
+ const expectedYaw=Math.atan2(frontArrival.target[0]-p[0],p[1]-frontArrival.target[1]);
+ assert(Math.abs(q.yaw-expectedYaw)<1e-10,label+' must face the Galleria from its final position');
+ assert.equal(q.pitch,frontArrival.pitch);assert.equal(q.walkFov,frontArrival.fov||69);assert.equal(q.lensShift,0);
+ assert.equal(q.driving,-1);assert.equal(q.bike.active(),false);assert.equal(q.towerRide,null);
+ assert.equal(q.keys.size,0);assert.equal(q.held.size,0);
+ assert.equal(q.location.searchParams.get('finish'),'2000s');assert.equal(q.location.hash,'#intersection');
+ f.syncViewChoice();assert.equal(test.get('street-switch').value,'outside');
+}
+let modernArrivals=0;
+for(const era of ['brick','photo'])for(const id of ['elevator-court','robinsons-counters','arcade-floor']){
+ const test=modernControlHarness(era),q=test.ctx,f=test.flow;
+ assert(f.go(plan.places.find(p=>p.id===id),false));
+ const trips=q.timeTravel.switches;q.keys.add('KeyW');q.held.add('forward');
+ assert(clickModern(test));assertFrontArrival(test,era+' '+id);modernArrivals++;
+ assert.equal(q.timeTravel.switches,trips+1,'One button click must count as one era change');
+}
+for(const mode of ['roof','moving-lift']){
+ const test=modernControlHarness(),q=test.ctx,f=test.flow;
+ if(mode==='roof')assert(f.go(tower.towerRoofStop,false));
+ else{
+  assert(f.go(tower.towerLobbyStop,false));assert(f.useTowerLift());f.advanceTowerRide(.8);
+  assert(q.towerRide&&q.y>0&&q.y<tower.executiveTower.roofHeight);
+ }
+ assert(clickModern(test));assertFrontArrival(test,'Tower '+mode);modernArrivals++;
+}
+{
+ const test=modernControlHarness(),q=test.ctx,f=test.flow;
+ assert(f.go(bikeStop,false));f.bikePrompt(...plan.grid([q.x,q.z]));f.useBike(q.bikeAction);assert(q.bike.active());
+ q.bike.advance(.2,1,0,false,false,f.otherObstacle);f.bikePose();
+ assert(clickModern(test));assertFrontArrival(test,'Bicycle arrival');assert.equal(q.bike.s.speed,0);modernArrivals++;
+}
+{
+ const test=modernControlHarness(),q=test.ctx,f=test.flow;
+ const home=movieVehicleHomes.find(home=>home.id==='ecto-1'),slot=driving.fleetHomes.findIndex(h=>h.id===home.id),car=q.cars[slot];
+ assert(f.go(movieVehicleStops.find(p=>p.vehicleId===home.id),false));f.toggleCar();assert.equal(q.driving,slot);
+ for(let frame=0;frame<45;frame++)driving.advanceCar(car,{forward:true},1/60,false,f.otherObstacle);
+ assert(car.speed>0);const parked=[car.x,car.z,car.y];
+ assert(clickModern(test));assertFrontArrival(test,'Moving car arrival');modernArrivals++;
+ assert.equal(car.speed,0);assert.equal(car.steer,0);assert.deepEqual([car.x,car.z,car.y],parked,'The departed car stays parked where it stopped');
+}
+{
+ const test=modernControlHarness('modern'),q=test.ctx,f=test.flow;
+ // Repeated clicks must rescue someone even after the free-trip budget is used.
+ q.timeTravel={era:'modern',switches:8,unlocked:false};
+ for(let i=0;i<2;i++){
+  const trapped=modern.modernSourcePoint([325,925]);[q.x,q.z]=plan.world(trapped);q.y=q.eyeY=1.2;
+  assert(f.walkHeight(...trapped,q.y)===null||f.otherObstacle(...trapped,q.y),'Exercise an occupied rebuilt building');
+  q.yaw=2.4;q.pitch=-.5;q.keys.add('KeyW');q.held.add('forward');
+  assert(clickModern(test));assertFrontArrival(test,'Same-era rescue '+i);modernArrivals++;
+  assert.equal(q.timeTravel.switches,8,'A same-era rescue does not spend a time-travel change');
+ }
+}
+{
+ const test=modernControlHarness(),q=test.ctx,car=q.cars[0];
+ Object.assign(car,{x:frontArrival.p[0],z:frontArrival.p[1],y:0,yaw:0,speed:0,steer:0});
+ const parked={...car};assert(clickModern(test));assertFrontArrival(test,'Occupied corner arrival',true);modernArrivals++;
+ assert.deepEqual({...car},parked,'Arrival must avoid a parked vehicle without moving it');
+}
+{
+ const test=modernControlHarness('modern'),q=test.ctx,f=test.flow;
+ q.timeTravel=travel.unlockTimeTravel(q.timeTravel);
+ assert(f.go(modern.modernPlaces.find(p=>p.id==='modern-upper-gallery'),false));
+ assert(f.changeFinish('wilderness'));assert(q.modernReturn);
+ assert(clickModern(test));assertFrontArrival(test,'Explicit return from 1800s');modernArrivals++;
+ assert.equal(q.modernWorld.visible,true);assert.equal(q.modernReturn,null);
+}
+{
+ const test=modernControlHarness('brick'),q=test.ctx,f=test.flow;
+ assert(f.go(plan.places.find(p=>p.id==='arcade-floor'),false));
+ q.timeTravel={era:'brick',switches:5,unlocked:false};
+ const before={x:q.x,z:q.z,y:q.y,eyeY:q.eyeY,yaw:q.yaw,pitch:q.pitch,viewId:q.viewId,driver:q.driving,url:q.location.href};
+ assert.equal(clickModern(test),false,'The explicit arrival must still obey the DeLorean lock');
+ assert.deepEqual({x:q.x,z:q.z,y:q.y,eyeY:q.eyeY,yaw:q.yaw,pitch:q.pitch,viewId:q.viewId,driver:q.driving,url:q.location.href},before);
+ assert.equal(q.timeTravel.era,'brick');assert.equal(q.timeTravel.switches,5);
+ assert.equal(test.get('time-travel-message').textContent,travel.DELOREAN_MESSAGE);
+ assert.equal(test.get('time-travel-detail').textContent,'');
+}
+{
+ const test=modernControlHarness(),q=test.ctx,f=test.flow;
+ assert(f.go(plan.places.find(p=>p.id==='robinsons-counters'),false));
+ q.finishChoice.value='modern';assert.equal(typeof q.finishChoice.onchange,'function');
+ assert(q.finishChoice.onchange());assertFrontArrival(test,'Historical era dropdown');modernArrivals++;
+}
+console.log(`Explicit 2000s controls passed: ${modernArrivals} safe front-corner arrivals, actual button/dropdown bindings, stopped vehicles and lifts, repeated rescue without extra trips, occupied-anchor avoidance, and unchanged denied-travel poses.`);
+
+// The tower is a shared viewpoint, reached either instantly from the existing
+// view selector or through the entrance and express lift.
+const viewSelect=html.match(/<select[^>]*id="street-switch"[^>]*>([\s\S]*?)<\/select>/)?.[1];
+assert(viewSelect,'The existing view control must expose its three destinations');
+for(const value of ['atrium','outside','roof'])assert(new RegExp('value="'+value+'"').test(viewSelect),'Missing quick view '+value);
+const towerRun=harness(),t=towerRun.ctx,tf=towerRun.flow;
+t.ready=true;
+const towerPose=()=>({x:t.x,z:t.z,y:t.y,eyeY:t.eyeY,yaw:t.yaw,pitch:t.pitch,viewId:t.viewId,walkFov:t.walkFov,lensShift:t.lensShift});
+const assertTowerFloor=label=>assert.equal(tf.walkHeight(...plan.grid([t.x,t.z]),t.y),t.y,label+' must land on a real floor');
+tf.chooseView('roof');
+assert.equal(t.timeTravel.era,'photo');assert.equal(t.timeTravel.unlocked,false);
+assert.equal(t.timeTravel.switches,0,'A quick viewpoint is not time travel');
+assert.equal(t.y,tower.executiveTower.roofHeight);
+assert.deepEqual([t.x,t.z],plan.world(tower.towerRoofStop.p));
+assert.equal(t.viewId,tower.towerRoofStop.id);assert.equal(t.location.hash,'#'+tower.towerRoofStop.id);
+assertTowerFloor('Direct roof visit');
+tf.syncViewChoice();assert.equal(towerRun.get('street-switch').value,'roof');
+tf.chooseView('outside');assert.equal(t.viewId,'ventura-view');assertTowerFloor('Outside return');
+tf.chooseView('atrium');assert.equal(t.viewId,'elevator-court');assertTowerFloor('Atrium return');
+
+// The physical route starts at the lobby, carries the same player continuously
+// between elevations, and releases them at the roof's walkable lift exit.
+assert(tf.go(tower.towerLobbyStop,false));
+assert(tf.useTowerLift());assert(t.towerRide);assert.equal(t.towerRide.to,tower.executiveTower.roofHeight);
+const shaftXZ=[t.x,t.z];
+tf.advanceTowerRide(tower.executiveTower.rideSeconds*.25);
+assert(t.y>0&&t.y<tower.executiveTower.roofHeight,'The elevator must actually traverse intermediate heights');
+assert.deepEqual([t.x,t.z],shaftXZ,'The elevator must hold its passenger inside the shaft');
+const inRide=towerPose();tf.step(.3,.3);
+assert.deepEqual(towerPose(),inRide,'Walking input must not leave a moving cabin');
+let elapsed=tower.executiveTower.rideSeconds*.25;
+while(t.towerRide&&elapsed<tower.executiveTower.rideSeconds+.1){tf.advanceTowerRide(1/60);elapsed+=1/60}
+assert.equal(t.towerRide,null,'The express elevator must finish within its advertised duration');
+assert.equal(t.y,tower.executiveTower.roofHeight);assert.equal(t.eyeY,t.y);
+assert.deepEqual([t.x,t.z],plan.world(tower.executiveTower.roofExitPoint));
+assert.equal(t.executiveLift.height,t.y);assertTowerFloor('Express roof arrival');
+// Walk back into the lift's boarding zone using a point that the geometry test
+// independently connects to the rooftop exit.
+[t.x,t.z]=plan.world(tower.executiveTower.liftCenter);
+assert(tf.useTowerLift());assert.equal(t.towerRide.to,0);
+for(let i=0;t.towerRide&&i<240;i++)tf.advanceTowerRide(1/60);
+assert.equal(t.towerRide,null);assert.equal(t.y,0);assert.equal(t.eyeY,0);
+assert.deepEqual([t.x,t.z],plan.world(tower.towerLobbyStop.p));assertTowerFloor('Express lobby return');
+
+// Changing destinations or eras during a fast ride must never strand someone
+// between floors. All three mall eras retain the same roof and selected lens.
+assert(tf.useTowerLift());tf.advanceTowerRide(tower.executiveTower.rideSeconds*.5);tf.chooseView('outside');
+assert.equal(t.towerRide,null);assert.equal(t.viewId,'ventura-view');assertTowerFloor('Interrupted view change');
+t.timeTravel=travel.unlockTimeTravel(t.timeTravel);
+assert(tf.go(tower.towerLobbyStop,false));assert(tf.useTowerLift());tf.advanceTowerRide(.4);
+assert(tf.changeFinish('modern'));assert.equal(t.towerRide,null);assertTowerFloor('Interrupted era change');
+// A delayed frame finishes cleanly at the endpoint instead of overshooting the
+// roof, and the equivalent descent still returns to the ground landing.
+assert(tf.go(tower.towerLobbyStop,false));assert(tf.useTowerLift());tf.advanceTowerRide(100);
+assert.equal(t.towerRide,null);assert.equal(t.y,tower.executiveTower.roofHeight);assertTowerFloor('Long-frame ascent');
+[t.x,t.z]=plan.world(tower.executiveTower.liftCenter);
+assert(tf.useTowerLift());tf.advanceTowerRide(100);
+assert.equal(t.towerRide,null);assert.equal(t.y,0);assertTowerFloor('Long-frame descent');
+assert(tf.useTowerLift());tf.advanceTowerRide(tower.executiveTower.rideSeconds*.75);
+assert(tf.changeFinish('wilderness'));assert.equal(t.towerRide,null);
+assert(tf.changeFinish('modern'));assert.equal(t.y,tower.executiveTower.roofHeight);assertTowerFloor('Interrupted high ride through wilderness');
+for(const era of ['brick','photo','modern']){
+ assert(tf.changeFinish(era));tf.chooseView('roof');
+ assert.equal(t.timeTravel.era,era);assert(tf.onTowerRoof(...plan.grid([t.x,t.z]),t.y));
+ assert(!tf.mapPlaces(-2).some(p=>p.id===tower.towerLobbyStop.id),'The curated list needs only one tower destination');
+ assert(tf.mapPlaces(-2).some(p=>p.id===tower.towerRoofStop.id),'Tower roof must be in every Outside directory');
+ const before=towerPose(),next=era==='modern'?'photo':'modern';
+ assert(tf.changeFinish(next));assert.deepEqual(towerPose(),before,'A shared tower view must preserve its pose and calibrated lens across eras');
+ tf.changeTime('sunset');const saved=towerPose();
+ assert(tf.changeFinish('wilderness'));assert.equal(t.towerRide,null);
+ assert.equal(t.modernWorld.visible,false);assert.equal(t.y,0);
+ assert.equal(tf.useTowerLift(),false,'The tower elevator must not exist in the 1800s');
+ assert(tf.changeFinish(next));assert.deepEqual(towerPose(),saved,'The wilderness round-trip must restore the tower view exactly');
+ assert.equal(t.timeChoice.value,'sunset');assertTowerFloor('Tower return from wilderness');
+}
+
+// The arcade catalog changes in place. If a wider cabinet appears around the
+// visitor, the real controller must return them to a clear point on Level 3.
+for(const [from,to] of [['brick','photo'],['photo','brick']]){
+ const test=harness(),a=test.ctx,af=test.flow;
+ af.changeFinish(from);a.ready=true;a.timeTravel=travel.unlockTimeTravel(a.timeTravel);
+ const floor=2*plan.RISE,oldLayout=plan.arcadeCabinetsForEra(from),newLayout=plan.arcadeCabinetsForEra(to);
+ const pose=p=>{[a.x,a.z]=plan.world(p);a.y=a.eyeY=floor;a.viewId='arcade-floor'};
+ const clear=plan.places.find(p=>p.id==='arcade-floor').p;pose(clear);
+ af.openPanel('arcade');assert.equal(test.calls.arcadeReader,from);
+ assert(test.get('arcade-content').hidden===false);
+ assert.equal(test.get('panel-title').textContent,arcadeEraLabel(from)+' arcade lineup');
+ const before=[a.x,a.z,a.y];assert(af.changeFinish(to));
+ assert.deepEqual([a.x,a.z,a.y],before,'A clear arcade viewpoint stays in place');
+ assert.equal(a.panel.open,false,'Time travel closes the old lineup');
+ af.openPanel('arcade');assert.equal(test.calls.arcadeReader,to);
+ assert.equal(test.get('panel-title').textContent,arcadeEraLabel(to)+' arcade lineup');
+ const names=af.mapPlaces(2).filter(p=>p.id.startsWith('arcade'));
+ assert.equal(names.length,1);assert.equal(names[0].id,'arcade');assert(names[0].name.includes(arcadeEraLabel(to)));
+ af.changeFinish(from);
+ let expandingPoint=null;
+ for(let i=0;i<oldLayout.length&&!expandingPoint;i++){
+  const old=oldLayout[i],next=newLayout[i];if(next.width<=old.width)continue;
+  for(const sign of [-1,1]){
+   const lateral=sign*((old.width+next.width)/4+.015)/plan.SCALE;
+   const p=[old.p[0]+Math.cos(old.yaw)*lateral,old.p[1]-Math.sin(old.yaw)*lateral];
+   if(plan.heightAt(...p,floor,0,from==='brick')===floor&&plan.heightAt(...p,floor,0,to==='brick')===null){expandingPoint=p;break}
+  }
+ }
+ assert(expandingPoint,'Exercise a real cabinet that grows in this era');
+ pose(expandingPoint);assert(af.changeFinish(to));
+ assert.equal(a.y,floor,'Arcade time travel must keep the player on Level 3');assert.equal(a.eyeY,floor);
+ assert.equal(af.walkHeight(...plan.grid([a.x,a.z]),a.y),floor,'New cabinet must not trap the visitor');
+ assert.notDeepEqual([a.x,a.z],plan.world(expandingPoint));
+}
+console.log('Arcade controller passed: era-specific reader and directory, unchanged clear poses, and safe same-floor relocation when cabinets expand in either direction.');
+
+// The same physical stop launches a different playable game in each classic
+// era. Switching panels, eras, or closing the dialog must stop both game loops.
+const playableStop=plan.places.find(p=>p.id==='canyon-flight');
+assert(plan.placeName(playableStop,'brick').includes('Felix'));
+assert(plan.placeName(playableStop,'photo').includes('Thunder Blade'));
+for(const era of ['brick','photo']){
+ const test=harness(),a=test.ctx,af=test.flow,expected=era==='brick'?'pinball':'canyon',inactive=expected==='pinball'?'canyon':'pinball';
+ af.changeFinish(era);a.ready=true;a.timeTravel=travel.unlockTimeTravel(a.timeTravel);
+ a.nearVisit=playableStop;af.openVisit();
+ assert.equal(test.get(expected+'-content').hidden,false,'The cabinet action opens the current-era game');
+ assert.equal(test.get(inactive+'-content').hidden,true,'The other decade game stays hidden');
+ assert.equal(a[expected].active,true);assert.equal(a[inactive].active,false);
+ for(const request of ['pinball','canyon']){
+  af.openPanel(request);
+  assert.equal(test.get(expected+'-content').hidden,false,'Legacy/direct panel requests remain era-aware');
+  assert.equal(test.get(inactive+'-content').hidden,true);
+  assert.equal(a[expected].active,true);assert.equal(a[inactive].active,false);
+ }
+ af.openPanel('help');assert.equal(a.canyon.active,false);assert.equal(a.pinball.active,false);
+ af.openPanel(expected);a.panel.close();
+ assert.equal(a.canyon.active,false,'Closing the dialog stops the helicopter game');
+ assert.equal(a.pinball.active,false,'Closing the dialog stops pinball');
+ af.openPanel(expected);
+ assert(af.changeFinish(era==='brick'?'photo':'brick'));
+ assert.equal(a.panel.open,false);assert.equal(a.canyon.active,false);assert.equal(a.pinball.active,false);
+ for(const next of ['modern','wilderness']){
+  assert(af.changeFinish(next));
+  const before=[test.calls.canyonReady||0,test.calls.pinballReady||0];
+  af.openPanel('canyon');af.openPanel('pinball');
+  assert.deepEqual([test.calls.canyonReady||0,test.calls.pinballReady||0],before,'Unavailable eras cannot launch either arcade game');
+  assert.equal(a.canyon.active,false);assert.equal(a.pinball.active,false);
+ }
+}
+assert(explorationCatalog.eggs.some(egg=>egg.id==='felix-pinball'),'Felix needs its own discovery');
+assert(explorationCatalog.eggs.some(egg=>egg.id==='thunder-blade'),'The existing Thunder Blade discovery remains');
+for(const era of ['brick','photo']){
+ const test=harness(),a=test.ctx,af=test.flow;
+ af.changeFinish(era);a.ready=true;a.timeTravel=travel.unlockTimeTravel(a.timeTravel);
+ af.openPanel('pinball');
+ assert(!a.progress.has('eggs','felix-pinball')&&!a.progress.has('eggs','thunder-blade'),'Opening a game does not award a play discovery');
+ test.calls.pinballOnPlay();test.get('canyon-start').dispatchEvent({type:'click'});
+ assert.equal(a.progress.has('eggs','felix-pinball'),era==='brick','Only a visible 1980s pinball game awards Felix');
+ assert.equal(a.progress.has('eggs','thunder-blade'),era==='photo','Only a visible 1990s flight awards Thunder Blade');
+ const count=a.progress.snapshot().percent;
+ af.openPanel('help');test.calls.pinballOnPlay();test.get('canyon-start').dispatchEvent({type:'click'});
+ assert.equal(a.progress.snapshot().percent,count,'Stale hidden-game callbacks do not grant extra discoveries');
+}
+console.log('Playable arcade routing passed: Felix in the 1980s, Thunder Blade in the 1990s, blocked in later/earlier scenes, and cleanup on dialog/panel/era transitions.');
+
+// Castle Park is a physical mixed-era arcade. Its actual location controls the
+// exception to Time-Out's decade routing, including in the open-air 2000s.
+for(const era of ['brick','photo','modern']){
+ const test=harness(),a=test.ctx,af=test.flow;
+ assert(af.changeFinish(era));a.ready=true;a.timeTravel=travel.unlockTimeTravel(a.timeTravel);
+ const setPose=(point,height=0)=>{[a.x,a.z]=plan.world(point);a.y=a.eyeY=height};
+ const play=game=>game==='pinball'?test.calls.pinballOnPlay():test.get('canyon-start').dispatchEvent({type:'click'});
+ const noActiveGames=label=>{
+  assert.equal(a.pinball.active,false,label+' stops pinball');
+  assert.equal(a.canyon.active,false,label+' stops Thunder Blade');
+ };
+ for(const stop of castleGrounds.castleParkStops){
+  const linked=af.linkedPlace(stop.id);assert(linked,'Castle Park bookmark resolves: '+stop.id);
+  assert.deepEqual(linked.p,stop.p);
+  assert(af.go(linked));assert.equal(a.timeTravel.era,era,'Castle Park bookmarks preserve '+era);
+  assert.equal(a.viewId,stop.id);assert.equal(a.location.hash,'#'+stop.id);
+  assert.equal(af.walkHeight(...plan.grid([a.x,a.z]),a.y),a.y,'Castle Park bookmark lands on a walkable floor');
+  assert.equal(a.panel.open,false,'Arriving at a bookmark does not auto-open a game');
+ }
+ function walkDoor(from,to,label){
+  setPose(from);
+  const target=plan.world(to),dx=target[0]-a.x,dz=target[1]-a.z;
+  const n=Math.ceil(Math.hypot(dx,dz)/.055);
+  for(let i=0;i<n;i++)af.step(dx/n,dz/n);
+  assert(Math.hypot(a.x-target[0],a.z-target[1])<1e-7,era+' '+label+' must be physically traversable');
+  assert.equal(a.y,0);
+ }
+ walkDoor([333,-690],[315,-690],'east parking entrance');
+ walkDoor([315,-690],[333,-690],'east parking exit');
+ walkDoor([247,-690],[233,-690],'west garden exit and bridge');
+ walkDoor([233,-690],[247,-690],'west garden entrance');
+ for(const feature of castleArcade.castleFeaturedGames){
+  assert(af.go(feature.stop));af.actualUpdateLabels();
+  assert(af.atCastleArcade());
+  assert.equal(a.nearVisit?.id,feature.id,'A nearby Castle Park game exposes its own visit action');
+  assert.equal(test.get('arcade-lineup').hidden,false);
+  assert.equal(test.get('visit-action').hidden,false);
+  assert.equal(test.get('location-name').textContent,feature.name);
+  af.openVisit();
+  const other=feature.game==='pinball'?'canyon':'pinball',egg=feature.game==='pinball'?'felix-pinball':'thunder-blade';
+  assert.equal(a[feature.game].active,true);assert.equal(a[other].active,false);
+  assert.equal(test.get(feature.game+'-content').hidden,false);assert.equal(test.get(other+'-content').hidden,true);
+  assert(test.get('panel-kicker').textContent.startsWith('CASTLE PARK'));
+  assert.equal(a.progress.has('eggs',egg),false,'Opening a Castle Park game is not a play discovery');
+  a.panel.close();noActiveGames('Closing a Castle Park game');
+  play(feature.game);
+  assert.equal(a.progress.has('eggs',egg),false,'A closed Castle Park game cannot award a stale play discovery');
+  af.openVisit();play(feature.game);
+  assert(a.progress.has('eggs',egg),era+' can play and discover '+egg+' at Castle Park');
+  const count=a.progress.snapshot().counts.eggs.found;
+  play(feature.game);assert.equal(a.progress.snapshot().counts.eggs.found,count,'Repeat play uses the shared discovery ID');
+  af.openPanel('help');noActiveGames('Leaving the game for the guide');
+ }
+ assert(af.go(castleArcade.castleArcadeStop));af.actualUpdateLabels();af.openPanel('arcade');
+ assert.equal(test.get('panel-title').textContent,'1980s & 1990s arcade lineup');
+ assert.equal(test.get('panel-kicker').textContent,'SHERMAN OAKS CASTLE PARK');
+ const lineup=test.calls.castleArcadeReader;assert(lineup,'Castle Park renders its mixed-era reader');
+ for(const [handler,feature] of [['onFelix',castleArcade.castleArcadeFeatures.felix],['onThunderBlade',castleArcade.castleArcadeFeatures.thunderBlade]]){
+  lineup[handler]();assert.equal(a.timeTravel.era,era,'Lineup play links retain the selected era');
+  assert.equal(a.viewId,feature.id);assert.equal(a[feature.game].active,true);
+  assert.equal(test.get(feature.game+'-content').hidden,false);
+ }
+ const saved={x:a.x,z:a.z,y:a.y,viewId:a.viewId};
+ a.keys.add('KeyW');a.tapSpeeds.press('forward','KeyW',100);
+ assert(af.changeFinish(era==='photo'?'brick':'photo'));
+ assert.equal(a.panel.open,false);noActiveGames('Changing era while playing');
+ assert.equal(a.keys.size,0);assert.equal(a.tapSpeeds.multiplier('forward'),1);
+ assert(af.changeFinish(era));assert(af.go(castleArcade.castleArcadeFeatures.thunderBlade.stop));
+ af.actualUpdateLabels();af.openVisit();
+ assert(af.changeFinish('wilderness'));noActiveGames('Entering the 1880s');
+ assert.equal(a.panel.open,false);assert.equal(a.modernWorld.visible,false,'Castle Park is part of the hidden built world');
+ // Even a stale Castle Park pose and visit target cannot enable the hidden arcade.
+ setPose(castleArcade.castleArcadeStop.p);a.nearVisit=castleArcade.castleArcadeFeatures.felix.stop;
+ assert.equal(af.atCastleArcade(),false);af.actualUpdateLabels();
+ assert.equal(a.nearVisit,null);assert.equal(test.get('arcade-lineup').hidden,true);
+ assert.equal(test.get('visit-action').hidden,true);
+ const before=[test.calls.canyonReady||0,test.calls.pinballReady||0];
+ for(const game of ['pinball','canyon']){
+  af.openPanel(game);a.nearVisit=castleArcade.castleFeaturedGames.find(feature=>feature.game===game).stop;af.openVisit();
+ }
+ assert.deepEqual([test.calls.canyonReady||0,test.calls.pinballReady||0],before,'The 1880s cannot ready either Castle Park game');
+ assert.equal(a.panel.open,false);noActiveGames('Stale requests in the 1880s');
+ assert(af.changeFinish(era));assert.equal(a.modernWorld.visible,true);
+ assert.deepEqual({x:a.x,z:a.z,y:a.y,viewId:a.viewId},saved,'Returning from the 1880s restores the Castle Park visit');
+ assert.equal(a.panel.open,false);noActiveGames('Returning to Castle Park');
+}
+console.log('Castle Park controller passed: five era-preserving bookmarks, both walk-through doors, location prompts, both playable games and shared discoveries in all three eras, mixed lineup links, stale-callback guards, safe era cleanup and hidden 1880s behavior.');
+
+// The short directory keeps the same public landmarks in each classic era.
+// Tenant identities and shelf dialogs still follow their own era catalog,
+// including bookmarked interiors and disappearing shelving.
+const retail=harness(),r=retail.ctx,rf=retail.flow;
+for(const finish of ['brick','photo']){
+ rf.changeFinish(finish);
+ assert.equal(getDirectoryPlaces(finish).length,10);
+ const activePlaces=plan.places.filter(p=>!p.suite||!!plan.suiteName(p.suite,finish));
+ const names=activePlaces.filter(p=>!p.shopInterior||plan.retailRoomActive(plan.retailRooms.find(room=>room.view===p),finish))
+  .map(p=>plan.placeName(p,finish)).join('\n');
+ if(finish==='brick'){
+  assert(!/Metropolis|Comic City|Software Etc\.|Sam Goody/.test(names));
+  assert(/Inside Licorice Pizza/.test(names));assert(/Inside B\. Dalton/.test(names));
+  assert(/Orofino Fine Jewelers/.test(names));assert(/The Chipyard/.test(names));
+ }else{
+  for(const name of ['Metropolis','Comic City','Software Etc.','Sam Goody'])assert(names.includes(name));
+  assert(!names.includes('Licorice Pizza'));
+ }
+ for(const room of plan.retailRooms.filter(room=>plan.retailRoomActive(room,finish))){
+  assert(rf.go(room.view));r.currentShop=room;rf.openPanel('stock');
+  const collection=stockFor(room.id,finish);
+  assert.equal(retail.get('panel-title').textContent,plan.suiteName(room.id,finish));
+  assert.equal(retail.get('stock-select').children.length,collection.items.length);
+  assert.equal(retail.get('stock-period').textContent,collection.period||'A collection from this era');
+  assert.equal(retail.calls.tradeCounter,room.id===238&&finish==='photo');
+  if(room.finish){
+   const next=finish==='brick'?'photo':'brick';
+   assert(rf.changeFinish(next));
+   assert.equal(r.panel.open,false);assert.equal(r.viewId,room.slug);
+   assert.equal(r.y,room.level*plan.RISE);
+   assert.equal(rf.walkHeight(...plan.grid([r.x,r.z]),r.y),r.y,'Changed tenant must leave the visitor at a clear doorway');
+   rf.changeFinish(finish);
+  }
+ }
+}
+console.log('Retail controller passed: correct era tenant catalogs and shelf dialogs, compact public directory, 1990s-only trade counter, safe doorway placement and closed stale dialogs when tenants change.');
+
+// Film-car bookmarks remain compatible and follow the parked car after a
+// drive, while the public directory reveals none of them. Exercise the real
+// E control and go() handler, including a seated wilderness round-trip.
+for(const era of ['brick','photo','modern'])for(const home of movieVehicleHomes){
+ const test=harness(),v=test.ctx,vf=test.flow;v.ready=true;
+ assert(vf.changeFinish(era));
+ const slot=driving.fleetHomes.findIndex(h=>h.id===home.id),car=v.cars[slot];
+ const stop=movieVehicleStops.find(p=>p.vehicleId===home.id);
+ assert(stop,'Missing historical vehicle bookmark '+home.id);
+ assert(!vf.mapPlaces(-2).some(p=>p.vehicleId===home.id),'The public directory must not reveal '+home.id);
+ assert.equal(vf.legacyPlace(stop),false,'A shared film vehicle must not switch a 2000s visit to the 1990s');
+ assert(vf.go(stop));assert.equal(v.timeTravel.era,era);assert.equal(v.location.hash,'#'+stop.id);
+ assert.equal(vf.walkHeight(...plan.grid([v.x,v.z]),v.y),v.y,'Initial vehicle destination must be walkable');
+ vf.updateCarPrompt(...plan.grid([v.x,v.z]));
+ assert.equal(v.carNearby,slot);assert.equal(test.get('car-action').textContent,'Drive '+home.profile+' · E');
+ vf.toggleCar();assert.equal(v.driving,slot);assert(v.root.classList.contains('driving'));
+ assert.equal(v.timeTravel.unlocked,false,'Entering a film car must not unlock the DeLorean time circuits');
+ const departure={...car};
+ for(let frame=0;frame<110;frame++)driving.advanceCar(car,{forward:true},1/60,era==='brick',vf.otherObstacle,false,era==='modern');
+ assert(Math.hypot(car.x-departure.x,car.z-departure.z)*plan.SCALE>3,home.name+' must leave its parking space');
+ vf.updateCarPrompt(car.x,car.z);assert.equal(test.get('car-action').disabled,true,'A moving vehicle cannot be exited');
+ vf.toggleCar();assert.equal(v.driving,slot,'E must keep the driver seated while moving');
+ for(let frame=0;frame<100;frame++)driving.advanceCar(car,{brake:true},1/60,era==='brick',vf.otherObstacle,false,era==='modern');
+ vf.showCar(slot);vf.updateCarPrompt(car.x,car.z);
+ assert.equal(car.speed,0);assert.equal(test.get('car-action').disabled,false);
+ vf.toggleCar();assert.equal(v.driving,-1);assert(!v.root.classList.contains('driving'));
+ assert(!driving.carContains(car,...plan.grid([v.x,v.z]),v.y),'E must put the visitor outside the larger body');
+ assert.equal(vf.nearbyCar(...plan.grid([v.x,v.z])),slot,'The new exit must remain within reentry reach');
+ const parked={x:car.x,z:car.z,y:car.y,yaw:car.yaw};
+ assert(vf.go(plan.places.find(p=>p.id==='ventura-view'),false));
+ assert(vf.go(stop));assert.equal(v.timeTravel.era,era,'The old car bookmark preserves the current built era');
+ assert.deepEqual({x:car.x,z:car.z,y:car.y,yaw:car.yaw},parked,'The shortcut must follow a moved car without resetting it');
+ assert.equal(vf.nearbyCar(...plan.grid([v.x,v.z])),slot,'An old bookmark must arrive beside the moved car');
+ assert(!driving.carContains(car,...plan.grid([v.x,v.z]),v.y),'A moved-car bookmark arrival must be outside its body');
+ assert.deepEqual(movieVehicleStops.find(p=>p.vehicleId===home.id).target,home.p,'Live destinations must not mutate their home metadata');
+ vf.toggleCar();assert.equal(v.driving,slot,'The moved vehicle must be reenterable through E');
+ v.timeTravel=travel.unlockTimeTravel(v.timeTravel);
+ assert(vf.changeFinish('wilderness'));assert.equal(v.driving,-1);assert.equal(v.motors.natural,true);
+ assert.equal(test.get('directory').hidden,true);
+ assert.equal(vf.nearbyCar(car.x,car.z),-1,'Film cars are unavailable in the 1800s');
+ assert.equal(vf.otherObstacle(car.x,car.z,0),nature.wildernessObstacle(car.x,car.z,0),'Hidden film cars must not retain collision in the landscape');
+ assert(vf.changeFinish(era));assert.equal(v.driving,slot);assert.equal(v.motors.natural,false);
+ assert.deepEqual({x:car.x,z:car.z,y:car.y,yaw:car.yaw},parked,'The wilderness return must preserve the parked film vehicle');
+}
+console.log('Film vehicle controllers passed: vehicles hidden from all three directories, old bookmarks preserved, E pickup/stop/exit/reentry, moved-car destinations, and safe 1800s hiding/restoration.');
+
+// The ten public links resolve through the real arrival controller. The map
+// shows only that floor's numbered subset, never an alternate hidden catalog.
+assert(!/data-floor="-4"/.test(html),'The movie-prop directory tab must be removed');
+assert(!/id="movie-directory"/.test(html),'The hidden-destination link list must be removed');
+for(const era of ['brick','photo','modern']){
+ const test=harness(),d=test.ctx,df=test.flow;
+ assert(df.changeFinish(era));
+ const entries=getDirectoryPlaces(era);
+ assert.equal(entries.length,10);
+ assert.equal(new Set(entries.map(p=>p.id)).size,10);
+ assert.equal(entries.filter(p=>p.id==='castle-park').length,1,'Castle Park is one of the ten public landmarks');
+ assert(!entries.some(p=>p.id==='intersection'),'Castle Park replaces the intersection directory link');
+ for(const floor of [-5,-4,-3,-2,-1,0,1,2]){
+  assert.deepEqual(df.mapPlaces(floor),directoryMapPlaces(era,floor));
+  for(const p of df.mapPlaces(floor))assert(entries.includes(p),'Floor markers retain the full-list numbering');
+ }
+ for(const p of entries){
+  assert(!p.vehicleId&&!movieById.has(p.id)&&!['time-machine','bike-trip','robinsons-bikes','roof-keepsake'].includes(p.id),'Public links must not reveal a hidden discovery');
+  assert(df.go(p,false));assert.equal(d.timeTravel.era,era,'A curated landmark must retain its era');
+  assert.equal(df.walkHeight(...plan.grid([d.x,d.z]),d.y),d.y,'Curated arrival needs its own real floor: '+era+' '+p.id);
+ }
+}
+console.log('Curated directory controller passed: ten public links per built era, stable floor-marker numbering, supported arrivals, and no vehicle or movie-prop destinations.');
+
+// Run the production discovery hooks against the real journal. A preview,
+// wrong-floor crossing or unopened dashboard must award nothing; interaction
+// during a playable visit records each discovery once.
+{
+ const test=harness(),e=test.ctx,ef=test.flow;
+ const setPose=(point,height=0)=>{[e.x,e.z]=plan.world(point);e.y=e.eyeY=height};
+ const assertNothing=label=>{
+  const counts=e.progress.snapshot().counts;
+  assert.equal(counts.eggs.found,0,label+' must not award an Easter egg');
+  assert.equal(counts.portals.found,0,label+' must not award a portal');
+ };
+ ef.openPanel('progress');
+ assert.equal(test.get('panel-title').textContent,'Your progress');
+ assert.equal(test.get('progress-content').hidden,false);
+ assert.equal(test.calls.progressSnapshot.percent,e.progress.snapshot().percent);
+ assertNothing('Opening the progress panel');
+ e.panel.close();
+
+ e.nearVisit={id:'roof-keepsake'};ef.openVisit();assertNothing('Inspecting the fallback preview');
+ e.panel.close();setPose(from,2*plan.RISE);
+ assert(ef.screenPortal(...from,...to));assertNothing('A fallback portal invocation');
+ const discoveryCar=e.cars[e.deloreanSlot];
+ const door=driving.carExitPoint(discoveryCar,false,(x,z,y)=>e.cars.some((other,i)=>i!==e.deloreanSlot&&driving.carContains(other,x,z,y)));
+ assert(door);setPose(door.p,door.height);
+ ef.toggleCar();assert.equal(e.driving,-1);assertNothing('A fallback car interaction');
+
+ e.ready=true;setPose(from,0);
+ assert.equal(ef.screenPortal(...from,...to),false);assertNothing('A wrong-floor crossing');
+ setPose(from,2*plan.RISE);assert(ef.screenPortal(...from,...to));
+ assert(e.progress.has('portals','cinema-screen'));
+ assert(e.progress.has('eggs','theater-portal'));
+ assert(!e.progress.has('eggs','pines-sign'),'Portal arrival does not inspect the DeLorean dashboard');
+ setPose(door.p,door.height);ef.toggleCar();assert.equal(e.driving,e.deloreanSlot);
+ assert(e.progress.has('eggs','pines-sign'),'Entering the actual DeLorean discovers its dashboard sign');
+ ef.toggleCar();assert.equal(e.driving,-1);
+ e.nearVisit={id:'roof-keepsake'};ef.openVisit();
+ assert(e.progress.has('eggs','roof-mixtape'),'Inspecting the actual keepsake records the mixtape');
+ const before=e.progress.snapshot();
+ ef.openVisit();ef.recordDiscovery('eggs','pines-sign');
+ assert.deepEqual(e.progress.snapshot().discovered,before.discovered,'Repeated interactions must not inflate discovery counts');
+ assert.equal(before.counts.eggs.found,3);assert.equal(before.counts.portals.found,1);
+ ef.openPanel('progress');
+ assert.deepEqual(test.calls.progressSnapshot.discovered,before.discovered,'The progress panel must render the live journal');
+}
+console.log('Discovery controller passed: real cinema portal, DeLorean dashboard and rooftop keepsake hooks, ready gating, wrong-floor protection, duplicate prevention, and live progress-panel rendering.');
+
+// Actual flight controllers must keep exit, menus, era transitions and reset
+// behavior in agreement with the physics state. No renderer is substituted
+// for movement: advanceCar below is the production controller.
+{
+ const test=harness(),e=test.ctx,ef=test.flow,car=e.cars[e.deloreanSlot];
+ e.ready=true;
+ const door=driving.carExitPoint(car,false,(a,b,h)=>e.cars.some((peer,i)=>i!==e.deloreanSlot&&driving.carContains(peer,a,b,h)));
+ assert(door,'DeLorean still has a reachable entry');
+ [e.x,e.z]=plan.world(door.p);e.y=e.eyeY=door.height;
+ ef.toggleCar();assert.equal(e.driving,e.deloreanSlot);
+ assert.equal(test.get('flight-controls').hidden,false);
+ assert.equal(test.get('flight-toggle').textContent,'Hover · F');
+ assert(e.timeTravel.unlocked,'Entering still unlocks time travel');
+ ef.toggleFlightMode();assert.equal(car.flightMode,'hover');
+ for(let i=0;i<180;i++)driving.advanceCar(car,{},1/60,false,ef.otherObstacle,false,false);
+ [e.x,e.z]=plan.world([car.x,car.z]);e.y=e.eyeY=car.y;
+ ef.updateCarPrompt(car.x,car.z);
+ assert.equal(test.get('car-action').textContent,'Land to exit');
+ assert.equal(test.get('car-action').disabled,true);
+ assert.equal(test.get('flight-rise').hidden,false);
+ assert.equal(test.get('flight-toggle').textContent,'Land · F');
+ assert(test.get('car-status').textContent.includes(' ft '));
+ ef.toggleCar();assert.equal(e.driving,e.deloreanSlot,'E cannot leave a hovering car');
+ ef.toggleFlightMode();assert.equal(car.flightMode,'landing');
+ assert.equal(test.get('flight-toggle').textContent,'Cancel landing · F');
+ ef.toggleFlightMode();assert.equal(car.flightMode,'hover','F cancels landing');
+ const hoveringHeight=car.y;
+ ef.changeFinish('brick');assert.equal(car.flightMode,'hover');
+ assert.equal(car.y,hoveringHeight,'1980s/1990s changes preserve safe flight');
+ ef.changeFinish('wilderness');
+ assert.equal(car.flightMode,'drive');assert.equal(car.flightBlend,0);
+ assert.equal(car.y,nature.wildernessCarHome.y??0,'Landscape travel parks the flying car beside the trail');
+ assert.deepEqual([car.x,car.z],nature.wildernessCarHome.p);
+ assert.equal(e.driving,-1);assert.equal(test.get('flight-controls').hidden,true);
+ ef.changeFinish('photo');
+ assert.equal(e.driving,e.deloreanSlot,'Return resumes the parked time machine');
+ assert.equal(car.flightMode,'drive');
+ ef.toggleFlightMode();assert.equal(car.flightMode,'hover');
+ ef.chooseEra('modern');
+ assert.equal(e.driving,-1,'2000s button still starts on foot at the front corner');
+ assert.equal(car.flightMode,'drive');assert.equal(car.flightBlend,0);
+ assert.equal(test.get('flight-controls').hidden,true);
+ ef.driveMode(e.deloreanSlot);ef.toggleFlightMode();assert.equal(car.flightMode,'hover');
+ ef.park();assert.equal(car.flightMode,'drive');assert.equal(car.y,deloreanHome.y);
+ assert.equal(car.flightBlend,0);assert.equal(car.roll,0);
+ ef.driveMode(0);assert.equal(test.get('flight-controls').hidden,true,'Ordinary cars have no flight buttons');
+ const other=e.cars[0];ef.toggleFlightMode();assert.equal(other.flightMode,'drive');
+}
+console.log('DeLorean flight controller passed: contextual controls, no airborne exit, landing cancellation, time circuits, classic-era continuity, safe wilderness/2000s transitions and reset.');
+
+// Rapid movement must never carry through a modal, vehicle change, teleport or
+// era transition. These are the real controller calls, not reset substitutes.
+{
+ const test=harness(),e=test.ctx,ef=test.flow;
+ e.ready=true;e.timeTravel.unlocked=true;
+ function prime(){
+  ef.releaseMovement();
+  for(let i=0;i<3;i++){
+   e.tapSpeeds.press('forward','KeyW',i*90);
+   e.tapSpeeds.press('rise','pad:rise:pointer:1',i*90);
+   if(i<2){e.tapSpeeds.release('KeyW');e.tapSpeeds.release('pad:rise:pointer:1')}
+  }
+  e.keys.add('KeyW');e.held.add('rise');e.buttonHolds.set('pad:rise:pointer:1','rise');
+  assert.equal(e.tapSpeeds.multiplier('forward'),3);assert.equal(e.tapSpeeds.multiplier('rise'),3);
+ }
+ function cleared(label){
+  assert.equal(e.keys.size,0,label+' clears keyboard holds');
+  assert.equal(e.held.size,0,label+' clears touch holds');
+  assert.equal(e.buttonHolds.size,0,label+' clears button ownership');
+  assert.equal(e.tapSpeeds.multiplier('forward'),1,label+' clears forward boost');
+  assert.equal(e.tapSpeeds.multiplier('rise'),1,label+' clears hover boost');
+  e.tapSpeeds.press('forward','KeyW',200);
+  assert.equal(e.tapSpeeds.multiplier('forward'),1,label+' clears the rapid-tap history');
+  ef.releaseMovement();
+ }
+ prime();ef.openPanel('help');cleared('Opening the visitor guide');
+ prime();e.panel.close();cleared('Closing the visitor guide');
+ prime();assert(ef.go(plan.places.find(p=>p.id==='intersection'),false));cleared('Directory teleport on foot');
+ prime();ef.driveMode(e.deloreanSlot);cleared('Entering a car');
+ prime();ef.toggleFlightMode();cleared('Starting hover');
+ prime();ef.park();cleared('Leaving a car');
+ prime();ef.useBike('mount');assert(e.bike.active());cleared('Mounting the bike');
+ prime();ef.leaveBike();cleared('Leaving the bike');
+ prime();assert(ef.changeFinish('brick'));cleared('Classic-era change');
+ prime();assert(ef.chooseEra('modern'));cleared('2000s arrival');
+ assert(ef.changeFinish('photo'));
+ [e.x,e.z]=plan.world(from);e.y=e.eyeY=2*plan.RISE;
+ prime();assert(ef.screenPortal(...from,...to));cleared('Theater portal');
+ [e.x,e.z]=plan.world(tower.executiveTower.liftCenter);e.y=e.eyeY=0;
+ prime();assert(ef.useTowerLift());cleared('Tower elevator start');
+ prime();ef.stopTowerRide();cleared('Tower elevator arrival');
+ assert(ef.changeFinish('wilderness'));
+ prime();ef.returnToTrail();cleared('Trail return');
+}
+console.log('Tap-speed lifecycle passed: menus, car/bike changes, hover toggle, directory/theater travel, era changes, tower lift and trail return clear held movement and tap history.');
+
+// The ladder camera stays attached to the actual model while looking and
+// steering. Player elevation remains at the cab so exits and travel stay safe.
+for(const era of ['brick','photo','modern']){
+ const {ctx:e,get:eg,flow:ef}=harness();e.ready=true;e.timeTravel=travel.unlockTimeTravel(e.timeTravel);
+ assert(ef.changeFinish(era));
+ const slot=driving.fleetHomes.findIndex(h=>h.id==='lafd-truck-88'),truck=e.cars[slot];
+ const others=(gx,gz,h)=>e.cars.some((c,i)=>i!==slot&&driving.carContains(c,gx,gz,h));
+ const door=driving.carExitPoint(truck,era==='brick',others,false,era==='modern');assert(door);
+ [e.x,e.z]=plan.world(door.p);e.eyeY=e.y=door.height;ef.toggleCar();
+ assert.equal(e.driving,slot,era+' enters the truck from the ground');
+ assert.equal(e.ladderLookYaw,0);assert.equal(e.ladderLookPitch,truck.camera.pitch);
+ ef.updateCarPrompt(truck.x,truck.z);
+ assert.match(eg('car-status').textContent,/Ladder view · 80 ft/);
+ assert.match(eg('drive-hint').textContent,/Drag to look/);
+ assert.equal(eg('flight-controls').hidden,true,'The truck does not acquire DeLorean flight controls');
+ for(const heading of [0,Math.PI/2,Math.PI,-Math.PI/3])for(const tilt of [0,.18,-.14]){
+  truck.yaw=heading;truck.pitch=tilt;e.yaw=heading;
+  ef.positionCarCamera(truck);
+  const [wx,wz]=plan.world([truck.x,truck.z]);
+  const expected=new T.Vector3(...truck.camera.eye).applyEuler(new T.Euler(tilt,-heading,0,'YXZ')).add(new T.Vector3(wx,truck.y,wz));
+  assert(e.camera.position.distanceTo(expected)<1e-10,'Eye is anchored to the model, including ramp pitch');
+  assert.equal(e.y,0,'Ladder eye height must not become player ground height');
+ }
+ const original=e.camera.position.clone(),oldLook=e.ladderLookYaw;
+ eg('walk').dispatchEvent({type:'pointermove',pointerId:1,clientX:70,clientY:20,pointerType:'mouse',buttons:1});
+ assert(e.ladderLookYaw>oldLook);assert(e.ladderLookPitch<truck.camera.pitch);
+ ef.positionCarCamera(truck);assert(e.camera.position.distanceTo(original)<1e-10,'Drag rotates the gaze without orbiting the camera');
+ const look=e.ladderLookYaw;truck.yaw+=.35;ef.positionCarCamera(truck);
+ assert.equal(e.ladderLookYaw,look,'Steering retains the relative look angle');
+ assert.equal(e.camera.rotation.y,-(truck.yaw+look));
+ const prior=e.ladderLookYaw;
+ eg('walk').dispatchEvent({type:'pointermove',pointerId:1,clientX:90,clientY:20,pointerType:'mouse',buttons:2});
+ assert.equal(e.ladderLookYaw,prior,'Secondary button does not unexpectedly drag the ladder view');
+ e.panel.open=true;
+ eg('walk').dispatchEvent({type:'pointermove',pointerId:1,clientX:110,clientY:20,pointerType:'touch',buttons:1});
+ assert.equal(e.ladderLookYaw,prior,'An open menu suspends ladder looking');e.panel.open=false;
+ Object.assign(truck,driving.createDriveState(driving.fleetHomes[slot]));
+ [e.x,e.z]=plan.world([truck.x,truck.z]);e.y=e.eyeY=truck.y;ef.toggleCar();
+ assert.equal(e.driving,-1);assert.equal(e.y,0,'Exit returns beside the ground-level cab');
+ assert(!driving.carContains(truck,...plan.grid([e.x,e.z]),e.y));
+ assert(ef.go(ef.linkedPlace('fire-station-88'),false),'The station bookmark works in every built era');
+ assert.deepEqual([e.x,e.z],plan.world(fireStationPlan.visitorStop.p));
+ assert.equal(getDirectoryPlaces(era).length,10,'The public directory remains ten destinations');
+ // Enter again, visit the past, and come back. No high camera state leaks into
+ // the trail arrival; the truck is restored with the other parked vehicles.
+ [e.x,e.z]=plan.world(door.p);e.y=e.eyeY=door.height;ef.toggleCar();assert.equal(e.driving,slot);
+ assert(ef.changeFinish('wilderness'));assert.equal(e.driving,-1);assert.equal(e.y,0);assert(e.motors.natural);
+ assert(ef.changeFinish(era));assert.equal(e.driving,slot);assert.equal(e.y,0);
+ ef.positionCarCamera(truck);assert(e.camera.position.y>24);
+}
+console.log('Ladder-truck controller passed: three-era entry/exit, model-anchored high view on headings and ramps, primary/touch drag gating, steering-relative look, ground-level travel restore, station bookmarks and ten-link directories.');
+
+console.log('Executive tower controller passed: three quick views, physical express ascent/descent, cabin containment, safe interruption, shared-era bookmarks and exact wilderness return.');
+console.log('2000s controller passed: initial access, chronology, directory, safe cross-era placement, shared street/car continuity, bookmarks, disabled old portal and DeLorean round-trip.');
 console.log('Controller flow passed: initial load, five-trip limit, blocked photo dialog, floor-gated cinema portal and entry-only unlock.');
-console.log('Controller flow passed: actual 1800s group and ground, vehicle travel/exit, hidden modern interactions, Xmas and walking return poses, calibrated camera restoration.');
+console.log('Controller flow passed: trail-side 1800s arrival, usable DeLorean driving and flight, hidden ordinary vehicles, return-to-trail car reset, exact modern car restoration, Xmas and walking return poses, calibrated camera restoration.');
 console.log('Rendering and browser event dispatch are outside this Node integration check.');
+
+// Specialty powers use the actual HUD controllers, button bindings, placement
+// callbacks and driving physics. Only DOM/camera state is adapted by harness().
+const {createRampModel}=await import('../dist/vehicle-ramp.mjs');
+const powerBindings=[
+ source.match(/^\s*\$\('vehicle-power-action'\)\.onclick=activateCurrentVehiclePower;/m)?.[0],
+ source.match(/^\$\('restore-scenery'\)\.onclick=restoreDamagedScenery;/m)?.[0]
+];
+assert(powerBindings.every(Boolean),'The actual power and scenery-restore buttons must remain wired');
+function powerControllerHarness(){
+ for(const era of ['brick','photo','modern']){worldDamage.setEra(era);worldDamage.restoreCurrentEra()}
+ const test=harness(),e=test.ctx;
+ e.gaze=new T.Vector3();
+ vm.runInContext(powerBindings.join('\n'),e,{filename:'walk-power-button-bindings.mjs'});
+ e.ready=true;e.timeTravel=travel.unlockTimeTravel(e.timeTravel);
+ assert(test.flow.changeFinish('brick'));
+ return test;
+}
+function powerPose(e,car){
+ [e.x,e.z]=plan.world([car.x,car.z]);e.y=e.eyeY=car.y;e.yaw=car.yaw;
+}
+function powerSlot(id){
+ const slot=driving.fleetHomes.findIndex(home=>home.id===id);assert(slot>=0,'Missing specialty vehicle '+id);return slot;
+}
+
+// Ecto-1 is an automatic ground ability. Its camera must retain the fixed chase
+// offset even when the car is passing through an actual tall building.
+{
+ const {ctx:e,get:eg,flow:ef}=powerControllerHarness(),slot=powerSlot('ecto-1'),car=e.cars[slot];
+ const corner=district.districtBuildings.find(b=>b.id==='corner'),p=[(corner.bounds[0]+corner.bounds[2])/2,(corner.bounds[1]+corner.bounds[3])/2];
+ Object.assign(car,driving.createDriveState({...driving.fleetHomes[slot],p,y:0,yaw:.43}));
+ ef.driveMode(slot);powerPose(e,car);ef.updateVehiclePowerControls();
+ assert.equal(eg('vehicle-power-controls').hidden,false);
+ assert.equal(eg('vehicle-power-action').hidden,true,'An always-on ghost ability has no toggle');
+ assert.match(eg('vehicle-power-status').textContent,/Always on/);
+ assert.doesNotMatch(eg('drive-hint').textContent,/\bF\b/,'Ecto-1 must not advertise an activation key');
+ assert.equal(eg('flight-controls').hidden,true);
+ const before={power:car.power,flightMode:car.flightMode,raceMode:car.raceMode};
+ ef.activateCurrentVehiclePower();
+ assert.deepEqual({power:car.power,flightMode:car.flightMode,raceMode:car.raceMode},before,'F cannot toggle automatic ghost driving');
+ assert(baseFlightSolidHeight(...p,false,false)>8,'The camera scenario must be inside real tall geometry');
+ for(let frame=0;frame<30;frame++)driving.advanceCar(car,{forward:true},1/60,true,ef.otherObstacle);
+ assert.equal(car.y,0);assert.equal(car.pitch,0);assert.equal(car.airborne,false);
+ assert(Math.hypot(car.x-p[0],car.z-p[1])>1,'The automatic ability must move through the real building');
+ for(const heading of [0,.43,Math.PI/2,-1.6]){
+  car.yaw=heading;powerPose(e,car);ef.positionCarCamera(car);
+  const expected=new T.Vector3(e.x-Math.sin(heading)*6.5,3.7,e.z+Math.cos(heading)*6.5);
+  assert(e.camera.position.distanceTo(expected)<1e-10,'Ghost camera height and following distance must stay fixed through geometry');
+ }
+ ef.driveMode(-1);assert.equal(eg('vehicle-power-controls').hidden,true);
+}
+console.log('Ghost ability controller passed: automatic behavior, no F toggle, real-building passage, fixed chase camera and on-foot HUD hiding.');
+
+{
+ const {ctx:e,get:eg,flow:ef}=powerControllerHarness(),slot=powerSlot('ferris-ferrari'),car=e.cars[slot];
+ ef.driveMode(slot);powerPose(e,car);
+ const button=eg('vehicle-power-action');
+ assert.equal(button.onclick,ef.activateCurrentVehiclePower,'The production power button must invoke the actual controller');
+ assert.equal(button.hidden,false);assert.equal(button.disabled,false);
+ assert.equal(button.getAttribute('aria-pressed'),'false');assert.equal(button.textContent,'Racing on · F');
+ button.onclick();
+ assert.equal(car.raceMode,true);assert.equal(button.getAttribute('aria-pressed'),'true');
+ assert.equal(button.textContent,'Racing off · F');assert.match(eg('vehicle-power-status').textContent,/Racing mode on/);
+ assert.match(eg('drive-hint').textContent,/F racing/);
+ e.panel.open=true;ef.activateCurrentVehiclePower();assert.equal(car.raceMode,true,'A modal must suspend racing toggles');e.panel.open=false;
+ button.onclick();assert.equal(car.raceMode,false);assert.equal(button.getAttribute('aria-pressed'),'false');
+ assert.equal(button.textContent,'Racing on · F');
+}
+console.log('Ferrari controller passed: actual action button, racing toggle, accessible pressed state, contextual labels and modal gating.');
+
+{
+ const {ctx:e,get:eg,flow:ef}=powerControllerHarness(),slot=powerSlot('kitt'),car=e.cars[slot];
+ Object.assign(car,driving.createDriveState({...driving.fleetHomes[slot],p:[1000,1100],y:0,yaw:0}));
+ ef.driveMode(slot);powerPose(e,car);
+ const button=eg('vehicle-power-action');
+ assert.equal(button.textContent,'Turbo Boost · F');assert.equal(button.disabled,false);
+ button.onclick();
+ assert(car.airborne);assert(car.verticalSpeed>0);assert(car.powerCooldown>0);
+ assert.equal(button.disabled,true);assert.match(button.textContent,/Recharging/);
+ assert.match(eg('vehicle-power-status').textContent,/Airborne/);
+ ef.updateCarPrompt(car.x,car.z);
+ assert.equal(eg('car-action').disabled,true);assert.equal(eg('car-action').textContent,'Stop to exit');
+ ef.toggleCar();assert.equal(e.driving,slot,'A jumping KITT must not permit an airborne exit');
+ const launchVelocity=car.verticalSpeed;
+ ef.activateCurrentVehiclePower();assert.equal(car.verticalSpeed,launchVelocity,'Repeated F cannot stack jump impulses');
+ assert.match(eg('time-travel-message').textContent,/Land before/);
+ let landed=false;
+ for(let frame=0;frame<180;frame++){
+  driving.advanceCar(car,{brake:true},1/60,true,ef.otherObstacle);
+  if(!car.airborne){landed=true;break}
+ }
+ assert(landed,'Turbo Boost must land using production gravity and collision');
+ powerPose(e,car);ef.updateVehiclePowerControls();
+ assert(car.powerCooldown>0,'This landing must leave a measurable recharge interval');
+ assert.equal(button.disabled,true);assert.match(eg('vehicle-power-status').textContent,/recharging/);
+ const recharge=car.powerCooldown;ef.activateCurrentVehiclePower();
+ assert(!car.airborne);assert.equal(car.powerCooldown,recharge);assert.match(eg('time-travel-message').textContent,/recharging/);
+ for(let frame=0;frame<180;frame++)driving.advanceCar(car,{brake:true},1/60,true,ef.otherObstacle);
+ powerPose(e,car);ef.updateCarPrompt(car.x,car.z);
+ assert.equal(car.speed,0);assert.equal(button.disabled,false);assert.equal(button.textContent,'Turbo Boost · F');
+ assert.equal(eg('car-action').disabled,false);assert.match(eg('car-action').textContent,/^Exit KITT/);
+ ef.toggleCar();assert.equal(e.driving,-1);assert(Math.abs(e.y)<.15);
+ assert(!driving.carContains(car,...plan.grid([e.x,e.z]),e.y),'Grounded exit must place the visitor beside KITT');
+ assert.equal(eg('vehicle-power-controls').hidden,true);
+}
+console.log('KITT controller passed: real button jump, airborne exit protection, impulse/cooldown gating, recharge labels and safe grounded exit.');
+
+{
+ const {ctx:e,get:eg,flow:ef}=powerControllerHarness(),slot=powerSlot('a-team-van'),car=e.cars[slot];
+ e.rampModel=createRampModel(e.scene,vehicleRamp);
+ Object.assign(car,driving.createDriveState({...driving.fleetHomes[slot],p:[1000,1000],y:0,yaw:0}));
+ ef.driveMode(slot);powerPose(e,car);
+ const button=eg('vehicle-power-action');
+ assert.equal(button.textContent,'Build ramp · F');assert.equal(button.disabled,false);
+ button.onclick();const first=vehicleRamp.current;
+ assert(first,'The actual controller must deploy through the real terrain and occupancy callbacks');
+ assert(e.rampModel.root.visible);assert(e.renderer.shadowMap.needsUpdate);
+ assert.match(eg('time-travel-message').textContent,/Ramp ready/);
+ const rider=e.cars[0],point=vehicleRamp.point(4.5);
+ Object.assign(rider,driving.createDriveState({...driving.fleetHomes[0],p:[point.x,point.z],y:vehicleRamp.surfaceAt(point.x,point.z),yaw:0}));
+ assert(ef.rampOccupied(first),'A real parked vehicle on the deck must count as occupancy');
+ Object.assign(car,driving.createDriveState({...driving.fleetHomes[slot],p:[1100,1000],y:0,yaw:0}));powerPose(e,car);
+ button.onclick();
+ assert.equal(vehicleRamp.current,first,'Rebuilding cannot remove support underneath another car');
+ assert.match(eg('time-travel-message').textContent,/existing ramp is occupied/);
+ car.speed=1;ef.updateVehiclePowerControls();assert.equal(button.disabled,true);
+ ef.activateCurrentVehiclePower();assert.equal(vehicleRamp.current,first);assert.match(eg('time-travel-message').textContent,/Stop the van/);
+ car.speed=0;Object.assign(rider,driving.createDriveState(driving.fleetHomes[0]));ef.updateVehiclePowerControls();
+ button.onclick();const rebuilt=vehicleRamp.current;
+ assert.notEqual(rebuilt,first);assert(e.rampModel.root.visible);
+ assert(ef.changeFinish('wilderness'));
+ assert.equal(vehicleRamp.current,null);assert.equal(vehicleRamp.stored,rebuilt);assert.equal(e.rampModel.root.visible,false);
+ assert.equal(eg('vehicle-power-controls').hidden,true);
+ assert(ef.changeFinish('photo'));
+ assert.equal(vehicleRamp.current,rebuilt);assert(e.rampModel.root.visible);
+ assert.equal(e.driving,slot,'The preserved A-Team van resumes on return from the landscape');
+ assert(ef.changeFinish('modern'));assert.equal(vehicleRamp.current,rebuilt);assert(e.rampModel.root.visible);
+ e.rampModel.dispose();e.rampModel=null;
+}
+console.log('A-Team controller passed: real placement button/callbacks, slow-speed gate, occupied-ramp refusal, replacement and shared-era visibility.');
+
+// Persisted passage state is era-specific. Both drivers and walkers need a
+// safe position when switching into an era in which their passage is closed.
+// Restoring scenery must leave another era's openings and the journal intact.
+{
+ const {ctx:e,get:eg,flow:ef}=powerControllerHarness();
+ const truckBody=driving.carBody(e.cars[powerSlot('optimus-prime')]);
+ const center=id=>{const b=district.districtBuildings.find(b=>b.id===id);return [(b.bounds[0]+b.bounds[2])/2,(b.bounds[1]+b.bounds[3])/2]};
+ const brickHole=center('corner'),photoHole=center('middle');
+ const carve=p=>{const pose={x:p[0],z:p[1],y:0,yaw:0};assert(worldDamage.carveSegment(pose,pose,truckBody));worldDamage.flush()};
+ assert.equal(plan.baseHeightAt(...brickHole,0,0,true,false),null,'The brick test passage must penetrate actual architecture');
+ carve(brickHole);const brickCells=worldDamage.stats.activeCells;
+ assert(brickCells>0);assert.equal(plan.heightAt(...brickHole,0,0,true,false),0);
+ const car=e.cars[0];Object.assign(car,driving.createDriveState({...driving.fleetHomes[0],p:brickHole,y:0,yaw:0}));
+ ef.driveMode(0);powerPose(e,car);
+ assert(ef.changeFinish('photo'));
+ assert.deepEqual([car.x,car.z],driving.fleetHomes[0].p,'A vehicle inside a closing era-specific hole must be rehomed safely');
+ assert.deepEqual([e.x,e.z],plan.world([car.x,car.z]));assert.equal(e.y,car.y);
+ assert.equal(worldDamage.floorAt(...brickHole,0),undefined,'The 1990s must not inherit the 1980s hole');
+ ef.park();assert(ef.changeFinish('brick'));assert.equal(worldDamage.stats.activeCells,brickCells);
+ [e.x,e.z]=plan.world(brickHole);e.y=e.eyeY=0;e.viewId=null;
+ assert(ef.changeFinish('photo'));
+ const safe=plan.grid([e.x,e.z]);
+ assert(Math.hypot(safe[0]-brickHole[0],safe[1]-brickHole[1])>1,'A walker must be moved out of the architecture that reappears');
+ assert(Number.isFinite(ef.walkHeight(...safe,e.y)));assert(!ef.otherObstacle(...safe,e.y));
+ assert.equal(plan.baseHeightAt(...photoHole,0,0,false,false),null);
+ carve(photoHole);const photoCells=worldDamage.stats.activeCells;
+ assert(photoCells>0);assert(ef.changeFinish('brick'));assert.equal(worldDamage.stats.activeCells,brickCells);
+ ef.recordDiscovery('eggs','roof-mixtape');e.progress.tick(1,true);
+ const journal=e.progress.snapshot();assert(e.progress.has('eggs','roof-mixtape'));
+ Object.assign(car,driving.createDriveState({...driving.fleetHomes[0],p:brickHole,y:0,yaw:0}));
+ const ghost=e.cars[powerSlot('ecto-1')];Object.assign(ghost,driving.createDriveState({...driving.fleetHomes[powerSlot('ecto-1')],p:brickHole,y:0,yaw:0}));
+ ef.driveMode(0);powerPose(e,car);
+ assert.equal(eg('restore-scenery').onclick,ef.restoreDamagedScenery);
+ eg('restore-scenery').onclick();
+ assert.equal(e.driving,-1);assert.equal(worldDamage.stats.activeCells,0);
+ assert.equal(worldDamage.stats.storedCells,photoCells,'Restoring one era must preserve all openings in the other era');
+ assert.deepEqual(e.progress.snapshot(),journal,'Repairing scenery must preserve discoveries and active play time');
+ assert.deepEqual([car.x,car.z],driving.fleetHomes[0].p,'Restoration must rehome cars inside repaired buildings');
+ assert.deepEqual([ghost.x,ghost.z],brickHole,'Automatic ghost driving may safely remain inside repaired geometry');
+ const arrival=plan.grid([e.x,e.z]);assert(Number.isFinite(ef.walkHeight(...arrival,e.y)));assert(!ef.otherObstacle(...arrival,e.y));
+ assert.match(eg('time-travel-message').textContent,/Scenery restored/);assert.match(eg('time-travel-detail').textContent,/discoveries and damage in the other eras/);
+ assert(e.timeTravel.unlocked,'Repairing scenery must not reset unlocked time travel');
+ assert(ef.changeFinish('photo'));assert.equal(worldDamage.stats.activeCells,photoCells);assert.equal(plan.heightAt(...photoHole,0,0,false,false),0);
+ assert(ef.changeFinish('wilderness'));assert.equal(worldDamage.activeEra,null);assert.equal(worldDamage.stats.activeCells,0);
+ ef.restoreDamagedScenery();assert.equal(worldDamage.stats.storedCells,photoCells);
+ assert.match(eg('time-travel-message').textContent,/no damaged modern scenery/);
+ assert(ef.changeFinish('photo'));assert.equal(worldDamage.stats.activeCells,photoCells);
+ assert.deepEqual(e.progress.snapshot(),journal);
+}
+console.log('Damage lifecycle controller passed: safe driver/walker era transitions, retained era-specific holes, safe scenery restore, ghost exception, and preserved other-era damage/discovery progress.');

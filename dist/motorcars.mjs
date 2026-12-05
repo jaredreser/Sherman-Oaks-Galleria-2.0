@@ -1,4 +1,12 @@
 import {createTimeMachine} from './delorean.mjs';
+import {createMovieVehicle} from './movie-vehicles.mjs';
+import {createHiddenTvVehicle} from './hidden-tv-vehicles.mjs';
+import {createHiddenFilmVehicle} from './hidden-film-vehicles.mjs';
+import {createOptimusPrime} from './optimus-prime.mjs';
+import {createFireTruck} from './fire-truck.mjs';
+import {fireTruckSpec} from './fire-truck-plan.mjs';
+import {createAngelyneCorvette} from './angelyne-corvette.mjs';
+import {angelyneCorvetteSpec} from './angelyne-corvette-plan.mjs';
 import * as T from './vendor/three.module.min.js';
 import {world} from './plan.mjs';
 import {fleetHomes} from './driving.mjs';
@@ -157,11 +165,29 @@ function automobile(profile) {
 
 export function createMotorcars(scene){
  const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.46,metalness:.16});
- const fleet=new T.Group();fleet.name='Galleria motorcars';scene.add(fleet);
+ const fleet=new T.Group();fleet.name='Galleria motorcars';fleet.userData.noWorldDamage=true;scene.add(fleet);
  const forms=new Map(),variants=new Map();
  const timeMachine=createTimeMachine();
  function car({profile,paint,roof,name}){
+  if(profile===angelyneCorvetteSpec.profile){
+   const model=createAngelyneCorvette(material);model.name=name;fleet.add(model);return model;
+  }
+  if(profile===fireTruckSpec.profile){
+   const model=createFireTruck(material);model.name=name;fleet.add(model);return model;
+  }
   if(profile==='DeLorean'){fleet.add(timeMachine.root);return timeMachine.root}
+  if(profile==='Optimus Prime'){
+   const model=createOptimusPrime(material);model.name=name;fleet.add(model);return model;
+  }
+  if(profile==='Ecto-1'||profile==='A-Team van'){
+   const model=createMovieVehicle(profile,material);model.name=name;fleet.add(model);return model;
+  }
+  if(profile==='Turtle van'||profile==='KITT'){
+   const model=createHiddenTvVehicle(profile,material);model.name=name;fleet.add(model);return model;
+  }
+  if(profile==='Ferris Ferrari'||profile==='1989 Batmobile'){
+   const model=createHiddenFilmVehicle(profile,material);model.name=name;fleet.add(model);return model;
+  }
   const key=profile+'/'+paint+'/'+roof;
   if(!variants.has(key)){
    if(!forms.has(profile))forms.set(profile,automobile(profile));
@@ -198,17 +224,26 @@ export function createMotorcars(scene){
  const shade=new T.InstancedMesh(patch,new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}),fleetHomes.length);
  shade.name='Tire contact shadows';shade.frustumCulled=false;shade.instanceMatrix.setUsage(T.DynamicDrawUsage);fleet.add(shade);
  const hidden=new T.Matrix4().makeScale(0,0,0);
+ const shadowMatrix=new T.Matrix4(),shadowScale=new T.Matrix4();
  let wilderness=false;
  const grounded=fleetHomes.map(()=>true),priorVisibility=[];
  function shadow(slot,mesh,show){
   show=show&&mesh.visible&&(!wilderness||mesh===timeMachine.root);
   if(show)mesh.updateMatrix();
-  shade.setMatrixAt(slot,show?mesh.matrix:hidden);shade.instanceMatrix.needsUpdate=true;
+  if(show&&fleetHomes[slot].body){
+   const body=fleetHomes[slot].body;
+   shadowMatrix.copy(mesh.matrix).multiply(shadowScale.makeScale((body.halfWidth??.98)/.98,1,(body.halfLength??2.18)/2.18));
+   shade.setMatrixAt(slot,shadowMatrix);
+  }else shade.setMatrixAt(slot,show?mesh.matrix:hidden);
+  shade.instanceMatrix.needsUpdate=true;
  }
  const cars=fleetHomes.map(car);
- function setPlayer(x,z,y,yaw,pitch=0,slot=0,onGround=true){
+ function setPlayer(x,z,y,yaw,pitch=0,slot=0,onGround=true,flightBlend=0,roll=0){
   const mesh=cars[slot],[wx,wz]=world([x,z]);mesh.position.set(wx,y,wz);
-  mesh.rotation.set(pitch,-yaw,0,'YXZ');grounded[slot]=onGround;shadow(slot,mesh,onGround);
+  const timeCar=mesh===timeMachine.root;
+  mesh.rotation.set(pitch,-yaw,timeCar?roll:0,'YXZ');
+  if(timeCar)timeMachine.setFlight(flightBlend);
+  grounded[slot]=onGround;shadow(slot,mesh,onGround);
  }
  function setWilderness(enabled){
   enabled=!!enabled;if(enabled===wilderness)return;
@@ -220,5 +255,5 @@ export function createMotorcars(scene){
   }
  }
  for(const [i,home] of fleetHomes.entries())setPlayer(...home.p,home.y??0,home.yaw,0,i);
- return {setPlayer,setWilderness,setFinish:timeMachine.setFinish,setDriver(slot){timeMachine.setOccupied(cars[slot]===timeMachine.root)}};
+ return {setPlayer,setWilderness,setEra:timeMachine.setEra,setDriver(slot){timeMachine.setOccupied(cars[slot]===timeMachine.root)}};
 }

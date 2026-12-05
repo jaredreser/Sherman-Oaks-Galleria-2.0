@@ -1,7 +1,7 @@
 // Original package illustration for the electronics endcap and the close-up browser.
 export const ramboBox={
- name:'Rambo',size:[.17,.23,.04],
- detail:'Nintendo Entertainment System · Jared remembers spotting this cartridge in Robinson’s electronics with his mother.',
+ name:'Rambo',year:1987,releaseYear:1987,platform:'Nintendo Entertainment System',format:'Cartridge box',size:[.17,.23,.04],
+ detail:'Nintendo Entertainment System · 1987 · Jared remembers spotting this cartridge in Robinson’s electronics with his mother.',
  art(g,w,h){
   g.save();g.scale(w/180,h/245);
   const gradient=g.createLinearGradient(0,25,0,211);gradient.addColorStop(0,'#ffa053');gradient.addColorStop(.6,'#d83d36');gradient.addColorStop(1,'#653247');

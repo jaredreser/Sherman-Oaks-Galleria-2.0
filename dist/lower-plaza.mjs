@@ -1,9 +1,11 @@
 import * as T from './vendor/three.module.min.js';
 import {RISE,SCALE} from './plan.mjs';
 import {rectOutline} from './district-plan.mjs';
-import {lowerEscalatorPoint,plazaTreads,plazaHalfWidth,plazaCover,lowerOpening,lowerOutline,lowerRestaurant,lowerParking,lowerWalls,boothRows,tableCenters,lowerColumns,parkingDrive,parkingDriveFloor} from './lower-plaza-plan.mjs';
+import {lowerEscalatorPoint,plazaTreads,plazaHalfWidth,plazaCover,lowerOpening,lowerOutline,lowerRestaurant,lowerParking,lowerWalls,boothRows,tableCenters,lowerColumns,lowerCeilingBeams,parkingDrive,parkingDriveFloor} from './lower-plaza-plan.mjs';
+import {sepulvedaParking,sepulvedaParkingFloor} from './sepulveda-parking-plan.mjs';
+import {parkingPaint,parkingAtlasRegions,createParkingMuralCanvas} from './parking-mural-art.mjs';
 
-export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,railBetween,quad,cream,black,glow,trim}){
+export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,railBetween,quad,sign,cream,black,glow,trim}){
  const floor=-RISE;
  const brass=material('plaza oiled brass',0xb38a46,{metalness:.34,roughness:.47});
  const oak=material('plaza dark oak',0x523124);
@@ -12,6 +14,9 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
  const parchment=material('plaza parchment',0xe6ce99);
  const stone=material('plaza terrazzo',0xbea78e);
  const concrete=material('garage painted concrete',0x939a9a,{side:T.DoubleSide});
+ const parkingWhite=material('parking white paint',parkingPaint.white,{side:T.DoubleSide,roughness:.94});
+ const parkingGreen=material('parking green paint',parkingPaint.green,{side:T.DoubleSide,roughness:.94});
+ const parkingMint=material('parking mint stripe',parkingPaint.mint,{side:T.DoubleSide,roughness:.94});
  const asphalt=material('garage asphalt',0x484d51);
  const amber=material('tungsten lamps',0xffdb99,{emissive:0xffc279,emissiveIntensity:.89});
  const yellow=material('parking ochre',0xd9aa4a);
@@ -39,7 +44,6 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
  },1.55,1.55);
  const wallpaper=material('tavern amber plaster',0xb9936b);
  const ceiling=-.36;
- const lines=(outline)=>outline.map((p,i)=>[p,outline[(i+1)%outline.length]]);
  function fill(bounds,y,m){shape(rectOutline(bounds),[],y,m)}
  function centered(x,z,y,w,h,d,m){box([x,z],floor+y,w,h,d,m)}
 
@@ -83,7 +87,7 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
  design(6,()=>{card('#ece0bd','#775d3f');ink('DINNER',384,53,'bold 46px Georgia','#473a2a');
   ink('House specials   •   Sandwiches   •   Desserts',384,118,'italic 31px Georgia','#624e36');});
  design(7,()=>{card('#4c5960','#f1deb0');ink('PARKING    /    P1',384,72,'bold 63px Arial','#fff0c7');
-  ink('WALK TO RESTAURANT AND ATRIUM',384,139,'bold 25px Arial','#fff0c7');});
+  ink('GALLERIA LANE   /   SEPULVEDA EXITS',384,139,'bold 25px Arial','#fff0c7');});
  const map=new T.CanvasTexture(paper);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
  const lettering=new T.MeshBasicMaterial({map,toneMapped:false});
  function placard(a,b,y,h,slot){
@@ -93,12 +97,36 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
   const rot=-Math.atan2(vb.z-va.z,vb.x-va.x);
   add(face,lettering,va.add(vb).multiplyScalar(.5),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),rot));face.dispose();
  }
+ // One small opaque atlas supplies every painted logo and botanical mural.
+ // Faces sit against existing walls; they add no collision or scene objects.
+ const paintCanvas=createParkingMuralCanvas(),paintMap=new T.CanvasTexture(paintCanvas);
+ paintMap.name='Green and white Galleria parking murals';paintMap.colorSpace=T.SRGBColorSpace;paintMap.anisotropy=4;
+ const wallPaint=material('parking wall murals',0xffffff,{map:paintMap,roughness:.96});
+ function paintedWall(center,direction,kind,y=floor+1.47,height=2.40){
+  const region=parkingAtlasRegions[kind],width=height*region.aspect,half=width/(2*SCALE);
+  const a=[center[0]-direction[0]*half,center[1]-direction[1]*half];
+  const b=[center[0]+direction[0]*half,center[1]+direction[1]*half];
+  const va=at(a,y),vb=at(b,y),face=new T.PlaneGeometry(width,height),uv=face.attributes.uv;
+  for(let i=0;i<uv.count;i++)uv.setXY(i,
+   (region.x+2+uv.getX(i)*(region.w-4))/paintCanvas.width,
+   1-(region.y+2+(1-uv.getY(i))*(region.h-4))/paintCanvas.height);
+  const rotation=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-Math.atan2(vb.z-va.z,vb.x-va.x));
+  add(face,wallPaint,va.add(vb).multiplyScalar(.5),rotation);face.dispose();
+ }
+ function parkingBands(a,b){
+  panel(a,b,floor+.55,1.10,.19,parkingGreen);
+  panel(a,b,floor+1.13,.06,.21,parkingMint);
+ }
  shape(lowerOutline,[],floor,plazaTile);
  shape(lowerOutline,[lowerOpening],ceiling,roof);
  for(const [a,b] of lowerWalls){
-  panel(a,b,(ceiling+floor)*.5,ceiling-floor,.16,cream);
-  panel(a,b,floor+.42,.84,.19,stone);
-  panel(a,b,floor+.85,.055,.21,brass);
+  const garage=a[1]>=262&&b[1]>=262;
+  panel(a,b,(ceiling+floor)*.5,ceiling-floor,.16,garage?parkingWhite:cream);
+  if(garage)parkingBands(a,b);
+  else{
+   panel(a,b,floor+.42,.84,.19,stone);
+   panel(a,b,floor+.85,.055,.21,brass);
+  }
  }
  const pair=lowerEscalatorPoint,w=plazaHalfWidth;
  // Leave the entrance flush. The parapet ends where the flight passes under Level 1.
@@ -198,7 +226,7 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
 
  // Parking bay numbers, wall bands, structural beams and fluorescent luminaires.
  fill(lowerParking,floor+.012,asphalt);
- fill(lowerParking,floor+3.18,concrete);
+ fill(lowerParking,floor+3.18,parkingWhite);
  const drive=parkingDrive,n=drive.north,s=drive.south;
  const {west:rampWest,east:e,start,foot,cover}=drive;
  const h=z=>parkingDriveFloor(z,RISE);
@@ -217,11 +245,13 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
    if(x===e&&front<=s)continue; // Turn east off the bottom landing.
    const a=[x,back],b=[x,front],top=front>cover?.35:-.23;
    const wall=[at(a,h(back)),at(b,h(front)),at(b,top),at(a,top)];
-   quad(x===e?wall.reverse():wall,concrete);
+   quad(x===e?wall.reverse():wall,parkingWhite);
   }
  }
  fill([e,n,drive.end,s],floor+.012,asphalt);
- for(const [a,b] of [[[rampWest,n],[drive.end,n]],[[e,s],[drive.end,s]]])panel(a,b,(floor-.26)/2,-floor-.26,.15,concrete);
+ for(const [a,b] of [[[rampWest,n],[drive.end,n]],[[e,s],[drive.end,s]]]){
+  panel(a,b,(floor-.26)/2,-floor-.26,.15,parkingWhite);parkingBands(a,b);
+ }
  for(const x of [rampWest,e]){
   for(const y of [.34,.65])panel([x,cover],[x,start],y,.08,.10,trim);
   for(let z=cover;z<=start;z+=10)box([x,z],.38,.055,.68,.055,trim);
@@ -238,19 +268,79 @@ export function buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,r
   quad(points.map(([px,y])=>at([px,cover+.82],y)),black);
  }
  for(const [x,z] of [[61,330],[61,307],[61,281],[83,280]])box([x,z],-.48,1.35,.04,.18,glow);
- for(const [a,b] of [...lines(rectOutline(lowerParking)).slice(1,3),[[99,315],[99,s]],[[99,n],[99,262]]])panel(a,b,floor+1.18,.38,.24,yellow);
- for(const x of [105,137,169]){
-  panel([x,263],[x,314],floor+3.01,.32,.34,concrete);
+ for(const x of lowerCeilingBeams){
+  panel([x,263],[x,314],floor+3.01,.32,.34,parkingWhite);
   for(const z of [273,298]){
    centered(x+4,z,3.04,.23,.10,2.08,trim);centered(x+4,z,2.98,.17,.025,1.97,glow);
   }
  }
  for(const [x,z] of lowerColumns){
-  centered(x,z,1.60,.56,3.2,.6,concrete);centered(x,z,.83,.58,.42,.62,yellow);
+  centered(x,z,1.60,.56,3.2,.6,parkingWhite);
+  centered(x,z,.55,.58,1.10,.62,parkingGreen);
+  centered(x,z,1.13,.58,.06,.62,parkingMint);
  }
- for(let x=102.5;x<=179.5;x+=11){
+ for(let x=102.5;x<=lowerParking[2]-2;x+=11){
   panel([x,291.3],[x,311.5],floor+.023,.014,.079,parchment);
-  if(x<173)centered(x+5.5,308.7,.075,1.54,.13,.26,concrete);
+  if(x<lowerParking[2]-8)centered(x+5.5,308.7,.075,1.54,.13,.26,concrete);
  }
- placard([152,314.50],[138,314.50],floor+2.04,.76,7);
+ placard([200,314.64],[186,314.64],floor+2.04,.76,7);
+
+ // Alternate the two painted designs between columns along both long walls.
+ // The original stacked wordmark remains an unframed, four-row wall painting.
+ for(const x of [110,179,268])paintedWall([x,314.65],[-1,0],'logo');
+ for(const x of [140,224,307])paintedWall([x,314.65],[-1,0],'botanical');
+ for(const x of [189,268])paintedWall([x,262.35],[1,0],'logo');
+ for(const x of [119,223,310])paintedWall([x,262.35],[1,0],'botanical');
+ paintedWall([85,n+.35],[1,0],'logo');
+
+ // A straight, broad eastern driveway joins the same basement aisle.
+ // It is an actual sloped floor, with the exposed ground cut out above it.
+ const east=sepulvedaParking,eh=x=>sepulvedaParkingFloor(x,RISE);
+ function eastPatch(x1,x2,z1,z2,lift,m){
+  quad([at([x1,z1],eh(x1)+lift),at([x1,z2],eh(x1)+lift),at([x2,z2],eh(x2)+lift),at([x2,z1],eh(x2)+lift)],m);
+ }
+ for(const [a,b] of [[east.foot,east.cover],[east.cover,east.start],[east.start,east.apronEast]]){
+  eastPatch(a,b,east.north,east.south,.012,asphalt);
+  if(a>=east.start)continue;
+  const top=b<=east.cover?east.roofTop:east.wallTop;
+  for(const z of [east.north,east.south]){
+   const face=[at([a,z],eh(a)),at([b,z],eh(b)),at([b,z],top),at([a,z],top)];
+   quad(z===east.north?face.reverse():face,parkingWhite);
+  }
+ }
+ for(const z of [east.north+.85,east.south-1.17])eastPatch(east.foot,east.apronEast,z,z+.32,.026,parchment);
+ for(let x=east.foot+6;x<east.start-5;x+=15)eastPatch(x,x+7,east.center-.18,east.center+.18,.026,yellow);
+ // Simple paired entry/exit arrows, with no animated traffic or new textures.
+ for(const [x,z,direction] of [[455,east.center-7,-1],[455,east.center+7,1],[350,east.center-7,-1],[350,east.center+7,1]]){
+  const p=(u,v)=>{const xx=x+u*direction;return at([xx,z+v],eh(xx)+.029)};
+  const shaft=[p(-6,-.65),p(-6,.65),p(1.8,.65),p(1.8,-.65)];
+  const head=[p(1,-2.4),p(1,2.4),p(7,0),p(7,0)];
+  quad(direction>0?shaft:shaft.reverse(),parchment);
+  quad(direction>0?head:head.reverse(),parchment);
+ }
+ box([(east.foot+east.cover)/2,east.center],(east.ceiling+east.roofTop)/2,(east.cover-east.foot)*SCALE,east.roofTop-east.ceiling,(east.south-east.north)*SCALE,concrete);
+ // Carry the green band down the covered Sepulveda drive, following its slope.
+ for(const z of [east.north+.055,east.south-.055]){
+  const a=[east.foot,z],b=[east.cover,z];
+  quad([at(a,eh(a[0])),at(b,eh(b[0])),at(b,eh(b[0])+1.10),at(a,eh(a[0])+1.10)],parkingGreen);
+  quad([at(a,eh(a[0])+1.10),at(b,eh(b[0])+1.10),at(b,eh(b[0])+1.16),at(a,eh(a[0])+1.16)],parkingMint);
+ }
+ paintedWall([348,east.north+.08],[1,0],'logo',eh(354)+1.47);
+ for(const x of [346,370])box([x,east.center],east.ceiling-.025,.18,.04,1.5,glow);
+ for(const z of [east.north,east.south]){
+  for(const y of [.49,.95])panel([east.cover,z],[east.start,z],y,.065,.09,trim);
+  for(let x=east.cover;x<=east.start;x+=13)box([x,z],.48,.065,.96,.065,trim);
+ }
+ // A mounted beam sign is visible from both approaches along Sepulveda.
+ const signX=453;
+ for(const z of [east.north-.8,east.south+.8])box([signX,z],1.83,.20,3.66,.20,concrete);
+ panel([signX,east.north-.8],[signX,east.south+.8],3.52,.65,.20,trim);
+ sign([signX+.34,east.south],[signX+.34,east.north],3.52,.55,'GALLERIA PARKING',7);
+ panel([east.cover+.4,east.north],[east.cover+.4,east.south],-.30,.16,.18,yellow);
+ sign([east.cover+.72,east.south-.7],[east.cover+.72,east.north+.7],-.30,.14,'2.8 m CLEARANCE',7);
+ // Wayfinding is fixed to the garage walls, clear of the driving aisle.
+ panel([249,262.4],[261,262.4],floor+2.1,.53,.10,trim);
+ sign([249,262.58],[261,262.58],floor+2.1,.45,'←  GALLERIA LANE',7);
+ panel([276,262.4],[288,262.4],floor+2.1,.53,.10,trim);
+ sign([276,262.58],[288,262.58],floor+2.1,.45,'SEPULVEDA EXIT  →',7);
 }

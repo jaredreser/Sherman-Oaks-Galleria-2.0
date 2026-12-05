@@ -1,3 +1,4 @@
+import {metropolisStock} from './stock-apparel.mjs';
 // These jackets and catalog illustrations are drawn for the walkthrough.
 function specialtyArt(paint){
  return (g,w,h)=>{
@@ -247,9 +248,5 @@ export const specialtyStock={
   specialtyGarment('Western snap shirt','Pearl snaps and pointed yoke','#6990a3','#d6c7a5','western'),
   specialtyGarment('Sherpa denim jacket','Fleece collar, stonewashed denim','#55738e','#e5d5b1','jacket')
  ],
- 279:[
-  specialtyGarment('Colorblock windbreaker','Nylon in teal and magenta','#377d82','#db527f','wind'),
-  specialtyGarment('Track jacket','Black knit and electric-blue stripe','#2c303b','#638ccc','track'),
-  specialtyGarment('City graphic tee','Screen-printed skyline','#272a38','#f3a454','tee')
- ]
+ 279:metropolisStock
 };

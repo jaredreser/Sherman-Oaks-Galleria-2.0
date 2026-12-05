@@ -1,5 +1,6 @@
 // Original miniature attract scenes and typographic marquees, drawn at runtime.
-export const cabinetGames=[
+import {additions1980s,additions1990s} from './arcade-era-art.mjs';
+const originalCabinetGames=[
  {title:'Pac-Man',body:'#f2be16',ink:'#fdde32',accent:'#ff5048',control:'stick',buttons:0,scene:maze},
  {title:'Donkey Kong',body:'#39a6d2',ink:'#ff6753',accent:'#ffeac4',control:'stick',buttons:1,scene:girders},
  {title:'Galaga',body:'#181e2b',ink:'#9ddd57',accent:'#ed4448',control:'stick',buttons:1,scene:formation},
@@ -18,6 +19,20 @@ export const cabinetGames=[
  {title:'X-Men',body:'#26557a',ink:'#ffe23f',accent:'#e13b38',control:'stick',players:4,buttons:3,scene:sentinelStreet,marquee:['X-MEN','','mutant']},
  {title:'X-Men: Children of the Atom',body:'#35254f',ink:'#ffcf39',accent:'#72cdec',control:'stick',players:2,buttons:6,scene:atomDuel,marquee:['X-MEN','CHILDREN OF THE ATOM','atom']}
 ];
+// US arcade release years. These are decade selections, not a single-year inventory.
+const originalYears=[1980,1981,1981,1981,1980,1981,1981,1981,1980,1994,1992,1993,1995,1993,1989,1992,1994];
+originalCabinetGames.forEach((game,i)=>game.year=originalYears[i]);
+export const games1980s=Object.freeze([...originalCabinetGames.slice(0,9),...additions1980s]);
+export const games1990s=Object.freeze([...originalCabinetGames.slice(9),originalCabinetGames[0],originalCabinetGames[2],...additions1990s]);
+export const cabinetGames=Object.freeze([...originalCabinetGames,...additions1980s,...additions1990s]);
+export const arcadeGamesForEra=(finish='photo')=>finish==='brick'?games1980s:games1990s;
+export const arcadeEraLabel=(finish='photo')=>finish==='brick'?'1980s':'1990s';
+export const thunderBlade={title:'Thunder Blade',year:1987};
+const gameArtwork=new WeakMap();
+export function cabinetArtFor(game){
+ if(!gameArtwork.has(game))gameArtwork.set(game,{marquee:cabinetMarquee(game),screen:attractStrip(game)});
+ return gameArtwork.get(game);
+}
 function arcadeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function rect(g,c,x,y,w,h){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
 function path(g,c,points,width=1){

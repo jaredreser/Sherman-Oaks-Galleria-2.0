@@ -1,9 +1,13 @@
 // All sounds are synthesized after the visitor opts in. The scene clock advances
 // the arcade sequence, so there are no background timers or downloaded recordings.
 import {SCALE,RISE,inside,outer,groundCourtOutline,arcade} from './plan.mjs';
+import {castleArcadeBounds} from './castle-arcade-plan.mjs';
 
 const carpetBorder=groundCourtOutline.map(([x,z])=>[155+(x-155)*1.23,205+(z-205)*1.17]);
-export function acousticSurface(x,z,y,original,outdoors){
+const castleCenterX=(castleArcadeBounds[0]+castleArcadeBounds[2])/2;
+const castleCenterZ=(castleArcadeBounds[1]+castleArcadeBounds[3])/2;
+export function acousticSurface(x,z,y,original,outdoors,castle=false){
+ if(castle)return 'carpet';
  if(outdoors||y<-.2)return 'concrete';
  const floor=Math.max(0,Math.min(2,Math.round(y/RISE)));
  if(floor===2&&inside(x,z,arcade.poly))return 'carpet';
@@ -11,10 +15,11 @@ export function acousticSurface(x,z,y,original,outdoors){
  if(floor===0&&inside(x,z,carpetBorder))return 'brick';
  return 'carpet';
 }
-export function arcadeVolume(x,z,y,outdoors){
- if(outdoors)return 0;
- const range=Math.hypot((x-251)*SCALE,(z-212)*SCALE,(y-2*RISE)*3.5);
- const near=Math.max(0,1-range/21);
+export function arcadeVolume(x,z,y,outdoors,castle=false){
+ if(outdoors&&!castle)return 0;
+ const range=castle?Math.hypot((x-castleCenterX)*SCALE,(z-castleCenterZ)*SCALE,y*3.5):
+  Math.hypot((x-251)*SCALE,(z-212)*SCALE,(y-2*RISE)*3.5);
+ const near=Math.max(0,1-range/(castle?26:21));
  return near*near;
 }
 export function createMallSound(){
@@ -59,17 +64,17 @@ export function createMallSound(){
   pulse(osc,filter,time,(sweep?.065:.032)*volume,sweep?.31:.115);
   note++;nextCall=time+[.21,.39,.17,1.45,.62,.25,1.9][(note-1)%7];
  }
- return {toggle,get enabled(){return enabled},update(distance,x,z,y,original,outdoors){
+ return {toggle,get enabled(){return enabled},update(distance,x,z,y,original,outdoors,castle=false){
   if(!enabled||context.state!=='running')return;
   const t=context.currentTime;
   stride+=Math.min(distance,.6);
   if(distance>0&&stride>=.78&&t>=nextStep){
    stride=0;nextStep=t+.24;
-   const surface=acousticSurface(x,z,y,original,outdoors);foot(t,surface);
+   const surface=acousticSurface(x,z,y,original,outdoors,castle);foot(t,surface);
    if(surface==='tile')foot(t+.088,surface,true);
   }
   if(t>=nextCall){
-   const volume=arcadeVolume(x,z,y,outdoors);
+   const volume=arcadeVolume(x,z,y,outdoors,castle);
    if(volume>.012)call(t,volume);else nextCall=t+.18;
   }
  }};

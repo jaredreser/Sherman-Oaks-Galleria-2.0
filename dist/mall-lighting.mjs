@@ -1,5 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {world} from './plan.mjs';
+import {trailArrival} from './ventura-trail.mjs';
+import {animationStudio} from './animation-studio-plan.mjs';
 
 // The sky and the light entering the atrium share a palette. The third light
 // represents indirect light from shop windows and ceiling fixtures after dark.
@@ -8,7 +10,7 @@ export function createMallLighting(scene,renderer){
   day:{horizon:0xded6c2,zenith:0x4a87bd,cloud:0xfffbef,shade:0xc7ccd3,cover:.49,sky:0xf0f5ff,ground:0xcdae9b,sun:0xffeed3,fill:0xffd8b2,ambient:1.8,key:3.05,indoor:.55,outdoor:.55,exposure:1.12,fog:0xc1c5b5,haze:0xe1d9c4,direction:[-12,45,-13]},
   cloudy:{horizon:0xcececb,zenith:0x8996a2,cloud:0xe6e6df,shade:0x86929e,cover:.31,sky:0xd6e1ee,ground:0xa5a7b0,sun:0xe2e8ee,fill:0xffe2c1,ambient:1.85,key:.60,indoor:.72,outdoor:.30,exposure:1.0,fog:0xaeb9bb,haze:0xcad1d3,direction:[-22,47,-8]},
   sunset:{horizon:0xffa139,zenith:0xfb7419,cloud:0xff8ca5,shade:0xdd3d5d,cover:.46,sky:0xffc38b,ground:0xc48061,sun:0xffab61,fill:0xffc696,ambient:1.43,key:2.55,indoor:.94,outdoor:.43,exposure:1.04,fog:0xf7a05e,haze:0xe6aa83,direction:[-53,15,6]},
-  xmas:{horizon:0xbba9b9,zenith:0x425780,cloud:0xe1ccbe,shade:0x8285a4,cover:.54,sky:0xd9e3ff,ground:0xb3998e,sun:0xffe3b0,fill:0xffce93,ambient:1.27,key:1.30,indoor:1.04,outdoor:.45,exposure:1.02,fog:0xaf9ba8,haze:0xc7b3a5,direction:[-31,24,9]},
+  xmas:{horizon:0xc8d0db,zenith:0x718197,cloud:0xf2f4f4,shade:0xb7c1cd,cover:.54,sky:0xe7efff,ground:0xc4cdd8,sun:0xffeedb,fill:0xffce93,ambient:1.35,key:1.30,indoor:1.04,outdoor:.45,exposure:1.05,fog:0xc5ced9,haze:0xd5dbe1,direction:[-31,24,9]},
   night:{horizon:0x48485e,zenith:0x101c3a,cloud:0x475574,shade:0x273650,cover:.55,sky:0x91a5cf,ground:0x6d6576,sun:0x9cb6e8,fill:0xffd4a0,ambient:.62,key:.42,indoor:1.0,outdoor:.24,exposure:.94,fog:0x394157,haze:0x726879,direction:[26,35,-15]}
  };
  const hemi=new T.HemisphereLight(),sun=new T.DirectionalLight(),fill=new T.DirectionalLight();
@@ -57,7 +59,7 @@ export function createMallLighting(scene,renderer){
   renderer.toneMappingExposure=p.exposure;
   scene.background=new T.Color(p.horizon);
   scene.fog=outside?new T.Fog(p.fog,mode==='cloudy'?70:140,mode==='night'?730:1500):new T.FogExp2(p.haze,lower?.010:.0053);
-  const span=outside?138:38,focus=natural?world([-27,-139]):outside?world([365,405]):[0,-2];
+  const span=outside?138:38,focus=natural?world(trailArrival.p):area==='animation-studio'?world(animationStudio.labelPoint):area==='record-store'?world([402.36,425]):outside?world([365,405]):[0,-2];
   const dir=new T.Vector3(...p.direction);
   if(outside&&mode==='day')dir.set(-51,106,78);
   else if(outside)dir.multiplyScalar(2.8);

@@ -2,7 +2,7 @@ import * as T from './vendor/three.module.min.js';
 import {SCALE} from './plan.mjs';
 import {createCameraWindow} from './camera-window.mjs';
 import {electronicsStop} from './district-plan.mjs';
-import {storeStock} from './store-stock.mjs';
+import {stockFor,allStockItems} from './store-stock.mjs';
 
 // Window merchandise, shelf fronts and close-up browsing share the same original artwork.
 export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering}){
@@ -14,7 +14,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
  const up=new T.Vector3(0,1,0),ball=new T.SphereGeometry(1,12,8);
  const rotation=angle=>new T.Quaternion().setFromAxisAngle(up,angle);
  const blank='#e3d9c4',edge='#484541';
- const items=Object.values(storeStock).flatMap(store=>store.items);
+ const items=allStockItems;
  // Keep shelf art in a single texture that fits the minimum WebGL 2 texture limit.
  // The browse panel draws the original artwork directly at its own resolution.
  const columns=Math.ceil(Math.sqrt(items.length)),cell=Math.min(256,Math.floor(2048/columns)),tileScale=cell/256;
@@ -36,6 +36,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   tiles.set(item,{art:faceGeometry(x,y,252,196),tag:faceGeometry(x,y+199,252,52)});
  });
  const tex=new T.CanvasTexture(atlas);tex.name='Shop merchandise and shelf labels';tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
+ tex.userData.stockItems=items;tex.userData.atlasColumns=columns;
  const print=new T.MeshBasicMaterial({map:tex,toneMapped:false});
  function card(item,type,p,y,yaw,w,h){
   add(tiles.get(item)[type],print,at(p,y),rotation(yaw),new T.Vector3(w,h,1));
@@ -56,12 +57,12 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   }
  }
  let dressCameraWindow;
- function windowDisplay(id,point,length,spans,yaw,base,side){
+ function windowDisplay(id,point,length,spans,yaw,base,side,finish='photo'){
   if(id===149){
    dressCameraWindow??=createCameraWindow({add,at,box,paint});
    dressCameraWindow(point,length,yaw,base,side);return true;
   }
-  const stock=storeStock[id];if(!stock)return false;
+  const stock=stockFor(id,finish);if(!stock)return false;
   const rack={point,length,yaw};
   const start=Math.round(Math.abs(point(0)[0]))%stock.items.length;
   for(let i=0;i<spans;i++){
@@ -70,15 +71,15 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   }
   return true;
  }
- function electronics(){
-  const item=storeStock.electronics.items[0],[cx,cz]=electronicsStop.target;
+ function electronics(finish='photo'){
+  const stock=stockFor('electronics',finish),[cx,cz]=electronicsStop.target;
   const pt=(x,z)=>[cx+x/SCALE,cz+z/SCALE];
   const block=(x,y,z,w,h,d,col)=>box(pt(x,z),y,w,h,d,paint(col));
   block(0,1.65,.08,7.0,3.22,.15,'#6c5245');
   block(0,1.61,.18,6.82,2.76,.07,'#44454a');
   block(0,2.93,.24,6.86,.40,.09,'#d9cbb2');
   sign(pt(-1.64,.30),pt(1.64,.30),2.93,.245,'ROBINSON’S  /  ELECTRONICS',0);
-  for(const y of [.58,1.42])block(0,y,.22,6.8,.082,.41,'#e3d9c4');
+  for(const y of [.54,1.24,1.94])block(0,y,.22,3.3,.082,.41,'#e3d9c4');
   for(const x of [-2.28,2.28]){
    block(x,1.18,.23,1.44,1.12,.36,'#272930');block(x-.09,1.21,.418,1.00,.72,.035,'#80898a');
    // A few bands of pixel art suggest the shop's CRT demo feed.
@@ -93,20 +94,21 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    for(const y of [.91,1.05])block(x+.57,y,.425,.09,.06,.024,'#b9b9ae');
    for(let i=0;i<5;i++)block(x+.53,1.22+i*.038,.425,.17,.013,.016,'#55565b');
   }
-  for(let i=-2;i<=2;i++){
-   const x=i*.34;block(x,.795,.28,.26,.35,.08,edge);
-   card(item,'art',pt(x,.324),.795,0,.257,.348);
-  }
-  block(0,1.995,.265,.74,.99,.09,edge);card(item,'art',pt(0,.315),1.995,0,.73,.98);
-  card(item,'tag',pt(0,.437),1.425,0,1.18,.15);
+  stock.items.forEach((item,i)=>{
+   const x=(i%8-3.5)*.39,y=.60+Math.floor(i/8)*.70,w=.27,h=Math.min(.42,w*item.size[1]/item.size[0]);
+   block(x,y+h/2,.28,w,h,.08,edge);
+   card(item,'art',pt(x,.324),y+h/2,0,w-.003,h-.003);
+   card(item,'tag',pt(x,.44),y-.055,0,.37,.076);
+  });
+  sign(pt(-1.64,.30),pt(1.64,.30),2.62,.17,finish==='brick'?'1980s  /  CARTRIDGES & COMPUTERS':'1990s  /  CONSOLES & PC GAMES',0);
  }
  const light=material('Retail strip lights',0xffe5b5,{emissive:0xffe8c6,emissiveIntensity:.88});
  // Stock below the eye-level shelves gives each shop its own display furniture.
- function bins(id,item,rack,u,y,k){
+ function bins(id,kind,item,rack,u,y,k){
   const {point,yaw}=rack,p=(x,z)=>point(u+x/rack.length,z);
   const block=(x,h,z,w,ht,d,color)=>box(p(x,z),y+h,w,ht,d,paint(color),yaw);
-  if(id===144||id===375){
-   const record=id===375,w=record?.48:.38,h=record?.25:.20,color=record?'#9f7356':'#e7dfc9';
+  if(kind==='comics'||kind==='music'){
+   const record=kind==='music',w=record?.48:.38,h=record?.25:.20,color=record?'#9f7356':'#e7dfc9';
    block(0,.035,.26,w,.07,.36,color);block(0,h/2,.43,w,h,.028,color);
    for(const x of [-w/2,w/2])block(x,h/2,.26,.026,h,.36,color);
    for(let j=0;j<9;j++)block(0,h*.86,.10+j*.031,w-.045,h+.042-j*.002,.02,
@@ -140,9 +142,9 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    }
   }
  }
- function interior(room,base){
-  const {id,poly,racks,pos}=room,stock=storeStock[id],{items,wall,trim,floor,headers}=stock;
-  const wood=id===133||id===375,slat=wood?'#7b563f':'#9c9a93';
+ function interior(room,base,finish='photo'){
+  const {id,poly,racks,pos}=room,stock=stockFor(id,finish),{items,wall,trim,floor,headers,kind}=stock;
+  const wood=id===133||id===121||kind==='music',slat=wood?'#7b563f':'#9c9a93';
   shape(poly,[],base+.028,paint(floor));
   const floorEdge=(point,t)=>[point[0]+(room.view.p[0]-point[0])*t,point[1]+(room.view.p[1]-point[1])*t];
   const border=poly.map(p=>floorEdge(p,.07));
@@ -159,14 +161,14 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    const binsAcross=Math.max(2,Math.floor((length-.65)/.58));
    for(let i=0;i<binsAcross;i++){
     const u=.5+((i+.5)/binsAcross-.5)*(1-1.02/length);
-    if(id===238&&side===1)continue; // The hardware wall has a used-game counter here.
-    bins(id,items[indices[i%indices.length]],rack,u,base+.477,i);
-    if(id===144&&side===1&&i===0){
+    if(stock.tradeIn&&side===1)continue; // The hardware wall has a used-game counter here.
+    bins(id,kind,items[indices[i%indices.length]],rack,u,base+.477,i);
+    if(kind==='comics'&&finish==='photo'&&indices.some(j=>/Inferno/.test(items[j].name))&&i===0){
      box(point(u,.20),base+.93,.42,.13,.025,paint('#fdedb6'),yaw);
      sign(point(u-.18/length,.215),point(u+.18/length,.215),base+.93,.071,'INFERNO  /  BACK ISSUES',0);
     }
    }
-   if(id===238&&side===1){
+   if(stock.tradeIn&&side===1){
     const top=.89;
     span(.62,.45,.49,.24,paint('#33435a'),.06,.94);
     span(top,.08,.54,.25,paint('#d6d2bf'),.055,.945);
@@ -195,13 +197,9 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
       const w=Math.min(.32,step*length*.63),h=.39;
       box(point(u,.10),base+shelf+h/2,w,h,.075,paint(trim),yaw);
       card(item,'art',point(u,.14),base+shelf+h/2,yaw,w-.01,h-.01);
-      if(item===items[6]){
-       box(point(u,.117),base+shelf+h+.028,.14,.075,.025,paint('#827647'),yaw);
-       box(point(u,.145),base+shelf+h+.029,.033,.018,.16,paint('#b3b1a2'),yaw);
-      }
      }
      card(item,'tag',point(u,.497),base+shelf-.062,yaw,tagWidth,.115);
-     if(!item.model && (id===144||id===238||id===375)){
+     if(!item.model && ['comics','games','music'].includes(kind)){
       // A second facing and copies behind the featured cover fill out each bay.
       const [w,h,d]=item.size,additional=u+(w+.035)/length;
       if((w*2+.08)<step*length){

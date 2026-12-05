@@ -1,15 +1,21 @@
 import * as T from './vendor/three.module.min.js';
-import {roofAt,roofSkylight} from './roof-walk.mjs';
+import {roofSurfaceHeight} from './roof-walk.mjs';
 import {mallFloorRise} from './north-garage-stairs.mjs';
 
-const puddle=roofAt(.724,2.20),roofCamera=roofAt(.737,-2.12);
+// Keep the complete prop well beyond the glazing and its beveled sill.
+// The opaque roof beneath it hides the raised face from the atrium balconies.
+const puddle=Object.freeze([232,213]),roofCamera=Object.freeze([239,213]);
 const fluidYaw=Math.atan2(roofCamera[0]-puddle[0],roofCamera[1]-puddle[1]);
+export const liquidMetalLocation=Object.freeze({
+ p:puddle,height:roofSurfaceHeight(...puddle),finish:'photo',radius:1.05,
+ view:Object.freeze({p:roofCamera,target:puddle,height:roofSurfaceHeight(...roofCamera),yaw:fluidYaw})
+});
 const mirrorOrigin=[87.9,167],mirrorYaw=Math.PI/2;
 const insideShop=(x,z)=>[mirrorOrigin[0]+z/.31,mirrorOrigin[1]-x/.31];
 
 export const reflectionStops=[
- {id:'liquid-metal',name:'Liquid metal at the skylight',film:'Terminator 2',where:'Skylight walk',roof:true,outdoor:true,finish:'photo',
-  p:roofCamera,target:puddle,height:roofSkylight.height,level:2,pitch:-.80,fov:42},
+ {id:'liquid-metal',name:'Liquid metal on the roof',film:'Terminator 2',where:'Solid roof beside the skylight',roof:true,outdoor:true,finish:'photo',
+  p:roofCamera,target:puddle,height:liquidMetalLocation.height,level:2,pitch:-.59,fov:42},
  {id:'missing-reflection',name:'The missing reflection',film:'Buffy the Vampire Slayer',where:'Cherokee · Level 2',finish:'photo',
   p:insideShop(-.67,3.61),target:insideShop(.02,.20),level:1,pitch:-.133,fov:53}
 ];
@@ -37,7 +43,7 @@ function tube(prop,points,width,mat){
  prop.mesh(new T.TubeGeometry(curve,Math.max(7,points.length*2),width,6),mat,0,0,0);
 }
 const tau=2*Math.PI;
-// A tiny, stationary panorama bakes the skylight ribs and guardrails into the chrome.
+// A tiny, stationary panorama bakes the skylight ribs and roofline into the chrome.
 function roofChromeMap(){
  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=128;
  const g=canvas.getContext('2d'),sky=g.createLinearGradient(0,0,0,128);
@@ -54,11 +60,11 @@ function roofChromeMap(){
  const env=new T.CanvasTexture(canvas);env.mapping=T.EquirectangularReflectionMapping;env.colorSpace=T.SRGBColorSpace;return env;
 }
 function liquidMetal(kit){
- const prop=kit.prop(puddle,roofSkylight.height,fluidYaw);
+ const prop=kit.prop(puddle,liquidMetalLocation.height,fluidYaw);
  const env=roofChromeMap();
  const silver=kit.mat('T-1000 optical silver',0xd3e0e6,{metalness:.97,roughness:.078,envMap:env,envMapIntensity:1.15,side:T.DoubleSide});
  const steel=kit.mat('T-1000 recessed steel',0x596779,{metalness:.79,roughness:.20,envMap:kit.reflections,envMapIntensity:1.1});
- // At the rim the liquid turns down to meet the inspection glass.
+ // At the rim the liquid turns down to meet the solid roof.
  const perimeter=a=>1+.10*Math.sin(3*a+.2)+.064*Math.cos(5*a-.5)+.052*Math.sin(7*a+1.0);
  prop.mesh(surface(64,13,(u,v)=>{
   const a=tau*u,r=perimeter(a)*v;

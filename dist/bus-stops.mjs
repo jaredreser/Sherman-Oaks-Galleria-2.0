@@ -2,12 +2,13 @@
 // .31-metre tracing grid; all drawn dimensions below are metres.
 // Signs and benches are period-inspired interpretations, not surveyed fixtures.
 import * as T from './vendor/three.module.min.js';
+import {venturaPoint,venturaYaw} from './road-grid.mjs';
 
 export const busStops = Object.freeze([
-  {id:'ventura-robinsons',p:[164,516],yaw:0,street:'Ventura Boulevard'},
-  {id:'ventura-plaza',p:[374,516],yaw:0,street:'Ventura Boulevard'},
-  {id:'ventura-valley-center',p:[221,623],yaw:Math.PI,street:'Ventura Boulevard'},
-  {id:'ventura-east',p:[735,617],yaw:Math.PI,street:'Ventura Boulevard'},
+  {id:'ventura-robinsons',p:venturaPoint([164,524]),yaw:venturaYaw,street:'Ventura Boulevard'},
+  {id:'ventura-plaza',p:venturaPoint([345,519]),yaw:venturaYaw,street:'Ventura Boulevard'},
+  {id:'ventura-valley-center',p:venturaPoint([221,623]),yaw:Math.PI+venturaYaw,street:'Ventura Boulevard'},
+  {id:'ventura-east',p:venturaPoint([735,617]),yaw:Math.PI+venturaYaw,street:'Ventura Boulevard'},
   {id:'sepulveda-north-west',p:[456,303],yaw:Math.PI/2,street:'Sepulveda Boulevard'},
   {id:'sepulveda-north-east',p:[550,303],yaw:-Math.PI/2,street:'Sepulveda Boulevard'},
   {id:'sepulveda-south-west',p:[456,730],yaw:Math.PI/2,street:'Sepulveda Boulevard'},

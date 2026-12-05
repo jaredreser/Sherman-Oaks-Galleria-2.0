@@ -1,0 +1,43 @@
+#galleria-window #progress-meter{display:flex;flex-direction:column;justify-content:center;gap:5px;flex:0 0 auto;width:112px;max-width:120px;min-height:40px;padding:6px 9px;border:1px solid #a7afa0;border-radius:4px;background:#f2eedf;text-align:left;font-size:13px;line-height:1.15;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
+#galleria-window #progress-meter:hover{background:#e5e7d8;border-color:#758b78}
+#galleria-window .progress-meter-label{white-space:nowrap}
+#galleria-window .progress-track{display:block;width:100%;height:5px;overflow:hidden;border-radius:3px;background:#d9dfd0}
+#galleria-window .progress-fill{display:block;width:0;height:100%;background:var(--ink,#183d34);border-radius:inherit}
+#galleria-window #progress-meter .progress-track{height:3px;background:#d1d8c8}
+#galleria-window .discovery-meter{position:relative;flex:0 0 auto}
+#galleria-window .discovery-reward{position:absolute;bottom:calc(100% + 10px);left:0;z-index:4;display:flex;align-items:center;gap:9px;width:max-content;max-width:200px;padding:10px 13px 10px 10px;border:1px solid #e0b37d;border-radius:7px;background:#fff9eaf5;color:#183d34;box-shadow:0 4px 16px #142d3433;pointer-events:none;font:700 13px/1.2 Arial,sans-serif;white-space:nowrap;transform-origin:32px 100%;animation:discovery-melt 820ms ease-out both}
+#galleria-window .discovery-mark{display:block;flex:none;width:31px;height:31px;fill:#2e6544}
+#galleria-window .discovery-mark path:nth-child(2),#galleria-window .discovery-mark path:nth-child(4){fill:#d57934}
+#galleria-window .discovery-mark path:nth-child(3){fill:#69a055}
+#galleria-window .discovery-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes discovery-melt{0%{opacity:0;transform:translateY(7px) scale(.9)}18%{opacity:1;transform:translateY(0) scale(1.025)}32%,62%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(8px) scale(.97,.91)}}
+@keyframes discovery-fade{0%,100%{opacity:0}18%,62%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#galleria-window .discovery-reward{animation-name:discovery-fade}}
+#galleria-window #progress-content{max-width:100%;font-variant-numeric:tabular-nums}
+#galleria-window .progress-overview{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 22px}
+#galleria-window #progress-summary{display:flex;align-items:baseline;gap:10px;margin:0;scroll-margin-top:15px}
+#galleria-window .progress-total{font:500 46px/1 Georgia,serif;letter-spacing:-.035em}
+#galleria-window .progress-complete{font-size:15px;font-weight:600}
+#galleria-window .progress-minutes{font-size:14px;line-height:1.4;color:#50635b}
+#galleria-window .progress-categories{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+#galleria-window .progress-category{margin:0;padding:0}
+#galleria-window .progress-category-line{display:flex;justify-content:space-between;align-items:baseline;gap:5px 14px;flex-wrap:wrap;margin-bottom:7px;line-height:1.35}
+#galleria-window .progress-category-label{font-size:14px;font-weight:700}
+#galleria-window .progress-count{font-size:13px;color:#50635b}
+#galleria-window .progress-note{margin:22px 0 0;padding-top:15px;border-top:1px solid #d0d1c1;font-size:14px;line-height:1.5;color:#50635b}
+#galleria-window .progress-save{margin:12px 0 0;font-size:13px;line-height:1.4;font-weight:700;color:var(--ink,#183d34)}
+#galleria-window footer:has(#progress-meter){height:auto;min-height:51px;flex-wrap:wrap;padding-block:5px}
+#galleria-window footer:has(#progress-meter) .foot-actions{min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px}
+@media(max-width:620px){
+ #galleria-window #progress-meter{width:112px;max-width:120px;min-height:44px}
+ #galleria-window footer:has(#progress-meter){gap:4px 8px;padding-block:4px}
+ #galleria-window footer:has(#progress-meter) .foot-actions{gap:4px 10px}
+ #galleria-window .progress-overview{margin-bottom:20px;gap:8px 12px}
+ #galleria-window .progress-total{font-size:40px}
+ #galleria-window .progress-categories{gap:16px}
+}
+@media(max-width:660px){#galleria-window footer:has(#progress-meter) .hint{display:none}}
+@media(forced-colors:active){
+ #galleria-window .progress-track{border:1px solid CanvasText;background:Canvas}
+ #galleria-window .progress-fill{background:Highlight;forced-color-adjust:none}
+}

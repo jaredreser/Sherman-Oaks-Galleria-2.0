@@ -2,7 +2,7 @@
 // steering, braking, collision probes and time integration as the browser.
 import assert from 'node:assert/strict';
 import {advanceCar,createDriveState,canEnterCar,carContains,carExitPoint,fleetHomes,nearestParkedCar} from '../dist/driving.mjs';
-import {camarillo,freewayDeck,freewayRamps,rampSection,westShift,westPoint} from '../dist/freeway-plan.mjs';
+import {camarillo,freewayDeck,freewayEndRamps,freewayRamps,rampSection,westShift,westPoint,westHeading} from '../dist/freeway-plan.mjs';
 import {RISE,SCALE,heightAt} from '../dist/plan.mjs';
 import {northGarageBounds,northRoofLaunch} from '../dist/north-parking.mjs';
 import {anchorBounds} from '../dist/district-plan.mjs';
@@ -155,22 +155,20 @@ function boundaries(){
  assert(car.z>101);assert.equal(car.speed,0);
  const shop=pose(501,200,-Math.PI/2,-.11);
  for(let i=0;i<180;i++)advanceCar(shop,{forward:true},tick,true);
- assert(shop.x>462);assert.equal(shop.speed,0);
+ assert(shop.x>448&&shop.x<462,'The car should cross the curb and stop at the actual office wall');assert.equal(shop.speed,0);
  for(const northbound of [true,false]){
   const edge=northbound?freewayDeck.north:freewayDeck.south;
   const localCenter=(freewayDeck.west+freewayDeck.east)/2;
-  const ending=pose(...westPoint([localCenter+(northbound?31:-29),edge+(northbound?80:-80)]),northbound?0:Math.PI,freewayDeck.height);
-  ending.speed=18;
-  for(let i=0;i<80;i++)advanceCar(ending,{forward:true},.2,true);
-  assert.equal(ending.y,freewayDeck.height);assert.equal(ending.speed,0);
-  assert(northbound?ending.z>edge+6:ending.z<edge-6);
-  assert(Math.abs(ending.z-edge)<21);assert(carExitPoint(ending,true));
-  const turnaround=pose(...westPoint([localCenter+(northbound?25:-25),edge+(northbound?38:-38)]),northbound?0:Math.PI,freewayDeck.height);
-  const u=track(turnaround.x,turnaround.z,northbound?-Math.PI/2:Math.PI/2);
-  u.arc(-Math.PI,25);u.line(50);
-  follow(turnaround,u.points);
-  assert(northbound?turnaround.x-westShift(turnaround.z)<localCenter-15:turnaround.x-westShift(turnaround.z)>localCenter+15);
-  assert.equal(turnaround.y,freewayDeck.height);
+  // The terminal stretches now descend to open ground. Test a normal car
+  // through each descent instead of asserting the removed turnaround walls.
+  const end=freewayEndRamps[northbound?'north':'south'];
+  const localX=localCenter+(northbound?31:-29),startZ=end.crest+(northbound?45:-45),finishZ=edge+(northbound?-22:22);
+  const ending=pose(...westPoint([localX,startZ]),westHeading(startZ)+(northbound?0:Math.PI),freewayDeck.height);
+  const path=Array.from({length:121},(_,i)=>westPoint([localX,startZ+(finishZ-startZ)*i/120]));
+  follow(ending,path,{speed:()=>6});stop(ending);
+  assert.equal(ending.y,0,'Freeway ends connect to drivable ground');
+  assert(northbound?ending.z<edge-6:ending.z>edge+6,'Car can continue beyond the old end wall');
+  assert(carExitPoint(ending,true),'Ground landing allows getting out');
   for(let i=0;i<60;i++)advanceCar(ending,{reverse:true},tick,true);
   assert(ending.speed<0);
  }

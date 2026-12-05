@@ -1,7 +1,7 @@
 // Run with node tools/check-time-travel.mjs. These checks use the same era
 // decisions and screen entry geometry as the walking controls.
 import assert from 'node:assert/strict';
-import {createTimeTravelState,requestEraChange,unlockTimeTravel,DELOREAN_MESSAGE,TIME_TRAVEL_LIMIT} from '../dist/time-travel.mjs';
+import {createTimeTravelState,requestEraChange,unlockTimeTravel,refreshTimeTravelAllowance,DELOREAN_MESSAGE,TIME_TRAVEL_LIMIT} from '../dist/time-travel.mjs';
 import {makeAuditoriumPlan} from '../dist/auditorium.mjs';
 import {pacificAuditorium,heightAt,RISE} from '../dist/plan.mjs';
 
@@ -13,8 +13,17 @@ assert.deepEqual(state,{era:'photo',switches:0,unlocked:false},'Decisions must n
 assert.strictEqual(requestEraChange(state,state.era).state,state);
 assert.equal(requestEraChange(state,state.era).changed,false);
 assert.equal(requestEraChange(state,'wilderness',{count:false}).allowed,false,'A bookmark cannot bypass the 1800s unlock');
+for(const switches of [1,5,8]){
+ const spent={era:'brick',switches,unlocked:false},refilled=refreshTimeTravelAllowance(spent);
+ assert.deepEqual(refilled,{era:'brick',switches:0,unlocked:false});
+ assert.equal(spent.switches,switches,'Refreshing the allowance must not mutate its input');
+ assert(requestEraChange(refilled,'photo').allowed);
+ assert.equal(requestEraChange(refilled,'wilderness').allowed,false,'A refill cannot unlock the 1800s');
+ const unlimited=unlockTimeTravel(spent);
+ assert.strictEqual(refreshTimeTravelAllowance(unlimited),unlimited,'Unlimited travel needs no refill');
+}
 
-for(const initialEra of ['photo','brick']){
+for(const initialEra of ['photo','brick','modern']){
  state=createTimeTravelState(initialEra);
  for(let trip=1;trip<=TIME_TRAVEL_LIMIT;trip++){
   const result=requestEraChange(state,state.era==='photo'?'brick':'photo');
@@ -41,12 +50,21 @@ for(const initialEra of ['photo','brick']){
  assert.strictEqual(unlockTimeTravel(unlocked),unlocked,'Reentering the car does not reset progress');
  state=unlocked;
  for(let trip=0;trip<60;trip++){
-  const era=['wilderness','brick','photo'][trip%3];
+  const era=['wilderness','brick','photo','modern'][trip%4];
   const result=requestEraChange(state,era);
   assert(result.allowed&&result.changed,'Every era remains available after entering the DeLorean');
   state=result.state;assert(state.unlocked);
  }
 }
+// The rebuilt mall is a normal initial era, and ordering remains chronological.
+const initialModern=createTimeTravelState('modern');
+assert.deepEqual(initialModern,{era:'modern',switches:0,unlocked:false});
+const intoModern=requestEraChange(createTimeTravelState(),'modern',{count:false});
+assert(intoModern.allowed&&intoModern.changed);assert.equal(intoModern.state.switches,0);
+assert.equal(requestEraChange({...initialModern,switches:5},'photo').allowed,true);
+assert.equal(requestEraChange({era:'photo',switches:5,unlocked:false},'modern').allowed,false);
+assert.equal(requestEraChange({era:'brick',switches:5,unlocked:false},'modern').message,DELOREAN_MESSAGE);
+assert.equal(requestEraChange({era:'photo',switches:4,unlocked:false},'modern').allowed,true);
 assert.throws(()=>requestEraChange(state,'night'),RangeError,'Lighting settings are not eras');
 assert.throws(()=>createTimeTravelState('wilderness'),RangeError,'The initial state cannot grant the car unlock');
 
@@ -93,5 +111,5 @@ for(let depth=10.64;depth<=room.portal.depth+.10;depth+=.04){
  previous=next;
 }
 assert(triggered,'Walking the actual center aisle must reach the portal');
-console.log('Time travel passed: five trips, forward restriction, immutable decisions, permanent run unlock and 1800s gating.');
+console.log('Time travel passed: five trips, fresh allowances, forward restriction, immutable decisions, permanent run unlock and 1800s gating.');
 console.log('Cinema portal passed: reachable aisle, rotated coordinates, swept entry, no side-wall or reverse triggers, preserved collision.');

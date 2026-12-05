@@ -1,30 +1,34 @@
 import * as T from './vendor/three.module.min.js';
 import {SCALE,world} from './plan.mjs';
 import {districtBounds,inRect} from './district-plan.mjs';
-import {venturaTrailZ,venturaTrailHalfWidth,trailSign,createVenturaTrail} from './ventura-trail.mjs';
+import {venturaTrailZ,venturaTrailHalfWidth,trailSign,trailArrival,createVenturaTrail} from './ventura-trail.mjs';
+import {wildernessBounds,wildernessGeneralStore,wildernessReservedArea,wildernessSettlementObstacle,wildernessSettlementSolidHeight} from './wilderness-plan.mjs';
+import {createWildernessSettlement} from './wilderness-settlement.mjs';
+// Keep the visitor beside the marker and DeLorean, while making the welcoming
+// general-store frontage the first view on arrival and Return to trail.
+export const wildernessArrival=Object.freeze({...trailArrival,target:wildernessGeneralStore.entrance,pitch:.02});
+export {wildernessBounds,wildernessCarHome} from './wilderness-plan.mjs';
 
 // An interpretive oak landscape, not a survey of the site in a specific year.
 // Broad crowns and low forks suggest native valley oaks with shared geometry.
 // Keep the tree positions shared by rendering and collision.
-const clearing=[-27,-139],clearingRadius=14;
 const random=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 const rnd=random(1800),trees=[];
-const nearClearing=(x,z)=>Math.hypot(x-clearing[0],z-clearing[1])*SCALE<clearingRadius;
 function plant(x,z,distant=false){
- if(nearClearing(x,z))return false;
  if(Math.abs(z-venturaTrailZ(x))*SCALE<venturaTrailHalfWidth(x)+2.4)return false;
  if(Math.hypot(x-trailSign.x,z-trailSign.z)*SCALE<4.2)return false;
+ if(wildernessReservedArea(x,z))return false;
  if(trees.some(t=>Math.hypot(t.x-x,t.z-z)*SCALE<(distant?7.5:5.4)))return false;
  const size=.82+rnd()*.52,height=(3.35+rnd()*.8)*size;
  trees.push(Object.freeze({x,z,size,height,radius:.25*size,distant,seed:Math.floor(rnd()*4294967296)}));
  return true;
 }
 const [west,north,east,south]=districtBounds;
-for(let attempt=0;trees.length<350&&attempt<12000;attempt++){
+for(let attempt=0;trees.length<140&&attempt<12000;attempt++){
  plant(west+10+rnd()*(east-west-20),north+10+rnd()*(south-north-20));
 }
 // Farther groves keep the view green beyond the limits of the walkable model.
-for(let attempt=0;trees.length<570&&attempt<12000;attempt++){
+for(let attempt=0;trees.length<290&&attempt<12000;attempt++){
  const x=-1150+rnd()*2400,z=-1100+rnd()*2350;
  if(inRect(x,z,[west-24,north-24,east+24,south+24]))continue;
  plant(x,z,true);
@@ -32,10 +36,10 @@ for(let attempt=0;trees.length<570&&attempt<12000;attempt++){
 export const wildernessTrees=Object.freeze(trees);
 
 export function wildernessHeightAt(gx,gz){
- return Number.isFinite(gx)&&Number.isFinite(gz)&&inRect(gx,gz,districtBounds)?0:null;
+ return Number.isFinite(gx)&&Number.isFinite(gz)&&inRect(gx,gz,wildernessBounds)?0:null;
 }
 
-// Spatial buckets keep driving footprint probes local, even with many trees.
+// Spatial buckets keep walking obstacle probes local, even with many trees.
 const cell=48,buckets=new Map();
 const key=(x,z)=>Math.floor(x/cell)+','+Math.floor(z/cell);
 for(const tree of trees){
@@ -44,7 +48,8 @@ for(const tree of trees){
  buckets.get(k).push(tree);
 }
 export function wildernessObstacle(gx,gz,height=0,margin=0){
- if(height<-.3||height>6||!Number.isFinite(gx)||!Number.isFinite(gz))return false;
+ if(height<-.3||height>8||!Number.isFinite(gx)||!Number.isFinite(gz))return false;
+ if(wildernessSettlementObstacle(gx,gz,height,margin))return true;
  const padding=.18+Math.max(0,margin),range=Math.max(1,Math.ceil((padding+.34)/(SCALE*cell)));
  if(height<trailSign.y+trailSign.height/2&&Math.abs(gx-trailSign.x)*SCALE<trailSign.width/2+padding&&
     Math.abs(gz-trailSign.z)*SCALE<trailSign.depth/2+padding)return true;
@@ -58,8 +63,25 @@ export function wildernessObstacle(gx,gz,height=0,margin=0){
  return false;
 }
 
+// Flight and its chase camera see only the structures of this era. Nearby
+// buckets also keep canopy probes local instead of scanning the whole forest.
+export function wildernessSolidHeight(gx,gz){
+ if(wildernessHeightAt(gx,gz)===null)return Infinity;
+ let top=wildernessSettlementSolidHeight(gx,gz);
+ if(Math.abs(gx-trailSign.x)*SCALE<=trailSign.width/2&&Math.abs(gz-trailSign.z)*SCALE<=trailSign.depth/2)top=Math.max(top,trailSign.y+trailSign.height/2);
+ const cx=Math.floor(gx/cell),cz=Math.floor(gz/cell);
+ for(let ix=cx-1;ix<=cx+1;ix++)for(let iz=cz-1;iz<=cz+1;iz++){
+  for(const tree of buckets.get(ix+','+iz)||[]){
+   const r=4.65*tree.size,dx=(gx-tree.x)*SCALE,dz=(gz-tree.z)*SCALE;
+   if(Math.abs(dx)>r||Math.abs(dz)>r||dx*dx+dz*dz>r*r)continue;
+   top=Math.max(top,tree.height+2.05*tree.size);
+  }
+ }
+ return top;
+}
+
 export function createWilderness(scene,makeCanvas){
- const root=new T.Group();root.name='1800s valley';root.visible=false;scene.add(root);
+ const root=new T.Group();root.name='1880s valley';root.visible=false;scene.add(root);
  const grassPixels=new Uint8Array(128*128*4),grassRandom=random(1864);
  for(let z=0;z<128;z++)for(let x=0;x<128;x++){
   const i=(z*128+x)*4;
@@ -74,6 +96,7 @@ export function createWilderness(scene,makeCanvas){
  const grass=new T.Mesh(new T.PlaneGeometry(3300,3300),new T.MeshStandardMaterial({map:grassMap,roughness:1}));
  grass.name='Open grassland';grass.rotation.x=-Math.PI/2;grass.receiveShadow=true;root.add(grass);
  createVenturaTrail(root,makeCanvas);
+ createWildernessSettlement(root,makeCanvas);
 
  const barkMaterial=new T.MeshStandardMaterial({color:0x6f6354,roughness:.76});
  const crownMaterial=new T.MeshStandardMaterial({color:0xffffff,roughness:.76});

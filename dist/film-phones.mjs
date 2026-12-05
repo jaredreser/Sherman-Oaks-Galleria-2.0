@@ -9,7 +9,7 @@ const tunnelCase=[-155,footPassage.north+.18];
 
 export const phoneStops=[
  {id:'commando-phone',film:'Commando',where:'Atrium railing beside Pacific Four',name:'Sully’s telephone booth',directoryName:'Commando · Telephone booth near Pacific Four',level:2,p:[125.5,226.5],target:sully.p,pitch:-.12,fov:59},
- {id:'public-phones',where:'Robinson’s entrance on Ventura',name:'Robinson’s entrance payphones',level:0,p:[215.8,513.1],target:[218,502.2],pitch:-.12,fov:56,outdoor:true},
+ {id:'public-phones',where:'Robinson’s entrance on Ventura',name:'Robinson’s entrance payphones',level:0,height:-.11,p:[215.8,513.1],target:[218,502.2],pitch:-.12,fov:56,outdoor:true},
  {id:'tunnel-prop-case',film:'Commando',where:'Camarillo pedestrian tunnel',name:'Camarillo tunnel · Prop case',level:0,p:[-158.3,-167.6],target:tunnelCase,pitch:-.10,fov:65,height:.025,outdoor:true,finish:'brick'}
 ];
 export const phoneSolids=[

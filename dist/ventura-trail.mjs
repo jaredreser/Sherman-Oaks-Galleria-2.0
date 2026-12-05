@@ -5,6 +5,9 @@ import {SCALE,world} from './plan.mjs';
 // traditional trade route. The line below is an interpretation of the corridor,
 // not a surveyed reconstruction of its alignment at the future Galleria site.
 // https://www.tataviam-nsn.us/community/places-to-visit/los-encinos-state-historic-park/
+// Siutcanga is the Encino village west of the Galleria, not an attested name
+// for this entire trail. The marker names a destination and associated peoples.
+// https://parks.ca.gov/?page_id=619
 export const venturaTrailZ=x=>569+5.5*Math.sin(x/300)+2.5*Math.sin(x/115+.5);
 export const venturaTrailHalfWidth=x=>.9+.075*Math.sin(x*.029)+.04*Math.cos(x*.063);
 
@@ -14,24 +17,33 @@ export const trailSign=Object.freeze({
  width:2.5,height:1.25,depth:.16,y:1.5,
  postHeight:1.5,postWidth:.11,postSpacing:1.9
 });
+// Arrive on the dirt path, three metres south of the readable marker face.
+// This belongs to the natural corridor, independent of the future mall and garage.
+export const trailArrival=Object.freeze({
+ p:Object.freeze([trailSign.x,venturaTrailZ(trailSign.x)]),
+ target:Object.freeze([trailSign.x,trailSign.z]),height:0,pitch:-.045,fov:69
+});
 
 function createLabel(makeCanvas){
  const canvas=makeCanvas();canvas.width=512;canvas.height=256;
  const g=canvas.getContext('2d');
- g.fillStyle='#4b3b2a';g.fillRect(0,0,512,256);
- g.fillStyle='#eee3c8';g.fillRect(7,7,498,242);
- g.fillStyle='#4a3a27';g.textAlign='center';g.textBaseline='middle';
- g.font='bold 25px Arial, sans-serif';
- g.fillText('TRADITIONAL TRADE ROUTE',256,36,470);
- g.fillRect(24,58,464,2);
- g.font='26px Arial, sans-serif';
- g.fillText('Indigenous travel along the',256,89,468);
- g.fillText('Ventura Boulevard corridor.',256,123,468);
- g.font='19px Arial, sans-serif';
- g.fillText('Approximate route • Interpretive marker',256,164,470);
- g.font='17px Arial, sans-serif';
- g.fillText('Source: Fernandeño Tataviam Band',256,202,470);
- g.fillText('of Mission Indians',256,225,470);
+ g.fillStyle='#443321';g.fillRect(0,0,512,256);
+ g.fillStyle='#6a5036';g.fillRect(7,7,498,242);
+ // Quiet grain and warm lettering replace the modern cream information plaque.
+ g.fillStyle='#71573c';
+ for(let row=0;row<8;row++)g.fillRect(12,18+row*30,488,2);
+ g.fillStyle='#f6e7c4';g.textAlign='center';g.textBaseline='middle';
+ g.font='bold 40px Georgia, serif';
+ g.fillText('TO SIUTCANGA',256,48,470);
+ g.font='italic 23px Georgia, serif';
+ g.fillText('Place of the oaks · West',256,91,468);
+ g.fillStyle='#d6bd8e';g.fillRect(42,118,428,1);
+ g.fillStyle='#f6e7c4';g.font='bold 24px Arial, sans-serif';
+ g.fillText('Tongva · Tataviam · Chumash',256,146,470);
+ g.font='18px Arial, sans-serif';
+ g.fillText('Traditional trade route',256,185,470);
+ g.fillStyle='#d6bd8e';g.font='14px Arial, sans-serif';
+ g.fillText('Approximate route · Interpretive marker',256,225,470);
  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
  // One small label is the only texture added by this module.
  map.generateMipmaps=false;map.minFilter=map.magFilter=T.LinearFilter;

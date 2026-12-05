@@ -5,6 +5,12 @@ import {northRoofLaunch} from './north-parking.mjs';
 export const deloreanHome={p:[-27,-139],y:northRoofLaunch.roof,yaw:Math.PI,profile:'DeLorean',name:'DeLorean time machine'};
 export const deloreanStop={id:'time-machine',name:'The rooftop DeLorean',level:0,height:northRoofLaunch.roof,
  p:[-20.6,-131.0],target:[-27,-138.6],pitch:-.26,fov:75,outdoor:true};
+export const pinesSigns=Object.freeze({
+ wilderness:Object.freeze({label:'MANY PINES',trees:6}),
+ brick:Object.freeze({label:'TWIN PINES',trees:2}),
+ photo:Object.freeze({label:'LONE PINE',trees:1}),
+ modern:Object.freeze({label:'NO PINES',trees:0})
+});
 
 // The moving body, driver's door and their glazing each have one geometry.
 // Local -Z points toward the front bumper and local -X toward the driver.
@@ -56,21 +62,25 @@ function instruments(node){
  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=256;
  const ctx=canvas.getContext('2d');
  const paint=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
- const type=(s,x,y,font,color)=>{ctx.fillStyle=color;ctx.font=font;ctx.textAlign='center';ctx.fillText(s,x,y)};
- function pines(x,name,count){
-  paint(x,0,256,96,'#16252b');paint(x+2,2,252,92,'#e3e7ce');paint(x+5,5,246,86,'#163c3c');
-  for(let n=0;n<count;n++){
-   const cx=x+21+n*18,cy=43+n*4;
-   paint(cx-1.5,cy,3,13,'#bbe0bf');
-   for(const [y,w] of [[cy,22],[cy-11,16],[cy-20,11]]){
-    ctx.beginPath();ctx.moveTo(cx,y-16);ctx.lineTo(cx-w/2,y+4);ctx.lineTo(cx+w/2,y+4);ctx.fill();
+ const type=(s,x,y,font,color,maxWidth)=>{
+  ctx.fillStyle=color;ctx.font=font;ctx.textAlign='center';
+  if(maxWidth)ctx.fillText(s,x,y,maxWidth);else ctx.fillText(s,x,y);
+ };
+ function pines({label,trees}){
+  paint(0,0,256,96,'#16252b');paint(2,2,252,92,'#e3e7ce');paint(5,5,246,86,'#163c3c');
+  // The small grove stays inside the icon column, clear of the main lettering.
+  const grove=trees>2?[[17,35,.65],[34,31,.65],[51,36,.65],[22,54,.75],[39,57,.75],[55,53,.65]]:
+   trees===2?[[23,43,.88],[46,48,.88]]:trees===1?[[34,46,1]]:[];
+  for(const [cx,cy,scale] of grove){
+   paint(cx-1.5*scale,cy,3*scale,13*scale,'#bbe0bf');
+   for(const [y,w] of [[cy,22],[cy-11*scale,16],[cy-20*scale,11]]){
+    ctx.beginPath();ctx.moveTo(cx,y-16*scale);ctx.lineTo(cx-w*scale/2,y+4*scale);ctx.lineTo(cx+w*scale/2,y+4*scale);ctx.fill();
    }
   }
-  type(name,x+145,40,'bold 27px Georgia','#fbf0c2');
-  type('M A L L',x+145,69,'bold 19px Arial','#c2dfd5');
-  paint(x+24,79,208,1,'#d4b77a');
+  type(label,157,40,'bold 25px Georgia','#fbf0c2',174);
+  type('M A L L',157,69,'bold 19px Arial','#c2dfd5');
+  paint(24,79,208,1,'#d4b77a');
  }
- pines(0,'TWIN PINES',2);pines(256,'LONE PINE',1);
  paint(0,100,240,92,'#152a49');paint(3,103,234,86,'#ddad4e');paint(5,105,230,82,'#203854');
  type('CALIFORNIA',120,125,'bold 15px Arial','#ffdd85');type('OUTATIME',120,170,'bold 38px monospace','#ffda79');
  paint(250,100,262,92,'#192124');type('D M C',381,164,'bold italic 57px Arial','#dbe2de');
@@ -78,27 +88,34 @@ function instruments(node){
  for(const [i,[name,num,color]] of [['DESTINATION','OCT 26 1985','#ff5a33'],['PRESENT','NOV 05 1955','#64e58b'],['LAST DEPARTED','OCT 26 1985','#ffc44e']].entries()){
   type(name,74,213+i*18,'bold 11px Arial','#dbddd1');type(num,326,213+i*18,'bold 17px monospace',color);
  }
- const positions=[],uv=[],variations=[];
- function decal(corners,rect,change=false){
+ const positions=[],uv=[];
+ function decal(corners,rect){
   const [x,y,w,h]=rect;
   const tex=[[x,y+h],[x+w,y+h],[x+w,y],[x,y]];
   for(const i of [0,1,2,0,2,3]){
-   positions.push(...corners[i]);if(change)variations.push([uv.length/2,tex[i][0]/512]);
+   positions.push(...corners[i]);
    uv.push(tex[i][0]/512,1-tex[i][1]/256);
   }
  }
- // A two-faced desk souvenir can be read through the windshield or the open door.
- const x=-.075,l=x-.205,r=x+.205,z=-.593;
- decal([[r,.895,z-.004],[l,.895,z-.004],[l,1.044,z+.024],[r,1.044,z+.024]],[1,1,254,94],true);
- decal([[l,.895,z],[r,.895,z],[r,1.044,z+.028],[l,1.044,z+.028]],[1,1,254,94],true);
+ // The souvenir faces the seats. Keep its printed face behind the windshield,
+ // with a plain opaque backing in the body mesh instead of an exterior copy.
+ const x=-.075,l=x-.205,r=x+.205,z=-.50;
+ decal([[l,.895,z],[r,.895,z],[r,1.044,z+.028],[l,1.044,z+.028]],[1,1,254,94]);
  decal([[-.175,.42,2.084],[.175,.42,2.084],[.175,.565,2.084],[-.175,.565,2.084]],[1,101,238,90]);
  decal([[.144,.513,-2.105],[-.144,.513,-2.105],[-.144,.591,-2.105],[.144,.591,-2.105]],[251,101,260,90]);
  decal([[-.13,.68,-.461],[.36,.68,-.461],[.36,.835,-.492],[-.13,.835,-.492]],[1,197,510,58]);
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
  const texCoords=new T.Float32BufferAttribute(uv,2);geo.setAttribute('uv',texCoords);
  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4;
- node.add(new T.Mesh(geo,new T.MeshBasicMaterial({map:texture,toneMapped:false,side:T.DoubleSide})));
- return photo=>{for(const [i,u] of variations)texCoords.setX(i,u+(photo?.5:0));texCoords.needsUpdate=true};
+ texture.name='DeLorean dashboard instruments';
+ const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({map:texture,toneMapped:false,side:T.FrontSide}));
+ mesh.name='DeLorean dashboard signs';node.add(mesh);
+ let activeEra=null;
+ return era=>{
+  const sign=pinesSigns[era];if(!sign)throw new RangeError('Unknown DeLorean sign era: '+era);
+  if(era===activeEra)return;
+  pines(sign);texture.needsUpdate=true;activeEra=era;
+ };
 }
 
 export function createTimeMachine(){
@@ -145,7 +162,9 @@ export function createTimeMachine(){
  body.box(-.40,.826,-.657,.43,.092,.185,grey);
  for(const x of [-.48,-.345])body.rod([x,.823,-.577],[x,.823,-.557],.036,black,14);
  for(const x of [.465,.51,.555])body.box(x,.788,-.494,.019,.051,.020,shade);
- body.box(-.075,.872,-.586,.41,.04,.107,black);
+ body.box(-.075,.872,-.493,.41,.04,.107,black);
+ // A dark, unprinted back conceals the dashboard souvenir through the glass.
+ body.face([-.29,.890,-.507],[.14,.890,-.507],[.14,1.050,-.477],[-.29,1.050,-.477],black);
  for(const side of [-1,1]){
   const s=side;
   body.box(s*.848,.36,-.025,.095,.17,1.65,black);
@@ -188,17 +207,50 @@ export function createTimeMachine(){
    v(.957,.816,.99),v(.883,.92,1.55)],.012,wire);
   for(const z of [-.47,-.07,.37,.62])body.box(side*.955,.502,z,.028,.085,.031,light);
  }
- // Wheels with radial turbine spokes and a black rim shadow.
+ // Preserve the driving tire geometry, but give each wheel its own inboard
+ // pivot so the same four tires fold flat into the familiar hover position.
+ const wheels=[];
  for(const side of [-1,1])for(const z of [-1.265,1.302]){
   const r=z<0?.286:.304,cy=r,p=(x,y,zOff)=>[side*x,cy+y,z+zOff];
-  body.rod(p(.715,0,0),p(.899,0,0),r,rubber,20);body.rod(p(.887,0,0),p(.924,0,0),r-.019,rubber,20,r-.036);
-  body.rod(p(.923,0,0),p(.931,0,0),r*.70,shade,18);body.rod(p(.931,0,0),p(.936,0,0),r*.60,black,18);
+  const tire=metalwork(steel),pivot=new T.Group();
+  pivot.name='DeLorean '+(side<0?'left':'right')+' '+(z<0?'front':'rear')+' hover wheel';
+  pivot.position.set(side*.715,cy,z);root.add(pivot);
+  tire.rod(p(.715,0,0),p(.899,0,0),r,rubber,20);tire.rod(p(.887,0,0),p(.924,0,0),r-.019,rubber,20,r-.036);
+  tire.rod(p(.923,0,0),p(.931,0,0),r*.70,shade,18);tire.rod(p(.931,0,0),p(.936,0,0),r*.60,black,18);
   const radial=(a,rr,x)=>p(x,Math.cos(a)*rr,Math.sin(a)*rr);
   for(let j=0;j<16;j++){
-   const a=j*Math.PI/8;body.face(radial(a,.062,.943),radial(a+.14,.064,.943),
+   const a=j*Math.PI/8;tire.face(radial(a,.062,.943),radial(a+.14,.064,.943),
     radial(a+.31,r*.605,.941),radial(a+.15,r*.605,.941),light);
   }
-  body.rod(p(.938,0,0),p(.947,0,0),.052,grey,12);
+  tire.rod(p(.938,0,0),p(.947,0,0),.052,grey,12);
+  const mesh=tire.finish(pivot);
+  mesh.geometry.translate(-side*.715,-cy,-z);
+  mesh.geometry.computeBoundingSphere();
+  wheels.push({pivot,side,cy,z});
+ }
+ // Four shared, thin cyan rings supply a restrained hover glow. One instanced
+ // draw, no light sources, particles, new textures, or per-frame geometry.
+ const glowMaterial=new T.MeshBasicMaterial({color:0x81e6f3,transparent:true,opacity:0,
+  blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,toneMapped:false});
+ const hoverGlow=new T.InstancedMesh(new T.RingGeometry(.225,.35,20),glowMaterial,4);
+ hoverGlow.name='DeLorean hover wheel glow';hoverGlow.visible=false;hoverGlow.frustumCulled=false;
+ hoverGlow.instanceMatrix.setUsage(T.DynamicDrawUsage);root.add(hoverGlow);
+ const glowLocal=new T.Matrix4(),glowTransform=new T.Matrix4(),glowRotation=new T.Quaternion();
+ const glowOffset=new T.Vector3(),glowScale=new T.Vector3(1,1,1),verticalAxis=new T.Vector3(0,1,0);
+ let flightBlend=-1;
+ function setFlight(value=0){
+  const blend=Number.isFinite(value)?Math.max(0,Math.min(1,value)):0;
+  if(blend===flightBlend)return;flightBlend=blend;
+  const ease=blend*blend*(3-2*blend);
+  for(const [i,{pivot,side,cy,z}] of wheels.entries()){
+   pivot.position.set(side*(.715+.27*ease),cy,z);
+   pivot.rotation.z=-side*Math.PI*.5*ease;pivot.updateMatrix();
+   glowRotation.setFromAxisAngle(verticalAxis,side*Math.PI*.5);
+   glowLocal.compose(glowOffset.set(side*.241,0,0),glowRotation,glowScale);
+   glowTransform.multiplyMatrices(pivot.matrix,glowLocal);hoverGlow.setMatrixAt(i,glowTransform);
+  }
+  hoverGlow.instanceMatrix.needsUpdate=true;
+  hoverGlow.visible=blend>.02;glowMaterial.opacity=.48*ease;
  }
  // Cabin time circuits, Y-shaped flux capacitor and the two flared exhaust housings.
  for(let i=0;i<11;i++){const a=i*2*Math.PI/11,b=(i+1)*2*Math.PI/11;
@@ -235,8 +287,8 @@ export function createTimeMachine(){
   const mesh=builder.finish(hinge);
   mesh.geometry.translate(-hingeX,-hingeY,0);
  }
- const setFinish=instruments(root);
+ const setEra=instruments(root);
  function setOccupied(occupied){hinge.rotation.z=occupied?0:-1.58}
- setOccupied(false);setFinish(true);
- return {root,setFinish,setOccupied};
+ setOccupied(false);setEra('photo');setFlight(0);
+ return {root,setEra,setOccupied,setFlight};
 }

@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {createActivePlayClock} from '../dist/exploration-activity.mjs';
+
+const clock=createActivePlayClock();
+assert.equal(clock.advance(1000),0,'Loading a page does not start active time');
+assert.equal(clock.advance(2000),0,'An untouched scene stays idle');
+clock.note(2100);
+assert.equal(clock.advance(2500),.5,'Interaction starts active play');
+assert.equal(clock.advance(3500,{active:false}),0,'Menus do not earn time');
+assert.equal(clock.advance(4500),1,'Closing a menu does not backfill its duration');
+assert.equal(clock.advance(32000),0,'Long suspended frames are not credited');
+assert.equal(clock.advance(33000),0,'An idle scene stops earning credit');
+assert.equal(clock.advance(34000,{held:true}),1,'A held movement key stays active');
+clock.pause();
+assert.equal(clock.advance(90000),0,'Background time is never backfilled');
+assert.equal(clock.advance(91000),0,'Tab return waits for another interaction');
+clock.note(91500);
+assert.equal(clock.advance(92000),1);
+assert.equal(clock.advance(91900),0,'A backward clock does not create time');
+assert.equal(clock.advance(NaN),0);
+console.log('Active play passed: interaction, held input, menu pauses, idle cutoff, suspended frames and background return.');

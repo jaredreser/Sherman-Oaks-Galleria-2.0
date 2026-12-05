@@ -115,6 +115,6 @@ function sneakerArtwork([name,detail,type,upper,accent,midsole,tread,highlight,h
   if(type==='pump'){g.fillStyle=accent;g.beginPath();g.arc(30,52,4,0,Math.PI*2);g.fill()}
   g.restore();g.fillStyle='#26292b';g.font='bold 15px sans-serif';g.fillText(name,9,157,222);g.fillStyle=accent;g.fillRect(9,165,54,3);g.restore();
  }
- return {name,detail,size:[.316,(Math.max(...heights)+4.5)*shoeUnit,.128],art,model};
+ return {name,detail,year:Number(detail.match(/\d{4}/)[0]),size:[.316,(Math.max(...heights)+4.5)*shoeUnit,.128],art,model};
 }
 export const shoeStock=shoePatterns.map(sneakerArtwork);

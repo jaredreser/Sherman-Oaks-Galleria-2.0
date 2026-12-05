@@ -1,11 +1,11 @@
 import * as T from './vendor/three.module.min.js';
 import {world,SCALE,outer,inside,heightAt} from './plan.mjs';
-import {anchorBounds,robinsonsIslands,robinsonsCaseSize,inRect} from './district-plan.mjs';
+import {anchorBounds,robinsonsIslands,robinsonsCaseSize,inRect,bikeTripStart} from './district-plan.mjs';
 import {northGarageBounds,mayBounds} from './north-parking.mjs';
 import {camarillo,freewayDeck,footPassage,camarilloExit} from './freeway-plan.mjs';
 
 const rack={x:179.7,z:508.68,h:0,yaw:Math.PI/2+.10};
-const start={x:freewayDeck.west-53,z:camarillo.south-4.2,h:0,yaw:Math.atan2(59,camarillo.south-4.2-camarillo.center)};
+const start=bikeTripStart;
 const actionCopy={mount:'Ride red bike',push:'Walk the bike',remount:'Get back on',lock:'Lock at rack',sample:'Take cologne sample'};
 const distance=(a,b,c,d)=>Math.hypot(a-c,b-d)*SCALE;
 const approach=(v,target,amount)=>v+Math.sign(target-v)*Math.min(amount,Math.abs(target-v));
@@ -38,7 +38,7 @@ export function createBikeTrip(){
  function perform(id){
   if(id==='sample'){s.sampled=true;return}
   if(id==='lock'){Object.assign(s,rack,{mode:'locked',speed:0,arrived:true});return}
-  if(id==='mount'&&s.mode==='locked')Object.assign(s,{x:180,z:513,yaw:Math.PI/2});
+  if(id==='mount'&&s.mode==='locked')Object.assign(s,{x:180,z:513,h:heightAt(180,513,s.h)??s.h,yaw:Math.PI/2});
   if(id==='push'||(id==='mount'&&nearTunnel(s.x,s.z,4))){
    s.mode='pushing';
    // Straighten the handlebars at the lip of the 1.55 m-wide pedestrian passage.
@@ -68,10 +68,12 @@ export function createBikeTrip(){
   }
   return legal(x,z,s.h,brick,blocked);
  }
- function advance(dt,forward,turn,brake,brick,blocked){
+ function advance(dt,forward,turn,brake,brick,blocked,speedScale=1){
   if(!active()||(!s.speed&&!forward&&!turn))return false;
-  const walking=s.mode==='pushing',top=walking?1.65:6.6;
-  s.speed=approach(s.speed,brake?0:forward>0?top:forward<0?-top*.42:0,dt*(brake?9:forward?4.3:2.9));
+  const scale=Number.isFinite(speedScale)?Math.max(1,Math.min(3,speedScale)):1;
+  const walking=s.mode==='pushing',top=(walking?1.65:6.6)*scale;
+  const slowing=forward*s.speed<0||Math.abs(s.speed)>(forward<0?top*.42:top);
+  s.speed=approach(s.speed,brake?0:forward>0?top:forward<0?-top*.42:0,dt*(brake?9:forward?4.3*(slowing?1:scale):2.9));
   const rotation=turn*dt*(walking?1.8:1.95)*(s.speed<-.1?-1:1);
   const ticks=Math.max(1,Math.ceil(Math.abs(s.speed)*dt/.105));
   for(let i=0;i<ticks;i++){

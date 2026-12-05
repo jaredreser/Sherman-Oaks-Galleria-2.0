@@ -1,13 +1,16 @@
 import {christmasCourt,holidayObstacle,holidayTreePoint,santaPoint} from '../dist/holiday-court.mjs';
 import {movieStops,publicPhones,filmObstacle} from '../dist/movie-locations.mjs';
 import {nearProtector,protectorCenter,protectorStop,protectorWall} from '../dist/protector-display.mjs';
-import {freewayDeck,freewayRamps,rampSection,camarillo,camarilloExit,westLine} from '../dist/freeway-plan.mjs';
+import {freewayDeck,freewayRamps,rampSection,camarillo,camarilloExit,westLine,serviceStreet} from '../dist/freeway-plan.mjs';
+import {venturaPoint} from '../dist/road-grid.mjs';
+import {regionalBounds} from '../dist/regional-roads-plan.mjs';
+import {plazaNorthStairs} from '../dist/district-plan.mjs';
 import {arcadePortal,canyonCabinet,pacificAuditorium} from '../dist/plan.mjs';
 import {lowerEscalatorPoint,lowerOpening,plazaCover,plazaHalfWidth} from '../dist/lower-plaza-plan.mjs';
 import assert from 'node:assert/strict';
 import {createWheelWalk} from '../dist/wheel-walk.mjs';
 import {carContains,createDriveState,fleetHomes} from '../dist/driving.mjs';
-import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,SCALE,retailRooms,courtBenches,places,suiteName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,holes,escalatorEnds,escalatorPoint,liftCenter,arcadeCabinets} from '../dist/plan.mjs';
+import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,SCALE,retailRooms,courtBenches,places,suiteName,placeName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,holes,escalatorEnds,escalatorPoint,liftCenter,arcadeCabinetsForEra} from '../dist/plan.mjs';
 const [entry,leftLower,rightUpper,leftUpper]=flights;
 const foot=flightPoint(entry,entry.start+2),middle=stairPoint(24,0),top=stairPoint(24,0);
 const floorStarts=[foot,middle,top];
@@ -36,7 +39,7 @@ function reach(a,b,f,finish='photo',christmas=false){
  for(let k=0;k<q.length;k++){const at=q[k],x=at%cols*s,z=zMin+Math.floor(at/cols)*s;if(Math.hypot(x-b[0],z-b[1])<3)return true;
  for(const [xx,zz] of [[x+s,z],[x-s,z],[x,z+s],[x,z-s]]){
   if(xx<0||xx>=cols*s||zz<zMin||zz>=zMin+rows*s)continue;const i=id(xx,zz);if(seen[i])continue;seen[i]=1;
-  const next=heightAt(xx,zz,f*RISE);if(next!==null&&Math.abs(next-f*RISE)<.08&&!filmObstacle(xx,zz,next,finish)&&!(christmas&&holidayObstacle(xx,zz,next)))q.push(i);
+  const next=heightAt(xx,zz,f*RISE,0,finish==='brick');if(next!==null&&Math.abs(next-f*RISE)<.08&&!filmObstacle(xx,zz,next,finish)&&!(christmas&&holidayObstacle(xx,zz,next)))q.push(i);
  }}return false;
 }
 for(const point of [holidayTreePoint,santaPoint]){
@@ -61,8 +64,8 @@ for(const flight of flights){
 }
 for(const p of places){
  const arrival=p.height??p.level*RISE;
- assert.equal(heightAt(...p.p,arrival),arrival,p.id+' has no floor at its arrival height');
- if(!p.outdoor)assert(reach(p.level<0?places.find(stop=>stop.id==='lower-plaza').p:floorStarts[p.level],p.p,p.level),p.id+' unreachable');
+ assert.equal(heightAt(...p.p,arrival,0,p.finish==='brick'),arrival,p.id+' has no floor at its arrival height');
+ if(!p.outdoor)assert(reach(p.level<0?places.find(stop=>stop.id==='lower-plaza').p:floorStarts[p.level],p.p,p.level,p.finish||'photo'),p.id+' unreachable');
 }
 for(const p of [...movieStops,publicPhones]){
  const arrival=p.height??p.level*RISE;
@@ -76,11 +79,14 @@ console.log('Verified film-prop visits, payphone clearances and routes through t
 for(const [level,suite,name] of [
  [0,144,'Comic City'],[0,114,'Foot Locker'],[0,106,'KB Toys'],[0,133,"Miller's Outpost"],
  [1,279,'Metropolis Clothing'],[1,238,'Software Etc.'],[2,350,'Pacific Four Theaters'],
- [2,380,'Radio Shack'],[2,375,'Sam Goody Records'],[2,352,'The Chipyard'],[2,363,"Amir's Falafel"]
+ [2,380,'Radio Shack'],[2,375,'Sam Goody Records'],[2,352,'The Chipyard'],[2,363,'Fast and Natural']
 ]){
  assert.equal(suiteName(suite),name);
  assert.equal(blocks[level].filter(b=>b.ids.includes(suite)).length,1,name+' needs one location');
 }
+assert.equal(suiteName(363,'brick'),"Amir's Falafel");
+assert.equal(suiteName(375,'brick'),'The Chipyard');
+assert.equal(suiteName(238,'brick'),'Orofino Fine Jewelers');
 assert(blocks.flat().every(b=>b.ids.every(id=>!/^suite\s+\d+/i.test(suiteName(id)))));
 const theaterFace=shopFace(cinema,cinemaEntrance);
 const kayBlock=blocks[2].find(b=>b.ids.includes(322));
@@ -99,8 +105,25 @@ for(const u of [0,.25,.5,.75,1]){
 }
 assert.equal(heightAt(...theaterFace.point(cinemaBooth.u,cinemaBooth.offset),2*RISE),null);
 assert.equal(walkPath([theaterFace.point(.5,3.6),theaterFace.point(.5,-3)],2*RISE),2*RISE);
-assert.equal(arcadeCabinets.length,17);
-assert.equal(new Set(arcadeCabinets.map(c=>c.game.title)).size,17);
+const arcadeEras=['brick','photo'];
+for(const finish of arcadeEras){
+ const cabinets=arcadeCabinetsForEra(finish),lastYear=finish==='brick'?1989:1999;
+ assert.equal(cabinets.length,20,'Each era needs twenty upright games');
+ assert.equal(new Set(cabinets.map(c=>c.game.title)).size,20,'No duplicate game in '+finish);
+ for(const {game,p} of cabinets){
+  assert(Number.isInteger(game.year)&&game.year>=1970&&game.year<=lastYear,game.title+' is outside the '+finish+' era');
+  if(game.players>2)assert([252.2,254.8].includes(p[0]),game.title+' needs a central multiplayer position');
+ }
+ for(const id of ['arcade','arcade-floor','arcade-favorites','arcade-fighters']){
+  assert(placeName(places.find(p=>p.id===id),finish).includes(finish==='brick'?'1980s':'1990s'),'Arcade directory label must follow the era');
+ }
+}
+const earlyCabinets=arcadeCabinetsForEra('brick'),laterCabinets=arcadeCabinetsForEra('photo');
+const earlyTitles=new Set(earlyCabinets.map(c=>c.game.title));
+assert.deepEqual(laterCabinets.map(c=>c.game.title).filter(title=>earlyTitles.has(title)).sort(),['Galaga','Pac-Man']);
+const laterCarryovers=new Set(['Galaga','Pac-Man','Teenage Mutant Ninja Turtles']);
+assert(laterCabinets.every(c=>c.game.year>=1990||laterCarryovers.has(c.game.title)),'Only identified classics may predate the 1990s lineup');
+assert.deepEqual(earlyCabinets.map(({p,yaw})=>({p,yaw})),laterCabinets.map(({p,yaw})=>({p,yaw})),'Switching eras must preserve cabinet positions and aisles');
 assert(inside(245.4,220,arcade.poly));assert(reach(places.find(p=>p.id==='arcade').p,[245.4,220],2));assert.equal(heightAt(169,218,RISE),null);
 
 // Simulate a continuous walk in both directions, including curb and stair height changes.
@@ -133,12 +156,31 @@ assert.equal(walkPath([...atriumToCorner].reverse(),0),0);
 assert.equal(walkPath(promenadeLoop,0),RISE);
 assert.equal(walkPath([...promenadeLoop].reverse(),RISE),0);
 assert(reach(middle,[229,204],1),'Plaza and interior stairs must connect');
+// The rear flight and the east apron give both classic eras a complete route
+// to the garage without any segment passing through the mall or May Co.
+const northPromenadeRoute=[[321.5,432],[321.5,182],[321.5,176],[321.5,137],
+ [321.5,126],[315,112],[315,-118],[242,-118],[230,-118],[213,-118]];
+for(const finish of ['brick','photo']){
+ assert.equal(walkPath(northPromenadeRoute,RISE,0,finish==='brick'),0,finish+' promenade to parking');
+ assert.equal(walkPath([...northPromenadeRoute].reverse(),0,0,finish==='brick'),RISE,finish+' parking to promenade');
+ for(const x of [311,321.5,332]){
+  const lane=[[x,179],[x,plazaNorthStairs.bounds[1]-2]];
+  assert.equal(walkPath(lane,RISE,0,finish==='brick'),0,finish+' rear stair lane down');
+  assert.equal(walkPath([...lane].reverse(),0,0,finish==='brick'),RISE,finish+' rear stair lane up');
+ }
+}
+// The upper mouth is genuinely open; the empty ground under a high stair
+// must not let a visitor jump onto the upper treads from the side.
+assert.equal(heightAt(321.5,176,RISE),RISE);
+assert.equal(heightAt(321.5,170,0),null);
+assert.equal(heightAt(307,160,RISE),null);
+console.log('Verified both directions of the outside promenade-to-north-parking route in the 1980s and 1990s.');
 const eastCrossing=[[441,623],[551,623],[552,620],[555,506],[559,456]];
 assert.equal(walkPath(eastCrossing,0),0);
 for(const p of [[155,501],[290,425],[301,270],[409,657],[600,426]])assert.equal(heightAt(...p,0),null);
 assert.equal(heightAt(320,430,0),null);
 assert.equal(heightAt(448,566,2*RISE),null);
-assert.equal(heightAt(809,623,0),null);
+assert.equal(heightAt(regionalBounds[2]+4,623,0),null);
 let openShops=0;
 for(const [f,rows] of blocks.entries())for(const row of rows){
  if(row===arcade)continue;
@@ -163,7 +205,9 @@ for(const side of [-.42,0,.42]){
   const t=.53+i*.02;
   assert(inside(...escalatorPoint(t,side),holes[1]),'Level 2 balcony crosses the escalator');
  }
- const through=[-.10,0,1,1.30].map(t=>escalatorPoint(t,side));
+ // Begin well before the comb to include the former pillar obstruction on
+ // the Level 2 approach, especially along the right-hand walking lane.
+ const through=[-.34,0,1,1.30].map(t=>escalatorPoint(t,side));
  for(const f of [0,1]){
   assert.equal(walkPath(through,f*RISE),(f+1)*RISE);
   assert.equal(walkPath([...through].reverse(),(f+1)*RISE),f*RISE);
@@ -176,45 +220,66 @@ for(let f=0;f<3;f++){
  assert.equal(heightAt(...liftCenter,y,((f+1)%3)*RISE),null);
  assert(reach(floorStarts[f],route[0],f));
 }
-for(const cabinet of arcadeCabinets){
- assert.equal(heightAt(...cabinet.p,2*RISE),null);
- const [xx,zz]=cabinet.p;
- const controls=[xx+Math.sin(cabinet.yaw)*3,zz+Math.cos(cabinet.yaw)*3];
- assert(inside(...cabinet.p,arcade.poly));
- assert.equal(heightAt(...controls,2*RISE),2*RISE);
- assert(reach(places.find(p=>p.id==='arcade').p,controls,2),cabinet.game.title+' controls unreachable');
-}
-// Walk both edges of a three-metre-wide clear path down each side of the island.
 const aisleCenters=[245.4,261.6],arcadeY=2*RISE;
-for(const x of aisleCenters){
- for(const side of [-1,0,1]){
-  const lane=x+side*1.5/SCALE;
-  walkPath([[lane,211],[lane,231.5]],arcadeY);
- }
-}
 const aisleLoop=[[245.4,207.5],[245.4,234.2],[261.6,234.2],[261.6,207.5],[245.4,207.5]];
-walkPath(aisleLoop,arcadeY);walkPath([...aisleLoop].reverse(),arcadeY);
 const welcome=[places.find(p=>p.id==='arcade').p,arcadePortal.point(.5)];
-walkPath([...welcome,[252.2,206],aisleLoop[0]],arcadeY);
 const [simX,simZ]=canyonCabinet;
-walkPath([...welcome,[254.4,202.1],[simX-8,simZ],[simX-3.9,simZ]],arcadeY);
-console.log('Verified both escalator runs in both directions, all elevator landings, controls of all 17 cabinets, and two three-metre-wide arcade aisles with crossovers at both ends.');
+for(const finish of arcadeEras){
+ const original=finish==='brick';
+ for(const cabinet of arcadeCabinetsForEra(finish)){
+  assert.equal(heightAt(...cabinet.p,arcadeY,0,original),null);
+  const [xx,zz]=cabinet.p;
+  const controls=[xx+Math.sin(cabinet.yaw)*3,zz+Math.cos(cabinet.yaw)*3];
+  assert(inside(...cabinet.p,arcade.poly));
+  assert.equal(heightAt(...controls,arcadeY,0,original),arcadeY);
+  assert(reach(welcome[0],controls,2,finish),cabinet.game.title+' controls unreachable in '+finish);
+  const aisle=Math.cos(cabinet.yaw)<-.99?[xx,234.2]:[controls[0]<253.5?245.4:261.6,zz];
+  walkPath([aisle,controls,aisle],arcadeY,0,original);
+ }
+ // Walk both edges of each three-metre aisle, plus both crossovers and the
+ // original entrance and Thunder Blade approaches, with that era's widths.
+ for(const x of aisleCenters)for(const side of [-1,0,1]){
+  const lane=x+side*1.5/SCALE;
+  walkPath([[lane,211],[lane,231.5]],arcadeY,0,original);
+ }
+ walkPath(aisleLoop,arcadeY,0,original);walkPath([...aisleLoop].reverse(),arcadeY,0,original);
+ walkPath([...welcome,[252.2,206],aisleLoop[0]],arcadeY,0,original);
+ walkPath([...welcome,[254.4,202.1],[simX-8,simZ],[simX-3.9,simZ]],arcadeY,0,original);
+}
+// A narrower replacement must release floor space instead of leaving the
+// previous era's wider, invisible cabinet collider behind.
+let changingWidths=0;
+for(let i=0;i<earlyCabinets.length;i++){
+ const early=earlyCabinets[i],later=laterCabinets[i];
+ if(early.width===later.width)continue;
+ changingWidths++;
+ const lateral=(early.width+later.width)/4+.015,depth=.2;
+ const p=[early.p[0]+(lateral*Math.cos(early.yaw)+depth*Math.sin(early.yaw))/SCALE,
+  early.p[1]+(-lateral*Math.sin(early.yaw)+depth*Math.cos(early.yaw))/SCALE];
+ assert.equal(heightAt(...p,arcadeY,0,true),early.width>later.width?null:arcadeY,'1980s collision must match the visible cabinet width');
+ assert.equal(heightAt(...p,arcadeY,0,false),later.width>early.width?null:arcadeY,'1990s collision must match the visible cabinet width');
+}
+assert(changingWidths>0);
+console.log('Verified both escalator runs, elevator landings, twenty reachable arcade games per era, era-specific cabinet collisions, and two three-metre arcade aisles with both crossovers.');
 
 // Test the visitor's path through the glass frontage to each department and back.
 for(const room of retailRooms){
+ for(const finish of room.finish?[room.finish]:['brick','photo']){
+ const original=finish==='brick';
  const y=room.level*RISE,entry=room.front.point(.5,.55),door=room.view.p;
  assert(inside(...door,room.poly));
  const center=[0,1].map(i=>room.poly.reduce((sum,p)=>sum+p[i]/4,0));
- walkPath([entry,door,center],y);
+ walkPath([entry,door,center],y,0,original);
  for(const rack of room.racks){
-  assert.equal(heightAt(...rack.point(.5,.25),y),null,'Walked into shelving in '+room.slug);
+  assert.equal(heightAt(...rack.point(.5,.25),y,0,original),null,'Walked into shelving in '+room.slug);
   for(const u of [.30,.5,.70]){
    const stop=rack.point(u,.93);
    assert(inside(...stop,room.poly),'Shelf approach outside '+room.slug);
-   walkPath([center,stop,center],y);
+   walkPath([center,stop,center],y,0,original);
   }
  }
- walkPath([center,door,entry],y);
+ walkPath([center,door,entry],y,0,original);
+ }
 }
 // Bound the full bench rectangle by its circumcircle to guarantee minimum open floor.
 for(const [i,bench] of courtBenches.entries()){
@@ -230,7 +295,7 @@ for(const [i,bench] of courtBenches.entries()){
   assert(!blocks[0].some(b=>inside(...p,b.poly)));
  }
 }
-console.log('Checked eight shop entrances and 72 shelf approaches, plus open floor around all four court benches.');
+console.log('Checked all ten shop footprints in their active eras and every shelf approach, plus open floor around all four court benches.');
 
 // Follow the storefronts continuously from the north gallery to the escalator court.
 // Sampling multiple parallel lanes catches a railing that leaves only a hairline route.
@@ -259,7 +324,7 @@ console.log('Verified the Orange Julius walking route, wheel strides, reversals 
 
 // Both crosswalks lead to the tower's folded Ventura frontage; its recessed
 // corners are open pavement, even inside the facade's bounding rectangle.
-const towerApproach=[[406,525],[441,524],[441,623],[551,623],[573,631],[595,631],[640,625],[658,616],[708,614]];
+const towerApproach=[[406,525],[441,524],[441,623],[551,623],[573,631],[595,631],[640,625],[658,616],[708,614]].map(venturaPoint);
 assert.equal(walkPath(towerApproach,0),0);
 assert.equal(walkPath([...towerApproach].reverse(),0),0);
 for(const p of [[665,643],[705,702],[690,752]])assert.equal(heightAt(...p,0),null,'Walked into tower or garage');
@@ -316,7 +381,7 @@ for(const x of [screenRoom.left+.57,screenRoom.right-.57]){
 }
 console.log('Verified both directions through the Pacific Four foyer, both side aisles, all seats and the projection-screen approach.');
 
-const westDrive=[...westLine([-65,523],[-65,-169]),[freewayDeck.east+4,-169]];
+const westDrive=[...westLine([-65,serviceStreet.south-6],[-65,-169]),[freewayDeck.east+4,-169]];
 const garageEntry=[[-65,-117],[116,-117],[116,65]];
 const undergroundDrive=[[31,420],[51,416],[61,400],[61,303],[61,280],[101,280],[151,280],[151,268]];
 for(const openTunnel of [true,false]){

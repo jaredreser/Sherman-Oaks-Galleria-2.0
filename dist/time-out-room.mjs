@@ -38,11 +38,11 @@ function horizonMural(g,w,h){
  }
 }
 
-function scoreBoard(g,w,h){
+function scoreBoard(g,w,h,photo=false){
  g.fillStyle='#24212c';g.fillRect(0,0,w,h);g.strokeStyle='#d2a260';g.lineWidth=4;g.strokeRect(10,10,w-20,h-20);
- g.fillStyle='#f4c876';g.font='bold 39px monospace';g.textAlign='center';g.fillText('HIGH SCORES',w*.5,57);
+ g.fillStyle='#f4c876';g.font='bold 32px monospace';g.textAlign='center';g.fillText((photo?'1990s':'1980s')+' HIGH SCORES',w*.5,57);
  g.fillStyle='#a76e57';g.fillRect(32,72,w-64,2);
- const entries=[['PAC-MAN','ACE','082640'],['GALAGA','KID','126700'],['DEFENDER','JAX','061250']];
+ const entries=photo?[['NBA JAM','ACE','001320'],['METAL SLUG','KID','126700'],['MK II','JAX','012500']]:[['PAC-MAN','ACE','082640'],['JOUST','KID','126700'],['DEFENDER','JAX','061250']];
  for(const [i,[game,initials,score]] of entries.entries()){
   const y=116+i*49;g.textAlign='left';g.fillStyle='#eee1bb';g.font='bold 26px monospace';g.fillText(game,34,y);
   g.fillStyle='#8fc7b0';g.fillText(initials,w*.53,y);g.textAlign='right';g.fillStyle='#f4bd68';g.fillText(score,w-34,y);
@@ -88,6 +88,7 @@ export function buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,
 
  picture([269.70,196.7],[269.70,239.6],3.16,2.02,roomGraphic(1536,260,horizonMural));
  const scores=roomGraphic(560,242,scoreBoard);
+ scores.name='Time-Out high scores';
  panel([254.8,239.67],[244.2,239.67],floor+3.09,1.42,.13,wood);
  picture([254.65,239.41],[244.35,239.41],3.09,1.34,scores);
  // A shallow attendant window occupies the wall beside the queue, outside the game aisles.
@@ -138,4 +139,10 @@ export function buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,
   cylinder([x,z],floor+4.25,.035,.28,black);box([x,z],floor+3.92,.38,.49,.34,black);box([x,z+.56],floor+3.92,.30,.40,.016,trim);
   for(let i=0;i<6;i++)box([x,z+.60],floor+3.77+i*.058,.29,.028,.016,black);
  }
+ let scoreEra=false;
+ return {setFinish(photo){
+  if(photo===scoreEra)return;
+  const canvas=scores.map.image;
+  scoreBoard(canvas.getContext('2d'),canvas.width,canvas.height,photo);scores.map.needsUpdate=true;scoreEra=photo;
+ }};
 }

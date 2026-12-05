@@ -8,7 +8,7 @@ const scenes=[
  {id:'damones-tickets',name:'Damone’s concert tickets',film:fast,where:'Pacific Four',level:2,anchor:[119.6525,228.5846],yaw:2.872425,eye:[.16,1.86],look:[0,.63],lookY:1.32,fov:39},
  {id:'perrys-shift',name:'Stacy and Linda’s shift',film:fast,where:'Perry’s Pizza',level:2,anchor:[203.1613,180.015],yaw:-Math.PI/2,eye:[.06,1.94],look:[0,.14],lookY:1.87,fov:53},
  {id:'spicolis-vans',name:'Spicoli’s checkerboard Vans',film:fast,where:'Foot Locker',level:0,anchor:[183.5334,313.1281],yaw:-2.801320,eye:[.17,1.65],look:[0,.53],lookY:1.36,fov:36},
- {id:'valley-shopping',name:'Julie’s shopping counter',film:valley,where:'Metropolis Clothing',level:1,anchor:[148.9395,143.9169],yaw:-2.316216,eye:[-.12,2.08],look:[0,.49],lookY:1.53,fov:52},
+ {id:'valley-shopping',name:'Julie’s shopping counter',film:valley,where:'Laury’s',finish:'brick',level:1,anchor:[148.9395,143.9169],yaw:-2.316216,eye:[-.12,2.08],look:[0,.49],lookY:1.53,fov:52},
  {id:'plimsouls-single',name:'The Plimsouls at Sam Goody',film:valley,where:'Sam Goody Records',level:2,anchor:[135.2903,105.5052],yaw:Math.PI/2,eye:[-.18,1.61],look:[0,.22],lookY:2.08,fov:47},
  {id:'julies-prom-dress',name:'Julie’s prom dress',film:valley,where:'Windsor Fashion',level:0,anchor:[142.9127,247.7092],yaw:2.269456,eye:[.16,2.70],look:[.12,0],lookY:1.54,fov:47}
 ];
@@ -17,13 +17,13 @@ function point({anchor,yaw},x,z){
  return [anchor[0]+(c*x+s*z)/gridMetres,anchor[1]+(-s*x+c*z)/gridMetres];
 }
 export const shoppingStops=scenes.map(scene=>{
- const {id,name,film,where,level,eye,look,lookY,fov}=scene;
- return {id,name,film,where,level,p:point(scene,...eye),target:point(scene,...look),
+ const {id,name,film,where,finish,level,eye,look,lookY,fov}=scene;
+ return {id,name,film,where,finish,level,p:point(scene,...eye),target:point(scene,...look),
   pitch:Math.atan2(lookY-1.64,Math.hypot(eye[0]-look[0],eye[1]-look[1])),fov};
 });
 // These two shallow fixtures extend a few inches beyond the existing racks.
 export const shoppingSolids=[
- {p:point(scenes[3],0,.40),y:mallFloorRise,w:1.28,d:.55,yaw:scenes[3].yaw},
+ {p:point(scenes[3],0,.40),y:mallFloorRise,w:1.28,d:.55,yaw:scenes[3].yaw,finish:'brick'},
  {p:point(scenes[2],0,.51),y:0,w:.81,d:.33,yaw:scenes[2].yaw}
 ];
 
@@ -90,11 +90,11 @@ function paintCell(key,g){
  }else if(key==='pinkSlip'){
   fill(g,'#e3a3ad',0,0,W,H);type(g,'CHARGE SLIP',12,32,'bold 25px monospace','#633e51');
   for(const y of [49,87,128])fill(g,'#ac7686',9,y,235,2);
-  type(g,'METROPOLIS',13,78,'19px monospace','#684557');
+  type(g,'LAURY’S',13,78,'19px monospace','#684557');
   type(g,'Customer copy',16,119,'italic 19px serif','#694955');
  }else if(key==='priceTag'){
   fill(g,'#f4dec3',0,0,W,H);fill(g,'#963b60',0,0,W,26);
-  type(g,'METROPOLIS',128,59,'bold 22px sans-serif',ink,'center');
+  type(g,'LAURY’S',128,59,'bold 22px sans-serif',ink,'center');
   type(g,'$24.95',126,127,'42px monospace',ink,'center');
  }else if(key==='flyer'){
   fill(g,'#e9dcb7',0,0,W,H);fill(g,'#282928',6,7,244,145);
@@ -340,5 +340,5 @@ export function buildFilmShopping(kit){
  m.brass=kit.mat('Movie shop brushed brass',0xb39a76,{roughness:.46,metalness:.38});
  m.gold=kit.mat('Movie shop polished gold',0xe0ba62,{roughness:.37,metalness:.37});
  const build=[tickets,pizza,footLocker,jewelry,records,gown];
- for(const [i,s] of scenes.entries())build[i](kit.prop(s.anchor,s.level*mallFloorRise,s.yaw),a,m);
+ for(const [i,s] of scenes.entries())kit.mode(s.finish||'shared',()=>build[i](kit.prop(s.anchor,s.level*mallFloorRise,s.yaw),a,m));
 }

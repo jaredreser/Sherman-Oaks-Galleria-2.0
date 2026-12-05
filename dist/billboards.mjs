@@ -2,27 +2,29 @@
 // the project author. Grid positions are deliberately schematic.
 // The frame, cross-bracing and hardware are shared across every sign.
 import * as T from './vendor/three.module.min.js';
+import {venturaPoint,venturaYaw} from './road-grid.mjs';
 
 const GRID_METRES=.31;
 const FACE_WIDTH=13.3,FRAME_WIDTH=14.0,FRAME_HEIGHT=6.8;
 const FACE_Y=9.15;
 export const billboardSites=Object.freeze([
   {id:'karate',name:'All Valley Karate Championship',image:'karate',pixels:[1536,704],
-   p:[381,510],yaw:0,onlyRenovated:false},
+   p:venturaPoint([381,510]),yaw:venturaYaw,onlyRenovated:false},
   {id:'angelyne',name:'Angelyne',image:'angelyne',pixels:[1536,668],
-   p:[-220,516],yaw:0,onlyRenovated:false},
+   p:venturaPoint([-220,516]),yaw:venturaYaw,onlyRenovated:false},
   {id:'power-106',name:'Power 106 FM',image:'power-106',pixels:[1536,704],
    p:[550,92],yaw:-Math.PI/2,onlyRenovated:false},
   {id:'universal',name:'Universal Studios Hollywood',image:'universal',pixels:[1536,705],
    p:[455,-205],yaw:Math.PI/2,onlyRenovated:false},
   {id:'cadillac',name:'Casa de Cadillac',image:'cadillac',pixels:[1536,640],
-   p:[735,516],yaw:0,onlyRenovated:false},
+   p:venturaPoint([735,516]),yaw:venturaYaw,onlyRenovated:false},
   {id:'secession',name:'Valley secession campaign, 2002',image:'secession',pixels:[1536,640],
    p:[550,745],yaw:-Math.PI/2,onlyRenovated:true}
 ].map(s=>Object.freeze(s)));
 
-export function billboardObstacle(x,z){
+export function billboardObstacle(x,z,renovated){
   for(const site of billboardSites){
+    if(site.onlyRenovated&&!renovated)continue;
     const dx=(x-site.p[0])*GRID_METRES,dz=(z-site.p[1])*GRID_METRES;
     const c=Math.cos(site.yaw),s=Math.sin(site.yaw);
     const u=c*dx-s*dz,v=s*dx+c*dz;

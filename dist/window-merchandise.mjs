@@ -20,12 +20,32 @@ const assortments={
  music:[['piano'],[146,242]], records:[['record','album'],[125]], books:[['books','cards'],[121]],
  timepieces:[['clock','urn'],[356]], video:[['television','tapes'],[313]], optical:[['glasses','case'],[368]],
  toys:[['train','teddy'],[383]], pets:[['aquarium','cage'],[364]], tobacconist:[['jar','pipe'],[309]],
- confection:[['bonbons','jar'],[141,271,352]], drinks:[['sundae','cup'],[353]],
+ confection:[['bonbons','jar'],[141,271]], cookies:[['cookie','cup'],[352]], drinks:[['sundae','cup'],[353]],
  hotdogs:[['hotdog','cup'],[335,369]], deli:[['sandwich','cup'],[341,367]], pretzels:[['pretzel','cup'],[331]],
  bowls:[['bowl','pot'],[287,333,359,361,363,365,371]], grill:[['platter','goblet'],[245,357]],
 };
 const bySuite=new Map();
 for(const [pieces,ids] of Object.values(assortments))for(const id of ids)bySuite.set(id,pieces);
+
+// Generic silhouettes complement the detailed browsable merchandise. Tenant
+// changes also change these objects, so a jeweler never inherits software and
+// a later clothing store never inherits Baldwin's piano display.
+const eraAssortments={
+ brick:{
+  106:['train','teddy'],144:[],238:['bust','watch','earrings'],
+  279:['dress','handbag','blouse'],352:[],375:['cookie','cup'],
+  125:['record','album','cassette'],380:['television','cassette','gamebox']
+ },
+ photo:{
+  106:['train','teddy'],144:['books','cards'],125:[],
+  238:['gamebox','cd'],279:['shirt','jeans'],375:['cd','cassette','album'],
+  259:['print','books','teddy'],154:['blouse','dress','perfume'],
+  142:['shoe','pump','handbag'],113:['print','urn','vase'],242:['suit','shirt','case'],
+  233:['bust','watch','earrings'],141:['bust','watch','earrings'],
+  371:['waffle','cup'],363:['bowl','sandwich','cup'],352:['cookie','cup'],
+  313:['videodeck','tapes'],380:['videodeck','cd','gamebox']
+ }
+};
 
 export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,goods}){
  const solids={
@@ -50,23 +70,33 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
  // Keep one copy of each solid on the GPU. Transform and dye are the only
  // per-piece data, including tiny details such as piano keys and necklace chains.
  const instances=new Map();
- function add(geometry,mat,position,rotation,size){
-  if(!instances.has(geometry))instances.set(geometry,[]);
-  instances.get(geometry).push({matrix:new T.Matrix4().compose(position,rotation,size),color:mat.color});
+ function add(geometry,mat,position,rotation,size,finish='shared'){
+  const era=finish==='brick'||finish==='photo'?finish:'shared';
+  if(!instances.has(era))instances.set(era,new Map());
+  const batch=instances.get(era);
+  if(!batch.has(geometry))batch.set(geometry,[]);
+  batch.get(geometry).push({matrix:new T.Matrix4().compose(position,rotation,size),color:mat.color});
  }
- function finish(){
+ function finish(destinations={}){
+  if(!instances.size)return;
   const finishMaterial=new T.MeshStandardMaterial({roughness:.68,metalness:.12});
-  for(const [geometry,parts] of instances){
-   const mesh=new T.InstancedMesh(geometry,finishMaterial,parts.length);
-   for(const [i,part] of parts.entries()){mesh.setMatrixAt(i,part.matrix);mesh.setColorAt(i,part.color);}
-   mesh.name='Window merchandise';mesh.castShadow=true;mesh.receiveShadow=true;
-   mesh.computeBoundingSphere();scene.add(mesh);
+  for(const [era,batch] of instances){
+   const target=era==='shared'?scene:destinations[era]||scene;
+   for(const [geometry,parts] of batch){
+    const mesh=new T.InstancedMesh(geometry,finishMaterial,parts.length);
+    for(const [i,part] of parts.entries()){mesh.setMatrixAt(i,part.matrix);mesh.setColorAt(i,part.color);}
+    mesh.name='Window merchandise';mesh.userData.retailFinish=era;
+    mesh.castShadow=true;mesh.receiveShadow=true;
+    mesh.computeBoundingSphere();target.add(mesh);
+   }
   }
   instances.clear();
  }
- function dress(id,point,length,bay,spans,yaw,base,section,variation){
+ function dress(id,point,length,bay,spans,yaw,base,section,variation,finish='shared'){
+  id=Number(id);
   if(id===399||id===350)return;
-  const pieces=bySuite.get(id)||['vase','lamp','print'];
+  const pieces=eraAssortments[finish]?.[id]||bySuite.get(id)||['vase','lamp','print'];
+  if(!pieces.length)return;
   const phase=bay+section;
   const pick=(a,i=0)=>a[((phase+i)%a.length+a.length)%a.length];
   const hero=pick(pieces),bayWidth=length/spans;
@@ -78,7 +108,7 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
    const build=(form,x,y,z,w,h,d,mat,tilt=0)=>{
     rot.setFromAxisAngle(up,yaw);
     if(tilt)rot.multiply(roll.setFromAxisAngle(front,tilt));
-    add(solids[form],mat,at(where(x,z),base+.82+elevation+y*fit),rot,scale.set(w*fit,h*fit,d*fit));
+    add(solids[form],mat,at(where(x,z),base+.82+elevation+y*fit),rot,scale.set(w*fit,h*fit,d*fit),finish);
    };
    const b=(x,y,z,w,h,d,m,tilt=0)=>build('block',x,y,z,w,h,d,m,tilt);
    const o=(x,y,z,w,h,d,m)=>build('oval',x,y,z,w,h,d,m);
@@ -147,15 +177,19 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
     b(0,.024,0,.57,.048,.21,wood);cyl(0,.117,0,.017,.144,brass);
     for(const x of [-.104,.104])hoop(x,.223,0,.09,.057,brass);
     line(-.025,.231,.025,.231,.005,.014,brass);break;
-   case 'books':case 'cards':case 'album':case 'tapes':{
+   case 'books':case 'cards':case 'album':case 'tapes':case 'cd':case 'gamebox':{
     const colors=[ink,accent,goods[2],goods[3],goods[6]],book=kind==='books';
-    const w=book?.16:kind==='album'?.31:.19,h=book?.35:kind==='album'?.31:.27;
+    const w=book?.16:kind==='album'?.31:kind==='cd'?.25:.19,h=book?.35:kind==='album'?.31:kind==='cd'?.25:kind==='gamebox'?.33:.27;
     for(const j of [-1,0,1]){
      const x=j*.126,y=h/2+.015*(1-Math.abs(j)),z=.079*(1-Math.abs(j));
      b(x,y,z,w,h,.042,colors[j+1]);b(x,y+h*.24,z+.023,w*.71,.020,.007,cream);
      b(x,y-h*.060,z+.024,w*.43,.07,.007,colors[j+3]);
     }break;
    }
+   case 'cassette':
+    b(0,.107,0,.36,.21,.047,black);b(0,.118,.027,.31,.12,.012,cream);
+    for(const x of [-.088,.088]){o(x,.119,.039,.033,.033,.009,wood);o(x,.119,.048,.014,.014,.007,black);}
+    b(0,.036,.027,.21,.032,.014,trim);b(0,.182,.038,.26,.018,.008,ink);break;
    case 'record':
     b(-.08,.176,0,.35,.35,.043,ink);o(.082,.213,-.029,.175,.175,.012,black);
     o(.082,.213,-.015,.059,.059,.012,accent);o(.082,.213,0,.011,.011,.009,cream);
@@ -165,6 +199,11 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
     for(const y of [.26,.32])o(.234,y,.151,.024,.024,.015,brass);
     line(-.03,.452,-.20,.65,-.09,.013,trim);line(-.03,.452,.15,.64,-.09,.013,trim);break;
    }
+   case 'videodeck':
+    b(0,.11,0,.61,.20,.31,black);b(-.075,.13,.165,.32,.058,.014,trim);
+    b(.213,.138,.166,.078,.049,.016,goods[1]);
+    for(const x of [-.21,-.14,-.07,.04,.105])b(x,.064,.165,.036,.020,.014,cream);
+    b(0,.225,0,.31,.025,.16,black);b(0,.241,.012,.19,.008,.08,cream);break;
    case 'perfume':case 'bottles':case 'jar':
     if(kind==='jar'){cyl(0,.17,0,.136,.33,ink);cyl(0,.342,0,.143,.037,brass);b(0,.173,.119,.166,.104,.026,cream);}
     else{b(-.13,.037,0,.23,.074,.22,wood);bottle(-.13,.074,.082,.39,ink,brass);bottle(.12,0,.075,.26,accent,black);}
@@ -203,6 +242,17 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
      o(0,.187,0,.184,.052,.104,goods[2]);}
     break;
    }
+   case 'cookie':
+    o(0,.034,0,.25,.032,.17,cream);
+    for(const [x,z] of [[-.096,-.045],[.085,-.025],[.012,.073]]){
+     cyl(x,.082,z,.086,.041,goods[0]);
+     for(const [dx,dz] of [[-.025,-.025],[.030,-.015],[.002,.030]])o(x+dx,.108,z+dz,.013,.009,.013,wood);
+    }break;
+   case 'waffle':
+    o(0,.032,0,.25,.030,.19,cream);b(0,.077,0,.34,.065,.25,goods[0]);
+    for(const x of [-.115,-.038,.038,.115])b(x,.112,0,.012,.008,.23,wood);
+    for(const z of [-.08,0,.08])b(0,.112,z,.32,.008,.012,wood);
+    b(.033,.126,-.020,.063,.026,.049,cream);break;
    case 'pretzel':
     for(const x of [-.078,.078])hoop(x,.226,0,.086,.111,goods[0]);
     line(-.122,.225,.11,.036,.013,.035,goods[0]);line(.122,.225,-.11,.036,.020,.035,goods[0]);break;
@@ -236,14 +286,14 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
   // is outside this clipped window segment, even at sharply angled junctions.
   if(pieces.includes('books')||pieces.includes('record')||pieces.includes('glasses')||
      pieces.includes('bust')||pieces.includes('pump')||pieces.includes('bottles')||
-     pieces.includes('bonbons')||pieces.includes('sneaker')||pieces.includes('pretzel')){
+     pieces.includes('bonbons')||pieces.includes('sneaker')||pieces.includes('pretzel')||pieces.includes('cd')||pieces.includes('cookie')){
    const upper=pieces.includes('glasses')?'glasses':pick(pieces,1),height=.73+variation[2]*.15;
    const upperWidth=Math.min(1.15,bayWidth*.70),bracketOffset=upperWidth*.32/length;
    rot.setFromAxisAngle(up,yaw);
    for(const u of [middle-bracketOffset,middle+bracketOffset]){
-    add(solids.block,trim,at(point(u,-.675),base+.75+height),rot,scale.set(.025,.12,.14));
+    add(solids.block,trim,at(point(u,-.675),base+.75+height),rot,scale.set(.025,.12,.14),finish);
    }
-   add(solids.block,cream,at(point(middle,-.589),base+.799+height),rot,scale.set(upperWidth,.042,.29));
+   add(solids.block,cream,at(point(middle,-.589),base+.799+height),rot,scale.set(upperWidth,.042,.29),finish);
    place(upper,middle,Math.min(size,upperWidth/.68),height,-.575);
   }
  }

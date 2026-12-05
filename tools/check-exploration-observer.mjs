@@ -1,0 +1,237 @@
+import assert from 'node:assert/strict';
+import {createExplorationProgress} from '../dist/exploration-progress.mjs';
+import {explorationCatalog,vehicleProgressId,createExplorationObserver} from '../dist/exploration-catalog.mjs';
+import {SCALE,RISE,places,heightAt} from '../dist/plan.mjs';
+import {movieStops,filmObstacle} from '../dist/movie-locations.mjs';
+import {fleetHomes,createDriveState} from '../dist/driving.mjs';
+import {modernPlaces} from '../dist/modern-galleria-plan.mjs';
+import {roofServiceLanding} from '../dist/roof-walk.mjs';
+import {northGarageBounds,northRoofLaunch} from '../dist/north-parking.mjs';
+import {trailArrival} from '../dist/ventura-trail.mjs';
+import {freewayDeck,footPassage,westPoint} from '../dist/freeway-plan.mjs';
+import {animationStudioDiscoveries} from '../dist/animation-studio-plan.mjs';
+import {castleParkStop,castleParkStops} from '../dist/castle-park-plan.mjs';
+import {castleArcadeStop,insideCastleArcade} from '../dist/castle-arcade-plan.mjs';
+
+const fresh=()=>{
+ const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
+ return {progress,observer:createExplorationObserver(progress)};
+};
+const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],height:place.height??(place.level||0)*RISE,
+ yaw:place.target?Math.atan2(place.target[0]-place.p[0],place.p[1]-place.target[1]):0,...extra});
+const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
+const props=movieStops.filter(p=>p.id!=='time-machine');
+assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
+ {areas:32,props:16,cars:43,specials:10,eggs:15,eras:4,portals:1});
+for(const [group,items] of Object.entries(explorationCatalog)){
+ assert.equal(new Set(items.map(item=>item.id)).size,items.length,`${group} IDs must be unique`);
+ assert.ok(items.every(item=>typeof item.id==='string'&&item.label),`${group} needs readable labels`);
+}
+assert.equal(vehicleProgressId(fleetHomes[33],33),'delorean');
+assert.equal(vehicleProgressId(fleetHomes[34],34),'ecto-1');
+assert.equal(vehicleProgressId(fleetHomes[0],0),'car-0');
+assert.ok(!explorationCatalog.props.some(p=>p.id==='time-machine'),'Vehicles do not count as prop objectives');
+
+// Every registered prop viewpoint is reachable and awards only on its floor,
+// in an era where the scene renders that prop, while looking toward it.
+for(const prop of props){
+ const validEras=prop.finish?[prop.finish]:['brick','photo'];
+ for(const era of validEras){
+  const {progress,observer}=fresh(),state=stateAt(prop,era);
+  assert.equal(heightAt(state.gx,state.gz,state.height,state.height,era==='brick'),state.height,`${prop.id} production floor`);
+  assert.equal(filmObstacle(state.gx,state.gz,state.height,era),false,`${prop.id} clear viewpoint`);
+  observer.sample({...state,yaw:state.yaw+Math.PI});
+  assert.equal(progress.has('props',prop.id),false,`${prop.id} not found while facing away`);
+  observer.sample({...state,height:state.height+RISE});
+  assert.equal(progress.has('props',prop.id),false,`${prop.id} not found from another floor`);
+  observer.sample({...state,era:'modern'});
+  observer.sample({...state,era:'wilderness'});
+  assert.equal(progress.has('props',prop.id),false,`${prop.id} not present in rebuilt or wilderness scenes`);
+  assert.equal(observer.sample(state),true,`${prop.id} discovery changes the journal`);
+  assert.equal(progress.has('props',prop.id),true,`${prop.id} registered view discovers prop`);
+  assert.equal(observer.sample(state),false,`${prop.id} repeated view is deduplicated`);
+ }
+ if(prop.finish){
+  const {progress,observer}=fresh();
+  observer.sample(stateAt(prop,prop.finish==='brick'?'photo':'brick'));
+  assert.equal(progress.has('props',prop.id),false,`${prop.id} is era-specific`);
+ }
+}
+{
+ const {progress,observer}=fresh(),prop=props.find(p=>p.id==='perrys-shift');
+ const state=stateAt(prop,'photo',{gx:prop.p[0]+4.5,gz:prop.p[1]+2.5});
+ state.yaw=Math.atan2(prop.target[0]-state.gx,state.gz-prop.target[1]);
+ assert.ok(Math.hypot(state.gx-prop.p[0],state.gz-prop.p[1])*SCALE<1.8,'Nearby point is inside discovery radius');
+ assert.equal(heightAt(state.gx,state.gz,state.height),state.height,'Other side of divider has a valid floor');
+ observer.sample(state);
+ assert.equal(progress.has('props',prop.id),false,'A separating solid blocks discovery even at close range');
+}
+
+const areaStops=[
+ ['classic-atrium','atrium','photo'],['classic-gallery','gallery','photo'],
+ ['food-court','food','photo'],['time-out','arcade-floor','photo'],['pacific-four','theatre','photo'],
+ ['robinsons','robinsons-counters','photo'],['raised-promenade','promenade','photo'],
+ ['animation-studio','animation-studio','photo'],['tower-records-interior','modern-tower-records-interior','modern'],
+ ['fountain-plaza','modern-corner','modern'],['glass-promenade','modern-promenade','modern'],
+ ['retail-court','modern-rotunda','modern'],['cinema-gallery','modern-upper-gallery','modern'],
+ ['garden-court','modern-garden-court','modern'],
+ ['ventura-sepulveda','intersection','photo'],['galleria-lane','west-parking-drive','photo'],
+ ['camarillo-underpass','camarillo-tunnel','brick'],['underground-parking','lower-parking','photo'],
+ ['courtyard-marriott','courtyard-marriott','photo'],['tower-lobby','tower-lobby','photo'],
+ ['tower-roof','tower-overlook','photo'],['freeway-interchange','interchange-overlook','photo'],
+ ['los-angeles-river','los-angeles-river','photo'],
+ ['castle-park-entrance','castle-park','photo'],['castle-park-golf','castle-golf','photo'],
+ ['castle-park-arcade','castle-arcade','photo'],['fire-station-88','fire-station-88','photo']
+];
+const {progress:areaProgress,observer:areaObserver}=fresh();
+for(const [id,placeId,era] of areaStops){
+ areaObserver.sample(stateAt(byId.get(placeId),era));
+ assert.equal(areaProgress.has('areas',id),true,`${id} reachable at a production route anchor`);
+}
+const garageCenter=[(northGarageBounds[0]+northGarageBounds[2])/2,-114];
+for(const [id,place,era] of [
+ ['mall-roof',roofServiceLanding,'photo'],
+ ['north-garage',{p:garageCenter,height:0},'photo'],
+ ['north-garage-roof',{p:garageCenter,height:northRoofLaunch.roof},'photo'],
+ ['ventura-trail',trailArrival,'wilderness'],['oak-grove',{p:[120,490],height:0},'wilderness']
+]){
+ areaObserver.sample(stateAt(place,era));
+ assert.equal(areaProgress.has('areas',id),true,`${id} has reachable physical support`);
+}
+assert.equal(areaProgress.snapshot().counts.areas.found,32,'All area targets are attainable');
+assert.equal(areaProgress.snapshot().counts.eras.found,0,'Era visits are recorded explicitly by the controller');
+assert.equal(areaProgress.snapshot().counts.portals.found,0,'Portal credit requires an actual crossing');
+// Castle Park contributes three places, shared across all built eras. Its two
+// existing playable games retain their original single Easter-egg identities.
+const castleAreas=[
+ ['castle-park-entrance',castleParkStop],
+ ['castle-park-golf',castleParkStops.find(stop=>stop.id==='castle-golf')],
+ ['castle-park-arcade',castleArcadeStop]
+];
+for(const era of ['brick','photo','modern']){
+ const {progress,observer}=fresh();
+ for(const [id,stop] of castleAreas){
+  const state=stateAt(stop,era);
+  assert.equal(heightAt(state.gx,state.gz,state.height,state.height,era==='brick',era==='modern'),state.height,id+' has actual ground support in '+era);
+  assert.equal(observer.sample(state),true,id+' arrival updates progress in '+era);
+  assert(progress.has('areas',id),id+' is awarded in '+era);
+  const before=progress.snapshot();
+  assert.equal(observer.sample(state),false,id+' repeat is idempotent');
+  assert.deepEqual(progress.snapshot().discovered,before.discovered,id+' repeat changes no discovery');
+ }
+ assert.equal(progress.snapshot().counts.areas.found,3,'The three Castle Park visits are separate places');
+ assert.equal(progress.snapshot().counts.eggs.found,0,'Visiting Castle Park does not duplicate playable-game Easter eggs');
+ const outside=fresh();
+ for(const p of [[327,-690],[327,-700]]){
+  assert.equal(insideCastleArcade(...p,0),false,'Exterior point is outside the castle');
+  assert(Math.hypot(p[0]-castleArcadeStop.p[0],p[1]-castleArcadeStop.p[1])*SCALE<8,'Exterior probe is inside the arcade discovery radius');
+  assert.equal(heightAt(...p,0,0,era==='brick',era==='modern'),0,'Exterior approach is a supported place');
+  outside.observer.sample(stateAt({p,height:0},era));
+  assert.equal(outside.progress.has('areas','castle-park-arcade'),false,'Looking through a doorway or standing outside a wall cannot award interior credit');
+ }
+}
+{
+ const {progress,observer}=fresh();
+ for(const [id,stop] of castleAreas){
+  observer.sample(stateAt(stop,'wilderness'));
+  observer.sample(stateAt(stop,'photo',{height:RISE}));
+  assert.equal(progress.has('areas',id),false,id+' is absent in the 1880s and cannot be collected from above');
+ }
+ assert.equal(progress.snapshot().counts.areas.found,0,'No Castle Park areas exist in wilderness');
+}
+{
+ const {progress,observer}=fresh();
+ observer.sample(stateAt(roofServiceLanding,'photo',{height:2*RISE}));
+ assert.equal(progress.has('areas','mall-roof'),false,'Roof cannot be found through its slab');
+ observer.sample(stateAt(byId.get('modern-upper-gallery'),'modern',{height:1.2}));
+ assert.equal(progress.has('areas','cinema-gallery'),false,'Upper rotunda cannot be found from lower floor');
+ observer.sample(stateAt(byId.get('tower-overlook'),'photo',{height:0}));
+ assert.equal(progress.has('areas','tower-roof'),false,'Tower roof cannot be found from street level');
+ observer.sample(stateAt(byId.get('gallery'),'modern'));
+ assert.equal(progress.has('areas','classic-gallery'),false,'Classic upper floor does not exist in modern scene');
+ observer.sample(stateAt(byId.get('atrium'),'wilderness'));
+ assert.equal(progress.has('areas','classic-atrium'),false,'Wilderness has no mall objective');
+}
+
+// Test every specialty vehicle at its current position, then physically move
+// Ecto-1 and prove its old parking space no longer awards a discovery.
+const cars=fleetHomes.map(createDriveState);
+for(const {id} of explorationCatalog.specials){
+ const index=fleetHomes.findIndex((home,i)=>vehicleProgressId(home,i)===id),car=cars[index];
+ const {progress,observer}=fresh();
+ const state={era:'photo',gx:car.x,gz:car.z,height:car.y,yaw:0,cars};
+ observer.sample({...state,height:car.y+2.91});
+ assert.equal(progress.has('specialFound',id),false,`${id} not found through a parking slab`);
+ observer.sample({...state,era:'wilderness'});
+ assert.equal(progress.has('specialFound',id),false,`${id} is hidden in the wilderness era`);
+ observer.sample(state);
+ assert.equal(progress.has('specialFound',id),true,`${id} actual car position is discoverable`);
+ assert.equal(progress.has('cars',id),false,`${id} seeing a car does not count as driving`);
+}
+{
+ const {progress,observer}=fresh(),moved=cars.map(car=>({...car})),home=fleetHomes[34];
+ Object.assign(moved[34],{x:568,z:631,y:0});
+ observer.sample({era:'photo',gx:home.p[0],gz:home.p[1],height:0,yaw:0,cars:moved});
+ assert.equal(progress.has('specialFound','ecto-1'),false,'Old car coordinates do not award a moved car');
+ observer.sample({era:'photo',gx:568,gz:631,height:0,yaw:0,cars:moved});
+ assert.equal(progress.has('specialFound','ecto-1'),true,'Discovery follows actual moved car');
+}
+{
+ const {progress,observer}=fresh();
+ assert.equal(observer.recordDriving(0,1.25),false);
+ assert.equal(observer.recordDriving(1,.8),false,'Distance belongs to each individual vehicle');
+ assert.equal(observer.recordDriving(0,.74),false);
+ assert.equal(progress.has('cars','car-0'),false,'Less than two metres is insufficient');
+ assert.equal(observer.recordDriving(0,.01),true);
+ assert.equal(progress.has('cars','car-0'),true);
+ assert.equal(observer.recordDriving(0,10),false,'Further travel cannot increase a vehicle count');
+ assert.equal(observer.recordDriving(34,2),true);
+ assert.equal(progress.has('cars','ecto-1'),true);
+ assert.equal(progress.has('specialDriven','ecto-1'),true);
+ assert.equal(progress.has('specialFound','ecto-1'),true,'Driving implies the specialty vehicle was found');
+ for(const args of [[-1,2],[fleetHomes.length,2],[.5,2],[0,-5],[0,NaN],[0,Infinity]])assert.equal(observer.recordDriving(...args),false);
+ for(let i=0;i<fleetHomes.length;i++)observer.recordDriving(i,2);
+ assert.equal(progress.snapshot().counts.cars.found,43);
+ assert.equal(progress.snapshot().counts.specialDriven.found,10);
+}
+{
+ const {progress,observer}=fresh(),center=(freewayDeck.west+freewayDeck.east)/2;
+ const p=westPoint([center,(footPassage.north+footPassage.south)/2]);
+ const target=westPoint([center+1,footPassage.north+.2]),state=stateAt({p,target,height:.025},'brick');
+ observer.sample({...state,era:'photo'});
+ observer.sample({...state,height:freewayDeck.height});
+ assert.equal(progress.has('eggs','tunnel-keepsakes'),false,'Tunnel keepsakes need original era and tunnel floor');
+ observer.sample(state);
+ assert.equal(progress.has('eggs','tunnel-keepsakes'),true,'Actual tunnel plaque viewpoint finds keepsakes');
+ assert.equal(progress.snapshot().counts.eggs.found,1,'Other bonus discoveries require controller events');
+}
+// Studio discoveries require entry, the correct decade, and a view of the prop.
+for(const egg of Object.values(animationStudioDiscoveries)){
+ for(const era of egg.eras){
+  const {progress,observer}=fresh(),state=stateAt(egg,era);
+  observer.sample({...state,yaw:state.yaw+Math.PI});
+  observer.sample({...state,height:state.height+RISE});
+  observer.sample({...state,era:'modern'});
+  assert.equal(progress.has('eggs',egg.id),false,egg.id+' stays undiscovered from another floor, era or direction');
+  observer.sample(state);
+  assert.equal(progress.has('eggs',egg.id),true,egg.id+' can be found at its actual prop viewpoint');
+  assert.equal(observer.sample(state),false,egg.id+' repeated look is deduplicated');
+ }
+ if(!egg.eras.includes('brick')){
+  const {progress,observer}=fresh();observer.sample(stateAt(egg,'brick'));
+  assert.equal(progress.has('eggs',egg.id),false,'1992 Batman artwork cannot be discovered in the 1980s');
+ }
+}
+{
+ const {progress,observer}=fresh();
+ observer.sample({era:'photo',gx:391.5,gz:500,height:0,yaw:0});
+ observer.sample({era:'modern',gx:402.36,gz:455,height:1.2,yaw:0});
+ assert.equal(progress.has('areas','animation-studio'),false,'Studio needs an actual visit inside');
+ assert.equal(progress.has('areas','tower-records-interior'),false,'Tower browsing needs an actual visit inside');
+}
+{
+ const {progress,observer}=fresh();
+ for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
+ assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
+}
+console.log('Exploration observer checks passed: 32 reachable areas including Station 88 and three distinct Castle Park visits, interior/wall and wilderness gating, 16 era/floor/facing-gated props, two studio discoveries, moved specialty vehicles, two-metre driving, and tunnel keepsakes.');

@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
-import {camarillo,footPassage,freewayDeck,freewayRamps,localRampSection,westLine,westPoint,westStrip,eastParapets,medianEnds} from './freeway-plan.mjs';
+import {camarillo,footPassage,freewayDeck,freewayEndRamps,freewayDeckHeight,freewayRamps,localRampSection,westLine,westPoint,westStrip,eastParapets,medianEnds,venturaCrossing} from './freeway-plan.mjs';
+import {regional405Openings,riverUnder405} from './regional-roads-plan.mjs';
 
 // One small print sheet supplies every freeway shield, portal name, closure
 // marker and hidden keepsake. All surfaces join the existing static batches.
@@ -41,8 +42,8 @@ function freewayPrints(add,at){
   text('SHERMAN OAKS  •  1981',145,88,10,'#794633');g.setLineDash([3,4]);g.beginPath();g.moveTo(263,8);g.lineTo(263,103);g.stroke();
   g.rotate(-Math.PI/2);text('00405',-56,283,14,'#794633','monospace');
  });
- tile('turn',194,239,310,17,'#c99a44',()=>{
-  text('END OF ROUTE    •    TURN AROUND',155,9,14,'#312d26');
+ tile('ground',194,239,310,17,'#315e4e',()=>{
+  text('GROUND ACCESS  •  KEEP EXPLORING',155,9,14);
  });
  const tex=new T.CanvasTexture(c);tex.name='Freeway signs and tunnel keepsakes';tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
  const mat=new T.MeshBasicMaterial({map:tex});
@@ -112,10 +113,64 @@ export function buildFreeway(api){
  // Every flat filled polygon in this assembly is an axis-aligned road surface.
  const shape=(points,holes,y,mat)=>api.shape(westStrip(points[0][0],points[0][1],points[2][0],points[2][1]),holes,y,mat);
  const {west,east,north,south,height}=freewayDeck;
+ const crossing=venturaCrossing;
+ function subtract(runs,gaps){
+  for(const [lo,hi] of gaps)runs=runs.flatMap(([a,b])=>hi<=a||lo>=b?[[a,b]]:[[a,Math.max(a,lo)],[Math.min(b,hi),b]].filter(([p,q])=>q>p));
+  return runs;
+ }
+ const westWalls=subtract([[medianEnds.north,medianEnds.south]],regional405Openings.filter(o=>o.side==='west').map(o=>[o.from,o.to]));
+ const eastWalls=subtract(eastParapets,regional405Openings.filter(o=>o.side==='east').map(o=>[o.from,o.to]));
  const road=camarillo,clear=height-.91,center=(west+east)/2;
  const print=freewayPrints(add,at);
  const rect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
  const stripe=(a,b,y,width,mat)=>panel(a,b,y,.01,width,mat);
+ // Add exact grade boundaries to modestly spaced cross-sections, keeping both
+ // the eased crest and the level toe aligned with the physical road surface.
+ function deckStations(a,b){
+  const count=Math.max(1,Math.ceil((b-a)/12));
+  const values=Array.from({length:count+1},(_,i)=>a+(b-a)*i/count);
+  for(const r of Object.values(freewayEndRamps))for(const z of[r.crest,r.foot])if(z>a&&z<b)values.push(z);
+  return [...new Set(values)].sort((x,y)=>x-y);
+ }
+ function deckStripe(x,a,b,width,mat,dy=.015){
+  const zs=deckStations(a,b),half=width/.31/2;
+  for(let i=1;i<zs.length;i++){
+   const n=zs[i-1],s=zs[i],nh=freewayDeckHeight(n)+dy,sh=freewayDeckHeight(s)+dy;
+   quad([at([x-half,n],nh),at([x-half,s],sh),at([x+half,s],sh),at([x+half,n],nh)],mat);
+  }
+ }
+ function deckRail(x,a,b,low,high,width,mat){
+  const zs=deckStations(a,b),half=width/.31/2;
+  const taper=z=>Math.max(0,Math.min(1,(z-medianEnds.north)/16,(medianEnds.south-z)/16));
+  for(let i=1;i<zs.length;i++){
+   const n=zs[i-1],s=zs[i],nh=freewayDeckHeight(n),sh=freewayDeckHeight(s),nt=taper(n),st=taper(s);
+   const p=[at([x-half,n],nh+low*nt),at([x+half,n],nh+low*nt),at([x+half,s],sh+low*st),at([x-half,s],sh+low*st),
+    at([x-half,n],nh+high*nt),at([x+half,n],nh+high*nt),at([x+half,s],sh+high*st),at([x-half,s],sh+high*st)];
+   for(const face of[[4,7,6,5],[3,0,1,2],[0,3,7,4],[2,1,5,6],[1,0,4,5],[3,2,6,7]])quad(face.map(k=>p[k]),mat);
+  }
+ }
+ function endRoad(a,b){
+  const zs=deckStations(a,b),positions=[],uv=[],indices=[];
+  for(let i=0;i<zs.length;i++){
+   const z=zs[i],h=freewayDeckHeight(z);
+   for(const x of[west,east]){const p=at([x,z],h);positions.push(p.x,p.y,p.z);uv.push(p.x,p.z)}
+   if(i){const k=(i-1)*2;indices.push(k,k+2,k+3,k,k+3,k+1)}
+  }
+  const geometry=new T.BufferGeometry();
+  geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  geometry.setIndex(indices);geometry.computeVertexNormals();add(geometry,asphalt);geometry.dispose();
+  for(let i=1;i<zs.length;i++){
+   const n=zs[i-1],s=zs[i],nh=freewayDeckHeight(n),sh=freewayDeckHeight(s);
+   for(const [x,flip]of[[west,false],[east,true]]){
+    const side=[at([x,n],nh-.888),at([x,s],sh-.888),at([x,s],sh-.018),at([x,n],nh-.018)];
+    quad(flip?side.reverse():side,curb);
+    // Tapered retaining fill ends below the ground surface at each toe.
+    const fill=[at([x,n],-.24),at([x,s],-.24),at([x,s],Math.max(-.24,sh-.20)),at([x,n],Math.max(-.24,nh-.20))];
+    quad(flip?fill.reverse():fill,buff);
+   }
+  }
+ }
  const foot=footPassage;
  // Camarillo ends on each side at a curb with a flush cut into the footway.
  // Approach striping and the full-width road stop short of the concrete apron.
@@ -142,54 +197,41 @@ export function buildFreeway(api){
  }
  // Retaining fill encloses the full span, apart from the two distinct
  // openings: a person-sized passage on Camarillo and Ventura's traffic lanes.
- for(const [a,b] of [[north,foot.north],[foot.south,525],[613,south]]){
+ const flatNorth=freewayEndRamps.north.crest,flatSouth=freewayEndRamps.south.crest;
+ for(const [a,b] of subtract([[flatNorth,foot.north],[foot.south,crossing.north],[crossing.south,flatSouth]],[riverUnder405])){
   slab([west,a,east,b],height-.20,height+.04,buff);
   for(const x of [west,east])for(let z=a+10;z<b-1;z+=25){
    box([x,z],(height-1)/2,.052,height-.93,.059,joint);
   }
  }
  slab([west,foot.north,east,foot.south],height-.20,height-.20-foot.height,buff);
- slab([west,north,east,south],height-.018,.87,curb);
- shape(rect([west,north,east,south]),[],height,asphalt);
+ slab([west,flatNorth,east,flatSouth],height-.018,.87,curb);
+ shape(rect([west,flatNorth,east,flatSouth]),[],height,asphalt);
+ endRoad(north,flatNorth);endRoad(flatSouth,south);
  for(const x of [west+3,center-2.8,center+2.8,east-2.4]){
   if(x===east-2.4){
-   for(const [a,b] of eastParapets)stripe([x,a],[x,b],height+.015,.11,paint);
-  }else if(x===west+3)stripe([x,north],[x,south],height+.015,.11,paint);
-  else stripe([x,medianEnds.north],[x,medianEnds.south],height+.015,.11,gold);
+   for(const [a,b] of eastWalls)deckStripe(x,a,b,.11,paint);
+  }else if(x===west+3){for(const [a,b] of westWalls)deckStripe(x,a,b,.11,paint)}
+  else deckStripe(x,medianEnds.north,medianEnds.south,.11,gold);
  }
  for(const x of [west+16,west+30,center+15,center+29]){
-  for(let z=medianEnds.north+5;z<medianEnds.south-11;z+=31)stripe([x,z],[x,z+11],height+.014,.10,paint);
+  for(let z=medianEnds.north+5;z<medianEnds.south-11;z+=31)deckStripe(x,z,z+11,.10,paint,.014);
  }
  // A low concrete median and outside parapets, with breaks for the ramp merges.
- for(const [x,a,b] of [[center,medianEnds.north,medianEnds.south],[west,north,south],...eastParapets.map(([a,b])=>[east,a,b])]){
-  panel([x,a],[x,b],height+.25,.5,.47,curb);
-  panel([x,a],[x,b],height+.57,.22,.25,buff);
+ for(const [x,a,b] of [[center,medianEnds.north,medianEnds.south],...westWalls.map(([a,b])=>[west,a,b]),...eastWalls.map(([a,b])=>[east,a,b])]){
+  deckRail(x,a,b,0,.5,.47,curb);
+  deckRail(x,a,b,.46,.68,.25,buff);
  }
- // Use the empty deck width as a turnaround at the ends of the model.
- // The curved lane marking leads into the opposite carriageway.
- for(const [end,dir] of [[north,1],[south,-1]]){
-  panel([west,end],[east,end],height+.27,.54,.46,curb);
-  panel([west,end],[east,end],height+.59,.16,.26,buff);
-  const sx=center+dir*19,front=end+dir*.88;
-  for(const dx of [-6,6])box([sx+dx,end],height+1.22,.095,2.44,.095,metal);
-  box([sx,end],height+2.02,5.14,.52,.16,iron);
-  print('turn',[sx-8.12*dir,front],[sx+8.12*dir,front],height+2.02,.44);
-  for(let x=west+6;x<east-1;x+=8){
-   panel([x,front],[x+3.8,front],height+.35,.18,.05,gold);
-  }
-  const r=23,z0=end+dir*36;
-  let previous=[center+dir*r,z0];
-  for(let i=1;i<=12;i++){
-   const a=Math.PI*i/12,point=[center+dir*r*Math.cos(a),z0-dir*r*Math.sin(a)];
-   stripe(previous,point,height+.02,.14,paint);previous=point;
-  }
-  for(const offset of [-1.45,1.45]){
-   stripe(previous,[previous[0]+offset,previous[1]-dir*3.75],height+.021,.18,paint);
-  }
+ // Small shoulder signs identify the descents without closing a traffic lane.
+ for(const [crest,dir]of[[flatNorth,1],[flatSouth,-1]]){
+  const sx=dir>0?east+12:west-12,z=crest+dir*8,front=z+dir*.88;
+  for(const dx of[-6,6])box([sx+dx,z],(height+2.44)/2,.095,height+2.44,.095,metal);
+  box([sx,z],height+2.02,5.14,.52,.16,iron);
+  print('ground',[sx-8.12*dir,front],[sx+8.12*dir,front],height+2.02,.44);
  }
  for(const x of [west+.6,east-.6]){
-  box([x,569],clear+.12,.48,.36,88*.31+.50,buff);
-  for(const z of [525,613])box([x,z],clear*.5,.63,clear,.41,curb);
+  box([x,(crossing.north+crossing.south)/2],clear+.12,.48,.36,(crossing.south-crossing.north)*.31+.50,buff);
+  for(const z of [crossing.north,crossing.south])box([x,z],clear*.5,.63,clear,.41,curb);
  }
  linePassage(add,at,foot,freewayDeck);
  // Small amber bulkheads are fixed to the ceiling, above the walking envelope.
@@ -237,15 +279,16 @@ export function buildFreeway(api){
  }
  // The ramps join the outside northbound lane. Shared
  // cross sections provide the same grade to the mesh and the walker.
+ const rampSegments=32;
  for(const [index,ramp] of freewayRamps.entries()){
   const paving=[],uv=[],triangles=[];
-  for(let i=0;i<=20;i++){
-   const cross=localRampSection(ramp,i/20);
+  for(let i=0;i<=rampSegments;i++){
+   const cross=localRampSection(ramp,i/rampSegments);
    for(const side of [-1,1]){
     const point=at([cross.x+side*cross.halfWidth,cross.z],cross.height+.033);
     paving.push(point.x,point.y,point.z);uv.push(point.x,point.z);
    }
-   if(i<20){
+   if(i<rampSegments){
     const k=i*2;
     if(ramp.end<ramp.start)triangles.push(k,k+1,k+3,k,k+3,k+2);
     else triangles.push(k,k+3,k+1,k,k+2,k+3);
@@ -255,20 +298,20 @@ export function buildFreeway(api){
   ribbon.setAttribute('position',new T.Float32BufferAttribute(paving,3));
   ribbon.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   ribbon.setIndex(triangles);ribbon.computeVertexNormals();add(ribbon,asphalt);ribbon.dispose();
-  for(let i=0;i<20;i++){
-   const a=localRampSection(ramp,i/20),b=localRampSection(ramp,(i+1)/20);
+  for(let i=0;i<rampSegments;i++){
+   const a=localRampSection(ramp,i/rampSegments),b=localRampSection(ramp,(i+1)/rampSegments);
    for(const side of [-1,1]){
     const p=[a.x+side*a.halfWidth,a.z],q=[b.x+side*b.halfWidth,b.z];
     if((p[0]+q[0])*.5<east-.2)continue;
     const wall=[at(p,-.02),at(q,-.02),at(q,b.height+.03),at(p,a.height+.03)];
     quad((side===1)===(ramp.end<ramp.start)?wall:wall.reverse(),buff);
-    if(i>1)beam(p,a.height+.20,q,b.height+.20,.25,curb,true);
+    if(i>2)beam(p,a.height+.20,q,b.height+.20,.25,curb,true);
     const inset=side*1.05;
     beam([p[0]-inset,p[1]],a.height+.048,[q[0]-inset,q[1]],b.height+.048,.076,side<0?gold:paint,true);
    }
   }
   const isEntry=ramp.id==='ventura-on', s=localRampSection(ramp,isEntry ? .13 : .96);
-  const x=Math.max(east+1.75,s.x+s.halfWidth+4),z=s.z;
+  const x=Math.max(east+1.75,s.x+s.halfWidth+(isEntry?16:4)),z=s.z;
   // Mount the exit blades above deck level before the traffic diverges.
   const base=isEntry?0:height;
   box([x,z],(base+3)/2,.10,base+3,.10,metal);
@@ -276,5 +319,5 @@ export function buildFreeway(api){
   print(isEntry?'entry':index===1?'exit':'parking',[x-5.20,z+.24],[x+5.20,z+.24],base+2.74,.78);
  }
  // Two girders frame the long opening over Ventura, preserving the boulevard below.
- for(const x of [west+14,east-14])panel([x,525],[x,613],clear-.13,.44,.44,joint);
+ for(const x of [west+14,east-14])panel([x,crossing.north],[x,crossing.south],clear-.13,.44,.44,joint);
 }

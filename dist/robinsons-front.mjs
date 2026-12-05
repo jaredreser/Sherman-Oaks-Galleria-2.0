@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {gridMetres,robinsonsIslands,robinsonsCaseSize,robinsonsWallBays} from './district-plan.mjs';
 
-export function buildRobinsonsFront({material,box,beam,cylinder,add,at,canvasMap,wood,trim,metal,iron,black,glow,cream,white,buff}){
+export function buildRobinsonsFront({material,box,beam,cylinder,add,at,canvasMap,wood,trim,metal,iron,black,glow,cream,white,buff,renovated=draw=>draw()}){
  const brass=material('counter brass',0xad8953,{metalness:.52,roughness:.31});
  const velvet=material('oxblood velour',0x592d39), rose=material('rose enamel',0xb63831,{roughness:.39});
  const petrol=material('petrol enamel',0x336665,{roughness:.37});
@@ -204,6 +204,6 @@ export function buildRobinsonsFront({material,box,beam,cylinder,add,at,canvasMap
   beam(pos(.36),.711,pos(.41),.653,.025,metal);
  }
  rack(176.1,506.25);rack(180.1,508.21);
- bike([175.3,505.75],.07,petrol,false);
+ renovated(()=>bike([175.3,505.75],.07,petrol,false));
  for(const geo of [hoop,rim,chainring,rimStripe,soft,unitBox,...departmentPrint,...dialPrint])geo.dispose();
 }
