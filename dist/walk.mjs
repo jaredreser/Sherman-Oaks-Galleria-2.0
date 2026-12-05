@@ -168,6 +168,8 @@ function otherObstacle(gx,gz,h,margin=0){
 }
 $('car-action').onclick=toggleCar;
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,applyLighting,model,lastArcadeFrame=-1,ready=false,first=true;
+// TextureLoader finishes asynchronously; repaint after each billboard image arrives.
+window.addEventListener('galleria:billboard-texture',()=>{dirty=true});
 let walkFov=69,lensShift=0,leavingPhoto=false,nearVisit=null;
 let lastSeatBank=0;
 const canyon=createCanyonGame($,bank=>{

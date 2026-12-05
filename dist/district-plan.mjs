@@ -1,5 +1,6 @@
 import {rubinsBounds,rubinsView,rubinsFixture} from './ventura-frontage.mjs';
 import {busStopObstacle} from './bus-stops.mjs';
+import {billboardObstacle} from './billboards.mjs';
 // Shared plan-grid measurements for the street scene and pedestrian collision.
 // The block arrangement comes from the 1981 site plan. Distances are estimated.
 import {motorInnBounds,motorInnWing,motorInnFixture} from './motor-inn.mjs';
@@ -128,7 +129,7 @@ export function districtHeight(x,z,previous,rise,openTunnel=false){
     Math.abs(z-p[1])*gridMetres<robinsonsCaseSize[1]/2+.18))return null;
   if(robinsonsWallBays.some(b=>inRect(x,z,b.bounds)))return null;
  }
- if(busStopObstacle(x,z)||motorInnFixture(x,z)||rubinsFixture(x,z)||northArrivalBlocked(x,z,nearSegment))return null;
+ if(busStopObstacle(x,z)||billboardObstacle(x,z)||motorInnFixture(x,z)||rubinsFixture(x,z)||northArrivalBlocked(x,z,nearSegment))return null;
  for(const {id,bounds,outline} of districtBuildings){
   if(id==='may'||id==='north-garage')continue;
   if(!inRect(x,z,bounds))continue;

@@ -9,6 +9,12 @@ For a close-up, visit `#ritz-camera` on Level 1 to see the 35 mm cameras, film a
 
 The west parking drive links Ventura Boulevard to the underground lot, the rear parking garage and Camarillo Street. Open `?finish=1980s#camarillo-tunnel` to explore the narrow east-west pedestrian passage beneath I-405, or `#freeway-ramps` for the approach from Ventura. The 1990s finish seals the passage. The open and closed configurations follow Jared’s recollection. Road widths, ramp curves and tunnel furnishings are interpretive.
 
+### Reusable roadside billboards
+
+Six freestanding, roughly 14-metre-wide, two-post steel billboards display the six original images provided by the project author, without redrawing or cropping them: **All Valley Karate Championship**, **Angelyne**, **Power 106**, **Universal Studios Hollywood**, **Casa de Cadillac**, and **2002 Valley secession**. The billboard frame is a shared model and each face loads a separate WebP file from `dist/billboard-images/`; editing the artwork or rearranging placements is controlled by the `billboardSites` array in `dist/billboards.mjs`. Posts are solid to pedestrians but the space below each raised sign remains passable.
+
+The karate sign sits relatively close to the mall on the north side of Ventura Boulevard. The others are farther along Ventura or on Sepulveda, at least a modeled block from the mall. Placements are artistic rather than historic surveyed billboard locations. The 2002 secession ad is limited to the renovated-era mode as an explicitly later-period Easter egg, not a claim it appeared in the 1990s. All disappear in the 1800s landscape. The build-preview script embeds these six images in the standalone HTML export.
+
 ### Vintage RTD bus stops
 
 Eight period-inspired Southern California Rapid Transit District bus stops sit along both sides of Ventura Boulevard and Sepulveda Boulevard. Each has a concrete-and-wood bench, a vintage-style RTD bus stop sign, a Galleria advertising panel, a graffiti-marked rear panel, and a small litter bin. The repeated fixtures use shared geometry and textures to keep rendering lightweight. They are present in the 1980s and 1990s mall versions and hidden in the 1800s landscape. Their positions and signs are interpretations, not verified historic stop locations. Benches and poles participate in pedestrian collision.

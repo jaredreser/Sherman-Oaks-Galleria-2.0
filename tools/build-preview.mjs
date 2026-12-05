@@ -34,7 +34,13 @@ for(const source of modules){
   imports.set(match[2],names);
  }
 }
-const code=script?await readFile(script.slice(9),'utf8'):'(()=>{const T=(()=>{'+lib+'})();\n'+modules.map((source,i)=>{
+// Keep the uploaded billboard images in the one-file offline export, too.
+const billboardNames=['angelyne','power-106','universal','karate','cadillac','secession'];
+const embeddedBillboards=Object.fromEntries(await Promise.all(billboardNames.map(async name=>[
+ name,'data:image/webp;base64,'+(await readFile(new URL('billboard-images/'+name+'.webp',dist))).toString('base64')
+])));
+const billboardPrelude='globalThis.__galleriaBillboardImages='+JSON.stringify(embeddedBillboards)+';';
+const code=script?await readFile(script.slice(9),'utf8'):'(()=>{'+billboardPrelude+'const T=(()=>{'+lib+'})();\n'+modules.map((source,i)=>{
  const namesUsed=[...(imports.get(names[i])||[])].join(',');
  if(!namesUsed)return '(()=>{'+local(source)+'})();';
  return 'const {'+namesUsed+'}=(()=>{'+local(source)+';return {'+namesUsed+'}})();';

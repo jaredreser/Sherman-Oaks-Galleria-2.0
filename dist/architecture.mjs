@@ -23,6 +23,7 @@ import {lowerOpening} from './lower-plaza-plan.mjs';
 import {buildCanyonCabinet} from './canyon-cabinet.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
+import {buildBillboards} from './billboards.mjs';
 import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinets,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
 
 import {holidayTreePoint,santaPoint,santaYaw} from './holiday-court.mjs';
@@ -837,6 +838,8 @@ export function buildMall(scene) {
  freewayGroup.name='West freeway';freewayGroup.add(openRoad,closedRoad);scene.add(freewayGroup);
  const roadBatches=new Map(),openBatches=new Map(),closedBatches=new Map();
  buildExterior({freewayScenery:draw=>variant(roadBatches,draw),original:draw=>variant(openBatches,draw),renovated:draw=>variant(closedBatches,draw),material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles});
+ // Free-standing, reusable, high-mounted outdoor billboard structures.
+ const billboards=buildBillboards(scene,world);
  buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,railBetween,quad,cream,black,glow,trim});
  windowMerchandise.finish();
  atlasTex.needsUpdate=true;
@@ -859,6 +862,7 @@ export function buildMall(scene) {
  emit(shared,scene);emit(original,earlyGroup);emit(renovated,photoGroup);
  emit(roadBatches,freewayGroup);emit(openBatches,openRoad);emit(closedBatches,closedRoad);
  function setFinish(photo){
+  billboards.setFinish(photo);
   openRoad.visible=!photo;closedRoad.visible=photo;
   earlyGroup.visible=!photo;photoGroup.visible=photo;
   tiles.map=photo?stoneMap:brickMap;tiles.color.set(photo?0xffffff:0xd3cac3);tiles.roughness=photo ? .23 : .75;tiles.envMapIntensity=photo ? .52 : 0;
