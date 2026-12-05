@@ -9,6 +9,10 @@ For a close-up, visit `#ritz-camera` on Level 1 to see the 35 mm cameras, film a
 
 The west parking drive links Ventura Boulevard to the underground lot, the rear parking garage and Camarillo Street. Open `?finish=1980s#camarillo-tunnel` to explore the narrow east-west pedestrian passage beneath I-405, or `#freeway-ramps` for the approach from Ventura. The 1990s finish seals the passage. The open and closed configurations follow Jared’s recollection. Road widths, ramp curves and tunnel furnishings are interpretive.
 
+### Vintage RTD bus stops
+
+Eight period-inspired Southern California Rapid Transit District bus stops sit along both sides of Ventura Boulevard and Sepulveda Boulevard. Each has a concrete-and-wood bench, a vintage-style RTD bus stop sign, a Galleria advertising panel, a graffiti-marked rear panel, and a small litter bin. The repeated fixtures use shared geometry and textures to keep rendering lightweight. They are present in the 1980s and 1990s mall versions and hidden in the 1800s landscape. Their positions and signs are interpretations, not verified historic stop locations. Benches and poles participate in pedestrian collision.
+
 ### Movie props and public phones
 
 Open **Directory → Movie props** to visit the props by film, or start at [Sully’s telephone booth](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#commando-phone). **Next movie prop** moves between close-up views. You can also find the objects on foot. Each view has a shareable bookmark and a photographic fallback. The intact payphones are beside Robinson’s Ventura entrance.
