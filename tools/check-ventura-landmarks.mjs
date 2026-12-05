@@ -1,11 +1,12 @@
 // Follow the public routes in the same coordinates and with the same physics as the player.
 import assert from 'node:assert/strict';
 import {heightAt,places} from '../dist/plan.mjs';
-import {hayvenhurstRoad,venturaCenterZ} from '../dist/road-grid.mjs';
+import {hayvenhurstRoad,venturaCenterZ,hayvenhurstSignals,onHayvenhurst} from '../dist/road-grid.mjs';
 import {createDriveState,advanceCar} from '../dist/driving.mjs';
 import {flightSolidHeight} from '../dist/delorean-flight.mjs';
 import {laReinaPlan,laReinaPoint,laReinaVehicleBlocked} from '../dist/la-reina-plan.mjs';
 import {mobilStation,mobilCanopyCeiling} from '../dist/mobil-station-plan.mjs';
+import {hayvenhurstCorners,cornersPoint,cornersVehicleBlocked,cornersPlaceAt} from '../dist/hayvenhurst-corners-plan.mjs';
 import {gelsonsMarket,gelsonsInside,gelsonsVehicleBlocked} from '../dist/gelsons-market-plan.mjs';
 import {encinoCarWash,carWashPoint,carWashCanopyCeiling} from '../dist/encino-car-wash-plan.mjs';
 import {roadsideDisplays} from '../dist/tribute-residential-and-roadside.mjs';
@@ -18,6 +19,10 @@ assert(encinoCarWash.lotOutline.every(([x,z])=>z>=venturaCenterZ(x)+40-.001));
 assert(gelsonsMarket.lot[0]>=hayvenhurstRoad.centerX+hayvenhurstRoad.halfWidth);
 assert(gelsonsMarket.lot[2]<encinoCarWash.lot[0]);
 assert(gelsonsMarket.lotOutline.every(([x,z])=>z>=venturaCenterZ(x)+40-.001));
+const [executive,professional]=hayvenhurstCorners.buildings;
+for(const [building,side] of [[executive,-1],[professional,1]]){
+ assert(building.outline.every(([x,z])=>x<hayvenhurstRoad.centerX-hayvenhurstRoad.halfWidth&&side*(z-venturaCenterZ(x))>40));
+}
 let walks=0,drives=0;
 for(const era of ['brick','photo','modern']){
  const brick=era==='brick',modern=era==='modern';worldDamage.setEra(era);
@@ -36,7 +41,7 @@ for(const era of ['brick','photo','modern']){
   }
   assert.fail(era+' car stopped at '+[car.x,car.z]+' going to '+b);
  }
- for(const {visitorStop} of [laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket]){
+ for(const {visitorStop} of [laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket,hayvenhurstCorners]){
   assert(places.some(p=>p.id===visitorStop.id));
   assert.equal(floor(visitorStop.p),visitorStop.height);
  }
@@ -49,6 +54,31 @@ for(const era of ['brick','photo','modern']){
  assert(laReinaVehicleBlocked(...laReinaPoint(3,2),4.1));
  assert(flightSolidHeight(...laReinaPoint(0,1),modern)>=laReinaPlan.canopyRoof);
  assert.equal(flightSolidHeight(...laReinaPoint(-12,2),modern)>15,brick);
+ // Approach from the Gelson’s sidewalk and use both marked crossings to reach
+ // the obelisk. Then follow the shaded southwest colonnade back toward Ventura.
+ const cornerWalk=[[28,13.37],[9.3,13.37],[9.3,15.18],[-9.3,15.18],[-9.3,-15],[-14.7,-15.65]];
+ let last=hayvenhurstCorners.visitorStop.p;
+ for(const local of cornerWalk){const next=cornersPoint(...local);walk(last,next);last=next}
+ assert.equal(cornersPlaceAt(...last),executive.name);
+ for(const local of [[-9.3,-15],[-9.3,14.2],[-25.0,14.2],[-25.0,18.45],[-42,18.45]]){
+  const next=cornersPoint(...local);walk(last,next);last=next;
+ }
+ assert.equal(cornersPlaceAt(...last),professional.name);
+ for(const [building,v] of [[executive,-31],[professional,32]]){
+  const p=cornersPoint(-35,v);assert.equal(floor(p),null);assert(cornersVehicleBlocked(...p));
+  assert.equal(flightSolidHeight(...p,modern),building.roof);
+ }
+ for(const fin of hayvenhurstCorners.monument.fins){
+  const p=cornersPoint(...fin.a);assert.equal(floor(p),null);assert(cornersVehicleBlocked(...p));
+  assert(Math.abs(flightSolidHeight(...p,modern)-fin.y0)<.05);
+ }
+ for(const mast of hayvenhurstSignals)assert.equal(floor([mast.x,mast.z]),null);
+ assert(onHayvenhurst(hayvenhurstRoad.centerX,hayvenhurstRoad.northEndZ));
+ const eastLane=cornersPoint(3,65),northLane=cornersPoint(3,-84);
+ drive(eastLane,northLane);
+ drive(cornersPoint(-3,-84),cornersPoint(-3,65));
+ drive(cornersPoint(64,-5),cornersPoint(-76,-5));
+ drive(cornersPoint(-76,5),cornersPoint(64,5));
  const market=gelsonsMarket;
  assert(places.some(p=>p.id===market.interiorStop.id));
  assert(gelsonsInside(...market.interiorStop.p,0));

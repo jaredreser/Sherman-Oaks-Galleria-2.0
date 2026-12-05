@@ -4,7 +4,7 @@ import {westLine,westPoint,westStrip,westShift,serviceStreet} from './freeway-pl
 import {buildFreeway} from './freeway.mjs';
 import {buildRegionalRoads} from './regional-roads.mjs';
 import {riverBankNorth,riverBankSouth} from './regional-roads-plan.mjs';
-import {venturaOutline,sepulvedaOutline,venturaPoint,sepulvedaPoint,sepulvedaLine} from './road-grid.mjs';
+import {venturaOutline,sepulvedaOutline,venturaPoint,sepulvedaPoint,sepulvedaLine,hayvenhurstRoad,hayvenhurstSignals} from './road-grid.mjs';
 import {lowerOpening,parkingDriveCut,parkingDrive} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,sepulvedaParkingCut} from './sepulveda-parking-plan.mjs';
 import * as T from './vendor/three.module.min.js';
@@ -19,6 +19,7 @@ import {buildHayvenhurstMemorabilia} from './hayvenhurst-memorabilia.mjs';
 import {buildSevenEleven} from './seven-eleven.mjs';
 import {buildCastlePark} from './castle-park.mjs';
 import {buildLaReina} from './la-reina.mjs';
+import {buildHayvenhurstCorners} from './hayvenhurst-corners.mjs';
 import {buildGelsonsMarket} from './gelsons-market.mjs';
 import {buildEncinoCarWash} from './encino-car-wash.mjs';
 import {buildMobilStation} from './mobil-station.mjs';
@@ -93,7 +94,7 @@ export function buildExterior({historic=draw=>draw(),renovatedHistoric=draw=>dra
  const [vn,vs]=boulevard.ventura,[sw,se]=boulevard.sepulveda;
  shape(venturaOutline,[],-.111,asphalt);
  shape(sepulvedaOutline,[],-.111,asphalt);
- buildHayvenhurstRoad({shape,panel,box,beam,cylinder,sign,asphalt,curb,paint,gold,metal,iron,glow});
+ buildHayvenhurstRoad({shape,panel,box,beam,asphalt,curb,paint,gold,metal,iron,glow});
  // Keep the four pedestrian corners separate so the intersection remains fully open.
  const urbanLots=[[-132,-165,sw,vn],[se,-165,850,vn],[-132,vs,sw,798],[se,vs,850,798]];
  urbanLots.forEach((b,i)=>{
@@ -123,9 +124,17 @@ export function buildExterior({historic=draw=>draw(),renovatedHistoric=draw=>dra
    spanel([x+dir,z],[x+dir*10,z],.001,.006,.021,joint);
  }
  const stripe=(a,b,width,m)=>(Math.abs(b[0]-a[0])>=Math.abs(b[1]-a[1])?vpanel:spanel)(a,b,-.102,.012,width,m);
- for(const z of [566.8,570]){stripe([-1190,z],[425,z],.10,gold);stripe([576,z],[1290,z],.10,gold)}
+ for(const z of [566.8,570]){
+  const hx=hayvenhurstRoad.centerX;
+  stripe([-1598,z],[hx-40,z],.10,gold);stripe([hx+40,z],[425,z],.10,gold);stripe([576,z],[1290,z],.10,gold);
+ }
  for(const x of [499.2,502.2]){stripe([x,-1190],[x,490],.10,gold);stripe([x,648],[x,1340],.10,gold)}
- for(let x=-900;x<1300;x+=37)if(x+14<422||x>581)for(const z of [548,588])stripe([x,z],[x+14,z],.13,paint);
+ // Continue the same lane spacing west of the mall, leaving both junctions clear.
+ for(let x=-900-18*37;x<1300;x+=37){
+  const hx=hayvenhurstRoad.centerX;
+  if(x+14>=hx-40&&x<=hx+40||x+14>=422&&x<=581)continue;
+  for(const z of [548,588])stripe([x,z],[x+14,z],.13,paint);
+ }
  for(let z=-900;z<1340;z+=37)if(z+14<489||z>650)for(const x of [482,521])stripe([x,z],[x,z+14],.13,paint);
  for(const x of [440,553])for(let z=vn+2;z<vs-2;z+=6)stripe([x,z],[x+11,z],.83,paint);
  for(const z of [506,620])for(let x=sw+2;x<se-2;x+=6)stripe([x,z],[x,z+11],.83,paint);
@@ -429,21 +438,27 @@ export function buildExterior({historic=draw=>draw(),renovatedHistoric=draw=>dra
   }
  });
  crown.dispose();
- function signal(x,z,dx,dz,street){
-  [x,z]=venturaPoint([x,z]);
-  const p=[x,z],tip=[x+dx*37,z+dz*37];
-  beam(p,0,p,5.9,.104,metal);beam(p,5.82,tip,5.52,.12,metal,true);
+ function signal([x,z],dx,dz,label,span=37,westJunction=false){
+  const p=[x,z],tip=[x+dx*span,z+dz*span];
+  beam(p,0,p,5.9,.104,metal);
+  if(westJunction){
+   const elbow=[x+dx*span*.30,z+dz*span*.30];
+   beam(p,4.55,elbow,5.48,.12,metal,true);beam(elbow,5.48,tip,5.73,.10,metal,true);
+  }else beam(p,5.82,tip,5.52,.12,metal,true);
   for(const k of [.76,1]){
-   const h=[x+(tip[0]-x)*k,z+(tip[1]-z)*k];box(h,4.98,.47,1.2,.46,iron);
+   const h=[x+(tip[0]-x)*k,z+(tip[1]-z)*k];
+   const base=westJunction?5.14:4.98;box(h,base,.47,1.2,.46,iron);
    for(let j=0;j<3;j++){
-    const a=[h[0]+(dx?0:1)*.78,h[1]+(dz?0:1)*.78];box(a,5.32-j*.34,.25,.23,.10,j===(dx?0:2)?(dx?scarlet:goGreen):black,dx?0:Math.PI/2);
+    const a=[h[0]+(westJunction?-dz:Math.abs(dz))*.78,h[1]+(westJunction?dx:Math.abs(dx))*.78];box(a,base+.34-j*.34,.25,.23,.10,j===(dx?0:2)?(dx?scarlet:goGreen):black,dx?0:Math.PI/2);
    }
   }
-  const label=street==='VENTURA BLVD'?'Ventura Blvd':'Sepulveda Blvd';
   const blade=t=>[x+dx*t,z+dz*t];
   signboard(blade(.24),blade(12.24),4.1,.48,label);
  }
- signal(457,523,1,0,'VENTURA BLVD');signal(546,614,-1,0,'VENTURA BLVD');signal(545,523,0,1,'SEPULVEDA BLVD');signal(457,615,0,-1,'SEPULVEDA BLVD');
+ for(const [x,z,dx,dz] of [[457,523,1,0],[546,614,-1,0],[545,523,0,1],[457,615,0,-1]])
+  signal(venturaPoint([x,z]),dx,dz,dx?'Ventura Blvd':'Sepulveda Blvd');
+ for(const {x,z,dx,dz} of hayvenhurstSignals)
+  signal([x,z],dx,dz,dx?'Ventura Blvd':'Hayvenhurst Ave',31,true);
  for(const [x,z] of [[148,524],[266,615],[381,524],[555,275],[451,152],[699,615]]){
   const shift=z>500?venturaPoint:point=>point;
   const p=shift([x,z]),a=shift([x+5,z+6]),b=shift([x+7,z+8]);beam(p,0,p,6.6,.09,metal);beam(p,6.6,a,7.18,.075,metal);beam(a,7.18,b,7.2,.07,metal);box(b,7.12,.58,.18,.32,sill);
@@ -454,6 +469,7 @@ export function buildExterior({historic=draw=>draw(),renovatedHistoric=draw=>dra
  buildIntersectionFurniture({material,box,beam,cylinder,add,at,metal,iron,glow});
  const castleDetails=buildCastlePark({material,box,panel,beam,cylinder,shape,add,at,canvasMap,asphalt,paint,curb,black,trim,glow,snowCaps,buildCastleArcade});
  buildLaReina({material,box,panel,beam,cylinder,shape,add,at,canvasMap,original,renovated});
+ buildHayvenhurstCorners({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
  buildGelsonsMarket({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
  buildEncinoCarWash({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
  buildMobilStation({canvasMap,material,slab,box,panel,beam,cylinder,shape,add,at,white,curb,metal,dark,asphalt,paint,snowCaps});

@@ -13,28 +13,52 @@ export const sepulvedaOutline=[...stations.map(z=>sepulvedaPoint([463,z])),...st
 export const onVentura=(x,z)=>Math.abs(z-venturaCenterZ(x))<=40;
 export const onSepulveda=(x,z)=>Math.abs(x-sepulvedaCenterX(z))<=38;
 // Hayvenhurst is deliberately compressed toward the Galleria. Its southern
-// residential spur meets Ventura flush and ends in a drivable turning circle.
+// residential spur and shorter north office block meet the two Ventura curbs.
 export const hayvenhurstRoad=Object.freeze({
- centerX:-1060,halfWidth:22,endZ:1332,turnRadius:40,sidewalk:5,
+ centerX:-1060,halfWidth:22,endZ:1332,northEndZ:195,turnRadius:40,sidewalk:5,
  northAt:x=>venturaCenterZ(x)+40,
 });
 // East-west offsets keep the street, estate and its neighboring driveways aligned.
 export const hayvenhurstX=offset=>hayvenhurstRoad.centerX+offset;
-function hayvenhurstOutline(width,radius){
- const {centerX:x,endZ,northAt}=hayvenhurstRoad;
+function hayvenhurstOutline(width,radius,direction=1){
+ const {centerX:x,endZ,northEndZ}=hayvenhurstRoad;
+ const endCenter=direction===1?endZ:northEndZ;
+ const mouth=x=>venturaCenterZ(x)+direction*40;
  const start=-Math.acos(width/radius),end=Math.PI+Math.acos(width/radius);
- return [[x-width,northAt(x-width)],[x+width,northAt(x+width)],
+ return [[x-width,mouth(x-width)],[x+width,mouth(x+width)],
   ...Array.from({length:49},(_,i)=>{
    const angle=start+(end-start)*i/48;
-   return [x+radius*Math.cos(angle),endZ+radius*Math.sin(angle)];
+   return [x+radius*Math.cos(angle),endCenter+direction*radius*Math.sin(angle)];
   })];
 }
 export const hayvenhurstAsphalt=hayvenhurstOutline(hayvenhurstRoad.halfWidth,hayvenhurstRoad.turnRadius);
 export const hayvenhurstSidewalk=hayvenhurstOutline(hayvenhurstRoad.halfWidth+hayvenhurstRoad.sidewalk,hayvenhurstRoad.turnRadius+hayvenhurstRoad.sidewalk);
+export const hayvenhurstNorthAsphalt=hayvenhurstOutline(hayvenhurstRoad.halfWidth,hayvenhurstRoad.turnRadius,-1);
+export const hayvenhurstNorthSidewalk=hayvenhurstOutline(hayvenhurstRoad.halfWidth+hayvenhurstRoad.sidewalk,hayvenhurstRoad.turnRadius+hayvenhurstRoad.sidewalk,-1);
+// The mast coordinates are shared by the street model and the clearance queries.
+// dx/dz point from the sidewalk across the approaching traffic lanes.
+export const hayvenhurstSignals=[[-1,-1,1,0],[1,1,-1,0],[1,-1,0,1],[-1,1,0,-1]].map(([ew,ns,dx,dz])=>{
+ const x=hayvenhurstRoad.centerX+ew*(hayvenhurstRoad.halfWidth+3);
+ return {x,z:venturaCenterZ(x)+ns*44,dx,dz};
+});
+export function hayvenhurstSignalHeight(x,z,groundOnly=false){
+ if(Math.abs(x-hayvenhurstRoad.centerX)>28||Math.abs(z-venturaCenterZ(x))>47)return undefined;
+ for(const mast of hayvenhurstSignals){
+  const gx=x-mast.x,gz=z-mast.z;
+  if(gx*gx+gz*gz<.8)return 5.95;
+  if(groundOnly)continue;
+  const t=gx*mast.dx+gz*mast.dz,lateral=Math.abs(gx*mast.dz-gz*mast.dx);
+  if(t>=0&&t<=31&&lateral<.9)return 5.95;
+ }
+}
+export function hayvenhurstPostBlocks(x,z,height){
+ const top=hayvenhurstSignalHeight(x,z,true);
+ return top!==undefined&&height<top;
+}
 export function onHayvenhurst(x,z){
  const r=hayvenhurstRoad;
- return Math.abs(x-r.centerX)<=r.halfWidth&&z>=r.northAt(x)&&z<=r.endZ||
-  Math.hypot(x-r.centerX,z-r.endZ)<=r.turnRadius;
+ return Math.abs(x-r.centerX)<=r.halfWidth&&z>=r.northEndZ&&z<=r.endZ||
+  Math.hypot(x-r.centerX,z-r.endZ)<=r.turnRadius||Math.hypot(x-r.centerX,z-r.northEndZ)<=r.turnRadius;
 }
 export const onBoulevard=(x,z)=>onVentura(x,z)||onSepulveda(x,z)||onHayvenhurst(x,z);
 export function sepulvedaLine(a,b){

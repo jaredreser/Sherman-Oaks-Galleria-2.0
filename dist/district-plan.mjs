@@ -9,6 +9,7 @@ import {hayvenhurstEstate,hayvenhurstSurfaceHeight} from './hayvenhurst-estate-p
 import {sevenEleven,sevenElevenFixture} from './seven-eleven-plan.mjs';
 import {castlePark,castleParkHeight,castleParkStops} from './castle-park-plan.mjs';
 import {laReinaPlan,laReinaHeight} from './la-reina-plan.mjs';
+import {hayvenhurstCorners,cornersGroundBlocked} from './hayvenhurst-corners-plan.mjs';
 import {gelsonsMarket,gelsonsGroundBlocked} from './gelsons-market-plan.mjs';
 import {encinoCarWash,carWashGroundBlocked} from './encino-car-wash-plan.mjs';
 import {mobilStation,mobilGroundBlocked} from './mobil-station-plan.mjs';
@@ -19,7 +20,7 @@ import {busStopObstacle} from './bus-stops.mjs';
 import {billboardObstacle} from './billboards.mjs';
 import {motorInnBounds,motorInnWing,motorInnFixture} from './motor-inn.mjs';
 import {freewayHeight,freewayDeck,westPoint,serviceStreet,camarillo} from './freeway-plan.mjs';
-import {streetGrid,onBoulevard,onSepulveda,venturaPoint} from './road-grid.mjs';
+import {streetGrid,onBoulevard,hayvenhurstPostBlocks,onSepulveda,venturaPoint} from './road-grid.mjs';
 import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
 import {animationStudioHeight,animationStudioStop} from './animation-studio-plan.mjs';
@@ -101,6 +102,7 @@ export const streetTrees = [
 export const regionalPlaces=[
  ...castleParkStops,
  {...laReinaPlan.visitorStop,outdoor:true,regional:true},
+ hayvenhurstCorners.visitorStop,
  gelsonsMarket.visitorStop,gelsonsMarket.interiorStop,
  encinoCarWash.visitorStop,
  {...mobilStation.visitorStop,outdoor:true,regional:true},
@@ -167,6 +169,7 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(pointNearRiver(x,z)&&!onSepulveda(x,z))return null;
  const castle=castleParkHeight(x,z,previous);
  if(castle!==undefined)return castle;
+ if(cornersGroundBlocked(x,z,previous)||hayvenhurstPostBlocks(x,z,previous))return null;
  if(gelsonsGroundBlocked(x,z,previous))return null;
  if(mobilGroundBlocked(x,z,previous)||carWashGroundBlocked(x,z,previous))return null;
  const theatre=laReinaHeight(x,z,previous);

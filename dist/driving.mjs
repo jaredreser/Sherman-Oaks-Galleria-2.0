@@ -6,7 +6,7 @@ import {boulevard,inRect,streetCars,anchorBounds,districtBuildings,pointInOutlin
 import {sceneryBuildingBounds} from './district-scenery.mjs';
 import {modernBuildings,modernInside,modernPlaza,modernStairs} from './modern-galleria-plan.mjs';
 import {freewayVehicleHeight,westPoint,westHeading} from './freeway-plan.mjs';
-import {onBoulevard,onSepulveda} from './road-grid.mjs';
+import {onBoulevard,onSepulveda,hayvenhurstPostBlocks} from './road-grid.mjs';
 import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
 import {lowerParking,lowerPlazaHeight,onParkingDrive,lowerCars,parkingDrive,lowerCeilingBeams} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,coveredSepulvedaParking} from './sepulveda-parking-plan.mjs';
@@ -18,6 +18,7 @@ import {castleParkVehicleBlocked} from './castle-park-plan.mjs';
 import {fireStationPlan,fireStationVehicleBlocked} from './fire-station-plan.mjs';
 import {liberaceSurfaceHeight} from './liberace-house-plan.mjs';
 import {laReinaVehicleBlocked} from './la-reina-plan.mjs';
+import {cornersVehicleBlocked} from './hayvenhurst-corners-plan.mjs';
 import {gelsonsVehicleBlocked} from './gelsons-market-plan.mjs';
 import {carWashGroundBlocked,carWashCanopyCeiling} from './encino-car-wash-plan.mjs';
 import {mobilGroundBlocked,mobilCanopyCeiling} from './mobil-station-plan.mjs';
@@ -131,6 +132,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(liberace!==undefined)return existingSurface(liberace);
  const hayvenhurst=hayvenhurstSurfaceHeight(x,z,previous,{vehicleHeight:bodyHeight});
  if(hayvenhurst!==undefined)return existingSurface(hayvenhurst);
+ if(cornersVehicleBlocked(x,z,previous,bodyHeight)||hayvenhurstPostBlocks(x,z,previous))return passage??null;
  if(gelsonsVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(carWashGroundBlocked(x,z,previous)||previous+bodyHeight+.05>carWashCanopyCeiling(x,z))return passage??null;
  if(mobilGroundBlocked(x,z,previous)||previous+bodyHeight+.05>mobilCanopyCeiling(x,z)||laReinaVehicleBlocked(x,z,bodyHeight))return passage??null;

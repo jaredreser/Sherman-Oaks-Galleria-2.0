@@ -5,7 +5,7 @@ import {drawRoofTape} from './roof-keepsake.mjs';
 import {boothSeat,atWindowBooth} from './window-booth.mjs';
 import {camarilloExit,freewayDeck,footPassage,freewayRamps,rampSection,westShift,westStrip,serviceStreet} from './freeway-plan.mjs';
 import {regionalBounds,regionalRoads,regionalRoadNameAt,riverBankNorth,riverBankSouth,riverPoints,waterHalfWidth} from './regional-roads-plan.mjs';
-import {venturaOutline,sepulvedaOutline,venturaCenterZ,hayvenhurstRoad,hayvenhurstAsphalt} from './road-grid.mjs';
+import {venturaOutline,sepulvedaOutline,venturaCenterZ,hayvenhurstRoad,hayvenhurstAsphalt,hayvenhurstNorthAsphalt,onHayvenhurst} from './road-grid.mjs';
 import {onParkingDrive,parkingDrive,lowerBounds,lowerOutline,lowerOpening,lowerRestaurant,lowerParking,lowerWalls,boothBlocks,tableCenters} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,sepulvedaParkingCut,onSepulvedaParking} from './sepulveda-parking-plan.mjs';
 import {christmasCourt,holidayObstacle} from './holiday-court.mjs';
@@ -16,6 +16,7 @@ import {deloreanHome,deloreanStop} from './delorean.mjs';
 import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaNorthStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
 import {laReinaPlan,laReinaPoint,laReinaHeight} from './la-reina-plan.mjs';
+import {hayvenhurstCorners,cornersPlaceAt} from './hayvenhurst-corners-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
 import {encinoCarWash} from './encino-car-wash-plan.mjs';
 import {mobilStation} from './mobil-station-plan.mjs';
@@ -787,18 +788,21 @@ function isOutside(gx,gz){
  if((f===0&&inRect(gx,gz,anchorBounds))||inRect(gx,gz,mayFootprint))return false;
  return !inside(gx,gz,outer[f]);
 }
-const streetLandmarks=[laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket];
+const streetLandmarks=[laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket,hayvenhurstCorners];
 function streetLocation(gx,gz){
  if(!in2000s()&&Math.hypot(gx-publicPhones.target[0],gz-publicPhones.target[1])<13)return publicPhones.name;
  for(const {visitorStop} of streetLandmarks){
   if(Math.hypot(gx-visitorStop.p[0],gz-visitorStop.p[1])<12)return visitorStop.name;
  }
+ const westCorner=cornersPlaceAt(gx,gz);if(westCorner)return westCorner;
  if(inRect(gx,gz,gelsonsMarket.lot)&&inside(gx,gz,gelsonsMarket.lotOutline))return gelsonsMarket.visitorStop.name;
  if(inRect(gx,gz,encinoCarWash.lot)&&inside(gx,gz,encinoCarWash.lotOutline))return encinoCarWash.visitorStop.name;
  if(inRect(gx,gz,mobilStation.lot))return mobilStation.visitorStop.name;
  if(laReinaHeight(gx,gz,0)!==undefined)return laReinaPlan.name;
  if(insideCastlePark(gx,gz,y))return finishChoice.value==='brick'?'Malibu Castle':'Sherman Oaks Castle Park';
  if(inRect(gx,gz,fireStationPlan.bounds))return fireStationPlan.name;
+ if(Math.abs(gx-hayvenhurstRoad.centerX)<=30&&Math.abs(gz-venturaCenterZ(gx))<=45)return hayvenhurstCorners.name;
+ if(onHayvenhurst(gx,gz))return 'Hayvenhurst Avenue';
  const regionalName=regionalRoadNameAt(gx,gz,y);if(regionalName)return regionalName;
  if(gx-westShift(gz)<=-77 && y>.4)return 'Interstate 405';
  if(!inRect(gx,gz,localMapBounds))return 'Galleria region';
@@ -1028,6 +1032,7 @@ function drawLowerMap(g,draw,frame){
  g.font='11px Arial';g.fillText('Both ramps connect to the same garage.',17,415);g.textAlign='right';g.fillText('N ↑',322,42);g.restore();
 }
 function drawPropertyMap(draw){
+ for(const building of hayvenhurstCorners.buildings)draw(building.outline,'#c3c7b3','#83917a');
  draw(gelsonsMarket.buildingOutline,'#c3c7b3','#83917a');
  draw(encinoCarWash.buildingOutline,'#c3c7b3','#83917a');
  draw(rectOutline(mobilStation.bounds),'#c3c7b3','#83917a');
@@ -1084,7 +1089,7 @@ function drawRegionalMap(g,draw,frame){
  for(const hole of castleParkHoles)draw(hole.poly,['#4b826b','#527d90','#9b6661'][hole.course]);
  for(const water of [castlePark.pond,castlePark.pool])draw(rectOutline(water),'#71aab7');
  for(const bridge of castlePark.bridges)draw(rectOutline(bridge),'#d6a7a0');
- draw(venturaOutline,'#b3bdb0');draw(sepulvedaOutline,'#b3bdb0');draw(hayvenhurstAsphalt,'#b3bdb0');
+ draw(venturaOutline,'#b3bdb0');draw(sepulvedaOutline,'#b3bdb0');draw(hayvenhurstAsphalt,'#b3bdb0');draw(hayvenhurstNorthAsphalt,'#b3bdb0');
  draw(rectOutline([-300,-180,463,-158]),'#b3bdb0');
  draw(westStrip(serviceStreet.west,-169,serviceStreet.east,serviceStreet.south),'#a3aca0');
  draw(westStrip(freewayDeck.west,freewayDeck.north,freewayDeck.east,freewayDeck.south),'#87988b');
