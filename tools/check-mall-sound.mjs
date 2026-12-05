@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {arcadeVolume,createMallSound} from '../dist/mall-sound.mjs';
 import {RISE} from '../dist/plan.mjs';
@@ -15,7 +16,7 @@ for(const [x,z] of [[w+1,n+1],[e-1,s-1],...castleFeaturedGames.map(game=>game.ap
 }
 
 // Exercise the real synthesizer with recording Web Audio adapters. Audio must
-// remain opt-in, play arcade phrases without a movement noise buffer, and stop on mute.
+// start after interaction, play arcade phrases without a movement noise buffer, and stop on mute.
 const calls={contexts:0,buffers:0,starts:[]};
 const parameter=()=>({value:0,setValueAtTime(value){this.value=value},exponentialRampToValueAtTime(value){this.value=value}});
 function node(){return {connect(destination){this.output=destination},disconnect(){}}}
@@ -27,6 +28,7 @@ function source(kind){
 let audio;
 class AudioContext {
  constructor(){calls.contexts++;audio=this;this.currentTime=0;this.sampleRate=8000;this.state='suspended';this.destination=node()}
+ createMediaElementSource(){return node()}
  createGain(){return {...node(),gain:parameter()}}
  createBuffer(channels,length){calls.buffers++;const data=new Float32Array(length);return {getChannelData:()=>data}}
  createBufferSource(){return source('footstep')}
@@ -37,11 +39,19 @@ class AudioContext {
 }
 const previousWindow=globalThis.window;
 try{
- globalThis.window={AudioContext};
- const sound=createMallSound();
+ const prefs=new Map();
+ globalThis.window={AudioContext,localStorage:{getItem:k=>prefs.get(k),setItem:(k,v)=>prefs.set(k,v)}};
+ const tracks=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8').match(/data-tracks="([^"]+)"/)[1];
+ const handlers=new Map(),played=[];
+ const player={paused:true,dataset:{tracks},currentTime:0,addEventListener:(k,f)=>handlers.set(k,f),
+  play(){this.paused=false;played.push(this.src);return Promise.resolve()},pause(){this.paused=true}};
+ const sound=createMallSound(player);assert.equal(sound.enabled,true);
  sound.update(cx,cz,0,true,true);
  assert.equal(calls.contexts,0,'There is no audio allocation before Sound on');
- assert.equal(await sound.toggle(),true);
+ sound.start();
+ for(let i=0;i<3;i++){player.paused=true;handlers.get('ended')()}
+ const order=tracks.split(' ');assert.deepEqual(played,[...order,order[0]]);
+ player.currentTime=17;
  audio.currentTime=.3;sound.update(cx,cz,0,true,true);
  assert.equal(calls.starts.filter(event=>event.kind==='arcade').length,1,'Castle schedules the existing synthesized arcade phrase');
  audio.currentTime=.32;sound.update(cx,cz,0,true,true);sound.update(cx,cz,0,true,true);
@@ -55,10 +65,11 @@ try{
  const beforeMute=calls.starts.length;
  assert.equal(await sound.toggle(),false);audio.currentTime=12;sound.update(cx,cz,0,true,true);
  assert.equal(calls.starts.length,beforeMute,'Sound off suppresses footsteps and arcade phrases');
- assert.equal(await sound.toggle(),true);
+ assert.equal(player.paused,true);assert.equal(createMallSound(player).enabled,false,'Mute survives reload');
+ assert.equal(await sound.toggle(),true);assert.equal(player.currentTime,17);assert.equal(player.paused,false);
  assert.equal(calls.contexts,1);assert.equal(calls.buffers,0,'Walking noise requires no audio buffer');
  await sound.toggle();
 }finally{
  if(previousWindow===undefined)delete globalThis.window;else globalThis.window=previousWindow;
 }
-console.log('Mall sound passed: silent walking, Time-Out and Castle ambience, no coordinate-only 1880s leak, opt-in synthesis, mute and allocation checks.');
+console.log('Mall sound passed: silent walking, Time-Out and Castle ambience, no coordinate-only 1880s leak, three-track loop, saved mute, resume and allocation checks.');

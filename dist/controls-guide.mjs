@@ -67,7 +67,7 @@ export const controlsSections=[
   ['Use the pinball flippers','A / D or Left / Right','Hold the matching key to raise a flipper, then release to lower it. On a phone or tablet, hold the left and right flipper buttons independently. Hit bumpers and FELIX targets for points.']
  ]},
  {id:'screen',title:'Sound, screen, and sharing',rows:[
-  ['Toggle sound','Sound on / Sound off','Use the footer button for the arcade soundscape.'],
+  ['Toggle sound','Sound on / Sound off','Mute or resume the instrumental playlist and arcade sounds. Your choice is saved on this browser.'],
   ['Hide the interface','H or Hide controls','Walk and look around while the controls are hidden.'],
   ['Show the interface again','H, Escape, or a brief click / tap','A brief click or tap also restores the touch pad.'],
   ['Share a view','Copy the page address','The link includes your selected starting place, era, and lighting. It does not share your personal completion progress.']

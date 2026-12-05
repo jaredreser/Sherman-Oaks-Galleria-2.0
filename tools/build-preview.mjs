@@ -50,6 +50,10 @@ const markup=html.match(/<main[\s\S]+?<\/main>/)[0];
 const imageFile=fragment?'shop-views/court-and-shops-small.avif':'shop-views/court-and-shops.webp';
 const image=await readFile(new URL(imageFile,dist));
 let body=markup.replace('./shop-views/court-and-shops.webp','data:image/'+(fragment?'avif':'webp')+';base64,'+image.toString('base64'));
+for(const [path] of markup.matchAll(/\.\/music\/[\w-]+\.mp3/g)){
+ const bytes=await readFile(new URL(path,dist));
+ body=body.replace(path,'data:audio/mpeg;base64,'+bytes.toString('base64'));
+}
 for(const match of markup.matchAll(/\.\/photo-views\/[\w-]+\.webp/g)){
  const ext=fragment?'avif':'webp',path=match[0].replace(/webp$/,ext);
  const bytes=await readFile(new URL(path,dist));

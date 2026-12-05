@@ -108,7 +108,7 @@ root.addEventListener('pointermove',event=>{if(event.buttons)playClock.note(perf
 window.addEventListener('pagehide',()=>{progress.flush();worldDamage.flush()});
 window.addEventListener('blur',()=>{playClock.pause();progress.flush();worldDamage.flush()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){playClock.pause();progress.flush();worldDamage.flush()}});
-const wheel=createWheelWalk(),sound=createMallSound();
+const wheel=createWheelWalk(),sound=createMallSound($('soundtrack'));
 let timeTravel=createTimeTravelState(),modernReturn=null,noticeTimer=null;
 const inWilderness=()=>timeTravel.era==='wilderness';
 const in2000s=()=>timeTravel.era==='modern';
@@ -123,14 +123,19 @@ function travelNotice(message,detail=''){
 }
 $('time-travel-dismiss').onclick=()=>{$('time-travel-notice').hidden=true;clearTimeout(noticeTimer);canvas.focus({preventScroll:true})};
 const soundButton=$('sound-switch');
-soundButton.onclick=async()=>{
- soundButton.disabled=true;
- try{
-  const on=await sound.toggle();
-  soundButton.setAttribute('aria-pressed',String(on));soundButton.textContent=on?'Sound on':'Sound off';
- }catch{soundButton.textContent='Sound unavailable'}
- finally{soundButton.disabled=false;canvas.focus({preventScroll:true})}
-};
+function renderSoundSwitch(){
+ const on=sound.enabled;
+ soundButton.setAttribute('aria-pressed',String(on));
+ soundButton.textContent=on?'Sound on':'Sound off';
+ soundButton.title=on?'Mute music and arcade sounds':'Play music and arcade sounds';
+}
+renderSoundSwitch();
+soundButton.onclick=()=>{sound.toggle();renderSoundSwitch();canvas.focus({preventScroll:true})};
+function startSound(event){
+ if(event.target===soundButton||event.repeat||event.ctrlKey||event.metaKey||event.altKey)return;
+ sound.start();
+}
+for(const event of ['click','pointerup','keydown'])root.addEventListener(event,startSound,{capture:true});
 const bike=createBikeTrip();
 let showBike=null,bikeWorld=null,bikeAction='';
 function syncBike(){showBike?.(bike.s)}
@@ -1601,7 +1606,6 @@ window.addEventListener('hashchange',()=>{
  if(destination&&!go(destination,false))updateBookmark();
 });
 function openStillViews(){
- soundButton.hidden=true;
  const sheet=new Image(),still=$('store-still'),notice=$('loading');
  const views=['elevator-court','inside-comic-city','inside-kb-toys','inside-foot-locker','inside-millers-outpost',
   'inside-software-etc','inside-metropolis-clothing','inside-sam-goody','inside-radio-shack',

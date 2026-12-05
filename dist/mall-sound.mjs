@@ -1,5 +1,3 @@
-// All sounds are synthesized after the visitor opts in. The scene clock advances
-// the arcade sequence, so there are no background timers or downloaded recordings.
 import {SCALE,RISE} from './plan.mjs';
 import {castleArcadeBounds} from './castle-arcade-plan.mjs';
 
@@ -12,20 +10,50 @@ export function arcadeVolume(x,z,y,outdoors,castle=false){
  const near=Math.max(0,1-range/(castle?26:21));
  return near*near;
 }
-export function createMallSound(){
- let context,master,enabled=false,nextCall=0,note=0;
- async function toggle(){
+export function createMallSound(player){
+ const tracks=player.dataset.tracks.split(' ');
+ const preference='galleria-sound-muted';
+ let enabled=true;
+ try{enabled=window.localStorage.getItem(preference)!=='1'}catch{}
+ let context,master,note=0,nextCall=0,track=0,loaded=false,failures=0,pending=null;
+ function start(){
+  if(!enabled||pending)return;
+  if(!loaded){
+   const AudioContext=window.AudioContext||window.webkitAudioContext;
+   if(AudioContext){
+    context=new AudioContext();
+    master=context.createGain();master.gain.value=.44;master.connect(context.destination);
+    const music=context.createGain();music.gain.value=.23;
+    context.createMediaElementSource(player).connect(music);music.connect(context.destination);
+   }else player.volume=.23;
+   player.src=tracks[track];loaded=true;
+  }
+  // Both calls must begin during the gesture on browsers with autoplay limits.
+  if(player.paused||context&&context.state!=='running'){
+   const requests=[];
+   if(context&&context.state!=='running')requests.push(context.resume());
+   if(player.paused)requests.push(player.play());
+   const attempt=Promise.allSettled(requests);
+   pending=attempt;
+   attempt.then(()=>{if(pending===attempt)pending=null});
+  }
+ }
+ function next(){
+  pending=null;track=(track+1)%tracks.length;player.src=tracks[track];start();
+ }
+ player.addEventListener('ended',next);
+ player.addEventListener('playing',()=>{failures=0});
+ player.addEventListener('error',()=>{if(enabled&&++failures<tracks.length)next()});
+ function toggle(){
+  enabled=!enabled;
+  try{window.localStorage.setItem(preference,enabled?'0':'1')}catch{}
+  player.muted=!enabled;
+  if(master)master.gain.value=enabled ? .44 : 0;
   if(enabled){
-   enabled=false;master.gain.value=0;await context.suspend();return false;
-  }
-  if(!context){
-   const Audio=window.AudioContext||window.webkitAudioContext;
-   if(!Audio)return false;
-   context=new Audio();master=context.createGain();master.connect(context.destination);
-
-  }
-  await context.resume();enabled=true;master.gain.value=.44;nextCall=context.currentTime+.2;
-  return true;
+   if(player.error){failures=0;player.load()}
+   start();
+  }else{pending=null;player.pause()}
+  return enabled;
  }
  function pulse(source,filter,time,volume,duration){
   const gain=context.createGain();source.connect(filter);filter.connect(gain);gain.connect(master);
@@ -46,8 +74,8 @@ export function createMallSound(){
   pulse(osc,filter,time,(sweep?.065:.032)*volume,sweep?.31:.115);
   note++;nextCall=time+[.21,.39,.17,1.45,.62,.25,1.9][(note-1)%7];
  }
- return {toggle,get enabled(){return enabled},update(x,z,y,outdoors,castle=false){
-  if(!enabled||context.state!=='running')return;
+ return {start,toggle,get enabled(){return enabled},update(x,z,y,outdoors,castle=false){
+  if(!enabled||context?.state!=='running')return;
   const t=context.currentTime;
   if(t>=nextCall){
    const volume=arcadeVolume(x,z,y,outdoors,castle);
