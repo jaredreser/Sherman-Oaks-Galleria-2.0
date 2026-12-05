@@ -1493,7 +1493,6 @@ function positionCarCamera(car){
 let prevTime=0;
 function tick(time){
  requestAnimationFrame(tick);if(!ready||document.hidden)return;
- const startX=x,startZ=z;
  const dt=Math.min(.05,Math.max(0,(time-prevTime)/1000));prevTime=time;
  if(panel.open&&!$('tribute-content').hidden)return;
  advanceTowerRide(dt);
@@ -1580,8 +1579,7 @@ function tick(time){
  }
  updateTributePrompt(time);
  if(sound.enabled&&!panel.open){
-  const distance=driving<0&&!riding&&bike.s.mode!=='riding'?Math.hypot(x-startX,z-startZ):0;
-  sound.update(distance,gx,gz,y,inWilderness()||finishChoice.value==='brick',in2000s()||isOutside(gx,gz),!inWilderness()&&insideCastleArcade(gx,gz,y));
+  sound.update(gx,gz,y,in2000s()||isOutside(gx,gz),!inWilderness()&&insideCastleArcade(gx,gz,y));
  }
 }
 const settings=new URLSearchParams(window.location.search);
