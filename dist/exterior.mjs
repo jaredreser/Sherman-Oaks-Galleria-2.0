@@ -25,6 +25,7 @@ import {buildEncinoMcdonalds} from './encino-mcdonalds.mjs';
 import {buildVentura76} from './ventura-76.mjs';
 import {buildStCyril} from './st-cyril.mjs';
 import {buildMcgeesStorage} from './mcgees-storage.mjs';
+import {buildCasaDeCadillac} from './casa-de-cadillac.mjs';
 import {diningCrosswalk} from './ventura-dining-plan.mjs';
 import {buildGelsonsMarket} from './gelsons-market.mjs';
 import {buildEncinoCarWash} from './encino-car-wash.mjs';
@@ -45,7 +46,7 @@ import {SCALE,RISE} from './plan.mjs';
 import {buildNorthArrival} from './north-parking.mjs';
 import {boulevard,anchorBounds,anchorWalls,plazaBounds,plazaLink,plazaStairs,plazaNorthStairs,districtBuildings,rectOutline,streetTrees} from './district-plan.mjs';
 
-export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},renovatedHistoric=draw=>draw(),freewayScenery,original,renovated,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps,treeParents,buildCastleArcade}){
+export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalHistoric=draw=>draw(),renovatedHistoric=draw=>draw(),freewayScenery,original,renovated,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps,treeParents,buildCastleArcade}){
  const white=material('enamel cladding',0xebe4d4), buff=material('precast limestone',0xcebda6);
  const curb=material('sidewalk concrete',0xd5c8b1),joint=material('pavement seams',0xa79d89);
  const metal=material('streetlight aluminum',0x919d9b,{metalness:.38,roughness:.44});
@@ -114,6 +115,11 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},renovated
  });
  const vpanel=(a,b,...rest)=>panel(venturaPoint(a),venturaPoint(b),...rest);
  const spanel=(a,b,...rest)=>{const points=sepulvedaLine(a,b);for(let i=1;i<points.length;i++)panel(points[i-1],points[i],...rest)};
+ // Connect the dealer's forecourt and its opposite viewing spot to the
+ // existing McGee's and La Reina sidewalks. Their finished paving sits on top.
+ for(const [start,z,offset] of [[1282,vn,-6],[1376,vs,6]]){
+  shape([[start,z],[1596,z],[1596,z+offset],[start,z+offset]].map(venturaPoint),[],-.041,curb);
+ }
  // Expansion joints and concrete gutter on both boulevards.
  for(const z of [vn,vs])for(const [w,e] of [[-132,sw],[se,850]]){
   const dir=z===vn?-1:1;
@@ -132,11 +138,11 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},renovated
  const stripe=(a,b,width,m)=>(Math.abs(b[0]-a[0])>=Math.abs(b[1]-a[1])?vpanel:spanel)(a,b,-.102,.012,width,m);
  for(const z of [566.8,570]){
   const hx=hayvenhurstRoad.centerX;
-  stripe([-1598,z],[hx-40,z],.10,gold);stripe([hx+40,z],[425,z],.10,gold);stripe([576,z],[1290,z],.10,gold);
+  stripe([-1598,z],[hx-40,z],.10,gold);stripe([hx+40,z],[425,z],.10,gold);stripe([576,z],[1598,z],.10,gold);
  }
  for(const x of [499.2,502.2]){stripe([x,-1190],[x,490],.10,gold);stripe([x,648],[x,1340],.10,gold)}
  // Continue the same lane spacing west of the mall, leaving both junctions clear.
- for(let x=-900-18*37;x<1300;x+=37){
+ for(let x=-900-18*37;x<=1584;x+=37){
   const hx=hayvenhurstRoad.centerX;
   if(x+14>=hx-40&&x<=hx+40||x+14>=422&&x<=581)continue;
   for(const z of [548,588])stripe([x,z],[x+14,z],.13,paint);
@@ -476,11 +482,12 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},renovated
  const castleDetails=buildCastlePark({material,box,panel,beam,cylinder,shape,add,at,canvasMap,asphalt,paint,curb,black,trim,glow,snowCaps,buildCastleArcade});
  buildLaReina({material,box,panel,beam,cylinder,shape,add,at,canvasMap,original,renovated});
  buildHayvenhurstCorners({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
- const boulevardKit={material,box,panel,beam,cylinder,shape,add,at,quad,canvasMap,historic,modernOnly,original,renovated,snowCaps};
+ const boulevardKit={material,box,panel,beam,cylinder,shape,add,at,quad,canvasMap,historic,modernOnly,original,renovated,originalHistoric,renovatedHistoric,snowCaps};
  buildEncinoIhop(boulevardKit);
  buildEncinoMcdonalds(boulevardKit);
  buildStCyril(boulevardKit);
  buildMcgeesStorage(boulevardKit);
+ buildCasaDeCadillac(boulevardKit);
  buildVentura76(boulevardKit);
  for(const [a,b] of diningCrosswalk)panel(a,b,-.095,.012,.16,paint);
  buildGelsonsMarket({material,box,panel,beam,cylinder,shape,add,at,canvasMap});

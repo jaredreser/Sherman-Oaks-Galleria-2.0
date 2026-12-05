@@ -912,7 +912,7 @@ export function buildMall(worldScene) {
  const modernExteriorBatches=new Map(),exteriorBatches=new Map(),roadBatches=new Map(),openBatches=new Map(),closedBatches=new Map();
  const billboards=buildBillboards(scene,world);
  let exteriorDetails;
- variant(exteriorBatches,()=>{exteriorDetails=buildExterior({historic:draw=>variant(shared,draw),modernOnly:draw=>variant(modernExteriorBatches,draw),renovatedHistoric:draw=>variant(renovated,draw),freewayScenery:draw=>variant(roadBatches,draw),original:draw=>variant(openBatches,draw),renovated:draw=>variant(closedBatches,draw),treeParents:{historic:scene,shared:surroundings},buildCastleArcade,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps})});
+ variant(exteriorBatches,()=>{exteriorDetails=buildExterior({historic:draw=>variant(shared,draw),modernOnly:draw=>variant(modernExteriorBatches,draw),originalHistoric:draw=>variant(original,draw),renovatedHistoric:draw=>variant(renovated,draw),freewayScenery:draw=>variant(roadBatches,draw),original:draw=>variant(openBatches,draw),renovated:draw=>variant(closedBatches,draw),treeParents:{historic:scene,shared:surroundings},buildCastleArcade,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps})});
  const parkingRail=(a,b,y,by=y)=>{
   railBetween(a,b,y,by);
   variant(modernExteriorBatches,()=>{

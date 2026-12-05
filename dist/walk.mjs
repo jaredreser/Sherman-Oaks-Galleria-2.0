@@ -23,6 +23,7 @@ import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
 import {stCyril} from './st-cyril-plan.mjs';
 import {mcgeesStorage} from './mcgees-storage-plan.mjs';
+import {casaDeCadillac} from './casa-de-cadillac-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
 import {encinoCarWash} from './encino-car-wash-plan.mjs';
 import {mobilStation} from './mobil-station-plan.mjs';
@@ -432,7 +433,7 @@ const pinball=createFelixPinball($,()=>{
 });
 function closeArcadeGames(){canyon.close();pinball.close()}
 const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,film);dirty=true});
-const boulevardParcels=[encinoIhop,encinoMcdonalds,stCyril,ventura76,mcgeesStorage,mobilStation];
+const boulevardParcels=[encinoIhop,encinoMcdonalds,stCyril,ventura76,mcgeesStorage,casaDeCadillac,mobilStation];
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop)];
 function projectView(){
  if(!camera)return;
@@ -1131,6 +1132,9 @@ function drawRegionalMap(g,draw,frame){
  const [mobilX,mobilZ]=mobilStation.sign.p;
  line([[mobilX,mobilZ],[mobilX-80,mobilZ+90]],k,'#64775c');
  label('MOBIL',mobilX-130,mobilZ+112);
+ const [dealerX,dealerZ]=casaDeCadillac.point(0,9);
+ line([[dealerX,dealerZ],[dealerX-130,dealerZ-120]],k,'#64775c');
+ label('CASA DE CADILLAC',dealerX-355,dealerZ-152);
  label('HAYVENHURST',hayvenhurstRoad.centerX+95,1040,-Math.PI/2);
  line([[340,-718],[740,-718]],1*k,'#64775c');label(finishChoice.value==='brick'?'MALIBU CASTLE':'CASTLE PARK',1000,-718);
  line([[300,-1114],[300,-1215]],1*k,'#64775c');label('LAFD STATION 88',300,-1270);
@@ -1757,11 +1761,13 @@ function openStillViews(){
   }
   if(separate?.naturalWidth){
    const paired=asset.paired==='true';
-   const modernPair=asset.eras==='historic-modern';
-   const sw=separate.naturalWidth/(modernPair?2:1),sh=separate.naturalHeight/(paired?2:1);
+   const threeEras=asset.eras==='all-developed',modernPair=asset.eras==='historic-modern';
+   const columns=threeEras?3:modernPair?2:1;
+   const column=threeEras?(in2000s()?2:originalFinish?0:1):Number(modernPair&&in2000s());
+   const sw=separate.naturalWidth/columns,sh=separate.naturalHeight/(paired?2:1);
    const scale=Math.min(w/sw,h/sh);
    const dw=scale*sw,dh=scale*sh,ctx=still.getContext('2d');
-   ctx.fillStyle='#2b302c';ctx.fillRect(0,0,w,h);ctx.drawImage(separate,modernPair&&in2000s()?sw:0,paired&&originalFinish?sh:0,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;
+   ctx.fillStyle='#2b302c';ctx.fillRect(0,0,w,h);ctx.drawImage(separate,column*sw,paired&&originalFinish?sh:0,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;
   }
   const sw=sheet.naturalWidth/3,sh=sheet.naturalHeight/Math.ceil(views.length/3);
   const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;

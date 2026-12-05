@@ -83,6 +83,18 @@ model.setModern(false);checkName(true,'Leaving 2000s restores 1980s');
 
 // The first 2000s visit builds its scene once. After that warm-up, ordinary era
 // travel must not allocate new scene geometry, materials, textures or canvases.
+// The dealership shares its glass and signs across decades. Exactly one set
+// of display cars should be visible, including after leaving the 2000s.
+const inventories=new Map();
+for(const era of ['photo','modern','brick','modern','photo']){
+ model.setFinish(era!=='brick');model.setModern(era==='modern');
+ const visible=[];
+ parent.traverseVisible(node=>{if(node.material?.name==='Casa de Cadillac showroom automobiles')visible.push(node.geometry)});
+ assert.equal(visible.length,1,era+' shows one Cadillac inventory');
+ if(inventories.has(era))assert.strictEqual(visible[0],inventories.get(era));
+ inventories.set(era,visible[0]);
+}
+assert.equal(new Set(inventories.values()).size,3,'Each decade has its own display cars');
 function snapshot(){
  const result={geometries:new Set(),materials:new Set(),textures:new Set()};
  parent.traverse(node=>{

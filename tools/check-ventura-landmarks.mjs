@@ -21,6 +21,8 @@ import {ventura76,station76VehicleBlocked} from '../dist/ventura-76-plan.mjs';
 import {stCyril,churchVehicleBlocked} from '../dist/st-cyril-plan.mjs';
 import {courtyardHotel} from '../dist/courtyard-marriott-plan.mjs';
 import {mcgeesStorage,mcgeesVehicleBlocked} from '../dist/mcgees-storage-plan.mjs';
+import {casaDeCadillac as cadillac,cadillacVehicleBlocked} from '../dist/casa-de-cadillac-plan.mjs';
+import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 import {hiddenVehicleHomes} from '../dist/hidden-vehicles-plan.mjs';
 
 const deanStation=roadsideDisplays.find(display=>display.id==='dean');
@@ -43,11 +45,13 @@ assert(stCyril.lot[0]>deanStation.p[0]&&stCyril.lot[2]<ventura76.lot[0]&&ventura
 assert(ventura76.sign.p[0]>courtyardHotel.bounds[0]&&ventura76.sign.p[0]<courtyardHotel.bounds[2]);
 const optimus=hiddenVehicleHomes.find(home=>home.id==='optimus-prime');
 assert(mcgeesStorage.lot[0]>optimus.p[0]);
-for(const [site,side] of [[stCyril,1],[ventura76,1],[mcgeesStorage,-1]]){
+assert(cadillac.lot[0]>Math.max(...[-1,1].map(side=>laReinaPoint(side*laReinaPlan.outside,laReinaPlan.wingStart)[0])));
+assert(cadillac.lot[2]+10<regionalBounds[2]);
+for(const [site,side] of [[stCyril,1],[ventura76,1],[mcgeesStorage,-1],[cadillac,-1]]){
  assert(site.lotOutline.every(([x,z])=>side*(z-venturaCenterZ(x))>=40-1e-6));
 }
 assert(mobilStation.lotOutline.every(([x,z])=>z>venturaCenterZ(x)+40&&x<=sepulvedaCenterX(z)-37.99));
-for(const {lot:[w,n,e,s]} of [stCyril,ventura76,mcgeesStorage,mobilStation]){
+for(const {lot:[w,n,e,s]} of [stCyril,ventura76,mcgeesStorage,mobilStation,cadillac]){
  for(const {bounds} of backgroundBuildings)assert(e<bounds[0]||w>bounds[2]||s<bounds[1]||n>bounds[3]);
 }
 const [executive,professional]=hayvenhurstCorners.buildings;
@@ -97,7 +101,7 @@ for(const era of ['brick','photo','modern']){
   }
   assert.fail(era+' car stopped at '+[car.x,car.z]+' going to '+b);
  }
- for(const {visitorStop} of [laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket,hayvenhurstCorners,ihop,mcd,stCyril,ventura76,mcgeesStorage]){
+ for(const {visitorStop} of [laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket,hayvenhurstCorners,ihop,mcd,stCyril,ventura76,mcgeesStorage,cadillac]){
   assert(places.some(p=>p.id===visitorStop.id));
   assert.equal(floor(visitorStop.p),visitorStop.height);
  }
@@ -215,6 +219,26 @@ for(const era of ['brick','photo','modern']){
  assert(mcgeesVehicleBlocked(...mcgeesStorage.roofSample,0,1.55));
  assert.equal(flightSolidHeight(...mcgeesStorage.roofSample,modern),mcgeesStorage.roof);
  assert.equal(flightSolidHeight(...mcgeesStorage.signSample,modern),mcgeesStorage.signTop);
+
+ const casa=cadillac.point;
+ // Arrive from the theatre on Ventura, pass in both directions and enter on foot.
+ drive([1360,venturaCenterZ(1360)+12],[1580,venturaCenterZ(1580)+12]);
+ drive([1580,venturaCenterZ(1580)-12],[1360,venturaCenterZ(1360)-12]);
+ walk(cadillac.visitorStop.p,casa(2,-.7));walk(casa(-20,.48),casa(21,.48));
+ walk(casa(2,-.7),casa(2,12));walk(casa(2,12),casa(2,4.25));
+ walk(casa(2,4.25),casa(-12,4.25));walk(casa(2,4.25),casa(12,4.25));
+ walk(casa(2,11.9),casa(7.6,11.9));walk(casa(16.4,4),casa(16.4,18));
+ assert.equal(floor(casa(-6,3.4)),null);assert.equal(floor(casa(15,10)),null);
+ assert.equal(floor(casa(2,15)),null);
+ for(const [u,v] of cadillac.displayCars)assert.equal(floor(casa(u,v)),null);
+ for(const [u,v] of cadillac.palms)assert.equal(floor(casa(u,v)),null);
+ assert(cadillacVehicleBlocked(...casa(2,7),0,1.55));
+ assert(!cadillacVehicleBlocked(...casa(20.5,11),0,1.55));
+ assert.equal(flightSolidHeight(...casa(0,10),modern),cadillac.roofTop);
+ assert.equal(flightSolidHeight(...casa(2.5,cadillac.signatureV),modern),cadillac.signatureTop);
+ const {a,b,top}=cadillac.fin;
+ assert.equal(flightSolidHeight(...casa((a[0]+b[0])/2,(a[1]+b[1])/2),modern),top);
+
 
 }
 console.log(walks+' unobstructed walking routes and '+drives+' driving routes passed across the three developed eras, including canopy and booth clearances.');
