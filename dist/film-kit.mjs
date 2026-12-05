@@ -80,5 +80,5 @@ export function createFilmKit({add,at,variant,material,reflections}){
   [cube,plane,sphere,...cylinders.values()].forEach(g=>g.dispose());
  }
  function build(draw,visibleDistance){distance=visibleDistance;draw({mat,print,reflections,mode,prop})}
- return {build,finishBuild};
+ return {build,finishBuild,combinePaints};
 }

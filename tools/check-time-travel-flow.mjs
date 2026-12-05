@@ -28,6 +28,9 @@ import {movieVehicleHomes,movieVehicleStops} from '../dist/movie-vehicles-plan.m
 import {getDirectoryPlaces,directoryMapPlaces} from '../dist/curated-directory.mjs';
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 import {explorationCatalog} from '../dist/exploration-catalog.mjs';
+import {northGarageBounds} from '../dist/north-parking.mjs';
+import {venturaCenterZ} from '../dist/road-grid.mjs';
+import {valleyTributes} from '../dist/valley-tributes.mjs';
 import {insideTowerRecords} from '../dist/tower-records-plan.mjs';
 import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
 import {insideCornerOffice} from '../dist/corner-office-plan.mjs';
@@ -144,7 +147,7 @@ function harness(){
  const location=new URL('https://example.test/');
  const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,insideCornerOffice,roofServiceLanding,
   movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,protectorStop,camarilloExit,freewayDeck,
-  getDirectoryPlaces,directoryMapPlaces,progress,progressUI,
+  getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,regionalBounds,rampModel:null,
   camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
@@ -1427,3 +1430,54 @@ console.log('A-Team controller passed: real placement button/callbacks, slow-spe
  assert.deepEqual(e.progress.snapshot(),journal);
 }
 console.log('Damage lifecycle controller passed: safe driver/walker era transitions, retained era-specific holes, safe scenery restore, ghost exception, and preserved other-era damage/discovery progress.');
+
+// Walk the last stretch from the public side of every street, shop, or roof
+// display using the same incremental movement and collision rules as playing.
+{
+ const {ctx:walker,flow:controls}=harness();
+ walker.ready=true;walker.timeTravel=travel.unlockTimeTravel(walker.timeTravel);
+ let visits=0;
+ for(const era of ['brick','photo','modern']){
+  controls.changeFinish(era);
+  for(const stop of valleyTributes.filter(t=>t.eras.includes(era)&&t.id!=='liberace')){
+   const [x,z]=plan.world(stop.p),sn=Math.sin(stop.yaw),cs=Math.cos(stop.yaw);
+   const targetX=x+stop.aim[0]*cs+stop.aim[2]*sn,targetZ=z-stop.aim[0]*sn+stop.aim[2]*cs;
+   const from=4,to=2.1;
+   walker.x=targetX+sn*from;walker.z=targetZ+cs*from;walker.y=walker.eyeY=stop.y;walker.viewId=null;
+   for(let i=0;i<32;i++)controls.step(-sn*(from-to)/32,-cs*(from-to)/32);
+   const remaining=Math.hypot(walker.x-targetX,walker.z-targetZ);
+   assert(Math.abs(remaining-to)<.06,era+' '+stop.id+' last walking approach ended '+remaining.toFixed(2)+' m away');
+   assert(Math.abs(walker.y-stop.y)<.4,era+' '+stop.id+' reached its floor');
+   visits++;
+  }
+ }
+ console.log('Walked the final approach to all 15 street, shop and rooftop tributes in '+visits+' eligible era/placement combinations.');
+}
+
+// Follow the public route between the Hayvenhurst driveway, the Ventura shop
+// windows and the river crossing, then make a fly-by with the real chase camera.
+{
+ const {ctx:e,flow:f}=powerControllerHarness();
+ const travelOnFoot=(from,to)=>{
+  [e.x,e.z]=plan.world(from);e.y=e.eyeY=0;e.viewId=null;
+  for(const p of to){
+   const [endX,endZ]=plan.world(p),dx=endX-e.x,dz=endZ-e.z,n=Math.ceil(Math.hypot(dx,dz)/.19);
+   for(let i=0;i<n;i++)f.step(dx/n,dz/n);
+   assert(Math.hypot(e.x-endX,e.z-endZ)<.1,'Public road to '+p.join(',')+' must remain traversable');
+  }
+ };
+ travelOnFoot([-680,1220],[[-680,venturaCenterZ(-680)], [1068,venturaCenterZ(1068)], [501,venturaCenterZ(501)], [501,-982]]);
+ const pool=valleyTributes.find(t=>t.id==='liberace'),[px,pz]=plan.world(pool.p);
+ const slot=e.deloreanSlot,car=e.cars[slot];
+ f.driveMode(slot);Object.assign(car,{x:pool.p[0],z:pool.p[1]+165,y:17,hoverTarget:17,flightMode:'hover',flightBlend:1,yaw:0,speed:0});
+ e.northGarageBounds=northGarageBounds;e.camera.aspect=390/844;e.camera.updateProjectionMatrix();
+ let visibleFrames=0;
+ for(let i=0;i<240;i++){
+  driving.advanceCar(car,{forward:true},1/30,true,f.otherObstacle,false,false);
+  powerPose(e,car);f.positionCarCamera(car);e.camera.updateMatrixWorld();
+  const screen=new T.Vector3(px,0,pz).project(e.camera);
+  if(Math.abs(e.z-pz)<65&&Math.abs(screen.x)<.94&&Math.abs(screen.y)<.88&&screen.z>0&&screen.z<1)visibleFrames++;
+ }
+ assert(visibleFrames>30,'The piano pool stays framed for more than a second in the normal flight camera');
+ console.log('Traversed Hayvenhurst, Ventura and Sepulveda to Station 88. The DeLorean fly-by framed the pool for '+visibleFrames+' frames.');
+}

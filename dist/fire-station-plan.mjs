@@ -7,6 +7,8 @@ const inside=(x,z,[w,n,e,s])=>x>=w&&x<=e&&z>=n&&z<=s;
 const bounds=freeze([216,-1154,463,-895]);
 const building=freeze([237,-1114,354,-966]);
 const apron=freeze([354,-1060,463,-948]);
+// The southern apparatus door is raised over a shallow dayroom display bay.
+const dayroom=freeze({index:2,bounds:freeze([346.4,-982-3.05/M,354,-982+3.05/M]),height:5.15});
 const roofUnits=freeze([
  freeze({bounds:freeze([255,-1100,272,-1086]),height:9.55}),
  freeze({bounds:freeze([260,-994,278,-981]),height:9.35})
@@ -14,7 +16,7 @@ const roofUnits=freeze([
 
 export const fireStationPlan=freeze({
  id:'fire-station-88',name:'LAFD Fire Station 88',bounds,outline:rect(bounds),
- building,wallHeight:8.64,roofTop:8.80,roofUnits,
+ building,dayroom,wallHeight:8.64,roofTop:8.80,roofUnits,
  apron,apronOutline:rect(apron),driveway:freeze([463,-1030]),
  truckHome:freeze({p:freeze([409,-1030]),yaw:Math.PI/2}),
  bays:freeze([-1030,-1006,-982].map(z=>freeze({p:freeze([354,z]),width:6.1,height:5.15}))),
@@ -42,7 +44,13 @@ export function fireStationVehicleBlocked(x,z){
 
 export function fireStationHeight(x,z,previous){
  if(!inside(x,z,bounds))return undefined;
- if(inside(x,z,building)||fixtureAt(x,z,.16))return null;
+ if(inside(x,z,building)){
+  const [back,north,,south]=dayroom.bounds;
+  // Keep the back wall, guitar and chair solid while allowing pedestrians
+  // to enter past the rolled door and read the clipping from the room.
+  if(x<back+1.15/M||z<north+.22/M||z>south-.22/M)return null;
+ }
+ if(fixtureAt(x,z,.16))return null;
  if(Math.abs(previous)>.34)return null;
  return x>=463?-.11:0;
 }

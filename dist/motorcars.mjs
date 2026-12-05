@@ -255,5 +255,5 @@ export function createMotorcars(scene){
   }
  }
  for(const [i,home] of fleetHomes.entries())setPlayer(...home.p,home.y??0,home.yaw,0,i);
- return {setPlayer,setWilderness,setEra:timeMachine.setEra,setDriver(slot){timeMachine.setOccupied(cars[slot]===timeMachine.root)}};
+ return {setPlayer,setWilderness,vehicleAt:slot=>cars[slot],setEra:timeMachine.setEra,setDriver(slot){timeMachine.setOccupied(cars[slot]===timeMachine.root)}};
 }

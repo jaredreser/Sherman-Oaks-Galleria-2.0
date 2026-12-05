@@ -87,7 +87,13 @@ export function buildFireStation({material,box,panel,beam,cylinder,shape,add,at,
  for(const z of [-1038,-1016,-994,-972])panel([356,z],[461,z],.025,.009,.024,silver);
 
  const [w,n,e,s]=station.building;
- masonry([(w+e)/2,(n+s)/2],station.wallHeight/2,(e-w)*M,station.wallHeight,(s-n)*M);
+ const {bounds:[back,bayNorth,,baySouth],height:clearance}=station.dayroom;
+ const wing=(x0,z0,x1,z1,low,high)=>masonry([(x0+x1)/2,(z0+z1)/2],(low+high)/2,(x1-x0)*M,high-low,(z1-z0)*M);
+ wing(w,n,back,s,0,station.wallHeight);
+ wing(back,n,e,bayNorth,0,station.wallHeight);
+ wing(back,baySouth,e,s,0,station.wallHeight);
+ wing(back,bayNorth,e,baySouth,clearance,station.wallHeight);
+ slab(station.dayroom.bounds,.015,.035,curb);
  slab(station.building,station.roofTop,.16,roof);
  for(const [a,b] of [[[w,n],[e,n]],[[e,n],[e,s]],[[e,s],[w,s]],[[w,s],[w,n]]])panel(a,b,8.73,.14,.15,silver);
  const fx=e+.022/M;
@@ -101,17 +107,23 @@ export function buildFireStation({material,box,panel,beam,cylinder,shape,add,at,
 
  for(const [index,bay] of station.bays.entries()){
   const z=bay.p[1],half=bay.width/M/2;
-  box([fx,z],bay.height/2,.05,bay.height,bay.width,black);
-  box([fx+.04/M,z],bay.height/2,.05,bay.height-.13,bay.width-.13,doors);
   for(const side of [-1,1])box([fx+.07/M,z+side*(half-.10)],bay.height/2,.11,bay.height,.09,silver);
-  for(let i=1;i<8;i++)panel([fx+.08/M,z-half+.13],[fx+.08/M,z+half-.13],i*bay.height/8,.035,.035,black);
-  for(const side of [-1,1]){
-   const cz=z+side*bay.width*.245/M;
-   box([fx+.10/M,cz],3.59,.035,.69,bay.width*.42,glass);
-   box([fx+.12/M,cz],3.59,.04,.72,.065,silver);
+  if(index!==station.dayroom.index){
+   box([fx,z],bay.height/2,.05,bay.height,bay.width,black);
+   box([fx+.04/M,z],bay.height/2,.05,bay.height-.13,bay.width-.13,doors);
+   for(let i=1;i<8;i++)panel([fx+.08/M,z-half+.13],[fx+.08/M,z+half-.13],i*bay.height/8,.035,.035,black);
+   for(const side of [-1,1]){
+    const cz=z+side*bay.width*.245/M;
+    box([fx+.10/M,cz],3.59,.035,.69,bay.width*.42,glass);
+    box([fx+.12/M,cz],3.59,.04,.72,.065,silver);
+   }
+   box([fx+.10/M,z],bay.height/2,.08,bay.height,.09,black);
+   box([fx+.12/M,z],1.20,.045,.08,.52,silver);
+  }else{
+   // Raised section and horizontal track, leaving the opening clear beneath.
+   for(let j=0;j<6;j++)box([fx-(.08+j*.16)/M,z],bay.height-.13,.156,.095,bay.width-.12,doors);
+   for(const side of [-1,1])box([fx-1.09/M,z+side*(half-.18)],bay.height-.20,2.24,.08,.07,silver);
   }
-  box([fx+.10/M,z],bay.height/2,.08,bay.height,.09,black);
-  box([fx+.12/M,z],1.20,.045,.08,.52,silver);
   face('bay',[fx+.13/M,z+3.7],[fx+.13/M,z-3.7],5.91,.80);
   box([fx+.14/M,z],5.37,.23,.12,.70,black);
   box([fx+.27/M,z],5.35,.035,.06,.50,glow);

@@ -28,6 +28,7 @@ import {buildCanyonCabinet} from './canyon-cabinet.mjs';
 import {buildFelixPinballCabinet} from './felix-pinball-cabinet.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
+import {createValleyTributes} from './valley-tributes.mjs';
 import {buildBillboards} from './billboards.mjs';
 import {buildModernGalleria} from './modern-galleria.mjs';
 import {createDistantNeighborhood} from './distant-neighborhood.mjs';
@@ -48,6 +49,7 @@ export function buildMall(worldScene) {
  function setModern(enabled){
   modernEnabled=!!enabled;
   exteriorDetails?.setEra(modernEnabled?'modern':finishPhoto?'photo':'brick');
+  tributes.setEra(modernEnabled?'modern':finishPhoto?'photo':'brick');
   if(enabled&&!redevelopment){redevelopment=buildModernGalleria(worldScene);redevelopment.setSnow(snowEnabled)}
   scene.visible=!enabled;modernParking.visible=enabled;
   if(redevelopment)redevelopment.group.visible=enabled;
@@ -940,17 +942,31 @@ export function buildMall(worldScene) {
  for(const p of [[202,248],[141,238]]){
   const light=new T.PointLight(0xff7187,13,7,2);light.position.copy(at(p,2.7));photoGroup.add(light);
  }
- function emit(source,parent){
+ function emit(source,parent,castShadows=true){
   for(const [m,b] of source){
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
    if(b.colors)g.setAttribute('color',new T.Float32BufferAttribute(b.colors,3));
-   g.computeBoundingSphere();const mesh=new T.Mesh(g,m);mesh.castShadow=!m.transparent&&m!==signMat;mesh.receiveShadow=!m.transparent;
+   g.computeBoundingSphere();const mesh=new T.Mesh(g,m);mesh.castShadow=castShadows&&!m.transparent&&m!==signMat;mesh.receiveShadow=!m.transparent;
    if(m===skylightG||m===roofGlazing)snowGlazingMeshes.push(mesh);
    if(m===snowCaps){mesh.visible=snowEnabled;snowCapMeshes.push(mesh)}
    parent.add(mesh);
   }
  }
  const filmKit=createFilmKit({add,at,variant,material,reflections});
+ // Each display keeps its own bounds for culling. Consolidate opaque paint
+ // while retaining artwork, glass and the glove's individually shaded sequins.
+ const tributes=createValleyTributes(surroundings,group=>{
+  const batch=new Map();
+  variant(batch,()=>{
+   for(const part of [...group.children]){
+    const m=part.material;
+    if(!part.isMesh||!m.isMeshStandardMaterial||m.map||m.transparent||m.vertexColors||m.emissive.getHex())continue;
+    add(part.geometry,m,part.position,part.quaternion,part.scale);
+    group.remove(part);
+   }
+  });
+  emit(filmKit.combinePaints(batch),group,false);
+ });
  filmKit.build(buildFilmPhones,46);
  for(const build of [buildFilmShopping,buildFilmCurios,buildFilmReflections,buildFilmTempest])filmKit.build(build,28);
  filmKit.finishBuild(emit,{shared:scene,brick:earlyGroup,photo:photoGroup});
@@ -982,6 +998,7 @@ export function buildMall(worldScene) {
   finishPhoto=!!photo;
   billboards.setFinish(finishPhoto);
   exteriorDetails?.setEra(modernEnabled?'modern':finishPhoto?'photo':'brick');
+  tributes.setEra(modernEnabled?'modern':finishPhoto?'photo':'brick');
   exteriorDetails?.setTreeGrowth(photo);
   timeOutRoom.setFinish(photo);
   openRoad.visible=!photo;closedRoad.visible=photo;
@@ -1000,7 +1017,7 @@ export function buildMall(worldScene) {
  [boxG,cylG,roundG,...temps].forEach(g=>g.dispose());
  return {
   setChristmas,setSnow,setBotScan,windowBooth,setModern,
-  neighborhoodStats:distantNeighborhood.stats,
+  neighborhoodStats:distantNeighborhood.stats,tributes,
   bankCanyonSeat,bankCastleCanyonSeat,
   setFreewayVisible(visible){freewayGroup.visible=visible},
   setFinish,setCinemaProgram,showProjection,redrawStorefrontSigns:storefrontSigns.redraw,

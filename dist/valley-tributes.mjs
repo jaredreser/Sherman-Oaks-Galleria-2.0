@@ -1,0 +1,84 @@
+import * as T from './vendor/three.module.min.js';
+import {mallDisplays,buildMallDisplay} from './tribute-mall-and-service.mjs';
+import {roadsideDisplays,buildRoadsideDisplay} from './tribute-residential-and-roadside.mjs';
+import {plazaDisplays,buildPlazaDisplay} from './tribute-plaza-rooftop-and-ranch.mjs';
+import {recreationDisplays,buildRecreationDisplay} from './tribute-antiques-and-ballfields.mjs';
+import {tributeHistories} from './tribute-history.mjs';
+import {createTributeKit} from './tribute-kit.mjs';
+import {world,grid} from './plan.mjs';
+import {worldDamage,preservesDamageSupport} from './world-damage.mjs';
+import {liberaceHouse} from './liberace-house-plan.mjs';
+
+const sets=[[mallDisplays,buildMallDisplay],[roadsideDisplays,buildRoadsideDisplay],[plazaDisplays,buildPlazaDisplay],[recreationDisplays,buildRecreationDisplay]];
+export const valleyTributes=sets.flatMap(([locations,build])=>locations.map(location=>({
+ ...location,...tributeHistories[location.id],build,
+ discovery:location.id==='liberace'?liberaceHouse.discovery.id:'tribute-'+location.id
+})));
+
+export function createValleyTributes(parent,batch){
+ const up=new T.Vector3(0,1,0),ray=new T.Raycaster(),screen=new T.Vector3(),delta=new T.Vector3();
+ const roots=new Map(),targets=new Map();
+ const objects=new T.Group();objects.name='Valley tributes';parent.add(objects);
+ for(const t of valleyTributes){
+  const [x,z]=world(t.p),origin=new T.Vector3(x,t.y,z);
+  const aim=new T.Vector3(...t.aim).applyAxisAngle(up,t.yaw).add(origin);
+  targets.set(t.id,aim);
+  if(t.id==='liberace')continue; // The pool and keyboard are already part of the house.
+  const group=new T.Group();group.name='Valley tribute · '+t.title;group.userData.tributeId=t.id;
+  group.position.copy(origin);group.rotation.y=t.yaw;objects.add(group);roots.set(t.id,group);
+  t.build(t.id,createTributeKit(group));
+  if(batch)batch(group);
+ }
+ function setEra(era){
+  for(const t of valleyTributes){const g=roots.get(t.id);if(g)g.visible=t.eras.includes(era)}
+ }
+ // Run only near a candidate and only while the player can actually see the set.
+ // Ignore clear glazing, but allow closed walls, vehicles and shrubs to hide a prop.
+ function find(camera,era,player,scene,ownCar){
+  if(era==='wilderness')return null;
+  camera.updateMatrixWorld();
+  for(const t of valleyTributes){
+   if(!t.eras.includes(era))continue;
+   const aim=targets.get(t.id),pool=t.id==='liberace';
+   const aerial=pool&&camera.position.y>aim.y+4;
+   const reach=pool?(aerial?65:16):6;
+   if(Math.hypot(player.x-aim.x,player.z-aim.z)>reach||Math.abs(player.y-aim.y)>reach)continue;
+   if(!pool&&Math.abs(player.y+1.5-aim.y)>3.2)continue;
+   screen.copy(aim).project(camera);
+   if(screen.z< -1||screen.z>1||Math.abs(screen.x)>.94||Math.abs(screen.y)>.88)continue;
+   delta.subVectors(aim,camera.position);
+   if(!pool&&(delta.x*Math.sin(t.yaw)+delta.z*Math.cos(t.yaw))>0)continue;
+   const length=delta.length();if(length<.08)continue;
+   ray.set(camera.position,delta.normalize());ray.near=.04;ray.far=length+.12;
+   const candidates=[];
+   scene.traverseVisible(o=>{
+    if(!o.isMesh||o.material?.visible===false||o.material?.transparent&&o.material.opacity<.70)return;
+    if(ownCar){for(let p=o;p;p=p.parent)if(p===ownCar)return}
+    candidates.push(o);
+   });
+   const hits=ray.intersectObjects(candidates,false);
+   for(const hit of hits){
+    const mat=Array.isArray(hit.object.material)?hit.object.material[hit.face?.materialIndex??0]:hit.object.material;
+    if(!mat||mat.transparent&&mat.opacity<.70)continue;
+    // The damage shader can remove a visible fragment without changing the
+    // triangles used by Three's raycaster. Match that cut when testing a view.
+    if(worldDamage.activeEra){
+     const [gx,gz]=grid([hit.point.x,hit.point.z]);
+     if(worldDamage.surfaceRemoved(gx,gz,hit.point.y,{support:preservesDamageSupport(mat)&&hit.face?.normal.y>.5})){
+      let clipped=false;
+      for(let p=hit.object;p;p=p.parent){
+       if(p.userData.noWorldDamage)break;
+       if(p===parent.parent){clipped=true;break}
+      }
+      if(clipped)continue;
+     }
+    }
+    if(pool&&/^Liberace .*?(pool|key|water)/i.test(mat.name))return t;
+    for(let p=hit.object;p;p=p.parent)if(p.userData.tributeId===t.id)return t;
+    break;
+   }
+  }
+  return null;
+ }
+ return {setEra,find};
+}

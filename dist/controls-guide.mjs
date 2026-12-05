@@ -49,6 +49,7 @@ export const controlsSections=[
   ['Return to the 2000s entrance','2000s Open air','Arrive on foot at Ventura and Sepulveda, facing the Galleria. Select it again to return there.'],
   ['Return to the 1880s trail','Return to trail, M, or Reset view','Once that era is unlocked, these controls bring you and the DeLorean back to the clearing beside the trail marker.'],
   ['Change the atmosphere','Lighting menu','Choose Day, Night, Cloudy, Sunset, or Xmas. Each different setting restores five free era changes. The 1880s landscape starts in daylight.'],
+  ['Read a Valley tribute','Read about, E on foot, or I in a vehicle','Look at the prop up close. Reopen a discovered story in the Visitors Guide under Valley tributes.'],
   ['Check completion','Explored percentage','Open Your progress to see your discoveries, places visited, driving, and active play time.'],
   ['Use menus with a keyboard','Tab / Shift + Tab, then Enter or Space','Use arrow keys in a selection menu. Click the game scene afterward to resume movement.']
  ]},

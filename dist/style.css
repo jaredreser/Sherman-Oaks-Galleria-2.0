@@ -432,3 +432,14 @@ html,body{margin:0;height:100%}
  #galleria-window #controls-content .controls-essentials .controls-row{padding:11px 13px}
  #galleria-window #controls-content .controls-section .controls-row{gap:4px;padding:12px 0}
 }
+
+#galleria-window #tribute-action{pointer-events:auto;max-width:100%;min-height:44px;margin-top:7px;padding:7px 12px;border:1px solid #e1d0a5;border-radius:4px;background:#183e34;color:#fff9e8;font-weight:700;font-size:14px;text-align:left}
+#galleria-window #tribute-count{float:right;margin-right:6px;font-size:14px;font-weight:400}
+#galleria-window #tribute-guide ul{margin:0;padding:0;list-style:none}
+#galleria-window #tribute-guide li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #d9d1bd}
+#galleria-window #tribute-guide li button{min-height:44px;padding:2px 0;text-align:left;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#galleria-window #tribute-guide li small{flex-shrink:0;font-size:13px;color:#48594f}
+#galleria-window #tribute-content{max-width:57ch;font-size:17px;line-height:1.6}
+#galleria-window #tribute-story{margin:0 0 1em}
+#galleria-window #tribute-source{color:#315447;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+@media(max-width:535px){#galleria-window #tribute-guide li{display:block}#galleria-window #tribute-guide li small{display:block;margin-top:3px}}

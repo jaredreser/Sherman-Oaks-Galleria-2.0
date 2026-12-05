@@ -52,6 +52,7 @@ import {getDirectoryPlaces,directoryMapPlaces} from './curated-directory.mjs';
 import {createExplorationProgress} from './exploration-progress.mjs';
 import {explorationCatalog,createExplorationObserver} from './exploration-catalog.mjs';
 import {createActivePlayClock} from './exploration-activity.mjs';
+import {createTributeReader} from './tribute-reader.mjs';
 import {createProgressUI} from './progress-ui.mjs';
 import {insideAnimationStudio} from './animation-studio-plan.mjs';
 import {insideCornerOffice} from './corner-office-plan.mjs';
@@ -64,6 +65,24 @@ const progress=createExplorationProgress({catalog:explorationCatalog});
 const discoveryObserver=createExplorationObserver(progress),playClock=createActivePlayClock();
 const progressUI=createProgressUI({button:$('progress-meter'),content:$('progress-content')});
 progressUI.render(progress.snapshot());
+const tributeReader=createTributeReader($,progress,openPanel);
+$('tribute-action').onclick=activateNearbyTribute;
+let nextTributeSample=0,lastTributeView='';
+function activateNearbyTribute(){
+ // A directory jump or an era change can precede the next proximity sample.
+ nextTributeSample=0;lastTributeView='';updateTributePrompt(performance.now());
+ if(tributeReader.near())tributeReader.openNearby();
+}
+function updateTributePrompt(time){
+ if(panel.open||!model||!camera||time<nextTributeSample)return;
+ nextTributeSample=time+230;
+ const pose=[timeTravel.era,x,y,z,driving,worldDamage.revision,...camera.matrixWorld.elements,...camera.projectionMatrix.elements].join(',');
+ if(pose===lastTributeView)return;
+ lastTributeView=pose;
+ const t=model.tributes.find(camera,timeTravel.era,{x,y,z},scene,driving>=0?motors?.vehicleAt(driving):null);
+ if(t)recordDiscovery('eggs',t.discovery);
+ tributeReader.updatePrompt(t,driving>=0||bike.active());
+}
 let nextProgressSample=0,nextProgressPaint=0;
 function recordDiscovery(group,id){
  if(!ready)return false;
@@ -1206,8 +1225,10 @@ function openPanel(type){
  panel.classList.toggle('guide-reader',['help','directory','progress'].includes(type));
  panel.classList.toggle('pinball-player',type==='pinball');
  $('panel-back').hidden=type!=='controls';
- for(const name of ['directory','help','controls','stock','photo','cinema','canyon','pinball','history','keepsake','arcade','progress'])$(name+'-content').hidden=name!==type;
+ for(const name of ['directory','help','controls','stock','photo','cinema','canyon','pinball','history','keepsake','arcade','progress','tribute'])$(name+'-content').hidden=name!==type;
  $('panel-title').textContent=dir?'Floor directory':stock?placeName(currentShop.view,finishChoice.value).slice(7):'Visitor guide';$('panel-kicker').textContent='SHERMAN OAKS GALLERIA';
+ if(type==='tribute')tributeReader.renderCard();
+ if(type==='help')tributeReader.renderGuide();
  if(type==='controls'){$('panel-title').textContent='Controls';renderControlsGuide($('controls-content'))}
  if(type==='progress'){$('panel-title').textContent='Your progress';progressUI.render(progress.snapshot())}
  if(type==='arcade'){
@@ -1244,7 +1265,7 @@ function openPanel(type){
   showItem(stock.featured??0);
  }
  if(dir){mapLevel=currentMap();renderMap()}if(!panel.open)panel.showModal();(stock?$('stock-select'):type==='progress'?$('progress-summary'):type==='arcade'?$('arcade-lineup-intro'):type==='controls'?$('controls-intro'):type==='help'?$('open-controls'):type==='photo'?$('photo-hold'):type==='cinema'?$('program-film'):type==='canyon'?$('canyon-start'):type==='pinball'?$('pinball-launch'):type==='keepsake'?$('flip-tape'):$('close')).focus();
- if(['history','help','controls','arcade','progress','pinball'].includes(type))panel.scrollTop=0;
+ if(['history','help','controls','arcade','progress','pinball','tribute'].includes(type))panel.scrollTop=0;
 }
 $('directory').onclick=()=>openPanel('directory');$('help').onclick=()=>openPanel('help');$('close').onclick=()=>panel.close();
 $('progress-meter').onclick=()=>openPanel('progress');
@@ -1337,6 +1358,9 @@ root.addEventListener('keydown',e=>{if(panel.open||e.ctrlKey||e.metaKey||e.altKe
  if(e.code==='KeyF'&&driving>=0&&abilityFor(cars[driving])){e.preventDefault();if(!e.repeat)activateCurrentVehiclePower();return}
  if(driving>=0&&isFlying(cars[driving])&&['KeyR','KeyC'].includes(e.code)){e.preventDefault();pressMovementKey(e.code,e.repeat);return}
  if(movementKeys.includes(e.code)||((driving>=0||bike.active())&&e.code==='Space')){e.preventDefault();pressMovementKey(e.code,e.repeat)}
+ if(!e.repeat&&!$('tribute-action').hidden&&(e.code==='KeyI'||e.code==='KeyE'&&driving<0&&!bike.active())){
+  e.preventDefault();activateNearbyTribute();return;
+ }
  if(e.code==='KeyE'&&!$('tower-controls').hidden&&!e.repeat){e.preventDefault();useTowerLift();return}
  if(e.code==='KeyE'&&bikeAction&&!e.repeat){e.preventDefault();useBike(bikeAction);return}
  if(e.code==='KeyE'&&!$('booth-seat').hidden&&!e.repeat){e.preventDefault();changeBoothSeat();return}
@@ -1471,6 +1495,7 @@ function tick(time){
  requestAnimationFrame(tick);if(!ready||document.hidden)return;
  const startX=x,startZ=z;
  const dt=Math.min(.05,Math.max(0,(time-prevTime)/1000));prevTime=time;
+ if(panel.open&&!$('tribute-content').hidden)return;
  advanceTowerRide(dt);
  const riding=!!towerRide||atLiftElevation()&&liftMoving()&&inCabin(...grid([x,z]));
  if(!inWilderness()&&!in2000s()&&liftMoving()){
@@ -1553,6 +1578,7 @@ function tick(time){
   }else{camera.position.set(x,eyeY+(boothReturn?1.18:1.64),z);camera.rotation.set(pitch,-yaw,0,'YXZ')}
   updateLabels();dirty=false;renderer.render(scene,camera);if(first){$('loading').hidden=true;first=false}
  }
+ updateTributePrompt(time);
  if(sound.enabled&&!panel.open){
   const distance=driving<0&&!riding&&bike.s.mode!=='riding'?Math.hypot(x-startX,z-startZ):0;
   sound.update(distance,gx,gz,y,inWilderness()||finishChoice.value==='brick',in2000s()||isOutside(gx,gz),!inWilderness()&&insideCastleArcade(gx,gz,y));

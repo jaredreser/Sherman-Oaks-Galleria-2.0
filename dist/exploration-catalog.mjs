@@ -14,6 +14,7 @@ import {towerRecordsInterior,insideTowerRecords} from './tower-records-plan.mjs'
 import {castleParkStop,castleParkStops,insideCastlePark} from './castle-park-plan.mjs';
 import {castleArcadeStop,insideCastleArcade} from './castle-arcade-plan.mjs';
 import {fireStationPlan} from './fire-station-plan.mjs';
+import {valleyTributes} from './valley-tributes.mjs';
 import {liberaceHouse} from './liberace-house-plan.mjs';
 import {hayvenhurstEstate,insideHayvenhurstGallery} from './hayvenhurst-estate-plan.mjs';
 
@@ -73,7 +74,7 @@ export const explorationCatalog=Object.freeze({
   entry('jumping-fries','Jumping fries'),entry('snow-day','Christmas snow day'),
   entry('bike-trip','A bicycle ride'),entry('thunder-blade','Thunder Blade flight'),entry('felix-pinball','Felix the Cat pinball'),
   entry('roof-jump','North garage jump'),entry('tunnel-keepsakes','Tunnel keepsakes'),
-  entry(liberaceHouse.discovery.id,'Liberace’s piano pool'),
+  ...valleyTributes.map(t=>entry(t.discovery,t.title)),
   entry(hayvenhurstEstate.discovery.id,'Michael Jackson memorabilia'),
   ...Object.values(animationStudioDiscoveries).map(({id,name})=>entry(id,name))
  ]),
