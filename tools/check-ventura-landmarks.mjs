@@ -1,13 +1,18 @@
 // Follow the public routes in the same coordinates and with the same physics as the player.
 import assert from 'node:assert/strict';
-import {heightAt,places} from '../dist/plan.mjs';
+import {heightAt,places,SCALE} from '../dist/plan.mjs';
 import {hayvenhurstRoad,venturaCenterZ,hayvenhurstSignals,onHayvenhurst} from '../dist/road-grid.mjs';
-import {createDriveState,advanceCar} from '../dist/driving.mjs';
+import {createDriveState,advanceCar,carBody,fleetHomes,carContains} from '../dist/driving.mjs';
 import {flightSolidHeight} from '../dist/delorean-flight.mjs';
 import {laReinaPlan,laReinaPoint,laReinaVehicleBlocked} from '../dist/la-reina-plan.mjs';
 import {mobilStation,mobilCanopyCeiling} from '../dist/mobil-station-plan.mjs';
 import {hayvenhurstCorners,cornersPoint,cornersVehicleBlocked,cornersPlaceAt} from '../dist/hayvenhurst-corners-plan.mjs';
 import {gelsonsMarket,gelsonsInside,gelsonsVehicleBlocked} from '../dist/gelsons-market-plan.mjs';
+import {diningParcel,venturaDiningStop} from '../dist/ventura-dining-plan.mjs';
+import {encinoIhop,ihopVehicleBlocked} from '../dist/encino-ihop-plan.mjs';
+import {encinoMcdonalds,mcdonaldsVehicleBlocked} from '../dist/encino-mcdonalds-plan.mjs';
+import {pioneerChicken} from '../dist/pioneer-chicken-plan.mjs';
+import {backgroundBuildings} from '../dist/district-scenery.mjs';
 import {encinoCarWash,carWashPoint,carWashCanopyCeiling} from '../dist/encino-car-wash-plan.mjs';
 import {roadsideDisplays} from '../dist/tribute-residential-and-roadside.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
@@ -19,9 +24,46 @@ assert(encinoCarWash.lotOutline.every(([x,z])=>z>=venturaCenterZ(x)+40-.001));
 assert(gelsonsMarket.lot[0]>=hayvenhurstRoad.centerX+hayvenhurstRoad.halfWidth);
 assert(gelsonsMarket.lot[2]<encinoCarWash.lot[0]);
 assert(gelsonsMarket.lotOutline.every(([x,z])=>z>=venturaCenterZ(x)+40-.001));
+const mcd=encinoMcdonalds,ihop=encinoIhop,southDining=diningParcel(1),northDining=diningParcel(-1);
+const westOfPioneer=Math.min(...pioneerChicken.lot.map(p=>p[0]));
+assert(mcd.lot[0]>encinoCarWash.lot[2]&&mcd.lot[2]<deanStation.p[0]);
+for(const [restaurant,side] of [[mcd,1],[ihop,-1]]){
+ assert(restaurant.lot[0]>gelsonsMarket.lot[2]&&restaurant.lot[2]<westOfPioneer);
+ assert(restaurant.lotOutline.every(([x,z])=>side*(z-venturaCenterZ(x))>=40-1e-6));
+ const [w,n,e,s]=restaurant.lot;
+ for(const {bounds} of backgroundBuildings)assert(e<bounds[0]||w>bounds[2]||s<bounds[1]||n>bounds[3]);
+}
 const [executive,professional]=hayvenhurstCorners.buildings;
 for(const [building,side] of [[executive,-1],[professional,1]]){
  assert(building.outline.every(([x,z])=>x<hayvenhurstRoad.centerX-hayvenhurstRoad.halfWidth&&side*(z-venturaCenterZ(x))>40));
+}
+// Steer one car continuously from the eastbound lanes through the drive-thru
+// and back onto Ventura. A point-only route could miss a turn that the car
+// cannot make, particularly beside the menu board or at the pickup window.
+function driveRestaurantLoop(brick,modern){
+ const at=(u,v)=>southDining.point(u,v);
+ const path=[at(-42,-6.8),at(-23,-6.8),at(-19,-6.1),...mcd.driveThruRoute,at(16.5,-5.5),at(20.5,-6.8),at(41,-6.8)];
+ const steps=[];
+ for(let i=1;i<path.length;i++){
+  const [x,z]=path[i-1],dx=path[i][0]-x,dz=path[i][1]-z,count=Math.ceil(Math.hypot(dx,dz));
+  for(let j=0;j<count;j++)steps.push([x+dx*j/count,z+dz*j/count]);
+ }
+ steps.push(path.at(-1));
+ const car=createDriveState({p:path[0],y:-.11,yaw:Math.atan2(path[1][0]-path[0][0],path[0][1]-path[1][1])});
+ const parked=fleetHomes.map(createDriveState),traffic=(x,z,y)=>parked.some(other=>carContains(other,x,z,y));
+ let cursor=0,windowDistance=Infinity;
+ const distanceTo=p=>Math.hypot(p[0]-car.x,p[1]-car.z);
+ for(let frame=0;frame<4000&&cursor<steps.length-3;frame++){
+  while(cursor+1<steps.length&&distanceTo(steps[cursor+1])<=distanceTo(steps[cursor]))cursor++;
+  const [tx,tz]=steps[Math.min(cursor+10,steps.length-1)];
+  const dx=tx-car.x,dz=tz-car.z,error=Math.atan2(dx,-dz)-car.yaw;
+  const curvature=2*Math.sin(error)/Math.max(.05,Math.hypot(dx,dz)*SCALE);
+  const steering=Math.atan(carBody(car).wheelbase*curvature)/(.65-.39*Math.min(1,Math.abs(car.speed)/18));
+  advanceCar(car,{forward:car.speed<2.7,brake:car.speed>3.3,right:Math.min(1,Math.max(0,steering)),left:Math.min(1,Math.max(0,-steering))},1/30,brick,traffic,false,modern);
+  windowDistance=Math.min(windowDistance,distanceTo(mcd.serviceStop)*SCALE);
+ }
+ assert(windowDistance<1.2,'The car reaches the pickup window');
+ assert(distanceTo(path.at(-1))*SCALE<1.4,'The car returns to the eastbound lane');
 }
 let walks=0,drives=0;
 for(const era of ['brick','photo','modern']){
@@ -41,7 +83,7 @@ for(const era of ['brick','photo','modern']){
   }
   assert.fail(era+' car stopped at '+[car.x,car.z]+' going to '+b);
  }
- for(const {visitorStop} of [laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket,hayvenhurstCorners]){
+ for(const {visitorStop} of [laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket,hayvenhurstCorners,ihop,mcd]){
   assert(places.some(p=>p.id===visitorStop.id));
   assert.equal(floor(visitorStop.p),visitorStop.height);
  }
@@ -79,6 +121,26 @@ for(const era of ['brick','photo','modern']){
  drive(cornersPoint(-3,-84),cornersPoint(-3,65));
  drive(cornersPoint(64,-5),cornersPoint(-76,-5));
  drive(cornersPoint(-76,5),cornersPoint(64,5));
+ assert(places.some(p=>p.id===venturaDiningStop.id));
+ assert.equal(floor(venturaDiningStop.p),venturaDiningStop.height);
+ // Cross at the marked lines, then follow the actual routes through the patio and parking lot.
+ const crossNorth=northDining.point(4,1.5),crossSouth=southDining.point(4,1.5);
+ walk(crossNorth,crossSouth);
+ walk(crossNorth,northDining.point(-1.06,2.05));walk(northDining.point(-1.06,2.05),ihop.entrance);
+ walk(crossSouth,mcd.walkRoute[0]);
+ for(const route of [mcd.walkRoute,ihop.walkRoute])for(let i=1;i<route.length;i++)walk(route[i-1],route[i]);
+ for(let i=1;i<ihop.parkingRoute.length;i++)drive(ihop.parkingRoute[i-1],ihop.parkingRoute[i]);
+ for(const [site,blocked] of [[ihop,ihopVehicleBlocked],[mcd,mcdonaldsVehicleBlocked]]){
+  assert.equal(floor(site.roofSample),null);assert(blocked(...site.roofSample));
+ }
+ assert(Math.abs(flightSolidHeight(...ihop.roofSample,modern)-ihop.peak)<.03);
+ assert(Math.abs(flightSolidHeight(...mcd.roofSample,modern)-(modern?mcd.topModern:mcd.topOld))<.03);
+ assert.equal(floor(mcd.sign.p),null);
+ assert(flightSolidHeight(...mcd.sign.p,modern)>=mcd.sign.height);
+ assert(Number.isFinite(floor(mcd.serviceStop)));
+ driveRestaurantLoop(brick,modern);drives++;
+ drive(southDining.point(-55,-5),southDining.point(55,-5));
+ drive(northDining.point(55,-5),northDining.point(-55,-5));
  const market=gelsonsMarket;
  assert(places.some(p=>p.id===market.interiorStop.id));
  assert(gelsonsInside(...market.interiorStop.p,0));

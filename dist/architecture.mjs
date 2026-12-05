@@ -42,7 +42,7 @@ import {buildSanta} from './holiday-santa.mjs';
 export function buildMall(worldScene) {
  const scene=new T.Group();scene.name='Original enclosed Galleria';worldScene.add(scene);
  const surroundings=new T.Group();surroundings.name='Shared neighborhood and parking';worldScene.add(surroundings);
- const modernParking=new T.Group();modernParking.name='2000s lower parking guards';modernParking.visible=false;surroundings.add(modernParking);
+ const modernExterior=new T.Group();modernExterior.name='2000s neighborhood and parking details';modernExterior.visible=false;surroundings.add(modernExterior);
  const distantNeighborhood=createDistantNeighborhood(surroundings);
  let redevelopment=null,snowEnabled=false,finishPhoto=true,modernEnabled=false;
  const snowGlazingMeshes=[],snowCapMeshes=[];
@@ -51,7 +51,7 @@ export function buildMall(worldScene) {
   exteriorDetails?.setEra(modernEnabled?'modern':finishPhoto?'photo':'brick');
   tributes.setEra(modernEnabled?'modern':finishPhoto?'photo':'brick');
   if(enabled&&!redevelopment){redevelopment=buildModernGalleria(worldScene);redevelopment.setSnow(snowEnabled)}
-  scene.visible=!enabled;modernParking.visible=enabled;
+  scene.visible=!enabled;modernExterior.visible=enabled;
   if(redevelopment)redevelopment.group.visible=enabled;
  }
  const balconyRuns=[];
@@ -909,20 +909,20 @@ export function buildMall(worldScene) {
  const timeOutRoom=buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,trim,brass});
  const freewayGroup=new T.Group(),openRoad=new T.Group(),closedRoad=new T.Group();
  freewayGroup.name='West freeway';freewayGroup.add(openRoad,closedRoad);surroundings.add(freewayGroup);
- const modernParkingBatches=new Map(),exteriorBatches=new Map(),roadBatches=new Map(),openBatches=new Map(),closedBatches=new Map();
+ const modernExteriorBatches=new Map(),exteriorBatches=new Map(),roadBatches=new Map(),openBatches=new Map(),closedBatches=new Map();
  const billboards=buildBillboards(scene,world);
  let exteriorDetails;
- variant(exteriorBatches,()=>{exteriorDetails=buildExterior({historic:draw=>variant(shared,draw),renovatedHistoric:draw=>variant(renovated,draw),freewayScenery:draw=>variant(roadBatches,draw),original:draw=>variant(openBatches,draw),renovated:draw=>variant(closedBatches,draw),treeParents:{historic:scene,shared:surroundings},buildCastleArcade,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps})});
+ variant(exteriorBatches,()=>{exteriorDetails=buildExterior({historic:draw=>variant(shared,draw),modernOnly:draw=>variant(modernExteriorBatches,draw),renovatedHistoric:draw=>variant(renovated,draw),freewayScenery:draw=>variant(roadBatches,draw),original:draw=>variant(openBatches,draw),renovated:draw=>variant(closedBatches,draw),treeParents:{historic:scene,shared:surroundings},buildCastleArcade,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps})});
  const parkingRail=(a,b,y,by=y)=>{
   railBetween(a,b,y,by);
-  variant(modernParkingBatches,()=>{
+  variant(modernExteriorBatches,()=>{
    glassGuard(a,b,y,by);
    const count=Math.max(1,Math.ceil(at(a,y).distanceTo(at(b,by))/1.7));
    for(let i=0;i<count;i++){const u=i/count,p=mix(a,b,u),h=y+(by-y)*u;beam(p,h,p,h+1.02,.041,darkRail,true)}
   });
  };
  variant(exteriorBatches,()=>buildLowerPlaza({material,add,at,box,panel,cylinder,shape,beam,railBetween:parkingRail,quad,sign,cream,black,glow,trim}));
- variant(modernParkingBatches,()=>{
+ variant(modernExteriorBatches,()=>{
   const closure=modernLowerClosure;
   panel(closure.a,closure.b,-RISE+closure.height/2,closure.height,closure.depth,trim);
   for(const side of [1,-1]){
@@ -971,7 +971,7 @@ export function buildMall(worldScene) {
  for(const build of [buildFilmShopping,buildFilmCurios,buildFilmReflections,buildFilmTempest])filmKit.build(build,28);
  filmKit.finishBuild(emit,{shared:scene,brick:earlyGroup,photo:photoGroup});
  emit(shared,scene);emit(original,earlyGroup);emit(renovated,photoGroup);
- emit(exteriorBatches,surroundings);emit(modernParkingBatches,modernParking);
+ emit(exteriorBatches,surroundings);emit(modernExteriorBatches,modernExterior);
  emit(roadBatches,freewayGroup);emit(openBatches,openRoad);emit(closedBatches,closedRoad);
  const snowTints=[['planted strips',0xe8edf1],['Castle Park planted gardens',0xe8edf1],['Station 88 forecourt grass',0xe8edf1],
   ['Castle Park course 1',0xf1f3f4],['Castle Park course 2',0xf1f3f4],['Castle Park course 3',0xf1f3f4],['distant ridgeline 0',0xd1dbe5],

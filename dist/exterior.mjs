@@ -20,6 +20,9 @@ import {buildSevenEleven} from './seven-eleven.mjs';
 import {buildCastlePark} from './castle-park.mjs';
 import {buildLaReina} from './la-reina.mjs';
 import {buildHayvenhurstCorners} from './hayvenhurst-corners.mjs';
+import {buildEncinoIhop} from './encino-ihop.mjs';
+import {buildEncinoMcdonalds} from './encino-mcdonalds.mjs';
+import {diningCrosswalk} from './ventura-dining-plan.mjs';
 import {buildGelsonsMarket} from './gelsons-market.mjs';
 import {buildEncinoCarWash} from './encino-car-wash.mjs';
 import {buildMobilStation} from './mobil-station.mjs';
@@ -39,7 +42,7 @@ import {SCALE,RISE} from './plan.mjs';
 import {buildNorthArrival} from './north-parking.mjs';
 import {boulevard,anchorBounds,anchorWalls,plazaBounds,plazaLink,plazaStairs,plazaNorthStairs,districtBuildings,rectOutline,streetTrees} from './district-plan.mjs';
 
-export function buildExterior({historic=draw=>draw(),renovatedHistoric=draw=>draw(),freewayScenery,original,renovated,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps,treeParents,buildCastleArcade}){
+export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},renovatedHistoric=draw=>draw(),freewayScenery,original,renovated,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps,treeParents,buildCastleArcade}){
  const white=material('enamel cladding',0xebe4d4), buff=material('precast limestone',0xcebda6);
  const curb=material('sidewalk concrete',0xd5c8b1),joint=material('pavement seams',0xa79d89);
  const metal=material('streetlight aluminum',0x919d9b,{metalness:.38,roughness:.44});
@@ -470,6 +473,10 @@ export function buildExterior({historic=draw=>draw(),renovatedHistoric=draw=>dra
  const castleDetails=buildCastlePark({material,box,panel,beam,cylinder,shape,add,at,canvasMap,asphalt,paint,curb,black,trim,glow,snowCaps,buildCastleArcade});
  buildLaReina({material,box,panel,beam,cylinder,shape,add,at,canvasMap,original,renovated});
  buildHayvenhurstCorners({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
+ const diningKit={material,box,panel,beam,cylinder,shape,add,at,canvasMap,historic,modernOnly,original,renovated};
+ buildEncinoIhop(diningKit);
+ buildEncinoMcdonalds(diningKit);
+ for(const [a,b] of diningCrosswalk)panel(a,b,-.095,.012,.16,paint);
  buildGelsonsMarket({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
  buildEncinoCarWash({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
  buildMobilStation({canvasMap,material,slab,box,panel,beam,cylinder,shape,add,at,white,curb,metal,dark,asphalt,paint,snowCaps});

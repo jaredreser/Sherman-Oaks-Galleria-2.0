@@ -17,6 +17,9 @@ import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaNorthStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
 import {laReinaPlan,laReinaPoint,laReinaHeight} from './la-reina-plan.mjs';
 import {hayvenhurstCorners,cornersPlaceAt} from './hayvenhurst-corners-plan.mjs';
+import {venturaDiningStop} from './ventura-dining-plan.mjs';
+import {encinoIhop} from './encino-ihop-plan.mjs';
+import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
 import {encinoCarWash} from './encino-car-wash-plan.mjs';
 import {mobilStation} from './mobil-station-plan.mjs';
@@ -426,9 +429,21 @@ const pinball=createFelixPinball($,()=>{
 });
 function closeArcadeGames(){canyon.close();pinball.close()}
 const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,film);dirty=true});
+const restaurantViews=[venturaDiningStop,encinoIhop.visitorStop,encinoMcdonalds.visitorStop];
 function projectView(){
  if(!camera)return;
- camera.fov=walkFov;camera.updateProjectionMatrix();camera.projectionMatrix.elements[9]+=lensShift;
+ camera.fov=walkFov;
+ // Keep both sides of Ventura in a portrait phone's opening shot. The same
+ // transition that releases the bookmark returns to the regular walking lens.
+ if(camera.aspect<1.6&&walkFov!==69){
+  const stop=restaurantViews.find(p=>p.id===viewId);
+  if(stop){
+   const framed=T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(stop.fov/2))*1.6/camera.aspect));
+   const weight=T.MathUtils.clamp((69-walkFov)/(69-stop.fov),0,1);
+   camera.fov=T.MathUtils.lerp(69,framed,weight);
+  }
+ }
+ camera.updateProjectionMatrix();camera.projectionMatrix.elements[9]+=lensShift;
  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 }
 let boothReturn=null;
@@ -788,11 +803,15 @@ function isOutside(gx,gz){
  if((f===0&&inRect(gx,gz,anchorBounds))||inRect(gx,gz,mayFootprint))return false;
  return !inside(gx,gz,outer[f]);
 }
-const streetLandmarks=[laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket,hayvenhurstCorners];
+const streetLandmarks=[laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket,hayvenhurstCorners,encinoIhop,encinoMcdonalds];
 function streetLocation(gx,gz){
  if(!in2000s()&&Math.hypot(gx-publicPhones.target[0],gz-publicPhones.target[1])<13)return publicPhones.name;
  for(const {visitorStop} of streetLandmarks){
   if(Math.hypot(gx-visitorStop.p[0],gz-visitorStop.p[1])<12)return visitorStop.name;
+ }
+ if(Math.hypot(gx-venturaDiningStop.p[0],gz-venturaDiningStop.p[1])<9)return venturaDiningStop.name;
+ for(const site of [encinoIhop,encinoMcdonalds]){
+  if(inRect(gx,gz,site.lot)&&inside(gx,gz,site.lotOutline))return site.name;
  }
  const westCorner=cornersPlaceAt(gx,gz);if(westCorner)return westCorner;
  if(inRect(gx,gz,gelsonsMarket.lot)&&inside(gx,gz,gelsonsMarket.lotOutline))return gelsonsMarket.visitorStop.name;
@@ -1032,6 +1051,7 @@ function drawLowerMap(g,draw,frame){
  g.font='11px Arial';g.fillText('Both ramps connect to the same garage.',17,415);g.textAlign='right';g.fillText('N ↑',322,42);g.restore();
 }
 function drawPropertyMap(draw){
+ for(const site of [encinoIhop,encinoMcdonalds])draw(site.buildingOutline,'#c3c7b3','#83917a');
  for(const building of hayvenhurstCorners.buildings)draw(building.outline,'#c3c7b3','#83917a');
  draw(gelsonsMarket.buildingOutline,'#c3c7b3','#83917a');
  draw(encinoCarWash.buildingOutline,'#c3c7b3','#83917a');
@@ -1673,7 +1693,7 @@ function openStillViews(){
    notice.textContent='Castle Park’s castle and miniature-golf gardens need WebGL. The Region map shows its location. Inside the castle, Arcade lineup lets you browse both decades and play Felix pinball or Thunder Blade.';return;
   }
   if(viewId===towerRoofStop.id||viewId===towerLobbyStop.id||viewId===towerEntranceStop.id){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The tower elevator and bird’s-eye view need WebGL. Use the view selector to return to the Galleria or outside.';return}
-  if(in2000s()&&viewId!==gelsonsMarket.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
+  if(in2000s()&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
   if(['ghostbusters-car','a-team-van','courtyard-marriott'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
    notice.textContent='The neighborhood landmarks and hidden movie vehicles need WebGL. Open Directory for the main starting points.';return;
@@ -1732,10 +1752,11 @@ function openStillViews(){
   }
   if(separate?.naturalWidth){
    const paired=asset.paired==='true';
-   const sw=separate.naturalWidth,sh=separate.naturalHeight/(paired?2:1);
+   const modernPair=asset.eras==='historic-modern';
+   const sw=separate.naturalWidth/(modernPair?2:1),sh=separate.naturalHeight/(paired?2:1);
    const scale=Math.min(w/sw,h/sh);
    const dw=scale*sw,dh=scale*sh,ctx=still.getContext('2d');
-   ctx.fillStyle='#2b302c';ctx.fillRect(0,0,w,h);ctx.drawImage(separate,0,paired&&originalFinish?sh:0,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;
+   ctx.fillStyle='#2b302c';ctx.fillRect(0,0,w,h);ctx.drawImage(separate,modernPair&&in2000s()?sw:0,paired&&originalFinish?sh:0,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;
   }
   const sw=sheet.naturalWidth/3,sh=sheet.naturalHeight/Math.ceil(views.length/3);
   const scale=Math.max(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
