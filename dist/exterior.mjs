@@ -1,4 +1,5 @@
 import {buildRubins,buildVenturaNeighbor} from './ventura-frontage.mjs';
+import {buildBusStops} from './bus-stops.mjs';
 import {buildMotorInn} from './motor-inn.mjs';
 import {westLine,westPoint,westStrip,westShift} from './freeway-plan.mjs';
 import {buildFreeway} from './freeway.mjs';
@@ -315,6 +316,8 @@ export function buildExterior({freewayScenery,original,renovated,material,box,pa
  for(const [x,z] of [[148,524],[266,615],[381,524],[555,275],[451,152],[699,615]]){
   const p=[x,z],a=[x+5,z+6],b=[x+7,z+8];beam(p,0,p,6.6,.09,metal);beam(p,6.6,a,7.18,.075,metal);beam(a,7.18,b,7.2,.07,metal);box(b,7.12,.58,.18,.32,sill);
  }
+ // Period-inspired RTD stops on the modern roadside sidewalks.
+ buildBusStops({material,box,beam,add,at,SCALE});
  freewayScenery(()=>buildFreeway({add,slab,box,panel,beam,shape,at,quad,asphalt,curb,buff,joint,iron,metal,gold,paint,glow,green,clay,scarlet,bronze,original,renovated}));
  // Background frontage and ridge profiles provide depth past the walkable block.
  for(const [x,z,w,d,h] of [[-355,696,64,60,6],[-445,760,120,85,8],[-508,665,152,96,6],[875,446,120,81,9],[1035,411,140,80,8],[874,677,100,72,6],[1043,674,162,80,11],[318,873,150,88,8],[596,1040,130,77,6]]){
