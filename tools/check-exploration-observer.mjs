@@ -10,6 +10,7 @@ import {northGarageBounds,northRoofLaunch} from '../dist/north-parking.mjs';
 import {trailArrival} from '../dist/ventura-trail.mjs';
 import {freewayDeck,footPassage,westPoint} from '../dist/freeway-plan.mjs';
 import {animationStudioDiscoveries} from '../dist/animation-studio-plan.mjs';
+import {gelsonsMarket} from '../dist/gelsons-market-plan.mjs';
 import {castleParkStop,castleParkStops} from '../dist/castle-park-plan.mjs';
 import {castleArcadeStop,insideCastleArcade} from '../dist/castle-arcade-plan.mjs';
 
@@ -22,7 +23,7 @@ const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],he
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:32,props:16,cars:43,specials:10,eggs:30,eras:4,portals:1});
+ {areas:33,props:16,cars:43,specials:10,eggs:30,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
  assert.equal(new Set(items.map(item=>item.id)).size,items.length,`${group} IDs must be unique`);
  assert.ok(items.every(item=>typeof item.id==='string'&&item.label),`${group} needs readable labels`);
@@ -90,6 +91,7 @@ for(const [id,placeId,era] of areaStops){
 }
 const garageCenter=[(northGarageBounds[0]+northGarageBounds[2])/2,-114];
 for(const [id,place,era] of [
+ [gelsonsMarket.id,{p:gelsonsMarket.interiorCenter,height:0},'photo'],
  ['mall-roof',roofServiceLanding,'photo'],
  ['north-garage',{p:garageCenter,height:0},'photo'],
  ['north-garage-roof',{p:garageCenter,height:northRoofLaunch.roof},'photo'],
@@ -98,9 +100,18 @@ for(const [id,place,era] of [
  areaObserver.sample(stateAt(place,era));
  assert.equal(areaProgress.has('areas',id),true,`${id} has reachable physical support`);
 }
-assert.equal(areaProgress.snapshot().counts.areas.found,32,'All area targets are attainable');
+assert.equal(areaProgress.snapshot().counts.areas.found,explorationCatalog.areas.length,'All area targets are attainable');
 assert.equal(areaProgress.snapshot().counts.eras.found,0,'Era visits are recorded explicitly by the controller');
 assert.equal(areaProgress.snapshot().counts.portals.found,0,'Portal credit requires an actual crossing');
+for(const era of ['brick','photo','modern']){
+ const {observer,progress}=fresh(),interior={p:gelsonsMarket.interiorCenter,height:0};
+ observer.sample(stateAt(gelsonsMarket.visitorStop,era));
+ observer.sample(stateAt(interior,'wilderness'));
+ assert(!progress.has('areas',gelsonsMarket.id),'Street views and the natural landscape do not count as a store visit');
+ observer.sample(stateAt(interior,era));
+ assert(progress.has('areas',gelsonsMarket.id),era+' supermarket visit');
+ assert(!observer.sample(stateAt(interior,'photo')),'Gelson’s counts once across eras');
+}
 // Castle Park contributes three places, shared across all built eras. Its two
 // existing playable games retain their original single Easter-egg identities.
 const castleAreas=[
@@ -234,4 +245,4 @@ for(const egg of Object.values(animationStudioDiscoveries)){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 32 reachable areas including Station 88 and three distinct Castle Park visits, interior/wall and wilderness gating, 16 era/floor/facing-gated props, two studio discoveries, moved specialty vehicles, two-metre driving, and tunnel keepsakes.');
+console.log('Exploration observer checks passed: 33 reachable areas including Gelson’s, Station 88 and three distinct Castle Park visits, interior/wall and wilderness gating, 16 era/floor/facing-gated props, two studio discoveries, moved specialty vehicles, two-metre driving, and tunnel keepsakes.');

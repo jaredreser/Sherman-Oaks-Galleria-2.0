@@ -32,6 +32,7 @@ import {northGarageBounds} from '../dist/north-parking.mjs';
 import {venturaCenterZ,hayvenhurstRoad} from '../dist/road-grid.mjs';
 import {valleyTributes} from '../dist/valley-tributes.mjs';
 import {insideTowerRecords} from '../dist/tower-records-plan.mjs';
+import {gelsonsMarket,gelsonsInside} from '../dist/gelsons-market-plan.mjs';
 import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
 import {insideCornerOffice} from '../dist/corner-office-plan.mjs';
 import {createTapSpeed} from '../dist/tap-speed.mjs';
@@ -145,7 +146,7 @@ function harness(){
   setDriver(slot){this.driver=slot},setWilderness(value){this.natural=value},setEra(value){this.era=value}};
  const window={matchMedia:()=>({matches:false})};window.self=window.top=window;
  const location=new URL('https://example.test/');
- const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,insideCornerOffice,roofServiceLanding,
+ const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,insideCornerOffice,roofServiceLanding,
   movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,protectorStop,camarilloExit,freewayDeck,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,

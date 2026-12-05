@@ -19,6 +19,7 @@ import {buildHayvenhurstMemorabilia} from './hayvenhurst-memorabilia.mjs';
 import {buildSevenEleven} from './seven-eleven.mjs';
 import {buildCastlePark} from './castle-park.mjs';
 import {buildLaReina} from './la-reina.mjs';
+import {buildGelsonsMarket} from './gelsons-market.mjs';
 import {buildEncinoCarWash} from './encino-car-wash.mjs';
 import {buildMobilStation} from './mobil-station.mjs';
 import {buildFireStation} from './fire-station.mjs';
@@ -453,6 +454,7 @@ export function buildExterior({historic=draw=>draw(),renovatedHistoric=draw=>dra
  buildIntersectionFurniture({material,box,beam,cylinder,add,at,metal,iron,glow});
  const castleDetails=buildCastlePark({material,box,panel,beam,cylinder,shape,add,at,canvasMap,asphalt,paint,curb,black,trim,glow,snowCaps,buildCastleArcade});
  buildLaReina({material,box,panel,beam,cylinder,shape,add,at,canvasMap,original,renovated});
+ buildGelsonsMarket({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
  buildEncinoCarWash({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
  buildMobilStation({canvasMap,material,slab,box,panel,beam,cylinder,shape,add,at,white,curb,metal,dark,asphalt,paint,snowCaps});
  buildFireStation({material,box,panel,beam,cylinder,shape,add,at,canvasMap,asphalt,paint,curb,black,trim,glow,snowCaps});

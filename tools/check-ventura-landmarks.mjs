@@ -6,6 +6,7 @@ import {createDriveState,advanceCar} from '../dist/driving.mjs';
 import {flightSolidHeight} from '../dist/delorean-flight.mjs';
 import {laReinaPlan,laReinaPoint,laReinaVehicleBlocked} from '../dist/la-reina-plan.mjs';
 import {mobilStation,mobilCanopyCeiling} from '../dist/mobil-station-plan.mjs';
+import {gelsonsMarket,gelsonsInside,gelsonsVehicleBlocked} from '../dist/gelsons-market-plan.mjs';
 import {encinoCarWash,carWashPoint,carWashCanopyCeiling} from '../dist/encino-car-wash-plan.mjs';
 import {roadsideDisplays} from '../dist/tribute-residential-and-roadside.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
@@ -14,6 +15,9 @@ const deanStation=roadsideDisplays.find(display=>display.id==='dean');
 assert(encinoCarWash.lot[0]>hayvenhurstRoad.centerX+hayvenhurstRoad.halfWidth);
 assert(encinoCarWash.lot[2]<deanStation.p[0]);
 assert(encinoCarWash.lotOutline.every(([x,z])=>z>=venturaCenterZ(x)+40-.001));
+assert(gelsonsMarket.lot[0]>=hayvenhurstRoad.centerX+hayvenhurstRoad.halfWidth);
+assert(gelsonsMarket.lot[2]<encinoCarWash.lot[0]);
+assert(gelsonsMarket.lotOutline.every(([x,z])=>z>=venturaCenterZ(x)+40-.001));
 let walks=0,drives=0;
 for(const era of ['brick','photo','modern']){
  const brick=era==='brick',modern=era==='modern';worldDamage.setEra(era);
@@ -32,7 +36,7 @@ for(const era of ['brick','photo','modern']){
   }
   assert.fail(era+' car stopped at '+[car.x,car.z]+' going to '+b);
  }
- for(const {visitorStop} of [laReinaPlan,mobilStation,encinoCarWash]){
+ for(const {visitorStop} of [laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket]){
   assert(places.some(p=>p.id===visitorStop.id));
   assert.equal(floor(visitorStop.p),visitorStop.height);
  }
@@ -45,6 +49,17 @@ for(const era of ['brick','photo','modern']){
  assert(laReinaVehicleBlocked(...laReinaPoint(3,2),4.1));
  assert(flightSolidHeight(...laReinaPoint(0,1),modern)>=laReinaPlan.canopyRoof);
  assert.equal(flightSolidHeight(...laReinaPoint(-12,2),modern)>15,brick);
+ const market=gelsonsMarket;
+ assert(places.some(p=>p.id===market.interiorStop.id));
+ assert(gelsonsInside(...market.interiorStop.p,0));
+ assert.equal(floor(market.interiorStop.p),market.interiorStop.height);
+ walk(market.entrance,market.interiorStop.p);
+ for(const [i,p] of market.parkingRoute.entries())if(i)drive(market.parkingRoute[i-1],p);
+ for(const [i,p] of market.walkRoute.entries())if(i)walk(market.walkRoute[i-1],p);
+ assert(gelsonsInside(...market.interiorCenter,0));
+ assert.equal(floor(market.interiorCenter),0);
+ assert(gelsonsVehicleBlocked(...market.interiorCenter,0,1.55));
+ assert(flightSolidHeight(...market.interiorCenter,modern)>4);
  const {route,arch,sign}=encinoCarWash;
  // Follow both wash bays and the return lane with the game's full vehicle footprint.
  for(const center of arch.centers){

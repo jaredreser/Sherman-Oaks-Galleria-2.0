@@ -13,6 +13,7 @@ import {animationStudio,animationStudioDiscoveries,insideAnimationStudio} from '
 import {towerRecordsInterior,insideTowerRecords} from './tower-records-plan.mjs';
 import {castleParkStop,castleParkStops,insideCastlePark} from './castle-park-plan.mjs';
 import {castleArcadeStop,insideCastleArcade} from './castle-arcade-plan.mjs';
+import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
 import {fireStationPlan} from './fire-station-plan.mjs';
 import {valleyTributes} from './valley-tributes.mjs';
 import {liberaceHouse} from './liberace-house-plan.mjs';
@@ -54,6 +55,7 @@ const areas=[
  {...area('castle-park-entrance','Castle Park entrance',castleParkStop,developed,9),contains:insideCastlePark},
  {...area('castle-park-golf','Castle Park miniature-golf grounds',castleParkStops.find(stop=>stop.id==='castle-golf'),developed,7.5),contains:insideCastlePark},
  {...area('castle-park-arcade','Inside Castle Park arcade',castleArcadeStop,developed,8),contains:insideCastleArcade},
+ {...area(gelsonsMarket.id,gelsonsMarket.visitorStop.name,{p:gelsonsMarket.interiorCenter,height:0},developed,25),contains:gelsonsInside},
  area('fire-station-88','LAFD Fire Station 88',fireStationPlan.visitorStop,developed,11),
  area('ventura-trail','1880s Ventura trail',trailArrival,['wilderness'],12),
  area('oak-grove','1880s oak landscape',{p:[120,490],height:0},['wilderness'],25)

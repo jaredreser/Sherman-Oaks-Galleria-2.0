@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {world} from './plan.mjs';
 import {trailArrival} from './ventura-trail.mjs';
+import {gelsonsMarket} from './gelsons-market-plan.mjs';
 import {animationStudio} from './animation-studio-plan.mjs';
 
 // The sky and the light entering the atrium share a palette. The third light
@@ -17,6 +18,11 @@ export function createMallLighting(scene,renderer){
  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.026;sun.shadow.bias=-.00013;
  fill.position.set(14,12,25);
  scene.add(hemi,sun,sun.target,fill);
+ const indoorFocus={
+  'gelsons-market':world(gelsonsMarket.interiorCenter),
+  'animation-studio':world(animationStudio.labelPoint),
+  'record-store':world([402.36,425])
+ };
  const color=()=>({value:new T.Vector3()});
  const uniforms={horizon:color(),zenith:color(),litCloud:color(),darkCloud:color(),lightDir:color(),cover:{value:.49},night:{value:0},dusk:{value:0},daySun:{value:0}};
  const sky=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms,
@@ -59,7 +65,8 @@ export function createMallLighting(scene,renderer){
   renderer.toneMappingExposure=p.exposure;
   scene.background=new T.Color(p.horizon);
   scene.fog=outside?new T.Fog(p.fog,mode==='cloudy'?70:140,mode==='night'?730:1500):new T.FogExp2(p.haze,lower?.010:.0053);
-  const span=outside?138:38,focus=natural?world(trailArrival.p):area==='animation-studio'?world(animationStudio.labelPoint):area==='record-store'?world([402.36,425]):outside?world([365,405]):[0,-2];
+  const span=outside?138:38;
+  const focus=natural?world(trailArrival.p):outside?world([365,405]):indoorFocus[area]??[0,-2];
   const dir=new T.Vector3(...p.direction);
   if(outside&&mode==='day')dir.set(-51,106,78);
   else if(outside)dir.multiplyScalar(2.8);
