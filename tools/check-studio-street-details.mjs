@@ -153,6 +153,10 @@ for(const era of ['brick','photo','modern']){
   if(visible){
    const hit=hitAt(v3(local(board,0,6),9.15),v3(board.p,9.15));
    assert.equal(hit?.object,face,board.id+' street-facing artwork');
+   const streetView=local(board,0,14);
+   assert(onBoulevard(...streetView),board.id+' viewing point should be in the street');
+   const fromStreet=hitAt(v3(streetView,1.6),v3(board.p,9.15));
+   assert.equal(fromStreet?.object?.name,face.name,board.id+' artwork should be visible from driver height');
    assert.equal(height(local(board,4.35,-.7)),null,board.id+' support');
   }else if(board.onlyRenovated){
    assert(Number.isFinite(height(local(board,4.35,-.7))),board.id+' hidden support');

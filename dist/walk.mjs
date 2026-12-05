@@ -1275,6 +1275,13 @@ function restoreDamagedScenery(){
  travelNotice('Scenery restored.','This era is repaired. Your discoveries and damage in the other eras are saved.');
 }
 $('restore-scenery').onclick=restoreDamagedScenery;
+$('repair-scenery').onclick=restoreDamagedScenery;
+function syncSceneryRepair(){
+ const button=$('repair-scenery'),hidden=worldDamage.stats.activeCells===0;
+ if(button.hidden!==hidden)button.hidden=hidden;
+}
+worldDamage.subscribe(syncSceneryRepair);
+syncSceneryRepair();
 root.querySelectorAll('[data-floor]').forEach(b=>b.onclick=()=>{mapLevel=+b.dataset.floor;renderMap()});
 $('map').onclick=e=>{const r=e.target.getBoundingClientRect();
  const scale=Math.min(r.width/340,r.height/435),frame=mapFrame(mapLevel),px=((e.clientX-r.left-(r.width-340*scale)/2)/scale-frame.x)/frame.s,pz=((e.clientY-r.top-(r.height-435*scale)/2)/scale-frame.y)/frame.s;

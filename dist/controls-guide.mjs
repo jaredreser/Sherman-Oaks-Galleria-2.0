@@ -39,7 +39,7 @@ export const controlsSections=[
   ['Walk, remount, or park a bike','E when the action appears','The displayed label changes with your position. Leave bike lets you step away without using a rack.'],
   ['Use touch controls','Direction pad + Brake','Up / down control forward and reverse. Double-tap or triple-tap and hold the final press for 2× or 3× speed. Left / right steer.'],
   ['Restore parked vehicles','Reset parked cars in the visitor guide','Moves you outside and returns all vehicles to their starting spots. It does not erase exploration progress or repair Optimus’s openings.'],
-  ['Repair the current era','Restore damaged scenery in the visitor guide','Moves you to a safe outdoor viewpoint and repairs the current era. Vehicles inside repaired scenery return to their starting spots. Other eras and your exploration progress stay intact.']
+  ['Repair the current era','Repair scenery beside Reset view, or Restore damaged scenery in the visitor guide','Moves you to a safe outdoor viewpoint and repairs the current era. Vehicles inside repaired scenery return to their starting spots. Other eras and your exploration progress stay intact.']
  ],note:'Cars stay where you leave them during the current visit. Releasing a control ends its boost; vehicles coast or brake normally. Opening a panel, changing eras or vehicles, or leaving the game window clears the tap sequence.'},
  {id:'menus',title:'Menus, eras, and viewpoints',rows:[
   ['Choose a starting place','Directory or M','Select one of ten main destinations. Walk onward to make discoveries.'],

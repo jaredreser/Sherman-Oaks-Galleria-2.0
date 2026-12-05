@@ -69,7 +69,7 @@ function controller(name,arrow=false){
 const names=['travelNotice','syncTimeControls','walkHeight','enterWilderness','leaveWilderness',
  'updateBookmark','changeFinish','chooseEra','changeTime','showCar','driveMode','park','nearbyCar',
  'toggleCar','updateCarPrompt','isFlying','updateFlightControls','updateVehiclePowerControls','toggleFlightMode','otherObstacle','returnToTrail','screenPortal','step','releaseMovement',
- 'rampOccupied','rampEnvironment','activateCurrentVehiclePower','settleRampForEra','restoreDamagedScenery',
+ 'rampOccupied','rampEnvironment','activateCurrentVehiclePower','settleRampForEra','restoreDamagedScenery','syncSceneryRepair',
  'openVisit','openPanel','closeArcadeGames','settleEraPose','legacyPlace','mapPlaces','recordDiscovery',
  'onTowerRoof','inTowerLobby','setTowerCabin','syncViewChoice','updateTowerControls','useTowerLift','isOutside',
  'advanceTowerRide','arriveTower','stopTowerRide','chooseView',
@@ -1233,7 +1233,8 @@ console.log('Rendering and browser event dispatch are outside this Node integrat
 const {createRampModel}=await import('../dist/vehicle-ramp.mjs');
 const powerBindings=[
  source.match(/^\s*\$\('vehicle-power-action'\)\.onclick=activateCurrentVehiclePower;/m)?.[0],
- source.match(/^\$\('restore-scenery'\)\.onclick=restoreDamagedScenery;/m)?.[0]
+ source.match(/^\$\('restore-scenery'\)\.onclick=restoreDamagedScenery;/m)?.[0],
+ source.match(/^\$\('repair-scenery'\)\.onclick=restoreDamagedScenery;/m)?.[0]
 ];
 assert(powerBindings.every(Boolean),'The actual power and scenery-restore buttons must remain wired');
 function powerControllerHarness(){
@@ -1401,7 +1402,14 @@ console.log('A-Team controller passed: real placement button/callbacks, slow-spe
  const ghost=e.cars[powerSlot('ecto-1')];Object.assign(ghost,driving.createDriveState({...driving.fleetHomes[powerSlot('ecto-1')],p:brickHole,y:0,yaw:0}));
  ef.driveMode(0);powerPose(e,car);
  assert.equal(eg('restore-scenery').onclick,ef.restoreDamagedScenery);
- eg('restore-scenery').onclick();
+ const shortcut=eg('repair-scenery');
+ const visibilityBinding=source.match(/^worldDamage\.subscribe\(syncSceneryRepair\);\nsyncSceneryRepair\(\);/m);
+ assert(visibilityBinding,'The repair shortcut must track active-era damage from startup');
+ vm.runInContext(visibilityBinding[0],e);
+ assert.equal(shortcut.hidden,false,'Previously saved damage should expose the repair shortcut');
+ assert.equal(shortcut.onclick,ef.restoreDamagedScenery);
+ shortcut.onclick();
+ assert.equal(shortcut.hidden,true,'Repair hides the shortcut when this era is clean');
  assert.equal(e.driving,-1);assert.equal(worldDamage.stats.activeCells,0);
  assert.equal(worldDamage.stats.storedCells,photoCells,'Restoring one era must preserve all openings in the other era');
  assert.deepEqual(e.progress.snapshot(),journal,'Repairing scenery must preserve discoveries and active play time');
@@ -1411,7 +1419,8 @@ console.log('A-Team controller passed: real placement button/callbacks, slow-spe
  assert.match(eg('time-travel-message').textContent,/Scenery restored/);assert.match(eg('time-travel-detail').textContent,/discoveries and damage in the other eras/);
  assert(e.timeTravel.unlocked,'Repairing scenery must not reset unlocked time travel');
  assert(ef.changeFinish('photo'));assert.equal(worldDamage.stats.activeCells,photoCells);assert.equal(plan.heightAt(...photoHole,0,0,false,false),0);
- assert(ef.changeFinish('wilderness'));assert.equal(worldDamage.activeEra,null);assert.equal(worldDamage.stats.activeCells,0);
+ assert.equal(shortcut.hidden,false,'An era with its own damage should offer repair again');
+ assert(ef.changeFinish('wilderness'));assert.equal(shortcut.hidden,true);assert.equal(worldDamage.activeEra,null);assert.equal(worldDamage.stats.activeCells,0);
  ef.restoreDamagedScenery();assert.equal(worldDamage.stats.storedCells,photoCells);
  assert.match(eg('time-travel-message').textContent,/no damaged modern scenery/);
  assert(ef.changeFinish('photo'));assert.equal(worldDamage.stats.activeCells,photoCells);
