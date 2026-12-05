@@ -87,19 +87,19 @@ export function buildMotorInn({canvasMap,material,slab,box,beam,panel,add,at,qua
   const p=[px,pz+side*.53];
   elevation(p,4.55,3.47,2.91,lit,side===1?0:Math.PI);
  }
- // The real roadside sign wears a playful gold crown above its red 777.
+ // A red crown tops the freestanding 777 sign.
  // A shallow solid silhouette reads from both directions without another map.
- const crownGold=material('Motor Inn gold cartoon crown',0xf4bc35,{roughness:.42,metalness:.25});
- const crownEdge=material('Motor Inn crown amber edge',0xa77015,{roughness:.58});
+ const crownRed=material('Motor Inn red cartoon crown',0xd62c30,{roughness:.42,metalness:.25});
+ const crownEdge=material('Motor Inn dark red crown edge',0x941e26,{roughness:.58});
  const crownPoints=[[-1.10,.92],[-.70,.42],[-.56,1.10],[-.28,.50],[0,1.24],
   [.28,.50],[.56,1.10],[.70,.42],[1.10,.92],[.84,0],[-.84,0]];
  const crownShape=new T.Shape();
  crownPoints.forEach(([x,y],i)=>i?crownShape.lineTo(x,y):crownShape.moveTo(x,y));crownShape.closePath();
  const crown=new T.ExtrudeGeometry(crownShape,{depth:.14,bevelEnabled:false});
- crown.translate(0,0,-.07);add(crown,crownGold,at(signPost,6.06));crown.dispose();
+ crown.translate(0,0,-.07);add(crown,crownRed,at(signPost,6.06));crown.dispose();
  box(signPost,6.13,1.79,.20,.18,crownEdge);
- box([px,pz+.34],6.15,1.71,.13,.045,crownGold);
- box([px,pz-.34],6.15,1.71,.13,.045,crownGold);
+ box([px,pz+.34],6.15,1.71,.13,.045,crownRed);
+ box([px,pz-.34],6.15,1.71,.13,.045,crownRed);
  const palmGreen=material('Motor Inn palm fronds',0x547b4d,{side:T.DoubleSide});
  for(let i=0;i<palms.length;i++){
   const p=palms[i],h=8.2+i*1.5,tip=[p[0]-.5,p[1]+.5];

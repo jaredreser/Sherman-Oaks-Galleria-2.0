@@ -1,6 +1,7 @@
+import {hayvenhurstX} from './road-grid.mjs';
 // All poses use the game's 0.31 m plan grid. A display's visible side is local +Z.
 export const roadsideDisplays=[
- {id:'shaq',p:[-641,1060],y:0,yaw:-Math.PI/2,aim:[-.20,2.50,.793],eras:['photo','modern'],
+ {id:'shaq',p:[hayvenhurstX(39),1060],y:0,yaw:-Math.PI/2,aim:[-.20,2.50,.793],eras:['photo','modern'],
   clue:'Look up at a driveway hoop off Hayvenhurst.'},
  {id:'eastwood',p:[867,489],y:0,yaw:0,aim:[.59,1.76,.19],eras:['brick','photo','modern'],
   clue:'Look in a dry cleaner’s window on Ventura, east of Sepulveda.'},

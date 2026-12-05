@@ -136,6 +136,12 @@ assert.equal(billboardSites.length,6);
 for(const era of ['brick','photo','modern']){
  select(era);
  const height=p=>heightAt(...p,0,0,era==='brick',era==='modern');
+ // The crown is a solid silhouette on the inn's two-sided roadside sign.
+ for(const z of [-157,-129]){
+  const crown=hitAt(v3([454,z],6.68),v3([454,-143],6.68))?.object.material;
+  assert.equal(crown?.name,'Motor Inn red cartoon crown',era+' 777 sign crown');
+  assert(crown.color.r>crown.color.g*3&&crown.color.r>crown.color.b*3,era+' crown should read red');
+ }
  for(const stop of busStops){
   if(era==='modern')continue;
   assert(!onBoulevard(...stop.p),stop.id+' must sit on the sidewalk');
@@ -153,8 +159,14 @@ for(const era of ['brick','photo','modern']){
   if(visible){
    const hit=hitAt(v3(local(board,0,6),9.15),v3(board.p,9.15));
    assert.equal(hit?.object,face,board.id+' street-facing artwork');
-   const streetView=local(board,0,14);
-   assert(onBoulevard(...streetView),board.id+' viewing point should be in the street');
+   // The Power 106 and Universal displays stand back from the boulevard.
+   // Follow the face normal to the first traffic lane for a driver's view.
+   let streetView;
+   for(let distance=14;distance<=100;distance+=2){
+    const point=local(board,0,distance);
+    if(onBoulevard(...point)){streetView=point;break}
+   }
+   assert(streetView,board.id+' front should face a boulevard within view');
    const fromStreet=hitAt(v3(streetView,1.6),v3(board.p,9.15));
    assert.equal(fromStreet?.object?.name,face.name,board.id+' artwork should be visible from driver height');
    assert.equal(height(local(board,4.35,-.7)),null,board.id+' support');

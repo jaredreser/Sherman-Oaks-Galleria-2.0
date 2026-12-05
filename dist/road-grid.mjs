@@ -15,9 +15,22 @@ export const onSepulveda=(x,z)=>Math.abs(x-sepulvedaCenterX(z))<=38;
 // Hayvenhurst is deliberately compressed toward the Galleria. Its southern
 // residential spur meets Ventura flush and ends in a drivable turning circle.
 export const hayvenhurstRoad=Object.freeze({
- centerX:-680,halfWidth:22,endZ:1332,turnRadius:40,sidewalk:5,
+ centerX:-1060,halfWidth:22,endZ:1332,turnRadius:40,sidewalk:5,
  northAt:x=>venturaCenterZ(x)+40,
 });
+// East-west offsets keep the street, estate and its neighboring driveways aligned.
+export const hayvenhurstX=offset=>hayvenhurstRoad.centerX+offset;
+function hayvenhurstOutline(width,radius){
+ const {centerX:x,endZ,northAt}=hayvenhurstRoad;
+ const start=-Math.acos(width/radius),end=Math.PI+Math.acos(width/radius);
+ return [[x-width,northAt(x-width)],[x+width,northAt(x+width)],
+  ...Array.from({length:49},(_,i)=>{
+   const angle=start+(end-start)*i/48;
+   return [x+radius*Math.cos(angle),endZ+radius*Math.sin(angle)];
+  })];
+}
+export const hayvenhurstAsphalt=hayvenhurstOutline(hayvenhurstRoad.halfWidth,hayvenhurstRoad.turnRadius);
+export const hayvenhurstSidewalk=hayvenhurstOutline(hayvenhurstRoad.halfWidth+hayvenhurstRoad.sidewalk,hayvenhurstRoad.turnRadius+hayvenhurstRoad.sidewalk);
 export function onHayvenhurst(x,z){
  const r=hayvenhurstRoad;
  return Math.abs(x-r.centerX)<=r.halfWidth&&z>=r.northAt(x)&&z<=r.endZ||

@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as T from '../dist/vendor/three.module.min.js';
 import {SCALE,heightAt,world} from '../dist/plan.mjs';
-import {hayvenhurstRoad,venturaCenterZ,onHayvenhurst} from '../dist/road-grid.mjs';
+import {hayvenhurstRoad,hayvenhurstX as streetX,venturaCenterZ,onHayvenhurst,hayvenhurstAsphalt,onVentura} from '../dist/road-grid.mjs';
 import {hayvenhurstEstate as estate,hayvenhurstSurfaceHeight,hayvenhurstSolidHeight,insideHayvenhurstGallery} from '../dist/hayvenhurst-estate-plan.mjs';
+import {regionalBounds} from '../dist/regional-roads-plan.mjs';
+import {valleyTributes} from '../dist/valley-tributes.mjs';
 import {liberaceHouse} from '../dist/liberace-house-plan.mjs';
 import {pioneerChicken} from '../dist/pioneer-chicken-plan.mjs';
 import {sevenEleven} from '../dist/seven-eleven-plan.mjs';
@@ -21,6 +23,18 @@ const eras=['brick','photo','modern'],r=hayvenhurstRoad,[w,n,e,s]=estate.lot;
 const center=([w,n,e,s])=>[(w+e)/2,(n+s)/2];
 const separated=(a,b)=>a[2]<=b[0]||a[0]>=b[2]||a[3]<=b[1]||a[1]>=b[3];
 assert(e<r.centerX-r.halfWidth,'The estate lies west of Hayvenhurst');
+assert(r.centerX<=-1010&&w>=regionalBounds[0]&&s<=regionalBounds[3],'The avenue sits several blocks farther west with the entire parcel inside the playable map');
+for(const [x,z] of hayvenhurstAsphalt.slice(0,2)){
+ assert.equal(z,venturaCenterZ(x)+40,'Both visible road edges meet the skewed Ventura curb');
+ assert(onHayvenhurst(x,z+.001)&&onVentura(x,z-.001),'The map and rendered junction share the traversable road edge');
+}
+assert(!onHayvenhurst(-680,1000),'The former Hayvenhurst road is no longer active');
+assert.equal(hayvenhurstSurfaceHeight(-980,888),undefined,'The previous mansion no longer blocks pedestrians or vehicles');
+for(const [id,offset] of [['shaq',39],['gable',-37]]){
+ const site=valleyTributes.find(t=>t.id===id);
+ assert.equal(site.p[0],streetX(offset),id+' stays on its side of the relocated avenue');
+ assert(onHayvenhurst(r.centerX,site.p[1]),id+' faces the public road');
+}
 assert(n>venturaCenterZ(r.centerX)+40,'The estate lies south of Ventura');
 for(const other of [liberaceHouse.lot,pioneerChicken.bounds,sevenEleven.bounds,...backgroundBuildings.map(b=>b.bounds)])
  assert(separated(estate.lot,other),'The new parcel does not overlap an existing landmark or background building');
@@ -40,8 +54,8 @@ function walk(points,era,startHeight=0){
  return height;
 }
 const arrival=[[r.centerX,venturaCenterZ(r.centerX)],[r.centerX,estate.gate.p[1]],
- [estate.gate.p[0],estate.gate.p[1]],[-800,895],[-800,986],[-901,986],[-901,951],estate.discovery.p];
-const browse=[estate.discovery.p,[-923,939],[-923,963],estate.discovery.p];
+ [estate.gate.p[0],estate.gate.p[1]],[streetX(-120),895],[streetX(-120),986],[streetX(-221),986],[streetX(-221),951],estate.discovery.p];
+const browse=[estate.discovery.p,[streetX(-243),939],[streetX(-243),963],estate.discovery.p];
 function driveStraight(start,end,era,body){
  const dx=end[0]-start[0],dz=end[1]-start[1],total=Math.hypot(dx,dz)*SCALE;
  const car=createDriveState({...fleetHomes[0],p:start,y:heightAt(...start,0,0,era==='brick',era==='modern')??0,
@@ -57,20 +71,22 @@ for(const era of eras){
  assert.equal(walk([...arrival].reverse(),era),-.11,era+' can return from the gallery to Ventura');
  for(const p of [center(estate.main),center(estate.northWing),estate.fountain.p])
   assert.equal(heightAt(...p,0,0,era==='brick',era==='modern'),null,'The visible building and fountain remain solid');
- assert.equal(heightAt(-935,889,0,0,era==='brick',era==='modern'),0,'The U-shaped inner court is not a solid bounding box');
- const entryCar=driveStraight([r.centerX,895],[-807,895],era);
- assert(entryCar.x<=-807,'An ordinary car can cross the open driveway gate');
+ assert.equal(heightAt(streetX(-255),889,0,0,era==='brick',era==='modern'),0,'The U-shaped inner court is not a solid bounding box');
+ const southbound=driveStraight([r.centerX,venturaCenterZ(r.centerX)],[r.centerX,estate.gate.p[1]],era);
+ assert(southbound.z>=estate.gate.p[1],era+' can drive from Ventura to the estate entrance');
+ const entryCar=driveStraight([r.centerX,895],[streetX(-127),895],era);
+ assert(entryCar.x<=streetX(-127),'An ordinary car can cross the open driveway gate');
  assert(carExitPoint(entryCar,era==='brick',()=>false,false,era==='modern'),'The courtyard allows a safe exit from the car');
- const exitCar=driveStraight([-807,895],[r.centerX,895],era);
+ const exitCar=driveStraight([streetX(-127),895],[r.centerX,895],era);
  assert(exitCar.x>=r.centerX,'An ordinary car can leave the courtyard for the street');
- const galleryCar=driveStraight([-901,951],[-922,951],era);
- assert(galleryCar.x<=-922,'A normal-height car can fit beneath the gallery ceiling');
+ const galleryCar=driveStraight([streetX(-221),951],[streetX(-242),951],era);
+ assert(galleryCar.x<=streetX(-242),'A normal-height car can fit beneath the gallery ceiling');
  const tallBody={...carBody(galleryCar),height:estate.gallery.ceiling+.7};
- const tall=driveStraight([-901,951],[-922,951],era,tallBody);
+ const tall=driveStraight([streetX(-221),951],[streetX(-242),951],era,tallBody);
  assert(tall.x>estate.gallery.openX,'An oversized vehicle stops before the low gallery ceiling');
  for(const p of [center(estate.main),center(estate.northWing),center(estate.southWing)])
   assert(flightSolidHeight(...p,era==='modern')>=estate.wallTop,'Flight recognizes the mansion roofs');
- assert.equal(flightSolidHeight(-800,986,era==='modern'),0,'Open courtyard does not inherit a building roof');
+ assert.equal(flightSolidHeight(streetX(-120),986,era==='modern'),0,'Open courtyard does not inherit a building roof');
 }
 assert.equal(hayvenhurstSurfaceHeight(...estate.discovery.p,0,{vehicleHeight:4}),null,'Gallery ceiling has a physical clearance limit');
 
@@ -91,7 +107,7 @@ for(const era of eras){
  const state={era,gx:discovery.p[0],gz:discovery.p[1],height:0,
   yaw:Math.atan2(discovery.target[0]-discovery.p[0],discovery.p[1]-discovery.target[1])};
  for(const other of [{...state,era:'wilderness'},{...state,height:8},{...state,yaw:state.yaw+Math.PI},
-  {...state,gx:r.centerX},{...state,gx:-941}])observer.sample(other);
+  {...state,gx:r.centerX},{...state,gx:streetX(-261)}])observer.sample(other);
  assert(!progress.has('eggs',discovery.id),'Wilderness, remote, wrong-level, rear-facing and through-wall views do not discover the display');
  observer.sample(state);assert(progress.has('eggs',discovery.id),era+' discovers the memorabilia from the accessible gallery');
  assert.equal(observer.sample(state),false,'Repeat visits do not award duplicate credit');
@@ -144,7 +160,7 @@ for(const p of [[r.centerX+7,710],[r.centerX+7,r.endZ],[r.centerX,r.northAt(r.ce
  const hit=firstHit(p,12,[0,-1,0]);
  assert(hit&&Math.abs(hit.point.y+.111)<.02,'The road asphalt is visible and not covered by a higher sidewalk plane');
 }
-for(const p of [center(estate.main),[-935,837],[-935,973]]){
+for(const p of [center(estate.main),[streetX(-255),837],[streetX(-255),973]]){
  const hit=firstHit(p,25,[0,-1,0]);
  assert(hit&&hit.point.y>estate.wallTop,'FrontSide roofs are visible from the sky');
  assert(Math.abs(hayvenhurstSolidHeight(...p)-hit.point.y)<.3,'Visible roof and flight clearance agree');
@@ -158,9 +174,9 @@ function readableFrom(p,target){
  assert(hit&&hit.object.material.name==='Hayvenhurst memorabilia captions','The actual visitor ray reaches a front-facing caption without a wall or prop hiding it');
 }
 for(const z of [estate.gallery.display.centerZ+2.6/SCALE,estate.gallery.display.centerZ,estate.gallery.display.centerZ-2.6/SCALE])
- readableFrom([-923,z],[estate.gallery.display.backX+.23/SCALE,.65,z]);
-for(const x of [-934.6,-926.6,-918.6])readableFrom([x,941],[x,.98,estate.gallery.bounds[1]+.61]);
-readableFrom([-926,961],[-926,1.66,estate.gallery.bounds[3]-.35]);
+ readableFrom([streetX(-243),z],[estate.gallery.display.backX+.23/SCALE,.65,z]);
+for(const x of [streetX(-254.6),streetX(-246.6),streetX(-238.6)])readableFrom([x,941],[x,.98,estate.gallery.bounds[1]+.61]);
+readableFrom([streetX(-246),961],[streetX(-246),1.66,estate.gallery.bounds[3]-.35]);
 const labels=canvases.flatMap(canvas=>canvas.getContext('2d').texts||[]).map(t=>String(t.text));
 for(const name of ['MICHAEL JACKSON','THRILLER','THE WHITE GLOVE','STAGE ICONS','OFF THE WALL','BAD'])
  assert(labels.some(label=>label.includes(name)),name+' is spelled out on a real display texture');

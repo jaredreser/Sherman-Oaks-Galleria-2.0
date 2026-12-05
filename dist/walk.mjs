@@ -5,7 +5,7 @@ import {drawRoofTape} from './roof-keepsake.mjs';
 import {boothSeat,atWindowBooth} from './window-booth.mjs';
 import {camarilloExit,freewayDeck,footPassage,freewayRamps,rampSection,westShift,westStrip,serviceStreet} from './freeway-plan.mjs';
 import {regionalBounds,regionalRoads,regionalRoadNameAt,riverBankNorth,riverBankSouth,riverPoints,waterHalfWidth} from './regional-roads-plan.mjs';
-import {venturaOutline,sepulvedaOutline,venturaCenterZ} from './road-grid.mjs';
+import {venturaOutline,sepulvedaOutline,venturaCenterZ,hayvenhurstRoad,hayvenhurstAsphalt} from './road-grid.mjs';
 import {onParkingDrive,parkingDrive,lowerBounds,lowerOutline,lowerOpening,lowerRestaurant,lowerParking,lowerWalls,boothBlocks,tableCenters} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,sepulvedaParkingCut,onSepulvedaParking} from './sepulveda-parking-plan.mjs';
 import {christmasCourt,holidayObstacle} from './holiday-court.mjs';
@@ -15,6 +15,8 @@ import {createWilderness,wildernessHeightAt,wildernessObstacle,wildernessArrival
 import {deloreanHome,deloreanStop} from './delorean.mjs';
 import * as T from './vendor/three.module.min.js';
 import {districtBounds,anchorBounds,plazaBounds,plazaStairs,plazaNorthStairs,plazaLink,districtBuildings,rectOutline,inRect,boulevard} from './district-plan.mjs';
+import {laReinaPlan,laReinaPoint,laReinaHeight} from './la-reina-plan.mjs';
+import {mobilStation} from './mobil-station-plan.mjs';
 import {electronicsStop,regionalPlaces} from './district-plan.mjs';
 import {wireTradeCounter} from './trade-counter.mjs';
 import {stockFor} from './store-stock.mjs';
@@ -784,6 +786,11 @@ function isOutside(gx,gz){
  return !inside(gx,gz,outer[f]);
 }
 function streetLocation(gx,gz){
+ for(const {visitorStop} of [laReinaPlan,mobilStation]){
+  if(Math.hypot(gx-visitorStop.p[0],gz-visitorStop.p[1])<12)return visitorStop.name;
+ }
+ if(inRect(gx,gz,mobilStation.lot))return mobilStation.visitorStop.name;
+ if(laReinaHeight(gx,gz,0)!==undefined)return laReinaPlan.name;
  if(insideCastlePark(gx,gz,y))return finishChoice.value==='brick'?'Malibu Castle':'Sherman Oaks Castle Park';
  if(inRect(gx,gz,fireStationPlan.bounds))return fireStationPlan.name;
  const regionalName=regionalRoadNameAt(gx,gz,y);if(regionalName)return regionalName;
@@ -929,7 +936,7 @@ function updateLabels(){
   name=site&&Math.hypot(gx-site.p[0],gz-site.p[1])<10?site.name:'Galleria roof · Explore freely';
  }
  else if(y<-.05&&onParkingDrive(gx,gz))name=onSepulvedaParking(gx,gz)?'Sepulveda parking entrance':'Galleria Lane parking entrance';
- else if(y<-.05)name=y> -RISE+.2?'Lower Plaza escalator':inRect(gx,gz,lowerRestaurant)?'P. Eye McFly’s restaurant':inRect(gx,gz,lowerParking)?'Lower Plaza parking':'Lower Plaza';
+ else if(y<-.05&&!outside)name=y> -RISE+.2?'Lower Plaza escalator':inRect(gx,gz,lowerRestaurant)?'P. Eye McFly’s restaurant':inRect(gx,gz,lowerParking)?'Lower Plaza parking':'Lower Plaza';
  else if(outside)name=Math.abs(y)<.34&&insideCornerOffice(gx,gz)?'Corner offices · Lobby':site&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<12?site.name:streetLocation(gx,gz);
  else if(f===0&&gz>=376)name=site?.id==='robinsons-counters'&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<22?site.name:'Robinson’s';
  else if(inRect(gx,gz,mayFootprint))name=f===0?'May Co.':'May Co. · north parking passage';
@@ -1013,6 +1020,9 @@ function drawLowerMap(g,draw,frame){
  g.font='11px Arial';g.fillText('Both ramps connect to the same garage.',17,415);g.textAlign='right';g.fillText('N ↑',322,42);g.restore();
 }
 function drawPropertyMap(draw){
+ draw(rectOutline(mobilStation.bounds),'#c3c7b3','#83917a');
+ const {outside,wingStart,depth}=laReinaPlan;
+ draw([[-outside,wingStart],[outside,wingStart],[outside,depth],[-outside,depth]].map(([u,v])=>laReinaPoint(u,v)),'#c3c7b3','#83917a');
  if(in2000s())for(const b of modernBuildings)draw(b.poly,'#c7cfc4','#6e8780');
  else{draw(outer[0],'#b3bca6','#6c7d66');draw(rectOutline(anchorBounds),'#b3bca6','#6c7d66')}
  for(const b of districtBuildings){
@@ -1064,7 +1074,7 @@ function drawRegionalMap(g,draw,frame){
  for(const hole of castleParkHoles)draw(hole.poly,['#4b826b','#527d90','#9b6661'][hole.course]);
  for(const water of [castlePark.pond,castlePark.pool])draw(rectOutline(water),'#71aab7');
  for(const bridge of castlePark.bridges)draw(rectOutline(bridge),'#d6a7a0');
- draw(venturaOutline,'#b3bdb0');draw(sepulvedaOutline,'#b3bdb0');
+ draw(venturaOutline,'#b3bdb0');draw(sepulvedaOutline,'#b3bdb0');draw(hayvenhurstAsphalt,'#b3bdb0');
  draw(rectOutline([-300,-180,463,-158]),'#b3bdb0');
  draw(westStrip(serviceStreet.west,-169,serviceStreet.east,serviceStreet.south),'#a3aca0');
  draw(westStrip(freewayDeck.west,freewayDeck.north,freewayDeck.east,freewayDeck.south),'#87988b');
@@ -1081,6 +1091,7 @@ function drawRegionalMap(g,draw,frame){
  g.restore();
  label('VENTURA BLVD',850,715);label('SEPULVEDA BLVD',650,5,-Math.PI/2);
  label('CAMARILLO ST',0,-235);label('GALLERIA',175,340);
+ label('HAYVENHURST',hayvenhurstRoad.centerX+95,1040,-Math.PI/2);
  line([[340,-718],[740,-718]],1*k,'#64775c');label(finishChoice.value==='brick'?'MALIBU CASTLE':'CASTLE PARK',1000,-718);
  line([[300,-1114],[300,-1215]],1*k,'#64775c');label('LAFD STATION 88',300,-1270);
  label('GALLERIA LANE',westShift(280)+serviceStreet.center-135,280,-Math.PI/2);
@@ -1640,7 +1651,7 @@ function openStillViews(){
    notice.textContent='Castle Park’s castle and miniature-golf gardens need WebGL. The Region map shows its location. Inside the castle, Arcade lineup lets you browse both decades and play Felix pinball or Thunder Blade.';return;
   }
   if(viewId===towerRoofStop.id||viewId===towerLobbyStop.id||viewId===towerEntranceStop.id){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The tower elevator and bird’s-eye view need WebGL. Use the view selector to return to the Galleria or outside.';return}
-  if(in2000s()){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
+  if(in2000s()&&!['la-reina-theatre','mobil-station'].includes(viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
   if(['ghostbusters-car','a-team-van','courtyard-marriott'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
    notice.textContent='The neighborhood landmarks and hidden movie vehicles need WebGL. Open Directory for the main starting points.';return;

@@ -1,17 +1,9 @@
-import {hayvenhurstRoad as road} from './road-grid.mjs';
+import {hayvenhurstRoad as road,hayvenhurstAsphalt as inner,hayvenhurstSidewalk as outer} from './road-grid.mjs';
 
 // A short, shared residential street. It uses the existing street materials
 // and adds neither traffic simulation nor runtime geometry updates.
 export function buildHayvenhurstRoad({shape,panel,box,beam,cylinder,sign,asphalt,curb,paint,gold,metal,iron,glow}){
- const {centerX:x,halfWidth:r,endZ,turnRadius,sidewalk}=road;
- const outline=(width,radius)=>{
-  const start=-Math.acos(width/radius),end=Math.PI+Math.acos(width/radius);
-  return [[x-width,road.northAt(x-width)],[x+width,road.northAt(x+width)],
-   ...Array.from({length:49},(_,i)=>{
-    const a=start+(end-start)*i/48;return [x+radius*Math.cos(a),endZ+radius*Math.sin(a)];
-   })];
- };
- const inner=outline(r,turnRadius),outer=outline(r+sidewalk,turnRadius+sidewalk);
+ const {centerX:x,halfWidth:r,endZ,turnRadius}=road;
  // A continuous road outline avoids overlapping asphalt at the turning bulb.
  // Sidewalk strips surround it, with the Ventura mouth left completely open.
  shape(inner,[],-.111,asphalt);

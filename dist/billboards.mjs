@@ -9,15 +9,15 @@ const FACE_WIDTH=13.3,FRAME_WIDTH=14.0,FRAME_HEIGHT=6.8;
 const FACE_Y=9.15;
 export const billboardSites=Object.freeze([
   {id:'karate',name:'All Valley Karate Championship',image:'karate',pixels:[1536,704],
-   p:venturaPoint([-134,634]),yaw:Math.PI+venturaYaw-.45,onlyRenovated:false},
+   p:sepulvedaPoint([438,799]),yaw:Math.PI+venturaYaw-.45,onlyRenovated:false},
   {id:'angelyne',name:'Angelyne',image:'angelyne',pixels:[1536,668],
    p:venturaPoint([-735,506]),yaw:venturaYaw+.35,onlyRenovated:false},
   {id:'power-106',name:'Power 106 FM',image:'power-106',pixels:[1536,704],
-   p:[559,40],yaw:-Math.PI/2+.30,onlyRenovated:false},
+   p:[735,40],yaw:-Math.PI/2+.30,onlyRenovated:false},
   {id:'universal',name:'Universal Studios Hollywood',image:'universal',pixels:[1536,705],
-   p:[450,-390],yaw:Math.PI/2+.30,onlyRenovated:false},
+   p:[392,-390],yaw:Math.PI/2+.30,onlyRenovated:false},
   {id:'cadillac',name:'Casa de Cadillac',image:'cadillac',pixels:[1536,640],
-   p:venturaPoint([975,508]),yaw:venturaYaw-.35,onlyRenovated:false},
+   p:venturaPoint([1175,508]),yaw:venturaYaw-.35,onlyRenovated:false},
   {id:'secession',name:'Valley secession campaign, 2002',image:'secession',pixels:[1536,640],
    p:sepulvedaPoint([557,960]),yaw:-Math.PI/2-.30,onlyRenovated:true}
 ].map(s=>Object.freeze(s)));

@@ -105,7 +105,13 @@ Visit `#galleria-history` on Level 3 and choose **Read the history**. The scroll
 
 Eight vintage RTD stops line Ventura and Sepulveda in the 1980s and 1990s. Each has a striped bus stop sign, a wood-and-concrete bench with a Galleria ad and graffiti on the back, and a litter bin. Start [across Ventura Boulevard](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#ventura-view) and walk toward the intersection.
 
-Six freestanding billboards use the original artwork for All Valley Karate, Angelyne, Power 106, Universal Studios Hollywood, Casa de Cadillac, and the Valley secession campaign. The secession sign appears in the 1990s renovated mode as a later-period Easter egg. The karate sign stands on the south side of Ventura just west of the 405 underpass. Angelyne is farther west toward Hayvenhurst, Casa de Cadillac is east of Sepulveda, and the other three signs are spread along Sepulveda. Placements are interpretive. The shared billboard model, artwork filenames, and positions are in `dist/billboards.mjs`. The images are in `dist/billboard-images/`.
+Six freestanding billboards use the original artwork for All Valley Karate, Angelyne, Power 106, Universal Studios Hollywood, Casa de Cadillac, and the Valley secession campaign. The secession sign appears in the 1990s renovated mode as a later-period Easter egg. All Valley stands on Sepulveda south of Ventura, just past the west-side bus stop. Casa de Cadillac is farther east on Ventura, Power 106 stands back from Sepulveda in the clearing, and Universal faces traffic from west of the northern approach. Angelyne overlooks western Ventura. Placements are interpretive. The shared billboard model, artwork filenames, and positions are in `dist/billboards.mjs`. The images are in `dist/billboard-images/`.
+
+### Ventura and Sepulveda landmarks
+
+On Ventura, drive east past Optimus Prime and the last shops to reach [La Reina Theatre](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#la-reina-theatre) on the south side. The model follows the supplied photographs of the turquoise script marquee, central ticket booth, poster cases and patterned entry. The 1980s scene depicts its movie-house years. The later scenes show the preserved marquee above a retail entrance. A contemporary [Los Angeles Times account of the conversion](https://www.latimes.com/archives/la-xpm-1986-02-28-me-12877-story.html) describes the plan to retain the facade.
+
+The [Mobil station](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/#mobil-station) is on the east side of Sepulveda, north of Camarillo. Its white pole sign has blue lettering and a red “o.” Pull through the forecourt beneath the round pump canopies.
 
 ### Movie props and public phones
 
@@ -140,7 +146,7 @@ For a shortcut to the car, enter Pacific Four on Level 3 and walk down the audit
 - In the 1990s, white lettering marks the `#comic-city` entrance and an illustrated masthead hangs above the back issues inside. Browse at `#inside-comic-city`. In the 1980s, visit `#inside-b-dalton` for the comic selection; the later Comic City interior is inactive.
 - Browse 1980s vinyl records at `?finish=1980s#inside-licorice-pizza`, or 1990s music at `#inside-sam-goody`. At the later `#inside-software-etc`, the Nintendo 64 section includes *GoldenEye 007*, *Super Mario 64* and *The Legend of Zelda: Ocarina of Time*.
 - The first click, tap or keypress starts the soundtrack at low volume. **Galleria 1**, **Saxophone Sunshine** and **Neon Sunset Drive** play in order and repeat while walking, driving or changing eras. The footer Sound button mutes both the music and nearby arcade sounds and remembers your choice.
-- Visit `#motor-inn-777` at Camarillo and Sepulveda. A gold cartoon crown sits above the red 777 numerals, following Jared’s description of the real sign. The footprint and signage are interpretations informed by the aerial in [Jared’s blog](https://www.observedimpulse.com/2025/05/lets-digitally-recreate-original.html) and [the surviving motel](https://www.777motorinn.com/).
+- Visit `#motor-inn-777` at Camarillo and Sepulveda. A red crown with dark red trim sits above the 777 numerals. The footprint and signage are interpretations informed by the aerial in [Jared’s blog](https://www.observedimpulse.com/2025/05/lets-digitally-recreate-original.html) and [the surviving motel](https://www.777motorinn.com/).
 
 ### Tap twice or three times to move faster
 

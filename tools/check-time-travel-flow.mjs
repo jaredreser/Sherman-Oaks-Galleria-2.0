@@ -29,7 +29,7 @@ import {getDirectoryPlaces,directoryMapPlaces} from '../dist/curated-directory.m
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 import {explorationCatalog} from '../dist/exploration-catalog.mjs';
 import {northGarageBounds} from '../dist/north-parking.mjs';
-import {venturaCenterZ} from '../dist/road-grid.mjs';
+import {venturaCenterZ,hayvenhurstRoad} from '../dist/road-grid.mjs';
 import {valleyTributes} from '../dist/valley-tributes.mjs';
 import {insideTowerRecords} from '../dist/tower-records-plan.mjs';
 import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
@@ -1466,7 +1466,7 @@ console.log('Damage lifecycle controller passed: safe driver/walker era transiti
    assert(Math.hypot(e.x-endX,e.z-endZ)<.1,'Public road to '+p.join(',')+' must remain traversable');
   }
  };
- travelOnFoot([-680,1220],[[-680,venturaCenterZ(-680)], [1068,venturaCenterZ(1068)], [501,venturaCenterZ(501)], [501,-982]]);
+ travelOnFoot([hayvenhurstRoad.centerX,1220],[[hayvenhurstRoad.centerX,venturaCenterZ(hayvenhurstRoad.centerX)], [1068,venturaCenterZ(1068)], [501,venturaCenterZ(501)], [501,-982]]);
  const pool=valleyTributes.find(t=>t.id==='liberace'),[px,pz]=plan.world(pool.p);
  const slot=e.deloreanSlot,car=e.cars[slot];
  f.driveMode(slot);Object.assign(car,{x:pool.p[0],z:pool.p[1]+165,y:17,hoverTarget:17,flightMode:'hover',flightBlend:1,yaw:0,speed:0});

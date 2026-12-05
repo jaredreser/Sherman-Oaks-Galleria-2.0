@@ -17,6 +17,8 @@ import {wildernessHeightAt} from './wilderness.mjs';
 import {castleParkVehicleBlocked} from './castle-park-plan.mjs';
 import {fireStationPlan,fireStationVehicleBlocked} from './fire-station-plan.mjs';
 import {liberaceSurfaceHeight} from './liberace-house-plan.mjs';
+import {laReinaVehicleBlocked} from './la-reina-plan.mjs';
+import {mobilGroundBlocked,mobilCanopyCeiling} from './mobil-station-plan.mjs';
 import {hayvenhurstSurfaceHeight} from './hayvenhurst-estate-plan.mjs';
 import {fireTruckSpec} from './fire-truck-plan.mjs';
 import {angelyneCorvetteSpec} from './angelyne-corvette-plan.mjs';
@@ -128,6 +130,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(liberace!==undefined)return existingSurface(liberace);
  const hayvenhurst=hayvenhurstSurfaceHeight(x,z,previous,{vehicleHeight:bodyHeight});
  if(hayvenhurst!==undefined)return existingSurface(hayvenhurst);
+ if(mobilGroundBlocked(x,z,previous)||previous+bodyHeight+.05>mobilCanopyCeiling(x,z)||laReinaVehicleBlocked(x,z,bodyHeight))return passage??null;
  if(castleParkVehicleBlocked(x,z)||fireStationVehicleBlocked(x,z))return passage??null;
  if(groundBuilding(x,z,modern))return passage??null;
  // Open ground is drivable by default. Low street curbs, sidewalks and grass

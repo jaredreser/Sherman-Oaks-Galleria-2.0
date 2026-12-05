@@ -1,3 +1,4 @@
+import {hayvenhurstX} from './road-grid.mjs';
 import {roofPlan} from './roof-walk.mjs';
 import {skylightOutline} from './skylight-plan.mjs';
 
@@ -5,7 +6,7 @@ export const plazaDisplays=[
  {id:'dwayne',p:[254,330],y:1.2,yaw:1.28,aim:[.36,.74,.31],eras:['modern'],clue:'Someone has left a very particular outfit on a bench below the fitness sign in the open-air rotunda.'},
  {id:'cube',p:[228,200],y:roofPlan.levels.main,yaw:Math.PI/2,aim:[.56,.979,.263],eras:['brick','photo'],clue:'Follow the roof access stairs to a little field office beside the glass atrium.'},
  {id:'jordan',p:[530.7,1040],y:0,yaw:-Math.PI/2,aim:[.02,1.36,.69],eras:['modern'],clue:'Look for the screen that is still glowing in the TV repair window south of the tower on Sepulveda.'},
- {id:'gable',p:[-717,1220],y:0,yaw:Math.PI/2,aim:[.05,1.222,.176],eras:['brick','photo','modern'],clue:'Follow Hayvenhurst past the estate and look for riding boots on an old ranch gate.'}
+ {id:'gable',p:[hayvenhurstX(-37),1220],y:0,yaw:Math.PI/2,aim:[.05,1.222,.176],eras:['brick','photo','modern'],clue:'Follow Hayvenhurst past the estate and look for riding boots on an old ranch gate.'}
 ];
 
 function gymBench(k){

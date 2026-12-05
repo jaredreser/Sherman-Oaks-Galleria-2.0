@@ -18,6 +18,8 @@ import {buildHayvenhurstEstate} from './hayvenhurst-estate.mjs';
 import {buildHayvenhurstMemorabilia} from './hayvenhurst-memorabilia.mjs';
 import {buildSevenEleven} from './seven-eleven.mjs';
 import {buildCastlePark} from './castle-park.mjs';
+import {buildLaReina} from './la-reina.mjs';
+import {buildMobilStation} from './mobil-station.mjs';
 import {buildFireStation} from './fire-station.mjs';
 import {buildAnimationStudio} from './animation-studio.mjs';
 import {animationStudio} from './animation-studio-plan.mjs';
@@ -449,6 +451,8 @@ export function buildExterior({historic=draw=>draw(),renovatedHistoric=draw=>dra
  historic(()=>buildBusStops({material,box,beam,add,at,SCALE}));
  buildIntersectionFurniture({material,box,beam,cylinder,add,at,metal,iron,glow});
  const castleDetails=buildCastlePark({material,box,panel,beam,cylinder,shape,add,at,canvasMap,asphalt,paint,curb,black,trim,glow,snowCaps,buildCastleArcade});
+ buildLaReina({material,box,panel,beam,cylinder,shape,add,at,canvasMap,original,renovated});
+ buildMobilStation({canvasMap,material,slab,box,panel,beam,cylinder,shape,add,at,white,curb,metal,dark,asphalt,paint,snowCaps});
  buildFireStation({material,box,panel,beam,cylinder,shape,add,at,canvasMap,asphalt,paint,curb,black,trim,glow,snowCaps});
  freewayScenery(()=>buildFreeway({add,slab,box,panel,beam,shape,at,quad,asphalt,curb,buff,joint,iron,metal,gold,paint,glow,green,clay,scarlet,bronze,original,renovated}));
  freewayScenery(()=>buildRegionalRoads({add,shape,quad,at,box,panel,beam,material,sign,asphalt,curb,buff,paint,gold,iron,metal,green}));

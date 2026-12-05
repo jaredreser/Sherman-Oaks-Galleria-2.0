@@ -1,9 +1,13 @@
+import {hayvenhurstX as streetX} from './road-grid.mjs';
 // Hayvenhurst is a photo-inspired interpretation of the Jackson family home.
 // The City of Los Angeles dates the Tudor reconstruction to 1983. Its parcel
 // is compressed toward Sepulveda for the game, not a surveyed site plan.
 // https://planning.lacity.gov/odocument/be29d7f6-c3f4-4ff5-91dc-151b2ba7d827/HPOZ_Newsletter_October_2013.pdf
 const M=.31;
 const inRect=(x,z,[w,n,e,s])=>x>=w&&x<=e&&z>=n&&z<=s;
+// X offsets increase eastward from the avenue. Z uses the district grid.
+export const estatePoint=(east,z)=>[streetX(east),z];
+export const estateBounds=(west,north,east,south)=>[streetX(west),north,streetX(east),south];
 export const hayvenhurstRect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
 export function insideHayvenhurstOutline(x,z,points){
  let odd=false;
@@ -13,40 +17,40 @@ export function insideHayvenhurstOutline(x,z,points){
  }
  return odd;
 }
-const main=[-1002,820,-958,950],northWing=[-958,820,-914,852],southWing=[-958,920,-914,975];
-const outline=[[-1002,820],[-914,820],[-914,852],[-958,852],[-958,920],[-914,920],[-914,975],[-958,975],[-958,950],[-1002,950]];
-const gallery={bounds:[-939,935,-914,967],ceiling:3.30,backX:-939,openX:-914,
- display:{backX:-938.8,centerZ:951,width:8.4},plinth:[-938.8,937.45,-936.38,964.55]};
+const main=estateBounds(-322,820,-278,950),northWing=estateBounds(-278,820,-234,852),southWing=estateBounds(-278,920,-234,975);
+const outline=[estatePoint(-322,820),estatePoint(-234,820),estatePoint(-234,852),estatePoint(-278,852),estatePoint(-278,920),estatePoint(-234,920),estatePoint(-234,975),estatePoint(-278,975),estatePoint(-278,950),estatePoint(-322,950)];
+const gallery={bounds:estateBounds(-259,935,-234,967),ceiling:3.30,backX:streetX(-259),openX:streetX(-234),
+ display:{backX:streetX(-258.8),centerZ:951,width:8.4},plinth:estateBounds(-258.8,937.45,-256.38,964.55)};
 const roofs=[
- {bounds:[-1004,818,-956,952],axis:'z',eave:6.80,ridge:10.70},
- {bounds:[-960,818,-912,854],axis:'x',eave:6.80,ridge:9.90},
- {bounds:[-960,918,-912,977],axis:'x',eave:6.80,ridge:10.40},
- {bounds:[-976,879,-950,903],axis:'x',eave:6.80,ridge:9.45}
+ {bounds:estateBounds(-324,818,-276,952),axis:'z',eave:6.80,ridge:10.70},
+ {bounds:estateBounds(-280,818,-232,854),axis:'x',eave:6.80,ridge:9.90},
+ {bounds:estateBounds(-280,918,-232,977),axis:'x',eave:6.80,ridge:10.40},
+ {bounds:estateBounds(-296,879,-270,903),axis:'x',eave:6.80,ridge:9.45}
 ];
 const turrets=[
- {id:'grand-turret',p:[-953,916],radius:10,bottom:0,eave:9.10,peak:13.40},
- {id:'entry-turret',p:[-957,865],radius:5.8,bottom:0,eave:7.10,peak:10.50},
- {id:'clock-turret',p:[-934,854],radius:5.8,bottom:5.20,eave:9.00,peak:12.50,clock:true}
+ {id:'grand-turret',p:estatePoint(-273,916),radius:10,bottom:0,eave:9.10,peak:13.40},
+ {id:'entry-turret',p:estatePoint(-277,865),radius:5.8,bottom:0,eave:7.10,peak:10.50},
+ {id:'clock-turret',p:estatePoint(-254,854),radius:5.8,bottom:5.20,eave:9.00,peak:12.50,clock:true}
 ];
 const fences=[
- {a:[-1076,765],b:[-1076,1111],height:1.65},
- {a:[-1076,765],b:[-727,765],height:1.65},
- {a:[-1076,1111],b:[-727,1111],height:1.65},
- {a:[-727,765],b:[-727,875],height:1.85,iron:true},
- {a:[-727,915],b:[-727,1111],height:1.85,iron:true}
+ {a:estatePoint(-396,765),b:estatePoint(-396,1111),height:1.65},
+ {a:estatePoint(-396,765),b:estatePoint(-47,765),height:1.65},
+ {a:estatePoint(-396,1111),b:estatePoint(-47,1111),height:1.65},
+ {a:estatePoint(-47,765),b:estatePoint(-47,875),height:1.85,iron:true},
+ {a:estatePoint(-47,915),b:estatePoint(-47,1111),height:1.85,iron:true}
 ];
-const gatePosts=[[-724,875],[-724,915]];
+const gatePosts=[estatePoint(-44,875),estatePoint(-44,915)];
 export const hayvenhurstEstate=Object.freeze({
  id:'hayvenhurst-estate',name:'Jackson family Hayvenhurst estate',
- lot:[-1080,760,-724,1115],bounds:[-1002,820,-914,975],outline,main,northWing,southWing,
+ lot:estateBounds(-400,760,-44,1115),bounds:estateBounds(-322,820,-234,975),outline,main,northWing,southWing,
  gallery,roofs,turrets,fences,gatePosts,wallTop:6.80,roofTop:13.45,
- gate:{p:[-724,895],north:875,south:915},
- driveway:[[-702,875],[-760,875],[-806,863],[-908,863],[-908,1010],[-781,1010],[-761,915],[-702,915]],
- courtyard:[-914,853,-787,1010],fountain:{p:[-887,895],radius:4.0,rimHeight:.54,top:3.65},
- chimneys:[{bounds:[-997,836,-991,842],top:12.3},{bounds:[-944,925,-938,931],top:12.1}],
- oriel:{p:[-953,891],radius:6.9,bottom:3.30,top:6.80},
- awning:{bounds:[-914,934,-904,968],bottom:3.34,top:4.15},
- discovery:{id:'hayvenhurst-memorabilia',name:'Michael Jackson memorabilia',p:[-921,951],target:[-938,951],height:0}
+ gate:{p:estatePoint(-44,895),north:875,south:915},
+ driveway:[estatePoint(-22,875),estatePoint(-80,875),estatePoint(-126,863),estatePoint(-228,863),estatePoint(-228,1010),estatePoint(-101,1010),estatePoint(-81,915),estatePoint(-22,915)],
+ courtyard:estateBounds(-234,853,-107,1010),fountain:{p:estatePoint(-207,895),radius:4.0,rimHeight:.54,top:3.65},
+ chimneys:[{bounds:estateBounds(-317,836,-311,842),top:12.3},{bounds:estateBounds(-264,925,-258,931),top:12.1}],
+ oriel:{p:estatePoint(-273,891),radius:6.9,bottom:3.30,top:6.80},
+ awning:{bounds:estateBounds(-234,934,-224,968),bottom:3.34,top:4.15},
+ discovery:{id:'hayvenhurst-memorabilia',name:'Michael Jackson memorabilia',p:estatePoint(-241,951),target:estatePoint(-258,951),height:0}
 });
 function nearLine(x,z,{a,b},margin=.19/M){
  const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));

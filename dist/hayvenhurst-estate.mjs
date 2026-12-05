@@ -1,5 +1,6 @@
+import {hayvenhurstX as streetX} from './road-grid.mjs';
 import * as T from './vendor/three.module.min.js';
-import {hayvenhurstEstate as estate,hayvenhurstRect as rect} from './hayvenhurst-estate-plan.mjs';
+import {hayvenhurstEstate as estate,hayvenhurstRect as rect,estatePoint,estateBounds} from './hayvenhurst-estate-plan.mjs';
 
 // A compact exterior drawn from front, courtyard and aerial Hayvenhurst
 // photographs. The gallery is deliberately open and its props are built by
@@ -61,10 +62,10 @@ export function buildHayvenhurstEstate({canvasMap,material,slab,box,panel,beam,c
  shape(estate.driveway,[],.008,curb);
  shape(rect(estate.courtyard),[],.014,redPaving);
  // Carry the forecourt into the U-shaped recess right up to the main door.
- shape(rect([-958,852,-914,920]),[],.014,redPaving);
- for(let x=-908;x<-789;x+=10)panel([x,854],[x,1009],.016,.004,.009,curb);
- for(let z=854;z<1010;z+=10)panel([-913,z],[-788,z],.016,.004,.009,curb);
- shape(rect([-946,930,-902,971]),[],.018,redPaving);
+ shape(rect(estateBounds(-278,852,-234,920)),[],.014,redPaving);
+ for(let x=streetX(-228);x<streetX(-109);x+=10)panel([x,854],[x,1009],.016,.004,.009,curb);
+ for(let z=854;z<1010;z+=10)panel(estatePoint(-233,z),estatePoint(-108,z),.016,.004,.009,curb);
+ shape(rect(estateBounds(-266,930,-222,971)),[],.018,redPaving);
 
  masonry(estate.main);masonry(estate.northWing);
  const [sw,sn,se,ss]=estate.southWing,g=estate.gallery,[gw,gn,ge,gs]=g.bounds;
@@ -124,20 +125,20 @@ export function buildHayvenhurstEstate({canvasMap,material,slab,box,panel,beam,c
   }
  }
  // Rear and end windows keep the mansion legible from every approach.
- for(const z of [833,854,878,904,930])for(const y of [.65,4.05])window([-1002.12,z],[-1002.12,z+13],y,2.05,2);
- for(const x of [-991,-973,-946,-928])for(const y of [.65,4.05])window([x+12,819.88],[x,819.88],y,2.05,2);
- for(const x of [-950,-932])for(const y of [.65,4.05])window([x,975.12],[x+12,975.12],y,2.05,2);
+ for(const z of [833,854,878,904,930])for(const y of [.65,4.05])window(estatePoint(-322.12,z),estatePoint(-322.12,z+13),y,2.05,2);
+ for(const x of [streetX(-311),streetX(-293),streetX(-266),streetX(-248)])for(const y of [.65,4.05])window([x+12,819.88],[x,819.88],y,2.05,2);
+ for(const x of [streetX(-270),streetX(-252)])for(const y of [.65,4.05])window([x,975.12],[x+12,975.12],y,2.05,2);
  // South wing's gallery has only upper windows above the clear open face.
- for(const z of [925,941,957])window([-913.86,z+10],[-913.86,z],4.05,2.05,2);
- window([-913.86,844],[-913.86,828],.65,2.05,3);
- window([-913.86,844],[-913.86,828],4.05,2.05,3);
- for(const z of [876,901])window([-957.85,z+10],[-957.85,z],.65,2.05,2);
+ for(const z of [925,941,957])window(estatePoint(-233.86,z+10),estatePoint(-233.86,z),4.05,2.05,2);
+ window(estatePoint(-233.86,844),estatePoint(-233.86,828),.65,2.05,3);
+ window(estatePoint(-233.86,844),estatePoint(-233.86,828),4.05,2.05,3);
+ for(const z of [876,901])window(estatePoint(-277.85,z+10),estatePoint(-277.85,z),.65,2.05,2);
  // Warm brown double entrance doors remain attached to the main house.
  const doorZ=891;
- face([-957.80,doorZ+6],[-957.80,doorZ-6],1.46,2.90,timber);
- for(const z of [doorZ-6,doorZ,doorZ+6])box([-957.65,z],1.46,.12,2.90,.13,pale);
- for(const z of [doorZ-.65,doorZ+.65])box([-957.42,z],1.28,.08,.37,.04,gold);
- panel([-957.62,doorZ-6],[-957.62,doorZ+6],2.91,.16,.20,pale);
+ face(estatePoint(-277.8,doorZ+6),estatePoint(-277.8,doorZ-6),1.46,2.90,timber);
+ for(const z of [doorZ-6,doorZ,doorZ+6])box(estatePoint(-277.65,z),1.46,.12,2.90,.13,pale);
+ for(const z of [doorZ-.65,doorZ+.65])box(estatePoint(-277.42,z),1.28,.08,.37,.04,gold);
+ panel(estatePoint(-277.62,doorZ-6),estatePoint(-277.62,doorZ+6),2.91,.16,.20,pale);
 
  const circle=(p,r,count=8)=>Array.from({length:count},(_,i)=>{
   const angle=-Math.PI/8+i*2*Math.PI/count;return [p[0]+r*Math.cos(angle),p[1]+r*Math.sin(angle)];
@@ -191,7 +192,7 @@ export function buildHayvenhurstEstate({canvasMap,material,slab,box,panel,beam,c
  prism(orielPoly,oriel.bottom,oriel.top,cream);
  for(let i=0;i<8;i++){
   const a=orielPoly[i],b=orielPoly[(i+1)%8],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
-  if(mid[0]<-958)continue;
+  if(mid[0]<streetX(-278))continue;
   const outward=[(mid[0]-oriel.p[0])*.02,(mid[1]-oriel.p[1])*.02];
   const end=(p,q)=>[p[0]*.8+q[0]*.2+outward[0],p[1]*.8+q[1]*.2+outward[1]];
   window(end(b,a),end(a,b),3.74,2.44,1);
@@ -227,7 +228,7 @@ export function buildHayvenhurstEstate({canvasMap,material,slab,box,panel,beam,c
  // Two outward clock faces remain visible from the court and street.
  face([clock.p[0]-3.1,clock.p[1]+5.48],[clock.p[0]+3.1,clock.p[1]+5.48],clockY,1.92,atlasMat,{uv:[0,.5,.5,1]});
  face([clock.p[0]+5.48,clock.p[1]+3.1],[clock.p[0]+5.48,clock.p[1]-3.1],clockY,1.92,atlasMat,{uv:[0,.5,.5,1]});
- face([-913.71,949],[-913.71,939],3.53,.45,atlasMat,{uv:[0,0,1,.15]});
+ face(estatePoint(-233.71,949),estatePoint(-233.71,939),3.53,.45,atlasMat,{uv:[0,0,1,.15]});
 
  // Brown-and-cream barrel canopy on the gallery-side courtyard wing.
  const awning=estate.awning,[aw,an,ae,as]=awning.bounds,segments=8,stripes=18;
@@ -281,16 +282,16 @@ export function buildHayvenhurstEstate({canvasMap,material,slab,box,panel,beam,c
   box(p,1.05,.90,2.10,.90,brickBody);box(p,2.14,1.10,.15,1.10,pale);
   cylinder(p,2.29,.16,.20,pale);
  }
- const plaqueX=-726.50,plaqueZ=857;
+ const plaqueX=streetX(-46.5),plaqueZ=857;
  panel([plaqueX,plaqueZ-10],[plaqueX,plaqueZ+10],1.31,1.20,.12,brickBody);
  face([plaqueX+.25,plaqueZ+10],[plaqueX+.25,plaqueZ-10],1.31,1.14,atlasMat,{uv:[0,80/512,1,240/512]});
  // A few low clipped bushes soften the corners but leave the gallery, drive
  // and fountain circuit open. They reuse the existing weather-tinted green.
  const shrub=new T.IcosahedronGeometry(1,0);
  for(const [p,w,h,d] of [
-  [[-1016,839],2.0,1.5,2.3],[[-1017,891],2.4,1.5,2.0],[[-990,988],2.5,1.2,1.8],
-  [[-933,809],2.3,1.2,1.5],[[-902,828],1.5,1.2,2.3],[[-899,982],1.6,1.2,1.9],
-  [[-762,816],2.4,1.5,2.1],[[-762,1054],2.5,1.5,2.2],[[-1013,1065],2.6,1.8,2.6]
+  [estatePoint(-336,839),2.0,1.5,2.3],[estatePoint(-337,891),2.4,1.5,2.0],[estatePoint(-310,988),2.5,1.2,1.8],
+  [estatePoint(-253,809),2.3,1.2,1.5],[estatePoint(-222,828),1.5,1.2,2.3],[estatePoint(-219,982),1.6,1.2,1.9],
+  [estatePoint(-82,816),2.4,1.5,2.1],[estatePoint(-82,1054),2.5,1.5,2.2],[estatePoint(-333,1065),2.6,1.8,2.6]
  ])add(shrub,green,at(p,h/2),undefined,new T.Vector3(w,h,d));
  shrub.dispose();
  return {id:estate.id,gallery:estate.gallery,discovery:estate.discovery};

@@ -8,6 +8,8 @@ import {liberaceHouse,liberaceSurfaceHeight} from './liberace-house-plan.mjs';
 import {hayvenhurstEstate,hayvenhurstSurfaceHeight} from './hayvenhurst-estate-plan.mjs';
 import {sevenEleven,sevenElevenFixture} from './seven-eleven-plan.mjs';
 import {castlePark,castleParkHeight,castleParkStops} from './castle-park-plan.mjs';
+import {laReinaPlan,laReinaHeight} from './la-reina-plan.mjs';
+import {mobilStation,mobilGroundBlocked} from './mobil-station-plan.mjs';
 import {fireStationPlan,fireStationHeight} from './fire-station-plan.mjs';
 // Shared plan-grid measurements for the street scene and pedestrian collision.
 // The block arrangement comes from the 1981 site plan. Distances are estimated.
@@ -96,6 +98,8 @@ export const streetTrees = [
 ].map(p=>p[1]>=500?venturaPoint(p):p).filter(([x,z])=>!(x>=55&&x<=301&&z>=425&&z<502));
 export const regionalPlaces=[
  ...castleParkStops,
+ {...laReinaPlan.visitorStop,outdoor:true,regional:true},
+ {...mobilStation.visitorStop,outdoor:true,regional:true},
  {...fireStationPlan.visitorStop,height:0,outdoor:true,regional:true},
  {id:'interchange-overlook',name:'101 / 405 interchange',directoryName:'101 / 405 interchange · north view',level:0,p:[449,-387],target:[-230,-650],pitch:.075,fov:70,outdoor:true,regional:true},
  {id:'los-angeles-river',name:'Los Angeles River',directoryName:'Los Angeles River · Sepulveda bridge',level:0,height:-.11,p:[530,-785],target:[260,-840],pitch:-.13,fov:70,outdoor:true,regional:true}
@@ -159,6 +163,9 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(pointNearRiver(x,z)&&!onSepulveda(x,z))return null;
  const castle=castleParkHeight(x,z,previous);
  if(castle!==undefined)return castle;
+ if(mobilGroundBlocked(x,z,previous))return null;
+ const theatre=laReinaHeight(x,z,previous);
+ if(theatre!==undefined)return theatre;
  const station=fireStationHeight(x,z,previous);
  if(station!==undefined)return station;
  const liberace=liberaceSurfaceHeight(x,z,previous);
