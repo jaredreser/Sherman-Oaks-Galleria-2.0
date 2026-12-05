@@ -3,48 +3,41 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const dist=new URL('../dist/',import.meta.url);
 const read=name=>readFile(new URL(name,dist),'utf8');
-const [html,css,three]=await Promise.all(['index.html','style.css','vendor/three.module.min.js'].map(read));
-// Keep the offline export in dependency order as the walkthrough grows.
-const sources=new Map();
+const [html,css]=await Promise.all(['index.html','style.css'].map(read));
+// The browser links the same modules as the hosted Site. Bare specifiers let
+// embedded data URLs resolve named imports, aliases and re-exports offline.
+const moduleUrls={};
+const specifier=name=>'galleria/'+name;
 async function collect(name){
- if(sources.has(name))return;
- const source=await read(name);
- for(const [,dependency] of source.matchAll(/^import [^;]+? from ['"]\.\/([^'"]+\.mjs)['"];/gm))await collect(dependency);
- sources.set(name,source);
-}
-await collect('walk.mjs');
-const names=[...sources.keys()],modules=[...sources.values()];
-const declaration=/export\s*\{([^}]+)\};?\s*$/;
-const exported=three.match(declaration);
-if(!exported)throw Error('Unexpected Three.js module export format');
-const members=exported[1].split(',').map(alias=>{
- const [internal,external]=alias.trim().split(/\s+as\s+/);
- return external?external+':'+internal:internal;
-});
-const lib=three.slice(0,exported.index)+'return {'+members.join(',')+'};';
-const local=source=>source.replace(/^import .*?;\s*$/gm,'').replace(/^export (?=const|function)/gm,'');
-const script=process.argv.find(arg=>arg.startsWith('--script='));
-// Preserve each module's local scope. Only names that another module imports
-// need to cross the boundary in the single-file build.
-const imports=new Map();
-for(const source of modules){
- for(const match of source.matchAll(/^import \{([^}]+)\} from '\.\/([^']+)';/gm)){
-  const names=imports.get(match[2])||new Set();
-  for(const name of match[1].split(','))names.add(name.trim());
-  imports.set(match[2],names);
+ const key=specifier(name);
+ if(Object.hasOwn(moduleUrls,key))return;
+ moduleUrls[key]='';
+ let source=await read(name);
+ const references=/\bfrom\s+(['"])\.\/([^'"]+?\.(?:mjs|js))\1/g;
+ for(const [, ,dependency] of source.matchAll(references))await collect(dependency);
+ source=source.replace(references,(_match,_quote,dependency)=>'from '+JSON.stringify(specifier(dependency)));
+ for(const [expression,path] of source.matchAll(/new URL\('\.\/(artwork\/[\w-]+\.webp)',\s*import\.meta\.url\)\.href/g)){
+  const data=await readFile(new URL(path,dist));
+  source=source.replace(expression,JSON.stringify('data:image/webp;base64,'+data.toString('base64')));
  }
+ moduleUrls[key]='data:text/javascript;base64,'+Buffer.from(source).toString('base64');
 }
+const script=process.argv.find(arg=>arg.startsWith('--script='));
 // Keep the uploaded billboard images in the one-file offline export, too.
 const billboardNames=['angelyne','power-106','universal','karate','cadillac','secession'];
 const embeddedBillboards=Object.fromEntries(await Promise.all(billboardNames.map(async name=>[
  name,'data:image/webp;base64,'+(await readFile(new URL('billboard-images/'+name+'.webp',dist))).toString('base64')
 ])));
 const billboardPrelude='globalThis.__galleriaBillboardImages='+JSON.stringify(embeddedBillboards)+';';
-const code=script?await readFile(script.slice(9),'utf8'):'(()=>{'+billboardPrelude+'const T=(()=>{'+lib+'})();\n'+modules.map((source,i)=>{
- const namesUsed=[...(imports.get(names[i])||[])].join(',');
- if(!namesUsed)return '(()=>{'+local(source)+'})();';
- return 'const {'+namesUsed+'}=(()=>{'+local(source)+';return {'+namesUsed+'}})();';
-}).join('\n')+'\n})();';
+let scripts;
+if(script){
+ const code=await readFile(script.slice(9),'utf8');
+ scripts='<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>';
+}else{
+ await collect('walk.mjs');
+ scripts='<script type="importmap">'+JSON.stringify({imports:moduleUrls})+'</script>\n'+
+  '<script type="module">'+billboardPrelude+'import("galleria/walk.mjs");</script>';
+}
 const fragment=process.argv.includes('--fragment');
 const markup=html.match(/<main[\s\S]+?<\/main>/)[0];
 const imageFile=fragment?'shop-views/court-and-shops-small.avif':'shop-views/court-and-shops.webp';
@@ -74,7 +67,7 @@ const bundledLicense=notices.every(n=>n.includes(marker))&&new Set(terms).size==
  notices.map(n=>n.slice(0,n.indexOf(marker)).trim()).concat(terms[0]).join('\n\n'):fontLicense;
 packedCss+='\n/* '+bundledLicense.replace(/\*\//g,'* /')+' */';
 const style=fragment?packedCss.replace('html,body{margin:0;height:100%}','')+'\n#galleria-window{height:clamp(420px,66vw,650px)}':packedCss;
-const contents='<style>'+style+'</style>\n'+body+'\n<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>';
+const contents='<style>'+style+'</style>\n'+body+'\n'+scripts;
 const out=process.argv.slice(2).find(x=>!x.startsWith('--'));
 if(!out)throw Error('Supply an output HTML path');
 await writeFile(out,fragment?contents:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sherman Oaks Galleria</title></head><body>'+contents+'</body></html>');

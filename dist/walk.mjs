@@ -20,6 +20,9 @@ import {hayvenhurstCorners,cornersPlaceAt} from './hayvenhurst-corners-plan.mjs'
 import {venturaDiningStop} from './ventura-dining-plan.mjs';
 import {encinoIhop} from './encino-ihop-plan.mjs';
 import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
+import {ventura76} from './ventura-76-plan.mjs';
+import {stCyril} from './st-cyril-plan.mjs';
+import {mcgeesStorage} from './mcgees-storage-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
 import {encinoCarWash} from './encino-car-wash-plan.mjs';
 import {mobilStation} from './mobil-station-plan.mjs';
@@ -429,14 +432,15 @@ const pinball=createFelixPinball($,()=>{
 });
 function closeArcadeGames(){canyon.close();pinball.close()}
 const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,film);dirty=true});
-const restaurantViews=[venturaDiningStop,encinoIhop.visitorStop,encinoMcdonalds.visitorStop];
+const boulevardParcels=[encinoIhop,encinoMcdonalds,stCyril,ventura76,mcgeesStorage,mobilStation];
+const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop)];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
- // Keep both sides of Ventura in a portrait phone's opening shot. The same
+ // Keep the Ventura landmarks framed in a portrait phone's opening shot. The same
  // transition that releases the bookmark returns to the regular walking lens.
  if(camera.aspect<1.6&&walkFov!==69){
-  const stop=restaurantViews.find(p=>p.id===viewId);
+  const stop=boulevardViews.find(p=>p.id===viewId);
   if(stop){
    const framed=T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(stop.fov/2))*1.6/camera.aspect));
    const weight=T.MathUtils.clamp((69-walkFov)/(69-stop.fov),0,1);
@@ -803,20 +807,19 @@ function isOutside(gx,gz){
  if((f===0&&inRect(gx,gz,anchorBounds))||inRect(gx,gz,mayFootprint))return false;
  return !inside(gx,gz,outer[f]);
 }
-const streetLandmarks=[laReinaPlan,mobilStation,encinoCarWash,gelsonsMarket,hayvenhurstCorners,encinoIhop,encinoMcdonalds];
+const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,...boulevardParcels];
 function streetLocation(gx,gz){
  if(!in2000s()&&Math.hypot(gx-publicPhones.target[0],gz-publicPhones.target[1])<13)return publicPhones.name;
  for(const {visitorStop} of streetLandmarks){
   if(Math.hypot(gx-visitorStop.p[0],gz-visitorStop.p[1])<12)return visitorStop.name;
  }
  if(Math.hypot(gx-venturaDiningStop.p[0],gz-venturaDiningStop.p[1])<9)return venturaDiningStop.name;
- for(const site of [encinoIhop,encinoMcdonalds]){
+ for(const site of boulevardParcels){
   if(inRect(gx,gz,site.lot)&&inside(gx,gz,site.lotOutline))return site.name;
  }
  const westCorner=cornersPlaceAt(gx,gz);if(westCorner)return westCorner;
  if(inRect(gx,gz,gelsonsMarket.lot)&&inside(gx,gz,gelsonsMarket.lotOutline))return gelsonsMarket.visitorStop.name;
  if(inRect(gx,gz,encinoCarWash.lot)&&inside(gx,gz,encinoCarWash.lotOutline))return encinoCarWash.visitorStop.name;
- if(inRect(gx,gz,mobilStation.lot))return mobilStation.visitorStop.name;
  if(laReinaHeight(gx,gz,0)!==undefined)return laReinaPlan.name;
  if(insideCastlePark(gx,gz,y))return finishChoice.value==='brick'?'Malibu Castle':'Sherman Oaks Castle Park';
  if(inRect(gx,gz,fireStationPlan.bounds))return fireStationPlan.name;
@@ -1051,11 +1054,10 @@ function drawLowerMap(g,draw,frame){
  g.font='11px Arial';g.fillText('Both ramps connect to the same garage.',17,415);g.textAlign='right';g.fillText('N ↑',322,42);g.restore();
 }
 function drawPropertyMap(draw){
- for(const site of [encinoIhop,encinoMcdonalds])draw(site.buildingOutline,'#c3c7b3','#83917a');
+ for(const site of boulevardParcels)draw(site.buildingOutline,'#c3c7b3','#83917a');
  for(const building of hayvenhurstCorners.buildings)draw(building.outline,'#c3c7b3','#83917a');
  draw(gelsonsMarket.buildingOutline,'#c3c7b3','#83917a');
  draw(encinoCarWash.buildingOutline,'#c3c7b3','#83917a');
- draw(rectOutline(mobilStation.bounds),'#c3c7b3','#83917a');
  const {outside,wingStart,depth}=laReinaPlan;
  draw([[-outside,wingStart],[outside,wingStart],[outside,depth],[-outside,depth]].map(([u,v])=>laReinaPoint(u,v)),'#c3c7b3','#83917a');
  if(in2000s())for(const b of modernBuildings)draw(b.poly,'#c7cfc4','#6e8780');
@@ -1126,6 +1128,9 @@ function drawRegionalMap(g,draw,frame){
  g.restore();
  label('VENTURA BLVD',850,715);label('SEPULVEDA BLVD',650,5,-Math.PI/2);
  label('CAMARILLO ST',0,-235);label('GALLERIA',175,340);
+ const [mobilX,mobilZ]=mobilStation.sign.p;
+ line([[mobilX,mobilZ],[mobilX-80,mobilZ+90]],k,'#64775c');
+ label('MOBIL',mobilX-130,mobilZ+112);
  label('HAYVENHURST',hayvenhurstRoad.centerX+95,1040,-Math.PI/2);
  line([[340,-718],[740,-718]],1*k,'#64775c');label(finishChoice.value==='brick'?'MALIBU CASTLE':'CASTLE PARK',1000,-718);
  line([[300,-1114],[300,-1215]],1*k,'#64775c');label('LAFD STATION 88',300,-1270);

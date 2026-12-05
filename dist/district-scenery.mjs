@@ -4,10 +4,10 @@ export const portalHouses=[
 ].map(([x,z,height,width])=>({x,z,height,width,bounds:[x-width/2,z-12,x+width/2,z+12]}));
 
 export const backgroundBuildings=[
- // Liberace's house and garden replace the former generic southwest block.
- [-355,696,64,60,6],[-508,665,152,96,6],
+ // The first block backs the 76 forecourt. The second ends at St. Cyril’s west garden.
+ [-355,708,64,36,6],[-535,665,98,96,6],
  [875,446,120,81,9],[1035,411,140,80,8],[874,677,100,72,6],
- [1043,674,162,80,11],[318,873,150,88,8],[596,1040,130,77,6]
+ [1043,674,162,80,11],[305,873,124,88,8],[596,1040,130,77,6]
 ].map(([x,z,width,depth,height])=>({height,bounds:[x-width/2,z-depth/2,x+width/2,z+depth/2]}));
 
 export const sceneryBuildingBounds=[...portalHouses,...backgroundBuildings].map(b=>b.bounds);

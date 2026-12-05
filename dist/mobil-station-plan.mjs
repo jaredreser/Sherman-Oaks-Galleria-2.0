@@ -1,16 +1,39 @@
-// Historic design vocabulary on a representative site. All horizontal positions
-// use the mall plan grid; elevations, curb radii and object dimensions are metres.
-const metre=.31;
-const store=[643,-313,681,-225],lot=[539,-341,687,-196];
-const canopies=[[597,-298],[597,-238]];
+import {sepulvedaCenterX} from './road-grid.mjs';
+
+// Survey coordinates in the Galleria's 0.31 m grid. The forecourt follows the
+// west curb as Sepulveda bends south past the original southwest bus shelter.
+const metre=.31,westCurb=z=>sepulvedaCenterX(z)-38;
+const north=825,south=961,back=372;
+const lot=[back,north,westCurb(north),south],store=[374,849,397,937];
+const canopies=[[417,866],[417,923]];
 const islandHalfWidth=.74,islandHalfLength=3.75;
-const sign={p:[553,-269],yaw:-.24,width:5.85,height:2.46,depth:.26,y:9.20};
+const sign={p:[451.7,854],yaw:.16,width:6.25,height:2.54,depth:.28,y:9.72};
+function edgeLine(n,s,inset=0){
+ const steps=Math.ceil((s-n)/8);
+ return Array.from({length:steps+1},(_,i)=>{const z=n+(s-n)*i/steps;return [westCurb(z)-inset,z]});
+}
+const lotOutline=[[back,north],...edgeLine(north,south),[back,south]];
+const shopRoof=4.35,entrance=[398.4,south-35],serviceStop=[425.8,872.8];
+// Ease a southbound car off Sepulveda, through the right-hand pump aisle and
+// back into its lane, using the curb's true position at each driveway.
+function approach(a,b){
+ return Array.from({length:13},(_,i)=>{
+  const t=i/12,s=t*t*(3-2*t);
+  return [a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*t];
+ });
+}
+const driveRoute=[
+ [westCurb(782)+12,782],...approach([westCurb(802)+12,802],[425.8,862]),
+ serviceStop,[425.8,923],...approach([425.8,932],[westCurb(979)+12,979]),[westCurb(1001)+12,1001]
+];
+const visitorStop={id:'mobil-station',name:'Mobil service station',directoryName:'Mobil · Sepulveda south of Ventura',
+ p:[482,804],target:[422,887],height:-.11,pitch:.207,fov:46,level:0,outdoor:true,regional:true};
+const walkRoute=[visitorStop.p,[westCurb(838)-3,838],[433,840],[409,845],[407,892],[407,926],entrance];
 export const mobilStation=Object.freeze({
- id:'mobil-station',bounds:store,lot,shopRoof:4.35,shopCoping:[642,-314,682,-224],
+ id:visitorStop.id,name:visitorStop.name,visitorStop,bounds:store,lot,lotOutline,shopRoof,shopCoping:[373,848,398,938],
  canopies,canopyRadius:5.85,canopyBottom:4.85,canopyTop:5.25,
- islandHalfWidth,islandHalfLength,sign,
- visitorStop:{id:'mobil-station',name:'Mobil service station',directoryName:'Mobil service station · Sepulveda',
-  p:[548,-188],target:[590,-269],height:0,pitch:.13,fov:68,level:0,outdoor:true,regional:true}
+ islandHalfWidth,islandHalfLength,sign,westCurb,edgeLine,walkRoute,driveRoute,serviceStop,entrance,roofSample:[385,894],
+ buildingOutline:[[374,849],[397,849],[397,937],[374,937]]
 });
 const within=(x,z,[w,n,e,s])=>x>=w&&x<=e&&z>=n&&z<=s;
 function onIsland(x,z,cx,cz){

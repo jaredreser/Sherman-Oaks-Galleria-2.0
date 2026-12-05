@@ -3,7 +3,7 @@ import {mobilStation} from './mobil-station-plan.mjs';
 
 // The red o, round island canopies and cylindrical dispensers belong to the
 // same Noyes / Chermayeff & Geismar design program: https://cghnyc.com/work/project/mobil
-const M=.31,blueInk='#17438b',redInk='#d52c39',warmWhite='#fffdf3';
+const M=.31,blueInk='#17438b',redInk='#d52c39',warmWhite='#ffffff';
 const atlasCells={
  mark:[0,0,600,236],meter:[608,0,206,216],service:[0,240,525,75],
  shop:[0,322,525,184],bay:[530,322,489,184],self:[611,221,364,76],
@@ -110,36 +110,50 @@ export function buildMobilStation({canvasMap,material,slab,box,beam,cylinder,sha
  const rectangle=([a,b,c,d])=>[[a,b],[c,b],[c,d],[a,d]];
  // A flush apron and two separate drive mouths leave a continuous pedestrian
  // strip on Sepulveda and generous approaches on either side of the pole.
- shape(rectangle(station.lot),[],.006,asphalt);
- shape(rectangle([548,-336,684,-201]),[],.013,curb);
- shape(rectangle([539,-333,553,-302]),[],.016,curb);
- shape(rectangle([539,-235,553,-201]),[],.016,curb);
- // Long light textures on the concrete suggest expansion joints, rather than
- // lane paint that would imply a forced travel direction.
+ const [back,north,,south]=station.lot;
+ shape(station.lotOutline,[],.006,asphalt);
+ // The sidewalk bends with the road. Two curb cuts meet the actual turns
+ // of the driving route, leaving the middle stretch a continuous footway.
+ const walk=(a,b)=>[...station.edgeLine(a,b),...station.edgeLine(a,b,5.6).reverse()];
+ shape(walk(north,south),[],.022,curb);
+ shape([[back+1,north+2],...station.edgeLine(north+2,south-2,5.6),[back+1,south-2]],[],.013,curb);
+ for(const [a,b] of [[842,938],[957,south]]){
+  const edge=station.edgeLine(a,b,.3);
+  for(let i=1;i<edge.length;i++){
+   const p=edge[i-1],q=edge[i],dx=q[0]-p[0],dz=q[1]-p[1];
+   box([(q[0]+p[0])/2,(q[1]+p[1])/2],.063,.17,.12,Math.hypot(dx,dz)*M,curb,Math.atan2(dx,dz));
+  }
+ }
  const joint=material('Mobil concrete score lines',0x999e92);
- for(const z of [-317,-270,-219])box([594,z],.016,26.05,.008,.025,joint);
- box([638,-269],.016,.025,.008,36.90,joint);
+ for(const z of [846,891,940]){
+  const x0=e+2,x1=station.westCurb(z)-5.7;
+  box([(x0+x1)/2,z],.017,(x1-x0)*M,.008,.025,joint);
+ }
+ box([406,(north+south)/2],.017,.025,.008,(south-north-6)*M,joint);
 
  slab(station.bounds,station.shopRoof-.22,station.shopRoof-.22,porcelain);
  slab(station.shopCoping,station.shopRoof,.23,porcelain);
- box([w-.48,(n+s)/2],3.91,.18,.12,(s-n)*M,blue);
- box([w-.52,(n+s)/2],.34,.20,.48,(s-n)*M,blue);
- slab([w-4.30,n-2,e+1,s+2],.12,.11,curb);
- // The tall service bays and small glazed cashier office both face the pumps.
- for(const z of [-294,-271]){
-  box([w-.32,z],1.73,.165,3.08,6.49,steel);
-  face('bay',[w-.64,z],1.73,6.25,2.89,-Math.PI/2);
+ box([e+.48,(n+s)/2],3.91,.18,.12,(s-n)*M,blue);
+ box([e+.52,(n+s)/2],.34,.20,.48,(s-n)*M,blue);
+ slab([w-1,n-2,e+4.30,s+2],.12,.11,curb);
+ // The service bays, shop windows and door face east toward Sepulveda.
+ const streetYaw=Math.PI/2;
+ for(const z of [n+18,n+42]){
+  box([e+.32,z],1.73,.165,3.08,6.49,steel);
+  face('bay',[e+.64,z],1.73,6.25,2.89,streetYaw);
  }
- face('mark',[w-.99,-307],3.57,3.76,1.28,-Math.PI/2);
- face('service',[w-.93,-283],3.58,8.83,.67,-Math.PI/2);
- face('mark',[(w+e)/2,s+.08],2.65,4.20,1.62,0);
- box([w-.48,-248],1.94,.17,2.28,5.08,dark);
- face('shop',[w-.82,-248],1.94,4.93,2.12,-Math.PI/2);
- for(const z of [-254.85,-247,-240.9])box([w-.92,z],1.94,.13,2.22,.045,steel);
- box([w-.42,-234],1.43,.17,2.56,1.37,steel);
- box([w-.76,-234],1.53,.073,2.05,1.08,dark);
- box([w-.99,-235.35],1.16,.12,.045,.33,white);
- face('bayNumbers',[w-.87,-242],3.36,3.16,.64,-Math.PI/2);
+ face('mark',[e+.99,n+7],3.57,3.76,1.28,streetYaw);
+ face('service',[e+.93,n+33],3.58,8.83,.67,streetYaw);
+ for(const [z,yaw] of [[n-.12,Math.PI],[s+.12,0]])
+  face('mark',[(w+e)/2,z],2.66,4.8,1.84,yaw);
+ const shopZ=s-23,doorZ=station.entrance[1];
+ box([e+.48,shopZ],1.94,.17,2.28,5.08,dark);
+ face('shop',[e+.82,shopZ],1.94,4.93,2.12,streetYaw);
+ for(const offsetZ of [-7.55,0,7.55])box([e+.92,shopZ+offsetZ],1.94,.13,2.22,.045,steel);
+ box([e+.42,doorZ],1.43,.17,2.56,1.37,steel);
+ box([e+.76,doorZ],1.53,.073,2.05,1.08,dark);
+ box([e+.99,doorZ-1.35],1.16,.12,.045,.33,white);
+ face('bayNumbers',[e+.87,s-16],3.36,3.16,.64,streetYaw);
  // Roof curves are actual geometry, so the mushroom silhouettes read from
  // across the road, from the region map viewpoints and from the DeLorean.
  const canopyR=station.canopyRadius;
@@ -185,11 +199,13 @@ export function buildMobilStation({canvasMap,material,slab,box,beam,cylinder,sha
  // drivers. Separate panels retain crisp letters even against a bright sky.
  const sign=station.sign;
  box(sign.p,.15,.96,.30,.96,curb);
- box(sign.p,4.24,.42,8.48,.40,steel,sign.yaw);
+ const poleTop=sign.y-sign.height/2;
+ box(sign.p,poleTop/2,.42,poleTop,.40,steel,sign.yaw);
  box(sign.p,sign.y,sign.width,sign.height,sign.depth,porcelain,sign.yaw);
  twoFaces('mark',sign.p,sign.y,sign.width-.07,sign.height-.06,sign.depth,sign.yaw);
- box(sign.p,7.50,3.42,.63,.18,blue,sign.yaw);
- twoFaces('self',sign.p,7.50,3.38,.59,.18,sign.yaw);
+ const subY=sign.y-sign.height/2-.48;
+ box(sign.p,subY,3.42,.63,.56,blue,sign.yaw);
+ twoFaces('self',sign.p,subY,3.38,.59,.56,sign.yaw);
  if(snowCaps)shape(rectangle(station.shopCoping),[],station.shopRoof+.014,snowCaps);
  lip.dispose();soffit.dispose();
  for(const f of Object.values(cells))f.dispose();
