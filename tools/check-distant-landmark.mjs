@@ -76,7 +76,7 @@ for(const era of ['brick','photo','modern']){
   const range=eye.distanceTo(vector(site.p,site.baseHeight));
   const platformAngle=2*Math.atan(site.platformWidth/(2*range))*180/Math.PI;
   const heightAngle=2*Math.atan(height/(2*range))*180/Math.PI;
-  assert(platformAngle<.5&&heightAngle<1.3,'The antenna must read as a tiny distant silhouette');
+  assert(platformAngle<1.0&&heightAngle<1.3,'The broader platform retains a distant skyline scale');
   if(era==='brick')angularSizes.push({view:view.id,distanceMetres:Math.round(range),platformDegrees:+platformAngle.toFixed(3),heightDegrees:+heightAngle.toFixed(3)});
   for(const h of [site.platformHeight,16.13]){
    const target=vector(site.p,site.baseHeight+h),direction=target.clone().sub(eye),distance=direction.length();

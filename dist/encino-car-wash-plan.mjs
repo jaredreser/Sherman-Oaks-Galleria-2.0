@@ -11,13 +11,16 @@ const inside=(x,z,[w,n,e,s])=>x>=w&&x<=e&&z>=n&&z<=s;
 const lotLocal=[-24,0,25,38],lotOutline=ring(lotLocal),lot=aabb(lotOutline);
 const shop=[-7.6,12.6,5.1,23.5],front=11.8,back=24.1,centers=[8.75,16.05],halfOpening=3.18;
 const arch={centers,front,back,halfOpening,spring:2.77,rise:1.80,roof:5.24,capTop:5.94,wing:3.65};
-const sign={u:-15.4,v:3.6,angle:-.65,base:[.82,.68],readerBottom:3.02,readerWidth:4.54,
+// Move the roadside pylon west to the seam between Kay's counter and the
+// first wash bay. Its planting island, bollards and all clearance queries
+// follow this one placement, leaving both brush-bay approaches open.
+const sign={u:4.2,v:3.6,angle:-.65,base:[.82,.68],readerBottom:3.02,readerWidth:4.54,
  readerTop:4.88,donutTop:6.69,faceTop:9.28,roofTop:9.86};
 const awning=[-16.8,8.8,-7.1,15.4];
 const flowerBed=[19.83,11.0,20.97,17.43],floweringTree={u:20.34,v:12.50};
 const cafeCanopy=[-8.15,9.35,4.95,15.0];
 const posts=[[-16.55,9],[-7.35,9],[-7.88,9.63],[4.68,9.63]];
-const bollards=[[-17.65,4.2],[-14.95,5.17],[-5.7,9.15],[3.1,9.15]];
+const bollards=[[sign.u-2.25,sign.v+.6],[sign.u+.45,sign.v+1.57],[-5.7,9.15],[3.1,9.15]];
 const brushStations=[15.25,21.25],brushOffset=2.68,brushRadius=.59;
 const signP=carWashPoint(sign.u,sign.v);
 function signLocal(u,v){const du=u-sign.u,dv=v-sign.v,c=Math.cos(sign.angle),s=Math.sin(sign.angle);return [du*c+dv*s,-du*s+dv*c]}

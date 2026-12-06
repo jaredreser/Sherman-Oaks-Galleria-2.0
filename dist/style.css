@@ -2,18 +2,18 @@
 @font-face{font-family:'Court Script';src:url('./vendor/shop-type/court-script.woff') format('woff');font-display:swap}
 @font-face{font-family:'Court Geometric';src:url('./vendor/shop-type/court-geometric.woff') format('woff');font-display:swap}
 html,body{margin:0;height:100%}
-#galleria-window{--ink:#183d34;--paper:#fcf8ec;--rust:#a84329;position:relative;display:flex;flex-direction:column;height:100dvh;min-height:340px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Arial,"Helvetica Neue",sans-serif;isolation:isolate}
+#galleria-window{--ink:#183d34;--paper:#fcf8ec;--rust:#a84329;--brand-green:#317c66;--brand-orange:#ed863b;position:relative;display:flex;flex-direction:column;height:100dvh;min-height:340px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Arial,"Helvetica Neue",sans-serif;isolation:isolate}
 #galleria-window *{box-sizing:border-box}
 #galleria-window [hidden]{display:none!important}
 #galleria-window button,#galleria-window a{font:inherit;color:inherit}
 #galleria-window button{background:none;cursor:pointer;border:0}
 #galleria-window :focus-visible{outline:3px solid #ee9a55;outline-offset:3px}
 #galleria-window .mast{background:var(--paper);padding:0 clamp(14px,3.1vw,54px);display:flex;align-items:center;gap:22px;height:88px;flex:none;border-bottom:4px solid var(--ink);position:relative;z-index:2}
-#galleria-window .identity{display:flex;align-items:center;gap:13px}
+#galleria-window .identity{display:flex;align-items:center;gap:13px;color:var(--brand-green)}
 #galleria-window .locality{display:block;letter-spacing:.21em;font-weight:700;font-size:11px;line-height:1.35}
 #galleria-window h1,#galleria-window h2,#galleria-window h3,#galleria-window p{margin:0}
 #galleria-window h1{font:italic bold 42px/.85 Georgia,serif;letter-spacing:-.07em}
-#galleria-window .mark{display:block;width:42px;height:42px;flex:none;color:#9b3f29}
+#galleria-window .mark{display:block;width:42px;height:42px;flex:none;color:var(--brand-orange)}
 #galleria-window .era-switch{display:inline-flex;flex:none;gap:2px;padding:3px;background:#eeeadd;border:1px solid #b7baaa;border-radius:7px}
 #galleria-window .era-switch button{display:grid;place-content:center;gap:2px;min-width:72px;min-height:44px;padding:4px 10px;border-radius:4px;line-height:1}
 #galleria-window .era-switch button:hover{background:#e0dfcd}

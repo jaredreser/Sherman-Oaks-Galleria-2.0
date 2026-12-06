@@ -6,9 +6,7 @@
 #galleria-window #progress-meter .progress-track{height:3px;background:#d1d8c8}
 #galleria-window .discovery-meter{position:relative;flex:0 0 auto}
 #galleria-window .discovery-reward{position:absolute;bottom:calc(100% + 10px);left:0;z-index:4;display:flex;align-items:center;gap:9px;width:max-content;max-width:200px;padding:10px 13px 10px 10px;border:1px solid #e0b37d;border-radius:7px;background:#fff9eaf5;color:#183d34;box-shadow:0 4px 16px #142d3433;pointer-events:none;font:700 13px/1.2 Arial,sans-serif;white-space:nowrap;transform-origin:32px 100%;animation:discovery-melt 820ms ease-out both}
-#galleria-window .discovery-mark{display:block;flex:none;width:31px;height:31px;fill:#2e6544}
-#galleria-window .discovery-mark path:nth-child(2),#galleria-window .discovery-mark path:nth-child(4){fill:#d57934}
-#galleria-window .discovery-mark path:nth-child(3){fill:#69a055}
+#galleria-window .discovery-mark{display:block;flex:none;width:31px;height:31px;fill:var(--brand-orange,#ed863b)}
 #galleria-window .discovery-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes discovery-melt{0%{opacity:0;transform:translateY(7px) scale(.9)}18%{opacity:1;transform:translateY(0) scale(1.025)}32%,62%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(8px) scale(.97,.91)}}
 @keyframes discovery-fade{0%,100%{opacity:0}18%,62%{opacity:1}}

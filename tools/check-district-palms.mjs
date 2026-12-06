@@ -9,14 +9,18 @@ import {venturaCenterZ,sepulvedaCenterX} from '../dist/road-grid.mjs';
 import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
 import {crossingLegs} from '../dist/ventura-junction-plan.mjs';
 import {venturaPoint} from '../dist/road-grid.mjs';
+import {basinBounds,basinLandingClearance,basinRoads,basinInsideRect,basinWorldBounds,futureAirportParcel} from '../dist/sepulveda-basin-plan.mjs';
 
-assert(districtPalms.length>=340,'The new planting must cover the district, not just a few landmarks');
+assert(districtPalms.length>=430,'The fuller fan planting must expand the established district');
 assert.deepEqual([...new Set(districtPalms.map(p=>p.style))].sort(),['date','fan','feather']);
 const quadrants=new Map(),zones=new Map();
 const rect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
 for(const palm of districtPalms){
  assert(districtPalmSiteClear(...palm.p),palm.id+' violates a protected site');
  const [x,z]=palm.p;
+ assert(basinInsideRect(x,z,basinWorldBounds),palm.id+' is outside the playable region');
+ for(const area of [basinBounds,basinLandingClearance,futureAirportParcel])
+  assert(!basinInsideRect(x,z,area),palm.id+' crowds the basin, landing or reserved airport');
  for(const b of districtBuildings)assert(!pointInOutline(x,z,b.outline||rect(b.bounds)),palm.id+' inside '+b.id);
  for(const home of fleetHomes){
   const p=home.p;if(!p)continue;
@@ -35,6 +39,7 @@ for(const palm of districtPalms){
 }
 for(const count of quadrants.values())assert(count>=30,'Each map quadrant needs substantial palms');
 for(const zone of ['ventura','sepulveda','hayvenhurst','camarillo','freeway','neighborhood'])assert(zones.get(zone)>10,'Missing '+zone+' planting');
+assert(zones.get('northern-neighborhood')>=35,'The expanded north needs its own scattered palms');
 
 // Physical clearance at actual lanes, both curbs, and the occupied runway.
 let laneSamples=0;
@@ -51,6 +56,15 @@ for(const leg of crossingLegs)for(let p=leg.from-20;p<=leg.to+20;p++)for(const o
 for(const route of [vanNuysAirport.access,vanNuysAirport.driveRoute])for(let i=1;i<route.length;i++){
  const a=route[i-1],b=route[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));
  for(let j=0;j<=n;j++){const t=j/n;assert(!districtPalmGroundBlocked(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,0,3.9,2));laneSamples++}
+}
+// Sample the actual newly built basin access roads and both edges. In
+// particular, preserve the western underpass, river crossing and dam access.
+for(const road of basinRoads)for(let i=1;i<road.points.length;i++){
+ const a=road.points[i-1],b=road.points[i],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),n=Math.ceil(length/3);
+ for(let j=0;j<=n;j++)for(const offset of [-road.halfWidth,0,road.halfWidth]){
+  const t=j/n,x=a[0]+dx*t-dz/length*offset,z=a[1]+dz*t+dx/length*offset;
+  assert(!districtPalmGroundBlocked(x,z,0,3.9,.8),'A palm blocks '+road.name);laneSamples++;
+ }
 }
 
 const parent=new T.Group(),at=(p,y)=>{const [x,z]=world(p);return new T.Vector3(x,y,z)};

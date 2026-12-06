@@ -84,7 +84,7 @@ function clearRoad(x,z){
  return true;
 }
 export const districtPalmSiteClear=(x,z)=>clearRoad(x,z)&&!protectedParcels.some(poly=>near(x,z,poly,6));
-const candidates=[],seed=(p,zone)=>candidates.push({p,zone});
+const candidates=[],seed=(p,zone,gelsons=false)=>candidates.push({p,zone,gelsons});
 for(let i=0,x=-1430;x<=1510;i++,x+=39)for(const side of [-1,1])seed([x,venturaCenterZ(x)+side*(54+(i%4===0?2:0))],'ventura');
 for(let i=0,z=-1470;z<=1470;i++,z+=43)for(const side of [-1,1])seed([sepulvedaCenterX(z)+side*(54+(i%5===0?3:0)),z],'sepulveda');
 for(let z=220;z<1300;z+=43)for(const side of [-1,1])seed([hayvenhurstRoad.centerX+side*34,z],'hayvenhurst');
@@ -96,10 +96,22 @@ for(let row=0,z=-1400;z<1470;row++,z+=151)for(let col=0,x=-1400;x<1510;col++,x+=
  if((row+col)%3===0)continue;
  seed([x+Math.sin(row*7.3+col*4.1)*27,z+Math.cos(row*2.1-col*5.7)*29],'neighborhood');
 }
+// Append fuller Gelson's-style fan palms, keeping the established planting and
+// its IDs intact. Irregular gaps let the new crowns read as scattered trees.
+for(let row=0,z=-1320;z<1450;row++,z+=247)for(let col=0,x=-1370;x<1500;col++,x+=251){
+ if((row+col)%3!==0)continue;
+ seed([x+Math.sin(row*4.7+col*2.3)*31,z+Math.cos(row*2.1-col*3.7)*28],'neighborhood',true);
+}
+// The expanded northern district gets the same skyline. The existing shared
+// reservation excludes the basin, its jump landing, roads and future airport.
+for(let row=0,z=-1685;z>-3470;row++,z-=253)for(let col=0,x=-1510;x<1510;col++,x+=251){
+ if((row+col)%4===0)continue;
+ seed([x+Math.sin(row*3.7+col*4.1)*24,z+Math.cos(row*2.7-col*5.3)*29],'northern-neighborhood',true);
+}
 const palms=[];
-for(const {p,zone} of candidates){
- if(!districtPalmSiteClear(...p)||palms.some(t=>Math.hypot(t.p[0]-p[0],t.p[1]-p[1])<22))continue;
- const i=palms.length,style=i%7===1?'feather':i%7===4?'date':'fan';
+for(const {p,zone,gelsons} of candidates){
+ if(!districtPalmSiteClear(...p)||palms.some(t=>Math.hypot(t.p[0]-p[0],t.p[1]-p[1])<(gelsons?32:22)))continue;
+ const i=palms.length,style=gelsons?'fan':i%7===1?'feather':i%7===4?'date':'fan';
  const variation=(Math.sin(p[0]*12.17+p[1]*.71)*43758.5453)%1;
  const t=Math.abs(variation),height=style==='fan'?9.8+t*8.8:style==='date'?5.1+t*3.8:7.4+t*6.0;
  palms.push(freeze({id:'district-palm-'+i,p:freeze(p),zone,style,height,

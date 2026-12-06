@@ -17,7 +17,7 @@ export function buildDistantLandmarks({material,box,cylinder,beam}){
  }
  for(const x of [-edge,edge])box(point(x,0),base+15.14,.11,.11,site.platformWidth-.2,steel);
  for(const z of [-edge,edge])box(point(0,z),base+15.14,site.platformWidth-.2,.11,.11,steel);
- // A short central aerial finishes the tiny platform-on-a-pole outline.
+ // A short central aerial and straight railings distinguish the broad platform.
  cylinder(site.p,base+15.15,.10,2.1,steel);
  box(site.p,base+16.13,1.35,.14,.20,steel);
  return site;

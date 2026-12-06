@@ -3,7 +3,8 @@ import * as T from '../dist/vendor/three.module.min.js';
 import {buildCastlePark} from '../dist/castle-park.mjs';
 import {buildCourtyardMarriott} from '../dist/courtyard-marriott.mjs';
 import {courtyardHotel} from '../dist/courtyard-marriott-plan.mjs';
-import {SCALE,world} from '../dist/plan.mjs';
+import {SCALE,RISE,world,outer} from '../dist/plan.mjs';
+import {buildGalleriaWestSign} from '../dist/galleria-branding.mjs';
 
 // Record the production builders without a browser or a GPU. The checks cover
 // the actual atlas mutation and sign placement, not a second implementation.
@@ -51,7 +52,9 @@ for(const era of ['brick','photo','modern','brick',1980,'1980s','modern','photo'
 assert.equal(maps.length,count);assert.equal(materials.length,matCount);assert.equal(geometry.length,geoCount);
 
 const hotel=buildCourtyardMarriott(adapter),logos=geometry.filter(item=>item.mat.name==='Courtyard Marriott red wordmark');
-assert.equal(logos.length,3);assert.equal(maps.length,count+1);
+assert.equal(logos.length,3);
+// The hotel also has its existing dark lettering atlas on the western wall.
+assert.equal(maps.length,count+2);
 assert.equal(hotel.logoMap.image.width,1024);assert.equal(hotel.logoMap.image.height,256);
 assert(logos.every(item=>item.mat===logos[0].mat&&item.mat.map===hotel.logoMap),'All hotel faces share one material and map');
 assert(texts.some(args=>args.includes('Courtyard Marriott')),'Hotel entrance retains Courtyard identity');
@@ -76,4 +79,26 @@ for(const [i,face] of hotel.logoFaces.entries()){
  const limits=face.id==='Freeway tower'?[tn,ts]:face.id==='Ventura tower'?[tw,te]:[w,e];
  assert(face.back[axis]-half>limits[0]&&face.back[axis]+half<limits[1],'Sign remains on its facade');
 }
-console.log('Landmark signs passed: period-correct shield and castle facade, stable atlas resources through era changes, shared Marriott vector logo, and three attached, outward-facing signs clear of windows and entry.');
+// The large mall name is a surface print on the real third-floor west wall.
+// Its face must be readable from the freeway side without protruding into a
+// route, crossing either department-store sign, or floating off its facade.
+const mallSign=buildGalleriaWestSign({...adapter,wall:[outer[2][0],outer[2].at(-1)],rise:RISE});
+const mallFaces=geometry.filter(item=>item.mat.name==='Galleria west facade heritage sign');
+assert.equal(mallFaces.length,1,'A single two-triangle face supplies the entire wordmark');
+const face=mallFaces[0],outward=new T.Vector3(0,0,1).applyQuaternion(face.q);
+const textRight=new T.Vector3(1,0,0).applyQuaternion(face.q);
+assert(outward.x<-.9&&Math.abs(outward.y)<1e-10,'Lettering faces west toward Galleria Lane');
+assert(textRight.z>.9,'Text reads north to south from the west, without mirroring');
+assert(mallSign.width>=20&&mallSign.height>=3,'The mall identity reads at neighborhood scale');
+assert(mallSign.y-mallSign.height/2>2*RISE&&mallSign.y+mallSign.height/2<3*RISE,
+ 'The complete sign fits the upper wall below the roof');
+const wallStart=at(outer[2][0],0),wallEnd=at(outer[2].at(-1),0);
+const attachDistance=face.p.clone().sub(wallStart).dot(outward);
+assert(Math.abs(attachDistance-.08)<.02,'The sign attaches immediately outside the 16 cm facade');
+const along=face.p.clone().sub(wallStart).dot(textRight);
+assert(along-mallSign.width/2>0&&along+mallSign.width/2<wallStart.distanceTo(wallEnd),
+ 'All lettering stays between the May and Robinsons ends of the western wall');
+assert.equal(mallSign.material.toneMapped,false,'Identity colors remain stable across light modes');
+assert.equal(mallSign.material.side,T.FrontSide,'A rear-facing mirrored sign is never displayed');
+assert.equal(mallSign.material.alphaTest,.08,'The wall remains visible between the separate letters');
+console.log('Landmark signs passed: period-correct shield and castle facade, stable atlas resources, shared Marriott vector logo, and a large outward-facing Galleria identity attached to the upper western wall.');

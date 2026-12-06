@@ -12,6 +12,7 @@ import {lowerOpening,parkingDriveCut,parkingDrive} from './lower-plaza-plan.mjs'
 import {sepulvedaParking,sepulvedaParkingCut} from './sepulveda-parking-plan.mjs';
 import * as T from './vendor/three.module.min.js';
 import {buildRobinsonsFront} from './robinsons-front.mjs';
+import {buildGalleriaWestSign} from './galleria-branding.mjs';
 import {createExteriorTreeGrowth} from './exterior-tree-growth.mjs';
 import {buildDistrictPalms} from './district-palms.mjs';
 import {buildCourtyardMarriott} from './courtyard-marriott.mjs';
@@ -54,7 +55,7 @@ import {buildExecutiveTower,buildExecutiveGarage} from './valley-executive.mjs';
 import {portalHouses,backgroundBuildings} from './district-scenery.mjs';
 import {ridgeSegments,ridgeVertex} from './distant-ridge-plan.mjs';
 import {buildDistantLandmarks} from './distant-landmarks.mjs';
-import {SCALE,RISE} from './plan.mjs';
+import {SCALE,RISE,outer} from './plan.mjs';
 import {buildNorthArrival} from './north-parking.mjs';
 import {boulevard,anchorBounds,anchorWalls,plazaBounds,plazaLink,plazaStairs,plazaNorthStairs,districtBuildings,rectOutline,streetTrees} from './district-plan.mjs';
 
@@ -238,6 +239,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  // The freeway side identifies the southern department store directly on its
  // west wall. North-to-south endpoints face the lettering toward Galleria Lane.
  lettering([54.40,434],[54.40,492],12.3,2.9,'Robinson’s',{ink:'#171717',face:'italic bold 107px Georgia, serif',wordWidth:.88});
+ buildGalleriaWestSign({canvasMap,add,at,wall:[outer[2][0],outer[2].at(-1)],rise:RISE});
  for(const [z,half,y] of [[430,12,3.05],[495,11,3.00]]){
   signboard([200-half,z],[200+half,z],y,.55,'GALLERIA  •  ATRIUM','VENTURA BOULEVARD',1);
   for(const x of [201-half,199+half])beam([x,z],y+.29,[x,z],4.33,.022,bronze);
