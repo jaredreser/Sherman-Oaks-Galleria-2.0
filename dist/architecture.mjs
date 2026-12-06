@@ -32,6 +32,7 @@ import {createValleyTributes} from './valley-tributes.mjs';
 import {buildBillboards} from './billboards.mjs';
 import {buildModernGalleria} from './modern-galleria.mjs';
 import {createDistantNeighborhood} from './distant-neighborhood.mjs';
+import {buildScatteredHouses} from './scattered-houses.mjs';
 import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinetsForEra,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
 
 import {holidayTreePoint,santaPoint,santaYaw} from './holiday-court.mjs';
@@ -916,6 +917,8 @@ export function buildMall(worldScene) {
  const billboards=buildBillboards(scene,world,{sharedParent:surroundings});
  let exteriorDetails;
  variant(exteriorBatches,()=>{exteriorDetails=buildExterior({historic:draw=>variant(shared,draw),modernOnly:draw=>variant(modernExteriorBatches,draw),originalHistoric:draw=>variant(original,draw),renovatedHistoric:draw=>variant(renovated,draw),freewayScenery:draw=>variant(roadBatches,draw),original:draw=>variant(openBatches,draw),renovated:draw=>variant(closedBatches,draw),treeParents:{historic:scene,shared:surroundings},buildCastleArcade,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps})});
+ let scatteredHouseStats;
+ variant(exteriorBatches,()=>{scatteredHouseStats=buildScatteredHouses({material,box,panel,beam,shape,quad,at,snowCaps})});
  const parkingRail=(a,b,y,by=y)=>{
   railBetween(a,b,y,by);
   variant(modernExteriorBatches,()=>{
@@ -1021,7 +1024,7 @@ export function buildMall(worldScene) {
  [boxG,cylG,roundG,...temps].forEach(g=>g.dispose());
  return {
   setChristmas,setSnow,setBotScan,windowBooth,setModern,
-  neighborhoodStats:distantNeighborhood.stats,tributes,
+  neighborhoodStats:distantNeighborhood.stats,scatteredHouseStats,tributes,
   bankCanyonSeat,bankCastleCanyonSeat,
   setFreewayVisible(visible){freewayGroup.visible=visible},
   setFinish,setCinemaProgram,showProjection,redrawStorefrontSigns:storefrontSigns.redraw,

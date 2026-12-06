@@ -1,6 +1,18 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Scattered homes, helicopter glide and Corvette drift
+
+**108 houses now dot the open land**: ranch homes, Spanish bungalows, midcentury homes and Craftsman homes, with varied stucco, roofs, windows, porches, chimneys and colored doors. An informal one-acre spacing produces centers about 64 meters apart where land is available. Wide, unfenced grass corridors remain between the homes, and four larger fields are reserved for open driving. Parks, recreation grounds, road approaches, vehicle pickups and jump landings stay clear. The houses appear in the three developed eras and have closed interiors. Their footprints also appear on the regional map.
+
+**Airwolf has its own helicopter handling.** It accelerates smoothly, banks into turns while its flight path catches up, and glides when the accelerator is released. The glide settles into a stationary hover. Hold **Space** or the **Brake** button for a quicker stop. Height changes ease in and out, and the existing **F**, **R/C**, direction and tap-speed controls still apply. The DeLorean keeps its direct hover-car handling.
+
+**Angelyne's pink Corvette drifts automatically in faster powered turns.** Its nose turns ahead of its travel direction, allowing the rear to swing outward. Ease off, countersteer, or brake to regain grip. Low-speed turns, reverse and parking retain traction. The HUD displays **Drifting** while the slide is active; no extra power button is needed. Find the Corvette along Ventura near the dry cleaner, opposite Mulberry Street Pizza.
+
+The houses join static scenery batches with 58,896 additional non-snow triangles and no image textures, lights or animation loops. Nearby-cell collision queries share the visible walls, sloping roofs, porch headroom and chimneys. Checks cover actual off-road routes, complete vehicle clearance, helicopter coasting and landing, Corvette slide recovery and the existing vehicle abilities.
+
+Optimus can smash passages through the new houses across the full map. Existing saved openings are preserved in exactly the same locations when the destruction grid expands to cover the northern, eastern and western neighborhoods.
+
 ## GTA billboard, corrected Ventura frontage and dam boost
 
 Jared's supplied **Grand Theft Auto: Sherman Oaks** artwork now appears on a billboard on Sepulveda's east side, across from the Galleria's northern end. The original image is retained without cropping or redrawing. **Valley Vote** stands on Sepulveda's west side opposite Mobil. Both signs are visible in all three developed eras; the campaign billboard is no longer hidden with the enclosed mall when visiting the 2000s.
@@ -184,6 +196,8 @@ Reach the airport from Sepulveda north of the river, or open one of these shared
 | Airwolf helipad | `#airwolf` |
 
 Walk beside the cabin and press **E** or **Pilot Airwolf**. Press **F** to lift into hover, use **W/S** to fly forward or backward, **A/D** to turn, **R/C** or **Page Up/Page Down** to rise or descend, and **Space** to brake. The existing double-tap and triple-tap speed controls work in flight. Press **F** over clear ground, the runway or a suitable parking roof to land; press it again to cancel landing. Land and stop before pressing **E** to leave. Touch users have matching direction, Rise, Lower, Brake and Land controls.
+
+Airwolf carries horizontal momentum through smoothly banked turns. Release the accelerator to glide, or brake to settle into a hover. Its nose and flight path ease into alignment, giving it a different feel from the DeLorean. Existing rotor clearance, collision and landing rules still apply.
 
 Airwolf appears in the **1980s, 1990s and 2000s**. It joins the existing 47 vehicles as the 48th, preserving their identities and saved discovery IDs. The DeLorean retains its time-travel unlock and its special role in the 1880s. Airport scenery and Airwolf disappear with the developed neighborhood in that landscape.
 
@@ -441,6 +455,8 @@ Damage is saved separately for each era in this browser. When the current era ha
 Optimus Prime has a red cab, blue chassis, silver striped trailer, and sixteen tires. The fixed rig is approximately thirteen metres long and does not transform. Approach the cab to enter, use the normal driving controls, and stop to exit beside the cab. Its acceleration, wheelbase, full trailer collision, overhead clearance, and raised forward camera suit the larger vehicle. Finding and driving it contribute to the completion journal. The model adds one shared-material mesh, about 429 KB of geometry, and no textures or lights. It is available in the three developed eras and disappears in the 1880s.
 
 A bright pink **Angelyne Corvette** adds another Los Angeles discovery at the north curb of Ventura, about a block east of Sepulveda near the dry cleaner. The compact C4-inspired sports car has a low wedge hood, dark glass, silver wheels, four round rear lamps, and front and rear plates spelling **ANGELYNE**, exactly as requested. It uses the normal driving controls and all three tap-speed levels. Finding and driving it contribute to the existing vehicle completion categories. It is shared across the 1980s, 1990s and 2000s, and hidden in the 1880s. A single merged mesh uses the existing fleet material, including geometric plate lettering. No textures or animated effects are added. Appending its stable discovery ID preserves the earlier fleet's saved progress and vehicle slots.
+
+Its automatic drift begins during powered turns above about 16 mph. The body turns ahead of the actual travel direction, with a controlled slide capped near 24 degrees. Releasing the accelerator, countersteering or braking restores grip. Higher tap speeds ease the steering lock for manageable turns, while the existing top speed and acceleration remain intact.
 
 **Courtyard Marriott** stands farther south, west of the 405 on the north side of Ventura Boulevard. Its existing `#courtyard-marriott` bookmark remains available. Its beige tower, repeated window and balcony rows, broad podium and entrance canopy draw on [Marriott’s property information](https://www.marriott.com/en-us/hotels/laxsf-courtyard-los-angeles-sherman-oaks/overview/) and [official exterior photographs](https://www.marriott.com/en-us/hotels/laxsf-courtyard-los-angeles-sherman-oaks/photos/). The footprint and 43-metre height are estimates. Three mounted Courtyard Marriott signs reuse one atlas entry. The exterior landmark has a clear driveway and forecourt; hotel interiors are not modeled. The requested name appears in all three mall eras without claiming the same historical branding for each decade. Roofs share the existing Christmas snow treatment.
 

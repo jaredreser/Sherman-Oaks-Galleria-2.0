@@ -2,14 +2,15 @@
 // world round trips, and the actual bundled Three surface/shadow shaders.
 import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
-import {createWorldDamage,injectWorldDamageShader,WORLD_DAMAGE_BOUNDS,WORLD_DAMAGE_RESOLUTION,WORLD_DAMAGE_STORAGE_KEY} from '../dist/world-damage.mjs';
+import {createWorldDamage,injectWorldDamageShader,WORLD_DAMAGE_BOUNDS,WORLD_DAMAGE_DIMENSIONS,WORLD_DAMAGE_STORAGE_KEY} from '../dist/world-damage.mjs';
 
 const body={halfLength:6.55,halfWidth:1.65,height:3.9};
 const memory=()=>{const data=new Map();return {data,getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)}};
 const storage=memory(),damage=createWorldDamage({storage,saveDelay:-1});
 const pose=(x,z,y=0,yaw=Math.PI/2)=>({x,z,y,yaw});
 const from=pose(130,200),to=pose(245,200);
-assert.equal(damage.stats.textureBytes,768*768*4,'There is one bounded 2.25 MiB RGBA8 mask');
+assert.equal(damage.stats.textureBytes,832*1281*4,'One rectangular RGBA8 mask covers the map without stretching legacy cells');
+assert.deepEqual([damage.texture.image.width,damage.texture.image.height],WORLD_DAMAGE_DIMENSIONS);
 assert.equal(damage.texture.magFilter,T.NearestFilter);
 assert.equal(damage.texture.minFilter,T.NearestFilter);
 assert.equal(damage.texture.generateMipmaps,false,'Height codes must not interpolate across openings');
@@ -32,7 +33,7 @@ assert.equal(damage.surfaceRemoved(190,200,1.401,{support:true}),true,'The grade
 assert.equal(damage.surfaceRemoved(190,200,2.91,{support:true}),true,'An overhead garage deck loses its upper face too');
 assert.equal(damage.surfaceRemoved(190,200,2.65),true,'The overhead slab underside is cut');
 assert.equal(damage.clears(190,225,0),false,'Neighbors away from the actual swept body remain solid');
-assert.equal(damage.clears(-1501,200,0),false,'Mask UV clamping cannot make an opening outside the world');
+assert.equal(damage.clears(WORLD_DAMAGE_BOUNDS[0]-1,200,0),false,'Mask UV clamping cannot make an opening outside the world');
 assert.equal(damage.floorAt(190,200,0,{radius:20}),undefined,'A large body may not borrow clearance beyond the opening');
 assert.equal(damage.carveSegment(from,to,body),false,'Revisiting identical damage does not reallocate or re-upload it');
 const texture=damage.texture,data=texture.image.data,revision=damage.revision;
@@ -41,17 +42,17 @@ assert.equal(damage.revision,revision,'Invalid or repeated sweeps leave the mask
 
 // An independent shader-equivalent sample decodes the uploaded bytes. Probe
 // every adjacent cut/uncut boundary on both sides rather than just the center.
-const [west,north,east,south]=WORLD_DAMAGE_BOUNDS,n=WORLD_DAMAGE_RESOLUTION;
-const sx=(east-west)/n,sz=(south-north)/n;
+const [west,north,east,south]=WORLD_DAMAGE_BOUNDS,[columns,rows]=WORLD_DAMAGE_DIMENSIONS;
+const sx=(east-west)/columns,sz=(south-north)/rows;
 function renderedCut(x,z,y){
  if(x<west||z<north||x>=east||z>=south)return false;
- const i=(Math.floor((z-north)/sz)*n+Math.floor((x-west)/sx))*4;
+ const i=(Math.floor((z-north)/sz)*columns+Math.floor((x-west)/sx))*4;
  const floor=(data[i]*256+data[i+1])/256-32,ceiling=(data[i+2]*256+data[i+3])/256-32;
  return ceiling>floor&&y>floor+.03&&y<=ceiling;
 }
 let boundaryChecks=0;
-for(let iz=1;iz<n-1;iz++)for(let ix=1;ix<n-1;ix++){
- const p=iz*n+ix,filled=data[p*4+2]||data[p*4+3],right=data[(p+1)*4+2]||data[(p+1)*4+3];
+for(let iz=1;iz<rows-1;iz++)for(let ix=1;ix<columns-1;ix++){
+ const p=iz*columns+ix,filled=data[p*4+2]||data[p*4+3],right=data[(p+1)*4+2]||data[(p+1)*4+3];
  if(!!filled===!!right)continue;
  const x=west+(ix+1)*sx,z=north+(iz+.5)*sz;
  for(const side of [-1,1]){

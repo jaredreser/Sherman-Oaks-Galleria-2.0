@@ -18,6 +18,7 @@ import {mcdonaldsFlightHeight} from './encino-mcdonalds-plan.mjs';
 import {montanaBankFlightHeight} from './montana-bank-plan.mjs';
 import {executiveParkingSolidHeight} from './executive-parking-plan.mjs';
 import {neighborhoodSolidHeight} from './neighborhood-infill-plan.mjs';
+import {scatteredHouseSolidHeight,scatteredHouseRoofHeight} from './scattered-houses-plan.mjs';
 import {airportFlightHeight,vanNuysAirport} from './van-nuys-airport-plan.mjs';
 import {imperialRooftop,imperialRooftopHeight,imperialRooftopSolidHeight} from './imperial-rooftop-plan.mjs';
 import {station76FlightHeight} from './ventura-76-plan.mjs';
@@ -149,6 +150,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  lift(montanaBankFlightHeight(x,z));
  lift(executiveParkingSolidHeight(x,z));
  lift(neighborhoodSolidHeight(x,z));
+ lift(scatteredHouseSolidHeight(x,z));
  lift(gelsonsFlightHeight(x,z));
  lift(carWashFlightHeight(x,z));
  lift(laReinaSolidHeight(x,z,!modern&&worldDamage.activeEra==='brick'));
@@ -310,7 +312,8 @@ function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  const retail=wilderness?undefined:northRetailRoofHeight(car.x,car.z);
  const college=wilderness?undefined:valleyCollegeRoofHeight(car.x,car.z);
  const fashion=wilderness?undefined:fashionSquareRoofHeight(car.x,car.z);
- const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,retail,college,fashion,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
+ const residence=wilderness?undefined:scatteredHouseRoofHeight(car.x,car.z);
+ const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,retail,college,fashion,residence,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
   .filter(h=>Number.isFinite(h)&&h<=car.y+.3).sort((a,b)=>b-a);
  const solid=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
  if(!Number.isFinite(solid)||!wilderness&&pointNearRiver(car.x,car.z)&&!roadHeights(car.x,car.z).length&&!Number.isFinite(basin)&&!Number.isFinite(access))return null;
@@ -321,6 +324,13 @@ function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  return null;
 }
 const result=(car,ok,message)=>({ok,mode:car.flightMode||'drive',message});
+const isAirwolf=car=>car.profile==='Airwolf'||car.vehicleId==='airwolf';
+// Helicopter momentum is independent of nose direction. Clear it whenever a
+// parked aircraft is moved or reset, so a later takeoff cannot inherit a glide.
+export function resetAirwolfMotion(car){
+ if(!isAirwolf(car))return;
+ car.flightVX=0;car.flightVZ=0;car.flightYawRate=0;car.flightMotionReady=false;
+}
 export function toggleFlight(car,blocked,modern,body,groundAt,wilderness=false){
  resetFlightQueries(body);
  if(!car.canFly)return result(car,false,'This vehicle cannot fly.');
@@ -342,10 +352,12 @@ export function toggleFlight(car,blocked,modern,body,groundAt,wilderness=false){
  }
  car.flightMode='hover';car.hoverTarget=Math.min(flightCeiling,Math.max(car.y,floor)+1.20);
  car.airborne=false;car.flightTakeoff=true;car.verticalSpeed=0;car.landedOffroad=false;car.flightStatus='Hover engaging';
+ if(isAirwolf(car))resetAirwolfMotion(car);
  return result(car,true,'Hover engaged. R rises, C descends, and F lands.');
 }
 
 export function advanceFlight(car,controls,dt,blocked,modern,body,groundAt,wilderness=false){
+ if(isAirwolf(car))return advanceAirwolfFlight(car,controls,dt,blocked,modern,body,groundAt,wilderness);
  if(controls.rise&&car.flightMode==='landing'){
   car.flightMode='hover';car.hoverTarget=car.y;car.verticalSpeed=0;
  }
@@ -411,4 +423,99 @@ export function advanceFlight(car,controls,dt,blocked,modern,body,groundAt,wilde
  else if(car.y>=flightCeiling-.02&&controls.rise)car.flightStatus='Maximum altitude';
  else if(!(car.flightStatus||'').startsWith('Move over')||gas||controls.rise||controls.descend||turn)
   car.flightStatus=Math.abs(car.speed)>.4?'Flying':'Hover';
+}
+
+// Airwolf banks its nose into a turn while the aircraft's existing travel
+// direction catches up. The DeLorean above retains its direct hover controls.
+// Velocities are metres/second; positions retain the tracing grid's scale.
+function advanceAirwolfFlight(car,controls,dt,blocked,modern,body,groundAt,wilderness=false){
+ if(!car.flightMotionReady){
+  car.flightVX=Math.sin(car.yaw)*car.speed;car.flightVZ=-Math.cos(car.yaw)*car.speed;
+  car.flightYawRate=0;car.flightMotionReady=true;
+ }
+ if(controls.rise&&car.flightMode==='landing'){
+  car.flightMode='hover';car.hoverTarget=car.y;car.verticalSpeed=0;
+ }
+ let landing=car.flightMode==='landing'?landingSurface(car,blocked,modern,body,groundAt,wilderness):null;
+ if(car.flightMode==='landing'&&!landing){
+  car.flightMode='hover';car.hoverTarget=car.y;car.verticalSpeed=0;car.flightStatus='Move over open ground to land';
+ }
+ const gas=Number(controls.forward||0)-Number(controls.reverse||0),turn=Number(controls.right||0)-Number(controls.left||0);
+ const rise=Number(controls.rise||0)-Number(controls.descend||0);
+ const liftScale=rise>0?speedScale(controls.riseSpeedScale):rise<0?speedScale(controls.descendSpeedScale):1;
+ const takingOff=!!car.flightTakeoff,braking=!!landing||takingOff||controls.brake;
+ const previousVX=car.flightVX,previousVZ=car.flightVZ,speed=Math.hypot(previousVX,previousVZ);
+ const targetYaw=braking?0:turn*(1.3/(1+speed*.024)),yawResponse=5.0;
+ const yawDecay=Math.exp(-yawResponse*dt);
+ const rotation=targetYaw*dt+(car.flightYawRate-targetYaw)*(1-yawDecay)/yawResponse;
+ car.flightYawRate=targetYaw+(car.flightYawRate-targetYaw)*yawDecay;
+ if(Math.abs(car.flightYawRate)<.0001&&!turn)car.flightYawRate=0;
+ const nextYaw=car.yaw+rotation,mid=car.yaw+rotation*.5,s=Math.sin(mid),c=Math.cos(mid);
+ if(braking){
+  const nextSpeed=Math.max(0,speed-22*dt),ratio=speed?nextSpeed/speed:0;
+  car.flightVX*=ratio;car.flightVZ*=ratio;
+ }else if(gas){
+  const scale=speedScale(gas>0?controls.forwardSpeedScale:controls.reverseSpeedScale),limit=(gas>0?32:8)*scale;
+  let along=previousVX*s-previousVZ*c,across=previousVX*c+previousVZ*s;
+  const slowing=gas*along<0||Math.abs(along)>limit;
+  along=approach(along,Math.sign(gas)*limit,Math.abs(gas)*(slowing?14:(gas>0?6.5:4.5)*scale)*dt);
+  across*=Math.exp(-1.25*dt);
+  car.flightVX=s*along+c*across;car.flightVZ=-c*along+s*across;
+ }else{
+  // A finite coast gives a readable glide, then gently captures a stationary
+  // hover. There is no perpetual idle drift and no instantaneous heading snap.
+  const nextSpeed=Math.max(0,speed*Math.exp(-.48*dt)-.22*dt),ratio=speed?nextSpeed/speed:0;
+  car.flightVX*=ratio;car.flightVZ*=ratio;
+ }
+ const movingSpeed=Math.hypot(car.flightVX,car.flightVZ);
+ car.speed=movingSpeed*(car.flightVX*Math.sin(nextYaw)-car.flightVZ*Math.cos(nextYaw)<0?-1:1);
+ car.steer=approach(car.steer,turn*.35,dt*2.0);
+ const floor=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
+ if(landing)car.hoverTarget=landing.y;
+ else car.hoverTarget=clamp((car.hoverTarget??car.y)+rise*6.2*liftScale*dt,Math.min(flightCeiling,floor+.52),flightCeiling);
+ const error=car.hoverTarget-car.y;
+ const desired=clamp(error*(landing?2.3:3.2),landing?-3.8:-6.2*liftScale,7*liftScale);
+ car.verticalSpeed=approach(car.verticalSpeed,desired,dt*8*(landing?1:liftScale));
+ let nextY=car.y+car.verticalSpeed*dt;
+ if(error*(car.hoverTarget-nextY)<0){nextY=car.hoverTarget;car.verticalSpeed=0}
+ if(Math.abs(error)<.001&&Math.abs(car.verticalSpeed)<.002){nextY=car.hoverTarget;car.verticalSpeed=0}
+ nextY=clamp(nextY,landing?landing.y:Math.min(car.y,floor+.52),flightCeiling);
+ const allowance=takingOff?Math.max(.025,floor-car.y+.05):landing?.27:.025;
+ if(airClear(car,car.x,car.z,nextY,car.yaw,blocked,modern,body,allowance,wilderness))car.y=nextY;
+ else{car.verticalSpeed=0;car.hoverTarget=car.y}
+ if(takingOff&&car.y>=floor+.18)car.flightTakeoff=false;
+ const nx=car.x+(previousVX+car.flightVX)*.5*dt/SCALE,nz=car.z+(previousVZ+car.flightVZ)*.5*dt/SCALE;
+ let stopped=false;
+ if(takingOff){car.speed=0;car.flightVX=0;car.flightVZ=0;car.flightYawRate=0}
+ else if(airClear(car,nx,nz,car.y,nextYaw,blocked,modern,body,landing?.27:.025,wilderness)){
+  car.x=nx;car.z=nz;car.yaw=nextYaw;
+ }else{
+  stopped=true;car.speed=0;car.flightVX=0;car.flightVZ=0;car.flightYawRate=0;
+  if(airClear(car,car.x,car.z,car.y,nextYaw,blocked,modern,body,landing?.27:.025,wilderness))car.yaw=nextYaw;
+ }
+ const previousPitch=car.pitch,previousRoll=car.roll||0;
+ const bank=landing?0:-car.flightYawRate*Math.min(.14,.035+movingSpeed*.004);
+ car.roll=previousRoll+(clamp(bank,-.12,.12)-previousRoll)*(1-Math.exp(-4.4*dt));
+ const forwardSpeed=car.flightVX*Math.sin(car.yaw)-car.flightVZ*Math.cos(car.yaw);
+ const pitch=landing?landing.pitch:clamp(car.verticalSpeed*.015-forwardSpeed*.0032,-.12,.12);
+ car.pitch+=(pitch-car.pitch)*(1-Math.exp(-4.4*dt));
+ // Check the newly banked rotor at the resulting pose before committing the
+ // visual tilt. A nearby roof may limit bank without lifting or clipping it.
+ if((Math.abs(car.pitch-previousPitch)>1e-7||Math.abs(car.roll-previousRoll)>1e-7)&&
+  !airClear(car,car.x,car.z,car.y,car.yaw,blocked,modern,body,landing?.27:.025,wilderness)){
+  car.pitch=previousPitch;car.roll=previousRoll;
+ }
+ const fold=landing?clamp((car.y-landing.y)/1.1,0,1):1;
+ car.flightBlend=approach(car.flightBlend||0,fold,dt*1.8);
+ if(landing&&Math.abs(car.y-landing.y)<.025&&Math.abs(car.speed)<.12){
+  car.y=landing.y;car.pitch=landing.pitch;car.roll=0;car.speed=0;car.steer=0;
+  car.flightMode='drive';car.flightBlend=0;car.flightTakeoff=false;car.verticalSpeed=0;car.hoverTarget=null;
+  car.airborne=false;car.landedOffroad=false;car.flightStatus='Driving';resetAirwolfMotion(car);return;
+ }
+ if(stopped)car.flightStatus=Number.isFinite(footprintFloor(car,nx,nz,nextYaw,modern,body,wilderness))?'Rise to clear the obstacle':'Map edge';
+ else if(landing)car.flightStatus='Landing';
+ else if(car.y>=flightCeiling-.02&&controls.rise)car.flightStatus='Maximum altitude';
+ else if(controls.brake&&Math.abs(car.speed)>.4)car.flightStatus='Braking to hover';
+ else if(!(car.flightStatus||'').startsWith('Move over')||gas||controls.rise||controls.descend||turn)
+  car.flightStatus=Math.abs(car.speed)>.4?(gas?'Flying':'Gliding'):'Hover';
 }

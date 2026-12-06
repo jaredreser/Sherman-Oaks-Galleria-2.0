@@ -55,7 +55,7 @@ import {ladderCameraPose} from '../dist/fire-truck-camera.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 import {vehicleRamp,rampIntersectsFootprint} from '../dist/vehicle-ramp-plan.mjs';
 import {abilityFor} from '../dist/vehicle-powers.mjs';
-import {flightSolidHeight,baseFlightSolidHeight} from '../dist/delorean-flight.mjs';
+import {flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from '../dist/delorean-flight.mjs';
 import {groundCameraSolidHeight,cameraStreetFixture} from '../dist/car-camera-clearance.mjs';
 import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 import {basinStops,basinLocationAt,basinDamCeiling} from '../dist/sepulveda-basin-plan.mjs';
@@ -177,7 +177,7 @@ function harness(){
   fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
-  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
+  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
   camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
@@ -1306,6 +1306,8 @@ for(const era of ['brick','photo','modern']){
  ef.toggleFlightMode();
  for(let frame=0;frame<1800&&car.flightMode!=='drive';frame++)driving.advanceCar(car,{},1/60,era==='brick',ef.otherObstacle,false,era==='modern');
  assert.equal(car.flightMode,'drive');
+ assert.equal(car.flightVX,0);assert.equal(car.flightVZ,0);assert.equal(car.flightYawRate,0);
+ assert.equal(car.flightMotionReady,false,'Landing clears helicopter glide momentum');
  ef.toggleCar();assert.equal(e.driving,-1,'Airwolf can be exited after landing');
  assert.equal(e.timeTravel.unlocked,false);
  const parked={x:car.x,z:car.z,y:car.y};
@@ -1318,6 +1320,26 @@ for(const era of ['brick','photo','modern']){
  assert.equal(ag('street-switch').querySelector('[value="airport"]'),null);assert.equal(ag('street-switch').value,'outside');
 }
 console.log('Airwolf controller passed: three-era airport bookmarks, reachable cabin, pilot prompt, 15-metre chase camera, shared flight buttons, accurate airborne label, landing and exit, separate time-circuit identity, and wilderness restoration.');
+
+// Use a real powered turn in the retained northern meadow to verify the HUD
+// follows the Corvette's slip and that parking cannot leave a stale drift.
+{
+ const test=harness(),e=test.ctx,ef=test.flow;e.ready=true;
+ const slot=driving.fleetHomes.findIndex(home=>home.id==='angelyne-corvette'),car=e.cars[slot];
+ Object.assign(car,driving.createDriveState({...driving.fleetHomes[slot],p:[0,-3250],y:0,yaw:0}));
+ ef.driveMode(slot);
+ for(let frame=0;frame<130;frame++)driving.advanceCar(car,{forward:true},1/60,false,ef.otherObstacle,false,false);
+ for(let frame=0;frame<45;frame++)driving.advanceCar(car,{forward:true,right:.6},1/60,false,ef.otherObstacle,false,false);
+ assert(car.driftActive,'A real faster turn engages Corvette drift');
+ ef.updateCarPrompt(car.x,car.z);
+ assert(test.get('car-status').textContent.startsWith('Drifting · '));
+ assert(test.get('drive-hint').textContent.includes('regain grip'));
+ ef.park();assert.equal(car.driftAngle,0);assert.equal(car.driftActive,false);
+ ef.driveMode(slot);ef.updateCarPrompt(car.x,car.z);
+ assert(!test.get('car-status').textContent.includes('Drifting'),'Re-entering a parked Corvette clears its drift cue');
+ assert.equal(test.get('vehicle-power-controls').hidden,true,'Drifting needs no extra power button');
+}
+console.log('Corvette controller passed: real drift status, recovery hint, parking reset and ordinary controls.');
 
 // Rapid movement must never carry through a modal, vehicle change, teleport or
 // era transition. These are the real controller calls, not reset substitutes.

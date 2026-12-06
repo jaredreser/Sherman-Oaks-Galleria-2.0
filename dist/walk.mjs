@@ -28,6 +28,7 @@ import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
 import {montanaBank,montanaBankInside} from './montana-bank-plan.mjs';
 import {executiveParking,executiveParkingStops} from './executive-parking-plan.mjs';
 import {neighborhoodBuildings,neighborhoodStop,neighborhoodRetailStores,neighborhoodRetailStops} from './neighborhood-infill-plan.mjs';
+import {scatteredHouses} from './scattered-houses-plan.mjs';
 import {northRetailSites,northRetailStops,northRetailCeiling} from './north-retail-plan.mjs';
 import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeAthleticsContains,valleyCollegeCeiling} from './valley-college-plan.mjs';
 import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling} from './fashion-square-plan.mjs';
@@ -53,7 +54,7 @@ import {modernPlaces,modernBuildings,modernSiteBounds,modernSurfaces,modernStair
 import {world,grid,RISE,canyonCabinet,arcade,outer,holes,blocks,inside,retailRooms,retailRoomActive,places,placeName,suiteName,heightAt,baseHeightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
 import {carContains,carBody,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower} from './driving.mjs';
-import {flightSolidHeight,baseFlightSolidHeight} from './delorean-flight.mjs';
+import {flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from './delorean-flight.mjs';
 import {groundCameraSolidHeight,cameraStreetFixture} from './car-camera-clearance.mjs';
 import {abilityFor} from './vehicle-powers.mjs';
 import {worldDamage} from './world-damage.mjs';
@@ -316,7 +317,7 @@ function updateFlightControls(){
  if(driving<0)return;
  const touch=window.matchMedia?.('(pointer: coarse)').matches;
  const power=abilityFor(car),action=power&&!power.automatic&&power.kind!=='flight'?(touch?' · Use the power button':' · F '+(power.kind==='race'?'racing':power.kind==='jump'?'jump':'build ramp')):'';
- const hint=car.damBoostActive?'Dam boost · Automatic jump over the 405':flying?(touch?'Arrows to fly · Rise / Lower · Brake · Land':'W/S fly · A/D turn · R/C height · Space brakes · F lands'):
+ const hint=car.damBoostActive?'Dam boost · Automatic jump over the 405':car.driftActive?'Drifting · Ease off or brake to regain grip':flying?(touch?'Arrows to fly · Rise / Lower · Brake · Land':'W/S fly · A/D turn · R/C height · Space brakes · F lands'):
   car.camera?.type==='ladder'?(touch?'Arrows to drive · Drag to look · Brake to stop':'W/S pedals · A/D steer · Drag to look · Space brakes'):
   touch?'Arrows to drive · Brake to stop'+action:available?'W/S pedals · A/D steer · Space brakes · F hover':'W/S pedals · A/D steer · Space brakes'+action;
  if($('drive-hint').textContent!==hint)$('drive-hint').textContent=hint;
@@ -389,7 +390,7 @@ function park(wildernessEra=inWilderness()){
  if(driving<0)return;
  const car=cars[driving];
  if(car.airborne||isFlying(car))Object.assign(car,createDriveState(wildernessEra&&driving===deloreanSlot?{...deloreanHome,...wildernessCarHome}:fleetHomes[driving]));
- car.speed=0;car.steer=0;car.roll=0;car.flightBlend=0;showCar(driving);driveMode(-1);worldDamage.flush();
+ car.speed=0;car.steer=0;car.roll=0;car.flightBlend=0;car.driftAngle=0;car.driftActive=false;resetAirwolfMotion(car);showCar(driving);driveMode(-1);worldDamage.flush();
 }
 function updateCarPrompt(gx,gz){
  carNearby=driving<0&&ready?nearbyCar(gx,gz):-1;
@@ -402,7 +403,7 @@ function updateCarPrompt(gx,gz){
  const text=on?(flying?'Land to exit':stop?'Stop to exit':noSpace?'Move to exit':'Exit '+spec.profile+' · E'):(spec.id==='airwolf'?'Pilot ':'Drive ')+spec.profile+' · E';
  if(button.textContent!==text)button.textContent=text;
  button.disabled=stop||noSpace;
- const status=on?(car.damBoostActive?'Dam boost · ':flying?(car.flightMode==='landing'?'Landing':'Hover')+' · '+Math.max(0,Math.round(car.y*3.281))+' ft · ':car.camera?.type==='ladder'?'Ladder view · 80 ft · ':'')+(car.speed<-.25?'R · ':'')+Math.round(Math.abs(car.speed)*2.237)+' mph':spec.name;
+ const status=on?(car.damBoostActive?'Dam boost · ':car.driftActive?'Drifting · ':flying?(car.flightMode==='landing'?'Landing':car.profile==='Airwolf'&&Math.abs(car.speed)>.8?'Flying':'Hover')+' · '+Math.max(0,Math.round(car.y*3.281))+' ft · ':car.camera?.type==='ladder'?'Ladder view · 80 ft · ':'')+(car.speed<-.25?'R · ':'')+Math.round(Math.abs(car.speed)*2.237)+' mph':spec.name;
  if($('car-status').textContent!==status)$('car-status').textContent=status;
  updateFlightControls();
 }
@@ -655,7 +656,7 @@ function changeFinish(finish,bookmark=false){
  if(transition.changed&&(finish==='modern'||previous==='modern')){
   if(boothReturn){[x,z,yaw,pitch]=boothReturn;boothReturn=null}
   if(bike.active())leaveBike();
-  if(driving>=0){const car=cars[driving];car.speed=0;car.steer=0}
+  if(driving>=0){const car=cars[driving];car.speed=0;car.steer=0;car.driftAngle=0;car.driftActive=false;resetAirwolfMotion(car)}
  }
  timeTravel=transition.state;
  worldDamage.setEra(timeTravel.era);vehicleRamp.setEra(timeTravel.era);
@@ -1115,6 +1116,7 @@ function drawLowerMap(g,draw,frame){
  g.font='11px Arial';g.fillText('Both ramps connect to the same garage.',17,415);g.textAlign='right';g.fillText('N ↑',322,42);g.restore();
 }
 function drawPropertyMap(draw){
+ for(const house of scatteredHouses)draw(house.outline,house.style==='spanish'?'#c7a383':'#c7baa1','#8c907b');
  for(const b of vanNuysAirport.buildings)draw(b.outline,'#c4cccf','#667e86');
  for(const b of northRetailSites)draw(b.buildingOutline,b.id==='wendys'?'#c59680':'#c9c2b2','#8e7f75');
  for(const b of valleyCollege.buildings)draw(b.outline,b.id.includes('union')?'#d4b551':b.id.includes('library')?'#c5aa90':'#c8ceb9','#7e8d74');
@@ -1259,7 +1261,7 @@ function drawRegionalMap(g,draw,frame){
 function renderMap(){
  root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===mapLevel)));
  const c=$('map'),g=c.getContext('2d'),f=mapLevel;
- c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, Sherman Oaks Fashion Square north of Ventura and east of the 405, Los Angeles Valley College and Monarch Stadium east of Station 88, Target, Wendy’s, Costco, CVS, FedEx, Marshalls, Genesta Park, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve south of the 101, Van Nuys Airport to the north, Castle Park, 101 and 405 freeways, and Los Angeles River bridges and 405 passages with viewpoint markers':'Floor plan with viewpoint markers');
+ c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, scattered houses and open fields, Sherman Oaks Fashion Square north of Ventura and east of the 405, Los Angeles Valley College and Monarch Stadium east of Station 88, Target, Wendy’s, Costco, CVS, FedEx, Marshalls, Genesta Park, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve south of the 101, Van Nuys Airport to the north, Castle Park, 101 and 405 freeways, and Los Angeles River bridges and 405 passages with viewpoint markers':'Floor plan with viewpoint markers');
  g.clearRect(0,0,c.width,c.height);g.save();const frame=mapFrame(f);g.translate(frame.x,frame.y);g.scale(frame.s,frame.s);
  const draw=(points,fill,stroke)=>{g.beginPath();points.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.stroke()}};
  if(in2000s()&&f>=0){
@@ -1698,9 +1700,9 @@ function tick(time){
    riseSpeedScale:tapSpeeds.multiplier('rise'),descendSpeedScale:tapSpeeds.multiplier('descend')};
   if(car.speed||car.airborne||isFlying(car)||car.flightBlend>0||car.powerCooldown>0||controls.forward||controls.reverse){
    const beforeX=car.x,beforeZ=car.z,wasAirborne=car.airborne;
-   const before=[car.x,car.z,car.y,car.yaw,car.pitch,car.roll,car.flightBlend,car.flightMode,car.flightStatus,car.speed,Math.ceil(car.powerCooldown||0)];
+   const before=[car.x,car.z,car.y,car.yaw,car.pitch,car.roll,car.flightBlend,car.flightMode,car.flightStatus,car.speed,car.driftActive,Math.ceil(car.powerCooldown||0)];
    advanceCar(car,controls,dt,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s());
-   const changed=[car.x,car.z,car.y,car.yaw,car.pitch,car.roll,car.flightBlend,car.flightMode,car.flightStatus,car.speed,Math.ceil(car.powerCooldown||0)].some((value,i)=>value!==before[i]);
+   const changed=[car.x,car.z,car.y,car.yaw,car.pitch,car.roll,car.flightBlend,car.flightMode,car.flightStatus,car.speed,car.driftActive,Math.ceil(car.powerCooldown||0)].some((value,i)=>value!==before[i]);
    if(changed)showCar(driving);
    discoveryObserver.recordDriving(driving,Math.hypot(car.x-beforeX,car.z-beforeZ)*.31);
    if(!wasAirborne&&car.airborne&&car.jumpKind!=='turbo'&&car.jumpKind!=='dam'&&

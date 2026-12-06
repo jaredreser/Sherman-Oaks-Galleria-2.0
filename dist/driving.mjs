@@ -35,6 +35,7 @@ import {genestaParkVehicleBlocked} from './genesta-park-plan.mjs';
 import {northRetailHeight,northRetailCeiling} from './north-retail-plan.mjs';
 import {valleyCollegeHeight,valleyCollegeCeiling} from './valley-college-plan.mjs';
 import {fashionSquareHeight,fashionSquareCeiling} from './fashion-square-plan.mjs';
+import {scatteredHouseHeight} from './scattered-houses-plan.mjs';
 import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
 import {station76VehicleBlocked} from './ventura-76-plan.mjs';
 import {churchVehicleBlocked} from './st-cyril-plan.mjs';
@@ -86,8 +87,9 @@ export const fleetHomes=[
 ];
 export function createDriveState(home=playerCarSpawn){
  return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,profile:home.profile,name:home.name,
-  airborne:false,verticalSpeed:0,landedOffroad:false,damBoostActive:false,canFly:home.canFly===true||home.profile==='DeLorean',
+  airborne:false,verticalSpeed:0,landedOffroad:false,damBoostActive:false,driftAngle:0,driftActive:false,canFly:home.canFly===true||home.profile==='DeLorean',
   flightMode:'drive',flightBlend:0,flightTakeoff:false,hoverTarget:null,flightStatus:'',roll:0,
+  ...(home.profile==='Airwolf'||home.id==='airwolf'?{flightVX:0,flightVZ:0,flightYawRate:0,flightMotionReady:false}:{}),
   ...initialPowerState(home),...(home.body?{body:home.body}:{}),...(home.handling?{handling:home.handling}:{}),...(home.camera?{camera:home.camera}:{})};
 }
 export function nearestParkedCar(cars,x,z,y){
@@ -151,6 +153,8 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(college!==undefined)return existingSurface(college,false);
  const fashion=fashionSquareHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(fashion!==undefined)return existingSurface(fashion,false);
+ const residential=scatteredHouseHeight(x,z,previous,{bodyHeight,step:.34});
+ if(residential!==undefined)return existingSurface(residential,false);
  // Only a car already at a dam launch's real elevation selects that support.
  // The painted east boost strip is level with the original crest.
  const damDeck=basinDamRaisedHeight(x,z,previous,{vehicle:true,bodyHeight,ignoreLaunch:ignoreDamLaunch});
@@ -324,15 +328,16 @@ function movePoweredAirborne(car,controls,dt,blocked,modern,wilderness){
  const smashing=abilityFor(car)?.kind==='smash',from=smashing?{x:car.x,z:car.z,y:car.y,yaw:car.yaw}:null;
  const nextYaw=car.yaw+clamp(turn,-1,1)*dt*.62;
  if(controls.brake)car.speed=approach(car.speed,0,2.2*dt);
- let x=car.x+Math.sin((car.yaw+nextYaw)/2)*car.speed*dt/SCALE;
- let z=car.z-Math.cos((car.yaw+nextYaw)/2)*car.speed*dt/SCALE;
+ const heading=(car.yaw+nextYaw)/2-(car.handling?.drift?car.driftAngle||0:0);
+ let x=car.x+Math.sin(heading)*car.speed*dt/SCALE;
+ let z=car.z-Math.cos(heading)*car.speed*dt/SCALE;
  let y=car.y+car.verticalSpeed*dt-4.905*dt*dt;
  let points=footprintPoints(x,z,nextYaw,body),floor=airborneFloor(points,modern,wilderness);
  const previousFloor=airborneFloor(footprintPoints(car.x,car.z,car.yaw,body),modern,wilderness);
  if(smashing&&floor>Math.max(car.y,y)+.075)floor=0;
  const newWall=floor>Math.max(car.y,y)+.075&&floor>previousFloor+.075;
  if(!insideWorld(x,z,nextYaw,body)||!smashing&&(newWall||externalAirBlocked(points,y,body.height,blocked))){
-  x=car.x;z=car.z;car.speed=0;
+  x=car.x;z=car.z;car.speed=0;car.driftAngle=0;car.driftActive=false;
   points=footprintPoints(x,z,car.yaw,body);floor=airborneFloor(points,modern,wilderness);
  }else car.yaw=nextYaw;
  // A low ceiling stops ascent. The next steps then let gravity bring the car
@@ -353,7 +358,7 @@ function movePoweredAirborne(car,controls,dt,blocked,modern,wilderness){
   // the real berm below until it clears, while the center always uses normal
   // support and cannot reverse into the elevated spur from ground level.
   car.damDeparture=car.jumpKind==='dam'&&!basinDamLaunchAt(x,z);
-  car.y=landingFloor;car.airborne=false;car.verticalSpeed=0;car.pitch=0;car.jumpKind=null;car.damBoostActive=false;
+  car.y=landingFloor;car.airborne=false;car.verticalSpeed=0;car.pitch=0;car.jumpKind=null;car.damBoostActive=false;car.driftAngle=0;car.driftActive=false;
   car.powerMessage=abilityFor(car)?.kind==='jump'?'Turbo Boost landed':'';
   car.landedOffroad=false;return;
  }
@@ -362,14 +367,34 @@ function movePoweredAirborne(car,controls,dt,blocked,modern,wilderness){
 }
 function moveAirborne(car,dt){
  const {halfLength}=carBody(car);
- const vx=Math.sin(car.yaw)*car.speed,vz=-Math.cos(car.yaw)*car.speed;
+ const heading=car.yaw-(car.handling?.drift?car.driftAngle||0:0);
+ const vx=Math.sin(heading)*car.speed,vz=-Math.cos(heading)*car.speed;
  car.x+=vx*dt/SCALE;car.z+=vz*dt/SCALE;
  car.y+=car.verticalSpeed*dt-4.905*dt*dt;car.verticalSpeed-=9.81*dt;
  car.pitch=approach(car.pitch,Math.max(-.24,Math.atan2(car.verticalSpeed,Math.max(1,Math.abs(car.speed)))),dt*.55);
  if(car.y>0)return;
  car.x=Math.max(east+halfLength/SCALE+.1,car.x);
- car.y=0;car.airborne=false;car.verticalSpeed=0;car.pitch=0;car.speed*=.79;
+ car.y=0;car.airborne=false;car.verticalSpeed=0;car.pitch=0;car.speed*=.79;car.driftAngle=0;car.driftActive=false;
  car.landedOffroad=true;
+}
+// The body turns before its direction of travel catches up. This produces
+// real lateral movement while keeping total speed and the swept body probes
+// unchanged. Releasing the throttle, countersteering or braking regains grip.
+function updateDrift(car,controls,gas,maxSteer,dt,settings){
+ if(!settings)return 0;
+ const previous=car.driftAngle||0;
+ if(car.speed<=settings.startSpeed){car.driftAngle=0;car.driftActive=false;return 0}
+ const speed=clamp((car.speed-settings.startSpeed)/(settings.fullSpeed-settings.startSpeed),0,1);
+ const throttle=gas>0&&!controls.brake;
+ const target=throttle?settings.maxAngle*speed*clamp(car.steer/maxSteer,-1,1):0;
+ const turn=Number(controls.right||0)-Number(controls.left||0);
+ const correcting=previous*turn<0;
+ const rate=controls.brake?settings.brakeGripRate:correcting?settings.counterSteerRate:
+  !throttle||!turn?settings.gripRate:settings.buildRate;
+ car.driftAngle=previous+(target-previous)*(1-Math.exp(-rate*dt));
+ if(Math.abs(car.driftAngle)<.00001)car.driftAngle=0;
+ car.driftActive=Math.abs(car.driftAngle)>.055;
+ return (previous+car.driftAngle)/2;
 }
 function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
  car.powerCooldown=Math.max(0,(car.powerCooldown||0)-dt);
@@ -411,10 +436,11 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
   // A lower tier eases down to its target without an abrupt velocity clamp.
   car.speed=approach(car.speed,Math.sign(gas)*limit,Math.abs(gas)*acceleration*dt);
  }else car.speed=approach(car.speed,0,(.85+.045*Math.abs(car.speed))*dt);
+ const slip=updateDrift(car,controls,gas,maxSteer,dt,handling?.drift);
  if(car.speed===0)return;
  const body=carBody(car),distance=car.speed*dt,rotation=distance*Math.tan(car.steer)/body.wheelbase;
  const mid=car.yaw+rotation*.5,nextYaw=car.yaw+rotation;
- const x=car.x+distance*Math.sin(mid)/SCALE,z=car.z-distance*Math.cos(mid)/SCALE;
+ const x=car.x+distance*Math.sin(mid-slip)/SCALE,z=car.z-distance*Math.cos(mid-slip)/SCALE;
  if(power==='ghost'){
   if(!insideWorld(x,z,nextYaw,body)){car.speed=0;return}
   car.x=x;car.z=z;car.yaw=nextYaw;return;
@@ -466,7 +492,7 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
   car.pitch=approach(car.pitch,supported?.pitch??0,dt*1.35);return;
  }
  const ground=bodyGround(x,z,nextYaw,car.y,blocked,car.landedOffroad,wilderness,modern,body,!!car.rampDeparture,!!car.damDeparture);
- if(!ground){car.speed=0;return}
+ if(!ground){car.speed=0;car.driftAngle=0;car.driftActive=false;return}
  car.x=x;car.z=z;car.y=ground.y;car.yaw=nextYaw;
  car.pitch=approach(car.pitch,ground.pitch,dt*1.35);
  if(car.landedOffroad&&inRect(x,z,[east+8,eastApron[1]+8,eastApron[2]-8,eastApron[3]-8]))car.landedOffroad=false;
@@ -482,11 +508,12 @@ export function advanceCar(car,controls,dt,openTunnel,blocked=clear,wilderness=f
   (flying?6.5:(handling?.acceleration??4.6))*forwardScale,(flying?4.5:(handling?.reverseAcceleration??3))*reverseScale);
  const limit=Math.max((flying?32:(handling?.forwardSpeed??18))*forwardScale,(flying?8:(handling?.reverseSpeed??4.6))*reverseScale);
  const boost=!wilderness&&!flying&&abilityFor(car)?.kind!=='ghost'?basinDamLaunchAt(car.x,car.z)?.boost:null;
- const horizontal=Math.max(Math.abs(car.speed),Math.min(limit,Math.abs(car.speed)+acceleration*elapsed),boost?.forwardSpeed??0);
+ const horizontal=Math.max(Math.abs(car.speed),Math.min(limit,Math.abs(car.speed)+acceleration*elapsed),boost?.forwardSpeed??0,
+  flying&&car.profile==='Airwolf'?Math.hypot(car.flightVX||0,car.flightVZ||0):0);
  const vertical=flying?Math.max(Math.abs(car.verticalSpeed||0),7*speedScale(controls.riseSpeedScale),6.2*speedScale(controls.descendSpeedScale)):
   car.airborne?Math.abs(car.verticalSpeed)+9.81*elapsed:boost?.verticalSpeed??0;
  const steering=Math.min(.65,Math.abs(car.steer)+(turn?(handling?.steerResponse??2.9)*elapsed:0));
- const rotation=flying?Math.abs(turn)*1.3:horizontal*Math.tan(steering)/body.wheelbase;
+ const rotation=flying?Math.max(Math.abs(turn)*1.3,car.profile==='Airwolf'?Math.abs(car.flightYawRate||0):0):horizontal*Math.tan(steering)/body.wheelbase;
  const tiltMargin=body.mainRotor?body.height*.2:0;
  const reach=Math.hypot((body.flightHalfLength??body.halfLength)+tiltMargin,(body.flightHalfWidth??(flying?Math.max(body.halfWidth,1.32):body.halfWidth))+tiltMargin);
  // Bound both translation and the sweep of the body's corners to 18 cm.

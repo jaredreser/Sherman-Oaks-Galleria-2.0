@@ -4,8 +4,12 @@ import * as T from './vendor/three.module.min.js';
 // facades. The same cells answer collision queries. No decals, replacement
 // buildings, physics bodies, or per-impact meshes accumulate while driving.
 export const WORLD_DAMAGE_STORAGE_KEY='galleria-world-damage-v1';
+// Retain the old square resolution for explicit custom-grid callers. The
+// production mask pads that lattice, rather than stretching any saved holes.
 export const WORLD_DAMAGE_RESOLUTION=768;
-export const WORLD_DAMAGE_BOUNDS=Object.freeze([-1500,-1550,1500,1520]);
+export const WORLD_DAMAGE_LEGACY_BOUNDS=Object.freeze([-1500,-1550,1500,1520]);
+export const WORLD_DAMAGE_DIMENSIONS=Object.freeze([832,1281]);
+export const WORLD_DAMAGE_BOUNDS=Object.freeze([-1652.34375,-3600.6640625,1597.65625,1520]);
 export const WORLD_DAMAGE_FLOOR_SKIN=.03;
 export const WORLD_DAMAGE_SUPPORT_RISE=1.40;
 const SCALE=.31,HEIGHT_OFFSET=32,HEIGHT_STEPS=256;
@@ -110,11 +114,13 @@ export function injectWorldDamageShader(shader,uniforms,{preserveSupportFaces=fa
 
 export function createWorldDamage(options={}){
  const resolution=options.resolution??WORLD_DAMAGE_RESOLUTION;
- const bounds=options.bounds??WORLD_DAMAGE_BOUNDS;
+ const customGrid=options.resolution!==undefined||options.bounds!==undefined;
+ const bounds=options.bounds??(customGrid?WORLD_DAMAGE_LEGACY_BOUNDS:WORLD_DAMAGE_BOUNDS);
+ const [width,rows]=customGrid?[resolution,resolution]:WORLD_DAMAGE_DIMENSIONS;
  if(!Number.isInteger(resolution)||resolution<8||resolution>2048||bounds.length!==4||
     !bounds.every(Number.isFinite)||bounds[2]<=bounds[0]||bounds[3]<=bounds[1])throw new Error('Invalid destruction grid');
- const count=resolution*resolution,dx=(bounds[2]-bounds[0])/resolution,dz=(bounds[3]-bounds[1])/resolution;
- const byteData=new Uint8Array(count*4),texture=new T.DataTexture(byteData,resolution,resolution,T.RGBAFormat,T.UnsignedByteType);
+ const count=width*rows,dx=(bounds[2]-bounds[0])/width,dz=(bounds[3]-bounds[1])/rows;
+ const byteData=new Uint8Array(count*4),texture=new T.DataTexture(byteData,width,rows,T.RGBAFormat,T.UnsignedByteType);
  texture.name='Persistent Optimus passage ranges';
  texture.minFilter=T.NearestFilter;texture.magFilter=T.NearestFilter;
  texture.generateMipmaps=false;texture.flipY=false;texture.colorSpace=T.NoColorSpace;texture.needsUpdate=true;
@@ -130,8 +136,9 @@ export function createWorldDamage(options={}){
  try{storage=explicitStorage?options.storage:globalThis.localStorage??null}
  catch(error){persistenceError=String(error.message||error);readFailed=true}
  const saveDelay=options.saveDelay??450;
+ const emptyState=()=>({cells:new Uint32Array(count),size:0,minX:width,minZ:rows,maxX:-1,maxZ:-1});
  const stateFor=era=>{
-  if(!states.has(era))states.set(era,{cells:new Uint32Array(count),size:0,minX:resolution,minZ:resolution,maxX:-1,maxZ:-1});
+  if(!states.has(era))states.set(era,emptyState());
   return states.get(era);
  };
  function includeCell(state,x,z){
@@ -159,7 +166,7 @@ export function createWorldDamage(options={}){
  }
  function cellAt(x,z){
   if(!Number.isFinite(x)||!Number.isFinite(z)||x<bounds[0]||z<bounds[1]||x>=bounds[2]||z>=bounds[3])return -1;
-  return Math.floor((z-bounds[1])/dz)*resolution+Math.floor((x-bounds[0])/dx);
+  return Math.floor((z-bounds[1])/dz)*width+Math.floor((x-bounds[0])/dx);
  }
  function rangeAt(x,z){
   if(!activeEra)return 0;
@@ -195,7 +202,7 @@ export function createWorldDamage(options={}){
     const nearestX=clamp(x,bounds[0]+ix*dx,bounds[0]+(ix+1)*dx);
     const nearestZ=clamp(z,bounds[1]+iz*dz,bounds[1]+(iz+1)*dz);
     if((nearestX-x)**2+(nearestZ-z)**2>r*r+1e-8)continue;
-    const p=cells[iz*resolution+ix];
+    const p=cells[iz*width+ix];
     if(!p)return undefined;
     floor=Math.max(floor,height(lowCode(p)));ceiling=Math.min(ceiling,height(highCode(p)));
    }
@@ -222,8 +229,8 @@ export function createWorldDamage(options={}){
    const yaw=from.yaw+turn*t,s=Math.sin(yaw),c=Math.cos(yaw);
    const reachX=(Math.abs(s)*halfLength+Math.abs(c)*halfWidth)/SCALE;
    const reachZ=(Math.abs(c)*halfLength+Math.abs(s)*halfWidth)/SCALE;
-   const minX=clamp(Math.floor((x-reachX-bounds[0])/dx),0,resolution-1),maxX=clamp(Math.floor((x+reachX-bounds[0])/dx),0,resolution-1);
-   const minZ=clamp(Math.floor((z-reachZ-bounds[1])/dz),0,resolution-1),maxZ=clamp(Math.floor((z+reachZ-bounds[1])/dz),0,resolution-1);
+   const minX=clamp(Math.floor((x-reachX-bounds[0])/dx),0,width-1),maxX=clamp(Math.floor((x+reachX-bounds[0])/dx),0,width-1);
+   const minZ=clamp(Math.floor((z-reachZ-bounds[1])/dz),0,rows-1),maxZ=clamp(Math.floor((z+reachZ-bounds[1])/dz),0,rows-1);
    if(x+reachX<bounds[0]||x-reachX>=bounds[2]||z+reachZ<bounds[1]||z-reachZ>=bounds[3])continue;
    const cut=packedRange(floor,floor+body.height+.32),cutLow=lowCode(cut),cutHigh=highCode(cut);
    for(let iz=minZ;iz<=maxZ;iz++)for(let ix=minX;ix<=maxX;ix++){
@@ -232,7 +239,7 @@ export function createWorldDamage(options={}){
     // rendering and physical clearance include the full cab and trailer.
     if(Math.abs(vx*s-vz*c)>halfLength+Math.abs(s)*cellHalfX+Math.abs(c)*cellHalfZ||
        Math.abs(vx*c+vz*s)>halfWidth+Math.abs(c)*cellHalfX+Math.abs(s)*cellHalfZ)continue;
-    const index=iz*resolution+ix,prior=cells[index];
+    const index=iz*width+ix,prior=cells[index];
     const lo=prior?Math.min(lowCode(prior),cutLow):cutLow,hi=prior?Math.max(highCode(prior),cutHigh):cutHigh;
     const merged=(lo*65536+hi)>>>0;
     if(prior===merged)continue;
@@ -266,7 +273,7 @@ export function createWorldDamage(options={}){
   if(!storage||readFailed)return !persistenceError&&explicitStorage;
   try{
    const eras={};for(const [era,state] of states)if(state.size)eras[era]=encode(state);
-   storage.setItem(WORLD_DAMAGE_STORAGE_KEY,JSON.stringify({version:1,resolution,bounds,eras}));
+   storage.setItem(WORLD_DAMAGE_STORAGE_KEY,JSON.stringify({version:2,width,height:rows,bounds,eras}));
    dirty=false;if(persistenceError){persistenceError=null;notify()}
    return true;
   }catch(error){persistenceError=String(error.message||error);notify();return false}
@@ -274,7 +281,7 @@ export function createWorldDamage(options={}){
  function restoreCurrentEra(){
   if(!activeEra)return false;
   const state=stateFor(activeEra),hadDamage=state.size>0;
-  state.cells.fill(0);state.size=0;state.minX=state.minZ=resolution;state.maxX=state.maxZ=-1;
+  state.cells.fill(0);state.size=0;state.minX=width;state.minZ=rows;state.maxX=state.maxZ=-1;
   byteData.fill(0);scheduleSave();changed();flush();return hadDamage;
  }
  function patchMaterial(material,preserveSupportFaces=preservesDamageSupport(material)){
@@ -329,7 +336,7 @@ export function createWorldDamage(options={}){
  const api={
   setEra,carveSegment,floorAt,clears,surfaceRemoved,bindScene,flush,restoreCurrentEra,texture,uniforms,
   get activeEra(){return activeEra},get revision(){return revision},get persistenceError(){return persistenceError},
-  get stats(){return {activeCells:activeEra?stateFor(activeEra).size:0,storedCells:[...states.values()].reduce((n,s)=>n+s.size,0),textureBytes:byteData.byteLength,resolution}},
+  get stats(){return {activeCells:activeEra?stateFor(activeEra).size:0,storedCells:[...states.values()].reduce((n,s)=>n+s.size,0),textureBytes:byteData.byteLength,resolution,width,height:rows}},
   subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)},
   dispose(){flush();disposed=true;texture.dispose();listeners.clear()}
  };
@@ -337,17 +344,35 @@ export function createWorldDamage(options={}){
   const raw=storage.getItem(WORLD_DAMAGE_STORAGE_KEY);
   if(raw){
    const data=JSON.parse(raw);
-   if(data.version!==1||data.resolution!==resolution||JSON.stringify(data.bounds)!==JSON.stringify(bounds)||!data.eras||typeof data.eras!=='object')throw new Error('Saved destruction uses an incompatible world grid');
+   const sameBounds=other=>JSON.stringify(other)===JSON.stringify(bounds);
+   let sourceWidth=width,sourceRows=rows,offsetX=0,offsetZ=0;
+   if(data.version===1){
+    const direct=width===rows&&data.resolution===width&&sameBounds(data.bounds);
+    const legacy=!customGrid&&data.resolution===768&&JSON.stringify(data.bounds)===JSON.stringify(WORLD_DAMAGE_LEGACY_BOUNDS);
+    if(!direct&&!legacy)throw new Error('Saved destruction uses an incompatible world grid');
+    if(legacy){sourceWidth=sourceRows=768;offsetX=39;offsetZ=513}
+   }else if(data.version!==2||data.width!==width||data.height!==rows||!sameBounds(data.bounds))
+    throw new Error('Saved destruction uses an incompatible world grid');
+   if(!data.eras||typeof data.eras!=='object'||Array.isArray(data.eras)||Object.keys(data.eras).some(era=>!ERAS.includes(era)))
+    throw new Error('Saved destruction uses unrecognized eras');
+   const sourceCount=sourceWidth*sourceRows;
    const restored=new Map();
    for(const era of ERAS){
     const runs=data.eras[era];if(runs===undefined)continue;
-    if(!Array.isArray(runs)||runs.length%3||runs.length>count*3)throw new Error('Saved destruction is damaged');
-    const state={cells:new Uint32Array(count),size:0,minX:resolution,minZ:resolution,maxX:-1,maxZ:-1};let end=0;
+    if(!Array.isArray(runs)||runs.length%3||runs.length>sourceCount*3)throw new Error('Saved destruction is damaged');
+    const state=emptyState();let end=0;
     for(let i=0;i<runs.length;i+=3){
      const [start,length,value]=runs.slice(i,i+3);
-     if(![start,length,value].every(Number.isInteger)||start<end||length<1||start+length>count||value<=0||value>4294967295||highCode(value)<=lowCode(value))throw new Error('Saved destruction is damaged');
-     state.cells.fill(value,start,start+length);state.size+=length;end=start+length;
-     for(let cell=start;cell<end;cell++)includeCell(state,cell%resolution,Math.floor(cell/resolution));
+     if(![start,length,value].every(Number.isInteger)||start<end||length<1||start+length>sourceCount||value<=0||value>4294967295||highCode(value)<=lowCode(value))throw new Error('Saved destruction is damaged');
+     end=start+length;
+     // Splitting at original row ends inserts the new side columns without
+     // resampling old cells or changing their packed floor/ceiling heights.
+     for(let cursor=start;cursor<end;){
+      const oldX=cursor%sourceWidth,z=Math.floor(cursor/sourceWidth)+offsetZ,x=oldX+offsetX;
+      const length=Math.min(end-cursor,sourceWidth-oldX),at=z*width+x;
+      state.cells.fill(value,at,at+length);state.size+=length;
+      includeCell(state,x,z);includeCell(state,x+length-1,z);cursor+=length;
+     }
     }
     restored.set(era,state);
    }

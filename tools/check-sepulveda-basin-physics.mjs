@@ -54,8 +54,9 @@ for(const [x,z] of basinLawnPlots.flat()){
  const roadZ=right<0?b[1]:a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0]||1)));
  assert(z>roadZ+highway.halfWidth,'The relocated park lawns lie south of the real US 101 deck');
 }
-assert.deepEqual(WORLD_DAMAGE_BOUNDS,[-1500,-1550,1500,1520],'The previous destruction grid is preserved');
-assert.equal(WORLD_DAMAGE_STORAGE_KEY,'galleria-world-damage-v1','Saved destruction retains its original storage format');
+assert(WORLD_DAMAGE_BOUNDS[0]<=regionalBounds[0]&&WORLD_DAMAGE_BOUNDS[1]<=regionalBounds[1]&&
+ WORLD_DAMAGE_BOUNDS[2]>=regionalBounds[2]&&WORLD_DAMAGE_BOUNDS[3]>=regionalBounds[3],'The aligned damage mask covers the playable map');
+assert.equal(WORLD_DAMAGE_STORAGE_KEY,'galleria-world-damage-v1','Saved destruction retains its original storage key');
 assert(futureAirportParcel[1]>regionalBounds[1]&&futureAirportParcel[0]>regionalBounds[0],'The northern airport parcel fits inside the extended world');
 for(const r of launches){
  const length=rampLength(r),[x,z]=rampPoint(r,length-.01),[tx,tz]=rampPoint(r,length+.01);

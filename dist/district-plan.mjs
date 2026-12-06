@@ -22,6 +22,7 @@ import {northRetailHeight,northRetailStops} from './north-retail-plan.mjs';
 import {valleyCollegeHeight,valleyCollegeStops} from './valley-college-plan.mjs';
 import {fashionSquareHeight,fashionSquareStops} from './fashion-square-plan.mjs';
 import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
+import {scatteredHouseHeight} from './scattered-houses-plan.mjs';
 import {airportGroundBlocked,airportStops} from './van-nuys-airport-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
 import {ventura76,station76GroundBlocked} from './ventura-76-plan.mjs';
@@ -206,6 +207,8 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(airportGroundBlocked(x,z,previous))return null;
  if(districtPalmGroundBlocked(x,z,previous))return null;
  if(genestaParkGroundBlocked(x,z,previous))return null;
+ const house=scatteredHouseHeight(x,z,previous);
+ if(house!==undefined)return house;
  const retail=northRetailHeight(x,z,previous);
  if(retail!==undefined)return retail;
  const college=valleyCollegeHeight(x,z,previous);

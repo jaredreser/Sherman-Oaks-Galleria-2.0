@@ -64,8 +64,8 @@ const transportRoutes=[
 ];
 function hitMaterial(hit){return Array.isArray(hit.object.material)?hit.object.material[hit.face.materialIndex]:hit.object.material}
 function pointRange(point){
- const [x,z]=grid([point.x,point.z]),n=damage.texture.image.width,[west,north,east,south]=damageBounds;
- const ix=Math.floor((x-west)/(east-west)*n),iz=Math.floor((z-north)/(south-north)*n),offset=(iz*n+ix)*4;
+ const [x,z]=grid([point.x,point.z]),{width,height}=damage.texture.image,[west,north,east,south]=damageBounds;
+ const ix=Math.floor((x-west)/(east-west)*width),iz=Math.floor((z-north)/(south-north)*height),offset=(iz*width+ix)*4;
  const bytes=damage.texture.image.data,floor=(bytes[offset]*256+bytes[offset+1])/256-32,ceiling=(bytes[offset+2]*256+bytes[offset+3])/256-32;
  return {floor,ceiling,cut:ceiling>floor&&point.y>floor+.03&&point.y<=ceiling};
 }
@@ -169,4 +169,25 @@ for(let i=0;i<4;i++)for(const era of ['brick','photo','modern']){
 const after=resources();
 for(const key of Object.keys(warm))assert.deepEqual(after[key],warm[key],key+' remain stable after destruction and era travel');
 damage.setEra('brick');assert(damage.clears(36,180,0),'Original holes survive later lazy construction and era round trips');
-console.log('Full destruction scene passed: '+lowerHits.length+' real wall/interior intersections, '+openedWallPoints+' actual blocked facade points opened, '+upperHits.length+' upper surfaces preserved; '+protectedSlopePoints+' real freeway/garage/basement grade points (maximum '+maxGradeRise.toFixed(3)+' m above cut floor) and raised sidewalk retained while concrete columns and BOTH overhead slab faces cut; '+compiled+' production surface/depth/distance material bindings; lazy modern and instanced Christmas geometry; stable warmed resources.');
+
+// The newly occupied northern and side parcels lie beyond the legacy mask.
+// Probe real house mesh fragments there, including rectangular texture rows.
+const {scatteredHouses,scatteredHousePoint}=await import('../dist/scattered-houses-plan.mjs');
+let newHouseCuts=0;
+for(const era of ['brick','photo','modern']){
+ damage.setEra(era);model.setFinish(era!=='brick');model.setModern(era==='modern');model.setChristmas(false);scene.updateMatrixWorld(true);
+ for(const id of ['scattered-house-0-11','scattered-house-23-0','scattered-house-24-15']){
+  const house=scatteredHouses.find(h=>h.id===id);assert(house);
+  const a=scatteredHousePoint(house,-house.width/2-2,0),b=scatteredHousePoint(house,house.width/2+2,0);
+  const aw=world(a),bw=world(b),start=new T.Vector3(aw[0],1.7,aw[1]),finish=new T.Vector3(bw[0],1.7,bw[1]);
+  const ray=new T.Raycaster(start,finish.clone().sub(start).normalize(),0,start.distanceTo(finish));
+  const hits=ray.intersectObject(scene,true).filter(hit=>visible(hit.object)&&hitMaterial(hit).name.startsWith('Scattered homes'));
+  assert(hits.length>=2,id+' has actual entry and exit wall fragments');
+  assert(hits.some(hit=>!fragmentCutsHit(hit)),'The new house starts visibly intact');
+  const yaw=Math.atan2(b[0]-a[0],-(b[1]-a[1]));
+  damage.carveSegment({x:a[0],z:a[1],y:0,yaw},{x:b[0],z:b[1],y:0,yaw},body);
+  for(const hit of hits){assert(fragmentCutsHit(hit),id+' fragment uses the extended GPU mask');newHouseCuts++}
+  assert.equal(heightAt(...house.p,0,0,era==='brick',era==='modern'),0,'The visible house passage also opens walking collision');
+ }
+}
+console.log('Full destruction scene passed: '+lowerHits.length+' real wall/interior intersections, '+openedWallPoints+' actual blocked facade points opened, '+upperHits.length+' upper surfaces preserved; '+protectedSlopePoints+' real freeway/garage/basement grade points (maximum '+maxGradeRise.toFixed(3)+' m above cut floor) and raised sidewalk retained while concrete columns and BOTH overhead slab faces cut; '+compiled+' production surface/depth/distance material bindings; '+newHouseCuts+' actual northern/western/eastern house fragments cut in all eras; lazy modern and instanced Christmas geometry; stable warmed resources.');

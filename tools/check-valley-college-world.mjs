@@ -31,7 +31,8 @@ for(const site of [valleyCollege,fashionSquare]){
 }
 const costco=northRetailSites.find(site=>site.id==='costco');
 for(const grounds of valleyCollege.grounds)assert(!overlaps(grounds,costco.lot),'The compact campus must not occupy the Costco lot');
-assert.deepEqual(WORLD_DAMAGE_BOUNDS,[-1500,-1550,1500,1520],'Preserve the existing saved destruction grid');
+assert(WORLD_DAMAGE_BOUNDS[0]<=regionalBounds[0]&&WORLD_DAMAGE_BOUNDS[1]<=regionalBounds[1]&&
+ WORLD_DAMAGE_BOUNDS[2]>=regionalBounds[2]&&WORLD_DAMAGE_BOUNDS[3]>=regionalBounds[3],'The padded destruction mask covers the unchanged playable bounds');
 assert.equal(WORLD_DAMAGE_STORAGE_KEY,'galleria-world-damage-v1');
 assert(inside([valleyCollege.bounds[0],valleyCollege.bounds[1]],regionalBounds,30));
 assert(inside([valleyCollege.bounds[2],valleyCollege.bounds[3]],regionalBounds,30));
