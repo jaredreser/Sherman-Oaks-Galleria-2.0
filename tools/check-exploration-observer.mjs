@@ -22,6 +22,7 @@ import {hayvenhurstEstate} from '../dist/hayvenhurst-estate-plan.mjs';
 import {genestaPark,genestaParkPoint} from '../dist/genesta-park-plan.mjs';
 import {northRetailStops} from '../dist/north-retail-plan.mjs';
 import {neighborhoodRetailStops} from '../dist/neighborhood-infill-plan.mjs';
+import {valleyCollegeStops} from '../dist/valley-college-plan.mjs';
 
 const fresh=()=>{
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
@@ -32,7 +33,7 @@ const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],he
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:48,props:16,cars:fleetHomes.length,
+ {areas:50,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
   eggs:31,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
@@ -99,11 +100,11 @@ const areaStops=[
  ['sepulveda-dam','sepulveda-dam','photo'],['lake-balboa','lake-balboa','modern'],['wildlife-lake','wildlife-lake','brick'],
  ['castle-park-entrance','castle-park','photo'],['castle-park-golf','castle-golf','photo'],
  ['castle-park-arcade','castle-arcade','photo'],['fire-station-88','fire-station-88','photo'],
- ...[...northRetailStops,...neighborhoodRetailStops].map(stop=>[stop.id,stop.id,'photo'])
+ ...[...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops].map(stop=>[stop.id,stop.id,'photo'])
 ];
-for(const stop of [...northRetailStops,...neighborhoodRetailStops])for(const era of ['brick','photo','modern']){
+for(const stop of [...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops])for(const era of ['brick','photo','modern']){
  const {progress,observer}=fresh(),visit=stateAt(stop,era);
- assert.equal(heightAt(...stop.p,0,0,era==='brick',era==='modern'),0,stop.id+' has a clear exterior arrival');
+ assert.equal(heightAt(...stop.p,stop.height??0,0,era==='brick',era==='modern'),stop.height??0,stop.id+' has a supported exterior arrival');
  observer.sample({...visit,era:'wilderness'});observer.sample({...visit,height:12});
  assert(!progress.has('areas',stop.id),'A high fly-by or wilderness visit does not discover '+stop.id);
  observer.sample(visit);assert(progress.has('areas',stop.id),'The storefront approach discovers '+stop.id+' in '+era);
@@ -325,4 +326,4 @@ for(const era of ['brick','photo','modern']){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 48 reachable areas including six branded stores, Genesta Park and the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');
+console.log('Exploration observer checks passed: 50 reachable areas including Valley College, Monarch Stadium, six branded stores, Genesta Park and the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');

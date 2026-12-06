@@ -23,7 +23,7 @@ function addBuilding(sector,x,z,row,column){
 }
 // Offset rows and varied gaps suggest ordinary city blocks, leaving the
 // foothills visible behind a predominantly low-rise neighborhood.
-for(const [row,x] of [1680,1900,2130,2360].entries()){
+for(const [row,x] of [85,305,535,765].map(offset=>regionalBounds[2]+offset).entries()){
  for(let column=0;column<9;column++)addBuilding('east',x+(rnd()-.5)*45,-1310+column*344+(row%2)*85+(rnd()-.5)*36,row,column);
 }
 for(const [row,x] of [-1680,-1880,-2080].entries()){
@@ -73,8 +73,9 @@ export function createDistantNeighborhood(parent){
  // strips support the distant blocks, leaving its entire river opening and
  // walkable map untouched. They share the roof batch and its snow color.
  const nearW=Math.min(-1600,regionalBounds[0]-100),nearE=Math.max(1600,regionalBounds[2]+100),nearN=Math.min(-1700,regionalBounds[1]-100),nearS=Math.max(1600,regionalBounds[3]+100);
- for(const [w,n,e,s] of [[-2820,regionalBounds[1]-950,2820,nearN],[-2820,nearS,2820,2780],
-  [-2820,nearN,nearW,nearS],[nearE,nearN,2820,nearS]]){
+ const farE=Math.max(2820,regionalBounds[2]+1225);
+ for(const [w,n,e,s] of [[-2820,regionalBounds[1]-950,farE,nearN],[-2820,nearS,farE,2780],
+  [-2820,nearN,nearW,nearS],[nearE,nearN,farE,nearS]]){
   const [x,z]=world([(w+e)/2,(n+s)/2]);
   box(caps,x,groundY-.07,z,(e-w)*SCALE,.13,(s-n)*SCALE);
  }

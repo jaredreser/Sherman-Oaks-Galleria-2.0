@@ -1,6 +1,21 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Los Angeles Valley College
+
+**Los Angeles Valley College occupies the airport's former neighborhood, east of LAFD Station 88 and north of the Los Angeles River.** Its academic quad begins in the vacated parcel, while the athletics grounds extend farther east. From Sepulveda, turn east directly opposite the fire station onto the college entrance road. The retained East Valley loop passes between the academic buildings and stadium, with open connections into both parts of the campus.
+
+The compact campus includes a pale two-story library with a rust-red clerestory and a long shaded colonnade; classroom wings around landscaped lawns and paths; the Student Union's elevated yellow wing and shaded plaza; and Monarch Stadium with a teal running track, marked football field, bleachers and an athletics building. These are exterior buildings with open outdoor circulation. The campus appears in all three developed eras and disappears in the natural landscape. Its mixed-period architecture and compressed placement follow Jared's requested game layout, rather than a surveyed historical campus plan.
+
+| Campus viewpoint | Direct bookmark |
+| --- | --- |
+| Los Angeles Valley College and academic quad | `#valley-college` |
+| Monarch Stadium and athletics grounds | `#monarch-stadium` |
+
+Both bookmarks retain the selected developed era and have current rendered still views for browsers without WebGL. The two campus discoveries bring the current catalog to **50 areas**, alongside **31 Easter eggs and 48 vehicles**. The Directory retains its ten main starting points.
+
+The college signs use Jared's supplied institutional and athletics images directly, preserved unchanged in `valley-college-art/institutional.png` and `athletics.jpeg`. Reference photographs came from the library's [structural engineer](https://www.saifulbouquet.com/portfolio/library-learning-resource-center/) and [builder](https://www.kempbros.com/projects/los-angeles-valley-college-library-and-academic-resource-center), the [Student Union architect](https://lpadesignstudios.com/projects/los-angeles-valley-college-monarch-center), the district's [Monarch Athletic Center gallery](https://www.build-laccd.org/projects/lavc-monarch-athletic-center/), and the [stadium's venue listing](https://facilities.facilitron.com/5f31d295b9a6ad00315b4eff). Those photographs guide the models; they are not pasted onto the buildings. Both supplied logo files are embedded by the one-file offline exporter.
+
 ## Target, Wendy's, Costco and the Ventura storefronts
 
 **Target is just north of LAFD Station 88**, on the west side of Sepulveda. **Wendy's is farther north**, and a large **Costco Wholesale** warehouse stands opposite Wendy's on the east side. Their own parking aprons and driveways connect to Sepulveda, while the cross streets beside the fire station, Burbank Boulevard and the East Valley loop remain open.
@@ -16,7 +31,7 @@ Three existing neighborhood buildings have new identities: **Ventura Travel beco
 | FedEx | Former Magnolia Prints parcel, beside CVS | `#fedex` |
 | Marshalls | Enlarged former Ramona Tailors parcel near Ventura | `#marshalls` |
 
-The regional map and location labels include the new stores. Their six exterior discoveries bring the catalog to **48 areas**, with the existing **31 Easter eggs and 48 vehicles** retained. Direct bookmarks preserve the selected era. The public Directory remains ten starting destinations and the Viewpoint selector remains three choices.
+The regional map and location labels include the new stores. That storefront update added six exterior discoveries, reaching **48 areas** before the college expansion described above. The existing **31 Easter eggs and 48 vehicles** are retained. Direct bookmarks preserve the selected era. The public Directory remains ten starting destinations and the Viewpoint selector remains three choices.
 
 The **Ninja Turtle Party Wagon** now parks in the Sepulveda recreation area, beside the Lake Balboa picnic access road. Its parking pad meets the road, and its door, departure path and nearby lawn stay clear. The van retains its existing model, driving behavior and discovery identity.
 
@@ -97,7 +112,7 @@ The requested landmarks now occupy these locations:
 
 The storefronts, forecourts, signs, walkways, map footprints, collision and visits move together. Mobil turns 180 degrees to face its new road approach, with a northbound pump loop. Blockbuster’s ticket uses solid royal blue and yellow with an unlit, opaque material, retaining its colors under the scene lighting. Its VHS interior remains open. Existing vehicle homes and saved discovery IDs remain stable.
 
-**401 district palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Fuller fan palms fill safe spaces in the established neighborhoods and expanded north. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs, the new crossings and park, and the airport. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
+**404 district palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Fuller fan palms fill safe spaces in the established neighborhoods, expanded north and the land north of Valley College. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs, the crossings, parks, airport and college grounds. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
 
 The driving chase camera now passes thin streetlight poles and overhead signal arms smoothly. It no longer mistakes those fixtures for solid walls rising from the ground. A separate camera clearance query retains building, roof, terrain and furniture protection. Aircraft continue to use physical flight collision, including palm trunks. The narrow new trunks likewise do not force a sudden driving-camera retraction.
 

@@ -38,6 +38,7 @@ import {montanaBank,montanaBankInside} from '../dist/montana-bank-plan.mjs';
 import {executiveParking,executiveParkingStops} from '../dist/executive-parking-plan.mjs';
 import {neighborhoodStop,neighborhoodRetailStores,neighborhoodRetailStops} from '../dist/neighborhood-infill-plan.mjs';
 import {northRetailSites,northRetailStops,northRetailCeiling} from '../dist/north-retail-plan.mjs';
+import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeCeiling} from '../dist/valley-college-plan.mjs';
 import {vanNuysAirport,airportStops} from '../dist/van-nuys-airport-plan.mjs';
 import {airwolfHome,airwolfStop} from '../dist/airwolf-plan.mjs';
 import {houseOfBilliards,insideHouseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
@@ -171,6 +172,7 @@ function harness(){
   movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,freewayPassageCeiling,
   imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop,
   retailLandmarks:[...northRetailSites,...neighborhoodRetailStores],northRetailCeiling,
+  valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeCeiling,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
@@ -484,7 +486,7 @@ console.log('Retrowave controller passed: sixth-menu option, era-preserving book
 
 // Shared neighborhood interiors must retain the era on visits and bookmarks.
 const storefronts=harness(),store=storefronts.ctx,storeFlow=storefronts.flow;
-for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','sepulveda-dam','lake-balboa','wildlife-lake','genesta-park',...regionalAccessStops.map(s=>s.id),...northRetailStops.map(s=>s.id),...neighborhoodRetailStops.map(s=>s.id)]){
+for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','sepulveda-dam','lake-balboa','wildlife-lake','genesta-park',...regionalAccessStops.map(s=>s.id),...northRetailStops.map(s=>s.id),...neighborhoodRetailStops.map(s=>s.id),...valleyCollegeStops.map(s=>s.id)]){
  assert(storeFlow.changeFinish(era));
  const stop=storeFlow.linkedPlace(id);
  assert(stop,'Missing shared storefront bookmark '+id);
@@ -493,7 +495,7 @@ for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards
  assert.equal(store.timeTravel.era,era,'Storefront visit changed era: '+id);
  assert.equal(store.y,stop.height??0,'Storefront arrival height: '+id);
 }
-console.log('Neighborhood controller passed: six branded retail stores, Genesta Park, three bridges, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.');
+console.log('Neighborhood controller passed: Valley College and Monarch Stadium, six branded retail stores, Genesta Park, three bridges, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.');
 
 // A rooftop visit stays on the 49.60 m roof, including an era change made
 // after walking away from its hidden bookmark. No public link reveals it.

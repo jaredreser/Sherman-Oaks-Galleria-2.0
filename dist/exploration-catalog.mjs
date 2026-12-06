@@ -23,6 +23,7 @@ import {basinStops} from './sepulveda-basin-plan.mjs';
 import {genestaPark,genestaParkContains} from './genesta-park-plan.mjs';
 import {northRetailStops} from './north-retail-plan.mjs';
 import {neighborhoodRetailStops} from './neighborhood-infill-plan.mjs';
+import {valleyCollegeStops} from './valley-college-plan.mjs';
 import {valleyTributes} from './valley-tributes.mjs';
 import {liberaceHouse} from './liberace-house-plan.mjs';
 import {hayvenhurstEstate,insideHayvenhurstGallery} from './hayvenhurst-estate-plan.mjs';
@@ -74,6 +75,7 @@ const areas=[
  ...basinStops.map(stop=>area(stop.id,stop.name,stop,developed,16)),
  {...area(genestaPark.id,genestaPark.name,{p:genestaPark.discoveryPoint,height:0},developed,12),contains:(x,z)=>genestaParkContains(x,z)},
  ...[...northRetailStops,...neighborhoodRetailStops].map(stop=>area(stop.id,stop.name,stop,developed,11)),
+ ...valleyCollegeStops.map(stop=>area(stop.id,stop.name,stop,developed,11)),
  area('ventura-trail','1880s Ventura trail',trailArrival,['wilderness'],12),
  area('oak-grove','1880s oak landscape',{p:[120,490],height:0},['wilderness'],25)
 ];

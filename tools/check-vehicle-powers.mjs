@@ -42,7 +42,7 @@ assert.equal(ghost.airborne,false);assert.equal(activateCarPower(ghost).ok,false
 const inWall=at('ecto-1',400,205,0);
 assert.equal(carExitPoint(inWall,true),null,'A ghost inside solid construction needs a safe real exit');
 assert(carExitPoint(at('ecto-1'),true),'The ghost can be exited on open ground');
-const edge=at('ecto-1',1475,1100);edge.speed=54;
+const edge=at('ecto-1',regionalBounds[2]-120,1100);edge.speed=54;
 run(edge,1,{forward:true,forwardSpeedScale:3},()=>true);
 assert(edge.x+carBody(edge).halfLength/SCALE<=regionalBounds[2],'The complete ghost body stays inside the map');
 assert.equal(edge.speed,0);run(edge,1,{reverse:true});assert(edge.speed<0,'The map boundary permits reversing away');
