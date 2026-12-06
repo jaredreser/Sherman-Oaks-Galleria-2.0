@@ -1,11 +1,17 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Newcastle Towers at the western edge
+
+**The photo-based Newcastle Towers apartment complex faces east from the western edge of the green playable district, just northwest of Genesta Park.** Its three-story frontage has warm beige stucco, olive-gray balcony bands, dark iron railings and ornamental curls, white-framed windows, tall palms and a modest name sign.
+
+The central entrance leads into shared outdoor space with a long turquoise pool, pale deck and dark pool fence, followed by a leafy garden with paths, pale stones, shrubs and light-barked trees. Switchback stairs connect both upper galleries, and the front path joins the approach from Genesta Park. The supplied photos guide the architecture and planting, with a compact courtyard arrangement fitted to the requested game location. Open `#newcastle-towers` for the front entrance or `#newcastle-courtyard` for the view from the first upper gallery. The complex appears in all three developed eras and brings the exploration catalog to 56 areas.
+
 ## Eastern neighborhood house
 
 **A photo-based yellow two-story house faces west near the far eastern edge of the green playable district, between Fashion Square and Valley College.** Its front driveway connects to East Valley street. The supplied photos guide its offset gables, gray roofs, green door and shutters, curved black balcony railing, open covered driveway, broad shade trees, terracotta flowerpots and pink paving. A rounded rectangular pool sits in the rear garden.
 
-The whole property fits inside the existing green boundary, with the easternmost planting about 0.85 m from its edge. Open `#eastern-house` for the west-facing facade. The shared exterior appears in all three developed eras and brings the exploration catalog to 55 areas. Cars and ordinary vans can enter and reverse out of the carport; taller trucks stop at its actual roof.
+The whole property fits inside the existing green boundary, with the easternmost planting about 0.85 m from its edge. Open `#eastern-house` for the west-facing facade. The shared exterior appears in all three developed eras. That release brought the exploration catalog to 55 areas. Cars and ordinary vans can enter and reverse out of the carport; taller trucks stop at its actual roof.
 
 ## Southern Hayvenhurst house
 

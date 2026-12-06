@@ -38,6 +38,7 @@ import {fashionSquareHeight,fashionSquareCeiling} from './fashion-square-plan.mj
 import {apartmentHeight,apartmentCeiling} from './sepulveda-apartments-plan.mjs';
 import {southernHouseHeight,southernHouseCeiling} from './hayvenhurst-house-plan.mjs';
 import {easternHouseHeight,easternHouseCeiling} from './eastern-house-plan.mjs';
+import {newcastleHeight,newcastleCeiling} from './newcastle-towers-plan.mjs';
 import {scatteredHouseHeight} from './scattered-houses-plan.mjs';
 import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
 import {station76VehicleBlocked} from './ventura-76-plan.mjs';
@@ -162,6 +163,8 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(southernHouse!==undefined)return existingSurface(southernHouse,false);
  const easternHome=easternHouseHeight(x,z,previous,{bodyHeight,margin:.16});
  if(easternHome!==undefined)return existingSurface(easternHome,false);
+ const newcastle=newcastleHeight(x,z,previous,{bodyHeight,margin:.16});
+ if(newcastle!==undefined)return existingSurface(newcastle,false);
  const residential=scatteredHouseHeight(x,z,previous,{bodyHeight,step:.34});
  if(residential!==undefined)return existingSurface(residential,false);
  // Only a car already at a dam launch's real elevation selects that support.
@@ -228,7 +231,7 @@ function launchHeight(x){
 // Match the existing rendered parking slabs, ramp undersides and low headers.
 // Only taller custom bodies use this extra gate; ordinary cars keep their routes.
 function parkingCeiling(x,z,floor){
- let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor),northRetailCeiling(x,z,floor),valleyCollegeCeiling(x,z,floor),fashionSquareCeiling(x,z,floor),apartmentCeiling(x,z,floor),southernHouseCeiling(x,z,floor),easternHouseCeiling(x,z,floor));
+ let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor),northRetailCeiling(x,z,floor),valleyCollegeCeiling(x,z,floor),fashionSquareCeiling(x,z,floor),apartmentCeiling(x,z,floor),southernHouseCeiling(x,z,floor),easternHouseCeiling(x,z,floor),newcastleCeiling(x,z,floor));
  const damCeiling=basinDamCeiling(x,z);
  if(damCeiling>floor+.05)ceiling=Math.min(ceiling,damCeiling);
  const overhead=(bottom,top=bottom)=>{if(top>floor+.05)ceiling=Math.min(ceiling,bottom)};

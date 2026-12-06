@@ -149,7 +149,7 @@ for(const [column,era] of ['brick','photo','modern'].entries())for(const id of [
  neighborhoodChecks++;
 }
 console.log(`Neighborhood fallback passed: ${neighborhoodChecks} current era crops for shared neighborhood, basin, airport and rooftop views.`);
-for(const era of ['brick','photo','modern'])for(const id of ['genesta-park','basin-connector-bridge','castle-river-bridge','east-valley-river-bridge','target','wendys','costco','cvs','fedex','marshalls','valley-college','monarch-stadium','sepulveda-apartments','hayvenhurst-house','eastern-house']){
+for(const era of ['brick','photo','modern'])for(const id of ['genesta-park','basin-connector-bridge','castle-river-bridge','east-valley-river-bridge','target','wendys','costco','cvs','fedex','marshalls','valley-college','monarch-stadium','sepulveda-apartments','hayvenhurst-house','eastern-house','newcastle-towers','newcastle-courtyard']){
  const draw=show(era,'day',id);
  assert.equal(still.hidden,false,'Shared park, bridge and retail views remain available in '+era+': '+id);
  assert.equal(draw?.src,'./photo-views/'+id+'.webp');
