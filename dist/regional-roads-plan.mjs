@@ -5,12 +5,10 @@ import {basinWorldBounds} from './sepulveda-basin-plan.mjs';
 // Horizontal positions and widths use the plan grid; elevations use metres.
 // Rendering, walking and driving all consume these same sampled centre lines.
 export const regionalBounds=basinWorldBounds;
-// Gray scenery begins at the eastern and compacted northern movement edges.
-// Retain the established western and southern horizon margins.
-export const regionalTerrainBounds=Object.freeze([
- Math.min(-1600,regionalBounds[0]-100),regionalBounds[1],
- regionalBounds[2],Math.max(1600,regionalBounds[3]+100)
-]);
+// Every green/gray seam marks the actual movement boundary. Extra green
+// horizon margins made the west and south edges look like open drivable grass
+// for another 31 metres beyond the invisible world limit.
+export const regionalTerrainBounds=regionalBounds;
 export const riverHalfWidth=38,waterHalfWidth=7,riverbedHeight=-1.8;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 

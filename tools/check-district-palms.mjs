@@ -4,6 +4,7 @@ import {SCALE,world,heightAt} from '../dist/plan.mjs';
 import {districtBuildings,pointInOutline} from '../dist/district-plan.mjs';
 import {districtPalms,districtPalmSiteClear,districtPalmGroundBlocked,districtPalmSolidHeight} from '../dist/district-palms-plan.mjs';
 import {buildDistrictPalms} from '../dist/district-palms.mjs';
+import {sepulvedaApartments} from '../dist/sepulveda-apartments-plan.mjs';
 import {fleetHomes} from '../dist/driving.mjs';
 import {venturaCenterZ,sepulvedaCenterX} from '../dist/road-grid.mjs';
 import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
@@ -16,7 +17,8 @@ assert.deepEqual([...new Set(districtPalms.map(p=>p.style))].sort(),['date','fan
 const quadrants=new Map(),zones=new Map();
 const rect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
 for(const palm of districtPalms){
- assert(districtPalmSiteClear(...palm.p),palm.id+' violates a protected site');
+ if(palm.zone==='sepulveda-apartments')assert(sepulvedaApartments.palms.includes(palm),'Only authored garden palms enter the apartment reservation');
+ else assert(districtPalmSiteClear(...palm.p),palm.id+' violates a protected site');
  const [x,z]=palm.p;
  assert(basinInsideRect(x,z,basinWorldBounds,-palm.crown/SCALE),palm.id+' crown extends into gray off-map scenery');
  for(const plot of basinLawnPlots)assert(!basinInsidePolygon(x,z,plot),palm.id+' crowds the recreation grounds');

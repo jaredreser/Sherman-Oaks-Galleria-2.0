@@ -12,6 +12,7 @@ import {executiveTower} from './executive-tower-plan.mjs';
 import {unionBounds,valleyOutline,valleyGarageOutline} from './ventura-office-corners-plan.mjs';
 import {castlePark} from './castle-park-plan.mjs';
 import {fireStationPlan} from './fire-station-plan.mjs';
+import {sepulvedaApartments,apartmentReservedAt} from './sepulveda-apartments-plan.mjs';
 import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
 import {encinoIhop} from './encino-ihop-plan.mjs';
 import {encinoCarWash} from './encino-car-wash-plan.mjs';
@@ -93,8 +94,9 @@ function clearRoad(x,z){
  return true;
 }
 const estateRearReserved=(x,z)=>x>=-1453&&x<=-1399&&z>=717&&z<=1193;
-export const districtPalmSiteClear=(x,z)=>clearRoad(x,z)&&!protectedParcels.some(poly=>near(x,z,poly,6))&&
+const originalPalmSiteClear=(x,z)=>clearRoad(x,z)&&!protectedParcels.some(poly=>near(x,z,poly,6))&&
  !genestaParkContains(x,z,2.1)&&!regionalAccessReservedAt(x,z,11)&&!estateRearReserved(x,z);
+export const districtPalmSiteClear=(x,z)=>originalPalmSiteClear(x,z)&&!apartmentReservedAt(x,z,6);
 const candidates=[],seed=(p,zone,gelsons=false)=>{
  // Keep the established tree beside the new estate exit, moved west out of
  // its driving corridor rather than leaving a hidden stem across the gate.
@@ -126,7 +128,7 @@ for(let row=0,z=-1685;z>-3470;row++,z-=253)for(let col=0,x=-1510;x<1510;col++,x+
 }
 const palms=[];
 for(const {p,zone,gelsons} of candidates){
- if(!districtPalmSiteClear(...p)||palms.some(t=>Math.hypot(t.p[0]-p[0],t.p[1]-p[1])<(gelsons?32:22)))continue;
+ if(!originalPalmSiteClear(...p)||palms.some(t=>Math.hypot(t.p[0]-p[0],t.p[1]-p[1])<(gelsons?32:22)))continue;
  const i=palms.length,style=gelsons?'fan':i%7===1?'feather':i%7===4?'date':'fan';
  const variation=(Math.sin(p[0]*12.17+p[1]*.71)*43758.5453)%1;
  const t=Math.abs(variation),height=style==='fan'?9.8+t*8.8:style==='date'?5.1+t*3.8:7.4+t*6.0;
@@ -134,12 +136,15 @@ for(const {p,zone,gelsons} of candidates){
   radius:style==='date'?.34:style==='feather'?.22:.19,crown:style==='date'?3.25:style==='feather'?2.95:2.2,
   yaw:t*Math.PI*2,tint:i%4}));
 }
-export const districtPalms=freeze(palms);
+// Filter the completed original list so reserving this new garden does not
+// renumber or restyle a single retained tree elsewhere. Authored feather palms
+// share the existing five draw batches and precise stem-only collision.
+export const districtPalms=freeze([...palms.filter(p=>!apartmentReservedAt(...p.p,6)),...sepulvedaApartments.palms]);
 
 // Constant-time neighbourhood lookup. Cars and walkers only test nearby stems;
 // crowns are airy scenery, rather than invisible solid cylinders from the sky.
 const CELL=28,cells=new Map(),key=(x,z)=>Math.floor(x/CELL)+','+Math.floor(z/CELL);
-for(const palm of palms){const k=key(...palm.p);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(palm)}
+for(const palm of districtPalms){const k=key(...palm.p);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(palm)}
 function nearStem(x,z,margin=0){
  const cx=Math.floor(x/CELL),cz=Math.floor(z/CELL);
  for(let a=cx-1;a<=cx+1;a++)for(let b=cz-1;b<=cz+1;b++)for(const t of cells.get(a+','+b)||[])

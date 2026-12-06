@@ -23,8 +23,7 @@ const center=b=>[(b[0]+b[2])/2,(b[1]+b[3])/2];
 assert.strictEqual(regionalBounds,basinWorldBounds);
 assert.strictEqual(wildernessBounds,regionalBounds);
 assert.deepEqual(regionalBounds,[-1650,-2500,1595,1520],'Trim only the northern extension');
-assert.equal(regionalTerrainBounds[1],north,'The northern grass and movement edge must agree');
-assert.equal(regionalTerrainBounds[2],east,'The visible gray edge and movement edge must agree');
+assert.strictEqual(regionalTerrainBounds,regionalBounds,'All four green/gray seams must match the movement edges');
 assert(riverPoints.at(-1)[0]>=east,'The river must reach the eastern off-map scenery');
 for(const site of [valleyCollege,fashionSquare]){
  assert(inside([site.bounds[0],site.bounds[1]],regionalBounds,20),site.name+' west/north edge is outside the original map');

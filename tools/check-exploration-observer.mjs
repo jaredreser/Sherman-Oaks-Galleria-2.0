@@ -24,6 +24,8 @@ import {northRetailStops} from '../dist/north-retail-plan.mjs';
 import {neighborhoodRetailStops} from '../dist/neighborhood-infill-plan.mjs';
 import {valleyCollegeStops} from '../dist/valley-college-plan.mjs';
 import {fashionSquareStops} from '../dist/fashion-square-plan.mjs';
+import {sepulvedaApartments} from '../dist/sepulveda-apartments-plan.mjs';
+import {onBoulevard} from '../dist/road-grid.mjs';
 
 const fresh=()=>{
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
@@ -34,7 +36,7 @@ const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],he
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:52,props:16,cars:fleetHomes.length,
+ {areas:53,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
   eggs:31,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
@@ -104,8 +106,11 @@ const areaStops=[
  ...[...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...fashionSquareStops].map(stop=>[stop.id,stop.id,'photo'])
 ];
 for(const stop of [...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...fashionSquareStops])for(const era of ['brick','photo','modern']){
- const {progress,observer}=fresh(),visit=stateAt(stop,era);
- assert.equal(heightAt(...stop.p,stop.height??0,0,era==='brick',era==='modern'),stop.height??0,stop.id+' has a supported exterior arrival');
+ // A ground-level bookmark may start at 0 above a -0.11 m boulevard, as at
+ // CVS. Use the declared road geometry to assert the exact supported floor.
+ const arrival=byId.get(stop.id)||stop,expected=(arrival.height??0)===0&&onBoulevard(...arrival.p)?-.11:arrival.height??0;
+ const {progress,observer}=fresh(),visit=stateAt({...arrival,height:expected},era);
+ assert.equal(heightAt(...arrival.p,expected,0,era==='brick',era==='modern'),expected,stop.id+' has a supported exterior arrival');
  observer.sample({...visit,era:'wilderness'});observer.sample({...visit,height:12});
  assert(!progress.has('areas',stop.id),'A high fly-by or wilderness visit does not discover '+stop.id);
  observer.sample(visit);assert(progress.has('areas',stop.id),'The storefront approach discovers '+stop.id+' in '+era);
@@ -122,6 +127,15 @@ for(const era of ['brick','photo','modern']){
  }
 }
 const {progress:areaProgress,observer:areaObserver}=fresh();
+areaObserver.sample(stateAt(sepulvedaApartments.discovery,'photo'));
+for(const era of ['brick','photo','modern']){
+ const {progress,observer}=fresh(),visit=stateAt(sepulvedaApartments.discovery,era);
+ assert.equal(heightAt(visit.gx,visit.gz,0,0,era==='brick',era==='modern'),0,'The apartment garden has a reachable discovery path');
+ observer.sample({...visit,era:'wilderness'});observer.sample({...visit,height:12});
+ observer.sample(stateAt(sepulvedaApartments.visitorStop,era));
+ assert(!progress.has('areas',sepulvedaApartments.id),'The distant viewpoint, high flight and wilderness do not count as entering the apartment garden');
+ observer.sample(visit);assert(progress.has('areas',sepulvedaApartments.id),'The actual apartment approach records discovery');
+}
 areaObserver.sample(stateAt({p:mulberryPizza.walkRoute[1],height:0},'photo'));
 areaObserver.sample(stateAt({p:genestaPark.discoveryPoint,height:0},'photo'));
 for(const era of ['brick','photo','modern']){
@@ -327,4 +341,4 @@ for(const era of ['brick','photo','modern']){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 52 reachable areas including Fashion Square and its center court, Valley College, Monarch Stadium, six branded stores, Genesta Park and the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');
+console.log('Exploration observer checks passed: 53 reachable areas including the Sepulveda apartments, Fashion Square and its center court, Valley College, Monarch Stadium, six branded stores, Genesta Park and the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');

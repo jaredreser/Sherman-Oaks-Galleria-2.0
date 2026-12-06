@@ -7,8 +7,8 @@ export const portalHouses=[
 export const backgroundBuildings=[
  // The first block backs the 76 forecourt. The second ends at St. Cyril’s west garden.
  [-355,708,64,36,6],[-535,665,98,96,6],
- // Fashion Square occupies the two former anonymous north-Ventura blocks.
- [910,688,65,50,6],
+ // Restore the original north-Ventura frontage in front of Fashion Square.
+ [875,446,120,81,9],[1035,411,140,80,8],[910,688,65,50,6],
  // Leave separate frontage for Mulberry and Blockbuster, directly south of
  // Angelyne and Optimus. The eastern block starts beyond the video store lot.
  [1095,688.5,130,51,11],[305,873,124,88,8],

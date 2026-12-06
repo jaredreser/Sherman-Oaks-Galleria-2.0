@@ -1,7 +1,17 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Compact northern map, closer airport and stadium jumps
+## Sepulveda apartments, restored Ventura frontage and clearer map edges
+
+**The new apartment complex stands across Sepulveda from Fire Station 88, just south of the college entrance road.** Its west-facing exterior follows Jared's supplied photograph: a broad tan two-story facade, shallow brown roof, central entrance gable, white-framed windows, green front lawn, hedge-lined path, tall feather palms and dense tropical planting. The entrance approach and front garden remain open to explore. The building appears in all three developed eras, with a neutral map label and no invented apartment name or street address. Open `#sepulveda-apartments` for its street-side viewpoint.
+
+**The 76 station moves about three car lengths east toward the 405.** Its store, pumps, canopies, orange globe, price sign and both driveways move together, following Ventura's angled curb. The full shift is 15.5 meters east.
+
+**The original two building blocks along Ventura's north side are restored.** Fashion Square moves 37.2 meters north, behind that frontage and closer to the freeway. Its architecture keeps the same dimensions, the Ferrari follows its front parking lot, and both the Ventura and East Valley entrances remain connected. A shorter rear parking strip and broader north junction keep the mall clear of the 101 and preserve truck access. The playable map keeps its compact dimensions.
+
+**Green terrain now ends at the driving boundary on every side of the map.** The western and southern edges previously showed another 31 meters of green beyond the invisible movement limit. Those strips now match the gray off-map scenery. Focused production-controller checks verify car and long-truck contact with all four edges, then straight and turning reverse escapes. A perimeter scan found no remaining unexplained empty-grass collision in the checked area.
+
+## Previous update: compact northern map, closer airport and stadium jumps
 
 **Van Nuys Airport moves about 454 meters south, to roughly Costco's latitude.** Its runway, buildings, parked planes, signs, helipad and Airwolf keep their existing sizes and arrangement. The western river bridge connects to a shorter airport approach, while Burbank Boulevard bends around the airport's north side. The airport remains north of the recreation area and the 101.
 
@@ -47,7 +57,7 @@ The playable map has its original eastern boundary again. The temporary 249.55-m
 
 ## Sherman Oaks Fashion Square
 
-**Sherman Oaks Fashion Square fills the open eastern area north of Ventura, south of the 101 and east of the 405.** Turn north from Ventura just west of Casa de Cadillac to reach its southern parking entrance. The northern entrance connects to the East Valley road. A perimeter drive links the two approaches and the parking courts.
+**Sherman Oaks Fashion Square sits behind the restored Ventura frontage, south of the 101 and east of the 405.** Turn north from Ventura just west of Casa de Cadillac to reach its southern parking entrance. The northern entrance connects to the East Valley road. A perimeter drive links the two approaches and the parking courts.
 
 The compressed mall has two substantial pale department-store anchors, a glazed central entrance, a walkable ground-floor concourse and a skylit center court with a circular fountain, palms and seating. The east anchor borrows the photographed arched glazing and curved blue-gray canopy; the west anchor has the broad rounded facade. Individual shop and anchor interiors are closed, while the main concourse and outdoor grounds can be explored. The building reuses the game's batched mall-construction helpers, materials and sign techniques.
 
@@ -60,7 +70,7 @@ Bullock's and The Broadway identify the anchors in the 1980s and early-1990s int
 | Main entrance and parking court | `#fashion-square` |
 | Skylit concourse and center court | `#fashion-square-court` |
 
-The two mall discoveries bring the current catalog to **52 areas**, alongside **31 Easter eggs and 48 vehicles**. Both bookmarks retain the selected developed era, and the regional map shows the mall and its approaches. The Directory retains ten main starting destinations.
+The two mall discoveries brought the catalog to **52 areas**; the new apartment garden above brings it to **53 areas**, alongside **31 Easter eggs and 48 vehicles**. Both bookmarks retain the selected developed era, and the regional map shows the mall and its approaches. The Directory retains ten main starting destinations.
 
 Architectural references include [MTRDC's photographed interior](https://www.mtrdc.com.au/nacht), the [City Planning existing-site photographic figures](https://planning.lacity.gov/eir/FashionSquare/DEIR/Figures/FashionSquareExpansionProject_EIR-Figures.htm), the [original contractor's 1996 renovation photographs](https://collections.lib.purdue.edu/pankow/Phase2/folder4.pdf#page=10), and the [official mall site](https://www.westfield.com/en/united-states/fashionsquare). Reference photographs guide the modeled forms and are not used as building textures.
 
