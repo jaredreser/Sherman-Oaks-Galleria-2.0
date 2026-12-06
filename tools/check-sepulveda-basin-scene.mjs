@@ -46,16 +46,22 @@ for(let x=dw+9;x<de-7;x+=47)for(let z=dn+7;z<ds-4;z+=31){
 for(const L of basinDam.launches){
  const p=(t,side=0)=>L.axis==='x'?[L.startX+(L.lipX-L.startX)*t,L.centerZ+side*L.halfWidth]:[L.centerX+side*L.halfWidth,L.startZ+(L.lipZ-L.startZ)*t];
  for(const side of [-.8,0,.8])for(const t of [.01,.2,.4,.6,.8,.99])checkSurface(p(t,side));
+ if(L.boost){
+  assert.equal(L.height,basinDam.height,'The boost is painted on the original level crest');
+  assert.equal(L.lipX,basinDam.crest[2],'The boost stops at the existing crest edge');
+  continue;
+ }
  const outside=L.axis==='x'?[L.lipX+5,L.centerZ]:[L.centerX,L.lipZ-5],direction=L.axis==='x'?new T.Vector3(-1,0,0):new T.Vector3(0,0,1);
  const hit=cast(outside,L.height-.18,direction,5,surface)[0];
  assert(hit&&Math.abs((L.axis==='x'?hit.point.x:hit.point.z)-(L.axis==='x'?world(p(1))[0]:world(p(1))[1]))<.02,L.id+' launch face is visible beyond its open lip');
 }
-let undersideSamples=0;
+let removedRampSamples=0;
 for(const x of [-235,-190,-160,-130,-100,-60,-48])for(const z of [-225,-210,-195]){
  const hit=cast([x,z],10,new T.Vector3(0,1,0),20,surface)[0];
- assert(hit&&Math.abs(hit.point.y-basinDamCeiling(x,z))<.055,'The eastern bridge has a real, accurate open underside at '+[x,z]);
- assert(hit.point.y>14,'The overhead bridge preserves ample405 vehicle headroom');undersideSamples++;
+ assert(!hit,'No part of the removed east ramp remains above the freeway or forecourt at '+[x,z]);
+ assert.equal(basinDamCeiling(x,z),Infinity,'Removed ramp has no invisible ceiling');removedRampSamples++;
 }
+assert(!basinStructures.some(s=>s.id.startsWith('east-launch')),'The former east-ramp piers and beams are removed');
 assert(basinLakes[0].outline.every(p=>p[0]<-1060),'All Lake Balboa water remains west of Hayvenhurst');
 assert(basinDam.bounds[0]>-1060,'The complete dam approach remains east of Hayvenhurst');
 let trailSamples=0;
@@ -111,4 +117,4 @@ model.setSnow(true);assert.notEqual(lawn.color.getHex(),lawnColor);assert.equal(
 model.setSnow(false);assert.equal(lawn.color.getHex(),lawnColor);
 const triangles=basin.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
 assert(triangles<60000,'The compact static landscape exceeds its triangle budget');
-console.log(`Sepulveda Basin scene passed: ${damSamples} actual dam rays, maximum support deviation ${maxSurfaceError.toFixed(4)} m, ${bridgeSamples} river-bridge rays, ${undersideSamples} overhead-clearance rays, ${trailSamples} trail walking samples, shared eras, park solids, clear future airport and ${triangles} static triangles.`);
+console.log(`Sepulveda Basin scene passed: ${damSamples} actual dam rays, maximum support deviation ${maxSurfaceError.toFixed(4)} m, ${bridgeSamples} river-bridge rays, ${removedRampSamples} clear former-ramp rays, ${trailSamples} trail walking samples, shared eras, park solids, clear future airport and ${triangles} static triangles.`);

@@ -4,6 +4,8 @@ import {SCALE,world,heightAt} from '../dist/plan.mjs';
 import {neighborhoodBuildings,neighborhoodRetailStores,neighborhoodRetailStops,infillPoint,neighborhoodGroundBlocked,neighborhoodSolidHeight} from '../dist/neighborhood-infill-plan.mjs';
 import {buildNeighborhoodInfill} from '../dist/neighborhood-infill.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
+import {venturaCenterZ,onVentura} from '../dist/road-grid.mjs';
+import {createDriveState,advanceCar,fleetHomes,carBody} from '../dist/driving.mjs';
 
 assert.equal(neighborhoodBuildings.length,32,'Retail conversions must preserve the existing parcel count');
 assert.deepEqual(neighborhoodBuildings.map(b=>b.id),Array.from({length:32},(_,i)=>'infill-'+(i+1)),'Existing infill identities must stay stable');
@@ -38,7 +40,7 @@ assert.equal(new Set(scene.children.map(m=>m.material.map).filter(Boolean)).size
 assert(!scene.children.some(m=>m.isLight),'Retail facades need no additional GPU lights');
 const meshes=scene.children.filter(m=>m.material!==snowCaps),signs=meshes.filter(m=>m.material.name==='Neighborhood exact retail wordmarks');
 assert.equal(signs.length,3,'Each converted store needs its real wordmark');
-const ray=new T.Raycaster();let signRays=0,wallRays=0,roofRays=0,arrivalChecks=0;
+const ray=new T.Raycaster();let signRays=0,wallRays=0,roofRays=0,arrivalChecks=0,frontageWalkingSamples=0,frontageFloorRays=0,frontageDrives=0;
 for(const b of neighborhoodRetailStores){
  assert.equal(b.floors,1);assert.equal(b.style,'retail-store');assert.equal(b.visitorStop.outdoor,true);assert.equal(b.visitorStop.shared,true);
  assert(!b.visitorStop.interior&&!b.interiorStop,'These stores must remain exterior scenery');
@@ -64,4 +66,41 @@ for(const b of neighborhoodRetailStores){
   assert.equal(heightAt(...b.p,0,0,era==='brick',era==='modern'),null,'The closed store must remain inaccessible in '+era);
  }
 }
-console.log(`Neighborhood retail passed: 32 stable parcels, 3 closed conversions, ${arrivalChecks} era arrivals, ${signRays} outward unlit wordmarks with exact atlas aspect, ${wallRays} opaque door rays, ${roofRays} roof-clearance rays, and one reused sign texture.`);
+const coupe=fleetHomes[0],truck={...fleetHomes.find(h=>h.id==='optimus-prime'),id:'frontage-truck-probe',profile:'frontage-truck-probe',power:null};
+for(const b of neighborhoodRetailStores.filter(b=>b.id==='cvs'||b.id==='fedex')){
+ assert.equal(b.frontage,'ventura');assert.equal(b.sector,'Ventura Boulevard');
+ assert(b.p[1]>350,'CVS and FedEx belong at Ventura rather than behind the old park');
+ for(const [x,z] of b.lotOutline.slice(0,2))assert(Math.abs(z-venturaCenterZ(x)+40)<1e-8,'The continuous forecourt meets Ventura’s exact north curb');
+ assert(onVentura(...b.frontageWalkRoute[0]),'Store access begins on Ventura');
+ const [a,c]=b.frontageWalkRoute,steps=Math.ceil(Math.hypot(c[0]-a[0],c[1]-a[1])*SCALE/.18);
+ for(let i=0;i<=steps;i++){
+  const p=a.map((v,k)=>v+(c[k]-v)*i/steps);
+  if(p[1]<venturaCenterZ(p[0])-40.01){
+   ray.set(at(p,1.64),down);ray.near=0;ray.far=1.7;
+   const hit=ray.intersectObjects(meshes,false)[0];
+   assert(hit&&hit.point.y>=0&&hit.point.y<.025,'The entire store approach has visible pavement');frontageFloorRays++;
+  }
+  for(const era of ['brick','photo','modern']){
+   worldDamage.setEra(era);const h=heightAt(...p,0,0,era==='brick',era==='modern');
+   assert(Number.isFinite(h)&&Math.abs(h)<.15,'The Ventura approach is walkable in '+era);frontageWalkingSamples++;
+  }
+ }
+ for(const era of ['brick','photo','modern'])for(const home of [coupe,truck])for(const reverse of [false,true]){
+  // Stop the long truck with its actual 6.55 m nose outside the closed door.
+  // Its rear may remain on Ventura; this is an approach check, not a parking bay.
+  const body=carBody(createDriveState(home)),arrival=[b.frontageDriveRoute[0],infillPoint(b,0,-b.depth/2-Math.max(4.8,body.halfLength+.9))];
+  worldDamage.setEra(era);const route=reverse?[...arrival].reverse():arrival,[start,end]=route;
+  const car=createDriveState({...home,p:start,y:heightAt(...start,0,0,era==='brick',era==='modern'),yaw:Math.atan2(end[0]-start[0],start[1]-end[1])});
+  let reached=false,stalled=0;
+  for(let frame=0;frame<1200;frame++){
+   if(Math.hypot(car.x-end[0],car.z-end[1])*SCALE<.55){reached=true;break}
+   advanceCar(car,{forward:car.speed<2.4,brake:car.speed>2.6},1/60,era==='brick',()=>false,false,era==='modern');
+   assert([car.x,car.z,car.y,car.yaw,car.speed].every(Number.isFinite));
+   assert(!car.airborne&&Math.abs(car.y)<.2,'The frontage remains level');
+   assert(!neighborhoodGroundBlocked(car.x,car.z,car.y,carBody(car).height),'A car cannot enter the closed shop');
+   stalled=car.speed<.02?stalled+1:0;assert(stalled<120,b.name+' Ventura vehicle access is obstructed: '+[era,home.profile,reverse,car.x,car.z,car.y]);
+  }
+  assert(reached,b.name+' has continuous bidirectional access from Ventura');frontageDrives++;
+ }
+}
+console.log(`Neighborhood retail passed: 32 stable parcels, 3 closed conversions, ${arrivalChecks} era arrivals, ${signRays} outward unlit wordmarks with exact atlas aspect, ${wallRays} opaque door rays, ${roofRays} roof-clearance rays, ${frontageWalkingSamples} Ventura walking samples, ${frontageFloorRays} actual forecourt rays, ${frontageDrives} continuous car/truck arrival/departure trips, and one reused sign texture.`);

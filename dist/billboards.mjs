@@ -1,4 +1,4 @@
-// Six interchangeable roadside billboard faces using the artwork supplied by
+// Roadside billboard faces using the artwork supplied by
 // the project author. Grid positions are deliberately schematic.
 // The frame, cross-bracing and hardware are shared across every sign.
 import * as T from './vendor/three.module.min.js';
@@ -15,16 +15,21 @@ export const billboardSites=Object.freeze([
   {id:'power-106',name:'Power 106 FM',image:'power-106',pixels:[1536,704],
    p:[735,40],yaw:-Math.PI/2+.30,onlyRenovated:false},
   {id:'universal',name:'Universal Studios Hollywood',image:'universal',pixels:[1536,705],
-   p:[392,-390],yaw:Math.PI/2+.30,onlyRenovated:false},
+   p:[392,-365],yaw:Math.PI/2+.30,onlyRenovated:false},
   {id:'cadillac',name:'Casa de Cadillac',image:'cadillac',pixels:[1536,640],
    p:venturaPoint([1175,508]),yaw:venturaYaw-.35,onlyRenovated:false},
   {id:'secession',name:'Valley secession campaign, 2002',image:'secession',pixels:[1536,640],
-   p:[425,894],yaw:Math.PI/2+.30,onlyRenovated:true}
+   p:[425,930],yaw:Math.PI/2,onlyRenovated:false,shared:true},
+  {id:'gta-sherman-oaks',name:'Grand Theft Auto: Sherman Oaks',image:'gta-sherman-oaks',pixels:[1536,640],
+   p:[550,-277],yaw:-Math.PI/2,onlyRenovated:false,shared:true}
 ].map(s=>Object.freeze(s)));
 
-export function billboardObstacle(x,z,renovated){
+export const billboardVisible=(site,renovated,modern=false)=>
+  (!modern||site.shared===true)&&(!site.onlyRenovated||renovated);
+
+export function billboardObstacle(x,z,renovated,modern=false){
   for(const site of billboardSites){
-    if(site.onlyRenovated&&!renovated)continue;
+    if(!billboardVisible(site,renovated,modern))continue;
     const dx=(x-site.p[0])*GRID_METRES,dz=(z-site.p[1])*GRID_METRES;
     const c=Math.cos(site.yaw),s=Math.sin(site.yaw);
     const u=c*dx-s*dz,v=s*dx+c*dz;
@@ -35,10 +40,15 @@ export function billboardObstacle(x,z,renovated){
   return false;
 }
 
-export function buildBillboards(scene,world){
+export function buildBillboards(scene,world,{sharedParent=scene}={}){
   const collection=new T.Group();
   collection.name='Roadside billboard collection';
   scene.add(collection);
+  // These two requested signs belong to the neighborhood, so changing the
+  // Galleria's architecture cannot hide them with the enclosed-mall group.
+  const sharedCollection=new T.Group();
+  sharedCollection.name='Shared roadside billboard collection';
+  sharedParent.add(sharedCollection);
   const steel=new T.MeshStandardMaterial({color:0x69716e,metalness:.72,roughness:.52});
   const dark=new T.MeshStandardMaterial({color:0x292d2f,metalness:.38,roughness:.71});
   const painted=new T.MeshStandardMaterial({color:0x9a9b95,metalness:.34,roughness:.73});
@@ -74,7 +84,7 @@ export function buildBillboards(scene,world){
     const [x,z]=world(site.p);
     unit.position.set(x,0,z);
     unit.rotation.y=site.yaw;
-    collection.add(unit);
+    (site.shared?sharedCollection:collection).add(unit);
     if(site.onlyRenovated)gate.push(unit);
 
     for(const u of [-4.35,4.35]){
@@ -117,5 +127,5 @@ export function buildBillboards(scene,world){
   }
   function setFinish(photo){for(const unit of gate)unit.visible=photo;}
   setFinish(false);
-  return {root:collection,setFinish,sites:billboardSites};
+  return {root:collection,sharedRoot:sharedCollection,setFinish,sites:billboardSites};
 }

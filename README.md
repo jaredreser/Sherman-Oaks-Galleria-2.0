@@ -1,6 +1,16 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## GTA billboard, corrected Ventura frontage and dam boost
+
+Jared's supplied **Grand Theft Auto: Sherman Oaks** artwork now appears on a billboard on Sepulveda's east side, across from the Galleria's northern end. The original image is retained without cropping or redrawing. **Valley Vote** stands on Sepulveda's west side opposite Mobil. Both signs are visible in all three developed eras; the campaign billboard is no longer hidden with the enclosed mall when visiting the 2000s.
+
+**Genesta Park is west of Encino Executive Plaza at 16501**, near the map's western edge on Ventura's north side. Its full basketball court, nine oaks, picnic tables, benches and walking paths move together. CVS and FedEx now stand along Ventura with south-facing signs and continuous paved forecourts from the north curb. Their interiors remain closed.
+
+The large east ramp from Sepulveda Dam has been removed completely. Four yellow chevrons mark a **boost strip on the existing dam crest**. Drive east over its edge to receive an automatic forward and upward boost across the 405, then land in the clear area north of the Galleria. No button is required. The original north jump remains available.
+
+The nearby **Recreation access** road and vehicle tunnel move about 36 meters north to line up with the existing East Valley street. The continuous road runs west across Sepulveda, under the 405, and into the recreation area. The former vehicle opening has solid retaining walls again. The historic Camarillo pedestrian tunnel keeps its separate location and era rules.
+
 ## Restored map size and compact eastern district
 
 The playable map has its original eastern boundary again. The temporary 249.55-metre extension is removed, and the Los Angeles River reaches the gray, undrivable scenery at that edge. Walking, driving, aircraft, the natural landscape and the regional map share the restored boundary. The visible green terrain ends there too, without a green strip closing the river mouth.
@@ -56,8 +66,8 @@ Three existing neighborhood buildings have new identities: **Ventura Travel beco
 | Target | North of Station 88, west of Sepulveda | `#target` |
 | Wendy's | North of Target, west of Sepulveda | `#wendys` |
 | Costco Wholesale | Across Sepulveda from Wendy's | `#costco` |
-| CVS | Former Ventura Travel parcel, behind Genesta Park | `#cvs` |
-| FedEx | Former Magnolia Prints parcel, beside CVS | `#fedex` |
+| CVS | North side of Ventura, east of Hayvenhurst, facing the boulevard | `#cvs` |
+| FedEx | North side of Ventura, beside CVS, facing the boulevard | `#fedex` |
 | Marshalls | Enlarged former Ramona Tailors parcel near Ventura | `#marshalls` |
 
 The regional map and location labels include the new stores. That storefront update added six exterior discoveries, reaching **48 areas** before the college expansion described above. The existing **31 Easter eggs and 48 vehicles** are retained. Direct bookmarks preserve the selected era. The public Directory remains ten starting destinations and the Viewpoint selector remains three choices.
@@ -70,9 +80,9 @@ The vector painter runs once when the scenery is built and needs no downloaded f
 
 ## Relocated recreation area, airport and east dam jump
 
-The existing **Sepulveda Dam recreation area now sits south of the 101**, north of the Hayvenhurst and Gelson's neighborhood. **Lake Balboa is west of Hayvenhurst; the dam and Wildlife Lake are east of it.** The compressed park reuses its lakes, island, picnic areas, baseball field, native trees, trails, boardwalk, concrete dam outlets and control house. The dam has a western ascent and open launch ramps to both the **north and east**. The east ramp bridges over the 405 before its jump edge, so even slower vehicles land in the open corridor north of the mall.
+The existing **Sepulveda Dam recreation area now sits south of the 101**, north of the Hayvenhurst and Gelson's neighborhood. **Lake Balboa is west of Hayvenhurst; the dam and Wildlife Lake are east of it.** The compressed park reuses its lakes, island, picnic areas, baseball field, native trees, trails, boardwalk, concrete dam outlets and control house. The dam has a western ascent, a north launch ramp, and an east boost strip on the existing level crest. The east jump carries cars over the 405 without an elevated ramp extending toward the mall.
 
-**Van Nuys Airport moves intact to the northern parcel**, north of both the recreation area and the 101. Its runway, hangars, terminal, tower, parked planes, signs, helipad and Airwolf retain their existing dimensions and layout. Follow Hayvenhurst north under the 101, cross the western river bridge, and continue along the new paved approach to the airport's west entrance. The North neighborhood road bends around the dam before reaching its existing 405 passage.
+**Van Nuys Airport moves intact to the northern parcel**, north of both the recreation area and the 101. Its runway, hangars, terminal, tower, parked planes, signs, helipad and Airwolf retain their existing dimensions and layout. Follow Hayvenhurst north under the 101, cross the western river bridge, and continue along the new paved approach to the airport's west entrance. The Recreation access road runs straight north of the dam through its relocated 405 passage.
 
 The regional map, in-game directions, exploration locations and direct bookmarks follow the moved scenery. Use `#sepulveda-dam`, `#lake-balboa`, `#wildlife-lake`, `#van-nuys-airport`, `#airport-runway` and `#airwolf` as before. These positions follow Jared's requested game arrangement; they are not surveyed geographic coordinates.
 
@@ -82,11 +92,11 @@ The **1989 Batmobile now reaches twice the Ferrari's Racing-mode top speed** at 
 
 **Three new road bridges cross the Los Angeles River**, with connecting roads at both ends. The Basin connector crosses west of the 405 and continues beneath the freeway, then bends north around Fire Station 88. The Castle Park west bridge runs north to south just west of the park. The East Valley bridge joins a loop from Sepulveda through the eastern district and back to northern Sepulveda. Each span has a concrete deck, guardrails and a name plaque.
 
-**Three additional vehicle passages run beneath the 405**: the Basin connector, North neighborhood and South neighborhood routes. Their roughly 11-metre roadways connect Hayvenhurst and Sepulveda, and the 4.76-metre clearance accommodates the long truck body. The freeway remains continuous overhead. Driving under these decks switches to a clear forward view; traffic on top keeps its chase camera. The historic Camarillo pedestrian tunnel retains its separate era rules.
+**Three additional vehicle passages run beneath the 405**: the Basin connector, Recreation access and South neighborhood routes. Their roughly 11-metre roadways connect Hayvenhurst and Sepulveda, and the 4.76-metre clearance accommodates the long truck body. Recreation access aligns with the East Valley street, about 36 meters north of its former crossing. The freeway remains continuous overhead. Driving under these decks switches to a clear forward view; traffic on top keeps its chase camera. The historic Camarillo pedestrian tunnel retains its separate era rules.
 
 The **green strip behind the Jackson family's Hayvenhurst estate is open from both ends**. Wide gaps in the rear north and south boundary walls and a relocated palm create a continuous lawn route between the approaches from Hayvenhurst. The house, gallery, fountain and other boundary walls remain physical scenery.
 
-**Genesta Park** is on Ventura's north side, east of Encino Executive Plaza at 16501, following the requested placement in the compressed game map. It has a green basketball court with two hoops, mature oak trees, picnic tables, benches, walking paths and a park sign. Two generic storefronts move behind the park to leave its frontage open. Its design draws on the [City of Los Angeles park history](https://planning.lacity.gov/odocument/71c148e5-0551-4e35-93b5-1fcc2f791f3a/Encino-Tarzana_Districts.pdf#page=112) and [Encino Park facilities](https://locator.lacounty.gov/parks/Location/3045712/encino-park); the requested game placement is not a surveyed reconstruction of the real parcel.
+**Genesta Park** is on Ventura's north side, west of Encino Executive Plaza at 16501 and close to the map's western edge. It has a green basketball court with two hoops, mature oak trees, picnic tables, benches, walking paths and a park sign. CVS and FedEx occupy the vacated eastern frontage and face Ventura. Its design draws on the [City of Los Angeles park history](https://planning.lacity.gov/odocument/71c148e5-0551-4e35-93b5-1fcc2f791f3a/Encino-Tarzana_Districts.pdf#page=112) and [Encino Park facilities](https://locator.lacounty.gov/parks/Location/3045712/encino-park); the requested game placement is not a surveyed reconstruction of the real parcel.
 
 | New place | Direct bookmark |
 | --- | --- |
@@ -95,7 +105,7 @@ The **green strip behind the Jackson family's Hayvenhurst estate is open from bo
 | Castle Park west bridge | `#castle-river-bridge` |
 | East Valley bridge | `#east-valley-river-bridge` |
 
-The regional map shows the park and new roads. These shared places preserve the selected 1980s, 1990s or 2000s era and have current day fallback views. Genesta Park is one of the **52 discoverable areas**, including the six retail exteriors, College and Fashion Square. Christmas covers the park grounds with snow, and Retrowave changes the paving while retaining the basketball court stripes. The undeveloped landscape keeps its own scenery. There are now **367 district palms**, including 281 fuller fan palms, with trunks cleared from roads, buildings and the rear-estate route, and crowns kept inside the restored boundary.
+The regional map shows the park and new roads. These shared places preserve the selected 1980s, 1990s or 2000s era and have current day fallback views. Genesta Park is one of the **52 discoverable areas**, including the six retail exteriors, College and Fashion Square. Christmas covers the park grounds with snow, and Retrowave changes the paving while retaining the basketball court stripes. The undeveloped landscape keeps its own scenery. There are now **366 district palms**, including 281 fuller fan palms, with trunks cleared from roads, buildings and the rear-estate route, and crowns kept inside the restored boundary.
 
 ## Galleria identity, fuller palms and clearer landmarks
 
@@ -345,7 +355,7 @@ Visit `#galleria-history` on Level 3 and choose **Read the history**. The scroll
 
 Eight vintage RTD stops line Ventura and Sepulveda in the 1980s and 1990s. Each has a striped bus stop sign, a wood-and-concrete bench with a Galleria ad and graffiti on the back, and a litter bin. Start [across Ventura Boulevard](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#ventura-view) and walk toward the intersection.
 
-Six freestanding billboards use the original artwork for All Valley Karate, Angelyne, Power 106, Universal Studios Hollywood, Casa de Cadillac, and the Valley secession campaign. The secession sign appears in the 1990s renovated mode as a later-period Easter egg. All Valley stands on Sepulveda south of Ventura, just past the west-side bus stop. Casa de Cadillac is farther east on Ventura, Power 106 stands back from Sepulveda in the clearing, and Universal faces traffic from west of the northern approach. Angelyne overlooks western Ventura. Placements are interpretive. The shared billboard model, artwork filenames, and positions are in `dist/billboards.mjs`. The images are in `dist/billboard-images/`.
+Seven freestanding billboards use the original artwork for All Valley Karate, Angelyne, Power 106, Universal Studios Hollywood, Casa de Cadillac, the Valley secession campaign, and Grand Theft Auto: Sherman Oaks. Valley Vote and GTA remain visible in all three developed eras. Valley Vote faces east from Mobil's former west-side forecourt; GTA faces west across Sepulveda toward the Galleria's northern end. All Valley stands on Sepulveda south of Ventura, just past the west-side bus stop. Casa de Cadillac is farther east on Ventura, Power 106 stands back from Sepulveda in the clearing, and Universal faces traffic from west of the northern approach, clear of the relocated recreation road. Angelyne overlooks western Ventura. Placements are interpretive. The shared billboard model, artwork filenames, and positions are in `dist/billboards.mjs`. The images are in `dist/billboard-images/`, and the offline exporter reads their list directly from the shared plan.
 
 ### Ventura and Sepulveda landmarks
 

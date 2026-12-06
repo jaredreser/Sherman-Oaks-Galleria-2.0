@@ -1,6 +1,7 @@
 // Bundle the pinned, local ES modules into one offline HTML file, or an
 // embeddable fragment. Run with Node.js; no package installation is needed.
 import {readFile,writeFile} from 'node:fs/promises';
+import {billboardSites} from '../dist/billboards.mjs';
 const dist=new URL('../dist/',import.meta.url);
 const read=name=>readFile(new URL(name,dist),'utf8');
 const [html,css]=await Promise.all(['index.html','style.css'].map(read));
@@ -24,7 +25,7 @@ async function collect(name){
 }
 const script=process.argv.find(arg=>arg.startsWith('--script='));
 // Keep the uploaded billboard images in the one-file offline export, too.
-const billboardNames=['angelyne','power-106','universal','karate','cadillac','secession'];
+const billboardNames=[...new Set(billboardSites.map(site=>site.image))];
 const embeddedBillboards=Object.fromEntries(await Promise.all(billboardNames.map(async name=>[
  name,'data:image/webp;base64,'+(await readFile(new URL('billboard-images/'+name+'.webp',dist))).toString('base64')
 ])));

@@ -86,7 +86,7 @@ export const fleetHomes=[
 ];
 export function createDriveState(home=playerCarSpawn){
  return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,profile:home.profile,name:home.name,
-  airborne:false,verticalSpeed:0,landedOffroad:false,canFly:home.canFly===true||home.profile==='DeLorean',
+  airborne:false,verticalSpeed:0,landedOffroad:false,damBoostActive:false,canFly:home.canFly===true||home.profile==='DeLorean',
   flightMode:'drive',flightBlend:0,flightTakeoff:false,hoverTarget:null,flightStatus:'',roll:0,
   ...initialPowerState(home),...(home.body?{body:home.body}:{}),...(home.handling?{handling:home.handling}:{}),...(home.camera?{camera:home.camera}:{})};
 }
@@ -151,8 +151,8 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(college!==undefined)return existingSurface(college,false);
  const fashion=fashionSquareHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(fashion!==undefined)return existingSurface(fashion,false);
- // The east dam ramp crosses above the 405. Only a car already at the ramp's
- // real elevation selects it; the freeway and clear ground keep their levels.
+ // Only a car already at a dam launch's real elevation selects that support.
+ // The painted east boost strip is level with the original crest.
  const damDeck=basinDamRaisedHeight(x,z,previous,{vehicle:true,bodyHeight,ignoreLaunch:ignoreDamLaunch});
  if(damDeck!==undefined)return existingSurface(damDeck);
  const regional=regionalRoadHeight(x,z,previous,true);
@@ -353,7 +353,7 @@ function movePoweredAirborne(car,controls,dt,blocked,modern,wilderness){
   // the real berm below until it clears, while the center always uses normal
   // support and cannot reverse into the elevated spur from ground level.
   car.damDeparture=car.jumpKind==='dam'&&!basinDamLaunchAt(x,z);
-  car.y=landingFloor;car.airborne=false;car.verticalSpeed=0;car.pitch=0;car.jumpKind=null;
+  car.y=landingFloor;car.airborne=false;car.verticalSpeed=0;car.pitch=0;car.jumpKind=null;car.damBoostActive=false;
   car.powerMessage=abilityFor(car)?.kind==='jump'?'Turbo Boost landed':'';
   car.landedOffroad=false;return;
  }
@@ -378,12 +378,12 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
   footprintPoints(car.x,car.z,car.yaw,carBody(car)).every(([x,z])=>vehicleRamp.surfaceAt(x,z)===undefined)))car.rampDeparture=null;
  if(car.damDeparture&&footprintPoints(car.x,car.z,car.yaw,carBody(car)).every(([x,z])=>!basinDamLaunchAt(x,z)))car.damDeparture=false;
  if(power==='ghost'){
-  car.y=0;car.pitch=0;car.roll=0;car.airborne=false;car.verticalSpeed=0;car.jumpKind=null;
+  car.y=0;car.pitch=0;car.roll=0;car.airborne=false;car.verticalSpeed=0;car.jumpKind=null;car.damBoostActive=false;
  }
  // Era transitions supply a safe ground pose. Flight must retain its altitude
  // in the landscape, whose ground and obstacles come from the natural scene.
  if(wilderness&&(!car.canFly||car.flightMode==='drive')){
-  car.y=wildernessHeightAt(car.x,car.z)??0;car.pitch=0;car.airborne=false;car.verticalSpeed=0;car.landedOffroad=false;
+  car.y=wildernessHeightAt(car.x,car.z)??0;car.pitch=0;car.airborne=false;car.verticalSpeed=0;car.landedOffroad=false;car.damBoostActive=false;
  }
  if(car.canFly&&car.flightMode!=='drive'){
   const body=carBody(car);
@@ -432,8 +432,16 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
    if(power==='smash')worldDamage.carveSegment(car,{x,z,y:dam.surfaceY,yaw:nextYaw},body);
    car.x=x;car.z=z;car.y=dam.surfaceY;car.yaw=nextYaw;
    car.airborne=true;car.jumpKind='dam';car.damDeparture=false;
-   car.verticalSpeed=Math.abs(car.speed)*dam.grade;
-   car.pitch=dam.pitch*Math.sign(car.speed);return;
+   // The fixed upward impulse clears both freeway parapets, even for a slow
+   // ordinary car or long truck. Faster cars retain their existing speed.
+   // Reverse motion still falls from the edge without receiving a boost.
+   car.damBoostActive=!!dam.boost&&car.speed>0;
+   if(car.damBoostActive){
+    car.speed=Math.max(car.speed,dam.boost.forwardSpeed);
+    car.verticalSpeed=dam.boost.verticalSpeed;
+    car.pitch=Math.atan2(car.verticalSpeed,car.speed);car.powerMessage='Dam boost · Clear the 405!';
+   }else{car.verticalSpeed=Math.abs(car.speed)*dam.grade;car.pitch=dam.pitch*Math.sign(car.speed)}
+   return;
   }
  }
  if(!wilderness&&car.y>=northRoofLaunch.roof&&car.x<=northRoofLaunch.lip&&beyondLip(x,z)){
@@ -473,9 +481,10 @@ export function advanceCar(car,controls,dt,openTunnel,blocked=clear,wilderness=f
  const acceleration=Math.abs(gas)*Math.max(flying?14:(handling?.brake??8.4),
   (flying?6.5:(handling?.acceleration??4.6))*forwardScale,(flying?4.5:(handling?.reverseAcceleration??3))*reverseScale);
  const limit=Math.max((flying?32:(handling?.forwardSpeed??18))*forwardScale,(flying?8:(handling?.reverseSpeed??4.6))*reverseScale);
- const horizontal=Math.max(Math.abs(car.speed),Math.min(limit,Math.abs(car.speed)+acceleration*elapsed));
+ const boost=!wilderness&&!flying&&abilityFor(car)?.kind!=='ghost'?basinDamLaunchAt(car.x,car.z)?.boost:null;
+ const horizontal=Math.max(Math.abs(car.speed),Math.min(limit,Math.abs(car.speed)+acceleration*elapsed),boost?.forwardSpeed??0);
  const vertical=flying?Math.max(Math.abs(car.verticalSpeed||0),7*speedScale(controls.riseSpeedScale),6.2*speedScale(controls.descendSpeedScale)):
-  car.airborne?Math.abs(car.verticalSpeed)+9.81*elapsed:0;
+  car.airborne?Math.abs(car.verticalSpeed)+9.81*elapsed:boost?.verticalSpeed??0;
  const steering=Math.min(.65,Math.abs(car.steer)+(turn?(handling?.steerResponse??2.9)*elapsed:0));
  const rotation=flying?Math.abs(turn)*1.3:horizontal*Math.tan(steering)/body.wheelbase;
  const tiltMargin=body.mainRotor?body.height*.2:0;

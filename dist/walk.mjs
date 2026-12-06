@@ -316,7 +316,7 @@ function updateFlightControls(){
  if(driving<0)return;
  const touch=window.matchMedia?.('(pointer: coarse)').matches;
  const power=abilityFor(car),action=power&&!power.automatic&&power.kind!=='flight'?(touch?' · Use the power button':' · F '+(power.kind==='race'?'racing':power.kind==='jump'?'jump':'build ramp')):'';
- const hint=flying?(touch?'Arrows to fly · Rise / Lower · Brake · Land':'W/S fly · A/D turn · R/C height · Space brakes · F lands'):
+ const hint=car.damBoostActive?'Dam boost · Automatic jump over the 405':flying?(touch?'Arrows to fly · Rise / Lower · Brake · Land':'W/S fly · A/D turn · R/C height · Space brakes · F lands'):
   car.camera?.type==='ladder'?(touch?'Arrows to drive · Drag to look · Brake to stop':'W/S pedals · A/D steer · Drag to look · Space brakes'):
   touch?'Arrows to drive · Brake to stop'+action:available?'W/S pedals · A/D steer · Space brakes · F hover':'W/S pedals · A/D steer · Space brakes'+action;
  if($('drive-hint').textContent!==hint)$('drive-hint').textContent=hint;
@@ -402,7 +402,7 @@ function updateCarPrompt(gx,gz){
  const text=on?(flying?'Land to exit':stop?'Stop to exit':noSpace?'Move to exit':'Exit '+spec.profile+' · E'):(spec.id==='airwolf'?'Pilot ':'Drive ')+spec.profile+' · E';
  if(button.textContent!==text)button.textContent=text;
  button.disabled=stop||noSpace;
- const status=on?(flying?(car.flightMode==='landing'?'Landing':'Hover')+' · '+Math.max(0,Math.round(car.y*3.281))+' ft · ':car.camera?.type==='ladder'?'Ladder view · 80 ft · ':'')+(car.speed<-.25?'R · ':'')+Math.round(Math.abs(car.speed)*2.237)+' mph':spec.name;
+ const status=on?(car.damBoostActive?'Dam boost · ':flying?(car.flightMode==='landing'?'Landing':'Hover')+' · '+Math.max(0,Math.round(car.y*3.281))+' ft · ':car.camera?.type==='ladder'?'Ladder view · 80 ft · ':'')+(car.speed<-.25?'R · ':'')+Math.round(Math.abs(car.speed)*2.237)+' mph':spec.name;
  if($('car-status').textContent!==status)$('car-status').textContent=status;
  updateFlightControls();
 }

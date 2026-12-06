@@ -257,7 +257,7 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(liberace!==undefined)return liberace;
  const hayvenhurst=hayvenhurstSurfaceHeight(x,z,previous);
  if(hayvenhurst!==undefined)return hayvenhurst;
- if(!modern&&Math.abs(previous)<=.34&&(busStopObstacle(x,z)||billboardObstacle(x,z,!openTunnel)))return null;
+ if(Math.abs(previous)<=.34&&((!modern&&busStopObstacle(x,z))||billboardObstacle(x,z,!openTunnel,modern)))return null;
  if(modern&&!onBoulevard(x,z)){
   const rebuilt=modernSiteHeight(x,z,previous);
   if(rebuilt!==undefined)return rebuilt;

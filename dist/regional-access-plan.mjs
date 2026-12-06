@@ -10,14 +10,15 @@ const freeze=Object.freeze,M=.31,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const point=p=>freeze([...p]);
 const road=(id,name,points,halfWidth=18)=>freeze({id,name,halfWidth,points:freeze(points.map(point)),height:0});
 const airportGate=airportPoint(501,-1030),airportApproachZ=vanNuysAirport.bounds[3]+130;
+const northCrossingZ=freewayVehiclePassages.find(p=>p.id==='north-neighborhood-underpass').z;
 export const regionalAccessRoads=freeze([
  ...freewayVehiclePassages.map(p=>road(p.id,p.name,p.id==='basin-underpass'
   ?[[-1060,p.z],[160,p.z],[200,-1195],[501,-1195]]
-  :p.id==='north-neighborhood-underpass'
-  ?[[-1060,p.z],[-1060,-390],[-350,-390],[-285,p.z],[sepulvedaCenterX(p.z),p.z]]
   :[[-1060,p.z],[sepulvedaCenterX(p.z),p.z]])),
- road('castle-river-link','Castle Park west river bridge',[[35,-300],[35,-1480]]),
- road('east-valley-link','East Valley river bridge',[[501,-415],[1250,-415],[1490,-360],[1490,-1580],[501,-1580]]),
+ // One continuous east/west street joins the recreation grounds, new 405
+ // portal, Castle Park bridge and East Valley loop at the same junction.
+ road('castle-river-link','Castle Park west river bridge',[[35,northCrossingZ],[35,-1480]]),
+ road('east-valley-link','East Valley river bridge',[[501,northCrossingZ],[1250,northCrossingZ],[1490,-360],[1490,-1580],[501,-1580]]),
  // Keep the existing west river span, then approach the relocated airport
  // from its original west entrance. The runway and buildings stay intact.
  road('airport-approach','Van Nuys Airport approach',[[-1060,195],[-1060,-1270],[-1310,-1270],

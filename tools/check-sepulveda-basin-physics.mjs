@@ -6,7 +6,7 @@ import {createDriveState,fleetHomes,advanceCar,carBody,carExitPoint,toggleVehicl
 import {flightSolidHeight,baseFlightSolidHeight} from '../dist/delorean-flight.mjs';
 import {wildernessHeightAt} from '../dist/wilderness.mjs';
 import {regionalBounds,regionalRoads,pointNearRiver} from '../dist/regional-roads-plan.mjs';
-import {freewayDeck,westPoint,westShift,camarillo} from '../dist/freeway-plan.mjs';
+import {freewayDeck,freewayDeckHeight,westPoint,westShift,camarillo} from '../dist/freeway-plan.mjs';
 import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
 import {basinLawnPlots,basinDam,basinDamSurfaceAt,basinDamTransition,basinDamRaisedHeight,basinHeightAt,basinRoads,basinBridges,basinParkSolids,
  basinLakes,basinTrails,basinWaterAt,basinTrees,basinStops,futureAirportParcel} from '../dist/sepulveda-basin-plan.mjs';
@@ -20,7 +20,7 @@ const optimus=fleetHomes.find(h=>h.id==='optimus-prime'),batmobile=fleetHomes.fi
 // A collision defect therefore cannot be hidden by the smash-through branch.
 const longVehicle={...optimus,id:'basin-clearance-probe',profile:'basin-clearance-probe',name:'Long vehicle clearance probe',power:null};
 const near=(a,b,message,tolerance=.035)=>assert(Math.abs(a-b)<tolerance,`${message}: ${a} vs ${b}`);
-let walkingSamples=0,trailSamples=0,trailTraversals=0,roadDrives=0,jumps=0,slowDepartures=0,steeredLaunches=0,aircraftLandings=0;
+let walkingSamples=0,trailSamples=0,trailTraversals=0,roadDrives=0,jumps=0,slowDepartures=0,steeredLaunches=0,aircraftLandings=0,boostTierTrips=0;
 const trajectories=[];
 const rampLength=r=>r.axis==='x'?r.lipX-r.startX:r.startZ-r.lipZ;
 const rampPoint=(r,along)=>r.axis==='x'?[r.startX+along,r.centerZ]:[r.centerX,r.startZ-along];
@@ -128,22 +128,22 @@ for(const era of ['brick','photo','modern']){
  assert.equal(basinHeightAt(...center(shelter),0,{vehicle:true,bodyHeight:4}),null,'The shelter roof stops a tall truck');
  near(flightSolidHeight(...center(shelter),modern),shelter.height,'The shelter roof remains solid to aircraft');
 
- // The east spur crosses over a fully usable freeway. Both lanes retain
- // their original deck, and the clear ground below the open cantilever is
- // separate from the elevated ramp instead of inheriting its height.
+ // Removing the east ramp restores open sky over both freeway lanes and
+ // the ground east of them. Its former piers have no phantom collision.
  const E=basinDam.eastLaunch;
  for(const lane of [freewayDeck.west+23,freewayDeck.east-23])for(const direction of [-1,1]){
   const a=westPoint([lane,E.centerZ-direction*50]),b=westPoint([lane,E.centerZ+direction*50]);
   const under=straight(longVehicle,a,b,modern,freewayDeck.height);
-  near(under.y,freewayDeck.height,'The tall truck retains the lower freeway deck beneath the east ramp');
+  near(under.y,freewayDeck.height,'The tall truck retains the freeway deck after removal of the east ramp');
  }
- const below=[E.lipX-25,E.centerZ],top=basinDamSurfaceAt(...below);
- assert.equal(basinDamRaisedHeight(...below,0,{vehicle:true,bodyHeight:3.9}),undefined,'Ground cannot acquire the overhead ramp height');
- near(heightAt(...below,0,0,true,modern),0,'Pedestrians can walk below the high open ramp');
- assert.equal(basinHeightAt(...below,0,{vehicle:true,bodyHeight:top}),null,'The visible ramp underside retains vertical body clearance');
+ const below=[-70,E.centerZ];
+ assert.equal(basinDamSurfaceAt(...below),undefined,'The former ramp has no raised surface');
+ assert.equal(basinDamRaisedHeight(...below,20,{vehicle:true,bodyHeight:3.9}),undefined,'No invisible deck remains at the former ramp height');
+ near(heightAt(...below,0,0,true,modern),0,'Pedestrians can walk through the former ramp footprint');
+ assert.notEqual(basinHeightAt(...below,0,{vehicle:true,bodyHeight:20}),null,'No invisible ramp ceiling remains');
  for(const direction of [-1,1]){
   const a=[below[0],E.centerZ-direction*(E.halfWidth+40)],b=[below[0],E.centerZ+direction*(E.halfWidth+40)];
-  near(straight(longVehicle,a,b,modern).y,0,'The tall truck can use clear ground beneath the east ramp');
+  near(straight(longVehicle,a,b,modern).y,0,'The tall truck can use clear ground through the former east ramp');
  }
  const camOpen=era==='brick',camEnd=(camOpen?freewayDeck.east+16:freewayDeck.west-2)+westShift(camarillo.center);
  let camHeight=0;
@@ -171,14 +171,29 @@ for(const era of ['brick','photo','modern']){
   worldDamage.restoreCurrentEra();
   const p=r.axis==='x'?[basinDam.westToe[0]-20,basinDam.westToe[1]]:rampPoint(r,-8);
   const car=createDriveState({...home,p,y:basinDamSurfaceAt(...p)??0,yaw:rampYaw(r)});
-  let launched=false,landed=false,maximum=car.y,launchSpeed=0;
+  let launched=false,landed=false,maximum=car.y,launchSpeed=0,crossedFreeway=false,minFreewayClearance=Infinity;
   for(let frame=0;frame<2000;frame++){
    advanceCar(car,{forward:true},dt,true,clear,false,modern);finite(car);maximum=Math.max(maximum,car.y);
-   if(car.airborne){if(!launched)launchSpeed=car.speed;launched=true;assert.equal(car.jumpKind,'dam');assert(!car.canFly||car.flightMode==='drive','A jump does not activate flight')}
+   if(car.airborne){
+    if(!launched)launchSpeed=car.speed;launched=true;assert.equal(car.jumpKind,'dam');assert(!car.canFly||car.flightMode==='drive','A jump does not activate flight');
+    if(r.boost){
+     assert(car.damBoostActive,'The east jump exposes its temporary boost status');
+     const body=carBody(car),nose=body.halfLength/SCALE;
+     if(car.x+nose>=freewayDeck.west+westShift(car.z)&&car.x-nose<=freewayDeck.east+westShift(car.z)){
+      crossedFreeway=true;minFreewayClearance=Math.min(minFreewayClearance,car.y-freewayDeckHeight(car.z)-1.2);
+     }
+    }
+   }
    if(launched&&!car.airborne){landed=true;break}
   }
   assert(launched&&landed,`${era} ${home.name} must launch ${r.id} and return to a real surface, stopped at ${car.x},${car.z},${car.y}`);
   assert(maximum>r.height,'The ascending launch carries momentum above the lip');
+  if(r.boost){
+   assert(launchSpeed>=r.boost.forwardSpeed,'The east pad accelerates ordinary cars automatically');
+   assert(crossedFreeway&&minFreewayClearance>1,'The complete car body clears the 405 parapets');
+   assert(car.x-carBody(car).halfLength/SCALE>freewayDeck.east+westShift(car.z),'The entire body lands beyond the east freeway edge');
+   assert(!car.damBoostActive,'Boost feedback ends on touchdown');
+  }
   near(car.y,flightSolidHeight(car.x,car.z,modern),'A normal jump lands on a real visible surface');
   trajectories.push({era,vehicle:home.id||home.profile,launch:r.id,speed:launchSpeed,maximum,landing:[car.x,car.z,car.y]});
   const before={x:car.x,z:car.z};run(car,90,{forward:true},modern);
@@ -193,12 +208,50 @@ for(const era of ['brick','photo','modern']){
  near(heightAt(...rampProbe,rampHeight,0,true,modern),rampHeight,'Walking survives a truck crossing the sloped support');
 }
 
+// Every speed tier keeps its existing road speed, receives a boost only when
+// needed, and passes the complete body over the freeway. The slow-roll cases
+// below separately start almost at rest to exercise the minimum impulse.
+for(const era of ['brick','photo','modern'])for(const home of [coupe,longVehicle,batmobile])for(const tier of [1,2,3]){
+ worldDamage.setEra(era);worldDamage.restoreCurrentEra();vehicleRamp.setEra(era);vehicleRamp.clear({force:true});
+ const modern=era==='modern',r=basinDam.eastLaunch,p=rampPoint(r,-8),body=carBody(home);
+ const speed=(home.handling?.forwardSpeed??18)*tier;
+ const car=createDriveState({...home,p,y:basinDam.height,yaw:Math.PI/2});car.speed=speed;
+ let launched=false,landed=false,crossedFreeway=false,minClearance=Infinity;
+ for(let frame=0;frame<1000;frame++){
+  advanceCar(car,{forward:true,forwardSpeedScale:tier},dt,true,clear,false,modern);finite(car);
+  if(car.airborne){
+   if(!launched)near(car.speed,Math.max(speed,r.boost.forwardSpeed),'The boost retains faster vehicle speeds');
+   launched=true;assert(car.damBoostActive);
+   if(car.x+body.halfLength/SCALE>=freewayDeck.west+westShift(car.z)&&car.x-body.halfLength/SCALE<=freewayDeck.east+westShift(car.z)){
+    crossedFreeway=true;minClearance=Math.min(minClearance,car.y-freewayDeckHeight(car.z)-1.2);
+   }
+  }
+  if(launched&&!car.airborne){landed=true;break}
+ }
+ assert(launched&&landed&&crossedFreeway&&minClearance>1,`${era} ${home.name} tier${tier} clears the freeway and lands`);
+ assert(car.x-body.halfLength/SCALE>freewayDeck.east+westShift(car.z),'Landing is completely east of the405');
+ near(car.y,flightSolidHeight(car.x,car.z,modern),'The boosted tier lands on actual scene support');
+ assert(!car.damBoostActive,'Temporary boost status ends after every landing');boostTierTrips++;
+}
+
 worldDamage.setEra('brick');worldDamage.restoreCurrentEra();vehicleRamp.setEra('brick');
+{
+ const r=basinDam.eastLaunch,p=rampPoint(r,rampLength(r)-.01);
+ const reverse=createDriveState({...coupe,p,y:basinDam.height,yaw:-Math.PI/2});reverse.speed=-.3;
+ run(reverse,1,{});
+ assert(!reverse.damBoostActive&&Math.abs(reverse.speed)<1,'A reversing car cannot receive the eastward boost');
+ const stopped=createDriveState({...coupe,p,y:basinDam.height,yaw:Math.PI/2});run(stopped,60,{});
+ assert(!stopped.airborne&&!stopped.damBoostActive&&stopped.speed===0,'Standing on the boost strip does not launch a vehicle');
+}
 for(const r of launches)for(const home of [coupe,longVehicle]){
  const p=rampPoint(r,rampLength(r)-.01),car=createDriveState({...home,p,y:basinDamSurfaceAt(...p),yaw:rampYaw(r)});car.speed=.3;
  let launched=false;
- for(let frame=0;frame<300;frame++){advanceCar(car,{},dt,true,clear);finite(car);launched||=car.airborne}
- assert(launched&&!car.airborne&&car.y<2,`${home.name}: a slow ${r.id} roll falls onto the real earth below the high lip`);
+ for(let frame=0;frame<300;frame++){
+  advanceCar(car,{},dt,true,clear);finite(car);launched||=car.airborne;
+  if(launched&&!car.airborne)break;
+ }
+ assert(launched&&!car.airborne&&car.y<2,`${home.name}: a slow ${r.id} roll returns to real ground`);
+ if(r.boost)assert(car.x-carBody(car).halfLength/SCALE>freewayDeck.east+westShift(car.z),'Even a slow east roll receives enough boost to clear the complete freeway');
  const before={x:car.x,z:car.z};run(car,180,{forward:true});
  assert(rampProgress(r,before,car)>10,`${home.name}: rear overlap cannot trap a vehicle after a slow ${r.id} departure`);
  near(car.y,0,'Slow departure returns to ordinary ground');slowDepartures++;
@@ -256,4 +309,4 @@ for(const home of fleetHomes.filter(h=>h.canFly||h.profile==='DeLorean')){
  assert(carExitPoint(car,true,clear),'A crest landing restores a safe exit');aircraftLandings++;
 }
 worldDamage.restoreCurrentEra();vehicleRamp.clear({force:true});
-console.log(JSON.stringify({ok:true,walkingSamples,trailSamples,trailTraversals,roadDrives,jumps,slowDepartures,steeredLaunches,aircraftLandings,fleet:fleetHomes.length,trajectories}));
+console.log(JSON.stringify({ok:true,walkingSamples,trailSamples,trailTraversals,roadDrives,jumps,boostTierTrips,slowDepartures,steeredLaunches,aircraftLandings,fleet:fleetHomes.length,trajectories}));

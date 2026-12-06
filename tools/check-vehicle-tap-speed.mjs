@@ -5,7 +5,7 @@ import {advanceCar,createDriveState,carBody,toggleDeLoreanFlight,activateCarPowe
 import {createBikeTrip} from '../dist/bike-trip.mjs';
 import {flightCeiling} from '../dist/delorean-flight.mjs';
 import {hiddenVehicleHomes} from '../dist/hidden-vehicles-plan.mjs';
-import {SCALE} from '../dist/plan.mjs';
+import {SCALE,heightAt} from '../dist/plan.mjs';
 
 const clear=()=>false,dt=1/60;
 const close=(a,b,message,tolerance=1e-7)=>assert(Math.abs(a-b)<tolerance,`${message}: ${a} versus ${b}`);
@@ -32,11 +32,17 @@ const tiered=values=>{
 const batmobileHome=hiddenVehicleHomes.find(h=>h.id==='batmobile-1989');
 const ferrariHome=hiddenVehicleHomes.find(h=>h.id==='ferris-ferrari');
 
-// Use actual acceleration and movement on the clear northern terrain. Each
+// Use actual acceleration and movement on the clear strip north of the
+// relocated airport. The old z=-3020 lane now crosses its hangars. Each
 // tap tier must give the Batmobile twice the Ferrari's full Racing-mode speed
 // without a power toggle, while keeping its normal reverse and strong brakes.
+const speedTestZ=-3550;
+for(let x=-1515;x<=1450;x+=5)for(const z of [speedTestZ-7,speedTestZ,speedTestZ+7]){
+ const h=heightAt(x,z,0,0,true,false);
+ assert(Number.isFinite(h)&&Math.abs(h)<.2,'The acceleration and braking lane must be clear terrain inside the map');
+}
 for(const scale of [1,2,3]){
- const spawn=home=>createDriveState({...home,p:[-1450,-3020],y:0,yaw:Math.PI/2});
+ const spawn=home=>createDriveState({...home,p:[-1450,speedTestZ],y:0,yaw:Math.PI/2});
  const batmobile=spawn(batmobileHome),ferrari=spawn(ferrariHome);
  assert(activateCarPower(ferrari).ok);
  run(batmobile,3.25,{forward:true,forwardSpeedScale:scale});

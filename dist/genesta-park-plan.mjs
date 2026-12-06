@@ -1,9 +1,10 @@
 import {venturaCenterZ} from './road-grid.mjs';
 
 // A compressed interpretation of Encino / Genesta Park placed, as requested,
-// east of the existing 16501 Ventura building. This is not a surveyed parcel.
+// west of the existing 16501 Ventura building, near the original map edge.
+// This is not a surveyed parcel.
 // u runs east along Ventura; v runs north into the grounds. Units are metres.
-const M=.31,slope=.06,norm=Math.hypot(1,slope),anchor=[-935,venturaCenterZ(-935)-43];
+const M=.31,slope=.06,norm=Math.hypot(1,slope),anchor=[-1530,venturaCenterZ(-1530)-43];
 export function genestaParkPoint(u,v){return [anchor[0]+(u+slope*v)/(M*norm),anchor[1]+(slope*u-v)/(M*norm)]}
 export function genestaParkLocal(x,z){const dx=(x-anchor[0])*M/norm,dz=(z-anchor[1])*M/norm;return [dx+slope*dz,slope*dx-dz]}
 const rect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]],project=b=>rect(b).map(p=>genestaParkPoint(...p));

@@ -9,9 +9,11 @@ import {neighborhoodBuildings} from '../dist/neighborhood-infill-plan.mjs';
 import {districtPalms} from '../dist/district-palms-plan.mjs';
 import {heightAt} from '../dist/plan.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
+import {basinWorldBounds} from '../dist/sepulveda-basin-plan.mjs';
 
-assert(park.lot[0]>hayvenhurstCorners.buildings[0].bounds[2],'Park belongs east of 16501 Ventura');
-assert(park.lot[0]>hayvenhurstRoad.centerX+hayvenhurstRoad.halfWidth+5,'Hayvenhurst and its sidewalk stay open');
+assert(park.lot[2]<hayvenhurstCorners.buildings[0].bounds[0],'Park belongs west of 16501 Ventura');
+assert(park.lot[2]<hayvenhurstRoad.centerX-hayvenhurstRoad.halfWidth-5,'Hayvenhurst and its sidewalk stay open');
+assert(park.lot[0]>basinWorldBounds[0]&&park.lot[0]-basinWorldBounds[0]<45,'The full park belongs near the unchanged western map edge');
 assert(park.lotOutline.every(([x,z])=>z<=venturaCenterZ(x)-42.9),'Park is north of Ventura and behind its curb');
 for(const b of neighborhoodBuildings){
  const [w,n,e,s]=b.bounds;assert(e<park.lot[0]||w>park.lot[2]||s<park.lot[1]||n>park.lot[3],b.name+' overlaps the park');
@@ -53,8 +55,10 @@ for(const route of [park.walkRoute,park.picnicRoute])for(let i=1;i<route.length;
  }
 }
 for(let u=-21;u<=7;u+=.5)for(let v=12;v<=27;v+=.5){
- const p=point(u,v);assert(!genestaParkGroundBlocked(...p),'Court floor is obstructed');
- const hit=cast(p,1.65,down,1.7)[0];assert(hit&&hit.point.y>.025&&hit.point.y<.055,'Court paint/floor height differs from support');courtSamples++;
+ // Inset exact boundary probes by one millimetre to avoid Float32 corner
+ // roundoff after translating the unchanged court toward the western edge.
+ const p=point(Math.max(-20.999,Math.min(6.999,u)),Math.max(12.001,Math.min(26.999,v)));assert(!genestaParkGroundBlocked(...p),'Court floor is obstructed');
+ const hit=cast(p,1.65,down,1.7)[0];assert(hit&&hit.point.y>.025&&hit.point.y<.055,'Court paint/floor height differs from support at '+[u,v]+': '+hit?.point.y);courtSamples++;
 }
 for(const t of park.tables){
  const p=point(t.u,t.v+.10);assert(genestaParkGroundBlocked(...p)&&genestaParkVehicleBlocked(...p),'Picnic table lacks collision');

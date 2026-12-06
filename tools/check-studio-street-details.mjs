@@ -190,7 +190,7 @@ for(const era of ['brick','photo','modern']){
 // Check the printed faces in the completed mall scene, including the gated
 // campaign sign and the curbside approach to each bus bench.
 assert.equal(busStops.length,8);
-assert.equal(billboardSites.length,6);
+assert.equal(billboardSites.length,7);
 for(const era of ['brick','photo','modern']){
  select(era);
  const height=p=>heightAt(...p,0,0,era==='brick',era==='modern');
@@ -211,7 +211,8 @@ for(const era of ['brick','photo','modern']){
  }
  assert.equal(meshes().some(n=>n.material?.name==='RTD period-style bus stop sign'),era!=='modern');
  for(const board of billboardSites){
-  const visible=era!=='modern'&&(!board.onlyRenovated||era==='photo');
+  const visible=['secession','gta-sherman-oaks'].includes(board.id)||
+   era!=='modern'&&(!board.onlyRenovated||era==='photo');
   const face=meshes().find(n=>n.name===board.name+' artwork');
   assert.equal(Boolean(face),visible,era+' '+board.name);
   if(visible){
@@ -237,7 +238,7 @@ for(const era of ['brick','photo','modern']){
   }
  }
 }
-console.log('Roadside checks passed for eight RTD stops, six artwork faces, and era-specific visibility and collision.');
+console.log('Roadside checks passed for eight RTD stops, seven artwork faces, and era-specific visibility and collision. GTA and Valley Vote remain visible in every developed era.');
 const all=new Set();let exteriorLights=0;
 developedWorld.traverse(n=>{for(const m of mats(n))all.add(m)});
 developedWorld.getObjectByName('Shared neighborhood and parking').traverse(n=>{if(n.isLight)exteriorLights++});

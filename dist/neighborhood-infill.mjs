@@ -44,7 +44,7 @@ export function buildNeighborhoodInfill({material,box,panel,beam,shape,quad,add,
   const edge=(a,c,y,hh,dd,m)=>panel(point(...a),point(...c),y,hh,dd,m);
   const face=walls[b.palette],accent=accents[b.palette],body=style==='brick-shop'?brick:face;
   shape(b.lotOutline,[],.002,paving);
-  for(let u=left-0.5;u<right+.5;u+=2.4)edge([u,front-3.5],[u,front],.009,.008,.018,joint);
+  for(let u=left-0.5;u<right+.5;u+=2.4)edge([u,front-(b.frontageDepth??3.6)+.1],[u,front],.009,.008,.018,joint);
   if(b.brand){
    const trim=retailAccents[b.brand],doorWidth=b.brand==='marshalls'?3.2:b.brand==='cvs'?2.8:2.2;
    // Closed retail shells: glass, automatic-door seams and service doors are

@@ -123,9 +123,8 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
  deck(basinRecreation.boatDock.bounds,basinRecreation.boatDock.height);
  deck(basinRecreation.birdLookout.bounds,basinRecreation.birdLookout.height,true);
 
- // A graded western ascent reaches the shared crest. Both launch ramps
- // use the same profile as movement; the eastern extension is a real open
- // bridge above405, with no wedge of concrete closing the roadway below.
+ // A graded western ascent reaches the shared crest and retained north
+ // ramp. The east jump has only flat boost arrows on that existing crest.
  const d=basinDam,baseHeight=(x,z)=>basinDamSurfaceAt(x,z,{ignoreLaunch:true})??0;
  const range=(a,b,step)=>Array.from({length:Math.ceil((b-a)/step)+1},(_,i)=>Math.min(b,a+i*step));
  const unique=xs=>[...new Set(xs)].sort((a,b)=>a-b);
@@ -153,6 +152,15 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
   const height=t=>L.startHeight+(L.height-L.startHeight)*t;
   const corners=L.axis==='x'?[[0,-1],[0,1],[1,1],[1,-1]]:[[1,-1],[0,-1],[0,1],[1,1]];
   quad(corners.map(([t,side])=>at(p(t,side),height(t)+.035)),asphalt);
+  if(L.boost){
+   // Four compact chevrons signal the automatic eastward impulse. They are
+   // surface paint, so the dam silhouette and open freeway sky stay clear.
+   for(const t of [.16,.36,.56,.76]){
+    const [x,z]=p(t,0),chevron=[[-8,-8],[-2,-8],[6,0],[-2,8],[-8,8],[0,0]].map(([dx,dz])=>[x+dx,z+dz]);
+    shape(chevron,[],L.height+.055,yellow);
+   }
+   continue;
+  }
   const bottom=(t,side)=>L.openUnderside?height(t)-L.thickness:baseHeight(...p(t,side));
   if(L.openUnderside)quad([...corners].reverse().map(([t,side])=>at(p(t,side),bottom(t,side))),concrete);
   for(const side of [-1,1]){

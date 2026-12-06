@@ -74,7 +74,10 @@ export const basinTrails=freeze([
  freeze({id:'wildlife-boardwalk',name:'Birdwatching boardwalk',width:7,points:freeze([[-792,-2098],[-745,-2105],[-720,-2130]].map(wet)),height:.12})
 ]);
 const northLaunch=freeze({id:'north',axis:'z',direction:-1,centerX:-650,halfWidth:26,startZ:-210,lipZ:-350,startHeight:14,height:17});
-const eastLaunch=freeze({id:'east',axis:'x',direction:1,centerZ:-210,halfWidth:26,startX:-335,lipX:-45,startHeight:14,height:20,openUnderside:true,thickness:.40});
+// The east stunt uses paint on the existing level crest. No extra ramp,
+// cantilever, piers or raised collision surface extends toward the freeway.
+const eastLaunch=freeze({id:'east',axis:'x',direction:1,centerZ:-210,halfWidth:13.5,startX:-425,lipX:-335,startHeight:14,height:14,
+ boost:freeze({forwardSpeed:44,verticalSpeed:7})});
 export const basinDam=freeze({
  name:'Sepulveda Dam',bounds:rect([-1020,-360,-215,-60]),crest:rect([-730,-224,-335,-196]),height:14,
  westToe:point([-1020,-210,0]),westCrest:point([-730,-210,14]),
@@ -85,9 +88,7 @@ export const basinDam=freeze({
 });
 export const basinStructures=freeze([
  freeze({id:'dam-control-house',...basinDam.controlHouse}),
- ...Array.from({length:6},(_,i)=>freeze({id:'outlet-pier-'+i,bounds:rect([-472+i*27,-120,-466+i*27,-48]),base:0,height:8.8})),
- ...[-235,-60].flatMap((x,i)=>[-239,-181].map((z,j)=>freeze({id:'east-launch-pier-'+i+'-'+j,bounds:rect([x-2.1,z-2.1,x+2.1,z+2.1]),base:0,height:14+6*(x+335)/290-.4}))),
- ...[-235,-60].map((x,i)=>freeze({id:'east-launch-beam-'+i,bounds:rect([x-2.1,-240,x+2.1,-180]),base:14+6*(x+335)/290-.7,height:14+6*(x+335)/290-.4}))
+ ...Array.from({length:6},(_,i)=>freeze({id:'outlet-pier-'+i,bounds:rect([-472+i*27,-120,-466+i*27,-48]),base:0,height:8.8}))
 ]);
 export const basinRecreation=freeze({
  ballfield:freeze({center:point([-1455,-445]),radius:64}),picnicArea:rect([-1445,-578,-1185,-536]),
@@ -118,7 +119,7 @@ for(const x of [basinRecreation.birdLookout.bounds[0]+.6,basinRecreation.birdLoo
 export const basinParkSolids=freeze(parkSolids);
 const physicalSolids=freeze([...basinStructures,...basinParkSolids]);
 export const basinPlaces=freeze([
- freeze({id:'sepulveda-dam',name:'Sepulveda Dam',label:'Sepulveda Dam',kind:'basin',point:point([-1085,-120]),spawn:point([-1085,-120]),look:point([-650,-215]),area:'Sepulveda Basin',description:'Climb the western approach to the crest, then choose the open north or east launch ramp.'}),
+ freeze({id:'sepulveda-dam',name:'Sepulveda Dam',label:'Sepulveda Dam',kind:'basin',point:point([-1085,-120]),spawn:point([-1085,-120]),look:point([-650,-215]),area:'Sepulveda Basin',description:'Climb the western approach, then take the north jump or follow the east-facing boost arrows to leap over the 405.'}),
  freeze({id:'lake-balboa',name:'Lake Balboa',label:'Lake Balboa',kind:'basin',point:point([-1290,-575]),spawn:point([-1290,-575]),look:point([-1325,-780]),area:'Sepulveda Basin',description:'Waterfront promenade, picnic lawns and recreation grounds west of Hayvenhurst.'}),
  freeze({id:'wildlife-lake',name:'Wildlife Lake & Reserve',label:'Wildlife Lake & Reserve',kind:'basin',point:point([-928.5,-726]),spawn:point([-928.5,-726]),look:point([-860,-780]),height:.12,area:'Sepulveda Basin',description:'A quieter lake with a nesting island, reeds, birds and nature trails.'})
 ]);
@@ -141,15 +142,13 @@ export function basinDamSurfaceAt(x,z,{ignoreLaunch=false}={}){
  // Open the northeast shoulder for the retained north-neighborhood road.
  const edge=z< -260?-400+(z+360)*1.1:-290+(z+260)*5.05;
  const corner=z< -240?clamp((edge-x)/26,0,1):1;
- // The existing Camarillo footway and Ecto apron remain open south of the
- // elevated ramp, with the southeast earth shoulder tapered away from them.
+ // The existing Camarillo footway and Ecto apron remain open, with the
+ // southeast earth shoulder tapered away from them.
  const southEdge=z< -184?-189-(z+196)*131/12:-320-(z+184)*80/124;
  const southeast=z>cs?clamp((southEdge-x)/26,0,1):1;
  return d.height*longitudinal*cross*corner*southeast;
 }
 export function basinDamCeiling(x,z){
- const beam=basinStructures.find(s=>s.id.startsWith('east-launch-beam')&&basinInsideRect(x,z,s.bounds));
- if(beam)return beam.base;
  const L=basinDamLaunchAt(x,z);return L?.openUnderside?basinDamSurfaceAt(x,z)-L.thickness:Infinity;
 }
 export function basinDamRaisedHeight(x,z,previous,options={}){
@@ -170,7 +169,7 @@ export function basinDamTransition(from,to){
  if(b.along<=a.length||b.along<=a.along||Math.abs(b.side)>L.halfWidth)return null;
  const h=basinDamSurfaceAt(from.x,from.z);if(!Number.isFinite(from.y)||Math.abs(from.y-h)>.55)return null;
  const grade=(L.height-L.startHeight)/(a.length*M)*(b.along-a.along)/Math.max(1e-8,Math.hypot(to.x-from.x,to.z-from.z));
- return {launch:true,surfaceY:L.height,grade,pitch:Math.atan(grade),launchId:L.id};
+ return {launch:true,surfaceY:L.height,grade,pitch:Math.atan(grade),launchId:L.id,boost:L.boost};
 }
 export function basinDamFootprintHeight(centerX,centerZ,x,z){
  const L=basinDamLaunchAt(centerX,centerZ);if(!L)return undefined;
@@ -185,7 +184,7 @@ export function basinReservedAt(x,z,margin=0){
 }
 // Keep the shared north-neighborhood detour and airport route clear without
 // importing their plan back into the basin's dependency graph.
-const throughRoad=[[-1060,-300],[-1060,-390],[-350,-390],[-285,-300],[501,-300]];
+const throughRoad=[[-1060,-415],[501,-415]];
 const trees=[];
 for(let row=0,z=-1020;z< -40;row++,z+=76)for(let col=0,x=-1540;x< -250;col++,x+=78){
  const px=x+Math.sin(row*3.7+col*2.4)*17,pz=z+Math.cos(row*4.1-col*1.8)*16;
