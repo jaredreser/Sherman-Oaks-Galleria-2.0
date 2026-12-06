@@ -129,6 +129,10 @@ export const regionalPlaces=[
 // The 1990s ride starts on the mall side of the sealed Camarillo passage.
 const bikeStartPoint=westPoint([serviceStreet.east-5,camarillo.center+14]);
 export const bikeTripStart=Object.freeze({x:bikeStartPoint[0],z:bikeStartPoint[1],h:0,yaw:Math.PI});
+// An optional camera bookmark on the existing roadway, shared by all built
+// eras. The normal walking eye adds 1.64 m to its ground-level height.
+export const retrowaveHorizon={id:'retrowave-horizon',name:'Northern horizon',level:0,height:0,
+ p:[501,665],target:[501,-14.03],pitch:Math.atan(8.36/210.7),fov:66,outdoor:true,shared:true};
 export const streetPlaces = [
  animationStudioStop,
  ...movieVehicleStops,courtyardHotelStop,

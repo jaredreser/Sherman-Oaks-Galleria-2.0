@@ -4,12 +4,14 @@ import {trailArrival} from './ventura-trail.mjs';
 import {gelsonsMarket} from './gelsons-market-plan.mjs';
 import {animationStudio} from './animation-studio-plan.mjs';
 import {ATMOSPHERE_PALETTES,atmosphereVertexShader,atmosphereFragmentShader,createAtmosphereUniforms} from './atmosphere-sky.mjs';
+import {RETROWAVE_PALETTE,retrowaveVertexShader,retrowaveFragmentShader,createRetrowaveUniforms} from './retrowave-sky.mjs';
 
 // The sky and the light entering the atrium share a palette. The third light
 // represents indirect light from shop windows and ceiling fixtures after dark.
 export function createMallLighting(scene,renderer){
  const palettes={
   ...ATMOSPHERE_PALETTES,
+  retrowave:RETROWAVE_PALETTE,
   xmas:{horizon:0xc8d0db,zenith:0x718197,cloud:0xf2f4f4,shade:0xb7c1cd,cover:.54,sky:0xe7efff,ground:0xc4cdd8,sun:0xffeedb,fill:0xffce93,ambient:1.35,key:1.30,indoor:1.04,outdoor:.45,exposure:1.05,fog:0xc5ced9,haze:0xd5dbe1,direction:[-31,24,9]}
  };
  // Christmas keeps its established palette and sky material. The other four
@@ -52,6 +54,10 @@ export function createMallLighting(scene,renderer){
  const atmosphere=new T.ShaderMaterial({name:'Galleria atmosphere',side:T.BackSide,
   depthWrite:false,depthTest:true,toneMapped:false,uniforms:atmosphereUniforms,
   vertexShader:atmosphereVertexShader,fragmentShader:atmosphereFragmentShader});
+ const retrowaveUniforms=createRetrowaveUniforms();
+ const retrowaveSky=new T.ShaderMaterial({name:'Galleria retrowave sky',side:T.BackSide,
+  depthWrite:false,depthTest:true,toneMapped:false,uniforms:retrowaveUniforms,
+  vertexShader:retrowaveVertexShader,fragmentShader:retrowaveFragmentShader});
  const dome=new T.Mesh(new T.SphereGeometry(1750,48,24),sky);
  dome.name='Galleria sky';dome.frustumCulled=false;scene.add(dome);
  let last='';
@@ -61,15 +67,16 @@ export function createMallLighting(scene,renderer){
   if(key===last)return;
   last=key;
   const p=palettes[mode]||palettes.day;
+  const retrowave=mode==='retrowave';
   const tileDay=mode==='day'&&photo&&!outside;
-  hemi.color.set(p.sky);hemi.groundColor.set(natural?(mode==='night'?0x364131:mode==='sunset'?0x87765c:0x748761):tileDay?0xbfc5ca:p.ground);
+  hemi.color.set(p.sky);hemi.groundColor.set(retrowave?p.ground:natural?(mode==='night'?0x364131:mode==='sunset'?0x87765c:0x748761):tileDay?0xbfc5ca:p.ground);
   hemi.intensity=lower?1.35:p.ambient;
-  fill.color.set(natural?p.sky:lower&&mode!=='sunset'?0xffddae:tileDay?0xeef2fa:p.fill);
+  fill.color.set(retrowave?p.fill:natural?p.sky:lower&&mode!=='sunset'?0xffddae:tileDay?0xeef2fa:p.fill);
   fill.intensity=natural?0:lower?1.05:outside?p.outdoor:p.indoor;
   sun.color.set(tileDay?0xfff8ec:p.sun);sun.intensity=lower?.38:p.key;
   renderer.toneMappingExposure=p.exposure;
   scene.background=new T.Color(p.horizon);
-  scene.fog=outside?new T.Fog(p.fog,mode==='cloudy'?70:140,mode==='night'?730:1500):new T.FogExp2(p.haze,lower?.010:.0053);
+  scene.fog=outside?new T.Fog(p.fog,retrowave?220:mode==='cloudy'?70:140,retrowave?1900:mode==='night'?730:1500):new T.FogExp2(p.haze,lower?.010:.0053);
   const span=outside?138:38;
   const focus=natural?world(trailArrival.p):outside?world([365,405]):indoorFocus[area]??[0,-2];
   const dir=new T.Vector3(...p.direction);
@@ -84,12 +91,15 @@ export function createMallLighting(scene,renderer){
   uniforms.night.value=mode==='night'?1:0;uniforms.dusk.value=mode==='sunset'?1:0;
   uniforms.daySun.value=natural&&mode==='day'?1:0;
   const christmas=mode==='xmas';
-  dome.material=christmas?sky:atmosphere;
+  dome.material=christmas?sky:retrowave?retrowaveSky:atmosphere;
   // The new vertex shader puts the sky at the far plane and ignores camera
   // translation, so sun and moon keep their bearings while walking or flying.
   // Christmas retains its previous sphere projection and render order.
   dome.renderOrder=christmas?0:-100;
-  if(!christmas){
+  if(retrowave){
+   setColor(retrowaveUniforms.horizon,p.horizon);setColor(retrowaveUniforms.midSky,p.midSky);
+   setColor(retrowaveUniforms.zenith,p.zenith);
+  }else if(!christmas){
    setColor(atmosphereUniforms.horizon,p.horizon);setColor(atmosphereUniforms.zenith,p.zenith);
    setColor(atmosphereUniforms.midSky,p.midSky);
    setColor(atmosphereUniforms.litCloud,p.cloud);setColor(atmosphereUniforms.darkCloud,p.shade);

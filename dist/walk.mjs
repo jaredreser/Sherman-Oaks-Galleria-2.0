@@ -11,6 +11,7 @@ import {sepulvedaParking,sepulvedaParkingCut,onSepulvedaParking} from './sepulve
 import {christmasCourt,holidayObstacle} from './holiday-court.mjs';
 import {modernChristmasCourt,modernNorthernCourt,modernHolidayObstacle} from './modern-holiday-court-plan.mjs';
 import {createMallLighting} from './mall-lighting.mjs';
+import {createRetrowaveEnvironment} from './retrowave-environment.mjs';
 import {createTimeTravelState,requestEraChange,unlockTimeTravel,refreshTimeTravelAllowance} from './time-travel.mjs';
 import {createWilderness,wildernessHeightAt,wildernessObstacle,wildernessArrival,wildernessCarHome} from './wilderness.mjs';
 import {deloreanHome,deloreanStop} from './delorean.mjs';
@@ -31,7 +32,7 @@ import {casaDeCadillac} from './casa-de-cadillac-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
 import {encinoCarWash} from './encino-car-wash-plan.mjs';
 import {mobilStation} from './mobil-station-plan.mjs';
-import {electronicsStop,regionalPlaces} from './district-plan.mjs';
+import {electronicsStop,regionalPlaces,retrowaveHorizon} from './district-plan.mjs';
 import {wireTradeCounter} from './trade-counter.mjs';
 import {stockFor} from './store-stock.mjs';
 import {shopFontFamilies} from './shop-signs.mjs';
@@ -420,7 +421,7 @@ function otherObstacle(gx,gz,h,margin=0){
 $('car-action').onclick=toggleCar;
 $('flight-toggle').onclick=toggleFlightMode;
 $('vehicle-power-action').onclick=activateCurrentVehiclePower;
-let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,applyLighting,model,lastArcadeFrame=-1,ready=false,first=true;
+let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,applyLighting,retrowaveEnvironment,model,lastArcadeFrame=-1,ready=false,first=true;
 window.addEventListener('galleria:billboard-texture',()=>{dirty=true});
 let rampModel=null,damageRevision=-1,pendingDamageShadow=false,nextDamageShadow=0;
 let walkFov=69,lensShift=0,leavingPhoto=false,nearVisit=null;
@@ -440,7 +441,7 @@ const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,fil
 const boulevardParcels=[encinoIhop,encinoMcdonalds,stCyril,ventura76,mcgeesStorage,blockbusterVideo,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
- modernPlaces.find(p=>p.id==='modern-corner')];
+ modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -548,18 +549,20 @@ function updateTowerControls(gx,gz){
 }
 function syncViewChoice(){
  const choice=$('street-switch'),[gx,gz]=grid([x,z]);
- const atrium=choice.querySelector('[value="atrium"]'),outside=choice.querySelector('[value="outside"]'),roof=choice.querySelector('[value="roof"]');
+ const atrium=choice.querySelector('[value="atrium"]'),outside=choice.querySelector('[value="outside"]'),roof=choice.querySelector('[value="roof"]'),horizon=choice.querySelector('[value="retrowave-horizon"]');
  atrium.textContent=inWilderness()?'Landscape':in2000s()?'Galleria plaza':'Atrium';
  outside.textContent=inWilderness()?'Return to trail':'Outside';
  roof.hidden=inWilderness();roof.disabled=inWilderness();
- choice.value=inWilderness()?'atrium':onTowerRoof(gx,gz)||towerRide?.to===executiveTower.roofHeight?'roof':isOutside(gx,gz)&&(!in2000s()||!inRect(gx,gz,modernSiteBounds))?'outside':'atrium';
+ horizon.hidden=inWilderness();horizon.disabled=inWilderness();
+ const atHorizon=viewId===retrowaveHorizon.id&&Math.hypot(gx-retrowaveHorizon.p[0],gz-retrowaveHorizon.p[1])<12&&Math.abs(y-retrowaveHorizon.height)<.35;
+ choice.value=inWilderness()?'atrium':atHorizon?'retrowave-horizon':onTowerRoof(gx,gz)||towerRide?.to===executiveTower.roofHeight?'roof':isOutside(gx,gz)&&(!in2000s()||!inRect(gx,gz,modernSiteBounds))?'outside':'atrium';
 }
 function chooseView(value){
  if(inWilderness()){
   if(value==='outside')returnToTrail();
   syncViewChoice();return false;
  }
- const destination=value==='roof'?towerRoofStop:value==='outside'?places.find(p=>p.id==='ventura-view'):in2000s()?modernPlaces[0]:places.find(p=>p.id==='elevator-court');
+ const destination=value==='retrowave-horizon'?retrowaveHorizon:value==='roof'?towerRoofStop:value==='outside'?places.find(p=>p.id==='ventura-view'):in2000s()?modernPlaces[0]:places.find(p=>p.id==='elevator-court');
  return go(destination);
 }
 function enterWilderness(previousEra){
@@ -694,8 +697,8 @@ function changeFinish(finish,bookmark=false){
   }
   if(driving>=0){const car=cars[driving];[x,z]=world([car.x,car.z]);eyeY=y=car.y;yaw=car.yaw}
   else settleEraPose();
-  const sharedTower=onTowerRoof(...grid([x,z]))||inTowerLobby(...grid([x,z]))||viewId===towerEntranceStop.id;
-  if(!sharedTower){
+  const sharedView=onTowerRoof(...grid([x,z]))||inTowerLobby(...grid([x,z]))||viewId===towerEntranceStop.id||viewId===retrowaveHorizon.id;
+  if(!sharedView){
    walkFov=69;lensShift=0;leavingPhoto=false;projectView();
    if(in2000s())viewId=modernPlaces.reduce((best,p)=>Math.hypot(...p.p.map((v,i)=>v-grid([x,z])[i]))<Math.hypot(...best.p.map((v,i)=>v-grid([x,z])[i]))?p:best,modernPlaces[0]).id;
    else if(viewId?.startsWith('modern-'))viewId='intersection';
@@ -704,7 +707,9 @@ function changeFinish(finish,bookmark=false){
  syncTimeControls();
  motors?.setEra(timeTravel.era);
  if(bikeWorld)bikeWorld.visible=bikeAvailable();
+ retrowaveEnvironment?.setEnabled(false);
  if(model){model.setFinish(photo||in2000s());model.setModern(in2000s());model.setChristmas(timeChoice.value==='xmas'&&!inWilderness());model.setSnow(timeChoice.value==='xmas'&&!inWilderness());worldDamage.bindScene(modernWorld);rampModel?.sync();renderer.shadowMap.needsUpdate=true}
+ retrowaveEnvironment?.setEnabled(timeChoice.value==='retrowave');
  if(panel.open){panel.close();releaseMovement()}
  visits.setFinish(inWilderness()?'brick':finish);dirty=true;if(redrawStill){updateLabels();redrawStill()}if(bookmark)updateBookmark();
  return true;
@@ -729,16 +734,20 @@ let redrawStill=null,viewId=null;
 function changeTime(time,bookmark=false){
  if(inWilderness()&&time==='xmas')time='day';
  const festive=time==='xmas'&&!inWilderness(),court=in2000s()?modernChristmasCourt:christmasCourt;
- timeChoice.value=['day','cloudy','sunset','night','xmas'].includes(time)?time:'day';
+ timeChoice.value=['day','cloudy','sunset','night','xmas','retrowave'].includes(time)?time:'day';
  // The dropdown already holds its new value. Compare with the applied light;
  // initial loading and automatic wilderness/return lighting do not replenish.
  if(bookmark&&timeChoice.value!==root.dataset.light&&!timeTravel.unlocked){
   timeTravel=refreshTimeTravelAllowance(timeTravel);
   clearTimeout(noticeTimer);$('time-travel-notice').hidden=true;
  }
+ // Return the original materials before snow or era finishes recolor them.
+ // Enabling again also collects any newly built modern or seasonal geometry.
+ retrowaveEnvironment?.setEnabled(false);
  model?.setChristmas(festive);
  model?.setSnow(timeChoice.value==='xmas'&&!inWilderness());
  if(model)worldDamage.bindScene(modernWorld);
+ retrowaveEnvironment?.setEnabled(timeChoice.value==='retrowave');
  // A visitor may be standing on the display floor when they first open it.
  if(festive&&viewId&&(in2000s()?modernHolidayObstacle(...grid([x,z]),y,.18):holidayObstacle(...grid([x,z]),y))){
   go(court,false);
@@ -819,6 +828,7 @@ function isOutside(gx,gz){
 }
 const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,...boulevardParcels];
 function streetLocation(gx,gz){
+ if(viewId===retrowaveHorizon.id&&Math.hypot(gx-retrowaveHorizon.p[0],gz-retrowaveHorizon.p[1])<12&&Math.abs(y-retrowaveHorizon.height)<.35)return retrowaveHorizon.name;
  if(!in2000s()&&Math.hypot(gx-publicPhones.target[0],gz-publicPhones.target[1])<13)return publicPhones.name;
  for(const {visitorStop} of streetLandmarks){
   if(Math.hypot(gx-visitorStop.p[0],gz-visitorStop.p[1])<12)return visitorStop.name;
@@ -1493,6 +1503,7 @@ function initialise(){
  rampModel=createRampModel(scene);rampModel.root.userData.noWorldDamage=true;
  executiveLift=createExecutiveLift(modernWorld);executiveLift.setHeight(towerLiftY);
  wilderness=createWilderness(scene);
+ retrowaveEnvironment=createRetrowaveEnvironment(scene);
  const projection=$('projected-title');
  const lightScreen=()=>{model.showProjection(projection);dirty=true};
  if(projection.complete&&projection.naturalWidth)lightScreen();
@@ -1667,6 +1678,7 @@ changeTime(settings.get('time')||root.dataset.initialTime);
 const initialFinish=settings.get('finish')||root.dataset.initialFinish;
 changeFinish(['1980s','1981'].includes(initialFinish)?'brick':['2000s','modern'].includes(initialFinish)?'modern':'photo');
 function linkedPlace(id){
+ if(id===retrowaveHorizon.id)return retrowaveHorizon;
  if(id===modernChristmasCourt.id&&timeChoice.value==='xmas')return modernChristmasCourt;
  if(id===christmasCourt.id&&timeChoice.value==='xmas')return christmasCourt;
  if(id===roofServiceLanding.id)return roofServiceLanding;
@@ -1716,12 +1728,17 @@ function openStillViews(){
    notice.textContent='Castle Park’s castle and miniature-golf gardens need WebGL. The Region map shows its location. Inside the castle, Arcade lineup lets you browse both decades and play Felix pinball or Thunder Blade.';return;
   }
   if(viewId===towerRoofStop.id||viewId===towerLobbyStop.id||viewId===towerEntranceStop.id){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The tower elevator and bird’s-eye view need WebGL. Use the view selector to return to the Galleria or outside.';return}
-  const skyFile=timeChoice.value==='xmas'?null:$('sky-'+viewId+'-files');
-  const skyEras=skyFile?.dataset.skyEras?.split(' ')||[],skyRow=skyEras.indexOf(finishChoice.value);
+  const retrowave=timeChoice.value==='retrowave';
+  const skyFile=timeChoice.value==='xmas'?null:$((retrowave?'retro-':'sky-')+viewId+'-files');
+  const skyEras=(retrowave?skyFile?.dataset.retroEras:skyFile?.dataset.skyEras)?.split(' ')||[],skyRow=skyEras.indexOf(finishChoice.value);
   const currentSky=skyRow>=0?skyFile:null;
   if(skyFile&&!currentSky){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
    notice.textContent=viewId==='modern-corner'?'The fountain plaza belongs to the 2000s. Choose that era to view it.':'This still view belongs to the earlier Galleria. Open Directory for destinations in this era.';return;
+  }
+  if(retrowave&&!currentSky){
+   still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
+   notice.textContent='Retrowave needs WebGL here. Choose Northern horizon, Ventura & Sepulveda, or Across Ventura Boulevard for current still views.';return;
   }
   const junctionView=$(viewId+'-files')?.dataset.junction;
   const modernStill=currentSky||$(viewId+'-files')?.dataset.eraModern||$('xmas-'+viewId+'-files')?.dataset.eraModern;
@@ -1782,8 +1799,8 @@ function openStillViews(){
   const w=still.clientWidth,h=still.clientHeight;if(!w||!h)return;
   still.width=w;still.height=h;
   if(currentSky&&separate?.naturalWidth){
-   const sw=separate.naturalWidth/4,sh=separate.naturalHeight/skyEras.length;
-   const moment=Math.max(0,weatherModes.indexOf(timeChoice.value)),scale=Math.min(w/sw,h/sh);
+   const sw=separate.naturalWidth/(retrowave?1:4),sh=separate.naturalHeight/skyEras.length;
+   const moment=retrowave?0:Math.max(0,weatherModes.indexOf(timeChoice.value)),scale=Math.min(w/sw,h/sh);
    const dw=sw*scale,dh=sh*scale,ctx=still.getContext('2d');
    ctx.fillStyle='#182337';ctx.fillRect(0,0,w,h);
    ctx.drawImage(separate,moment*sw,skyRow*sh,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;

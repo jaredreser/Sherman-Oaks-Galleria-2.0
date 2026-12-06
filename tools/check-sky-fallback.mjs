@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {places,retailRooms,suiteName,world,grid} from '../dist/plan.mjs';
 import {modernPlaces} from '../dist/modern-galleria-plan.mjs';
-import {regionalPlaces} from '../dist/district-plan.mjs';
+import {regionalPlaces,retrowaveHorizon} from '../dist/district-plan.mjs';
 import {roofAccess,roofSkylight,roofServiceLanding} from '../dist/roof-walk.mjs';
 import {movieById} from '../dist/movie-locations.mjs';
 import {towerRoofStop,towerLobbyStop,towerEntranceStop} from '../dist/executive-tower-plan.mjs';
@@ -50,7 +50,7 @@ function flushImages(){
   assert(++count<30,'Fallback image loading did not settle');
   const image=pending.shift(),asset=[...nodes.values()].find(node=>node.dataset.model===image.src)?.dataset;
   image.naturalWidth=asset?.skyEras?3840:asset?.eras==='all-developed'?2880:960;
-  image.naturalHeight=asset?.skyEras?asset.skyEras.split(' ').length*576:asset?.paired==='true'?1152:576;
+  image.naturalHeight=asset?.retroEras?asset.retroEras.split(' ').length*576:asset?.skyEras?asset.skyEras.split(' ').length*576:asset?.paired==='true'?1152:576;
   image.onload?.();
  }
 }
@@ -67,7 +67,7 @@ vm.createContext(e);vm.runInContext(controller+'\nglobalThis.openFallback=openSt
 e.openFallback();flushImages();
 function show(era,mode,id,outside=true){
  e.finishChoice.value=era;e.timeChoice.value=mode;e.viewId=id;e.outside=outside;
- const stop=places.find(place=>place.id===id)||modernPlaces.find(place=>place.id===id);
+ const stop=id===retrowaveHorizon.id?retrowaveHorizon:places.find(place=>place.id===id)||modernPlaces.find(place=>place.id===id);
  [e.x,e.z]=world(stop?.p||[568,631]);e.y=stop?.height||0;
  draws.length=0;e.redrawStill();flushImages();
  return draws.at(-1);
@@ -75,7 +75,7 @@ function show(era,mode,id,outside=true){
 const modes=['day','night','cloudy','sunset'];
 const anchors={intersection:['brick','photo','modern'],'ventura-view':['brick','photo','modern'],
  'elevator-court':['brick','photo'],'modern-corner':['modern']};
-let currentChecks=0,staleChecks=0;
+let currentChecks=0,retroChecks=0,staleChecks=0;
 for(const [view,eras] of Object.entries(anchors)){
  assert.equal($('sky-'+view+'-files')?.dataset.skyEras,eras.join(' '),'The current-sky row order must be explicit in HTML');
  for(const [row,era] of eras.entries())for(const [column,mode] of modes.entries()){
@@ -87,6 +87,30 @@ for(const [view,eras] of Object.entries(anchors)){
   assert(draw.values[6]<=still.clientWidth&&draw.values[7]<=still.clientHeight,'Phone fallback should retain the full sky composition');
   assert.match(notice.textContent,/Still view/);currentChecks++;
  }
+}
+const retroAnchors={...anchors,'retrowave-horizon':['brick','photo','modern']};
+for(const [view,eras] of Object.entries(retroAnchors)){
+ assert.equal($('retro-'+view+'-files')?.dataset.retroEras,eras.join(' '),'Retrowave era order must be explicit in HTML');
+ for(const [row,era] of eras.entries()){
+  const draw=show(era,'retrowave',view,view!=='elevator-court');
+  assert.equal(still.hidden,false,'Retrowave should be available at '+view+'/'+era);
+  assert.equal(draw?.src,'./photo-views/retrowave-'+view+'.webp','Retrowave must never reuse a day/sunset still');
+  assert.deepEqual(Array.from(draw.values.slice(0,4)),[0,row*576,960,576],'Wrong Retrowave era row');
+  assert(still.classList.contains('rendered-light'),'Retrowave color must not receive old CSS tint filters');
+  assert(draw.values[6]<=still.clientWidth&&draw.values[7]<=still.clientHeight,'Retrowave still retains its full composition on phones');
+  assert.match(notice.textContent,/Still view/);retroChecks++;
+  const returned=show(era,'day',view,view!=='elevator-court');
+  if(anchors[view])assert.equal(returned?.src,'./photo-views/sky-'+view+'.webp','Leaving Retrowave restores the current regular sky asset');
+  else{assert.equal(returned,undefined);assert(still.hidden,'A Retrowave-only viewpoint must not display mislabeled normal light')}
+ }
+}
+for(const era of ['brick','photo','modern'])for(const mode of [...modes,'xmas']){
+ assert.equal(show(era,mode,'retrowave-horizon'),undefined,'The new view has no ordinary-mode still assets');
+ assert(still.hidden);assert.match(notice.textContent,/WebGL/);
+}
+for(const era of ['brick','photo','modern'])for(const id of ['valley-center','blockbuster-video','inside-blockbuster-video','inside-house-of-billiards']){
+ assert.equal(show(era,'retrowave',id),undefined,'Unsupported Retrowave views must not display ordinary daylight');
+ assert(still.hidden);assert.match(notice.textContent,/Retrowave needs WebGL/);
 }
 for(const era of ['brick','photo']){
  assert.equal(show(era,'sunset','modern-corner'),undefined);
@@ -124,4 +148,4 @@ assert(still.hidden);assert.match(notice.textContent,/snow-covered Christmas sce
 assert.equal(show('wilderness','sunset','intersection'),undefined);
 assert(still.hidden);assert.match(notice.textContent,/1880s trail/);
 
-console.log(`Sky fallback passed: ${currentChecks} exact era/time crops, ${staleChecks} stale outdoor views suppressed, both indoor shops retained in 3 eras, and current Christmas views unchanged.`);
+console.log(`Sky fallback passed: ${currentChecks} exact regular era/time crops, ${retroChecks} Retrowave crops, ${staleChecks} stale outdoor views suppressed, both indoor shops retained in 3 eras, and current Christmas views unchanged.`);

@@ -14,7 +14,7 @@
    <button type="button" data-finish="photo" aria-pressed="true"><span>1990s</span><small>Renovated</small></button>
    <button type="button" data-finish="modern" aria-pressed="false"><span>2000s</span><small>Open air</small></button>
   </div>
-  <nav aria-label="Explorer tools"><select id="street-switch" aria-label="Viewpoint" title="Choose a starting viewpoint"><option value="atrium">Atrium</option><option value="outside">Outside</option><option value="roof">Bird’s-eye view</option></select><select id="time-choice" aria-label="Time of day" title="Lighting and Christmas snow"><option value="day">Day</option><option value="night">Night</option><option value="cloudy">Cloudy</option><option value="sunset">Sunset</option><option value="xmas">Xmas</option></select><button id="directory" aria-label="Open floor directory"><span class="map-glyph" aria-hidden="true">▥</span><span>Directory</span></button><button class="round" id="help" aria-label="Help and controls" aria-haspopup="dialog" title="Visitor guide and controls">?</button></nav>
+  <nav aria-label="Explorer tools"><select id="street-switch" aria-label="Viewpoint" title="Choose a starting viewpoint"><option value="atrium">Atrium</option><option value="outside">Outside</option><option value="roof">Bird’s-eye view</option><option value="retrowave-horizon">Northern horizon</option></select><select id="time-choice" aria-label="Time of day" title="Lighting, Christmas snow, and Retrowave"><option value="day">Day</option><option value="night">Night</option><option value="cloudy">Cloudy</option><option value="sunset">Sunset</option><option value="xmas">Xmas</option><option value="retrowave">Retrowave</option></select><button id="directory" aria-label="Open floor directory"><span class="map-glyph" aria-hidden="true">▥</span><span>Directory</span></button><button class="round" id="help" aria-label="Help and controls" aria-haspopup="dialog" title="Visitor guide and controls">?</button></nav>
  </header>
  <section class="view" aria-label="Three-dimensional mall walkthrough">
   <canvas id="walk" tabindex="0" aria-label="Interactive mall. Move with W A S D or arrow keys and drag to look. Tap forward or backward twice or three times, holding the last press, to move faster. Hold right mouse with left or right arrow to strafe."></canvas>
@@ -176,6 +176,11 @@
    <i id="sky-ventura-view-files" data-sky-eras="brick photo modern" data-model="./photo-views/sky-ventura-view.webp"></i>
    <i id="sky-elevator-court-files" data-sky-eras="brick photo" data-model="./photo-views/sky-elevator-court.webp"></i>
    <i id="sky-modern-corner-files" data-sky-eras="modern" data-model="./photo-views/sky-modern-corner.webp"></i>
+   <i id="retro-intersection-files" data-retro-eras="brick photo modern" data-model="./photo-views/retrowave-intersection.webp"></i>
+   <i id="retro-ventura-view-files" data-retro-eras="brick photo modern" data-model="./photo-views/retrowave-ventura-view.webp"></i>
+   <i id="retro-elevator-court-files" data-retro-eras="brick photo" data-model="./photo-views/retrowave-elevator-court.webp"></i>
+   <i id="retro-modern-corner-files" data-retro-eras="modern" data-model="./photo-views/retrowave-modern-corner.webp"></i>
+   <i id="retro-retrowave-horizon-files" data-retro-eras="brick photo modern" data-model="./photo-views/retrowave-retrowave-horizon.webp"></i>
   <i id="rubins-red-hot-files" data-times="true" data-model="./photo-views/rubins-red-hot.webp"></i>
   <i id="north-garage-stairs-files" data-model="./photo-views/north-garage-stairs.webp"></i>
   <i id="north-garage-landing-files" data-model="./photo-views/north-garage-landing.webp"></i>
@@ -203,7 +208,7 @@
    <h3>Choose your era</h3>
    <label class="finish-choice">Historical era <select id="finish-choice"><option value="wilderness" hidden disabled>1880s · Landscape</option><option value="photo">1990s Renovated · Polished white tile</option><option value="brick">1980s Original · Brick and white rails</option><option value="modern">2000s Open air · Rebuilt Galleria</option></select></label>
    <p>The <strong>1980s</strong> bring brick floors and white rails. The <strong>1990s</strong> introduce polished tile, later shops, and a different arcade lineup. The <strong>2000s</strong> open onto the rebuilt center’s fountain plaza and glass-covered promenades.</p>
-   <p>The first five era changes are free. Choosing a different Day, Night, Cloudy, Sunset, or Xmas setting gives you five fresh changes, even after reaching the limit. Finding and entering the DeLorean unlocks unlimited travel and the <strong>1880s</strong> oak landscape. Selecting 2000s always returns you to the clear corner at Ventura and Sepulveda.</p>
+   <p>The first five era changes are free. Choosing a different Day, Night, Cloudy, Sunset, Xmas, or Retrowave setting gives you five fresh changes, even after reaching the limit. Finding and entering the DeLorean unlocks unlimited travel and the <strong>1880s</strong> oak landscape. Selecting 2000s always returns you to the clear corner at Ventura and Sepulveda.</p>
    <p>In the <strong>1880s</strong>, arrive beside the trail with the DeLorean close by and the general store facing you ahead. Follow the dirt path to its porch, explore the scattered cabins and teepees, or follow the seasonal creek toward the Los Angeles River. The car can drive and fly here too. <strong>Return to trail</strong> brings both you and the DeLorean back to the clearing.</p>
    <h3>Find your way</h3>
    <p><strong>Directory</strong> offers ten main destinations. Use them as starting points, then follow the stairs, escalators, streets, and passages. Choose <strong>Bird’s-eye view</strong> for an overview, or <strong>Reset view</strong> to return to a starting area.</p>
@@ -225,7 +230,7 @@
    <h3>Follow your progress</h3>
    <p>The completion meter tracks active play time, exploration, movie props, Easter eggs, vehicles, and time travel. Select it for a breakdown. When browser storage is available, discoveries are saved on this device so you can continue another time.</p>
    <details class="guide-extra"><summary>Atmosphere and helpful options</summary>
-    <p>Use the lighting menu for daylight, night, clouds, or sunset. <strong>Xmas</strong> adds a playful layer of snow and holiday decorations. The three instrumental tracks begin with your first interaction and loop as you explore. Use the Sound button to mute music and arcade sounds.</p>
+    <p>Use the lighting menu for daylight, night, clouds, or sunset. <strong>Xmas</strong> adds a playful layer of snow and holiday decorations. <strong>Retrowave</strong> adds a neon ground grid, jagged purple mountains, and a geometric sky. Look north for its huge striped setting sun, or choose <strong>Northern horizon</strong> in the viewpoint menu for an open view. The three instrumental tracks begin with your first interaction and loop as you explore. Use the Sound button to mute music and arcade sounds.</p>
     <p>In the <strong>2000s</strong>, the Christmas tree stands in the northern Galleria courtyard near the parking connection. Choose <strong>Xmas</strong>, then <strong>Visit Christmas court</strong>, to find its ornaments, gifts, and silver sleigh. P.F. Chang’s curved sign and white horse are beside the court at the north end of the eastern retail building.</p>
     <p>If you want a fresh set of parked vehicles, this button restores their starting positions and moves you outside. In the 1880s, it returns you and the DeLorean to the trail. Your completion progress stays intact.</p>
     <button type="button" class="footbutton" id="find-car">Reset parked cars</button>

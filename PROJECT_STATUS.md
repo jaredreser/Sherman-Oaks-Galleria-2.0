@@ -9,6 +9,15 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
+## Retrowave atmosphere
+
+- The existing lighting selector has a sixth **Retrowave** setting, including `?time=retrowave` bookmarks and the normal five-switch time-travel refill. Selecting it keeps the player's position and direction. The optional **Northern horizon** viewpoint, `#retrowave-horizon`, looks due north from Sepulveda south of Ventura.
+- `retrowave-sky.mjs` supplies faceted cobalt, violet and magenta sky regions, sparse stars, and a huge gold-to-pink sun centered on the northern horizon. Six straight horizontal cutouts show the actual geometric sky. Its graphic sun is fixed at `[0,0,-1]`; the elevated pink scene light is intentionally separate so buildings remain readable.
+- `retrowave-environment.mjs` applies an aligned black/purple grid to ground surfaces, with 3 m cells and brighter lines every 15 m. Road paint, vehicles, façades and ceiling undersides retain their materials. Three tall jagged purple mountain bands with lavender wire edges replace the ordinary ridges, leaving a low northern opening for the sun. The scenery adds 1,152 triangles and six draw batches outside the road bounds.
+- Ground clones retain the existing damage shader callback and are cached by source material and height limit. `walk.mjs` disables the effect before finish, modern-era, snow or damage-binding changes, then reapplies it if selected. This restores exact original materials in the other modes and discovers the lazily built modern paving. Mountain geometry builds once; no per-frame scene scan is added.
+- `photo-views/retrowave-*.webp` and `.avif` are separate one-column era strips covering 12 views: intersection, across Ventura and northern horizon in all three built eras, classic elevator court in two eras, and the modern fountain plaza. They do not replace the regular or Christmas stills.
+- Checks: `check-retrowave-environment` covers real scene ground selection, damage composition, road/vehicle material isolation, mountain clearance and 18 exact-restoration/resource cycles. `check-retrowave-sky` covers 45 exact regular-mode round trips and 32 stable six-mode cycles. The expanded `check-sky-fallback` and `check-time-travel-flow` cover the UI and bookmarking. Native GLES3 reviews use the actual production sky and grid GLSL with actual scene geometry; full-scene material shading is approximate, and browser GPU performance is not measured.
+
 ## Skies, sun, and moon
 
 - `atmosphere-sky.mjs` supplies Day, Cloudy, Sunset and Night palettes and one procedural sky pass. Rounded cloud clusters have eroded edges, bright crowns and shaded undersides. Sunset uses an apricot horizon beneath lavender and blue; the scene lighting is warm without the previous all-orange sky.

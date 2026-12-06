@@ -20,7 +20,7 @@ import {archiveViews} from '../dist/visits.mjs';
 import {movieStops,movieById,filmObstacle,publicPhones} from '../dist/movie-locations.mjs';
 import {christmasCourt,holidayObstacle} from '../dist/holiday-court.mjs';
 import {modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle} from '../dist/modern-holiday-court-plan.mjs';
-import {protectorStop} from '../dist/protector-display.mjs';
+import {protectorStop,nearProtector} from '../dist/protector-display.mjs';
 import {camarilloExit,freewayDeck} from '../dist/freeway-plan.mjs';
 import {arcadeEraLabel} from '../dist/arcade-art.mjs';
 import {stockFor} from '../dist/store-stock.mjs';
@@ -78,7 +78,7 @@ const names=['travelNotice','syncTimeControls','walkHeight','enterWilderness','l
  'toggleCar','updateCarPrompt','isFlying','updateFlightControls','updateVehiclePowerControls','toggleFlightMode','otherObstacle','returnToTrail','screenPortal','step','releaseMovement',
  'rampOccupied','rampEnvironment','activateCurrentVehiclePower','settleRampForEra','restoreDamagedScenery','syncSceneryRepair',
  'openVisit','openPanel','closeArcadeGames','settleEraPose','legacyPlace','mapPlaces','recordDiscovery',
- 'onTowerRoof','inTowerLobby','setTowerCabin','syncViewChoice','updateTowerControls','useTowerLift','isOutside',
+ 'onTowerRoof','inTowerLobby','setTowerCabin','syncViewChoice','updateTowerControls','useTowerLift','isOutside','streetLocation','nearestPlace','updateLift',
  'advanceTowerRide','arriveTower','stopTowerRide','chooseView',
  'syncBike','bikePose','leaveBike','updateBikePad','bikePrompt','useBike','atCastleArcade','linkedPlace','positionCarCamera'];
 const pointerBinding=source.match(/^canvas\.addEventListener\('pointermove',e=>\{[\s\S]+?^\}\);/m)?.[0];
@@ -139,6 +139,8 @@ function harness(){
   const node=element();node.dataset.move=move;return node;
  });
  const calls={photos:0,labels:0,bookmarks:0,renderMap:0};
+ const retrowaveEnvironment={enabled:false,setEnabled(value){this.enabled=!!value}};
+ const assertOrdinaryMaterials=()=>assert.equal(retrowaveEnvironment.enabled,false,'Restore ordinary materials before changing an era finish or snow');
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
  const progressUI={render(snapshot){calls.progressPaints=(calls.progressPaints||0)+1;calls.progressSnapshot=snapshot}};
  const scene=new T.Scene(),modernWorld=new T.Group();scene.add(modernWorld);
@@ -150,13 +152,13 @@ function harness(){
  const window={matchMedia:()=>({matches:false})};window.self=window.top=window;
  const location=new URL('https://example.test/');
  const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,insideCornerOffice,roofServiceLanding,
-  movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,camarilloExit,freewayDeck,
+  movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,regionalBounds,rampModel:null,
   camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
-  $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,bikeWorld:new T.Group(),floorButtons,
+  $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
   timeTravel:travel.createTimeTravelState(),modernReturn:null,noticeTimer:null,
   deloreanSlot:driving.fleetHomes.findIndex(car=>car.profile==='DeLorean'),
   x:0,z:0,y:0,eyeY:0,yaw:0,pitch:0,viewId:null,driving:-1,carNearby:-1,
@@ -168,7 +170,7 @@ function harness(){
   bike:createBikeTrip(),bikeAction:'',showBike(){calls.bikeSync=(calls.bikeSync||0)+1},
   moveLabels:{forward:['Move forward','Accelerate'],back:['Move back','Reverse'],
    left:['Step left','Steer left'],right:['Step right','Steer right'],brake:['Brake','Brake']},
-  model:{snow:false,setFinish(value){this.photo=value},setModern(value){this.modern=value},setChristmas(value){this.christmas=value},setSnow(value){this.snow=value}},
+  model:{snow:false,setFinish(value){assertOrdinaryMaterials();this.photo=value},setModern(value){assertOrdinaryMaterials();this.modern=value},setChristmas(value){assertOrdinaryMaterials();this.christmas=value},setSnow(value){assertOrdinaryMaterials();this.snow=value}},
   renderer:{shadowMap:{needsUpdate:false}},projectView(){},redrawStill:null,
   updateLabels(){calls.labels++},visits:{setFinish(){},photo(){calls.photos++},cinema(){},reset(){}},
   window,location,URL,history:{state:null,replaceState(state,title,url){calls.bookmarks++;location.href=url}},
@@ -406,6 +408,62 @@ assert(sf.changeFinish('brick'));assert.equal(season.model.snow,true);assert.equ
 sf.changeTime('cloudy');assert.equal(season.model.snow,false);assert.equal(season.model.christmas,false);
 console.log('Snow controller passed: era-specific Christmas displays, modern northern court bookmarks and tree collision, Day/Cloudy clearing, and saved snow restored after the 1800s.');
 
+// Retrowave is an ordinary lighting choice, independent of era, movement,
+// holiday collisions and travel unlocks. Material mutation order is checked
+// by the scene adapters above across every real controller call.
+const retroRun=harness(),retro=retroRun.ctx,retroFlow=retroRun.flow;
+assert.match(html,/<option value="retrowave">Retrowave<\/option>/,'Retrowave must be selectable in the same lighting menu');
+assert.match(html,/<option value="retrowave-horizon">Northern horizon<\/option>/,'The horizon view must be an optional choice in the existing viewpoint menu');
+for(const era of ['brick','photo','modern']){
+ assert(retroFlow.changeFinish(era));
+ const stop=plan.places.find(p=>p.id==='intersection');
+ assert(retroFlow.go(stop,false));
+ retroFlow.changeTime('xmas');
+ const before={x:retro.x,z:retro.z,y:retro.y,yaw:retro.yaw,pitch:retro.pitch,viewId:retro.viewId};
+ retroFlow.changeTime('retrowave',true);
+ assert.equal(retro.timeChoice.value,'retrowave');assert.equal(retro.root.dataset.light,'retrowave');
+ assert.equal(retro.retrowaveEnvironment.enabled,true);
+ assert.equal(retro.model.snow,false);assert.equal(retro.model.christmas,false);
+ assert.equal(retro.location.searchParams.get('time'),'retrowave','Retrowave must survive a shareable bookmark');
+ assert.deepEqual({x:retro.x,z:retro.z,y:retro.y,yaw:retro.yaw,pitch:retro.pitch,viewId:retro.viewId},before,'Lighting must preserve the visitor pose');
+ const horizon=retroFlow.linkedPlace('retrowave-horizon');
+ assert.equal(horizon,district.retrowaveHorizon,'The shared hash must resolve the real horizon bookmark');
+ assert.equal(retroFlow.legacyPlace(horizon),false,'The horizon bookmark must retain every developed era');
+ assert(retroFlow.chooseView('retrowave-horizon'));
+ assert.equal(retro.timeTravel.era,era);assert.equal(retro.timeChoice.value,'retrowave');
+ assert.deepEqual([retro.x,retro.z],plan.world([501,665]));
+ assert.equal(retro.eyeY+1.64,1.64,'The horizon view must match the authored walking eye height');
+ assert.equal(retro.yaw,0);assert.equal(retro.pitch,Math.atan(8.36/210.7));assert.equal(retro.walkFov,66);
+ assert.equal(retro.location.hash,'#retrowave-horizon');
+ retroFlow.syncViewChoice();assert.equal(retroRun.get('street-switch').value,'retrowave-horizon');
+ retroFlow.actualUpdateLabels();
+ assert.equal(retroRun.get('location-name').textContent,'Northern horizon','The visible location title must identify the shared horizon bookmark in '+era);
+ assert(retroFlow.changeFinish(era==='modern'?'brick':'modern'));
+ assert.equal(retro.retrowaveEnvironment.enabled,true,'Reapply Retrowave after lazy era geometry is built');
+ assert.equal(retro.timeChoice.value,'retrowave');
+ assert.equal(retro.viewId,'retrowave-horizon','Developed-era transitions retain the shared horizon bookmark');
+ assert.equal(retro.walkFov,66,'Developed-era transitions retain the horizon framing');
+ retroFlow.changeTime('xmas');
+ assert.equal(retro.retrowaveEnvironment.enabled,false);
+ assert.equal(retro.model.snow,true);assert.equal(retro.model.christmas,true);
+}
+retroFlow.changeTime('retrowave');
+retro.timeTravel=travel.unlockTimeTravel(retro.timeTravel);
+assert(retroFlow.changeFinish('wilderness'));
+assert.equal(retro.timeChoice.value,'day','Entering the 1880s keeps the established daylight arrival');
+assert.equal(retro.retrowaveEnvironment.enabled,false);
+retroFlow.syncViewChoice();
+assert.equal(retroRun.get('street-switch').querySelector('[value="retrowave-horizon"]').hidden,true,'The developed-era horizon bookmark should be hidden in the natural landscape');
+retroFlow.changeTime('retrowave',true);
+assert.equal(retro.retrowaveEnvironment.enabled,true,'Retrowave can be selected in the natural landscape');
+assert.equal(retro.model.snow,false);
+assert(retroFlow.changeFinish('photo'));
+assert.equal(retro.timeChoice.value,'retrowave','The saved developed-era atmosphere is restored after the 1880s');
+assert.equal(retro.retrowaveEnvironment.enabled,true);
+retroFlow.changeTime('day',true);
+assert.equal(retro.retrowaveEnvironment.enabled,false);assert.equal(retro.location.searchParams.has('time'),false);
+console.log('Retrowave controller passed: sixth-menu option, era-preserving bookmarks and pose, optional northern-horizon camera in three eras, safe material/snow ordering, lazy modern refresh, natural-landscape selection, and saved atmosphere restoration.');
+
 // Shared neighborhood interiors must retain the era on visits and bookmarks.
 const storefronts=harness(),store=storefronts.ctx,storeFlow=storefronts.flow;
 for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video']){
@@ -428,7 +486,7 @@ for(const era of ['brick','photo','modern']){
  const outside=plan.places.find(p=>p.id==='intersection');
  [r.x,r.z]=plan.world(outside.p);r.y=r.eyeY=0;r.viewId=outside.id;
  r.progress.discover('areas','ventura-sepulveda');
- for(const [from,to] of [['day','night'],['night','sunset'],['sunset','xmas'],['xmas','cloudy'],['cloudy','day']]){
+ for(const [from,to] of [['day','night'],['night','sunset'],['sunset','xmas'],['xmas','cloudy'],['cloudy','retrowave'],['retrowave','day']]){
   r.timeTravel={era:r.timeTravel.era,switches:5,unlocked:false};
   rf.changeTime(from);
   assert.equal(r.timeTravel.switches,5,'Applying saved lighting cannot refill the budget');
@@ -460,7 +518,7 @@ for(const era of ['brick','photo','modern']){
  assert(rf.changeFinish('photo'));
  assert.equal(r.timeTravel.switches,unlimited.switches+2,'Restored lighting does not reset the counter');
 }
-console.log('Lighting refills passed: actual dropdown binding, all five settings, repeat refills, five-switch limits, quiet same-value/automatic changes, unchanged position/progress, cleared lockout notices, and preserved DeLorean/1800s rules.');
+console.log('Lighting refills passed: actual dropdown binding, all six settings, repeat refills, five-switch limits, quiet same-value/automatic changes, unchanged position/progress, cleared lockout notices, and preserved DeLorean/1800s rules.');
 
 // Bicycle availability belongs to the 1990s, including prompts, old bookmarks
 // and direct action calls. Leaving that era parks a moving bike. The public
