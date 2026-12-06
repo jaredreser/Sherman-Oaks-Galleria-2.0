@@ -26,6 +26,7 @@ import {valleyCollegeStops} from '../dist/valley-college-plan.mjs';
 import {fashionSquareStops} from '../dist/fashion-square-plan.mjs';
 import {sepulvedaApartments} from '../dist/sepulveda-apartments-plan.mjs';
 import {hayvenhurstHouse} from '../dist/hayvenhurst-house-plan.mjs';
+import {easternHouse} from '../dist/eastern-house-plan.mjs';
 import {onBoulevard} from '../dist/road-grid.mjs';
 
 const fresh=()=>{
@@ -37,7 +38,7 @@ const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],he
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:54,props:16,cars:fleetHomes.length,
+ {areas:55,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
   eggs:31,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
@@ -130,6 +131,15 @@ for(const era of ['brick','photo','modern']){
 const {progress:areaProgress,observer:areaObserver}=fresh();
 areaObserver.sample(stateAt(sepulvedaApartments.discovery,'photo'));
 areaObserver.sample(stateAt(hayvenhurstHouse.discovery,'photo'));
+areaObserver.sample(stateAt(easternHouse.discovery,'photo'));
+for(const era of ['brick','photo','modern']){
+ const {progress,observer}=fresh(),visit=stateAt(easternHouse.discovery,era);
+ assert.equal(heightAt(visit.gx,visit.gz,visit.height,0,era==='brick',era==='modern'),.18,'Eastern house discovery rests on its real entrance terrace');
+ observer.sample({...visit,era:'wilderness'});observer.sample({...visit,height:12});
+ observer.sample(stateAt(easternHouse.visitorStop,era));
+ assert(!progress.has('areas',easternHouse.id),'The far street view, flight and wilderness do not award a house visit');
+ observer.sample(visit);assert(progress.has('areas',easternHouse.id),'The west entry terrace records the eastern house');
+}
 for(const era of ['brick','photo','modern']){
  const {progress,observer}=fresh(),visit=stateAt(hayvenhurstHouse.discovery,era);
  assert.equal(heightAt(visit.gx,visit.gz,visit.height,0,era==='brick',era==='modern'),.6,'The house discovery is on its real stair landing');
@@ -351,4 +361,4 @@ for(const era of ['brick','photo','modern']){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 54 reachable areas including the southern Hayvenhurst house, Sepulveda apartments, Fashion Square and its center court, Valley College, Monarch Stadium, six branded stores, Genesta Park and the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');
+console.log('Exploration observer checks passed: 55 reachable areas including the eastern neighborhood house, southern Hayvenhurst house, Sepulveda apartments, Fashion Square and its center court, Valley College, Monarch Stadium, six branded stores, Genesta Park and the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');

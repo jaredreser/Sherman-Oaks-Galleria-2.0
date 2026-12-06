@@ -1,11 +1,17 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Eastern neighborhood house
+
+**A photo-based yellow two-story house faces west near the far eastern edge of the green playable district, between Fashion Square and Valley College.** Its front driveway connects to East Valley street. The supplied photos guide its offset gables, gray roofs, green door and shutters, curved black balcony railing, open covered driveway, broad shade trees, terracotta flowerpots and pink paving. A rounded rectangular pool sits in the rear garden.
+
+The whole property fits inside the existing green boundary, with the easternmost planting about 0.85 m from its edge. Open `#eastern-house` for the west-facing facade. The shared exterior appears in all three developed eras and brings the exploration catalog to 55 areas. Cars and ordinary vans can enter and reverse out of the carport; taller trucks stop at its actual roof.
+
 ## Southern Hayvenhurst house
 
 **A photo-based split-level house stands on the east side of Hayvenhurst's southern turnaround.** Follow the street all the way south from Ventura to find its tan facade, double garage, projecting upper story and large white-framed tan panel. Tall palms frame the driveway and raised stone entrance steps. Shallow gray roofs cover an asymmetric lower wing around a curved courtyard pool, with hedges, a date palm and flowering vines completing the garden.
 
-The model follows the supplied street and aerial photographs while using the requested compact game placement. It appears in the three developed eras. Open `#hayvenhurst-house` for the street-side view. Its driveway meets the turnaround, and the stone steps rise to the closed garden gate. The new discovery brings the catalog to 54 areas, with the existing 31 Easter eggs and 48 vehicles.
+The model follows the supplied street and aerial photographs while using the requested compact game placement. It appears in the three developed eras. Open `#hayvenhurst-house` for the street-side view. Its driveway meets the turnaround, and the stone steps rise to the closed garden gate. That release brought the catalog to 54 areas, with the existing 31 Easter eggs and 48 vehicles.
 
 ## Sepulveda apartments, restored Ventura frontage and clearer map edges
 

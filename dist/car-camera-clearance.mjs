@@ -4,6 +4,7 @@ import {hayvenhurstSignalHeight} from './road-grid.mjs';
 import {intersectionStreetlights} from './intersection-furniture-plan.mjs';
 import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
 import {fashionSquareCameraFixture} from './fashion-square-plan.mjs';
+import {easternHouseTreeBlocked} from './eastern-house-plan.mjs';
 import {vehicleRamp} from './vehicle-ramp-plan.mjs';
 import {SCALE} from './plan.mjs';
 
@@ -20,6 +21,7 @@ export function cameraStreetFixture(x,z,y=0,wilderness=false){
  if(wilderness)return false;
  if(districtPalmGroundBlocked(x,z,y))return true;
  if(fashionSquareCameraFixture(x,z,y))return true;
+ if(easternHouseTreeBlocked(x,z,y,1.64,0))return true;
  if(y<(junctionSolidHeight(x,z,true)??-Infinity)||y<(hayvenhurstSignalHeight(x,z,true)??-Infinity))return true;
  return Math.abs(y)<=.34&&intersectionStreetlights.some(p=>Math.hypot(x-p.p[0],z-p.p[1])*SCALE<.28);
 }

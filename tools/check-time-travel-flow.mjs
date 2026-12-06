@@ -488,7 +488,7 @@ console.log('Retrowave controller passed: sixth-menu option, era-preserving book
 
 // Shared neighborhood interiors must retain the era on visits and bookmarks.
 const storefronts=harness(),store=storefronts.ctx,storeFlow=storefronts.flow;
-for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','sepulveda-dam','lake-balboa','wildlife-lake','genesta-park',...regionalAccessStops.map(s=>s.id),...northRetailStops.map(s=>s.id),...neighborhoodRetailStops.map(s=>s.id),...valleyCollegeStops.map(s=>s.id),...fashionSquareStops.map(s=>s.id),'hayvenhurst-house']){
+for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','sepulveda-dam','lake-balboa','wildlife-lake','genesta-park',...regionalAccessStops.map(s=>s.id),...northRetailStops.map(s=>s.id),...neighborhoodRetailStops.map(s=>s.id),...valleyCollegeStops.map(s=>s.id),...fashionSquareStops.map(s=>s.id),'hayvenhurst-house','eastern-house']){
  assert(storeFlow.changeFinish(era));
  const stop=storeFlow.linkedPlace(id);
  assert(stop,'Missing shared storefront bookmark '+id);
@@ -507,7 +507,7 @@ for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards
   assert.equal(storefronts.get('visit-action').hidden,true,'The open concourse does not offer an unrelated shop action');
  }
 }
-console.log('Neighborhood controller passed: the southern Hayvenhurst house, Fashion Square and its center court, Valley College and Monarch Stadium, six branded retail stores, Genesta Park, three bridges, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.');
+console.log('Neighborhood controller passed: the eastern neighborhood house, southern Hayvenhurst house, Fashion Square and its center court, Valley College and Monarch Stadium, six branded retail stores, Genesta Park, three bridges, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.');
 
 // A rooftop visit stays on the 49.60 m roof, including an era change made
 // after walking away from its hidden bookmark. No public link reveals it.
