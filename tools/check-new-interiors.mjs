@@ -104,7 +104,7 @@ function studioArtTriangles(region){
 
 const studioRoute=[animationStudio.entrance,animationStudio.entry,animationStudioPoint([391.5,467]),
  animationStudioDiscoveries.acme.p,animationStudioPoint([391.5,467]),animationStudioPoint([438.8,467]),animationStudioDiscoveries.batman.p];
-for(const era of ['brick','photo']){
+for(const era of ['brick','photo','modern']){
  select(era);
  bothWays(studioRoute,0,era,era+' Imperial Bank studio');
  assert(insideAnimationStudio(...animationStudio.entry),'Studio bookmark must be inside its room');
@@ -132,8 +132,8 @@ for(const offset of [-.8,0,.8]){
 }
 wallAt([tower.door.x+5,tower.door.z],[tower.door.x+5,458],tower.floor,'modern','Tower front beside doorway');
 wallAt([405,394],[405,400],tower.floor,'modern','Tower rear partition');
-assert.equal(studioArtTriangles('looney'),0,'The legacy studio must disappear in the 2000s');
-assert.equal(studioArtTriangles('batman'),0,'Batman studio art must disappear in the 2000s');
+assert(studioArtTriangles('looney')>0,'The retained studio must keep its Looney Tunes art in the 2000s');
+assert(studioArtTriangles('batman')>=2,'The retained studio must keep its Batman art in the 2000s');
 assert(visibleMeshes().some(n=>materials(n).some(m=>m.name.startsWith('Tower Records'))),'The modern room must draw its interior');
 
 // Lazy modern geometry is now allocated. Repeated era changes must reuse it,
@@ -154,7 +154,7 @@ for(const key of Object.keys(before)){
  for(const item of before[key])assert(after[key].has(item),key+' identity changed during repeated room visits');
 }
 const studioTextures=[...after.textures].filter(t=>t.name==='animation studio shared picture atlas');
-assert.equal(studioTextures.length,1,'The studio must share one picture atlas across both eras');
+assert.equal(studioTextures.length,1,'The studio must share one picture atlas across all three developed eras');
 select('brick');
 assert(!visibleMeshes().some(n=>materials(n).some(m=>m.name.startsWith('Tower Records'))),'Tower interior must remain hidden in the 1980s');
 select('photo');

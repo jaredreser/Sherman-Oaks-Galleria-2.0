@@ -54,12 +54,12 @@ export const animationStudio=Object.freeze({
 
 export const animationStudioStop=Object.freeze({
  id:'animation-studio',name:'Imperial Bank · Warner Bros. animation studio',
- level:0,height:0,p:animationStudio.entry,target:animationStudioPoint([391.5,442]),pitch:0,outdoor:false
+ level:0,height:0,p:animationStudio.entry,target:animationStudioPoint([391.5,442]),pitch:0,outdoor:false,shared:true
 });
 
 export const animationStudioDiscoveries=Object.freeze({
- acme:Object.freeze({id:'acme-anvil',name:'ACME anvil',p:animationStudioPoint([359,466]),target:animationStudio.acme,height:0,eras:['brick','photo']}),
- batman:Object.freeze({id:'gotham-storyboards',name:'Gotham storyboards',p:animationStudioPoint([391.5,464]),target:animationStudio.batman,height:0,eras:['brick','photo']})
+ acme:Object.freeze({id:'acme-anvil',name:'ACME anvil',p:animationStudioPoint([359,466]),target:animationStudio.acme,height:0,eras:['brick','photo','modern']}),
+ batman:Object.freeze({id:'gotham-storyboards',name:'Gotham storyboards',p:animationStudioPoint([391.5,464]),target:animationStudio.batman,height:0,eras:['brick','photo','modern']})
 });
 
 export function insideAnimationStudio(x,z){

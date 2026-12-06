@@ -7,12 +7,15 @@ import {createFireTruck} from './fire-truck.mjs';
 import {fireTruckSpec} from './fire-truck-plan.mjs';
 import {createAngelyneCorvette} from './angelyne-corvette.mjs';
 import {angelyneCorvetteSpec} from './angelyne-corvette-plan.mjs';
+import {createMontanaRealtyVan} from './montana-realty-van.mjs';
+import {montanaVanSpec} from './montana-bank-plan.mjs';
 import * as T from './vendor/three.module.min.js';
 import {world} from './plan.mjs';
 import {fleetHomes} from './driving.mjs';
 
 // Paint, glass, brightwork, lenses and wheels are
-// colored vertices; all models share a material and use no image downloads.
+// colored vertices; vehicle bodies share a material. Montana's two side
+// badges additionally share the small supplied logo image.
 function automobile(profile) {
  const paint=0xff00ff,roof=0x00ff00;
  const pos=[],rgb=[], swatches=new Map();
@@ -169,6 +172,9 @@ export function createMotorcars(scene){
  const forms=new Map(),variants=new Map();
  const timeMachine=createTimeMachine();
  function car({profile,paint,roof,name}){
+  if(profile===montanaVanSpec.profile){
+   const model=createMontanaRealtyVan(material);model.name=name;fleet.add(model);return model;
+  }
   if(profile===angelyneCorvetteSpec.profile){
    const model=createAngelyneCorvette(material);model.name=name;fleet.add(model);return model;
   }

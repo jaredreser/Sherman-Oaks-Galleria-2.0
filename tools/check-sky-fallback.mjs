@@ -138,6 +138,17 @@ for(const era of ['brick','photo','modern'])for(const mode of modes)for(const id
  assert.equal(draw?.src,'./photo-views/'+id+'.webp','An indoor shop should retain its fallback view');
  assert.equal(still.hidden,false);
 }
+// New neighborhood bookmarks use actual era-specific geometry in a three-column strip.
+let neighborhoodChecks=0;
+for(const [column,era] of ['brick','photo','modern'].entries())for(const id of ['ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio']){
+ const draw=show(era,'day',id,!['ventura-bank-interior','animation-studio'].includes(id));
+ assert.equal(still.hidden,false,'Neighborhood view missing in '+era+': '+id);
+ assert.equal(draw?.src,'./photo-views/'+id+'.webp');
+ assert.deepEqual(Array.from(draw.values.slice(0,4)),[column*960,0,960,576],'Wrong neighborhood era strip');
+ assert(draw.values[6]<=still.clientWidth&&draw.values[7]<=still.clientHeight,'Neighborhood composition must fit phone screen');
+ neighborhoodChecks++;
+}
+console.log(`Neighborhood fallback passed: ${neighborhoodChecks} current era crops for seven new views.`);
 const holiday=show('modern','xmas','modern-christmas-court');
 assert.equal(holiday?.src,'./photo-views/xmas-modern-christmas-court.webp');
 assert.equal(still.hidden,false);assert(still.classList.contains('rendered-light'));

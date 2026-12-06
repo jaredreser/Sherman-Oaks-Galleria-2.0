@@ -7,12 +7,27 @@ import {modernPlazaOutline,sepulvedaPlazaEdges} from './modern-plaza-outline.mjs
 import {modernHeight,modernObstacle,modernPolygonContains,modernStairSurface} from './modern-circulation.mjs';
 import {pfChangsCourt,modernNorthernCourt,modernCourtObstacle} from './modern-holiday-court-plan.mjs';
 import {towerRecordsInterior} from './tower-records-plan.mjs';
-export const modernBuildings=tracedModernBuildings.map(b=>b.id==='tower-records'?{...b,interior:towerRecordsInterior}:b);
+// Imperial Bank's original tower and Warner Bros. suite survive the mall
+// redevelopment. Do not replace them with the shifted traced bank mass.
+export const modernBuildings=tracedModernBuildings.filter(b=>b.id!=='comerica')
+ .map(b=>b.id==='tower-records'?{...b,interior:towerRecordsInterior}:b);
 export const modernSourcePoint=sourceToModernGrid;
 export const MODERN_SCALE=.31;
 export const modernFloorHeights=[1.2,5.7,10.2];
 export const modernInside=modernPolygonContains;
 const P=modernSourcePoint,poly=points=>points.map(P),rect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
+// The retained tower has a ground-level south entrance. Pull the raised
+// modern plaza back from its footprint and leave an open paved approach from
+// Sepulveda. A broad eight-tread flight reconnects it to the modern court.
+export const imperialStudioForecourt=rect([318,98,449,116]);
+const retainedTowerPlazaOutline=modernPlazaOutline.flatMap(([x,z])=>{
+ if(x===444.6&&z===66.575)return [
+  [446.801,116],[390.5,116],[390.5,126.5],[373.5,126.5],
+  [373.5,116],[318,116],[318,61.825]
+ ];
+ if(x===325.2&&(z===50.475||z===72.325))return [];
+ return [[x,z]];
+});
 const bounds=points=>[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))];
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 const circle=(p,r,n=72)=>Array.from({length:n},(_,i)=>[p[0]+Math.cos(i/n*2*Math.PI)*r/MODERN_SCALE,p[1]+Math.sin(i/n*2*Math.PI)*r/MODERN_SCALE]);
@@ -40,6 +55,7 @@ export const modernStairs=[
  stair('sepulveda-plaza-steps',P([143.391304348,1021]),P([143.391304348,985.333333333]),21.75,0,1.2,8,{wide:true,rails:true}),
  stair('sepulveda-court-steps',P([632,1018]),P([632,971]),10.5,0,1.2,8,{wide:true,rails:true}),
  stair('north-parking-steps',P([1080,716]),P([1039,709]),11,0,1.2,8,{wide:true,rails:true}),
+ stair('imperial-studio-steps',[382,109],[382,129],8.5,0,1.2,8,{wide:true,rails:true}),
  // The two pairs live in the circular court, not along the promenade. Their
  // offset tracks leave distinct landings on both sides at every storey.
  ...[-3.05,-1.80].map((side,i)=>stair('rotunda-escalator-1-'+i,shift(center,8.8,side),shift(center,-8.8,side),1.65,1.2,5.7,30,{kind:'escalator',rails:true})),
@@ -71,7 +87,8 @@ function stairOpening(height){
  });
 }
 export const modernSurfaces=[
- {id:'modern-plaza',level:0,height:1.2,poly:modernPlazaOutline,holes:[baseHole],thickness:1.2,material:'paving'},
+ {id:'modern-plaza',level:0,height:1.2,poly:retainedTowerPlazaOutline,holes:[baseHole],thickness:1.2,material:'paving'},
+ {id:'imperial-studio-forecourt',level:0,height:0,poly:imperialStudioForecourt,holes:[],thickness:.08,material:'stone'},
  {id:'tower-records-floor',level:0,height:1.2,poly:towerRecordsInterior.poly,holes:[],thickness:.14,material:'record-shop'},
  {id:'rotunda-lower-court',level:-1,height:-5.15,poly:baseHole,holes:[],thickness:.2,material:'paving'},
  ...[5.7,10.2].map((height,i)=>({id:'rotunda-gallery-'+(i+1),level:i+1,height,poly:outer,holes:[stairOpening(height)],thickness:.20,material:'paving'}))
@@ -84,6 +101,9 @@ export const modernRails=[];
 // The raised plaza's new garage opening has matching visible and collision
 // guards. The lower street-level ramp has its own shared retaining walls.
 for(const [a,b] of sepulvedaPlazaEdges)modernRails.push({a,b,y:1.2});
+for(const [a,b] of [
+ [[446.801,116],[390.5,116]],[[373.5,116],[318,116]],[[318,116],[318,61.825]]
+])modernRails.push({a,b,y:1.2});
 for(const surface of modernSurfaces.filter(s=>s.level>=0)){
  for(const hole of surface.holes)for(let i=0;i<hole.length;i++){
   const a=hole[i],b=hole[(i+1)%hole.length];if(nearStairMouth(mix(a,b,.5),surface.height))continue;
@@ -253,8 +273,7 @@ export const modernShopSigns=[
  sign('starbucks','STARBUCKS COFFEE',[710,760.18],[733,760.18],4.1,.73,'green'),
  sign('ben-jerrys','BEN & JERRY’S',[408,833],[430,833],4.15,.7,'white'),
  sign('robeks','ROBEKS',[825,736.10],[836,731.70],4.1,.75,'gold'),
- sign('burke-williams','BURKE WILLIAMS',[461,834],[521,834],8.6,.88,'white'),
- sign('comerica','Comerica Bank',[840,982],[840,866],49.7,1.8,'stone')
+ sign('burke-williams','BURKE WILLIAMS',[461,834],[521,834],8.6,.88,'white')
 ];
 // These destinations remain in Directory. The unsupported floating boards
 // formerly placed over the plaza and promenade have been removed.

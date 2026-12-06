@@ -37,7 +37,7 @@ const areas=[
  at('robinsons','Robinson’s department store','robinsons-counters',classic,8),
  {id:'mall-roof',label:'Mall roof and skylight',eras:classic,roof:true},
  at('raised-promenade','Raised outdoor promenade','promenade',classic,8),
- {...area('animation-studio','Warner Bros. animation studio',{p:animationStudio.labelPoint,height:0},classic,4.8),contains:insideAnimationStudio},
+ {...area('animation-studio','Warner Bros. animation studio',{p:animationStudio.labelPoint,height:0},developed,4.8),contains:insideAnimationStudio},
  {...area('tower-records-interior','Inside Tower Records',towerRecordsInterior.bookmark,['modern'],4),contains:insideTowerRecords},
  at('fountain-plaza','2000s fountain plaza','modern-corner',['modern'],7),
  at('glass-promenade','2000s glass-covered promenade','modern-promenade',['modern'],9),
@@ -136,7 +136,7 @@ export function createExplorationObserver(progress){
    if(prop.roof&&!isOnMallRoof(state.gx,state.gz,state.height))continue;
    if(clearPath(state,prop.p,height))record('props',prop.id);
   }
-  if(classic.includes(state.era)&&insideAnimationStudio(state.gx,state.gz))for(const egg of Object.values(animationStudioDiscoveries)){
+  if(developed.includes(state.era)&&insideAnimationStudio(state.gx,state.gz))for(const egg of Object.values(animationStudioDiscoveries)){
    if(progress.has('eggs',egg.id)||!egg.eras.includes(state.era)||Math.abs(state.height-egg.height)>.30)continue;
    if(distance(state.gx,state.gz,egg.p)>1.8||!facing(state,egg.target))continue;
    if(clearPath(state,egg.p,egg.height))record('eggs',egg.id);

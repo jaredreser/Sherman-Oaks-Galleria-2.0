@@ -1,6 +1,30 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Neighborhood and parking update
+
+The unfinished building immediately south of Executive Tower is now a **blue-gray parking garage with five usable decks**, based on the open-deck character of the garage behind the Galleria. Floors are 2.91 m apart, and four ramp flights connect the ground entrance to the roof. Parking markings, guardrails, columns and lights complete the structure. Three parked cars can be driven, including one on the roof; they are appended after the Montana van so existing vehicle identities stay stable. The fleet now contains 47 vehicles.
+
+The **original Imperial Bank tower and Warner Bros. animation studio remain through all three developed eras**. The 2000s replacement tower has been removed. A ground-level forecourt preserves the studio's south entrance, and a broad eight-tread staircase joins it to the modern plaza. The studio retains its classic art and discoveries in the 2000s, while the Animaniacs addition still belongs to the 1990s.
+
+**Thirty-two compact scenery buildings** fill open neighborhood spaces. Narrow one- and two-story volumes use six architectural styles: brick storefronts, Art Deco offices, Spanish offices, walkups, midcentury buildings and workshops. Their storefront names are fictional. These are closed decorative buildings with solid walls, readable frontage and clear routes around them. Roofs, awnings, balconies and projecting trim also participate in vehicle and flight clearance. They appear in every developed era and disappear with the neighborhood in the 1880s.
+
+**Valley Bank** stands immediately west of McDonald's, with an enterable lobby and a **Montana Realty Co. van** parked in front. The van uses Jared's supplied original JPEG on both sides, facing outward and readable from either side. It joins the ordinary driving, pickup and exploration systems. The bank's placement keeps the existing car-wash route open.
+
+| View | Bookmark |
+| --- | --- |
+| Executive Tower south parking | `#executive-parking` |
+| Executive parking roof deck | `#executive-parking-roof` |
+| Retained Imperial Bank tower | `#imperial-tower` |
+| Warner Bros. animation studio | `#animation-studio` |
+| Compact neighborhood storefronts | `#neighborhood-street` |
+| Valley Bank and Montana Realty van | `#ventura-bank` |
+| Valley Bank lobby | `#ventura-bank-interior` |
+
+These shared bookmarks keep the selected developed era. Seven current model viewpoints have three-era still strips. The modern sky and Retrowave anchors also show the retained tower and current neighborhood. The offline export embeds the supplied Montana Realty JPEG, so the van's logo remains available without a network connection.
+
+Focused verification uses the production movement and vehicle code alongside actual mesh intersections. The Imperial check confirms 2,976 identical tower triangles across all three eras. The infill check covers 32 parcels, 27,816 walking samples, 3,480 roof/overhang rays and 96 controlled car stops, with protected landmark lots and roads kept clear. The interior, modern circulation, exploration, hidden-vehicle and movie-vehicle checks also passed during integration. Reproduce the focused checks with `node tools/check-imperial-preservation.mjs`, `node tools/check-neighborhood-infill.mjs`, `node tools/check-executive-parking.mjs` and `node tools/check-montana-bank.mjs`.
+
 ## Retrowave
 
 Select **Retrowave** in the same menu as Day, Night and Xmas. Roads, sidewalks, parking and the other ground surfaces become a nearly black purple plane with a continuous neon graph-paper grid. Fine violet lines mark 3 m squares, with brighter pink lines every 15 m. Road markings remain readable. Three much taller, jagged purple mountain ranges have alternating facets and lavender wire edges.

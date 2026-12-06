@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {executiveTower,towerPoint,towerLocal,towerRect,towerRoofStop} from './executive-tower-plan.mjs';
+import {buildExecutiveParking} from './executive-parking.mjs';
 
 const SCALE=.31;
 const interpolate=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
@@ -233,32 +234,9 @@ export function buildExecutiveTower(building,{material,canvasMap,add,at,shape,pa
   {ink:'#fff5d9',paper:'#4c4241',face:'64px Georgia'});
 }
 
-// Low parking structure along Dickens, contiguous with the south end of the
-// tower. The edge on the shared wall is hidden, the exposed west side is open.
-export function buildExecutiveGarage(building,{material,at,shape,panel,box}){
- const ring=building.outline,inside=insetRing(ring,1.38);
- const shell=material('Executive garage precast facing',0xbfb9ac,{roughness:.88});
- const trim=material('Executive garage coping',0xd3cdbf,{roughness:.76});
- const deck=material('Executive garage deck',0x77776f,{roughness:.91});
- const iron=material('Executive garage barrier rail',0x565a56,{roughness:.70});
- const opening=material('Executive garage shaded interior',0x44484a,{roughness:.88});
- const back=insetRing(ring,4.0);
- for(let f=0;f<building.floors;f++){
-  const y=(f+1)*2.8;shape(ring,[],y,deck);
-  for(let i=4;i<ring.length;i++){
-   const j=(i+1)%ring.length,a=ring[i],b=ring[j];
-   const span=at(a,0).distanceTo(at(b,0)),bays=Math.max(1,Math.round(span/6.5));
-   panel(a,b,y+.24,.91,.46,shell);
-   panel(a,b,y+.72,.10,.48,trim);
-   panel(inside[i],inside[j],y-.93,.085,.085,iron);
-   panel(back[i],back[j],y-1.28,2.58,.12,opening);
-   for(let k=0;k<bays;k++){
-    const pos=interpolate(a,b,k/bays);
-    box(pos,y-1.39,.75,2.8,.75,shell);
-   }
-  }
- }
-}
+// The neighboring garage uses the same open-deck language as north parking,
+// with a distinct blue-gray palette and a shared drivable ramp plan.
+export function buildExecutiveGarage(building,kit){buildExecutiveParking(kit)}
 
 // A single small cabin is shared by all three mall eras. The controller moves
 // only this group; the shaft, lobby, and observation roof remain static.

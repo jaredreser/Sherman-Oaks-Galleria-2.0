@@ -5,9 +5,9 @@ import {animationAtlasRegions,createAnimationStudioCanvas} from './animation-stu
 const SCALE=.31;
 const rectOutline=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
 
-// Called inside the legacy exterior batch. All furniture is static.
-// The Batman tribute is visible in both classic eras. Only the Animaniacs
-// addition uses the 1990s finish batch, without introducing a scene loop.
+// Called inside the retained Imperial Bank exterior batch. All furniture is
+// static. The Batman tribute survives in all developed eras. Only the
+// Animaniacs addition uses the 1990s finish batch, without a scene loop.
 export function buildAnimationStudio({material,box:worldBox,panel:worldPanel,cylinder:worldCylinder,shape:worldShape,sign:worldSign,add,at:worldAt,renovatedHistoric=draw=>draw()}){
  // Relocate the whole existing asset collection without duplicating textures
  // or creating another scene. Furniture retains its original dimensions.

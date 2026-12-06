@@ -25,6 +25,8 @@ import {buildLaReina} from './la-reina.mjs';
 import {buildHayvenhurstCorners} from './hayvenhurst-corners.mjs';
 import {buildEncinoIhop} from './encino-ihop.mjs';
 import {buildEncinoMcdonalds} from './encino-mcdonalds.mjs';
+import {buildMontanaBank} from './montana-bank.mjs';
+import {buildNeighborhoodInfill} from './neighborhood-infill.mjs';
 import {buildVentura76} from './ventura-76.mjs';
 import {buildStCyril} from './st-cyril.mjs';
 import {buildMcgeesStorage} from './mcgees-storage.mjs';
@@ -302,7 +304,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   }
  }
  for(const b of districtBuildings){
-  const draw=['corner','middle','north-office','imperial','may','rubins'].includes(b.id)?historic:fn=>fn();
+  const draw=['corner','middle','north-office','may','rubins'].includes(b.id)?historic:fn=>fn();
   draw(()=>{
   if(b.id==='courtyard-marriott'){
    buildCourtyardMarriott({box,panel,shape,sign,canvasMap,material,add,at,white,buff,curb,dark,bronze,asphalt,snowCaps});return;
@@ -330,7 +332,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
    buildExecutiveTower(b,{material,canvasMap,add,at,shape,panel,box,lettering,trim,snowCaps,modernOnly});return;
   }
   if(b.id==='executive-garage'){
-   buildExecutiveGarage(b,{material,at,shape,panel,box});
+   buildExecutiveGarage(b,{material,at,shape,panel,box,quad,beam,sign,lettering,snowCaps});
    return;
   }
   if(b.id==='ventura-commercial'){buildVenturaNeighbor(b,{slab,shape,box,panel,material,smoked,buff,trim,dark,curb});return}
@@ -474,6 +476,8 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  const boulevardKit={material,box,panel,beam,cylinder,shape,add,at,quad,canvasMap,historic,modernOnly,original,renovated,originalHistoric,renovatedHistoric,snowCaps};
  buildEncinoIhop(boulevardKit);
  buildEncinoMcdonalds(boulevardKit);
+ buildMontanaBank(boulevardKit);
+ buildNeighborhoodInfill(boulevardKit);
  buildStCyril(boulevardKit);
  buildMcgeesStorage(boulevardKit);
  buildHouseOfBilliards(boulevardKit);

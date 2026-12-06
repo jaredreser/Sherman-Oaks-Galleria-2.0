@@ -22,6 +22,9 @@ import {hayvenhurstCorners,cornersPlaceAt} from './hayvenhurst-corners-plan.mjs'
 import {venturaDiningStop} from './ventura-dining-plan.mjs';
 import {encinoIhop} from './encino-ihop-plan.mjs';
 import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
+import {montanaBank,montanaBankInside} from './montana-bank-plan.mjs';
+import {executiveParking,executiveParkingStops} from './executive-parking-plan.mjs';
+import {neighborhoodBuildings,neighborhoodStop} from './neighborhood-infill-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
 import {stCyril} from './st-cyril-plan.mjs';
 import {mcgeesStorage} from './mcgees-storage-plan.mjs';
@@ -32,7 +35,7 @@ import {casaDeCadillac} from './casa-de-cadillac-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
 import {encinoCarWash} from './encino-car-wash-plan.mjs';
 import {mobilStation} from './mobil-station-plan.mjs';
-import {electronicsStop,regionalPlaces,retrowaveHorizon} from './district-plan.mjs';
+import {electronicsStop,regionalPlaces,retrowaveHorizon,imperialTowerStop} from './district-plan.mjs';
 import {wireTradeCounter} from './trade-counter.mjs';
 import {stockFor} from './store-stock.mjs';
 import {shopFontFamilies} from './shop-signs.mjs';
@@ -438,10 +441,10 @@ const pinball=createFelixPinball($,()=>{
 });
 function closeArcadeGames(){canyon.close();pinball.close()}
 const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,film);dirty=true});
-const boulevardParcels=[encinoIhop,encinoMcdonalds,stCyril,ventura76,mcgeesStorage,blockbusterVideo,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
+const boulevardParcels=[encinoIhop,encinoMcdonalds,montanaBank,stCyril,ventura76,mcgeesStorage,blockbusterVideo,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
- modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon];
+ modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,...executiveParkingStops,neighborhoodStop];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -697,7 +700,7 @@ function changeFinish(finish,bookmark=false){
   }
   if(driving>=0){const car=cars[driving];[x,z]=world([car.x,car.z]);eyeY=y=car.y;yaw=car.yaw}
   else settleEraPose();
-  const sharedView=onTowerRoof(...grid([x,z]))||inTowerLobby(...grid([x,z]))||viewId===towerEntranceStop.id||viewId===retrowaveHorizon.id;
+  const sharedView=onTowerRoof(...grid([x,z]))||inTowerLobby(...grid([x,z]))||viewId===towerEntranceStop.id||viewId===retrowaveHorizon.id||places.some(p=>p.id===viewId&&p.shared);
   if(!sharedView){
    walkFov=69;lensShift=0;leavingPhoto=false;projectView();
    if(in2000s())viewId=modernPlaces.reduce((best,p)=>Math.hypot(...p.p.map((v,i)=>v-grid([x,z])[i]))<Math.hypot(...best.p.map((v,i)=>v-grid([x,z])[i]))?p:best,modernPlaces[0]).id;
@@ -828,6 +831,10 @@ function isOutside(gx,gz){
 }
 const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,...boulevardParcels];
 function streetLocation(gx,gz){
+ if(inside(gx,gz,executiveParking.outline))return 'Executive parking · '+(Math.abs(y-executiveParking.roof)<.34?'Roof deck':'Deck '+(Math.round(y/executiveParking.rise)+1));
+ const sharedStop=places.find(p=>p.id===viewId&&p.shared);
+ if(sharedStop&&Math.hypot(gx-sharedStop.p[0],gz-sharedStop.p[1])<12&&Math.abs(y-(sharedStop.height??0))<.35)return sharedStop.name;
+ if(Math.hypot(gx-neighborhoodStop.p[0],gz-neighborhoodStop.p[1])<60)return neighborhoodStop.name;
  if(viewId===retrowaveHorizon.id&&Math.hypot(gx-retrowaveHorizon.p[0],gz-retrowaveHorizon.p[1])<12&&Math.abs(y-retrowaveHorizon.height)<.35)return retrowaveHorizon.name;
  if(!in2000s()&&Math.hypot(gx-publicPhones.target[0],gz-publicPhones.target[1])<13)return publicPhones.name;
  for(const {visitorStop} of streetLandmarks){
@@ -964,13 +971,13 @@ function updateLabels(){
   if(feature){nearVisit=feature.stop;$('visit-action').textContent=feature.game==='pinball'?'Play Felix pinball · E':'Play Thunder Blade · E'}
   updateCarPrompt(towerX,towerZ);bikePrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
- const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y),inBlockbuster=insideBlockbusterVideo(towerX,towerZ,y);
- if(inMarket||inBilliards||inBlockbuster||(!in2000s()&&Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
+ const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y),inBlockbuster=insideBlockbusterVideo(towerX,towerZ,y),inBank=montanaBankInside(towerX,towerZ,y),inExecutiveParking=inside(towerX,towerZ,executiveParking.outline)&&y>=-.34&&y<=executiveParking.roof+.34;
+ if(inMarket||inBilliards||inBlockbuster||inBank||inExecutiveParking||(Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])$(id).hidden=true;
   const era=in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s';
-  $('level').textContent=era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':inBlockbuster?' · VIDEO STORE':' · ANIMATION STUDIO');
-  $('location-name').textContent=inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':inBlockbuster?'Blockbuster Video · VHS shelves':'Imperial Bank · Warner Bros. animation studio';
+  $('level').textContent=era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':inBlockbuster?' · VIDEO STORE':inBank?' · BANK LOBBY':inExecutiveParking?' · PARKING GARAGE':' · ANIMATION STUDIO');
+  $('location-name').textContent=inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':inBlockbuster?'Blockbuster Video · VHS shelves':inBank?'Valley Bank · Montana Realty Co. van outside':inExecutiveParking?streetLocation(towerX,towerZ):'Imperial Bank · Warner Bros. animation studio';
   updateCarPrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
  if(in2000s()){
@@ -1078,6 +1085,7 @@ function drawLowerMap(g,draw,frame){
  g.font='11px Arial';g.fillText('Both ramps connect to the same garage.',17,415);g.textAlign='right';g.fillText('N ↑',322,42);g.restore();
 }
 function drawPropertyMap(draw){
+ for(const b of neighborhoodBuildings)draw(b.outline,b.floors===2?'#bcb6a5':'#cec9b4','#8d9786');
  for(const site of boulevardParcels)draw(site.buildingOutline,'#c3c7b3','#83917a');
  for(const building of hayvenhurstCorners.buildings)draw(building.outline,'#c3c7b3','#83917a');
  draw(gelsonsMarket.buildingOutline,'#c3c7b3','#83917a');
@@ -1087,7 +1095,7 @@ function drawPropertyMap(draw){
  if(in2000s())for(const b of modernBuildings)draw(b.poly,'#c7cfc4','#6e8780');
  else{draw(outer[0],'#b3bca6','#6c7d66');draw(rectOutline(anchorBounds),'#b3bca6','#6c7d66')}
  for(const b of districtBuildings){
-  if(in2000s()&&['corner','middle','north-office','imperial','may','rubins'].includes(b.id))continue;
+  if(in2000s()&&['corner','middle','north-office','may','rubins'].includes(b.id))continue;
   draw(b.outline||rectOutline(b.bounds),'#c3c7b3','#83917a');
  }
 }
@@ -1577,7 +1585,8 @@ function positionCarCamera(car){
 function lightingArea(gx,gz){
  if(inWilderness()||(driving>=0&&isFlying(cars[driving])))return 'outdoor';
  if(gelsonsInside(gx,gz,y))return 'gelsons-market';
- if(!in2000s()&&Math.abs(y)<.34&&insideAnimationStudio(gx,gz))return 'animation-studio';
+ if(montanaBankInside(gx,gz,y))return 'ventura-bank';
+ if(Math.abs(y)<.34&&insideAnimationStudio(gx,gz))return 'animation-studio';
  if(in2000s()&&insideTowerRecords(gx,gz,y))return 'record-store';
  return isOutside(gx,gz)?'outdoor':y<-.5?'lower':'interior';
 }

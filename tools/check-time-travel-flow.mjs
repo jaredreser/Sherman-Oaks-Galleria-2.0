@@ -34,6 +34,9 @@ import {venturaCenterZ,hayvenhurstRoad} from '../dist/road-grid.mjs';
 import {valleyTributes} from '../dist/valley-tributes.mjs';
 import {insideTowerRecords} from '../dist/tower-records-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from '../dist/gelsons-market-plan.mjs';
+import {montanaBank,montanaBankInside} from '../dist/montana-bank-plan.mjs';
+import {executiveParking,executiveParkingStops} from '../dist/executive-parking-plan.mjs';
+import {neighborhoodStop} from '../dist/neighborhood-infill-plan.mjs';
 import {houseOfBilliards,insideHouseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {blockbusterVideo,insideBlockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
 import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
@@ -151,7 +154,7 @@ function harness(){
   setDriver(slot){this.driver=slot},setWilderness(value){this.natural=value},setEra(value){this.era=value}};
  const window={matchMedia:()=>({matches:false})};window.self=window.top=window;
  const location=new URL('https://example.test/');
- const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,insideCornerOffice,roofServiceLanding,
+ const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,montanaBank,montanaBankInside,executiveParking,executiveParkingStops,neighborhoodStop,insideCornerOffice,roofServiceLanding,
   movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
@@ -466,7 +469,7 @@ console.log('Retrowave controller passed: sixth-menu option, era-preserving book
 
 // Shared neighborhood interiors must retain the era on visits and bookmarks.
 const storefronts=harness(),store=storefronts.ctx,storeFlow=storefronts.flow;
-for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video']){
+for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio']){
  assert(storeFlow.changeFinish(era));
  const stop=storeFlow.linkedPlace(id);
  assert(stop,'Missing shared storefront bookmark '+id);
@@ -475,7 +478,7 @@ for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards
  assert.equal(store.timeTravel.era,era,'Storefront visit changed era: '+id);
  assert.equal(store.y,stop.height??0,'Storefront arrival height: '+id);
 }
-console.log('Storefront controller passed: exterior, pool-hall and video-store interior bookmarks retain all three developed eras.');
+console.log('Neighborhood controller passed: storefronts, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.');
 
 // Exercise the production lighting dropdown, including changes after lockout.
 // Each different setting restores exactly five switches without granting the

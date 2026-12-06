@@ -3,6 +3,7 @@ import {world} from './plan.mjs';
 import {trailArrival} from './ventura-trail.mjs';
 import {gelsonsMarket} from './gelsons-market-plan.mjs';
 import {animationStudio} from './animation-studio-plan.mjs';
+import {montanaBank} from './montana-bank-plan.mjs';
 import {ATMOSPHERE_PALETTES,atmosphereVertexShader,atmosphereFragmentShader,createAtmosphereUniforms} from './atmosphere-sky.mjs';
 import {RETROWAVE_PALETTE,retrowaveVertexShader,retrowaveFragmentShader,createRetrowaveUniforms} from './retrowave-sky.mjs';
 
@@ -23,7 +24,8 @@ export function createMallLighting(scene,renderer){
  const indoorFocus={
   'gelsons-market':world(gelsonsMarket.interiorCenter),
   'animation-studio':world(animationStudio.labelPoint),
-  'record-store':world([402.36,425])
+  'record-store':world([402.36,425]),
+  'ventura-bank':world(montanaBank.interiorStop.p)
  };
  const color=()=>({value:new T.Vector3()});
  const uniforms={horizon:color(),zenith:color(),litCloud:color(),darkCloud:color(),lightDir:color(),cover:{value:.49},night:{value:0},dusk:{value:0},daySun:{value:0}};

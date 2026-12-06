@@ -26,7 +26,9 @@ const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],he
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:37,props:16,cars:43,specials:10,eggs:30,eras:4,portals:1});
+ {areas:37,props:16,cars:fleetHomes.length,
+  specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
+  eggs:30,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
  assert.equal(new Set(items.map(item=>item.id)).size,items.length,`${group} IDs must be unique`);
  assert.ok(items.every(item=>typeof item.id==='string'&&item.label),`${group} needs readable labels`);
@@ -220,8 +222,8 @@ for(const {id} of explorationCatalog.specials){
  assert.equal(progress.has('specialFound','ecto-1'),true,'Driving implies the specialty vehicle was found');
  for(const args of [[-1,2],[fleetHomes.length,2],[.5,2],[0,-5],[0,NaN],[0,Infinity]])assert.equal(observer.recordDriving(...args),false);
  for(let i=0;i<fleetHomes.length;i++)observer.recordDriving(i,2);
- assert.equal(progress.snapshot().counts.cars.found,43);
- assert.equal(progress.snapshot().counts.specialDriven.found,10);
+ assert.equal(progress.snapshot().counts.cars.found,fleetHomes.length);
+ assert.equal(progress.snapshot().counts.specialDriven.found,explorationCatalog.specials.length);
 }
 {
  const {progress,observer}=fresh(),center=(freewayDeck.west+freewayDeck.east)/2;
@@ -234,13 +236,14 @@ for(const {id} of explorationCatalog.specials){
  assert.equal(progress.has('eggs','tunnel-keepsakes'),true,'Actual tunnel plaque viewpoint finds keepsakes');
  assert.equal(progress.snapshot().counts.eggs.found,1,'Other bonus discoveries require controller events');
 }
-// Studio discoveries require entry, the correct decade, and a view of the prop.
+// The retained studio survives all developed eras. Discoveries still require
+// entry, the correct floor and a view of the prop; natural ground has no studio.
 for(const egg of Object.values(animationStudioDiscoveries)){
  for(const era of egg.eras){
   const {progress,observer}=fresh(),state=stateAt(egg,era);
   observer.sample({...state,yaw:state.yaw+Math.PI});
   observer.sample({...state,height:state.height+RISE});
-  observer.sample({...state,era:'modern'});
+  observer.sample({...state,era:'wilderness'});
   assert.equal(progress.has('eggs',egg.id),false,egg.id+' stays undiscovered from another floor, era or direction');
   observer.sample(state);
   assert.equal(progress.has('eggs',egg.id),true,egg.id+' can be found at its actual prop viewpoint');

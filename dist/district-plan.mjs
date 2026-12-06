@@ -15,6 +15,9 @@ import {hayvenhurstCorners,cornersGroundBlocked} from './hayvenhurst-corners-pla
 import {venturaDiningStop} from './ventura-dining-plan.mjs';
 import {encinoIhop,ihopGroundBlocked} from './encino-ihop-plan.mjs';
 import {encinoMcdonalds,mcdonaldsGroundBlocked} from './encino-mcdonalds-plan.mjs';
+import {montanaBank,montanaBankGroundBlocked} from './montana-bank-plan.mjs';
+import {executiveParkingHeight,executiveParkingStops} from './executive-parking-plan.mjs';
+import {neighborhoodGroundBlocked,neighborhoodStop} from './neighborhood-infill-plan.mjs';
 import {ventura76,station76GroundBlocked} from './ventura-76-plan.mjs';
 import {stCyril,churchHeightAt} from './st-cyril-plan.mjs';
 import {mcgeesStorage,mcgeesGroundBlocked} from './mcgees-storage-plan.mjs';
@@ -112,12 +115,17 @@ export const streetTrees = [
  [94,620],[180,621],[267,620],[326,621],[402,621],[553,441],[554,366],
  [559,268],[559,169],[615,618],[681,618]
 ].map(p=>p[1]>=500?venturaPoint(p):p).filter(([x,z])=>!(x>=55&&x<=301&&z>=425&&z<502));
+export const imperialTowerStop={id:'imperial-tower',name:'Imperial Bank · original tower',directoryName:'Imperial Bank · Warner Bros. tower',
+ p:[550,210],target:[386,46],height:0,level:0,pitch:.29,fov:60,outdoor:true,regional:true,shared:true};
 export const regionalPlaces=[
+ imperialTowerStop,
  ...castleParkStops,
  {...laReinaPlan.visitorStop,outdoor:true,regional:true},
  hayvenhurstCorners.visitorStop,
  gelsonsMarket.visitorStop,gelsonsMarket.interiorStop,
  encinoCarWash.visitorStop,venturaDiningStop,encinoIhop.visitorStop,encinoMcdonalds.visitorStop,
+ montanaBank.visitorStop,montanaBank.interiorStop,
+ ...executiveParkingStops,neighborhoodStop,
  stCyril.visitorStop,ventura76.visitorStop,mcgeesStorage.visitorStop,casaDeCadillac.visitorStop,
  houseOfBilliards.visitorStop,houseOfBilliards.interiorStop,mulberryPizza.visitorStop,
  blockbusterVideo.visitorStop,blockbusterVideo.interiorStop,
@@ -182,6 +190,10 @@ export const anchorWalls=[
 export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(!inRect(x,z,regionalBounds))return null;
  if(intersectionFurnitureBlocked(x,z,previous))return null;
+ const studio=animationStudioHeight(x,z,previous);
+ if(studio!==undefined)return studio;
+ const parking=executiveParkingHeight(x,z,previous);
+ if(parking!==undefined)return parking;
  const tower=executiveTowerHeight(x,z,previous);
  if(tower!==undefined)return tower;
  const regional=regionalRoadHeight(x,z,previous);
@@ -201,7 +213,7 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  const blockbuster=blockbusterHeight(x,z,previous);
  if(blockbuster!==undefined)return blockbuster;
  if(station76GroundBlocked(x,z,previous)||ihopGroundBlocked(x,z,previous)||mcdonaldsGroundBlocked(x,z,previous))return null;
- if(gelsonsGroundBlocked(x,z,previous))return null;
+ if(gelsonsGroundBlocked(x,z,previous)||montanaBankGroundBlocked(x,z,previous)||neighborhoodGroundBlocked(x,z,previous))return null;
  if(mobilGroundBlocked(x,z,previous)||carWashGroundBlocked(x,z,previous))return null;
  const theatre=laReinaHeight(x,z,previous);
  if(theatre!==undefined)return theatre;
@@ -227,8 +239,6 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(!modern&&(inRect(x,z,plazaBounds)||inRect(x,z,plazaLink)))return Math.abs(previous-rise)<.34?rise:null;
  if(Math.abs(previous)>.34 || !modern&&anchorWalls.some(edge=>nearSegment(x,z,edge)))return null;
  if(!modern){
-  const studio=animationStudioHeight(x,z,previous);
-  if(studio!==undefined)return studio;
   const corner=cornerOfficeHeight(x,z,previous);
   if(corner!==undefined)return corner;
  }
@@ -243,7 +253,7 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(motorInnFixture(x,z)||sevenElevenFixture(x,z)||!modern&&rubinsFixture(x,z)||
    (!modern||z< -50.1)&&northArrivalBlocked(x,z,nearSegment))return null;
  for(const {id,bounds,outline} of districtBuildings){
-  if(id==='may'||id==='north-garage'||modern&&['corner','middle','north-office','imperial','rubins'].includes(id))continue;
+  if(id==='may'||id==='north-garage'||id==='executive-garage'||modern&&['corner','middle','north-office','rubins'].includes(id))continue;
   if(!inRect(x,z,bounds))continue;
   const cornerBlocked=cornerOfficeGroundBlocked(id,x,z,.45);
   if(cornerBlocked!==undefined){if(cornerBlocked)return null;continue}

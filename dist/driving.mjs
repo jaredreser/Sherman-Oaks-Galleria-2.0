@@ -23,6 +23,9 @@ import {laReinaVehicleBlocked} from './la-reina-plan.mjs';
 import {cornersVehicleBlocked} from './hayvenhurst-corners-plan.mjs';
 import {ihopVehicleBlocked} from './encino-ihop-plan.mjs';
 import {mcdonaldsVehicleBlocked} from './encino-mcdonalds-plan.mjs';
+import {montanaVanSpec,montanaBankVehicleBlocked} from './montana-bank-plan.mjs';
+import {executiveParkingHeight,executiveParkingCeiling,executiveParkedCars} from './executive-parking-plan.mjs';
+import {neighborhoodGroundBlocked} from './neighborhood-infill-plan.mjs';
 import {station76VehicleBlocked} from './ventura-76-plan.mjs';
 import {churchVehicleBlocked} from './st-cyril-plan.mjs';
 import {mcgeesVehicleBlocked} from './mcgees-storage-plan.mjs';
@@ -67,7 +70,8 @@ export const fleetHomes=[
   const profile=i%3===0?'wagon':'sedan';
   return {p,y:-RISE,yaw,profile,paint:undergroundPaint[color],roof:0xe1d8c1,name:color[0].toUpperCase()+color.slice(1)+' '+profile};
  }),
- deloreanHome,...movieVehicleHomes,...hiddenVehicleHomes,fireTruckHome,angelyneCorvetteHome
+ deloreanHome,...movieVehicleHomes,...hiddenVehicleHomes,fireTruckHome,angelyneCorvetteHome,montanaVanSpec,
+ ...executiveParkedCars.map(({p,angle,tint,y},i)=>({p,y,yaw:Math.PI/2-angle,profile:i===1?'wagon':'sedan',paint:paints[tint],roof:roofs[tint],name:finishes[tint]+' executive parking '+(i===1?'wagon':'sedan')}))
 ];
 export function createDriveState(home=playerCarSpawn){
  return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,
@@ -92,11 +96,11 @@ export function carContains(car,x,z,y,margin=0){
  const s=Math.sin(car.yaw),c=Math.cos(car.yaw);
  return Math.abs(dx*s-dz*c)<halfLength+margin&&Math.abs(dx*c+dz*s)<halfWidth+margin;
 }
-const replacedBuildings=new Set(['corner','middle','north-office','imperial','may','rubins']);
+const replacedBuildings=new Set(['corner','middle','north-office','may','rubins']);
 const raisedOldPlazas=[plazaBounds,plazaLink,plazaStairs];
 const raisedModernPlazas=[modernPlaza.poly,...modernStairs.filter(s=>s.wide).map(s=>s.poly)];
 function groundBuilding(x,z,modern){
- if(districtBuildings.some(({id,bounds,outline})=>id!=='north-garage'&&
+ if(districtBuildings.some(({id,bounds,outline})=>id!=='north-garage'&&id!=='executive-garage'&&
   !(modern&&replacedBuildings.has(id))&&(cornerOfficeGroundBlocked(id,x,z)??(inRect(x,z,bounds)&&(!outline||pointInOutline(x,z,outline))))))return true;
  if(sceneryBuildingBounds.some(bounds=>inRect(x,z,bounds)))return true;
  if(modern)return modernBuildings.some(b=>inRect(x,z,b.bounds)&&modernInside(x,z,b.poly))||
@@ -120,6 +124,8 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  const highway=freewayVehicleHeight(x,z,previous);
  if(highway!==undefined)return existingSurface(highway);
  if(pointNearRiver(x,z)&&!onSepulveda(x,z))return passage??null;
+ const executiveGarage=executiveParkingHeight(x,z,previous,{bodyHeight,margin:.16});
+ if(executiveGarage!==undefined)return existingSurface(executiveGarage);
  const garage=northGarageHeight(x,z,previous);
  if(garage!==undefined)return existingSurface(garage);
  // A jump can land on an actual roof. Only an adjacent matching surface can
@@ -148,7 +154,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(billiardsVehicleBlocked(x,z,previous,bodyHeight)||blockbusterVehicleBlocked(x,z,previous,bodyHeight)||mulberryVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(station76VehicleBlocked(x,z,previous,bodyHeight)||churchVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(ihopVehicleBlocked(x,z,previous,bodyHeight)||mcdonaldsVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
- if(gelsonsVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
+ if(gelsonsVehicleBlocked(x,z,previous,bodyHeight)||montanaBankVehicleBlocked(x,z,previous,bodyHeight)||neighborhoodGroundBlocked(x,z,previous,bodyHeight))return passage??null;
  if(carWashGroundBlocked(x,z,previous)||previous+bodyHeight+.05>carWashCanopyCeiling(x,z))return passage??null;
  if(mobilGroundBlocked(x,z,previous)||previous+bodyHeight+.05>mobilCanopyCeiling(x,z)||laReinaVehicleBlocked(x,z,bodyHeight))return passage??null;
  if(castleParkVehicleBlocked(x,z)||fireStationVehicleBlocked(x,z))return passage??null;
@@ -167,7 +173,7 @@ function launchHeight(x){
 // Match the existing rendered parking slabs, ramp undersides and low headers.
 // Only taller custom bodies use this extra gate; ordinary cars keep their routes.
 function parkingCeiling(x,z,floor){
- let ceiling=Infinity;
+ let ceiling=executiveParkingCeiling(x,z,floor);
  const overhead=(bottom,top=bottom)=>{if(top>floor+.05)ceiling=Math.min(ceiling,bottom)};
  if(inRect(x,z,northGarageBounds)){
   // buildNorthArrival leaves this rectangle open for four .19 m ramp flights.
