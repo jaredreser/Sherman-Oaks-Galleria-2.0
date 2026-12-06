@@ -41,6 +41,7 @@ import {regionalAccessSolidHeight,regionalAccessHeight} from './regional-access-
 import {genestaParkFlightHeight} from './genesta-park-plan.mjs';
 import {northRetailFlightHeight,northRetailRoofHeight} from './north-retail-plan.mjs';
 import {valleyCollegeFlightHeight,valleyCollegeRoofHeight} from './valley-college-plan.mjs';
+import {fashionSquareFlightHeight,fashionSquareRoofHeight} from './fashion-square-plan.mjs';
 import {onBoulevard,hayvenhurstSignalHeight} from './road-grid.mjs';
 import {modernBuildings,modernCanopies,modernEntranceCanopyHeight,modernEntranceOverhangHeight,modernRotunda,modernSurfaces,modernStairs,modernInside} from './modern-galleria-plan.mjs';
 import {wildernessHeightAt,wildernessSolidHeight} from './wilderness.mjs';
@@ -122,6 +123,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  lift(genestaParkFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
  lift(northRetailFlightHeight(x,z));
  lift(valleyCollegeFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
+ lift(fashionSquareFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,ignoreStreetFixtures}));
  for(const h of roadHeights(x,z,true))lift(h);
  lift(airportFlightHeight(x,z));
  // This northern airport parcel is clear of the older city landmarks.
@@ -307,7 +309,8 @@ function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  const access=wilderness?undefined:regionalAccessHeight(car.x,car.z,0,{vehicle:true,bodyHeight:body.height});
  const retail=wilderness?undefined:northRetailRoofHeight(car.x,car.z);
  const college=wilderness?undefined:valleyCollegeRoofHeight(car.x,car.z);
- const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,retail,college,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
+ const fashion=wilderness?undefined:fashionSquareRoofHeight(car.x,car.z);
+ const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,retail,college,fashion,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
   .filter(h=>Number.isFinite(h)&&h<=car.y+.3).sort((a,b)=>b-a);
  const solid=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
  if(!Number.isFinite(solid)||!wilderness&&pointNearRiver(car.x,car.z)&&!roadHeights(car.x,car.z).length&&!Number.isFinite(basin)&&!Number.isFinite(access))return null;

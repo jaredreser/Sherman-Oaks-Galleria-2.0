@@ -20,6 +20,7 @@ import {executiveParkingHeight,executiveParkingStops} from './executive-parking-
 import {neighborhoodGroundBlocked,neighborhoodStop,neighborhoodRetailStops} from './neighborhood-infill-plan.mjs';
 import {northRetailHeight,northRetailStops} from './north-retail-plan.mjs';
 import {valleyCollegeHeight,valleyCollegeStops} from './valley-college-plan.mjs';
+import {fashionSquareHeight,fashionSquareStops} from './fashion-square-plan.mjs';
 import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
 import {airportGroundBlocked,airportStops} from './van-nuys-airport-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
@@ -135,7 +136,7 @@ export const regionalPlaces=[
  encinoCarWash.visitorStop,venturaDiningStop,encinoIhop.visitorStop,encinoMcdonalds.visitorStop,
  montanaBank.visitorStop,montanaBank.interiorStop,
  ...executiveParkingStops,neighborhoodStop,
- ...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,
+ ...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...fashionSquareStops,
  ...airportStops,airwolfStop,...basinStops,...regionalAccessStops,genestaPark.visitorStop,
  stCyril.visitorStop,ventura76.visitorStop,mcgeesStorage.visitorStop,casaDeCadillac.visitorStop,
  houseOfBilliards.visitorStop,houseOfBilliards.interiorStop,mulberryPizza.visitorStop,
@@ -209,6 +210,8 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(retail!==undefined)return retail;
  const college=valleyCollegeHeight(x,z,previous);
  if(college!==undefined)return college;
+ const fashion=fashionSquareHeight(x,z,previous);
+ if(fashion!==undefined)return fashion;
  // The open roof shares this footprint with the ground-floor studio. Resolve
  // its elevation first so landing and exiting never snap down into the suite.
  const imperialRoof=imperialRooftopHeight(x,z,previous);

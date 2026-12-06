@@ -1,6 +1,25 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Sherman Oaks Fashion Square
+
+**Sherman Oaks Fashion Square fills the open eastern area north of Ventura, south of the 101 and east of the 405.** Turn north from Ventura just west of Casa de Cadillac to reach its southern parking entrance. The northern entrance connects to the East Valley road. A perimeter drive links the two approaches and the parking courts.
+
+The compressed mall has two substantial pale department-store anchors, a glazed central entrance, a walkable ground-floor concourse and a skylit center court with a circular fountain, palms and seating. The east anchor borrows the photographed arched glazing and curved blue-gray canopy; the west anchor has the broad rounded facade. Individual shop and anchor interiors are closed, while the main concourse and outdoor grounds can be explored. The building reuses the game's batched mall-construction helpers, materials and sign techniques.
+
+Bullock's and The Broadway identify the anchors in the 1980s and early-1990s interpretations. Macy's and Bloomingdale's identify them in the 2000s. The shared skylit architecture combines photographed details from different periods; it is a compact game interpretation, not an exact reconstruction of the earlier open-air center. The developed mall disappears in the natural landscape.
+
+**Ferris Bueller's Ferrari is parked in the front lot, west of Fashion Square's main entrance.** Walk beside it and press E to drive. Its existing movie identity, plate, racing ability and discovery are retained.
+
+| Fashion Square viewpoint | Direct bookmark |
+| --- | --- |
+| Main entrance and parking court | `#fashion-square` |
+| Skylit concourse and center court | `#fashion-square-court` |
+
+The two mall discoveries bring the current catalog to **52 areas**, alongside **31 Easter eggs and 48 vehicles**. Both bookmarks retain the selected developed era, and the regional map shows the mall and its approaches. The Directory retains ten main starting destinations.
+
+Architectural references include [MTRDC's photographed interior](https://www.mtrdc.com.au/nacht), the [City Planning existing-site photographic figures](https://planning.lacity.gov/eir/FashionSquare/DEIR/Figures/FashionSquareExpansionProject_EIR-Figures.htm), the [original contractor's 1996 renovation photographs](https://collections.lib.purdue.edu/pankow/Phase2/folder4.pdf#page=10), and the [official mall site](https://www.westfield.com/en/united-states/fashionsquare). Reference photographs guide the modeled forms and are not used as building textures.
+
 ## Los Angeles Valley College
 
 **Los Angeles Valley College occupies the airport's former neighborhood, east of LAFD Station 88 and north of the Los Angeles River.** Its academic quad begins in the vacated parcel, while the athletics grounds extend farther east. From Sepulveda, turn east directly opposite the fire station onto the college entrance road. The retained East Valley loop passes between the academic buildings and stadium, with open connections into both parts of the campus.
@@ -12,7 +31,7 @@ The compact campus includes a pale two-story library with a rust-red clerestory 
 | Los Angeles Valley College and academic quad | `#valley-college` |
 | Monarch Stadium and athletics grounds | `#monarch-stadium` |
 
-Both bookmarks retain the selected developed era and have current rendered still views for browsers without WebGL. The two campus discoveries bring the current catalog to **50 areas**, alongside **31 Easter eggs and 48 vehicles**. The Directory retains its ten main starting points.
+Both bookmarks retain the selected developed era and have current rendered still views for browsers without WebGL. The college update added two campus discoveries, reaching **50 areas** before the Fashion Square expansion above. The Directory retains its ten main starting points.
 
 The college signs use Jared's supplied institutional and athletics images directly, preserved unchanged in `valley-college-art/institutional.png` and `athletics.jpeg`. Reference photographs came from the library's [structural engineer](https://www.saifulbouquet.com/portfolio/library-learning-resource-center/) and [builder](https://www.kempbros.com/projects/los-angeles-valley-college-library-and-academic-resource-center), the [Student Union architect](https://lpadesignstudios.com/projects/los-angeles-valley-college-monarch-center), the district's [Monarch Athletic Center gallery](https://www.build-laccd.org/projects/lavc-monarch-athletic-center/), and the [stadium's venue listing](https://facilities.facilitron.com/5f31d295b9a6ad00315b4eff). Those photographs guide the models; they are not pasted onto the buildings. Both supplied logo files are embedded by the one-file offline exporter.
 

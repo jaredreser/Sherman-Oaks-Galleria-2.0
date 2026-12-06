@@ -7,13 +7,14 @@ import {streetPlaces} from '../dist/district-plan.mjs';
 import {modernPlaces,modernSiteObstacle} from '../dist/modern-galleria-plan.mjs';
 import {movieStops,filmObstacle} from '../dist/movie-locations.mjs';
 import {hiddenVehicleHomes} from '../dist/hidden-vehicles-plan.mjs';
+import {fashionSquareFerrariParking} from '../dist/fashion-square-plan.mjs';
 import {createMotorcars} from '../dist/motorcars.mjs';
 import {createDriveState,advanceCar,carBody,carContains,carExitPoint,canEnterCar,nearestParkedCar,fleetHomes} from '../dist/driving.mjs';
 
 const eras=['brick','photo','modern'],tick=1/60;
 const approaches=new Map([
  ['tmnt-van',[[-1060,-300],[-1515,-300],[-1515,-520],[-1150,-520],[-1150,-479],[-1210,-479]]],
- ['ferris-ferrari',[[-129,480],[-129,320],[-297,320]]],
+ ['ferris-ferrari',fashionSquareFerrariParking.approachRoute],
  ['kitt',[[760,550],[760,420]]],
  // The photographed Valley Center garage occupies the former direct line.
  // Follow its open south side from Sepulveda to the hidden parking apron.
@@ -85,9 +86,9 @@ for(const era of eras){
   assert(canEnterCar(car,...pickup.p,pickup.height));
   assert.equal(nearestParkedCar(fleet,...pickup.p,pickup.height),slot);
   const walk=approaches.get(home.id).map(p=>[...p]);
-  if(home.id==='tmnt-van'){
-   // The default driver door faces north. Approach from the road, then walk
-   // around the front bumper to reach the actual door without crossing the van.
+  if(home.id==='tmnt-van'||home.id==='ferris-ferrari'){
+   // These east-facing vehicles have their default driver door on the north.
+   // Walk around the front bumper from the south without crossing the body.
    const clearFront=carBody(car).halfLength+.8;
    walk.push(point(car,clearFront,3.41),point(car,clearFront,-carBody(car).halfWidth-.44));
   }

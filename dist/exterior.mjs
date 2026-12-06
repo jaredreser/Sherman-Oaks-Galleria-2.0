@@ -32,6 +32,7 @@ import {buildMontanaBank} from './montana-bank.mjs';
 import {buildNeighborhoodInfill} from './neighborhood-infill.mjs';
 import {buildNorthRetail} from './north-retail.mjs';
 import {buildValleyCollege} from './valley-college.mjs';
+import {buildFashionSquare} from './fashion-square.mjs';
 import {buildVentura76} from './ventura-76.mjs';
 import {buildStCyril} from './st-cyril.mjs';
 import {buildMcgeesStorage} from './mcgees-storage.mjs';
@@ -496,6 +497,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  buildNeighborhoodInfill(boulevardKit);
  buildNorthRetail(boulevardKit);
  buildValleyCollege(boulevardKit);
+ buildFashionSquare(boulevardKit);
  buildVanNuysAirport(boulevardKit);
  const basinDetails=buildSepulvedaBasin(boulevardKit);
  buildStCyril(boulevardKit);

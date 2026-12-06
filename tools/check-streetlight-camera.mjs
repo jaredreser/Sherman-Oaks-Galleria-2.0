@@ -18,6 +18,10 @@ import {baseFlightSolidHeight,flightSolidHeight} from '../dist/delorean-flight.m
 import {worldDamage} from '../dist/world-damage.mjs';
 import {vehicleRamp} from '../dist/vehicle-ramp-plan.mjs';
 import {freewayPassageCeiling,freewayVehiclePassages,freewayDeck,freewayDeckHeight,westPoint} from '../dist/freeway-plan.mjs';
+import {basinDamCeiling} from '../dist/sepulveda-basin-plan.mjs';
+import {northRetailCeiling} from '../dist/north-retail-plan.mjs';
+import {valleyCollegeCeiling} from '../dist/valley-college-plan.mjs';
+import {fashionSquare,fashionSquareCeiling} from '../dist/fashion-square-plan.mjs';
 
 const text=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
 const start=text.indexOf('function positionCarCamera(car){');
@@ -25,7 +29,7 @@ const source=text.slice(start,text.indexOf('\nfunction lightingArea(',start));
 assert(source.startsWith('function positionCarCamera(car){'),'Exercise the real camera controller');
 const predicate=text.match(/function isFlying\(car\)\{[^\n]+\}/)?.[0];
 assert(predicate,'Exercise the real flight-mode predicate');
-const run=new Function('s','const {carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness,in2000s,lowerParking,onParkingDrive,grid,walkHeight,flightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,camera,gaze,x,y,z,yaw,freewayPassageCeiling}=s;'+predicate+source+';positionCarCamera(s.car)');
+const run=new Function('s','const {carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness,in2000s,lowerParking,onParkingDrive,grid,walkHeight,flightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,camera,gaze,x,y,z,yaw,freewayPassageCeiling,basinDamCeiling,northRetailCeiling,valleyCollegeCeiling,fashionSquareCeiling}=s;'+predicate+source+';positionCarCamera(s.car)');
 const homes=[{id:'ordinary',profile:'ordinary car'},...['a-team-van','optimus-prime'].map(id=>fleetHomes.find(home=>home.id===id))];
 assert(homes.every(Boolean),'Include both ordinary cars and long opaque movie vehicles');
 const near=(a,b,label)=>assert(Math.abs(a-b)<1e-8,label+': '+a+' vs '+b);
@@ -34,7 +38,7 @@ function cameraAt(home,p,yaw,modern,y=0){
  const camera=new T.PerspectiveCamera(69,4/3,.065,2250);camera.rotation.order='YXZ';
  run({car,carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness:()=>false,in2000s:()=>modern,
   lowerParking,onParkingDrive,grid,walkHeight:(a,b)=>heightAt(a,b,y,0,!modern,modern),
-  flightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,camera,gaze:new T.Vector3(),x,y,z,yaw,freewayPassageCeiling});
+  flightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,camera,gaze:new T.Vector3(),x,y,z,yaw,freewayPassageCeiling,basinDamCeiling,northRetailCeiling,valleyCollegeCeiling,fashionSquareCeiling});
  const delta=camera.position.clone().sub(new T.Vector3(x,y,z));
  return {car,camera,delta,along:delta.x*Math.sin(yaw)-delta.z*Math.cos(yaw)};
 }
@@ -53,6 +57,7 @@ const poles=[
  ...intersectionStreetlights.map(lamp=>({id:lamp.id,p:lamp.p,yaw:Math.PI-lamp.yaw})),
  ...junctionMasts.map((mast,i)=>({id:'junction mast '+i,p:mast.point,yaw:Math.atan2(mast.arm[0],-mast.arm[1])})),
  ...hayvenhurstSignals.map((mast,i)=>({id:'Hayvenhurst mast '+i,p:[mast.x,mast.z],yaw:Math.atan2(mast.dx,-mast.dz)})),
+ ...fashionSquare.lights.map((lamp,i)=>({id:'Fashion Square parking lamp '+i,p:lamp.p,yaw:Math.PI/2})),
  {id:'freeway guidepost',p:guidepost,yaw:-Math.PI/2}
 ];
 let armFrames=0,poleFrames=0,palmFrames=0,wallViews=0,furnitureViews=0;
@@ -98,6 +103,14 @@ for(const modern of [false,true]){
    }
   }
  }
+ for(const lamp of fashionSquare.lights){
+  assert.equal(heightAt(...lamp.p,0,0,!modern,modern),null,'Fashion Square lamps still block walking');
+  assert(flightSolidHeight(...lamp.p,modern)>=7.6,'Aircraft retain parking lamp clearance');
+  assert(groundCameraSolidHeight(...lamp.p,modern)<1,'The parking lamp does not retract the chase arm');
+  assert.equal(fashionSquareCeiling(...lamp.p,0,{ignoreTrees:true,ignoreStreetFixtures:true}),Infinity,'The lamp head is not a covered-passage ceiling');
+ }
+ for(const p of [fashionSquare.palms[0].p,fashionSquare.benches[0].p,[1810,425]])
+  assert.equal(cameraStreetFixture(...p,0),false,'Mall pots, benches and the pylon remain camera obstacles');
  // Use real planting sites in every trunk style. Their stems remain solid for
  // walkers and aircraft, while an adjacent driving camera can pass through.
  for(const style of ['fan','feather','date']){

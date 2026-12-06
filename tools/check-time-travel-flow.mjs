@@ -39,6 +39,7 @@ import {executiveParking,executiveParkingStops} from '../dist/executive-parking-
 import {neighborhoodStop,neighborhoodRetailStores,neighborhoodRetailStops} from '../dist/neighborhood-infill-plan.mjs';
 import {northRetailSites,northRetailStops,northRetailCeiling} from '../dist/north-retail-plan.mjs';
 import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeCeiling} from '../dist/valley-college-plan.mjs';
+import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling} from '../dist/fashion-square-plan.mjs';
 import {vanNuysAirport,airportStops} from '../dist/van-nuys-airport-plan.mjs';
 import {airwolfHome,airwolfStop} from '../dist/airwolf-plan.mjs';
 import {houseOfBilliards,insideHouseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
@@ -173,6 +174,7 @@ function harness(){
   imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop,
   retailLandmarks:[...northRetailSites,...neighborhoodRetailStores],northRetailCeiling,
   valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeCeiling,
+  fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
@@ -486,7 +488,7 @@ console.log('Retrowave controller passed: sixth-menu option, era-preserving book
 
 // Shared neighborhood interiors must retain the era on visits and bookmarks.
 const storefronts=harness(),store=storefronts.ctx,storeFlow=storefronts.flow;
-for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','sepulveda-dam','lake-balboa','wildlife-lake','genesta-park',...regionalAccessStops.map(s=>s.id),...northRetailStops.map(s=>s.id),...neighborhoodRetailStops.map(s=>s.id),...valleyCollegeStops.map(s=>s.id)]){
+for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','sepulveda-dam','lake-balboa','wildlife-lake','genesta-park',...regionalAccessStops.map(s=>s.id),...northRetailStops.map(s=>s.id),...neighborhoodRetailStops.map(s=>s.id),...valleyCollegeStops.map(s=>s.id),...fashionSquareStops.map(s=>s.id)]){
  assert(storeFlow.changeFinish(era));
  const stop=storeFlow.linkedPlace(id);
  assert(stop,'Missing shared storefront bookmark '+id);
@@ -494,8 +496,14 @@ for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards
  assert(storeFlow.go(stop,false));
  assert.equal(store.timeTravel.era,era,'Storefront visit changed era: '+id);
  assert.equal(store.y,stop.height??0,'Storefront arrival height: '+id);
+ if(id==='fashion-square-court'){
+  storeFlow.actualUpdateLabels();
+  assert.equal(storefronts.get('location-name').textContent,'Sherman Oaks Fashion Square · Center court','The indoor court uses its own location label');
+  assert.match(storefronts.get('level').textContent,/FASHION SQUARE/,'The court is identified in the indoor HUD');
+  assert.equal(storefronts.get('visit-action').hidden,true,'The open concourse does not offer an unrelated shop action');
+ }
 }
-console.log('Neighborhood controller passed: Valley College and Monarch Stadium, six branded retail stores, Genesta Park, three bridges, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.');
+console.log('Neighborhood controller passed: Fashion Square and its center court, Valley College and Monarch Stadium, six branded retail stores, Genesta Park, three bridges, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.');
 
 // A rooftop visit stays on the 49.60 m roof, including an era change made
 // after walking away from its hidden bookmark. No public link reveals it.

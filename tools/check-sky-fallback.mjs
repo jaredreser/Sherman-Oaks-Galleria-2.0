@@ -140,8 +140,8 @@ for(const era of ['brick','photo','modern'])for(const mode of modes)for(const id
 }
 // New neighborhood bookmarks use actual era-specific geometry in a three-column strip.
 let neighborhoodChecks=0;
-for(const [column,era] of ['brick','photo','modern'].entries())for(const id of ['ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','van-nuys-airport','airport-runway','airwolf','imperial-rooftop','imperial-rooftop-glove','sepulveda-dam','lake-balboa','wildlife-lake']){
- const draw=show(era,'day',id,!['ventura-bank-interior','animation-studio'].includes(id));
+for(const [column,era] of ['brick','photo','modern'].entries())for(const id of ['ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','van-nuys-airport','airport-runway','airwolf','imperial-rooftop','imperial-rooftop-glove','sepulveda-dam','lake-balboa','wildlife-lake','fashion-square','fashion-square-court']){
+ const draw=show(era,'day',id,!['ventura-bank-interior','animation-studio','fashion-square-court'].includes(id));
  assert.equal(still.hidden,false,'Neighborhood view missing in '+era+': '+id);
  assert.equal(draw?.src,'./photo-views/'+id+'.webp');
  assert.deepEqual(Array.from(draw.values.slice(0,4)),[column*960,0,960,576],'Wrong neighborhood era strip');

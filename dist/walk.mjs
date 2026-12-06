@@ -30,6 +30,7 @@ import {executiveParking,executiveParkingStops} from './executive-parking-plan.m
 import {neighborhoodBuildings,neighborhoodStop,neighborhoodRetailStores,neighborhoodRetailStops} from './neighborhood-infill-plan.mjs';
 import {northRetailSites,northRetailStops,northRetailCeiling} from './north-retail-plan.mjs';
 import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeCeiling} from './valley-college-plan.mjs';
+import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling} from './fashion-square-plan.mjs';
 import {vanNuysAirport,airportStops} from './van-nuys-airport-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
@@ -456,7 +457,7 @@ const boulevardParcels=[encinoIhop,encinoMcdonalds,montanaBank,stCyril,ventura76
 const retailLandmarks=[...northRetailSites,...neighborhoodRetailStores];
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
- modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...airportStops,...basinStops,...regionalAccessStops,genestaPark.visitorStop,airwolfStop];
+ modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...fashionSquareStops,...airportStops,...basinStops,...regionalAccessStops,genestaPark.visitorStop,airwolfStop];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -845,6 +846,7 @@ const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorner
 function streetLocation(gx,gz){
  for(const site of retailLandmarks)if(inside(gx,gz,site.lotOutline))return site.name;
  if(valleyCollegeContains(gx,gz))return gx>1518?'Los Angeles Valley College · Monarch Stadium':valleyCollege.name;
+ if(fashionSquareContains(gx,gz))return fashionSquareInside(gx,gz,y)?'Sherman Oaks Fashion Square · Center court':fashionSquare.name;
  if(Math.abs(y)<.46){
   if(genestaParkContains(gx,gz))return genestaPark.name;
   const access=regionalAccessRoadAt(gx,gz);if(access)return access.name;
@@ -999,13 +1001,13 @@ function updateLabels(){
   if(feature){nearVisit=feature.stop;$('visit-action').textContent=feature.game==='pinball'?'Play Felix pinball · E':'Play Thunder Blade · E'}
   updateCarPrompt(towerX,towerZ);bikePrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
- const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y),inBlockbuster=insideBlockbusterVideo(towerX,towerZ,y),inBank=montanaBankInside(towerX,towerZ,y),inExecutiveParking=inside(towerX,towerZ,executiveParking.outline)&&y>=-.34&&y<=executiveParking.roof+.34;
- if(inMarket||inBilliards||inBlockbuster||inBank||inExecutiveParking||(Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
+ const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y),inBlockbuster=insideBlockbusterVideo(towerX,towerZ,y),inBank=montanaBankInside(towerX,towerZ,y),inExecutiveParking=inside(towerX,towerZ,executiveParking.outline)&&y>=-.34&&y<=executiveParking.roof+.34,inFashion=fashionSquareInside(towerX,towerZ,y);
+ if(inMarket||inBilliards||inBlockbuster||inBank||inExecutiveParking||inFashion||(Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])$(id).hidden=true;
   const era=in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s';
-  $('level').textContent=era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':inBlockbuster?' · VIDEO STORE':inBank?' · BANK LOBBY':inExecutiveParking?' · PARKING GARAGE':' · ANIMATION STUDIO');
-  $('location-name').textContent=inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':inBlockbuster?'Blockbuster Video · VHS shelves':inBank?'Valley Bank · Montana Realty Co. van outside':inExecutiveParking?streetLocation(towerX,towerZ):'Imperial Bank · Warner Bros. animation studio';
+  $('level').textContent=era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':inBlockbuster?' · VIDEO STORE':inBank?' · BANK LOBBY':inExecutiveParking?' · PARKING GARAGE':inFashion?' · FASHION SQUARE':' · ANIMATION STUDIO');
+  $('location-name').textContent=inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':inBlockbuster?'Blockbuster Video · VHS shelves':inBank?'Valley Bank · Montana Realty Co. van outside':inExecutiveParking?streetLocation(towerX,towerZ):inFashion?'Sherman Oaks Fashion Square · Center court':'Imperial Bank · Warner Bros. animation studio';
   updateCarPrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
  if(in2000s()){
@@ -1116,6 +1118,7 @@ function drawPropertyMap(draw){
  for(const b of vanNuysAirport.buildings)draw(b.outline,'#c4cccf','#667e86');
  for(const b of northRetailSites)draw(b.buildingOutline,b.id==='wendys'?'#c59680':'#c9c2b2','#8e7f75');
  for(const b of valleyCollege.buildings)draw(b.outline,b.id.includes('union')?'#d4b551':b.id.includes('library')?'#c5aa90':'#c8ceb9','#7e8d74');
+ for(const b of fashionSquare.buildings)draw(b.outline,b.id.endsWith('anchor')?'#d8d1bb':'#ded8c7','#8e8876');
  for(const b of neighborhoodBuildings)draw(b.outline,b.floors===2?'#bcb6a5':'#cec9b4','#8d9786');
  for(const site of boulevardParcels)draw(site.buildingOutline,'#c3c7b3','#83917a');
  for(const building of hayvenhurstCorners.buildings)draw(building.outline,'#c3c7b3','#83917a');
@@ -1187,6 +1190,9 @@ function drawRegionalMap(g,draw,frame){
  for(const surface of valleyCollege.mapSurfaces)draw(surface.outline,surface.color);
  for(const road of valleyCollege.drives)line(road.points,road.width,'#a7b3a5');
  for(const path of valleyCollege.paths)line(path.points,path.width,'#d7d3bf');
+ for(const surface of fashionSquare.mapSurfaces)draw(surface.outline,surface.color);
+ for(const road of fashionSquare.drives)line(road.points,road.width,'#a7b3a5');
+ for(const path of fashionSquare.paths)line(path.points,path.width,'#e7dfcb');
  draw(vanNuysAirport.outline,'#cbd3be');draw(vanNuysAirport.accessOutline,'#adb7b2');draw(vanNuysAirport.apronOutline,'#bac3bf');
  draw(vanNuysAirport.runwayOutline,'#6d7c7b','#eff3e9');
  line([[vanNuysAirport.runway.center,vanNuysAirport.runway.north+15],[vanNuysAirport.runway.center,vanNuysAirport.runway.south-15]],k,'#e5e9dd');
@@ -1232,6 +1238,7 @@ function drawRegionalMap(g,draw,frame){
  line([[340,-1660],[105,-1730]],k,'#64775c');label('WENDY’S',-95,-1785);
  label('COSTCO',1020,-1820);
  label('LOS ANGELES',1900,-1640);label('VALLEY COLLEGE',1900,-1640+15*k);
+ label('SHERMAN OAKS',1720,-85);label('FASHION SQUARE',1720,-85+15*k);
  label('VAN NUYS AIRPORT',(vanNuysAirport.bounds[0]+vanNuysAirport.bounds[2])/2,vanNuysAirport.bounds[1]-55);
  label('LAKE BALBOA',basinLakes[0].center[0],basinLakes[0].bounds[1]-55);
  label('WILDLIFE LAKE',basinLakes[1].center[0]+65,basinLakes[1].center[1]);
@@ -1248,7 +1255,7 @@ function drawRegionalMap(g,draw,frame){
 function renderMap(){
  root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===mapLevel)));
  const c=$('map'),g=c.getContext('2d'),f=mapLevel;
- c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, Los Angeles Valley College and Monarch Stadium east of Station 88, Target, Wendy’s, Costco, CVS, FedEx, Marshalls, Genesta Park, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve south of the 101, Van Nuys Airport to the north, Castle Park, 101 and 405 freeways, and Los Angeles River bridges and 405 passages with viewpoint markers':'Floor plan with viewpoint markers');
+ c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, Sherman Oaks Fashion Square north of Ventura and east of the 405, Los Angeles Valley College and Monarch Stadium east of Station 88, Target, Wendy’s, Costco, CVS, FedEx, Marshalls, Genesta Park, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve south of the 101, Van Nuys Airport to the north, Castle Park, 101 and 405 freeways, and Los Angeles River bridges and 405 passages with viewpoint markers':'Floor plan with viewpoint markers');
  g.clearRect(0,0,c.width,c.height);g.save();const frame=mapFrame(f);g.translate(frame.x,frame.y);g.scale(frame.s,frame.s);
  const draw=(points,fill,stroke)=>{g.beginPath();points.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.stroke()}};
  if(in2000s()&&f>=0){
@@ -1625,7 +1632,7 @@ function positionCarCamera(car){
  }
  // Use a driver's-eye view under low ceilings. A tail camera would pass through the deck above.
  const underground=car.y<-.22&&(onParkingDrive(car.x,car.z)||inRect(car.x,car.z,lowerParking));
- const passageCeiling=Math.min(freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y),valleyCollegeCeiling(car.x,car.z,car.y,{ignoreTrees:true}));
+ const passageCeiling=Math.min(freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y),valleyCollegeCeiling(car.x,car.z,car.y,{ignoreTrees:true}),fashionSquareCeiling(car.x,car.z,car.y,{ignoreTrees:true,ignoreStreetFixtures:true}));
  const underpass=Number.isFinite(passageCeiling)&&car.y+body.height<passageCeiling;
  const covered=!inWilderness()&&((garage&&car.y<northRoofLaunch.roof-.18)||underground||underpass);
  if(covered){
