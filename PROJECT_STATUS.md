@@ -9,7 +9,14 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Newcastle Towers at the western edge (release 107)
+## Current update: Newcastle Towers hanging sign (release 108)
+
+- The supplied sign close-up replaces the simplified nameplate with a 1.116 by 1.44 m portrait plaque, pale cool-gray finish, inset rounded border, green 5415 oval, two-line serif title, clearly readable amenity copy and separate white NO VACANCY panel. Blurred contact text and screenshot overlays are omitted. Its one Canvas texture is now 768 by 992 pixels.
+- A slender black post stands on the viewer's right when looking west at the east-facing sign. The projecting arm, two short linked hangers and paired ornamental curls reproduce the reference's hanging construction. The plan carries the actual board, post, arm and hanger collision shapes; all building, courtyard and map placements remain as in release 107.
+- The existing geometry-only check passes on the final sign model: 103 roof rays, five wall rays, 68 surface rays, 11 clearance/opening/sign checks, 14 trunk rays and 25 rail checks. The complete complex now contains 50,298 triangles, 25 materials and the one sign texture. Its western green margin remains 0.93 m.
+- Native close, angled and exact public frontage views were approved against the supplied reference. The source guard verifies 245 production modules and 12 source-art assets. Only the frontage fallback pair is refreshed, at 960 by 576 WebP and 480 by 288 AVIF; both decode correctly. The courtyard assets and all public camera positions remain unchanged. The sky-fallback check passes.
+
+## Previous update: Newcastle Towers at the western edge (release 107)
 
 - `newcastle-towers-plan.mjs` and `newcastle-towers.mjs` add the supplied apartment complex at the far western green edge, facing east, just northwest of Genesta Park. The photo-based three-story frontage includes beige stucco, olive-gray balcony bands, dark ironwork, tall palms and a modest Newcastle Towers name sign. Shared outdoor space combines the supplied pool courtyard and leafy garden references.
 - The selected parcel is `[-1647,55,-1490,190]`, with its western line 0.93 m inside the existing x=-1650 green boundary and a 4.93 m gap before Genesta Park's northernmost point. The primary bookmark is `#newcastle-towers`; `#newcastle-courtyard` provides a second view of the shared courtyard.

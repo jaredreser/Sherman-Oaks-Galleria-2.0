@@ -59,7 +59,7 @@ const extent=new T.Box3().setFromObject(scene),west=extent.min.x/SCALE+150;
 assert(west>regionalBounds[0],'All actual roofs, foliage and paths stay inside western green');
 let triangles=0;scene.traverse(o=>{assert(!o.isLight,'No additional dynamic lights');if(o.isMesh)triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3});
 assert(triangles<80000,'Compact static architecture triangle budget: '+triangles);
-assert.equal(maps.length,1,'One small name-sign texture');assert.deepEqual(signText,['NEWCASTLE','TOWERS']);
+assert.equal(maps.length,1,'One hanging-sign texture');assert.deepEqual(signText,['5415','NEWCASTLE','TOWERS','Spacious 1, 2 & 3 Bedroom Apts','• Air Conditioning','• Modern Kitchens • Pool','• Gated Covered Parking','NO VACANCY']);
 let roofRays=0,wallRays=0,surfaceRays=0,clearanceRays=0,treeRays=0,railChecks=0,walkingSamples=0,walkingRoutes=0,driveRoutes=0,vehicleStops=0,roofLandings=0,controllerFrames=0;
 
 if(enabled('geometry')){

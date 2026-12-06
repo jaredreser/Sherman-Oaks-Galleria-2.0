@@ -14,7 +14,7 @@ export function buildNewcastleTowers({material,box,panel,beam,shape,add,at,quad,
   step:material('Newcastle Towers concrete stair treads',0xc8c8b9,{roughness:.98}),
   roof:material('Newcastle Towers flat gray roof',0x6a7067,{roughness:1}),
   iron:material('Newcastle Towers black ironwork',0x29312c,{roughness:.58,metalness:.32}),
-  sign:material('Newcastle Towers pale sign board',0xe4e6d8,{roughness:.7})
+  sign:material('Newcastle Towers pale sign board',0xcbd0d3,{roughness:.7})
  };
  const glass=material('Newcastle Towers shaded windows',0x8ca5a3,{roughness:.46,metalness:.12});
  const curtain=material('Newcastle Towers pale curtains',0xc9cbbc,{roughness:.93});
@@ -149,15 +149,47 @@ export function buildNewcastleTowers({material,box,panel,beam,shape,add,at,quad,
    shrub(t.p,t.stemHeight+.55,[.8,1.0,.8],leafLight);
   }
  }
- // The modest front sign keeps only the name supplied in the reference.
- // It does not copy addresses, contact details, occupancy text or overlays.
+ // Recreate the supplied hanging plaque and all clearly readable wording.
+ // Fine contact lines and the phone screenshot overlay are not reconstructed.
  if(canvasMap){
-  const map=canvasMap(512,384,(g,w,h)=>{
-   g.fillStyle='#e4e6d8';g.fillRect(0,0,w,h);g.strokeStyle='#52605a';g.lineWidth=6;g.strokeRect(16,16,w-32,h-32);
-   g.textAlign='center';g.textBaseline='middle';g.fillStyle='#46564f';g.font='bold 58px Georgia';g.fillText('NEWCASTLE',w/2,149);g.fillText('TOWERS',w/2,225);
+  const map=canvasMap(768,992,(g,w,h)=>{
+   const ink='#425855',pale='#cbd0d3';
+   const rounded=(x,y,width,height,r)=>{g.beginPath();g.moveTo(x+r,y);g.lineTo(x+width-r,y);g.quadraticCurveTo(x+width,y,x+width,y+r);g.lineTo(x+width,y+height-r);g.quadraticCurveTo(x+width,y+height,x+width-r,y+height);g.lineTo(x+r,y+height);g.quadraticCurveTo(x,y+height,x,y+height-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();};
+   const rule=y=>{g.beginPath();g.moveTo(65,y);g.lineTo(w-65,y);g.stroke();};
+   g.fillStyle=pale;g.fillRect(0,0,w,h);
+   g.strokeStyle='#e8ebeb';g.lineWidth=9;g.strokeRect(8,8,w-16,h-16);
+   g.strokeStyle='#a3adae';g.lineWidth=3;g.strokeRect(18,18,w-36,h-36);
+   g.strokeStyle=ink;g.lineWidth=6;rounded(44,108,w-88,h-149,34);g.stroke();
+   // The oval interrupts the rounded inset border with a pale double rim.
+   g.fillStyle=pale;g.beginPath();g.ellipse(w/2,108,135,68,0,0,Math.PI*2);g.fill();
+   g.fillStyle=ink;g.beginPath();g.ellipse(w/2,108,123,57,0,0,Math.PI*2);g.fill();
+   g.strokeStyle='#edf0e9';g.lineWidth=4;g.beginPath();g.ellipse(w/2,108,112,47,0,0,Math.PI*2);g.stroke();
+   g.textAlign='center';g.textBaseline='middle';g.fillStyle='#e2e6db';g.font='bold 58px Georgia, serif';g.fillText('5415',w/2,111);
+   g.fillStyle=ink;g.font='82px Georgia, serif';g.fillText('NEWCASTLE',w/2,238,w-124);g.fillText('TOWERS',w/2,319,w-124);
+   g.strokeStyle=ink;g.lineWidth=5;rule(388);
+   g.font='35px Arial, sans-serif';g.fillText('Spacious 1, 2 & 3 Bedroom Apts',w/2,433,w-122);
+   g.font='34px Arial, sans-serif';g.fillText('• Air Conditioning',w/2,491,w-122);g.fillText('• Modern Kitchens • Pool',w/2,546,w-122);g.fillText('• Gated Covered Parking',w/2,601,w-122);
+   g.lineWidth=5;rule(649);g.lineWidth=2;rule(678);
+   // The vacancy insert is a separate white plate with a subtle metal rim.
+   g.fillStyle='#abb4b5';g.fillRect(126,757,520,99);g.fillStyle='#eff1ec';g.fillRect(120,750,520,99);
+   g.strokeStyle='#b1b9b7';g.lineWidth=3;g.strokeRect(120,750,520,99);
+   g.fillStyle=ink;g.font='bold 53px Georgia, serif';g.fillText('NO VACANCY',w/2,800,486);
   });
   const signFace=material('Newcastle Towers name lettering',0xffffff,{map,roughness:.82});
-  add(new T.PlaneGeometry(1.455,1.12),signFace,at([-1498.78,113.6],1.625),new T.Quaternion().setFromAxisAngle(up,Math.PI/2));
+  add(new T.PlaneGeometry(1.112,1.436),signFace,at([-1498.875,113.8],1.66),new T.Quaternion().setFromAxisAngle(up,Math.PI/2));
+ }
+ // Two small opposing iron curls above the arm, and linked suspension loops.
+ const signStock=(a,ay,b,by,width=.012)=>{
+  const av=at(a,ay),bv=at(b,by),d=new T.Vector3().subVectors(bv,av);
+  add(new T.BoxGeometry(width,d.length(),width),mats.iron,av.clone().add(bv).multiplyScalar(.5),new T.Quaternion().setFromUnitVectors(up,d.normalize()));
+ };
+ for(const side of [-1,1])for(let i=0;i<18;i++){
+  const point=t=>{const angle=-Math.PI/2+side*t*Math.PI*2.05,r=.080*(1-t*.59);return {p:[-1499,113.8+side*.245+Math.cos(angle)*r/M],y:2.645+Math.sin(angle)*r};};
+  const a=point(i/18),b=point((i+1)/18);signStock(a.p,a.y,b.p,b.y,.010);
+ }
+ for(const z of [112.45,115.15])for(let link=0;link<4;link++)for(let i=0;i<10;i++){
+  const a=i*Math.PI/5,b=(i+1)*Math.PI/5,y=2.40+link*.044;
+  signStock([-1498.97,z+Math.cos(a)*.013/M],y+Math.sin(a)*.026,[-1498.97,z+Math.cos(b)*.013/M],y+Math.sin(b)*.026,.005);
  }
  round.dispose();stoneGeometry.dispose();
  return {stories:3,wallParts:site.walls.length,roofParts:site.roofs.length,gallerySlabs:site.gallerySlabs.length,stairTreads:site.steps.length,trees:site.trees.length,sharedSolids:site.solids.length,sharedBeams:site.beams.length,roofTop:site.roofTop};

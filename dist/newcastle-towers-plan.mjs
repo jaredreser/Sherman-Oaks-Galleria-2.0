@@ -96,9 +96,11 @@ const trees=F([
  {id:'garden-small-palm-north',p:P([-1598,117]),radius:.11,stemHeight:2.2,height:3.4,crown:1.4,style:'palm',yaw:2.4},
  {id:'garden-small-palm-south',p:P([-1609,137]),radius:.12,stemHeight:2.6,height:3.8,crown:1.5,style:'palm',yaw:.8}
 ].map(F));
-const sign=solid('name-sign',[-1499.2,111.2,-1498.8,116.0],1.05,2.2,'sign');
-solid('name-sign-post',[-1499.25,116.3,-1498.75,116.8],0,2.45,'iron');
-line('name-sign-arm',[-1499,116.55],2.4,[-1499,110.8],2.4,.027);
+// The photographed portrait plaque hangs from a slim right-hand iron post.
+const sign=solid('name-sign',[-1499.10,112.0,-1498.90,115.6],.94,2.38,'sign');
+solid('name-sign-post',[-1499.10,111.40,-1498.90,111.60],0,2.68,'iron');
+line('name-sign-arm',[-1499,111.50],2.56,[-1499,116.05],2.56,.022);
+for(const z of [112.45,115.15])line('name-sign-hanger-'+z,[-1499,z],2.38,[-1499,z],2.56,.008);
 const entryPath=F([P([-1467.96,221.08]),P([-1485,195]),P([-1485,123.5]),P([-1533,123.5])]);
 const pathWidth=2.6;
 export function newcastleInPolygon(x,z,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
