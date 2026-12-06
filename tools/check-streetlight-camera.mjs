@@ -17,6 +17,7 @@ import {groundCameraSolidHeight,cameraStreetFixture} from '../dist/car-camera-cl
 import {baseFlightSolidHeight,flightSolidHeight} from '../dist/delorean-flight.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 import {vehicleRamp} from '../dist/vehicle-ramp-plan.mjs';
+import {freewayPassageCeiling,freewayVehiclePassages,freewayDeck,freewayDeckHeight,westPoint} from '../dist/freeway-plan.mjs';
 
 const text=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
 const start=text.indexOf('function positionCarCamera(car){');
@@ -24,7 +25,7 @@ const source=text.slice(start,text.indexOf('\nfunction lightingArea(',start));
 assert(source.startsWith('function positionCarCamera(car){'),'Exercise the real camera controller');
 const predicate=text.match(/function isFlying\(car\)\{[^\n]+\}/)?.[0];
 assert(predicate,'Exercise the real flight-mode predicate');
-const run=new Function('s','const {carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness,in2000s,lowerParking,onParkingDrive,grid,walkHeight,flightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,camera,gaze,x,y,z,yaw}=s;'+predicate+source+';positionCarCamera(s.car)');
+const run=new Function('s','const {carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness,in2000s,lowerParking,onParkingDrive,grid,walkHeight,flightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,camera,gaze,x,y,z,yaw,freewayPassageCeiling}=s;'+predicate+source+';positionCarCamera(s.car)');
 const homes=[{id:'ordinary',profile:'ordinary car'},...['a-team-van','optimus-prime'].map(id=>fleetHomes.find(home=>home.id===id))];
 assert(homes.every(Boolean),'Include both ordinary cars and long opaque movie vehicles');
 const near=(a,b,label)=>assert(Math.abs(a-b)<1e-8,label+': '+a+' vs '+b);
@@ -33,7 +34,7 @@ function cameraAt(home,p,yaw,modern,y=0){
  const camera=new T.PerspectiveCamera(69,4/3,.065,2250);camera.rotation.order='YXZ';
  run({car,carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness:()=>false,in2000s:()=>modern,
   lowerParking,onParkingDrive,grid,walkHeight:(a,b)=>heightAt(a,b,y,0,!modern,modern),
-  flightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,camera,gaze:new T.Vector3(),x,y,z,yaw});
+  flightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,camera,gaze:new T.Vector3(),x,y,z,yaw,freewayPassageCeiling});
  const delta=camera.position.clone().sub(new T.Vector3(x,y,z));
  return {car,camera,delta,along:delta.x*Math.sin(yaw)-delta.z*Math.cos(yaw)};
 }
@@ -57,6 +58,18 @@ const poles=[
 let armFrames=0,poleFrames=0,palmFrames=0,wallViews=0,furnitureViews=0;
 for(const modern of [false,true]){
  const era=modern?'modern':'brick';worldDamage.setEra(era);worldDamage.restoreCurrentEra();vehicleRamp.setEra(era);vehicleRamp.clear({force:true});
+ for(const passage of freewayVehiclePassages)for(const home of homes){
+  const p=westPoint([(freewayDeck.west+freewayDeck.east)/2,passage.z]);
+  for(const yaw of [-Math.PI/2,Math.PI/2]){
+   const view=cameraAt(home,p,yaw,modern),body=carBody(view.car);
+   near(view.delta.y,body.driverEye??(view.car.body?1.72:1.48),'Underpass uses the clear forward view');
+   assert(view.along>0,'Camera stays in front of the opaque cabin');
+   assert(view.camera.position.y+.2<freewayPassageCeiling(...p),'Underpass camera stays below the retained deck');
+  }
+  const deck=westPoint([freewayDeck.west+22,passage.z]);
+  const above=cameraAt(home,deck,0,modern,freewayDeckHeight(passage.z));
+  assert(above.delta.y>1&&above.along<0,'Traffic above the passage keeps its elevated chase view');
+ }
  for(const arm of arms){
   assert(flightSolidHeight(...arm.p,modern)>=arm.height,'Aircraft retain solid clearance above '+arm.id);
   assert(baseFlightSolidHeight(...arm.p,modern)>=arm.height,'The default base flight query must still include '+arm.id);

@@ -32,10 +32,18 @@ const turrets=[
  {id:'entry-turret',p:estatePoint(-277,865),radius:5.8,bottom:0,eave:7.10,peak:10.50},
  {id:'clock-turret',p:estatePoint(-254,854),radius:5.8,bottom:5.20,eave:9.00,peak:12.50,clock:true}
 ];
+// Two broad openings keep the green strip behind the mansion connected in
+// both directions. The rear wall, house and remaining boundaries stay solid.
+const rearPassage=Object.freeze({
+ centerX:streetX(-366),west:streetX(-388),east:streetX(-344),north:765,south:1111,
+ route:Object.freeze([[streetX(0),725],[streetX(-366),725],[streetX(-366),1185],[streetX(0),1185]].map(Object.freeze))
+});
 const fences=[
  {a:estatePoint(-396,765),b:estatePoint(-396,1111),height:1.65},
- {a:estatePoint(-396,765),b:estatePoint(-47,765),height:1.65},
- {a:estatePoint(-396,1111),b:estatePoint(-47,1111),height:1.65},
+ {a:estatePoint(-396,765),b:[rearPassage.west,765],height:1.65},
+ {a:[rearPassage.east,765],b:estatePoint(-47,765),height:1.65},
+ {a:estatePoint(-396,1111),b:[rearPassage.west,1111],height:1.65},
+ {a:[rearPassage.east,1111],b:estatePoint(-47,1111),height:1.65},
  {a:estatePoint(-47,765),b:estatePoint(-47,875),height:1.85,iron:true},
  {a:estatePoint(-47,915),b:estatePoint(-47,1111),height:1.85,iron:true}
 ];
@@ -43,7 +51,7 @@ const gatePosts=[estatePoint(-44,875),estatePoint(-44,915)];
 export const hayvenhurstEstate=Object.freeze({
  id:'hayvenhurst-estate',name:'Jackson family Hayvenhurst estate',
  lot:estateBounds(-400,760,-44,1115),bounds:estateBounds(-322,820,-234,975),outline,main,northWing,southWing,
- gallery,roofs,turrets,fences,gatePosts,wallTop:6.80,roofTop:13.45,
+ gallery,roofs,turrets,fences,gatePosts,rearPassage,wallTop:6.80,roofTop:13.45,
  gate:{p:estatePoint(-44,895),north:875,south:915},
  driveway:[estatePoint(-22,875),estatePoint(-80,875),estatePoint(-126,863),estatePoint(-228,863),estatePoint(-228,1010),estatePoint(-101,1010),estatePoint(-81,915),estatePoint(-22,915)],
  courtyard:estateBounds(-234,853,-107,1010),fountain:{p:estatePoint(-207,895),radius:4.0,rimHeight:.54,top:3.65},

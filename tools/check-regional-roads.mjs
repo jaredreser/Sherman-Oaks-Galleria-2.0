@@ -4,6 +4,7 @@ import {advanceCar,createDriveState,carExitPoint} from '../dist/driving.mjs';
 import {heightAt,SCALE} from '../dist/plan.mjs';
 import {freewayDeck,freewayVehicleHeight,westPoint} from '../dist/freeway-plan.mjs';
 import {regionalRoads,regionalRoadHeight,regional405Openings,riverPoints,riverUnder405,pointNearRiver,freeway101Ends} from '../dist/regional-roads-plan.mjs';
+import {regionalAccessHeight} from '../dist/regional-access-plan.mjs';
 
 const tick=1/40,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const angle=v=>Math.atan2(Math.sin(v),Math.cos(v));
@@ -125,7 +126,10 @@ for(const [name,terminal] of Object.entries(freeway101Ends)){
 
 for(const p of riverPoints.slice(2,-2)){
  assert(pointNearRiver(...p));
- if(p[0]>600)assert.equal(heightAt(...p,0),null,'The ground route cannot silently cross the river channel');
+ if(p[0]>600){
+  const bridge=regionalAccessHeight(...p,0);
+  assert.equal(heightAt(...p,0),Number.isFinite(bridge)?bridge:null,'River ground support is limited to a designated bridge');
+ }
 }
 const riverZ=(riverUnder405[0]+riverUnder405[1])/2;
 const riverDeck=westPoint([freewayDeck.east-18,riverZ]);

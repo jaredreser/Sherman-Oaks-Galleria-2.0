@@ -19,6 +19,7 @@ import {blockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
 import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
 import {imperialRooftop,imperialGloveStop} from '../dist/imperial-rooftop-plan.mjs';
 import {hayvenhurstEstate} from '../dist/hayvenhurst-estate-plan.mjs';
+import {genestaPark,genestaParkPoint} from '../dist/genesta-park-plan.mjs';
 
 const fresh=()=>{
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
@@ -29,7 +30,7 @@ const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],he
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:41,props:16,cars:fleetHomes.length,
+ {areas:42,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
   eggs:31,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
@@ -109,6 +110,17 @@ for(const era of ['brick','photo','modern']){
 }
 const {progress:areaProgress,observer:areaObserver}=fresh();
 areaObserver.sample(stateAt({p:mulberryPizza.walkRoute[1],height:0},'photo'));
+areaObserver.sample(stateAt({p:genestaPark.discoveryPoint,height:0},'photo'));
+for(const era of ['brick','photo','modern']){
+ const {progress,observer}=fresh(),visit=stateAt({p:genestaPark.discoveryPoint,height:0},era);
+ assert.equal(heightAt(visit.gx,visit.gz,0,0,era==='brick',era==='modern'),0,'Genesta Park has a reachable discovery path');
+ observer.sample({...visit,era:'wilderness'});observer.sample({...visit,height:8});
+ observer.sample(stateAt({p:genestaParkPoint(15.8,-4),height:0},era));
+ assert(!progress.has('areas','genesta-park'),'High flight, Ventura frontage and wilderness do not count as entering Genesta Park');
+ observer.sample(visit);
+ assert(progress.has('areas','genesta-park'),'Entering Genesta Park records the new area in '+era);
+ assert.equal(observer.sample(visit),false,'Repeat park visits are deduplicated');
+}
 for(const era of ['brick','photo','modern']){
  const {progress,observer}=fresh();
  observer.sample(stateAt(houseOfBilliards.interiorStop,era));
@@ -302,4 +314,4 @@ for(const era of ['brick','photo','modern']){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 41 reachable areas including the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');
+console.log('Exploration observer checks passed: 42 reachable areas including Genesta Park and the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');

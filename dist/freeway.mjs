@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import {camarillo,footPassage,freewayDeck,freewayEndRamps,freewayDeckHeight,freewayRamps,localRampSection,westLine,westPoint,westStrip,eastParapets,medianEnds,venturaCrossing} from './freeway-plan.mjs';
+import {camarillo,footPassage,freewayVehiclePassages,freewayDeck,freewayEndRamps,freewayDeckHeight,freewayRamps,localRampSection,westLine,westPoint,westStrip,eastParapets,medianEnds,venturaCrossing} from './freeway-plan.mjs';
 import {regional405Openings,riverUnder405} from './regional-roads-plan.mjs';
 
 // One small print sheet supplies every freeway shield, portal name, closure
@@ -195,10 +195,10 @@ export function buildFreeway(api){
    box([approach-dir*1.7,z],.62,.278,.065,.278,gold);
   }
  }
- // Retaining fill encloses the full span, apart from the two distinct
- // openings: a person-sized passage on Camarillo and Ventura's traffic lanes.
+ // Keep the historical foot passage, Ventura and the river opening, and
+ // cut three separate wide vehicle portals through the existing retaining fill.
  const flatNorth=freewayEndRamps.north.crest,flatSouth=freewayEndRamps.south.crest;
- for(const [a,b] of subtract([[flatNorth,foot.north],[foot.south,crossing.north],[crossing.south,flatSouth]],[riverUnder405])){
+ for(const [a,b] of subtract([[flatNorth,foot.north],[foot.south,crossing.north],[crossing.south,flatSouth]],[riverUnder405,...freewayVehiclePassages.map(p=>[p.z-p.halfWidth,p.z+p.halfWidth])])){
   slab([west,a,east,b],height-.20,height+.04,buff);
   for(const x of [west,east])for(let z=a+10;z<b-1;z+=25){
    box([x,z],(height-1)/2,.052,height-.93,.059,joint);
@@ -317,6 +317,24 @@ export function buildFreeway(api){
   box([x,z],(base+3)/2,.10,base+3,.10,metal);
   box([x,z],base+2.74,3.44,.87,.12,iron);
   print(isEntry?'entry':index===1?'exit':'parking',[x-5.20,z+.24],[x+5.20,z+.24],base+2.74,.78);
+ }
+ // Simple concrete portal frames make the driveable openings unmistakable.
+ // Their heads sit above the slab underside, preserving 4.76 m of clearance.
+ // Wall-mounted amber strips add depth without introducing new GPU lights.
+ for(const passage of freewayVehiclePassages){
+  const roof=height-.888,n=passage.z-passage.halfWidth,s=passage.z+passage.halfWidth;
+  for(const [edge,dir] of [[west,-1],[east,1]]){
+   const frame=edge+dir*.55;
+   for(const z of [n-.65,s+.65])box([frame,z],roof/2,.42,roof,.40,curb);
+   box([frame,passage.z],roof+.14,.42,.28,(s-n)*.31+.80,curb);
+   const front=frame+dir*.75;
+   api.sign(westPoint([front,passage.z+12*dir]),westPoint([front,passage.z-12*dir]),roof+.48,.43,
+    passage.name.toUpperCase()+'  •  THROUGH ROAD',7);
+  }
+  for(let x=west+10;x<east-7;x+=24)for(const z of [n+.12,s-.12]){
+   box([x,z],3.9,.74,.18,.035,iron);
+   box([x,z+(z<passage.z?.08:-.08)],3.9,.64,.10,.025,glow);
+  }
  }
  // Two girders frame the long opening over Ventura, preserving the boulevard below.
  for(const x of [west+14,east-14])panel([x,crossing.north],[x,crossing.south],clear-.13,.44,.44,joint);

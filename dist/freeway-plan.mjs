@@ -1,3 +1,5 @@
+import {freewayVehiclePassages,freewayPassageAtZ} from './freeway-passages-plan.mjs';
+export {freewayVehiclePassages} from './freeway-passages-plan.mjs';
 import {venturaCenterZ,onVentura} from './road-grid.mjs';
 // Plan coordinates use the directory grid (0.31 m per unit). Heights are metres.
 export const freewayDeck={west:-188,east:-96,north:-1400,south:1450,height:5.65};
@@ -134,10 +136,11 @@ export function freewayHeight(x,z,previous,tunnelOpen){
  if(Math.abs(previous-height)<.46)return height;
  if(Math.abs(previous)>.45)return null;
  if(onVentura(x+westShift(z),z))return -.11;
+ if(freewayPassageAtZ(z,.65))return 0;
  if(tunnelOpen&&z>footPassage.north+.65&&z<footPassage.south-.65)return .025;
  return null;
 }
-export function freewayVehicleHeight(x,z,previous){
+export function freewayVehicleHeight(x,z,previous,bodyHeight=1.55){
  const {west,east,north,south}=freewayDeck,height=freewayDeckHeight(z);
  if(z<north||z>south)return undefined;
  x-=westShift(z);
@@ -149,7 +152,15 @@ export function freewayVehicleHeight(x,z,previous){
  if(x<west||x>east)return undefined;
  if(Math.abs(previous-height)<.56)return deckPavement(x,z);
  if(Math.abs(previous)<.55&&onVentura(x+westShift(z),z))return -.11;
+ if(Math.abs(previous)<.55&&freewayPassageAtZ(z,.65))
+  return bodyHeight+.05<height-.888?0:null;
  return null;
+}
+// A precise ceiling query can preserve the freeway above a ground vehicle.
+export function freewayPassageCeiling(x,z){
+ const local=x-westShift(z);
+ return local>=freewayDeck.west&&local<=freewayDeck.east&&freewayPassageAtZ(z)
+  ?freewayDeckHeight(z)-.888:Infinity;
 }
 export function camarilloExit(x,z,height){
  const {west,east}=freewayDeck;

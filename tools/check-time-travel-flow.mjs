@@ -21,7 +21,7 @@ import {movieStops,movieById,filmObstacle,publicPhones} from '../dist/movie-loca
 import {christmasCourt,holidayObstacle} from '../dist/holiday-court.mjs';
 import {modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle} from '../dist/modern-holiday-court-plan.mjs';
 import {protectorStop,nearProtector} from '../dist/protector-display.mjs';
-import {camarilloExit,freewayDeck} from '../dist/freeway-plan.mjs';
+import {camarilloExit,freewayDeck,freewayPassageCeiling} from '../dist/freeway-plan.mjs';
 import {arcadeEraLabel} from '../dist/arcade-art.mjs';
 import {stockFor} from '../dist/store-stock.mjs';
 import {createBikeTrip} from '../dist/bike-trip.mjs';
@@ -56,6 +56,8 @@ import {flightSolidHeight,baseFlightSolidHeight} from '../dist/delorean-flight.m
 import {groundCameraSolidHeight,cameraStreetFixture} from '../dist/car-camera-clearance.mjs';
 import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 import {basinStops,basinLocationAt} from '../dist/sepulveda-basin-plan.mjs';
+import {regionalAccessStops,regionalAccessRoadAt} from '../dist/regional-access-plan.mjs';
+import {genestaPark,genestaParkContains} from '../dist/genesta-park-plan.mjs';
 
 const source=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
 const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
@@ -165,11 +167,11 @@ function harness(){
  const window={matchMedia:()=>({matches:false})};window.self=window.top=window;
  const location=new URL('https://example.test/');
  const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,montanaBank,montanaBankInside,executiveParking,executiveParkingStops,neighborhoodStop,vanNuysAirport,airportStops,airwolfHome,airwolfStop,insideCornerOffice,roofServiceLanding,
-  movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,
+  movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,freewayPassageCeiling,
   imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
-  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,northGarageBounds,rampModel:null,
+  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
   camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
@@ -480,7 +482,7 @@ console.log('Retrowave controller passed: sixth-menu option, era-preserving book
 
 // Shared neighborhood interiors must retain the era on visits and bookmarks.
 const storefronts=harness(),store=storefronts.ctx,storeFlow=storefronts.flow;
-for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','sepulveda-dam','lake-balboa','wildlife-lake']){
+for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','sepulveda-dam','lake-balboa','wildlife-lake','genesta-park',...regionalAccessStops.map(s=>s.id)]){
  assert(storeFlow.changeFinish(era));
  const stop=storeFlow.linkedPlace(id);
  assert(stop,'Missing shared storefront bookmark '+id);
@@ -489,7 +491,7 @@ for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards
  assert.equal(store.timeTravel.era,era,'Storefront visit changed era: '+id);
  assert.equal(store.y,stop.height??0,'Storefront arrival height: '+id);
 }
-console.log('Neighborhood controller passed: storefronts, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.');
+console.log('Neighborhood controller passed: Genesta Park, three new bridges, storefronts, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.');
 
 // A rooftop visit stays on the 49.60 m roof, including an era change made
 // after walking away from its hidden bookmark. No public link reveals it.

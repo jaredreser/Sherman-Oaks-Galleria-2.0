@@ -41,6 +41,8 @@ import {freewayHeight,freewayDeck,westPoint,serviceStreet,camarillo} from './fre
 import {streetGrid,onBoulevard,hayvenhurstPostBlocks,onSepulveda,venturaPoint} from './road-grid.mjs';
 import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
 import {basinHeightAt,basinStops} from './sepulveda-basin-plan.mjs';
+import {regionalAccessHeight,regionalAccessStops} from './regional-access-plan.mjs';
+import {genestaPark,genestaParkGroundBlocked} from './genesta-park-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
 import {animationStudioHeight,animationStudioStop} from './animation-studio-plan.mjs';
 import {imperialRooftopHeight,imperialRooftopStop,imperialGloveStop} from './imperial-rooftop-plan.mjs';
@@ -131,7 +133,7 @@ export const regionalPlaces=[
  encinoCarWash.visitorStop,venturaDiningStop,encinoIhop.visitorStop,encinoMcdonalds.visitorStop,
  montanaBank.visitorStop,montanaBank.interiorStop,
  ...executiveParkingStops,neighborhoodStop,
- ...airportStops,airwolfStop,...basinStops,
+ ...airportStops,airwolfStop,...basinStops,...regionalAccessStops,genestaPark.visitorStop,
  stCyril.visitorStop,ventura76.visitorStop,mcgeesStorage.visitorStop,casaDeCadillac.visitorStop,
  houseOfBilliards.visitorStop,houseOfBilliards.interiorStop,mulberryPizza.visitorStop,
  blockbusterVideo.visitorStop,blockbusterVideo.interiorStop,
@@ -199,6 +201,7 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(intersectionFurnitureBlocked(x,z,previous))return null;
  if(airportGroundBlocked(x,z,previous))return null;
  if(districtPalmGroundBlocked(x,z,previous))return null;
+ if(genestaParkGroundBlocked(x,z,previous))return null;
  // The open roof shares this footprint with the ground-floor studio. Resolve
  // its elevation first so landing and exiting never snap down into the suite.
  const imperialRoof=imperialRooftopHeight(x,z,previous);
@@ -213,6 +216,8 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(regional!==undefined)return regional;
  const highway=freewayHeight(x,z,previous,openTunnel);
  if(highway!==undefined)return highway;
+ const access=regionalAccessHeight(x,z,previous);
+ if(access!==undefined)return access;
  const basin=basinHeightAt(x,z,previous);
  if(basin!==undefined)return basin;
  if(pointNearRiver(x,z)&&!onSepulveda(x,z))return null;

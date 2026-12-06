@@ -31,6 +31,8 @@ import {hayvenhurstCorners} from './hayvenhurst-corners-plan.mjs';
 import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
 import {billboardSites} from './billboards.mjs';
 import {basinReservedAt} from './sepulveda-basin-plan.mjs';
+import {genestaParkContains} from './genesta-park-plan.mjs';
+import {regionalAccessReservedAt} from './regional-access-plan.mjs';
 
 // One deterministic planting plan supplies rendering and every collision path.
 // The broad frontage rows alternate tall fan, arching feather and stout date
@@ -83,8 +85,15 @@ function clearRoad(x,z){
   if(distance(x,z,[ramp[i-1].x,ramp[i-1].z],[ramp[i].x,ramp[i].z])<Math.max(ramp[i-1].halfWidth,ramp[i].halfWidth)+10)return false;
  return true;
 }
-export const districtPalmSiteClear=(x,z)=>clearRoad(x,z)&&!protectedParcels.some(poly=>near(x,z,poly,6));
-const candidates=[],seed=(p,zone,gelsons=false)=>candidates.push({p,zone,gelsons});
+const estateRearReserved=(x,z)=>x>=-1453&&x<=-1399&&z>=717&&z<=1193;
+export const districtPalmSiteClear=(x,z)=>clearRoad(x,z)&&!protectedParcels.some(poly=>near(x,z,poly,6))&&
+ !genestaParkContains(x,z,2.1)&&!regionalAccessReservedAt(x,z,11)&&!estateRearReserved(x,z);
+const candidates=[],seed=(p,zone,gelsons=false)=>{
+ // Keep the established tree beside the new estate exit, moved west out of
+ // its driving corridor rather than leaving a hidden stem across the gate.
+ if(Math.hypot(p[0]+1426.9993,p[1]-1154.9552)<.01)p=[-1495,p[1]];
+ candidates.push({p,zone,gelsons});
+};
 for(let i=0,x=-1430;x<=1510;i++,x+=39)for(const side of [-1,1])seed([x,venturaCenterZ(x)+side*(54+(i%4===0?2:0))],'ventura');
 for(let i=0,z=-1470;z<=1470;i++,z+=43)for(const side of [-1,1])seed([sepulvedaCenterX(z)+side*(54+(i%5===0?3:0)),z],'sepulveda');
 for(let z=220;z<1300;z+=43)for(const side of [-1,1])seed([hayvenhurstRoad.centerX+side*34,z],'hayvenhurst');

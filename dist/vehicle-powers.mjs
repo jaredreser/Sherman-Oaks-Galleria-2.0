@@ -3,7 +3,7 @@
 const specs={
  ghost:{kind:'ghost',name:'Ghost drive',action:null,automatic:true,description:'Ecto-1 passes through obstacles automatically and stays level on the ground.'},
  smash:{kind:'smash',name:'Smash through',action:null,automatic:true,description:'Optimus Prime cuts lasting passages through whatever is in the way.'},
- race:{kind:'race',name:'Racing mode',action:'Racing mode',automatic:false,description:'Switch the Ferrari into racing mode for stronger acceleration, brakes and the fastest road speed.'},
+ race:{kind:'race',name:'Racing mode',action:'Racing mode',automatic:false,description:'Switch the Ferrari into racing mode for stronger acceleration, brakes and higher road speed.'},
  jump:{kind:'jump',name:'Turbo Boost',action:'Turbo Boost',automatic:false,description:'Launch KITT into a forward jump. Land before boosting again.'},
  ramp:{kind:'ramp',name:'Build a ramp',action:'Build ramp',automatic:false,description:'The A-Team van can build a driveable ramp on clear, level ground.'},
  flight:{kind:'flight',name:'Hover and fly',action:'Hover / land',automatic:false,description:'Airwolf and the DeLorean can hover, fly and land.'}

@@ -59,8 +59,9 @@ const expected=['planted strips','weathered asphalt','sidewalk concrete','court 
  'Casa de Cadillac motor court','Encino IHOP lot asphalt','Gelsons store sidewalk concrete',
  'Van Nuys Airport runway asphalt','Van Nuys Airport apron concrete paving',
  'Sepulveda Basin recreation grass','Sepulveda Basin dry meadow','Sepulveda Basin wetland ground',
- 'Sepulveda Basin road asphalt','Sepulveda Basin dam earth embankment'];
-const paint=['crosswalk paint','Van Nuys Airport runway traffic paint','Van Nuys Airport taxiway traffic paint'].flatMap(name=>{const entries=groundByName(name);assert(entries.length,'Production road/airfield markings are present: '+name);return entries});
+ 'Sepulveda Basin road asphalt','Sepulveda Basin dam earth embankment',
+ 'Genesta Park oak lawn grass','Genesta Park basketball court paving','Genesta Park walking path paving'];
+const paint=['crosswalk paint','Van Nuys Airport runway traffic paint','Van Nuys Airport taxiway traffic paint','Genesta Park court line paint'].flatMap(name=>{const entries=groundByName(name);assert(entries.length,'Production road, court and airfield markings are present: '+name);return entries});
 const fleet=scene.getObjectByName('Galleria motorcars'),fleetMaterials=new Map();
 fleet.traverse(node=>{if(node.isMesh)fleetMaterials.set(node,node.material)});
 const hash=array=>createHash('sha256').update(new Uint8Array(array.buffer,array.byteOffset,array.byteLength)).digest('hex');

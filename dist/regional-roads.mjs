@@ -1,3 +1,5 @@
+import {buildRegionalAccess} from './regional-access.mjs';
+import {regionalAccessReservedAt} from './regional-access-plan.mjs';
 import * as T from './vendor/three.module.min.js';
 import {SCALE} from './plan.mjs';
 import {freewayDeck,westShift} from './freeway-plan.mjs';
@@ -69,6 +71,7 @@ export function buildRegionalRoads(api){
   return Infinity;
  }
  function pierIsClear(x,z,road){
+  if(regionalAccessReservedAt(x,z,9))return false;
   const local=x-westShift(z);
   if(local>freewayDeck.west-9&&local<freewayDeck.east+9)return false;
   if(x>435&&x<567)return false; // Leave the Sepulveda underpass open.
@@ -157,4 +160,5 @@ export function buildRegionalRoads(api){
  panel(a,b,1.62,.67,.10,iron);
  sign([a[0],a[1]+.18],[b[0],b[1]+.18],1.62,.59,'LOS ANGELES RIVER',7);
  sign([b[0],b[1]-.18],[a[0],a[1]-.18],1.62,.59,'LOS ANGELES RIVER',7);
+ buildRegionalAccess(api);
 }

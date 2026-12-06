@@ -143,6 +143,7 @@ export const riverPoints=smoothPoints([
 ],55);
 export const riverBankNorth=Object.freeze(riverPoints.map(([x,z])=>Object.freeze([x,z-riverHalfWidth])));
 export const riverBankSouth=Object.freeze(riverPoints.map(([x,z])=>Object.freeze([x,z+riverHalfWidth])));
+export const riverCenterZ=x=>zAt(riverPoints,x);
 export function pointNearRiver(x,z){
  return x>=riverPoints[0][0]&&x<=riverPoints.at(-1)[0]&&Math.abs(z-zAt(riverPoints,x))<riverHalfWidth;
 }

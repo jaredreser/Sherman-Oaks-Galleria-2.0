@@ -11,6 +11,7 @@ import {modernBuildings,modernInside,modernPlaza,modernStairs} from './modern-ga
 import {freewayVehicleHeight,westPoint,westHeading} from './freeway-plan.mjs';
 import {onBoulevard,onSepulveda,hayvenhurstPostBlocks} from './road-grid.mjs';
 import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
+import {regionalAccessHeight} from './regional-access-plan.mjs';
 import {basinDam,basinHeightAt,basinDamSurfaceAt,basinDamFootprintHeight,basinDamTransition} from './sepulveda-basin-plan.mjs';
 import {lowerParking,lowerPlazaHeight,onParkingDrive,lowerCars,parkingDrive,lowerCeilingBeams} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,coveredSepulvedaParking} from './sepulveda-parking-plan.mjs';
@@ -30,6 +31,7 @@ import {mcdonaldsVehicleBlocked} from './encino-mcdonalds-plan.mjs';
 import {montanaVanSpec,montanaBankVehicleBlocked} from './montana-bank-plan.mjs';
 import {executiveParkingHeight,executiveParkingCeiling,executiveParkedCars} from './executive-parking-plan.mjs';
 import {neighborhoodGroundBlocked} from './neighborhood-infill-plan.mjs';
+import {genestaParkVehicleBlocked} from './genesta-park-plan.mjs';
 import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
 import {station76VehicleBlocked} from './ventura-76-plan.mjs';
 import {churchVehicleBlocked} from './st-cyril-plan.mjs';
@@ -142,8 +144,10 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(imperialRoof!==undefined)return existingSurface(imperialRoof,false);
  const regional=regionalRoadHeight(x,z,previous,true);
  if(regional!==undefined)return existingSurface(regional);
- const highway=freewayVehicleHeight(x,z,previous);
+ const highway=freewayVehicleHeight(x,z,previous,bodyHeight);
  if(highway!==undefined)return existingSurface(highway);
+ const regionalAccess=regionalAccessHeight(x,z,previous,{vehicle:true,bodyHeight});
+ if(regionalAccess!==undefined)return existingSurface(regionalAccess);
  const basin=basinHeightAt(x,z,previous,{vehicle:true,bodyHeight,ignoreLaunch:ignoreDamLaunch});
  if(basin!==undefined)return existingSurface(basin);
  if(pointNearRiver(x,z)&&!onSepulveda(x,z))return passage??null;
@@ -178,6 +182,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(station76VehicleBlocked(x,z,previous,bodyHeight)||churchVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(ihopVehicleBlocked(x,z,previous,bodyHeight)||mcdonaldsVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(gelsonsVehicleBlocked(x,z,previous,bodyHeight)||montanaBankVehicleBlocked(x,z,previous,bodyHeight)||neighborhoodGroundBlocked(x,z,previous,bodyHeight)||airportGroundBlocked(x,z,previous,bodyHeight))return passage??null;
+ if(genestaParkVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(carWashGroundBlocked(x,z,previous)||previous+bodyHeight+.05>carWashCanopyCeiling(x,z))return passage??null;
  if(mobilGroundBlocked(x,z,previous)||previous+bodyHeight+.05>mobilCanopyCeiling(x,z)||laReinaVehicleBlocked(x,z,bodyHeight))return passage??null;
  if(castleParkVehicleBlocked(x,z)||fireStationVehicleBlocked(x,z))return passage??null;

@@ -36,7 +36,7 @@ const explicitGround=new Set([
  'planted strips','carpet','original rust carpet','arcade carpet','terrazzo edging',
  '2000s checkerboard stone','2000s paving border','2000s entrance concrete',
  'P.F. Chang’s pale entrance limestone','St Cyril grounds','plaza acoustic ceiling',
- 'Castle Park planted gardens','Station 88 forecourt grass','Gelsons corner grass',
+ 'Castle Park planted gardens','Station 88 forecourt grass','Gelsons corner grass','Genesta Park oak lawn grass',
  'Hayvenhurst brick courtyard','Hayvenhurst corners jointed concrete',
  'Casa de Cadillac motor court','Encino wash forecourt',
  'garage painted concrete','Executive garage deck','Los Angeles River concrete',
@@ -47,7 +47,7 @@ const explicitGround=new Set([
 const naturalGround=new Set(['Open grassland','Approximate Ventura dirt path',
  'Sandy natural riverbanks','Shallow trail ford and store approach']);
 const groundName=/(?:asphalt|sidewalk|pavement|paving|pavers|paved lane|concrete footway|forecourt concrete|churchyard paving|motor ?court|(?:^| )floor$|course [123]$)/i;
-const paintOrWater=/(?:crosswalk paint|traffic paint|lane markings|lane paint|road paint|water|low flow)/i;
+const paintOrWater=/(?:crosswalk paint|traffic paint|lane markings|lane paint|road paint|court line paint|water|low flow)/i;
 const box=new T.Box3();
 
 function exempt(node){

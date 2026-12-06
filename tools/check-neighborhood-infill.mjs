@@ -41,7 +41,7 @@ const protectedParcels=[
 const parcelModules=['castle-park','fire-station','encino-mcdonalds','encino-ihop','encino-car-wash',
  'st-cyril','ventura-76','gelsons-market','mobil-station','mcgees-storage','house-of-billiards',
  'blockbuster-video','mulberry-pizza','casa-de-cadillac','hayvenhurst-estate','liberace-house',
- 'pioneer-chicken','seven-eleven','courtyard-marriott','montana-bank'];
+ 'pioneer-chicken','seven-eleven','courtyard-marriott','montana-bank','genesta-park'];
 const landmarkRoutes=[];
 for(const module of parcelModules){
  const exports=await import('../dist/'+module+'-plan.mjs');

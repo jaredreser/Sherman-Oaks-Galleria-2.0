@@ -20,6 +20,7 @@ import {mulberryPizza} from './mulberry-pizza-plan.mjs';
 import {fireStationPlan} from './fire-station-plan.mjs';
 import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
 import {basinStops} from './sepulveda-basin-plan.mjs';
+import {genestaPark,genestaParkContains} from './genesta-park-plan.mjs';
 import {valleyTributes} from './valley-tributes.mjs';
 import {liberaceHouse} from './liberace-house-plan.mjs';
 import {hayvenhurstEstate,insideHayvenhurstGallery} from './hayvenhurst-estate-plan.mjs';
@@ -69,6 +70,7 @@ const areas=[
  area('fire-station-88','LAFD Fire Station 88',fireStationPlan.visitorStop,developed,11),
  {...area('van-nuys-airport','Van Nuys Airport',vanNuysAirport.discovery,developed,vanNuysAirport.discovery.radius),contains:(x,z)=>{const [w,n,e,s]=vanNuysAirport.bounds;return x>=w&&x<=e&&z>=n&&z<=s}},
  ...basinStops.map(stop=>area(stop.id,stop.name,stop,developed,16)),
+ {...area(genestaPark.id,genestaPark.name,{p:genestaPark.discoveryPoint,height:0},developed,12),contains:(x,z)=>genestaParkContains(x,z)},
  area('ventura-trail','1880s Ventura trail',trailArrival,['wilderness'],12),
  area('oak-grove','1880s oak landscape',{p:[120,490],height:0},['wilderness'],25)
 ];

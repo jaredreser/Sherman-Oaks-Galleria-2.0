@@ -62,9 +62,13 @@ function walk(points,era,startHeight=0){
 const arrival=[[r.centerX,venturaCenterZ(r.centerX)],[r.centerX,estate.gate.p[1]],
  [estate.gate.p[0],estate.gate.p[1]],[streetX(-120),895],[streetX(-120),986],[streetX(-221),986],[streetX(-221),951],estate.discovery.p];
 const browse=[estate.discovery.p,[streetX(-243),939],[streetX(-243),963],estate.discovery.p];
-function driveStraight(start,end,era,body){
+const rear=estate.rearPassage,batmobile=fleetHomes.find(h=>h.id==='batmobile-1989');
+const longBody=fleetHomes.find(h=>h.id==='optimus-prime').body;
+let rearTrips=0,rearSamples=0;
+assert((rear.east-rear.west)*SCALE>=13,'The rear lawn openings admit full-size vehicles with room to steer');
+function driveStraight(start,end,era,body,home=fleetHomes[0]){
  const dx=end[0]-start[0],dz=end[1]-start[1],total=Math.hypot(dx,dz)*SCALE;
- const car=createDriveState({...fleetHomes[0],p:start,y:heightAt(...start,0,0,era==='brick',era==='modern')??0,
+ const car=createDriveState({...home,p:start,y:heightAt(...start,0,0,era==='brick',era==='modern')??0,
   yaw:Math.atan2(dx,-dz),...(body?{body}:{})});
  for(let frame=0;frame<2400&&Math.hypot(car.x-start[0],car.z-start[1])*SCALE<total;frame++)
   advanceCar(car,{forward:car.speed<4.0,brake:car.speed>4.6},1/30,era==='brick',()=>false,false,era==='modern');
@@ -90,6 +94,30 @@ for(const era of eras){
  const tallBody={...carBody(galleryCar),height:estate.gallery.ceiling+.7};
  const tall=driveStraight([streetX(-221),951],[streetX(-242),951],era,tallBody);
  assert(tall.x>estate.gallery.openX,'An oversized vehicle stops before the low gallery ceiling');
+ // The green rear strip has continuous north/south access, including both
+ // approach lawns. Test the real Batmobile and a long truck body without
+ // Optimus's destruction power so a wall cannot be silently smashed away.
+ for(const reverse of [false,true]){
+  const route=reverse?[...rear.route].reverse():rear.route;
+  assert.equal(walk(route,era,-.11),-.11,era+' rear lawn reconnects to Hayvenhurst in both directions');
+  const a=route[1],b=route[2],sign=Math.sign(b[1]-a[1]);
+  for(const [home,body] of [[fleetHomes[0],undefined],[batmobile,undefined],[fleetHomes[0],longBody]]){
+   const car=driveStraight(a,b,era,body,home);
+   assert(sign*(car.z-b[1])>=0,`${era}: ${home.name} cannot cross the rear lawn ${reverse?'northbound':'southbound'}`);
+   assert(carExitPoint(car,era==='brick',()=>false,false,era==='modern'),'The rear exit offers a safe place to get out');rearTrips++;
+  }
+  for(const [a,b] of [[route[0],route[1]],[route[2],route[3]]]){
+   const car=driveStraight(a,b,era,longBody),sign=Math.sign(b[0]-a[0]);
+   assert(sign*(car.x-b[0])>=0,era+' a long vehicle can reach and leave the rear passage from the street');rearTrips++;
+  }
+ }
+ for(let z=rear.route[0][1];z<=rear.route[2][1];z+=3)for(const offset of [-12,-6,0,6,12]){
+  assert.equal(heightAt(rear.centerX+offset,z,0,0,era==='brick',era==='modern'),0,'The visible rear lawn has no narrow invisible barrier');rearSamples++;
+ }
+ for(const z of [rear.north,rear.south]){
+  assert.equal(hayvenhurstSolidHeight(rear.centerX,z),undefined,'The rear openings have no residual flight wall');
+  assert.equal(heightAt(rear.east+12,z,0,0,era==='brick',era==='modern'),null,'The remaining visible boundary wall stays solid');
+ }
  for(const p of [center(estate.main),center(estate.northWing),center(estate.southWing)])
   assert(flightSolidHeight(...p,era==='modern')>=estate.wallTop,'Flight recognizes the mansion roofs');
  assert.equal(flightSolidHeight(streetX(-120),986,era==='modern'),0,'Open courtyard does not inherit a building roof');
@@ -171,6 +199,15 @@ for(const p of [center(estate.main),[streetX(-255),837],[streetX(-255),973]]){
  assert(hit&&hit.point.y>estate.wallTop,'FrontSide roofs are visible from the sky');
  assert(Math.abs(hayvenhurstSolidHeight(...p)-hit.point.y)<.3,'Visible roof and flight clearance agree');
 }
+// Rays through the rear gates verify the actual wall meshes were opened along
+// with their walking/driving queries, while the adjacent brick remains visible.
+for(const [z,direction] of [[rear.north,[0,0,1]],[rear.south,[0,0,-1]]]){
+ const start=z-direction[2]*5;
+ const opening=firstHit([rear.centerX,start],1.0,direction);
+ assert(!opening||opening.distance>10,'No rendered wall closes a rear lawn opening');
+ const intact=firstHit([rear.east+12,start],1.0,direction);
+ assert(intact&&intact.distance<2,'The adjacent visible boundary wall is preserved');
+}
 const floor=firstHit(estate.discovery.p,1.7,[0,-1,0]),ceiling=firstHit(estate.discovery.p,1.7,[0,1,0]);
 assert(floor&&Math.abs(floor.point.y)<.08,'Gallery has a real floor beneath the visitor');
 assert(ceiling&&ceiling.point.y>3.1,'Gallery has visible head clearance');
@@ -229,4 +266,4 @@ if(output){
  fs.writeFileSync(output,JSON.stringify({lot:estate.lot,bounds,scale:SCALE,gallery:estate.gallery,gate:estate.gate,discovery,triangles,maps}));
  console.log('Exported '+triangles.length+' actual scene triangles and '+maps.length+' texture maps for CPU review.');
 }
-console.log('Hayvenhurst passed: connected road and turnaround, west-side placement, walk/drive access, open gallery and ceiling clearance, real roof/road surfaces, discovery gating, and stable era/weather resources.');
+console.log(`Hayvenhurst passed: ${rearTrips} bidirectional rear-lawn driving trips and ${rearSamples} lawn samples, visible rear openings with intact neighboring walls, connected road/turnaround, gallery/ceiling clearance, real roof/road surfaces, discovery gating, stable era/weather resources.`);

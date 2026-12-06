@@ -2,7 +2,7 @@
 // driving, hover, collision and landing integrators used by the browser.
 import assert from 'node:assert/strict';
 import {advanceCar,createDriveState,canEnterCar,carContains,carExitPoint,fleetHomes,
- nearestParkedCar,toggleVehicleFlight,toggleDeLoreanFlight} from '../dist/driving.mjs';
+ nearestParkedCar,toggleVehicleFlight,toggleDeLoreanFlight,carBody} from '../dist/driving.mjs';
 import {airwolfHome,airwolfDimensions} from '../dist/airwolf-plan.mjs';
 import {vanNuysAirport,airportFlightHeight,airportGroundBlocked} from '../dist/van-nuys-airport-plan.mjs';
 import {executiveParking,executiveParkingPoint} from '../dist/executive-parking-plan.mjs';
@@ -10,6 +10,8 @@ import {flightSolidHeight,flightCeiling} from '../dist/delorean-flight.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 import {abilityFor} from '../dist/vehicle-powers.mjs';
 import {SCALE} from '../dist/plan.mjs';
+import {regionalRiverBridges,regionalAccessSolids} from '../dist/regional-access-plan.mjs';
+import {genestaPark,genestaParkPoint} from '../dist/genesta-park-plan.mjs';
 
 const clear=()=>false,tick=1/40;
 const near=(a,b,message,tolerance=.03)=>assert(Math.abs(a-b)<tolerance,`${message}: ${a} versus ${b}`);
@@ -134,5 +136,53 @@ assert(toggleDeLoreanFlight(delorean).ok);run(delorean,2);near(delorean.y,1.2,'D
 run(delorean,1,{rise:true});run(delorean,1,{forward:true});
 assert(delorean.z<-1128&&delorean.y>5,'DeLorean flight still moves and rises');
 run(delorean,.6,{brake:true});land(delorean,false);assert(carExitPoint(delorean,false));
+
+// New river crossings supply real deck landings, rather than the old blanket
+// river rejection. Their narrow guardrails still stop driving and low flight.
+const deloreanHome=fleetHomes.find(h=>h.profile==='DeLorean');
+const hoverCar=(p,y,yaw=0)=>Object.assign(createDriveState({...deloreanHome,p,y,yaw}),
+ {flightMode:'hover',flightBlend:1,hoverTarget:y,flightTakeoff:false});
+let bridgeLandings=0,bridgeRailStops=0,parkFixtureStops=0;
+for(const modern of [false,true])for(const bridge of regionalRiverBridges){
+ const [w,n,e,s]=bridge.bounds,p=[(w+e)/2,(n+s)/2],yaw=bridge.axis==='x'?Math.PI/2:0;
+ const arrival=hoverCar(p,8,yaw);land(arrival,modern);
+ near(arrival.y,0,'The new river span supports a ground-level landing');
+ assert(carExitPoint(arrival,false,clear,false,modern),'The clear span permits a safe exit after landing');bridgeLandings++;
+ const rail=regionalAccessSolids.find(r=>r.id===bridge.id+'-rail-0');
+ const center=[(rail.bounds[0]+rail.bounds[2])/2,(rail.bounds[1]+rail.bounds[3])/2];
+ near(flightSolidHeight(...center,modern),rail.height,'The rendered guardrail enters flight clearance',1e-7);
+ for(const flying of [false,true]){
+  const towardRail=bridge.axis==='x'?0:-Math.PI/2;
+  const car=flying?hoverCar(p,.6,towardRail):createDriveState({...deloreanHome,p,y:0,yaw:towardRail});
+  run(car,4,{forward:true},modern);
+  assert.equal(car.speed,0,'The actual river guardrail stops the vehicle');
+  const front=(bridge.axis==='x'?car.z:car.x)-carBody(car).halfLength/SCALE;
+  assert(front>(bridge.axis==='x'?rail.bounds[3]:rail.bounds[2]),'The full vehicle stays on the deck side of the rail');
+  if(flying)near(car.y,.6,'Low flight does not jump onto a guardrail');bridgeRailStops++;
+ }
+}
+
+// Genesta's court fixtures use the same ground and flight geometry. These
+// drives approach the real hoop post, light pole, picnic table and hoop rim.
+const hoop=genestaPark.court.hoops[1],rim=genestaPark.court.hoops[0].rim;
+const lamp=genestaPark.court.lights[0],table=genestaPark.tables[0];
+const fixtureCases=[
+ {name:'hoop post',start:[hoop.post[0],hoop.post[1]+8.5],target:hoop.post,pad:.11,y:0},
+ {name:'court light',start:[lamp[0],lamp[1]+6.5],target:lamp,pad:.12,y:0},
+ {name:'picnic table',start:[table.u,table.v-6],target:[table.u,table.v],pad:.93,y:0},
+ {name:'hoop in flight',start:[rim[0]+7.18,rim[1]],target:rim,pad:.25,y:2.4}
+];
+for(const modern of [false,true])for(const fixture of fixtureCases){
+ const p=genestaParkPoint(...fixture.start),target=genestaParkPoint(...fixture.target);
+ const dx=target[0]-p[0],dz=target[1]-p[1],distance=Math.hypot(dx,dz),yaw=Math.atan2(dx,-dz);
+ const car=fixture.y?hoverCar(p,fixture.y,yaw):createDriveState({...deloreanHome,p,y:0,yaw});
+ run(car,4,{forward:true},modern);
+ const moved=((car.x-p[0])*dx+(car.z-p[1])*dz)/distance*SCALE;
+ assert.equal(car.speed,0,fixture.name+' stops the real vehicle controller');
+ assert(moved>1,'The fixture is approached rather than blocked at the starting position');
+ assert(moved+carBody(car).halfLength<=distance*SCALE-fixture.pad+.08,'The front bumper stays outside '+fixture.name);
+ assert(moved+carBody(car).halfLength>=distance*SCALE-fixture.pad-.45,'The collider follows the visible '+fixture.name);
+ near(car.y,fixture.y,'The vehicle retains its actual height at '+fixture.name);parkFixtureStops++;
+}
 worldDamage.setEra(originalEra);
-console.log('Airwolf flight passed: 48 stable slots, cabin access, taxi, hover/rise/steer/descend/land/exit in all three eras, runway and garage roofs, rotor and tail collision, tap-speed tiers, ceiling, and DeLorean regression.');
+console.log(`Airwolf flight passed: 48 stable slots, cabin access, taxi, hover/rise/steer/descend/land/exit in all three eras, runway/garage roofs, rotor/tail collision, tap-speed tiers, ceiling, DeLorean regression, ${bridgeLandings} river-span landings, ${bridgeRailStops} real guardrail stops and ${parkFixtureStops} Genesta fixture stops.`);

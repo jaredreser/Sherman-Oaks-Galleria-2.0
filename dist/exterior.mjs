@@ -25,6 +25,7 @@ import {buildSevenEleven} from './seven-eleven.mjs';
 import {buildCastlePark} from './castle-park.mjs';
 import {buildLaReina} from './la-reina.mjs';
 import {buildHayvenhurstCorners} from './hayvenhurst-corners.mjs';
+import {buildGenestaPark} from './genesta-park.mjs';
 import {buildEncinoIhop} from './encino-ihop.mjs';
 import {buildEncinoMcdonalds} from './encino-mcdonalds.mjs';
 import {buildMontanaBank} from './montana-bank.mjs';
@@ -486,6 +487,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  buildLaReina({material,box,panel,beam,cylinder,shape,add,at,canvasMap,original,renovated});
  buildHayvenhurstCorners({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
  const boulevardKit={material,box,panel,beam,cylinder,shape,add,at,quad,canvasMap,historic,modernOnly,original,renovated,originalHistoric,renovatedHistoric,snowCaps};
+ buildGenestaPark(boulevardKit);
  buildEncinoIhop(boulevardKit);
  buildEncinoMcdonalds(boulevardKit);
  buildMontanaBank(boulevardKit);
@@ -504,7 +506,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  buildEncinoCarWash({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
  buildMobilStation({canvasMap,material,slab,box,panel,beam,cylinder,shape,add,at,white,curb,metal,dark,asphalt,paint,snowCaps});
  buildFireStation({material,box,panel,beam,cylinder,shape,add,at,canvasMap,asphalt,paint,curb,black,trim,glow,snowCaps});
- freewayScenery(()=>buildFreeway({add,slab,box,panel,beam,shape,at,quad,asphalt,curb,buff,joint,iron,metal,gold,paint,glow,green,clay,scarlet,bronze,original,renovated}));
+ freewayScenery(()=>buildFreeway({add,slab,box,panel,beam,shape,at,quad,sign,asphalt,curb,buff,joint,iron,metal,gold,paint,glow,green,clay,scarlet,bronze,original,renovated}));
  freewayScenery(()=>buildRegionalRoads({add,shape,quad,at,box,panel,beam,material,sign,asphalt,curb,buff,paint,gold,iron,metal,green}));
  // Background frontage and ridge profiles provide depth past the walkable block.
  for(const {bounds:[x0,z0,x1,z1],height:h} of backgroundBuildings){

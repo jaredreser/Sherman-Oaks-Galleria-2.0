@@ -1,7 +1,7 @@
 // Run with node tools/check-vehicle-tap-speed.mjs. Exercise the actual vehicle
 // integrators, including their collision queries, without a rendered scene.
 import assert from 'node:assert/strict';
-import {advanceCar,createDriveState,carBody,toggleDeLoreanFlight} from '../dist/driving.mjs';
+import {advanceCar,createDriveState,carBody,toggleDeLoreanFlight,activateCarPower} from '../dist/driving.mjs';
 import {createBikeTrip} from '../dist/bike-trip.mjs';
 import {flightCeiling} from '../dist/delorean-flight.mjs';
 import {hiddenVehicleHomes} from '../dist/hidden-vehicles-plan.mjs';
@@ -29,6 +29,30 @@ const tiered=values=>{
  assert(values[1]>values[0]*1.8,'Double tap is substantially faster');
  assert(values[2]>values[1]*1.4,'Triple tap is faster again');
 };
+const batmobileHome=hiddenVehicleHomes.find(h=>h.id==='batmobile-1989');
+const ferrariHome=hiddenVehicleHomes.find(h=>h.id==='ferris-ferrari');
+
+// Use actual acceleration and movement on the clear northern terrain. Each
+// tap tier must give the Batmobile twice the Ferrari's full Racing-mode speed
+// without a power toggle, while keeping its normal reverse and strong brakes.
+for(const scale of [1,2,3]){
+ const spawn=home=>createDriveState({...home,p:[-1450,-3020],y:0,yaw:Math.PI/2});
+ const batmobile=spawn(batmobileHome),ferrari=spawn(ferrariHome);
+ assert(activateCarPower(ferrari).ok);
+ run(batmobile,3.25,{forward:true,forwardSpeedScale:scale});
+ run(ferrari,3.25,{forward:true,forwardSpeedScale:scale});
+ close(ferrari.speed,36*scale,'Ferrari Racing-mode speed remains unchanged');
+ close(batmobile.speed,ferrari.speed*2,'Batmobile has twice the maximum Ferrari speed');
+ assert(Math.abs((batmobile.x+1450)/(ferrari.x+1450)-2)<.01,'The actual acceleration path reflects the faster handling');
+ assert.equal(batmobile.raceMode,false,'Batmobile speed needs no racing toggle');
+ const brakeStart=batmobile.x,speed=batmobile.speed;
+ run(batmobile,5,{brake:true});
+ close(batmobile.speed,0,'Batmobile stops from its maximum speed');
+ assert((batmobile.x-brakeStart)*SCALE<=speed*speed/(2*batmobile.handling.brake)+.18,'Stopping distance respects the stronger brakes');
+ const reverse=spawn(batmobileHome);
+ run(reverse,2,{reverse:true,reverseSpeedScale:scale});
+ close(reverse.speed,-4.6*scale,'Batmobile retains its familiar reverse speed');
+}
 
 // Each direction has its own tier. The large truck retains its own handling.
 for(const home of [{},{profile:'DeLorean'},hiddenVehicleHomes.find(h=>h.id==='optimus-prime')]){
@@ -118,7 +142,7 @@ run(landingA,.5,{descend:true});run(landingB,.5,{descend:true,descendSpeedScale:
 close(landingA.y,landingB.y,'Automatic landing is not boosted',.015);
 
 // A slow frame at maximum speed must still stop before a thin solid wall.
-for(const make of [ground,()=>ground(hiddenVehicleHomes.find(h=>h.id==='optimus-prime')),air]){
+for(const make of [ground,()=>ground(hiddenVehicleHomes.find(h=>h.id==='optimus-prime')),()=>ground(batmobileHome),air]){
  for(const reverse of [false,true]){
   const c=make(),body=carBody(c),direction=reverse?-1:1;
   const max=c.flightMode==='hover'?(reverse?8:32):reverse?(c.handling?.reverseSpeed??4.6):(c.handling?.forwardSpeed??18);
@@ -149,4 +173,4 @@ fast.advance(.25,1,0,false,false,x=>x>=wall&&x<=wall+.20/SCALE,3);
 assert(fast.s.x+.8/SCALE<wall,'Boosted bike stops before a thin wall');
 assert.equal(fast.s.speed,0);
 
-console.log('Vehicle tap speeds passed: three forward/reverse tiers for cars, truck, bike and flight; three rise/descend tiers; defaults and bounds; braking/coasting; hover, ceiling and landing; thin-wall and overhead sweeps.');
+console.log('Vehicle tap speeds passed: Batmobile reaches twice Ferrari Racing-mode speed at all three tap tiers, brakes to rest and cannot skip thin walls; forward/reverse tiers for cars, truck, bike and flight; rise/descend tiers; defaults and bounds; braking/coasting; hover, ceiling and landing; overhead sweeps.');

@@ -1,11 +1,32 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Faster Batmobile, more crossings and Genesta Park
+
+The **1989 Batmobile now reaches twice the Ferrari's Racing-mode top speed** at every matching tap tier. Its normal forward limit is 72 m/s versus the racing Ferrari's 36 m/s; double and triple taps preserve the same 2:1 ratio. The extra speed is always available in the Batmobile, with stronger acceleration and braking. Reverse and the Ferrari's existing Racing toggle retain their behavior. The normal collision sweep still stops the Batmobile at walls at maximum boosted speed.
+
+**Three new road bridges cross the Los Angeles River**, with connecting roads at both ends. The Basin connector crosses west of the 405 and continues beneath the freeway, then bends north around Fire Station 88. The Castle Park west bridge runs north to south just west of the park. The East Valley bridge joins a loop from Sepulveda through the eastern district and back to northern Sepulveda. Each span has a concrete deck, guardrails and a name plaque.
+
+**Three additional vehicle passages run beneath the 405**: the Basin connector, North neighborhood and South neighborhood routes. Their roughly 11-metre roadways connect Hayvenhurst and Sepulveda, and the 4.76-metre clearance accommodates the long truck body. The freeway remains continuous overhead. Driving under these decks switches to a clear forward view; traffic on top keeps its chase camera. The historic Camarillo pedestrian tunnel retains its separate era rules.
+
+The **green strip behind the Jackson family's Hayvenhurst estate is open from both ends**. Wide gaps in the rear north and south boundary walls and a relocated palm create a continuous lawn route between the approaches from Hayvenhurst. The house, gallery, fountain and other boundary walls remain physical scenery.
+
+**Genesta Park** is on Ventura's north side, east of Encino Executive Plaza at 16501, following the requested placement in the compressed game map. It has a green basketball court with two hoops, mature oak trees, picnic tables, benches, walking paths and a park sign. Two generic storefronts move behind the park to leave its frontage open. Its design draws on the [City of Los Angeles park history](https://planning.lacity.gov/odocument/71c148e5-0551-4e35-93b5-1fcc2f791f3a/Encino-Tarzana_Districts.pdf#page=112) and [Encino Park facilities](https://locator.lacounty.gov/parks/Location/3045712/encino-park); the requested game placement is not a surveyed reconstruction of the real parcel.
+
+| New place | Direct bookmark |
+| --- | --- |
+| Genesta Park | `#genesta-park` |
+| Basin connector bridge | `#basin-connector-bridge` |
+| Castle Park west bridge | `#castle-river-bridge` |
+| East Valley bridge | `#east-valley-river-bridge` |
+
+The regional map shows the park and new roads. These shared places preserve the selected 1980s, 1990s or 2000s era and have current day fallback views. Entering Genesta Park brings the discovery catalog to **42 areas**. Christmas covers the park grounds with snow, and Retrowave changes the paving while retaining the basketball court stripes. The undeveloped landscape keeps its own scenery. There are now **431 district palms**, with trunks cleared from the new roads, park and rear-estate route.
+
 ## Galleria identity, fuller palms and clearer landmarks
 
 A large **Sherman Oaks Galleria** identity now marks the upper west wall between May Company and Robinson's in the two enclosed-mall eras. The existing three-leaf artwork and orange come from the third-floor sign near Perry's Pizza; the green lettering is a lighter version of that palette. The interface keeps its original logo, wording and layout, with green `#317c66` and orange `#ed863b`.
 
-**72 additional fan palms** are scattered through established neighborhoods and the expanded north, bringing the district planting to 450. The fan palms use the fuller folded fronds, green tones and dry lower leaves seen at Gelson's. Existing feather and date varieties add contrast. The planting remains five static rendering batches, with roads, entrances, the basin, dam landing and future airport parcel kept clear.
+Fuller **fan palms** are scattered through established neighborhoods and the expanded north. They use the folded fronds, green tones and dry lower leaves seen at Gelson's. Existing feather and date varieties add contrast. The planting remains five static rendering batches, with roads, entrances, the basin, dam landing and future airport parcel kept clear.
 
 The distant **Nike platform is now 12.4 metres wide**, up from 5.8 metres, making its square deck and rails distinct from the palm silhouettes. The **Encino Center Car Wash sign** has moved west between Kay's Donuts & Burgers and the brush-bay building; its island, protective bollards and collision geometry move together. Both wash bays remain drivable.
 
@@ -23,7 +44,7 @@ Burbank Boulevard joins the northern end of Sepulveda and crosses the recreation
 | Lake Balboa promenade | `#lake-balboa` |
 | Wildlife Lake birdwatching boardwalk | `#wildlife-lake` |
 
-The regional map includes all three destinations. Visiting them adds three discoveries, bringing the area total to 41. The three-choice Viewpoint selector, ten-entry curated Directory, 48 vehicles and 31 Easter eggs remain intact. Day, Cloudy, Sunset, Night, Christmas and Retrowave use the new scenery; the northern ramp faces the giant Retrowave sun. The new basin has native oak/willow woodland while the commercial district retains its palms.
+The regional map includes all three destinations. These three discoveries and Genesta Park bring the area total to 42. The three-choice Viewpoint selector, ten-entry curated Directory, 48 vehicles and 31 Easter eggs remain intact. Day, Cloudy, Sunset, Night, Christmas and Retrowave use the new scenery; the northern ramp faces the giant Retrowave sun. The new basin has native oak/willow woodland while the commercial district retains its palms.
 
 The design uses the supplied map and the [US Army Corps of Engineers recreation overview](https://www.spl.usace.army.mil/Media/Fact-Sheets/Article/842461/sepulveda-dam-recreational-opportunities/), [dam overview](https://www.spl.usace.army.mil/Missions/Asset-Management/Sepulveda-Dam/), and [Sepulveda Basin Wildlife Reserve layout/history](https://www.sepulvedabasinwildlife.org/sbwr.html). Wildlife Lake is the separate bird lake east of the larger recreation lake. Geography is compressed for the game, and the launch spur is a playable adaptation. Park scenery is shared across the three developed eras rather than reconstructing every park opening date; the 1880s scene remains undeveloped.
 
@@ -45,7 +66,7 @@ The requested landmarks now occupy these locations:
 
 The storefronts, forecourts, signs, walkways, map footprints, collision and visits move together. Mobil turns 180 degrees to face its new road approach, with a northbound pump loop. Blockbuster’s ticket uses solid royal blue and yellow with an unlit, opaque material, retaining its colors under the scene lighting. Its VHS interior remains open. Existing vehicle homes and saved discovery IDs remain stable.
 
-**450 district palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Eight background palms from the initial 386-tree planting were cleared for the basin approaches; 72 more fan palms now fill safe spaces in the established neighborhoods and expanded north. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs and the airport. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
+**431 district palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Fuller fan palms fill safe spaces in the established neighborhoods and expanded north. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs, the new crossings and park, and the airport. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
 
 The driving chase camera now passes thin streetlight poles and overhead signal arms smoothly. It no longer mistakes those fixtures for solid walls rising from the ground. A separate camera clearance query retains building, roof, terrain and furniture protection. Aircraft continue to use physical flight collision, including palm trunks. The narrow new trunks likewise do not force a sudden driving-camera retraction.
 

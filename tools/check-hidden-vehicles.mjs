@@ -95,7 +95,10 @@ for(const era of eras){
   assert(Math.abs(footRoute(walk,era,fleet)-pickup.height)<.01,'The walking route must reach the actual pickup level');walks++;
 
   const start={...car};
-  for(let frame=0;frame<(home.id==='optimus-prime'?150:110);frame++)advanceCar(car,{forward:true},tick,original,blocked,false,modern);
+  // Stop the departure probe after clearing the parking footprint. A faster
+  // vehicle can reach the next real building within the old fixed duration.
+  for(let frame=0;frame<(home.id==='optimus-prime'?150:110)&&distance(car,start)<carBody(car).halfLength+1;frame++)
+   advanceCar(car,{forward:true},tick,original,blocked,false,modern);
   assert(distance(car,start)>carBody(car).halfLength+.7,`${era}: ${home.name} cannot drive clear of its hiding place`);
   assert(!canEnterCar(car,...pickup.p,pickup.height),'A moving vehicle must not allow entry');
   assert.equal(carExitPoint(car,original,blocked,false,modern),null,'A moving vehicle must not allow exit');
