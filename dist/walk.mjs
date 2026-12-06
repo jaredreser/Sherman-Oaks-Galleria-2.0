@@ -48,6 +48,7 @@ import {world,grid,RISE,canyonCabinet,arcade,outer,holes,blocks,inside,retailRoo
 import {archiveViews,createVisits} from './visits.mjs';
 import {carContains,carBody,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower} from './driving.mjs';
 import {flightSolidHeight,baseFlightSolidHeight} from './delorean-flight.mjs';
+import {groundCameraSolidHeight,cameraStreetFixture} from './car-camera-clearance.mjs';
 import {abilityFor} from './vehicle-powers.mjs';
 import {worldDamage} from './world-damage.mjs';
 import {vehicleRamp,rampIntersectsFootprint} from './vehicle-ramp-plan.mjs';
@@ -557,22 +558,19 @@ function updateTowerControls(gx,gz){
 }
 function syncViewChoice(){
  const choice=$('street-switch'),[gx,gz]=grid([x,z]);
- const atrium=choice.querySelector('[value="atrium"]'),outside=choice.querySelector('[value="outside"]'),roof=choice.querySelector('[value="roof"]'),horizon=choice.querySelector('[value="retrowave-horizon"]'),airport=choice.querySelector('[value="airport"]');
+ const atrium=choice.querySelector('[value="atrium"]'),outside=choice.querySelector('[value="outside"]'),roof=choice.querySelector('[value="roof"]');
  atrium.textContent=inWilderness()?'Landscape':in2000s()?'Galleria plaza':'Atrium';
  outside.textContent=inWilderness()?'Return to trail':'Outside';
  roof.hidden=inWilderness();roof.disabled=inWilderness();
- horizon.hidden=inWilderness();horizon.disabled=inWilderness();
- airport.hidden=inWilderness();airport.disabled=inWilderness();
- const atHorizon=viewId===retrowaveHorizon.id&&Math.hypot(gx-retrowaveHorizon.p[0],gz-retrowaveHorizon.p[1])<12&&Math.abs(y-retrowaveHorizon.height)<.35;
  const atImperialRoof=imperialRooftopHeight(gx,gz,y)===imperialRooftop.height;
- choice.value=inWilderness()?'atrium':inRect(gx,gz,vanNuysAirport.bounds)?'airport':atHorizon?'retrowave-horizon':onTowerRoof(gx,gz)||towerRide?.to===executiveTower.roofHeight?'roof':atImperialRoof||isOutside(gx,gz)&&(!in2000s()||!inRect(gx,gz,modernSiteBounds))?'outside':'atrium';
+ choice.value=inWilderness()?'atrium':onTowerRoof(gx,gz)||towerRide?.to===executiveTower.roofHeight?'roof':atImperialRoof||isOutside(gx,gz)&&(!in2000s()||!inRect(gx,gz,modernSiteBounds))?'outside':'atrium';
 }
 function chooseView(value){
  if(inWilderness()){
   if(value==='outside')returnToTrail();
   syncViewChoice();return false;
  }
- const destination=value==='airport'?vanNuysAirport.visitorStop:value==='retrowave-horizon'?retrowaveHorizon:value==='roof'?towerRoofStop:value==='outside'?places.find(p=>p.id==='ventura-view'):in2000s()?modernPlaces[0]:places.find(p=>p.id==='elevator-court');
+ const destination=value==='roof'?towerRoofStop:value==='outside'?places.find(p=>p.id==='ventura-view'):in2000s()?modernPlaces[0]:places.find(p=>p.id==='elevator-court');
  return go(destination);
 }
 function enterWilderness(previousEra){
@@ -1596,9 +1594,10 @@ function positionCarCamera(car){
   if(car.airborne)break;
   const h=walkHeight(a,b);
   const cameraY=y+1.45+Math.max(0,extraHeight)*.55+d*.31;
-  const cameraWall=flightSolidHeight(a,b,in2000s(),inWilderness())+.15>=cameraY&&
+  const cameraWall=groundCameraSolidHeight(a,b,in2000s(),inWilderness())+.15>=cameraY&&
    (inWilderness()||!worldDamage.clears(a,b,cameraY,.15));
-  if(h===null||Math.abs(h-y)>1.55||cameraWall){distance=Math.max(1.1,d-.44);break}
+  const groundBlocked=h===null?!cameraStreetFixture(a,b,y,inWilderness()):Math.abs(h-y)>1.55;
+  if(groundBlocked||cameraWall){distance=Math.max(1.1,d-.44);break}
  }
  // A short arm would look directly into these opaque cabins or roof equipment.
  // Keep the same clear forward view used in covered parking until there is
@@ -1777,7 +1776,7 @@ function openStillViews(){
   }
   if(retrowave&&!currentSky){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
-   notice.textContent='Retrowave needs WebGL here. Choose Northern horizon, Ventura & Sepulveda, or Across Ventura Boulevard for current still views.';return;
+   notice.textContent='Retrowave needs WebGL here. Choose Ventura & Sepulveda or Across Ventura Boulevard in the Directory for current still views.';return;
   }
   const junctionView=$(viewId+'-files')?.dataset.junction;
   const modernStill=currentSky||$(viewId+'-files')?.dataset.eraModern||$('xmas-'+viewId+'-files')?.dataset.eraModern;

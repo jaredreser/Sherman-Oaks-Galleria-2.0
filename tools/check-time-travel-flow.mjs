@@ -53,9 +53,14 @@ import {worldDamage} from '../dist/world-damage.mjs';
 import {vehicleRamp,rampIntersectsFootprint} from '../dist/vehicle-ramp-plan.mjs';
 import {abilityFor} from '../dist/vehicle-powers.mjs';
 import {flightSolidHeight,baseFlightSolidHeight} from '../dist/delorean-flight.mjs';
+import {groundCameraSolidHeight,cameraStreetFixture} from '../dist/car-camera-clearance.mjs';
 import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 
 const source=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
+const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+const viewSelect=html.match(/<select[^>]*id="street-switch"[^>]*>([\s\S]*?)<\/select>/)?.[1];
+assert(viewSelect,'The viewpoint control must exist');
+const viewOptionValues=Array.from(viewSelect.matchAll(/<option value="([^"]+)"/g),match=>match[1]);
 function controller(name,arrow=false){
  const marker=arrow?'const '+name+'=':'function '+name+'(';
  const start=source.indexOf(marker);
@@ -124,6 +129,7 @@ function element(id=''){
   focus(){},querySelector(selector){
    const value=selector.match(/^\[value="([^"]+)"\]$/)?.[1];
    assert(value,'Unexpected selector in test adapter: '+selector);
+   if(id==='street-switch'&&!viewOptionValues.includes(value))return null;
    if(!options.has(value))options.set(value,element());return options.get(value);
   },querySelectorAll:()=>[],replaceChildren(...children){this.children=children}};
 }
@@ -162,7 +168,7 @@ function harness(){
   imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
-  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,regionalBounds,northGarageBounds,rampModel:null,
+  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,northGarageBounds,rampModel:null,
   camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
@@ -386,7 +392,6 @@ assert(flow.changeFinish('brick'));samePose(calibratedPose,'Calibrated viewpoint
 assert.deepEqual([ctx.walkFov,ctx.lensShift,ctx.leavingPhoto],calibratedLens,'Restore exact FOV, lens shift and photo-view blend state');
 
 // The new control exists on initial load, without unlocking the time machine.
-const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
 const modernButton=html.match(/<button[^>]*data-finish="modern"[^>]*>/)?.[0];
 assert(modernButton&&!/\bhidden\b/.test(modernButton),'The 2000s button must be available initially');
 // Snow belongs to the Christmas weather choice in every mall era. Santa and
@@ -420,7 +425,7 @@ console.log('Snow controller passed: era-specific Christmas displays, modern nor
 // by the scene adapters above across every real controller call.
 const retroRun=harness(),retro=retroRun.ctx,retroFlow=retroRun.flow;
 assert.match(html,/<option value="retrowave">Retrowave<\/option>/,'Retrowave must be selectable in the same lighting menu');
-assert.match(html,/<option value="retrowave-horizon">Northern horizon<\/option>/,'The horizon view must be an optional choice in the existing viewpoint menu');
+assert.deepEqual(viewOptionValues,['atrium','outside','roof'],'Keep only the three requested viewpoint choices');
 for(const era of ['brick','photo','modern']){
  assert(retroFlow.changeFinish(era));
  const stop=plan.places.find(p=>p.id==='intersection');
@@ -436,13 +441,13 @@ for(const era of ['brick','photo','modern']){
  const horizon=retroFlow.linkedPlace('retrowave-horizon');
  assert.equal(horizon,district.retrowaveHorizon,'The shared hash must resolve the real horizon bookmark');
  assert.equal(retroFlow.legacyPlace(horizon),false,'The horizon bookmark must retain every developed era');
- assert(retroFlow.chooseView('retrowave-horizon'));
+ assert(retroFlow.go(horizon));
  assert.equal(retro.timeTravel.era,era);assert.equal(retro.timeChoice.value,'retrowave');
  assert.deepEqual([retro.x,retro.z],plan.world([501,665]));
  assert.equal(retro.eyeY+1.64,1.64,'The horizon view must match the authored walking eye height');
  assert.equal(retro.yaw,0);assert.equal(retro.pitch,Math.atan(8.36/210.7));assert.equal(retro.walkFov,66);
  assert.equal(retro.location.hash,'#retrowave-horizon');
- retroFlow.syncViewChoice();assert.equal(retroRun.get('street-switch').value,'retrowave-horizon');
+ retroFlow.syncViewChoice();assert.equal(retroRun.get('street-switch').value,'outside','A saved horizon bookmark uses the existing Outside choice');
  retroFlow.actualUpdateLabels();
  assert.equal(retroRun.get('location-name').textContent,'Northern horizon','The visible location title must identify the shared horizon bookmark in '+era);
  assert(retroFlow.changeFinish(era==='modern'?'brick':'modern'));
@@ -460,7 +465,8 @@ assert(retroFlow.changeFinish('wilderness'));
 assert.equal(retro.timeChoice.value,'day','Entering the 1880s keeps the established daylight arrival');
 assert.equal(retro.retrowaveEnvironment.enabled,false);
 retroFlow.syncViewChoice();
-assert.equal(retroRun.get('street-switch').querySelector('[value="retrowave-horizon"]').hidden,true,'The developed-era horizon bookmark should be hidden in the natural landscape');
+assert.equal(retroRun.get('street-switch').querySelector('[value="retrowave-horizon"]'),null,'The horizon shortcut stays absent in the natural landscape');
+assert.equal(retroRun.get('street-switch').value,'atrium');
 retroFlow.changeTime('retrowave',true);
 assert.equal(retro.retrowaveEnvironment.enabled,true,'Retrowave can be selected in the natural landscape');
 assert.equal(retro.model.snow,false);
@@ -793,7 +799,6 @@ console.log(`Explicit 2000s controls passed: ${modernArrivals} safe front-corner
 
 // The tower is a shared viewpoint, reached either instantly from the existing
 // view selector or through the entrance and express lift.
-const viewSelect=html.match(/<select[^>]*id="street-switch"[^>]*>([\s\S]*?)<\/select>/)?.[1];
 assert(viewSelect,'The existing view control must expose its three destinations');
 for(const value of ['atrium','outside','roof'])assert(new RegExp('value="'+value+'"').test(viewSelect),'Missing quick view '+value);
 const towerRun=harness(),t=towerRun.ctx,tf=towerRun.flow;
@@ -1250,9 +1255,9 @@ for(const era of ['brick','photo','modern']){
  e.ready=true;e.gaze=new T.Vector3();ef.changeFinish(era);const initialTrips=e.timeTravel.switches;
  const slot=driving.fleetHomes.findIndex(home=>home.id==='airwolf'),car=e.cars[slot];
  assert(slot>=0,'Airwolf is registered as a pilotable vehicle');
- assert(ef.chooseView('airport'));
+ assert(ef.go(ef.linkedPlace(vanNuysAirport.visitorStop.id)),'The airport direct bookmark must remain functional');
  assert.equal(e.viewId,vanNuysAirport.visitorStop.id);ef.syncViewChoice();
- assert.equal(ag('street-switch').value,'airport');
+ assert.equal(ag('street-switch').value,'outside','The airport uses the existing Outside choice');
  assert(ef.go(airwolfStop));
  assert.equal(ef.streetLocation(...airwolfStop.p),airwolfStop.name);
  const door=driving.carExitPoint(car,era==='brick',(a,b,h)=>e.cars.some((peer,index)=>index!==slot&&driving.carContains(peer,a,b,h)),false,era==='modern');
@@ -1288,10 +1293,10 @@ for(const era of ['brick','photo','modern']){
  e.timeTravel=travel.unlockTimeTravel(e.timeTravel);
  ef.changeFinish('wilderness');
  assert(e.motors.natural,'The developed-era airport fleet is hidden in wilderness');ef.syncViewChoice();
- assert.equal(ag('street-switch').querySelector('[value="airport"]').disabled,true);
+ assert.equal(ag('street-switch').querySelector('[value="airport"]'),null);assert.equal(ag('street-switch').value,'atrium');
  ef.changeFinish(era);
  assert.deepEqual({x:car.x,z:car.z,y:car.y},parked,'Wilderness round-trip preserves parked Airwolf');ef.syncViewChoice();
- assert.equal(ag('street-switch').querySelector('[value="airport"]').disabled,false);
+ assert.equal(ag('street-switch').querySelector('[value="airport"]'),null);assert.equal(ag('street-switch').value,'outside');
 }
 console.log('Airwolf controller passed: three-era airport bookmarks, reachable cabin, pilot prompt, 15-metre chase camera, shared flight buttons, accurate airborne label, landing and exit, separate time-circuit identity, and wilderness restoration.');
 

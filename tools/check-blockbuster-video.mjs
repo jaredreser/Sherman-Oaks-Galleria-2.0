@@ -3,13 +3,19 @@ import * as T from '../dist/vendor/three.module.min.js';
 import {blockbusterVideo as site,blockbusterGroundBlocked,blockbusterVehicleBlocked,blockbusterHeight,blockbusterFlightHeight,insideBlockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
 import {buildBlockbusterVideo} from '../dist/blockbuster-video.mjs';
 import {houseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
+import {hiddenVehicleHomes,hiddenVehicleAprons} from '../dist/hidden-vehicles-plan.mjs';
 import {venturaCenterZ,onBoulevard} from '../dist/road-grid.mjs';
 import {backgroundBuildings} from '../dist/district-scenery.mjs';
 import {heightAt} from '../dist/plan.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 
 assert(site.anchor[0]<houseOfBilliards.anchor[0]);
-assert(site.lot[2]<houseOfBilliards.lot[0],'Blockbuster belongs immediately west of the pool hall without overlap');
+assert(site.lot[2]<houseOfBilliards.lot[0],'Blockbuster remains west of the pool hall without overlap');
+const optimus=hiddenVehicleHomes.find(h=>h.id==='optimus-prime');
+assert.deepEqual(optimus.p,[1000,500],'Moving the video store must preserve the hidden truck home');
+assert.equal(site.anchor[0],optimus.p[0],'Blockbuster belongs directly south of Optimus Prime');
+assert(site.lot[1]>optimus.p[1]+optimus.body.halfWidth/.31+8,'The video store leaves the truck and its pullout clear');
+for(const [w,n,e,s] of hiddenVehicleAprons)assert(site.lot[0]>e||site.lot[2]<w||site.lot[1]>s||site.lot[3]<n);
 assert(site.lotOutline.every(([x,z])=>z>=venturaCenterZ(x)+40-1e-7));
 for(const {bounds:[w,n,e,s]} of backgroundBuildings)assert(site.lot[0]>e||site.lot[2]<w||site.lot[1]>s||site.lot[3]<n);
 assert(onBoulevard(...site.visitorStop.p));
@@ -17,13 +23,13 @@ assert(insideBlockbusterVideo(...site.interiorStop.p));
 assert.equal(blockbusterHeight(...site.interiorStop.p),0);
 assert.equal(site.racks.length,2);
 
-// The neighboring generic block used to extend across Ventura's rising
-// south sidewalk. Check the real resolver on the complete west approach,
-// including outside this landmark's own parcel, in all developed eras.
+// Cross the new Mulberry block and continue along Ventura to Blockbuster.
+// Check the real resolver beyond both parcels as well as the store approach,
+// so replacing generic background blocks cannot silently close the sidewalk.
 let approachSamples=0;
 for(const era of ['brick','photo','modern']){
  worldDamage.setEra(era);
- const west=1010,east=site.anchor[0],steps=Math.ceil((east-west)*.31/.12);
+ const west=780,east=site.anchor[0],steps=Math.ceil((east-west)*.31/.12);
  for(let i=0;i<=steps;i++){
   const x=west+(east-west)*i/steps,z=venturaCenterZ(x)+44.4;
   assert.equal(heightAt(x,z,0,0,era==='brick',era==='modern'),0,
@@ -45,6 +51,12 @@ function panel(a,b,y,h,d,m){const dx=(b[0]-a[0])*scale,dz=(b[1]-a[1])*scale;box(
 function shape(poly,holes,y,m){const pts=p=>p.map(([x,z])=>new T.Vector2(x*scale,-z*scale));const s=new T.Shape(pts(poly));s.holes=holes.map(p=>new T.Path(pts(p)));const g=new T.ShapeGeometry(s);g.rotateX(-Math.PI/2);add(g,m,new T.Vector3(0,y,0));g.dispose()}
 function canvasMap(w,h,paint){const ctx=new Proxy({},{get:(_,k)=>k==='fillText'?s=>labels.push(s):()=>{},set:()=>true});paint(ctx,w,h);return new T.CanvasTexture({width:w,height:h})}
 buildBlockbusterVideo({material,box,panel,beam,cylinder,shape,add,at,canvasMap});scene.updateMatrixWorld(true);
+const ticketFace=scene.children.find(o=>o.material?.name==='Blockbuster classic ticket face');
+assert(ticketFace?.material.isMeshBasicMaterial,'Backlit sign artwork must retain its ink colors independently of scene lights');
+assert.equal(ticketFace.material.toneMapped,false,'Exposure and tone mapping must not bleach the ticket colors');
+assert.equal(ticketFace.material.transparent,false,'The ticket colors remain solid rather than translucent');
+assert.equal(ticketFace.material.opacity,1);
+assert(ticketFace.material.map&&ticketFace.geometry.index.count>0,'The actual ticket front cap carries the colored artwork');
 const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),upward=new T.Vector3(0,1,0);
 function cast(p,y,dir,max){ray.set(at(p,y),dir);ray.near=0;ray.far=max;return ray.intersectObject(scene,true)}
 let walked=0;

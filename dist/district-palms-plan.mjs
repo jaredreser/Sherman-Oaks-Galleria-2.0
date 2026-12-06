@@ -1,0 +1,121 @@
+import {venturaCenterZ,sepulvedaCenterX,hayvenhurstRoad,hayvenhurstAsphalt,hayvenhurstNorthAsphalt} from './road-grid.mjs';
+import {regionalRoads,pointNearRiver} from './regional-roads-plan.mjs';
+import {freewayDeck,freewayRamps,rampSection,westShift,camarillo,serviceStreet} from './freeway-plan.mjs';
+import {sceneryBuildingBounds} from './district-scenery.mjs';
+import {neighborhoodBuildings} from './neighborhood-infill-plan.mjs';
+import {movieVehicleAprons} from './movie-vehicles-plan.mjs';
+import {hiddenVehicleAprons} from './hidden-vehicles-plan.mjs';
+import {executiveTower} from './executive-tower-plan.mjs';
+import {unionBounds,valleyOutline,valleyGarageOutline} from './ventura-office-corners-plan.mjs';
+import {castlePark} from './castle-park-plan.mjs';
+import {fireStationPlan} from './fire-station-plan.mjs';
+import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
+import {encinoIhop} from './encino-ihop-plan.mjs';
+import {encinoCarWash} from './encino-car-wash-plan.mjs';
+import {stCyril} from './st-cyril-plan.mjs';
+import {ventura76} from './ventura-76-plan.mjs';
+import {gelsonsMarket} from './gelsons-market-plan.mjs';
+import {mobilStation} from './mobil-station-plan.mjs';
+import {mcgeesStorage} from './mcgees-storage-plan.mjs';
+import {houseOfBilliards} from './house-of-billiards-plan.mjs';
+import {blockbusterVideo} from './blockbuster-video-plan.mjs';
+import {mulberryPizza} from './mulberry-pizza-plan.mjs';
+import {casaDeCadillac} from './casa-de-cadillac-plan.mjs';
+import {hayvenhurstEstate} from './hayvenhurst-estate-plan.mjs';
+import {liberaceHouse} from './liberace-house-plan.mjs';
+import {pioneerChicken} from './pioneer-chicken-plan.mjs';
+import {sevenEleven} from './seven-eleven-plan.mjs';
+import {courtyardHotel} from './courtyard-marriott-plan.mjs';
+import {montanaBank} from './montana-bank-plan.mjs';
+import {hayvenhurstCorners} from './hayvenhurst-corners-plan.mjs';
+import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
+import {billboardSites} from './billboards.mjs';
+
+// One deterministic planting plan supplies rendering and every collision path.
+// The broad frontage rows alternate tall fan, arching feather and stout date
+// palms, with looser groves between blocks. Existing landmark landscaping stays.
+const M=.31,freeze=Object.freeze;
+const rect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
+function inside(x,z,poly){
+ let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const a=poly[i],b=poly[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])hit=!hit;
+ }return hit;
+}
+function distance(x,z,a,b){
+ const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));
+ return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz);
+}
+const near=(x,z,poly,margin)=>inside(x,z,poly)||poly.some((p,i)=>distance(x,z,p,poly[(i+1)%poly.length])<margin);
+const polygon=value=>typeof value?.[0]==='number'?rect(value):value;
+const protectedParcels=[
+ // Keep the historic and modern mall, its lower plaza, all office forecourts
+ // and the parked-car collection free of newly planted trunks.
+ rect([-40,-155,465,530]),rect([-10,-245,312,-148]),
+ rect([429,500,574,645]), // Clear crossing mouths and the main intersection view.
+ rect([125,640,284,726]),rect([1320,644,1435,775]),
+ rect([540,-382,575,-354]), // Shaq's new quiet roadside court.
+ ...sceneryBuildingBounds.map(rect),...neighborhoodBuildings.map(b=>b.lotOutline),
+ ...movieVehicleAprons.map(rect),...hiddenVehicleAprons.map(rect),
+ executiveTower.outline,executiveTower.garage,rect(unionBounds),valleyOutline,valleyGarageOutline,
+ ...hayvenhurstCorners.buildings.map(b=>b.outline||rect(b.bounds)),
+ ...[castlePark,fireStationPlan,encinoMcdonalds,encinoIhop,encinoCarWash,stCyril,ventura76,
+  gelsonsMarket,mobilStation,mcgeesStorage,houseOfBilliards,blockbusterVideo,mulberryPizza,casaDeCadillac,
+  hayvenhurstEstate,liberaceHouse,pioneerChicken,sevenEleven,courtyardHotel,montanaBank]
+  .map(b=>polygon(b.lotOutline||b.apronOutline||b.lot||b.apron||b.bounds)),
+ rect(castlePark.bounds),rect(fireStationPlan.bounds),rect(vanNuysAirport.collisionBounds),
+ vanNuysAirport.accessOutline,vanNuysAirport.taxiAccessOutline,
+ ...billboardSites.map(({p:[x,z]})=>rect([x-28,z-18,x+28,z+18]))
+].filter(Boolean);
+const localRamps=freewayRamps.map(r=>Array.from({length:61},(_,i)=>rampSection(r,i/60)));
+function clearRoad(x,z){
+ if(Math.abs(z-venturaCenterZ(x))<48||Math.abs(x-sepulvedaCenterX(z))<47)return false;
+ if(near(x,z,hayvenhurstAsphalt,7)||near(x,z,hayvenhurstNorthAsphalt,7))return false;
+ const localX=x-westShift(z);
+ if(z>=freewayDeck.north-15&&z<=freewayDeck.south+15&&localX>freewayDeck.west-9&&localX<freewayDeck.east+9)return false;
+ if(z<serviceStreet.south+10&&z>-1420&&localX>serviceStreet.west-8&&localX<serviceStreet.east+8)return false;
+ if(x>-675&&x<camarillo.east+10&&Math.abs(z-camarillo.center)<25)return false;
+ if(pointNearRiver(x,z))return false;
+ for(const road of regionalRoads)for(let i=1;i<road.points.length;i++)
+  if(distance(x,z,road.points[i-1],road.points[i])<road.halfWidth+11)return false;
+ for(const ramp of localRamps)for(let i=1;i<ramp.length;i++)
+  if(distance(x,z,[ramp[i-1].x,ramp[i-1].z],[ramp[i].x,ramp[i].z])<Math.max(ramp[i-1].halfWidth,ramp[i].halfWidth)+10)return false;
+ return true;
+}
+export const districtPalmSiteClear=(x,z)=>clearRoad(x,z)&&!protectedParcels.some(poly=>near(x,z,poly,6));
+const candidates=[],seed=(p,zone)=>candidates.push({p,zone});
+for(let i=0,x=-1430;x<=1510;i++,x+=39)for(const side of [-1,1])seed([x,venturaCenterZ(x)+side*(54+(i%4===0?2:0))],'ventura');
+for(let i=0,z=-1470;z<=1470;i++,z+=43)for(const side of [-1,1])seed([sepulvedaCenterX(z)+side*(54+(i%5===0?3:0)),z],'sepulveda');
+for(let z=220;z<1300;z+=43)for(const side of [-1,1])seed([hayvenhurstRoad.centerX+side*34,z],'hayvenhurst');
+for(let x=-640;x<440;x+=39)for(const side of [-1,1])seed([x,camarillo.center+side*33],'camarillo');
+for(let z=-1400;z<1450;z+=81)for(const side of [-1,1])seed([westShift(z)+(side<0?freewayDeck.west-24:freewayDeck.east+39),z],'freeway');
+// Loose spacing gives back streets and distant edges a Californian skyline
+// without dense rows cutting through open play spaces or airport approaches.
+for(let row=0,z=-1400;z<1470;row++,z+=151)for(let col=0,x=-1400;x<1510;col++,x+=155){
+ if((row+col)%3===0)continue;
+ seed([x+Math.sin(row*7.3+col*4.1)*27,z+Math.cos(row*2.1-col*5.7)*29],'neighborhood');
+}
+const palms=[];
+for(const {p,zone} of candidates){
+ if(!districtPalmSiteClear(...p)||palms.some(t=>Math.hypot(t.p[0]-p[0],t.p[1]-p[1])<22))continue;
+ const i=palms.length,style=i%7===1?'feather':i%7===4?'date':'fan';
+ const variation=(Math.sin(p[0]*12.17+p[1]*.71)*43758.5453)%1;
+ const t=Math.abs(variation),height=style==='fan'?9.8+t*8.8:style==='date'?5.1+t*3.8:7.4+t*6.0;
+ palms.push(freeze({id:'district-palm-'+i,p:freeze(p),zone,style,height,
+  radius:style==='date'?.34:style==='feather'?.22:.19,crown:style==='date'?3.25:style==='feather'?2.95:2.2,
+  yaw:t*Math.PI*2,tint:i%4}));
+}
+export const districtPalms=freeze(palms);
+
+// Constant-time neighbourhood lookup. Cars and walkers only test nearby stems;
+// crowns are airy scenery, rather than invisible solid cylinders from the sky.
+const CELL=28,cells=new Map(),key=(x,z)=>Math.floor(x/CELL)+','+Math.floor(z/CELL);
+for(const palm of palms){const k=key(...palm.p);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(palm)}
+function nearStem(x,z,margin=0){
+ const cx=Math.floor(x/CELL),cz=Math.floor(z/CELL);
+ for(let a=cx-1;a<=cx+1;a++)for(let b=cz-1;b<=cz+1;b++)for(const t of cells.get(a+','+b)||[])
+  if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius+margin)return t;
+}
+export function districtPalmGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.14){
+ const t=nearStem(x,z,margin);return !!t&&y<t.height&&y+bodyHeight>0;
+}
+export function districtPalmSolidHeight(x,z){return nearStem(x,z,.04)?.height}

@@ -29,6 +29,7 @@ import {mcdonaldsVehicleBlocked} from './encino-mcdonalds-plan.mjs';
 import {montanaVanSpec,montanaBankVehicleBlocked} from './montana-bank-plan.mjs';
 import {executiveParkingHeight,executiveParkingCeiling,executiveParkedCars} from './executive-parking-plan.mjs';
 import {neighborhoodGroundBlocked} from './neighborhood-infill-plan.mjs';
+import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
 import {station76VehicleBlocked} from './ventura-76-plan.mjs';
 import {churchVehicleBlocked} from './st-cyril-plan.mjs';
 import {mcgeesVehicleBlocked} from './mcgees-storage-plan.mjs';
@@ -177,6 +178,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(carWashGroundBlocked(x,z,previous)||previous+bodyHeight+.05>carWashCanopyCeiling(x,z))return passage??null;
  if(mobilGroundBlocked(x,z,previous)||previous+bodyHeight+.05>mobilCanopyCeiling(x,z)||laReinaVehicleBlocked(x,z,bodyHeight))return passage??null;
  if(castleParkVehicleBlocked(x,z)||fireStationVehicleBlocked(x,z))return passage??null;
+ if(districtPalmGroundBlocked(x,z,previous,bodyHeight,.04))return passage??null;
  if(groundBuilding(x,z,modern))return passage??null;
  // Open ground is drivable by default. Low street curbs, sidewalks and grass
  // are continuous surfaces, while real buildings and elevated edges stay solid.

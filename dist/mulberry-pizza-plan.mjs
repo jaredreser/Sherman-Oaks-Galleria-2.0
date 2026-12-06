@@ -1,8 +1,8 @@
 import {venturaCenterZ,venturaYaw} from './road-grid.mjs';
 
-// A narrow south-side storefront directly opposite McGee's. Local metres run
-// east along the sloping boulevard (u), then south into the property (v).
-const centerX=1282,centerZ=venturaCenterZ(centerX)+40,scale=.31;
+// A narrow south-side storefront directly south of Angelyne's pink Corvette.
+// Local metres run east along the sloping boulevard (u), then south into the property (v).
+const centerX=833,centerZ=venturaCenterZ(centerX)+40,scale=.31;
 const c=Math.cos(venturaYaw),s=-Math.sin(venturaYaw);
 const point=(u,v)=>[centerX+(c*u-s*v)/scale,centerZ+(s*u+c*v)/scale];
 function local(x,z){

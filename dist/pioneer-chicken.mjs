@@ -17,18 +17,18 @@ export function buildPioneerChicken({canvasMap,material,slab,box,panel,beam,shap
   add(geo,mat,va.add(vb).multiplyScalar(.5),rot);geo.dispose();
  };
 
- // Flush paving meets the boulevard. Only the restaurant's solid footprint
- // blocks movement, leaving a generous loop around all four sides.
+ // Flush paving meets the boulevard. The front and rear parking courts stay
+ // clear, with a pedestrian strip beside each side wall.
  shape(lot,[],.009,asphalt);
  shape(rect([w-3,n-10,e+3,n]),[],.023,curb);
  shape(rect([w-3,n,w,s+3]),[],.023,curb);
  shape(rect([e,n,e+3,s+3]),[],.023,curb);
  // Small parking bays leave the central approach and both side drives clear.
- for(const x of [-285,-276,-267,-245,-236,-227]){
-  panel([x,576],[x,590],.024,.012,.075,paint);
+ for(const offset of [3,12,21,43,52,61]){
+  panel([w+offset,n-32],[w+offset,n-18],.024,.012,.075,paint);
  }
- for(const [a,b] of [[-285,-267],[-245,-227]])panel([a,590],[b,590],.024,.012,.075,paint);
- for(const x of [-280,-269,-258,-247,-236,-225,-214])panel([x,673],[x,687],.024,.012,.075,paint);
+ for(const [a,b] of [[3,21],[43,61]])panel([w+a,n-18],[w+b,n-18],.024,.012,.075,paint);
+ for(const offset of [8,19,30,41,52,63,74])panel([w+offset,s+7],[w+offset,s+21],.024,.012,.075,paint);
 
  slab(bounds,roof,roof,ivory);
  panel([w,n-.10],[e,n-.10],.38,.76,.08,burgundy);
@@ -70,7 +70,7 @@ export function buildPioneerChicken({canvasMap,material,slab,box,panel,beam,shap
   panel([e+.25,n+2],[e+.25,s-7],y,.09,.15,bronze);
  }
  // The door is visibly framed in the north wall, aligned with the open walk.
- const doorX=-254;
+ const doorX=pioneerChicken.doorX;
  panel([doorX-4.3,n-.31],[doorX+4.3,n-.31],1.43,2.82,.09,burgundy);
  face([doorX+3.9,n-.49],[doorX-3.9,n-.49],1.47,2.64,windows);
  for(const x of [doorX-4,doorX,doorX+4])box([x,n-.55],1.46,.075,2.72,.08,white);
@@ -102,7 +102,7 @@ export function buildPioneerChicken({canvasMap,material,slab,box,panel,beam,shap
  for(const [a,b] of [[w+1,doorX-5],[doorX+5,e-1]])panel([a,n-3.45],[b,n-3.45],.93,.10,.13,burgundy);
 
  // The red rooftop half arch is a short barrel canopy, not a tall gable.
- const archX=-266,archZ=n+6,archR=3.25,archThick=.47,archBase=4.64,archDepth=1.7;
+ const archX=pioneerChicken.archX,archZ=n+6,archR=3.25,archThick=.47,archBase=4.64,archDepth=1.7;
  const archPoint=(a,r,z)=>at([archX+r*Math.cos(a)/SCALE,z],archBase+r*Math.sin(a));
  for(let i=0;i<16;i++){
   const a=i*Math.PI/16,b=(i+1)*Math.PI/16;
@@ -118,8 +118,8 @@ export function buildPioneerChicken({canvasMap,material,slab,box,panel,beam,shap
   g.font='bold 22px Arial';g.fillText('CHICKEN',W/2,118);
  });
  const badgeMat=material('Pioneer Chicken oval facade emblem',0xffffff,{map:badge,alphaTest:.18,side:T.DoubleSide,emissive:0x9a6c46,emissiveIntensity:.15});
- face([-252,n-4.28],[-279,n-4.28],3.90,1.54,badgeMat);
- face([e+3.28,646],[e+3.28,620],3.90,1.54,badgeMat);
+ face([w+36,n-4.28],[w+9,n-4.28],3.90,1.54,badgeMat);
+ face([e+3.28,n+38],[e+3.28,n+12],3.90,1.54,badgeMat);
 
  // The pole and mounting crossbars sit entirely within the forecourt's east
  // margin. Front and rear artwork are separate upright, readable faces.
@@ -149,9 +149,9 @@ export function buildPioneerChicken({canvasMap,material,slab,box,panel,beam,shap
   }
  }
  // Roof equipment stays low; Christmas uses the existing snow-cap material.
- slab([e-22,s-19,e-8,s-6],5.70,.65,white);
+ slab(pioneerChicken.roofEquipment,5.70,.65,white);
  if(snowCaps){
   shape(top,[],5.065,snowCaps);
-  shape(rect([e-22,s-19,e-8,s-6]),[],5.715,snowCaps);
+  shape(rect(pioneerChicken.roofEquipment),[],5.715,snowCaps);
  }
 }

@@ -30,11 +30,17 @@ for(const [x,z] of hayvenhurstAsphalt.slice(0,2)){
 }
 assert(!onHayvenhurst(-680,1000),'The former Hayvenhurst road is no longer active');
 assert.equal(hayvenhurstSurfaceHeight(-980,888),undefined,'The previous mansion no longer blocks pedestrians or vehicles');
-for(const [id,offset] of [['shaq',39],['gable',-37]]){
+for(const [id,offset] of [['gable',-37]]){
  const site=valleyTributes.find(t=>t.id===id);
  assert.equal(site.p[0],streetX(offset),id+' stays on its side of the relocated avenue');
  assert(onHayvenhurst(r.centerX,site.p[1]),id+' faces the public road');
 }
+const shaq=valleyTributes.find(t=>t.id==='shaq');
+assert(Math.hypot(shaq.p[0]-r.centerX,shaq.p[1]-1060)*SCALE>500,
+ 'Shaq has moved well away from the Jackson-family estate');
+assert(shaq.p[0]>539&&shaq.p[1]<-330&&shaq.p[1]>-430,
+ 'The relocated driveway is beside the quieter east Sepulveda sidewalk south of the 101');
+assert.equal(shaq.discovery,'tribute-shaq','Moving the tribute preserves saved discovery credit');
 assert(n>venturaCenterZ(r.centerX)+40,'The estate lies south of Ventura');
 for(const other of [liberaceHouse.lot,pioneerChicken.bounds,sevenEleven.bounds,...backgroundBuildings.map(b=>b.bounds)])
  assert(separated(estate.lot,other),'The new parcel does not overlap an existing landmark or background building');

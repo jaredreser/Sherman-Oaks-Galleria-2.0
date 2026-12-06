@@ -1,6 +1,6 @@
 import {venturaCenterZ} from './road-grid.mjs';
 
-const metres=.31,centerX=-352,curb=venturaCenterZ(centerX)+40;
+const metres=.31,centerX=-244,curb=venturaCenterZ(centerX)+40;
 const point=(u,v)=>[centerX+u/metres,curb+v/metres];
 const local=(x,z)=>[(x-centerX)*metres,(z-curb)*metres];
 const within=(u,v,[w,n,e,s])=>u>=w&&u<=e&&v>=n&&v<=s;

@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import {mobilStation} from './mobil-station-plan.mjs';
+import {mobilStation,mobilWorldPoint,mobilWorldBounds} from './mobil-station-plan.mjs';
 
 // The red o, round island canopies and cylindrical dispensers belong to the
 // same Noyes / Chermayeff & Geismar design program: https://cghnyc.com/work/project/mobil
@@ -80,8 +80,17 @@ function stationAtlas(canvasMap){
   cell('bayNumbers',(_g,w,h)=>{g.fillStyle=blueInk;g.fillRect(0,0,w,h);g.textAlign='center';g.textBaseline='middle';line('Auto Care',w/2,h*.52,33,warmWhite)});
  });
 }
-export function buildMobilStation({canvasMap,material,slab,box,beam,cylinder,shape,add,at,white,curb,metal,dark,asphalt,paint,snowCaps}){
- const station=mobilStation,[w,n,e,s]=station.bounds;
+export function buildMobilStation(kit){
+ const {canvasMap,material,white,curb,metal,dark,asphalt,paint,snowCaps}=kit;
+ const point=mobilWorldPoint,turn=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),Math.PI);
+ const slab=(bounds,...args)=>kit.slab(mobilWorldBounds(bounds),...args);
+ const box=(p,y,w,h,d,m,yaw=0)=>kit.box(point(p),y,w,h,d,m,yaw+Math.PI);
+ const beam=(a,ay,b,by,...args)=>kit.beam(point(a),ay,point(b),by,...args);
+ const cylinder=(p,...args)=>kit.cylinder(point(p),...args);
+ const shape=(outline,holes,...args)=>kit.shape(outline.map(point),holes.map(hole=>hole.map(point)),...args);
+ const at=(p,y)=>kit.at(point(p),y);
+ const add=(geometry,m,p,q=new T.Quaternion(),scale)=>kit.add(geometry,m,p,turn.clone().multiply(q),scale);
+ const station=mobilStation.model,[w,n,e,s]=station.bounds;
  const porcelain=material('Mobil porcelain enamel',0xf1efe6,{roughness:.49});
  const blue=material('Mobil cobalt blue',0x17438b,{roughness:.48});
  const scarlet=material('Mobil vermilion enamel',0xce2737,{roughness:.43});

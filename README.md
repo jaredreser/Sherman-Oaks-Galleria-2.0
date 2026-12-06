@@ -1,6 +1,30 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Neighborhood rearrangement and a smoother driving view
+
+The quick Viewpoint selector now offers **Atrium/Galleria plaza, Outside, and Bird’s-eye view**. Northern horizon and Van Nuys Airport have been removed from this menu. Both places and their direct bookmarks remain available, and Airwolf remains at the airport.
+
+The requested landmarks now occupy these locations:
+
+| Landmark | Current location |
+| --- | --- |
+| Mobil station | East side of Sepulveda, in the former Valley secession sign parcel |
+| Valley secession billboard | West side of Sepulveda, in Mobil’s former forecourt |
+| Mulberry Street Pizza | South side of Ventura, directly south of Angelyne’s pink Corvette |
+| Blockbuster Video | South side of Ventura, directly south of Optimus Prime |
+| Pioneer Chicken | Former 76 frontage, west of the station |
+| 76 station | Former Pioneer Chicken frontage, east of the restaurant |
+| Shaq basketball tribute | Quiet east-side Sepulveda driveway, south of the 101 |
+
+The storefronts, forecourts, signs, walkways, map footprints, collision and visits move together. Mobil turns 180 degrees to face its new road approach, with a northbound pump loop. Blockbuster’s ticket uses solid royal blue and yellow with an unlit, opaque material, retaining its colors under the scene lighting. Its VHS interior remains open. Existing vehicle homes and saved discovery IDs remain stable.
+
+**386 additional palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs and the airport. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
+
+The driving chase camera now passes thin streetlight poles and overhead signal arms smoothly. It no longer mistakes those fixtures for solid walls rising from the ground. A separate camera clearance query retains building, roof, terrain and furniture protection. Aircraft continue to use physical flight collision, including palm trunks. The narrow new trunks likewise do not force a sudden driving-camera retraction.
+
+Checks cover the actual camera controller, three-era walking and driving, store interiors, the relocated pump loop, landmark meshes, discovery state and available menu options. Palm verification checks all planting sites, 13,229 lane/access samples, rendered stem alignment and a fixed five-batch geometry budget. Native scene reviews and refreshed fallback images use the actual production geometry and sky shaders; the review browser has no WebGL, so this does not measure browser GPU frame rate.
+
 ## Dramatic skies and the Imperial rooftop
 
 **Cloudy** now has a continuous slate-gray rain-cloud ceiling, shaded billows and silver edges, with a hazy gray horizon and veiled sunlight. It uses its own layered cloud shading, so it looks distinctly overcast. **Sunset** has a broad orange afterglow under rose-pink clouds and violet shadows. **Retrowave** keeps the purple grid, jagged mountains, geometric sky and striped northern sun, with more pink across the sky and a sun about 40% wider in projection. Day, Night and Christmas retain their previous sky output.
@@ -19,7 +43,7 @@ A compact **Van Nuys Airport** now occupies the northeast part of the playable m
 
 **Airwolf is pilotable.** Its dark upper fuselage, ivory belly, sloping blue cockpit, side turbine pods, long tail and wheeled gear identify the helicopter. Both sides carry readable **AIRWOLF** lettering. Its main and tail rotors spin up while occupied and coast to a stop after you leave. The aircraft uses three shared-material meshes, and animation changes existing transforms without rebuilding geometry.
 
-Choose **Van Nuys Airport** in the viewpoint menu, or open one of these shared bookmarks:
+Reach the airport from Sepulveda north of the river, or open one of these shared bookmarks:
 
 | View | Bookmark |
 | --- | --- |
@@ -65,7 +89,7 @@ Select **Retrowave** in the same menu as Day, Night and Xmas. Roads, sidewalks, 
 
 A huge gold, orange and pink sun sits **due north, halfway below the horizon**. Its six straight horizontal cutouts reveal the geometric sky behind it. Large cobalt, violet and magenta regions, a pink horizon and sparse stars complete the sky. Pink light and a cool fill keep the Galleria and surrounding buildings readable. This is an artistic atmosphere based on Jared's supplied references, with a graphic horizon sun separate from the elevated scene light.
 
-Changing the lighting keeps your current viewpoint. Choose **Northern horizon** in the viewpoint menu for a view along Sepulveda toward the sun, or open [`?finish=2000s&time=retrowave#retrowave-horizon`](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=2000s&time=retrowave#retrowave-horizon). Retrowave works in all developed eras and in the unlocked natural landscape. Switching back restores the selected era's original materials and regular lighting; Xmas retains its established snow, sky and decorations.
+Changing the lighting keeps your current viewpoint. Look north along Sepulveda toward the sun, or open [`?finish=2000s&time=retrowave#retrowave-horizon`](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=2000s&time=retrowave#retrowave-horizon). Retrowave works in all developed eras and in the unlocked natural landscape. Switching back restores the selected era's original materials and regular lighting; Xmas retains its established snow, sky and decorations.
 
 `retrowave-sky.mjs` provides the separate procedural sky on the existing shared dome. `retrowave-environment.mjs` provides cached ground materials and three scenic mountain bands, adding 1,152 triangles and six draw batches without changing collision geometry. Its material replacement preserves the existing damage shader. The controller restores materials before era or snow changes and collects newly built modern paving when needed.
 
@@ -89,7 +113,7 @@ Use `?finish=2000s&time=xmas#modern-christmas-court` for the tree, or `?finish=2
 
 On Ventura, **House of Billiards** stands west of La Reina Theatre. A weathered red-and-white pole sign with the top-hatted cue player marks an open, walk-in pool hall: six green tables, burgundy carpet, a tiled ceiling, suspended lamps, brick columns, a wood bar, jukebox and lounge. Bookmarks are `#house-of-billiards` and `#inside-house-of-billiards`; both retain the selected mall era.
 
-**Mulberry Street Pizza** is directly across Ventura from McGee’s Storage. Its compact storefront has the photographed red/green sign identity, a green-and-white scalloped awning, a projecting blade sign, glazed pizza-counter frontage, and four café tables with red-and-white checked cloths. Eight black chairs leave a continuous curbside walking route. Open `#mulberry-pizza` for the street view.
+**Mulberry Street Pizza** is on the south side of Ventura, directly south of Angelyne’s pink Corvette. Its compact storefront has the photographed red/green sign identity, a green-and-white scalloped awning, a projecting blade sign, glazed pizza-counter frontage, and four café tables with red-and-white checked cloths. Eight black chairs leave a continuous curbside walking route. Open `#mulberry-pizza` for the street view.
 
 The plans feed both the rendered geometry and walking, driving and flying-car clearance. New exploration areas register the horse, pool-hall interior and pizza patio, bringing the area count to 36 while retaining the ten main Directory destinations. The supplied photos guide appearance and relative placement; small dimensions and architectural details remain interpretations suited to the existing game.
 
@@ -219,7 +243,7 @@ Drive east from Optimus Prime on Ventura to see [McGee’s Self Storage](https:/
 
 Drive west on Ventura past the James Dean service station toward Hayvenhurst. Look on the south side for the tall red **Encino Center Car Wash** sign with its tile cap, K’s Donuts & Burgers panel and yellow $9.99 readerboard. The arched bays open onto the rear apron and a return lane leads back to Ventura. [Visit the car wash](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/#encino-car-wash).
 
-The [Mobil station](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/#mobil-station) is on the west side of Sepulveda, south of Ventura. Turn south at the Galleria and look to the right for the white pole sign with a red “o” and blue letters. Both driveways connect the boulevard to the round pump canopies.
+The [Mobil station](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/#mobil-station) is on the east side of Sepulveda, south of Ventura. Turn south at the Galleria and look to the left for the white pole sign with a red “o” and blue letters. Both driveways connect the boulevard to the round pump canopies.
 
 ### Movie props and public phones
 
@@ -553,7 +577,7 @@ The 2000s Tower Records interior is also a compact reconstruction. Its browsing 
 
 ## Blockbuster Video and classic vinyl
 
-Blockbuster Video sits immediately west of House of Billiards on the south side of Ventura. Open `#blockbuster-video` for the storefront or `#inside-blockbuster-video` to browse its small VHS interior. The blue-and-yellow ticket outline, stacked BLOCKBUSTER / VIDEO lettering, and raised sign shape follow the [original illuminated sign documented by Propstore](https://propstoreauction.com/lot-details/index/catalog/525/lot/209219/538-Light-Up-Blockbuster-Video-Store-Ticket-Stub-Sign-BLOCKBUSTER). The storefront, browsing layout and placement are interpretations of Jared’s requested neighborhood, not a recovered historical store plan. It shares the three developed eras with the adjacent shops.
+Blockbuster Video sits directly south of Optimus Prime on the south side of Ventura, farther west of House of Billiards. Open `#blockbuster-video` for the storefront or `#inside-blockbuster-video` to browse its small VHS interior. The blue-and-yellow ticket outline, stacked BLOCKBUSTER / VIDEO lettering, and raised sign shape follow the [original illuminated sign documented by Propstore](https://propstoreauction.com/lot-details/index/catalog/525/lot/209219/538-Light-Up-Blockbuster-Video-Store-Ticket-Stub-Sign-BLOCKBUSTER). The storefront, browsing layout and placement are interpretations of Jared’s requested neighborhood, not a recovered historical store plan. It shares the three developed eras with the adjacent shops.
 
 Frank Zappa’s [*Hot Rats* (1969)](https://www.zappa.com/releases-archive/hot-rats/) and Tom Petty and the Heartbreakers’ [*Damn the Torpedoes* (1979)](https://store.tompetty.com/products/damn-the-torpedoes-remastered) are modeled as vinyl records in both record-store settings. The legacy collection supplies Sam Goody in the 1990s and Licorice Pizza in the 1980s. Tower Records uses the same illustrated jackets on full-size LP sleeves in its rock and staff-picks bins. These small original cover illustrations follow the project’s other modeled record jackets. They add visual merchandise without recorded music.
 

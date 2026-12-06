@@ -1,9 +1,9 @@
 import {venturaCenterZ} from './road-grid.mjs';
 
-// The next small south-Ventura parcel west of House of Billiards. The local
-// axes are metres: u to the visitor's right, v south through the entrance.
+// South-Ventura frontage directly south of the hidden Optimus Prime truck.
+// The local axes are metres: u to the visitor's right, v south through the entrance.
 const scale=.31,slope=.06,c=1/Math.hypot(1,slope),s=slope*c;
-const anchor=[1153,venturaCenterZ(1153)+40];
+const anchor=[1000,venturaCenterZ(1000)+40];
 export function blockbusterPoint(u,v){return [anchor[0]-(c*u+s*v)/scale,anchor[1]+(c*v-s*u)/scale]}
 export function blockbusterLocal(x,z){const dx=(x-anchor[0])*scale,dz=(z-anchor[1])*scale;return [-c*dx-s*dz,-s*dx+c*dz]}
 const point=blockbusterPoint,local=blockbusterLocal;

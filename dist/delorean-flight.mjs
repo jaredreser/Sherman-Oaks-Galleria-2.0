@@ -1,5 +1,6 @@
 import {cornerOfficeRoofHeight} from './ventura-office-corners-plan.mjs';
 import {junctionSolidHeight} from './ventura-junction-plan.mjs';
+import {districtPalmSolidHeight} from './district-palms-plan.mjs';
 import {SCALE,RISE,outer,inside} from './plan.mjs';
 import {districtBuildings,inRect,pointInOutline,plazaBounds,plazaLink} from './district-plan.mjs';
 import {portalHouses,backgroundBuildings} from './district-scenery.mjs';
@@ -106,7 +107,7 @@ export function flightSolidHeight(x,z,modern=false,wilderness=false){
  const base=baseFlightSolidHeight(x,z,modern,wilderness);
  return wilderness?base:Math.max(base,vehicleRamp.solidHeight(x,z)??-Infinity);
 }
-export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
+export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreStreetFixtures=false){
  if(wilderness)return wildernessSolidHeight(x,z);
  if(!inRect(x,z,regionalBounds))return Infinity;
  let top=onBoulevard(x,z)?-.11:0;
@@ -120,8 +121,9 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
  lift(castleParkSolidHeight(x,z));
  lift(fireStationSolidHeight(x,z));
  lift(mobilFlightHeight(x,z));
- lift(hayvenhurstSignalHeight(x,z));
- lift(junctionSolidHeight(x,z));
+ // Ground chase cameras may pass slender masts and their overhead arms. The
+ // default flight query keeps these conservative columns for aircraft safety.
+ if(!ignoreStreetFixtures){lift(hayvenhurstSignalHeight(x,z));lift(junctionSolidHeight(x,z));lift(districtPalmSolidHeight(x,z))}
  lift(cornersFlightHeight(x,z));
  lift(station76FlightHeight(x,z));
  lift(churchFlightHeight(x,z));
@@ -153,8 +155,8 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
    lift(executiveTower.roofHeight+1.05);
    if(pointInOutline(x,z,towerShaft))lift(executiveTower.roofHeight+3.31);
   }else if(b.id==='pioneer-chicken'){
-   lift(5.05);if(inRect(x,z,[-277,614,-255,620]))lift(7.9);
-   if(inRect(x,z,[-222,647,-208,660]))lift(5.7);
+   lift(5.05);if(inRect(x,z,pioneerChicken.archBounds))lift(7.9);
+   if(inRect(x,z,pioneerChicken.roofEquipment))lift(5.7);
   }else if(b.id==='seven-eleven'){
    lift(sevenEleven.roof+.03);
    if(inRect(x,z,sevenEleven.roofEquipment))lift(5.16);

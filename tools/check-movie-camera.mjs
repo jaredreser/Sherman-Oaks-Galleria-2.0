@@ -10,14 +10,15 @@ import {parkingDrive,lowerParking,onParkingDrive} from '../dist/lower-plaza-plan
 import {createMovieVehicle} from '../dist/movie-vehicles.mjs';
 import {createTimeMachine,deloreanHome} from '../dist/delorean.mjs';
 import {flightSolidHeight} from '../dist/delorean-flight.mjs';
+import {groundCameraSolidHeight,cameraStreetFixture} from '../dist/car-camera-clearance.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 
 const text=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
 const source=text.slice(text.indexOf('function positionCarCamera(car){'),text.indexOf('\nlet prevTime=',text.indexOf('function positionCarCamera(car){')));
 const flightSource=text.match(/function isFlying\(car\)\{[^\n]+\}/)?.[0];
 assert(flightSource,'The test must exercise the production flight-mode predicate');
-const runSource=new Function('s','const {carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness,in2000s,parkingDrive,lowerParking,onParkingDrive,grid,walkHeight,flightSolidHeight,worldDamage,camera,gaze,x,y,z,yaw}=s;'+flightSource+source+';positionCarCamera(s.car)');
-const run=s=>runSource({in2000s:()=>false,lowerParking,onParkingDrive,flightSolidHeight,worldDamage,...s});
+const runSource=new Function('s','const {carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness,in2000s,parkingDrive,lowerParking,onParkingDrive,grid,walkHeight,flightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,camera,gaze,x,y,z,yaw}=s;'+flightSource+source+';positionCarCamera(s.car)');
+const run=s=>runSource({in2000s:()=>false,lowerParking,onParkingDrive,flightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,...s});
 const shortPoint=[360.9513440860215,507.3600000000001],coveredHome=fleetHomes.find(h=>h.y<-.22);
 const near=(a,b)=>Math.abs(a-b)<1e-8;
 for(const home of movieVehicleHomes){

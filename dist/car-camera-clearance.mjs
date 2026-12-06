@@ -1,0 +1,23 @@
+import {baseFlightSolidHeight} from './delorean-flight.mjs';
+import {junctionSolidHeight} from './ventura-junction-plan.mjs';
+import {hayvenhurstSignalHeight} from './road-grid.mjs';
+import {intersectionStreetlights} from './intersection-furniture-plan.mjs';
+import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
+import {vehicleRamp} from './vehicle-ramp-plan.mjs';
+import {SCALE} from './plan.mjs';
+
+// The driving chase view can pass narrow street fixtures and palm stems without retracting.
+// Walls, roofs, terrain, rails and the temporary vehicle ramp still obstruct it.
+export function groundCameraSolidHeight(x,z,modern=false,wilderness=false){
+ const base=baseFlightSolidHeight(x,z,modern,wilderness,true);
+ return wilderness?base:Math.max(base,vehicleRamp.solidHeight(x,z)??-Infinity);
+}
+
+// Walking support deliberately blocks poles. Ignore only those exact footprints
+// in the camera's ground probe, leaving phones, mailboxes and other blockers.
+export function cameraStreetFixture(x,z,y=0,wilderness=false){
+ if(wilderness)return false;
+ if(districtPalmGroundBlocked(x,z,y))return true;
+ if(y<(junctionSolidHeight(x,z,true)??-Infinity)||y<(hayvenhurstSignalHeight(x,z,true)??-Infinity))return true;
+ return Math.abs(y)<=.34&&intersectionStreetlights.some(p=>Math.hypot(x-p.p[0],z-p.p[1])*SCALE<.28);
+}

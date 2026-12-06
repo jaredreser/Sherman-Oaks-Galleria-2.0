@@ -169,7 +169,9 @@ for(const era of ['brick','photo','modern']){
   }
   // Production driving must stop an ordinary car at the facade. Use actual
   // controls and body probes; these cars cannot smash or ghost through walls.
-  const car=createDriveState({p:infillPoint(b,0,-d-7),yaw:Math.PI-b.yaw,profile:'sedan'}),start={...car};
+  // Start on the frontage inside the planted verge, with enough clear room
+  // to approach the wall instead of spawning the test car around a palm stem.
+  const car=createDriveState({p:infillPoint(b,0,-d-4),yaw:Math.PI-b.yaw,profile:'sedan'}),start={...car};
   for(let frame=0;frame<180;frame++)advanceCar(car,{forward:true},1/60,era==='brick',()=>false,false,era==='modern');
   expect(Math.hypot(car.x-start.x,car.z-start.z)*SCALE>.3,era+' car cannot approach '+b.id);
   expect(!neighborhoodGroundBlocked(car.x,car.z,car.y),era+' car drives into '+b.id);

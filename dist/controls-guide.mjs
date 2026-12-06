@@ -43,7 +43,7 @@ export const controlsSections=[
  ],note:'Cars stay where you leave them during the current visit. Releasing a control ends its boost; vehicles coast or brake normally. Opening a panel, changing eras or vehicles, or leaving the game window clears the tap sequence.'},
  {id:'menus',title:'Menus, eras, and viewpoints',rows:[
   ['Choose a starting place','Directory or M','Select one of ten main destinations. Walk onward to make discoveries.'],
-  ['Change the view','Viewpoint menu','Choose the atrium or plaza, Outside, Bird’s-eye view, Northern horizon, or Van Nuys Airport.'],
+  ['Change the view','Viewpoint menu','Choose the atrium or plaza, Outside, or Bird’s-eye view.'],
   ['Return to the starting view','Reset view','Return to the atrium or plaza. In the 1880s, return to the trail marker.'],
   ['Travel through time','Era buttons at the top','You have five free era changes. Choose a different lighting setting to get five more. Enter the DeLorean for unlimited travel and the 1880s. Backward travel remains available.'],
   ['Return to the 2000s entrance','2000s Open air','Arrive on foot at Ventura and Sepulveda, facing the Galleria. Select it again to return there.'],

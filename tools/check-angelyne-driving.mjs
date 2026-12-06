@@ -29,7 +29,7 @@ const meters=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)*SCALE;
 
 assert.equal(home.id,'angelyne-corvette');
 assert.equal(slot,42,'Append the Corvette after the existing fire truck without moving saved slots');
-assert.equal(fleetHomes.length,43);
+assert.equal(fleetHomes.length,48);
 assert.equal(fleetHomes.filter(h=>h.id===home.id).length,1);
 assert.deepEqual(fleetHomes.slice(0,2).map(h=>h.name),['Garnet touring coupe','Pacific teal touring coupe']);
 assert.deepEqual(fleetHomes.slice(33,42).map(h=>vehicleProgressId(h,fleetHomes.indexOf(h))),[

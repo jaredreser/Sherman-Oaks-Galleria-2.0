@@ -4,6 +4,7 @@ import {carWashPoint} from './encino-car-wash-plan.mjs';
 import {encinoIhop} from './encino-ihop-plan.mjs';
 import {mcgeesStorage} from './mcgees-storage-plan.mjs';
 import {laReinaPoint} from './la-reina-plan.mjs';
+import {mobilWorldPoint} from './mobil-station-plan.mjs';
 
 // Phones sit on the building side of each sidewalk. All
 // measurements below are metres except the shared, north-up plan coordinates.
@@ -27,7 +28,7 @@ export const intersectionPayphones=Object.freeze([
  phone('payphone-marriott','Courtyard Marriott',[-198,463.3],south),
  phone('payphone-fire-station','Fire Station 88',[407,-1072],east),
  phone('payphone-777','777 Motor Inn',[446.7,-136],east),
- phone('payphone-mobil','Mobil',[400.1,900],east),
+ phone('payphone-mobil','Mobil',mobilWorldPoint([400.1,892]),west),
  phone('payphone-mcgees','McGee’s Self Storage',mcgeesStorage.point(.65,4.95),south)
 ]);
 export const intersectionMailboxes=Object.freeze([

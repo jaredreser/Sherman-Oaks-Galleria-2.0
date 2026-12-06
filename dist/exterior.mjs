@@ -13,6 +13,7 @@ import {sepulvedaParking,sepulvedaParkingCut} from './sepulveda-parking-plan.mjs
 import * as T from './vendor/three.module.min.js';
 import {buildRobinsonsFront} from './robinsons-front.mjs';
 import {createExteriorTreeGrowth} from './exterior-tree-growth.mjs';
+import {buildDistrictPalms} from './district-palms.mjs';
 import {buildCourtyardMarriott} from './courtyard-marriott.mjs';
 import {buildPioneerChicken} from './pioneer-chicken.mjs';
 import {buildLiberaceHouse} from './liberace-house.mjs';
@@ -435,6 +436,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   });
  }
  treeGrowth.finish();
+ buildDistrictPalms({parent:treeParents.shared,at});
  // The long view out of the west portal ends on a small residential block.
  // Reuse the street materials, with a few simple rooflines and tree crowns.
  freewayScenery(()=>{

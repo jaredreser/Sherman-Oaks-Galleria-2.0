@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
 import {mulberryPizza as site,mulberryGroundBlocked,mulberryVehicleBlocked,mulberryFlightHeight} from '../dist/mulberry-pizza-plan.mjs';
-import {mcgeesStorage} from '../dist/mcgees-storage-plan.mjs';
+import {angelyneCorvetteSpec} from '../dist/angelyne-corvette-plan.mjs';
+import {backgroundBuildings} from '../dist/district-scenery.mjs';
+import {heightAt} from '../dist/plan.mjs';
+import {worldDamage} from '../dist/world-damage.mjs';
 import {venturaCenterZ} from '../dist/road-grid.mjs';
 import {buildMulberryPizza} from '../dist/mulberry-pizza.mjs';
 
@@ -27,8 +30,12 @@ buildMulberryPizza({material,box,panel,beam,cylinder,shape,add,at,canvasMap});ro
 for(const mesh of root.children)for(const v of mesh.geometry.attributes.position.array)assert(Number.isFinite(v),'Finite landmark geometry');
 assert(texts.includes('MULBERRY')&&texts.includes('PIZZERIA')&&texts.includes('STREET'),'Complete reference lettering');
 assert(materials.some(m=>m.name==='Mulberry Street red white checkered tablecloth'));
-assert(Math.abs(site.point(0,0)[0]-mcgeesStorage.point(0,0)[0])<.01,'Directly across McGee’s');
+assert.equal(angelyneCorvetteSpec.p[0],833,'Moving the pizzeria preserves Angelyne’s curbside home');
+assert(Math.abs(angelyneCorvetteSpec.p[1]-552.92)<1e-8);
+assert.equal(site.point(0,0)[0],angelyneCorvetteSpec.p[0],'Pizzeria frontage sits directly south of Angelyne’s car');
+assert(site.lot[1]>angelyneCorvetteSpec.p[1]+angelyneCorvetteSpec.body.halfWidth/.31+8,'Curbside pickup and departure stay clear');
 assert(site.lotOutline.every(([x,z])=>z>=venturaCenterZ(x)+40-1e-6),'Entire lot on south sidewalk');
+for(const {bounds:[w,n,e,s]} of backgroundBuildings)assert(site.lot[0]>e||site.lot[2]<w||site.lot[1]>s||site.lot[3]<n,'Moved storefront does not overlap a generic building');
 const ray=new T.Raycaster();
 let routeSamples=0;
 for(const route of [site.walkRoute,site.sidewalkRoute])for(let i=1;i<route.length;i++){
@@ -36,6 +43,10 @@ for(const route of [site.walkRoute,site.sidewalkRoute])for(let i=1;i<route.lengt
  for(let j=0;j<=100;j++){
   const p=[a[0]+(b[0]-a[0])*j/100,a[1]+(b[1]-a[1])*j/100];
   assert(!mulberryGroundBlocked(...p,0),'Clear pedestrian plan');routeSamples++;
+  for(const era of ['brick','photo','modern']){
+   worldDamage.setEra(era);
+   assert(Number.isFinite(heightAt(...p,0,0,era==='brick',era==='modern')),`${era} moved pizzeria route remains walkable`);
+  }
  }
  for(const height of [.25,.9,1.62]){
   ray.set(at(a,height),d.clone().normalize());ray.far=d.length()-.01;

@@ -24,6 +24,7 @@ import {mcgeesStorage,mcgeesVehicleBlocked} from '../dist/mcgees-storage-plan.mj
 import {casaDeCadillac as cadillac,cadillacVehicleBlocked} from '../dist/casa-de-cadillac-plan.mjs';
 import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 import {hiddenVehicleHomes} from '../dist/hidden-vehicles-plan.mjs';
+import {billboardSites} from '../dist/billboards.mjs';
 
 const deanStation=roadsideDisplays.find(display=>display.id==='dean');
 assert(encinoCarWash.lot[0]>hayvenhurstRoad.centerX+hayvenhurstRoad.halfWidth);
@@ -41,7 +42,9 @@ for(const [restaurant,side] of [[mcd,1],[ihop,-1]]){
  const [w,n,e,s]=restaurant.lot;
  for(const {bounds} of backgroundBuildings)assert(e<bounds[0]||w>bounds[2]||s<bounds[1]||n>bounds[3]);
 }
-assert(stCyril.lot[0]>deanStation.p[0]&&stCyril.lot[2]<ventura76.lot[0]&&ventura76.lot[2]<westOfPioneer);
+const eastOfPioneer=Math.max(...pioneerChicken.lot.map(p=>p[0]));
+assert(stCyril.lot[0]>deanStation.p[0]&&stCyril.lot[2]<westOfPioneer&&eastOfPioneer<ventura76.lot[0],
+ 'Pioneer now stands between St. Cyril and the relocated 76 without overlapping either parcel');
 assert(ventura76.sign.p[0]>courtyardHotel.bounds[0]&&ventura76.sign.p[0]<courtyardHotel.bounds[2]);
 const optimus=hiddenVehicleHomes.find(home=>home.id==='optimus-prime');
 assert(mcgeesStorage.lot[0]>optimus.p[0]);
@@ -50,7 +53,12 @@ assert(cadillac.lot[2]+10<regionalBounds[2]);
 for(const [site,side] of [[stCyril,1],[ventura76,1],[mcgeesStorage,-1],[cadillac,-1]]){
  assert(site.lotOutline.every(([x,z])=>side*(z-venturaCenterZ(x))>=40-1e-6));
 }
-assert(mobilStation.lotOutline.every(([x,z])=>z>venturaCenterZ(x)+40&&x<=sepulvedaCenterX(z)-37.99));
+assert(mobilStation.lotOutline.every(([x,z])=>z>venturaCenterZ(x)+40&&x>=sepulvedaCenterX(z)+37.99));
+assert.deepEqual(mobilStation.sign.p,[sepulvedaCenterX(960)+56,960],
+ 'The Mobil pylon occupies the former east-side secession-sign location');
+const secession=billboardSites.find(site=>site.id==='secession');
+assert(secession.p[0]<sepulvedaCenterX(secession.p[1])-38&&secession.p[1]>825&&secession.p[1]<961,
+ 'The 2002 billboard occupies the former west-side Mobil forecourt');
 for(const {lot:[w,n,e,s]} of [stCyril,ventura76,mcgeesStorage,mobilStation,cadillac]){
  for(const {bounds} of backgroundBuildings)assert(e<bounds[0]||w>bounds[2]||s<bounds[1]||n>bounds[3]);
 }

@@ -135,25 +135,26 @@ const crossings=[
 ];
 for(const era of ['brick','photo','modern']){
  select(era);
- if(era!=='modern'){
+ // The preserved Imperial Bank tower keeps its studio in all three eras.
+ {
   const rear=artFaces('batman').filter(f=>f.normal.z>.99);
   visibleArt(animationStudio.entry,rear,era+' entrance-facing Batman poster');
   visibleArt(animationStudioDiscoveries.batman.p,rear,era+' Batman discovery view');
   const studies=artFaces('batmanStudy');assert.equal(studies.length,4,era+' wall and desk model sheets');
   const east=studies.filter(f=>f.normal.x<-.99),center=new T.Box3().setFromPoints(east.flatMap(f=>f.points)).getCenter(new T.Vector3());
   const from=[center.x/SCALE+150-2.2/SCALE,center.z/SCALE+195];
-  assert.equal(heightAt(...from,0,0,era==='brick'),0,'Model sheet viewing point is walkable');
+  assert.equal(heightAt(...from,0,0,era==='brick',era==='modern'),0,'Model sheet viewing point is walkable');
   visibleArt(from,east,era+' east-wall Batman model sheet');
   const egg=animationStudioDiscoveries.batman;assert(egg.eras.includes(era));
-  assert.equal(heightAt(...egg.p,0,0,era==='brick'),0,'Batman discovery point is walkable');
+  assert.equal(heightAt(...egg.p,0,0,era==='brick',era==='modern'),0,'Batman discovery point is walkable');
   const progress=createExplorationProgress({catalog:explorationCatalog,storage:null}),observer=createExplorationObserver(progress);
   const state={era,gx:egg.p[0],gz:egg.p[1],height:0,yaw:Math.atan2(egg.target[0]-egg.p[0],egg.p[1]-egg.target[1])};
   observer.sample({...state,yaw:state.yaw+Math.PI});assert(!progress.has('eggs',egg.id),'Facing away must not award Batman discovery');
   observer.sample(state);assert(progress.has('eggs',egg.id),era+' awards Batman discovery');
   assert.equal(observer.sample(state),false,'Repeat looks do not duplicate rewards');
-  walk([391.5,520],[391.5,488],era,era+' corner-office door');
- }else{
-  assert.equal(artFaces('batman').length,0,'Classic artwork stays out of the rebuilt mall');
+  walk(animationStudio.entrance,animationStudio.entry,era,era+' preserved studio entrance');
+ }
+ if(era==='modern'){
   for(const stair of modernStairs.filter(s=>s.wide)){
    const dx=stair.b[0]-stair.a[0],dz=stair.b[1]-stair.a[1],length=Math.hypot(dx,dz);
    const a=[stair.a[0]-dx/length*4,stair.a[1]-dz/length*4];
@@ -223,7 +224,11 @@ for(const era of ['brick','photo','modern']){
     const point=local(board,0,distance);
     if(onBoulevard(...point)){streetView=point;break}
    }
+   // Power 106's perpendicular road ray crosses an existing workshop wall.
+   // A nearby lane view looks through the gap between those storefronts.
+   if(board.id==='power-106')streetView=[536,48];
    assert(streetView,board.id+' front should face a boulevard within view');
+   assert(onBoulevard(...streetView)&&Number.isFinite(height(streetView)),board.id+' driver view is on accessible roadway');
    const fromStreet=hitAt(v3(streetView,1.6),v3(board.p,9.15));
    assert.equal(fromStreet?.object?.name,face.name,board.id+' artwork should be visible from driver height');
    assert.equal(height(local(board,4.35,-.7)),null,board.id+' support');

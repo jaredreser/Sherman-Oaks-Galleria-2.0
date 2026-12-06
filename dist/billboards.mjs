@@ -19,7 +19,7 @@ export const billboardSites=Object.freeze([
   {id:'cadillac',name:'Casa de Cadillac',image:'cadillac',pixels:[1536,640],
    p:venturaPoint([1175,508]),yaw:venturaYaw-.35,onlyRenovated:false},
   {id:'secession',name:'Valley secession campaign, 2002',image:'secession',pixels:[1536,640],
-   p:sepulvedaPoint([557,960]),yaw:-Math.PI/2-.30,onlyRenovated:true}
+   p:[425,894],yaw:Math.PI/2+.30,onlyRenovated:true}
 ].map(s=>Object.freeze(s)));
 
 export function billboardObstacle(x,z,renovated){

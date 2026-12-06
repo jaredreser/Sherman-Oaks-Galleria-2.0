@@ -22,11 +22,11 @@ const glyphs={
 };
 function path(g,points,w,h){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x*w,y*h):g.moveTo(x*w,y*h));g.closePath()}
 function ticketArtwork(g,w,h){
- g.clearRect(0,0,w,h);path(g,ticket,w,h);g.fillStyle='#f8cc23';g.fill();
- g.save();g.translate(w*.021,h*.046);g.scale(.958,.908);path(g,ticket,w,h);g.fillStyle='#064b9b';g.fill();g.restore();
+ g.clearRect(0,0,w,h);path(g,ticket,w,h);g.fillStyle='#ffda00';g.fill();
+ g.save();g.translate(w*.021,h*.046);g.scale(.958,.908);path(g,ticket,w,h);g.fillStyle='#064bb7';g.fill();g.restore();
  function word(text,x,y,width,height){
   const gap=8,total=text.length*70+(text.length-1)*gap;
-  g.save();g.translate(x,y);g.scale(width/total,height/140);g.fillStyle='#ffe03d';
+  g.save();g.translate(x,y);g.scale(width/total,height/140);g.fillStyle='#ffda00';
   [...text].forEach((letter,i)=>{
    g.save();g.translate(i*(70+gap),0);g.beginPath();
    for(const loop of glyphs[letter]){loop.forEach(([xx,yy],j)=>j?g.lineTo(xx,yy):g.moveTo(xx,yy));g.closePath()}
@@ -53,7 +53,7 @@ function cassetteArtwork(g,w,h){
 export function buildBlockbusterVideo({material,box,panel,beam,cylinder,shape,add,at,canvasMap}){
  const {point,shell:[w,n,e,b],racks,sign}=site,yaw=Math.PI-Math.atan(.06),up=new T.Vector3(0,1,0);
  const mat=(name,color,opts={})=>material('Blockbuster '+name,color,opts);
- const blue=mat('royal blue fascia',0x0755a6,{roughness:.49}),yellow=mat('golden yellow trim',0xffd02c,{roughness:.5});
+ const blue=mat('royal blue fascia',0x064bb7,{roughness:.78}),yellow=mat('golden yellow trim',0xffda00,{roughness:.78});
  const pale=mat('stucco shell',0xd8d5c6,{roughness:.91,side:T.DoubleSide}),brick=mat('brick base',0x947565,{roughness:.94});
  const navy=mat('dark blue shelf sides',0x123c70,{roughness:.65}),white=mat('warm white shelves',0xe1dfc9,{roughness:.72});
  const dark=mat('aluminum door frames',0x334047,{roughness:.45,metalness:.36}),steel=mat('return slot steel',0x909d9e,{metalness:.54,roughness:.38});
@@ -63,7 +63,10 @@ export function buildBlockbusterVideo({material,box,panel,beam,cylinder,shape,ad
  const lamp=mat('ceiling fluorescent strips',0xfff6d9,{emissive:0xffefc7,emissiveIntensity:.72,roughness:.5});
  const carpetMap=canvasMap(128,128,(g,W,H)=>{g.fillStyle='#3e6575';g.fillRect(0,0,W,H);for(let i=0;i<1800;i++){g.fillStyle=i%2?'rgba(158,171,139,.13)':'rgba(12,42,61,.16)';g.fillRect(i*37%W,i*67%H,2,1)}});
  const carpet=mat('blue patterned carpet',0xffffff,{map:carpetMap,roughness:1});
- const ticketMap=canvasMap(1024,384,ticketArtwork),ticketInk=mat('classic ticket face',0xffffff,{map:ticketMap,alphaTest:.15,emissive:0xffffff,emissiveIntensity:.3});
+ // The backlit acrylic keeps its solid royal blue and yellow ink in every
+ // atmosphere. White emissive light had washed the dark blue into pale gray.
+ const ticketMap=canvasMap(1024,384,ticketArtwork);
+ const ticketInk=new T.MeshBasicMaterial({name:'Blockbuster classic ticket face',map:ticketMap,alphaTest:.15,toneMapped:false});
  const vhsMap=canvasMap(768,256,cassetteArtwork),vhsInk=mat('VHS jacket atlas',0xffffff,{map:vhsMap,roughness:.75,emissive:0xffffff,emissiveIntensity:.11,side:T.DoubleSide});
  const block=(u,v,y,ww,h,d,m)=>box(point(u,v),y,ww,h,d,m,yaw);
  const rod=(u,v,y,eu,ev,ey,r,m,rect=false)=>beam(point(u,v),y,point(eu,ev),ey,r,m,rect);
