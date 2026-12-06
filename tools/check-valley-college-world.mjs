@@ -1,5 +1,5 @@
-// The compact campus and mall fit the original playable world. Exercise its
-// exact river/gray edge, terrain, retained roads and existing airport/fleet.
+// The campus and mall fit the compact playable world. Exercise its northern
+// and river/gray edges, retained roads, moved airport and complete fleet.
 import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
 import {SCALE,world,heightAt} from '../dist/plan.mjs';
@@ -22,7 +22,8 @@ const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 const center=b=>[(b[0]+b[2])/2,(b[1]+b[3])/2];
 assert.strictEqual(regionalBounds,basinWorldBounds);
 assert.strictEqual(wildernessBounds,regionalBounds);
-assert.deepEqual(regionalBounds,[-1650,-3600,1595,1520],'Restore the exact pre-college boundary');
+assert.deepEqual(regionalBounds,[-1650,-2500,1595,1520],'Trim only the northern extension');
+assert.equal(regionalTerrainBounds[1],north,'The northern grass and movement edge must agree');
 assert.equal(regionalTerrainBounds[2],east,'The visible gray edge and movement edge must agree');
 assert(riverPoints.at(-1)[0]>=east,'The river must reach the eastern off-map scenery');
 for(const site of [valleyCollege,fashionSquare]){
@@ -37,7 +38,7 @@ assert.equal(WORLD_DAMAGE_STORAGE_KEY,'galleria-world-damage-v1');
 assert(inside([valleyCollege.bounds[0],valleyCollege.bounds[1]],regionalBounds,30));
 assert(inside([valleyCollege.bounds[2],valleyCollege.bounds[3]],regionalBounds,30));
 assert(!overlaps(valleyCollege.bounds,vanNuysAirport.bounds),'The northern airport remains separate from the new campus');
-assert(vanNuysAirport.bounds[3]<-2700,'The relocated airport must not return to its former parcel');
+assert(Math.abs(center(vanNuysAirport.bounds)[1]-center(costco.building)[1])*SCALE<10,'The airport now sits about as far south as Costco');
 for(const b of airportLocalLayout.buildings){
  const p=center(b.bounds);
  assert(!airportGroundBlocked(...p,0),'Old airport buildings must leave no ground collision');
@@ -78,11 +79,29 @@ for(const era of ['brick','photo','modern']){
   assert(car.x>east-70&&car.speed===0,'The restored world edge must stop the vehicle after a real approach');
   assert([car.x,car.z,car.y].every(Number.isFinite));boundaryStops++;
  }
+ for(const x of [-1350,-500,0,550,1100])for(const z of [north+2,north-2]){
+  assert.equal(heightAt(x,z,0,0,era==='brick',modern)!==null,z>north,'Walking respects the compact north edge');
+  assert.equal(Number.isFinite(flightSolidHeight(x,z,modern)),z>north,'Flight shares the compact north edge');
+  walkingSamples++;
+ }
+ for(const [home,flying] of [[coupe,false],[helicopter,true],[delorean,true]]){
+  const car=createDriveState({...home,p:[0,north+100],yaw:0,y:flying?18:0});
+  car.speed=flying?18:14;
+  if(flying)Object.assign(car,{flightMode:'hover',flightBlend:1,hoverTarget:18,flightTakeoff:false});
+  for(let frame=0;frame<300;frame++)advanceCar(car,{forward:true},dt,era==='brick',clear,false,modern);
+  assert(bodyInside(car),'A complete ground or aircraft body crossed the compact north edge');
+  assert(car.z<north+70&&car.speed===0,'The compact north edge stops a real approach');
+  assert([car.x,car.z,car.y].every(Number.isFinite));boundaryStops++;
+ }
 }
 assert.equal(wildernessHeightAt(east-2,openEast[1]),0,'Wilderness inherits the original walkable area');
 assert.equal(wildernessHeightAt(east+2,openEast[1]),null);
 assert(Number.isFinite(flightSolidHeight(east-2,openEast[1],false,true)));
 assert.equal(flightSolidHeight(east+2,openEast[1],false,true),Infinity);
+assert.equal(wildernessHeightAt(0,north+2),0);
+assert.equal(wildernessHeightAt(0,north-2),null);
+assert(Number.isFinite(flightSolidHeight(0,north+2,false,true)));
+assert.equal(flightSolidHeight(0,north-2,false,true),Infinity);
 
 // Replay the actual developed scene, with a canvas stub only for artwork.
 const no=()=>{},gradient=()=>({addColorStop:no});
@@ -119,10 +138,17 @@ for(const x of [east+2,east+55])for(const offset of [-riverHalfWidth-3,0,riverHa
  assert(hit&&hit.object.name==='Distant roof caps and terrain','The river must meet gray scenery immediately at the map edge');
  assert.equal(heightAt(...p,0),null,'Gray scenery remains undrivable');riverEdgeRays++;
 }
-const campusWorldZ=world([0,valleyCollege.bounds[1]])[1];
+let northEdgeRays=0;
+for(const x of [-1400,0,700])for(const z of [north+2,north-2]){
+ const hit=surfaceAt([x,z]);assert(hit,'Missing compact northern edge ground');
+ if(z>north)assert.equal(hit.object.material.name,'planted strips','Green ground reaches the compact northern edge');
+ else assert.equal(hit.object.name,'Distant roof caps and terrain','Gray scenery starts at the compact northern edge');
+ northEdgeRays++;
+}
+const campusWorldX=world([valleyCollege.bounds[0],0])[0];
 for(const mesh of meshes)if(mesh.material?.name?.startsWith('Van Nuys Airport ')){
  const bounds=new T.Box3().setFromObject(mesh);
- assert(bounds.max.z<campusWorldZ,'Actual airport geometry remains at the old campus site');airportBatches++;
+ assert(bounds.max.x<campusWorldX,'Actual airport geometry must stay west of the campus');airportBatches++;
 }
 assert(airportBatches>10,'The real relocated airport remains rendered');
 for(const sector of ['east','west','north','south'])assert(distantBuildings.some(b=>b.sector===sector),'Missing distant scenery sector '+sector);
@@ -133,4 +159,4 @@ for(let i=terrain.count-4;i<terrain.count;i++){
  terrain.getMatrixAt(i,matrix);scale.setFromMatrixScale(matrix);
  assert(scale.x>0&&scale.z>0&&matrix.determinant()>0,'A distant ground strip became negative after restoring the east edge');
 }
-console.log(`Compact eastern world passed: original east boundary ${east}, ${roadPoints} retained road stations, 48 fleet extents, ${walkingSamples} walking samples, ${boundaryStops} actual car/aircraft boundary stops, ${terrainRays} ground rays, ${riverEdgeRays} river/gray-edge rays, ${airportBatches} northern airport batches, four positive distant terrain strips, all scenery sectors, and unchanged saved damage bounds.`);
+console.log(`Compact world passed: north boundary ${north}, retained east boundary ${east}, ${roadPoints} road stations, 48 fleet extents, ${walkingSamples} walking samples, ${boundaryStops} actual car/aircraft boundary stops, ${terrainRays} ground rays, ${riverEdgeRays} river/gray-edge rays, ${northEdgeRays} north/gray-edge rays, ${airportBatches} moved airport batches, four positive distant terrain strips, all scenery sectors, and unchanged saved damage bounds.`);

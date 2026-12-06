@@ -42,7 +42,7 @@ for(const count of quadrants.values())assert(count>=30,'Each map quadrant needs 
 // Camarillo's row is cleared by the dam's east landing corridor. The other
 // established boulevards and all map quadrants retain their palm planting.
 for(const zone of ['ventura','sepulveda','hayvenhurst','freeway','neighborhood'])assert(zones.get(zone)>10,'Missing '+zone+' planting');
-assert(zones.get('northern-neighborhood')>=35,'The expanded north needs its own scattered palms');
+assert(zones.get('northern-neighborhood')>=20,'The compact north retains scattered palms around the airport and campus');
 
 // Physical clearance at actual lanes, both curbs, and the occupied runway.
 let laneSamples=0;

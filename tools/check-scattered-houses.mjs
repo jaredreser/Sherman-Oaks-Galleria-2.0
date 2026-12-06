@@ -10,7 +10,7 @@ import {createDriveState,advanceCar,carExitPoint} from '../dist/driving.mjs';
 import {baseFlightSolidHeight} from '../dist/delorean-flight.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 
-assert(houses.length>=100&&houses.length<=140,'Keep sparse acre-spaced homes, not a dense subdivision');
+assert(houses.length>=55&&houses.length<=85,'Keep sparse acre-spaced homes inside the compact district');
 assert.equal(new Set(houses.map(h=>h.style)).size,4);
 assert(Math.abs(scatteredHouseSpacing-63.6149)<.01);
 const rect=b=>[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]];
@@ -121,4 +121,4 @@ for(const era of ['brick','photo','modern']){
 let triangles=0;const mats=new Set();scene.traverse(o=>{if(o.isLight)assert.fail('Homes add a GPU light');if(!o.isMesh)return;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;mats.add(o.material);assert(!o.material.map,'Homes should not add image downloads')});
 assert(triangles<65000,'Static houses exceed the geometry budget');assert(mats.size<=22,'Keep the houses in a small shared material set');
 console.log(JSON.stringify({houses:houses.length,styles:4,fields:fields.length,placementChecks,minCentreGap,minBuildingGap,roofRays,wallRays,porchRays,walkSamples,carRoutes,controllerFrames,maxRoofError,triangles,materials:mats.size,textures:0}));
-console.log('Scattered homes passed: acre-spaced placement, full-lot landmark clearance, four open meadows, broad drivable gaps, exact production roof/porch/chimney geometry, shared three-era walking/driving/flight queries and static rendering budget.');
+console.log('Scattered homes passed: acre-spaced placement, full-lot landmark clearance, retained open fields, broad drivable gaps, exact production roof/porch/chimney geometry, shared three-era walking/driving/flight queries and static rendering budget.');

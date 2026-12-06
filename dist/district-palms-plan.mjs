@@ -118,8 +118,8 @@ for(let row=0,z=-1320;z<1450;row++,z+=247)for(let col=0,x=-1370;x<1500;col++,x+=
  if((row+col)%3!==0)continue;
  seed([x+Math.sin(row*4.7+col*2.3)*31,z+Math.cos(row*2.1-col*3.7)*28],'neighborhood',true);
 }
-// The expanded northern district gets the same skyline. The existing shared
-// reservation excludes the basin, both jump landings, roads and the airport.
+// Retain the northern planting coordinates while clipping them to the compact
+// shared map. Reservations exclude the basin, jump landings and moved airport.
 for(let row=0,z=-1685;z>-3470;row++,z-=253)for(let col=0,x=-1510;x<1510;col++,x+=251){
  if((row+col)%4===0)continue;
  seed([x+Math.sin(row*3.7+col*4.1)*24,z+Math.cos(row*2.7-col*5.3)*29],'northern-neighborhood',true);

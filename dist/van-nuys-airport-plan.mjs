@@ -1,8 +1,8 @@
 // Preserve the complete compact airport layout and translate it into the
-// northern parcel above Hayvenhurst. Horizontal coordinates use the tracing
+// western parcel at Costco's latitude. Horizontal coordinates use the tracing
 // grid (0.31 m/unit); heights and aircraft dimensions remain in metres.
 const M=.31,freeze=Object.freeze;
-export const airportOffset=freeze([-2055,-2000]);
+export const airportOffset=freeze([-2055,-535]);
 export const airportPoint=(x,z)=>[x+airportOffset[0],z+airportOffset[1]];
 const rect=([w,n,e,s])=>freeze([[w,n],[e,n],[e,s],[w,s]].map(freeze));
 const inside=(x,z,[w,n,e,s],m=0)=>x>=w-m&&x<=e+m&&z>=n-m&&z<=s+m;

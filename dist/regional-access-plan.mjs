@@ -9,7 +9,9 @@ import {vanNuysAirport,airportPoint} from './van-nuys-airport-plan.mjs';
 const freeze=Object.freeze,M=.31,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const point=p=>freeze([...p]);
 const road=(id,name,points,halfWidth=18)=>freeze({id,name,halfWidth,points:freeze(points.map(point)),height:0});
-const airportGate=airportPoint(501,-1030),airportApproachZ=vanNuysAirport.bounds[3]+130;
+// Cross the retained west river bridge before bending toward the airport.
+// The short approach sits north of the river and south of the entrance sign.
+const airportGate=airportPoint(501,-1030),airportApproachZ=airportGate[1]+35;
 const northCrossingZ=freewayVehiclePassages.find(p=>p.id==='north-neighborhood-underpass').z;
 export const regionalAccessRoads=freeze([
  ...freewayVehiclePassages.map(p=>road(p.id,p.name,p.id==='basin-underpass'

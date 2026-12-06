@@ -3,11 +3,11 @@
 const freeze=Object.freeze,M=.31,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const point=p=>freeze([...p]),rect=b=>freeze([...b]);
 export const basinBounds=rect([-1580,-1060,-215,-40]);
-// Compatibility reservation, now occupied by the relocated airport.
-export const futureAirportParcel=rect([-1460,-3520,-500,-2770]);
-// Keep the original playable footprint. The compact college, retail lots and
-// Fashion Square all fit inside the same boundary used by every controller.
-export const basinWorldBounds=rect([-1650,-3600,1595,1520]);
+// Compatibility reservation around the airport, now level with Costco.
+export const futureAirportParcel=rect([-1460,-2035,-500,-1400]);
+// Trim the empty northern extension while retaining the full Monarch Stadium
+// grounds. Every movement controller and the regional map share this edge.
+export const basinWorldBounds=rect([-1650,-2500,1595,1520]);
 export const basinLandingClearances=freeze([
  rect([-730,-850,-570,-350]),rect([-45,-265,520,-165])
 ]);
@@ -47,11 +47,10 @@ const road=(id,name,points,halfWidth=20)=>freeze({id,name,points:freeze(points.m
 export const basinRoads=freeze([
  // Preserve the established northern Burbank connection to Castle Park and
  // the airport approach. Recreation entrances themselves now lie south of101.
- road('burbank','Burbank Boulevard',[[501,-1480],[-270,-1480],[-350,-1560],[-390,-1760],[-520,-1840],[-1530,-1840]],22),
+ road('burbank','Burbank Boulevard',[[501,-1480],[-270,-1480],[-350,-1560],[-390,-1760],[-520,-1840],[-520,-2070],[-1530,-2070]],22),
  road('basin-west-access','Basin access road',[[-1060,-300],[-1515,-300]],21),
  road('balboa','Balboa Boulevard',[[-1515,-300],[-1515,-1025],[-1060,-1025]],19),
  road('woodley','Woodley Avenue',[[-1060,-600],[-1030,-600]],12),
- road('victory','Victory Boulevard',[[-1515,-2700],[-390,-2700]],21),
  road('dam-approach','Sepulveda Dam approach',[[-1060,-210],[-1020,-210]],19),
  road('lake-balboa-access','Lake Balboa picnic access',[[-1515,-520],[-1150,-520]],13),
  road('wildlife-access','Wildlife Reserve entrance',[[-1030,-600],[-1000,-650]],12)
@@ -106,7 +105,7 @@ export const basinBirds=freeze({
 export const basinSigns=freeze([
  freeze({p:point([-1010,-165]),index:3,width:7.7}),freeze({p:point([-1315,-534]),index:1,width:7.9}),
  freeze({p:point([-980,-615]),index:2,width:7.8,yaw:-.32}),freeze({p:point([-1014,-335]),index:0,width:7.8,yaw:-.36}),
- freeze({p:point([-845,-470]),index:4,width:5.5,yaw:-.3}),freeze({p:point([-1120,-1803]),index:5,width:8.5})
+ freeze({p:point([-845,-470]),index:4,width:5.5,yaw:-.3}),freeze({p:point([-1120,-2033]),index:5,width:8.5})
 ]);
 const parkSolids=[],parkSolid=(id,bounds,base,height)=>parkSolids.push(freeze({id,bounds:rect(bounds),base,height}));
 for(const [i,[x,z]] of basinRecreation.picnicTables.entries())parkSolid('picnic-table-'+i,[x-3.60,z-3.01,x+3.60,z+3.01],0,.81);

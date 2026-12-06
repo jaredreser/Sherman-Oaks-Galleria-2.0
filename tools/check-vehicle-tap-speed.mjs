@@ -32,11 +32,11 @@ const tiered=values=>{
 const batmobileHome=hiddenVehicleHomes.find(h=>h.id==='batmobile-1989');
 const ferrariHome=hiddenVehicleHomes.find(h=>h.id==='ferris-ferrari');
 
-// Use actual acceleration and movement on the clear strip north of the
-// relocated airport. The old z=-3020 lane now crosses its hangars. Each
+// Use actual acceleration and movement on the retained clear northern verge,
+// inside the compact map and north of the stadium and airport. Each
 // tap tier must give the Batmobile twice the Ferrari's full Racing-mode speed
 // without a power toggle, while keeping its normal reverse and strong brakes.
-const speedTestZ=-3550;
+const speedTestZ=-2480;
 for(let x=-1515;x<=1450;x+=5)for(const z of [speedTestZ-7,speedTestZ,speedTestZ+7]){
  const h=heightAt(x,z,0,0,true,false);
  assert(Number.isFinite(h)&&Math.abs(h)<.2,'The acceleration and braking lane must be clear terrain inside the map');

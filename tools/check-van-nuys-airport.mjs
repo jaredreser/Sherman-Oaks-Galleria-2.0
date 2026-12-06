@@ -2,25 +2,39 @@ import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
 import {SCALE,heightAt} from '../dist/plan.mjs';
 import {regionalBounds,regionalRoads,pointNearRiver} from '../dist/regional-roads-plan.mjs';
-import {basinBounds,futureAirportParcel} from '../dist/sepulveda-basin-plan.mjs';
+import {basinBounds,basinRoads,futureAirportParcel} from '../dist/sepulveda-basin-plan.mjs';
+import {northRetailSites} from '../dist/north-retail-plan.mjs';
 import {fireStationPlan} from '../dist/fire-station-plan.mjs';
 import {sceneryBuildingBounds} from '../dist/district-scenery.mjs';
 import {neighborhoodBuildings} from '../dist/neighborhood-infill-plan.mjs';
 import {distantBuildings} from '../dist/distant-neighborhood.mjs';
-import {vanNuysAirport as site,airportPlanePoint,airportGroundBlocked,airportFlightHeight,airportCeiling,airportSolidsAt} from '../dist/van-nuys-airport-plan.mjs';
+import {vanNuysAirport as site,airportLocalLayout,airportOffset,airportPlanePoint,airportGroundBlocked,airportFlightHeight,airportCeiling,airportSolidsAt} from '../dist/van-nuys-airport-plan.mjs';
 import {buildVanNuysAirport} from '../dist/van-nuys-airport.mjs';
 import {airwolfHome} from '../dist/airwolf-plan.mjs';
-import {createDriveState,carContains,carBody,advanceCar,carExitPoint} from '../dist/driving.mjs';
+import {createDriveState,fleetHomes,carContains,carBody,advanceCar,carExitPoint} from '../dist/driving.mjs';
+import {regionalAccessRoads} from '../dist/regional-access-plan.mjs';
 import {baseFlightSolidHeight} from '../dist/delorean-flight.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 
 const overlap=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 assert(site.bounds[0]>regionalBounds[0]&&site.bounds[1]>regionalBounds[1]&&site.bounds[2]<regionalBounds[2]&&site.bounds[3]<regionalBounds[3]);
-assert(site.bounds[0]>=futureAirportParcel[0]&&site.bounds[1]>=futureAirportParcel[1]&&site.bounds[2]<=futureAirportParcel[2]&&site.bounds[3]<=futureAirportParcel[3],'The complete airport occupies the reserved northern parcel');
+assert(site.bounds[0]>=futureAirportParcel[0]&&site.bounds[1]>=futureAirportParcel[1]&&site.bounds[2]<=futureAirportParcel[2]&&site.bounds[3]<=futureAirportParcel[3],'The complete airport occupies its compact western reservation');
 assert(site.bounds[3]<basinBounds[1],'The airport remains north of the recreation area');
 assert(site.bounds[3]<Math.min(...regionalRoads.find(r=>r.id==='us101').points.map(p=>p[1])),'The airport remains north of US 101');
 assert(Math.abs((site.bounds[0]+site.bounds[2])/2+1060)<100,'The airport is aligned generally north of Hayvenhurst');
 assert.deepEqual([site.bounds[2]-site.bounds[0],site.bounds[3]-site.bounds[1],site.runway.width],[760,550,22],'Relocation preserves the complete airport and runway dimensions');
+const costco=northRetailSites.find(s=>s.id==='costco');
+assert(Math.abs((site.bounds[1]+site.bounds[3]-costco.building[1]-costco.building[3])/2)*SCALE<10,'Airport stays within ten metres of Costco’s latitude, with its full grounds clear of the river');
+assert.deepEqual(airportOffset,[-2055,-535]);
+assert.deepEqual(site.airwolfPad,airportLocalLayout.airwolfPad.map((n,i)=>n+airportOffset[i]),'Airwolf keeps its original spot relative to the runway');
+const excludedAirportParts=[site.runway.bounds,...site.buildings.map(b=>b.bounds),...site.planeFootprints.map(p=>[Math.min(...p.map(v=>v[0])),Math.min(...p.map(v=>v[1])),Math.max(...p.map(v=>v[0])),Math.max(...p.map(v=>v[1]))])];
+for(const road of basinRoads)for(let i=1;i<road.points.length;i++){
+ const a=road.points[i-1],b=road.points[i],count=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/8);
+ for(let j=0;j<=count;j++){
+  const x=a[0]+(b[0]-a[0])*j/count,z=a[1]+(b[1]-a[1])*j/count,h=road.halfWidth;
+  assert(excludedAirportParts.every(bounds=>!overlap(bounds,[x-h,z-h,x+h,z+h])),'A basin road crosses the relocated airport');
+ }
+}
 for(const b of [fireStationPlan.bounds,...sceneryBuildingBounds,...neighborhoodBuildings.map(b=>b.bounds),...distantBuildings.map(b=>b.bounds)])assert(!overlap(site.bounds,b),'Existing regional scenery must remain clear of the airport');
 for(const road of regionalRoads)for(const [x,z] of road.points)assert(!overlap(site.bounds,[x-road.halfWidth,z-road.halfWidth,x+road.halfWidth,z+road.halfWidth]));
 for(const p of site.outline)assert(!pointNearRiver(...p));
@@ -28,6 +42,7 @@ assert.equal(site.planes.length,2);assert.equal(site.hangars.length,2);
 assert.equal(airportSolidsAt(0,0),airportSolidsAt(200,200),'Global movement queries should reuse the broad-phase empty value');
 assert(Object.isFrozen(airportSolidsAt(0,0)));
 assert.equal(airportSolidsAt(740,-1130).length,0,'The former northeast terminal must not retain an airport collider');
+assert.equal(airportSolidsAt(-1315,-3130).length,0,'The former far-north terminal must not retain an airport collider');
 
 const scene=new T.Scene(),labels=[],up=new T.Vector3(0,1,0),down=new T.Vector3(0,-1,0);
 const at=(p,y)=>new T.Vector3(p[0]*SCALE,y,p[1]*SCALE);
@@ -137,4 +152,29 @@ for(let frame=0;frame<11000&&nearest<path.length-3;frame++){
 assert(nearest>=path.length-3,'Live vehicle could not reach the end of the runway: '+nearest+' / '+path.length+' at '+[car.x,car.z]);
 for(let i=0;i<100;i++)advanceCar(car,{brake:true},tick,false,blocked,false,false);
 assert.equal(car.speed,0);assert(carExitPoint(car,false,blocked,false,false),'Driver cannot exit after stopping on the runway');
-console.log(`Van Nuys Airport passed: ${routeSamples} paved access samples in three eras, ${runwaySamples} runway columns, ${solidSamples} actual roof/aircraft collision rays, readable signs, clear helipad, ${triangles} triangles, and a live parked-Airwolf bypass/taxi/runway drive.`);
+// Keep the same complete vehicle through the approach's new corners. These
+// trips catch a turn that separate straight-segment starts can miss.
+const approach=regionalAccessRoads.find(r=>r.id==='airport-approach').points;
+const ordinaryTruck={...fleetHomes.find(h=>h.id==='optimus-prime'),id:'airport-clearance-truck',profile:'airport-clearance-truck',power:null};
+let approachTrips=0,approachFrames=0;
+for(const era of ['brick','photo','modern'])for(const home of [fleetHomes[0],ordinaryTruck])for(const reverse of [false,true]){
+ worldDamage.setEra(era);worldDamage.restoreCurrentEra();
+ const path=samples(reverse?[...approach].reverse():approach,.4),a=path[0],b=path[1];
+ const state=createDriveState({...home,p:a,y:0,yaw:Math.atan2(b[0]-a[0],a[1]-b[1])});
+ let closest=0,stalled=0;
+ for(let frame=0;frame<18000&&closest<path.length-3;frame++){
+  let best=Infinity;for(let j=closest;j<Math.min(path.length,closest+40);j++){
+   const distance=Math.hypot(path[j][0]-state.x,path[j][1]-state.z);if(distance<best){best=distance;closest=j}
+  }
+  const target=path[Math.min(path.length-1,closest+(home===ordinaryTruck?16:10))];
+  const dx=target[0]-state.x,dz=target[1]-state.z,wanted=Math.atan2(dx,-dz),error=Math.atan2(Math.sin(wanted-state.yaw),Math.cos(wanted-state.yaw));
+  const curvature=2*Math.sin(error)/Math.max(.001,Math.hypot(dx,dz)*SCALE),lock=.65-.39*Math.min(1,Math.abs(state.speed)/18),turn=Math.atan(carBody(state).wheelbase*curvature)/lock;
+  advanceCar(state,{forward:state.speed<3.2,brake:state.speed>3.7,right:Math.max(0,Math.min(1,turn)),left:Math.max(0,Math.min(1,-turn))},tick,era==='brick',blocked,false,era==='modern');
+  approachFrames++;stalled=state.speed===0?stalled+1:0;
+  assert(stalled<25,`${era} ${home.name} stalls on the ${reverse?'outbound':'inbound'} airport approach at ${state.x},${state.z}`);
+  assert(!state.airborne&&Math.abs(state.y)<.2,'The airport approach remains a continuous ground drive');
+ }
+ assert(closest>=path.length-3,`${era} ${home.name} cannot complete the ${reverse?'outbound':'inbound'} airport approach`);
+ approachTrips++;
+}
+console.log(`Van Nuys Airport passed: ${routeSamples} paved access samples in three eras, ${runwaySamples} runway columns, ${solidSamples} actual roof/aircraft collision rays, readable signs, clear helipad, ${triangles} triangles, a live parked-Airwolf bypass/taxi/runway drive, and ${approachTrips} uninterrupted coupe/truck approach trips over ${approachFrames} controller frames.`);

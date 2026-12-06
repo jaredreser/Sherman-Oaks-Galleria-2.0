@@ -33,7 +33,7 @@ import {executiveParkingHeight,executiveParkingCeiling,executiveParkedCars} from
 import {neighborhoodGroundBlocked} from './neighborhood-infill-plan.mjs';
 import {genestaParkVehicleBlocked} from './genesta-park-plan.mjs';
 import {northRetailHeight,northRetailCeiling} from './north-retail-plan.mjs';
-import {valleyCollegeHeight,valleyCollegeCeiling} from './valley-college-plan.mjs';
+import {valleyCollegeHeight,valleyCollegeCeiling,valleyCollegeGroundBlocked,valleyCollegeBleacherAt,valleyCollegeBleacherFootprintHeight,valleyCollegeBleacherTransition} from './valley-college-plan.mjs';
 import {fashionSquareHeight,fashionSquareCeiling} from './fashion-square-plan.mjs';
 import {scatteredHouseHeight} from './scattered-houses-plan.mjs';
 import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
@@ -87,7 +87,7 @@ export const fleetHomes=[
 ];
 export function createDriveState(home=playerCarSpawn){
  return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,profile:home.profile,name:home.name,
-  airborne:false,verticalSpeed:0,landedOffroad:false,damBoostActive:false,driftAngle:0,driftActive:false,canFly:home.canFly===true||home.profile==='DeLorean',
+  airborne:false,verticalSpeed:0,landedOffroad:false,damBoostActive:false,bleacherDeparture:null,driftAngle:0,driftActive:false,canFly:home.canFly===true||home.profile==='DeLorean',
   flightMode:'drive',flightBlend:0,flightTakeoff:false,hoverTarget:null,flightStatus:'',roll:0,
   ...(home.profile==='Airwolf'||home.id==='airwolf'?{flightVX:0,flightVZ:0,flightYawRate:0,flightMotionReady:false}:{}),
   ...initialPowerState(home),...(home.body?{body:home.body}:{}),...(home.handling?{handling:home.handling}:{}),...(home.camera?{camera:home.camera}:{})};
@@ -131,7 +131,7 @@ function groundBuilding(x,z,modern){
  return inside(x,z,outer[0])||inRect(x,z,anchorBounds)||raisedOldPlazas.some(bounds=>inRect(x,z,bounds));
 }
 // x and z use the original tracing grid. Heights, velocities and car dimensions use metres.
-function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=false,bodyHeight=defaultBody.height,ignoreRamp=false,ignoreDamLaunch=false){
+function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=false,bodyHeight=defaultBody.height,ignoreRamp=false,ignoreDamLaunch=false,ignoreBleacher=null){
  if(blocked(x,z,wilderness?0:previous))return null;
  if(wilderness)return wildernessHeightAt(x,z);
  if(!inRect(x,z,regionalBounds))return null;
@@ -149,7 +149,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(imperialRoof!==undefined)return existingSurface(imperialRoof,false);
  const retail=northRetailHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(retail!==undefined)return existingSurface(retail,false);
- const college=valleyCollegeHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
+ const college=valleyCollegeHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16,ignoreBleacher});
  if(college!==undefined)return existingSurface(college,false);
  const fashion=fashionSquareHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(fashion!==undefined)return existingSurface(fashion,false);
@@ -251,15 +251,20 @@ function parkingCeiling(x,z,floor){
  }
  return ceiling;
 }
-function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false,modern=false,body=defaultBody,rampExit=false,damExit=false){
+function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false,modern=false,body=defaultBody,rampExit=false,damExit=false,bleacherExit=null){
  const {halfLength,halfWidth}=body;
  const clearance=(px,pz,h)=>h!==null&&!wilderness&&body.height>defaultBody.height&&
   h+body.height>parkingCeiling(px,pz,h)-.015&&!worldDamage.clears(px,pz,h,body.height)?null:h;
- const ground=clearance(x,z,support(x,z,previous,blocked,offroad,wilderness,modern,body.height));
+ // A very slow fall can land with the tail still above the departed stand.
+ // Let that trailing footprint clear, including its collision margin. The
+ // center itself cannot reenter the visible stand from below its high edge.
+ const centerExit=bleacherExit&&valleyCollegeBleacherAt(x,z)?.id!==bleacherExit?bleacherExit:null;
+ const ground=clearance(x,z,support(x,z,previous,blocked,offroad,wilderness,modern,body.height,false,false,centerExit));
  if(ground===null)return null;
  const s=Math.sin(yaw)/SCALE,c=Math.cos(yaw)/SCALE;
  const approachingLip=!wilderness&&ground>=northRoofLaunch.roof&&x>=northRoofLaunch.start&&x<=northRoofLaunch.lip;
  const onDam=!wilderness&&Math.abs(ground-(basinDamSurfaceAt(x,z)??Infinity))<.02;
+ const onBleacher=!wilderness&&valleyCollegeBleacherAt(x,z);
  // Keep long trucks sampled as closely as ordinary cars, including the trailer.
  // Adjacent heights cross ramp crests without selecting another garage deck.
  const sample=(along,side,near)=>{
@@ -269,6 +274,11 @@ function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false,modern=fal
    const extension=basinDamFootprintHeight(x,z,px,pz);
    if(extension!==undefined&&!blocked(px,pz,near))return extension;
   }
+  if(onBleacher){
+   const extension=valleyCollegeBleacherFootprintHeight(x,z,ground,px,pz);
+   if(extension!==undefined)return blocked(px,pz,extension)||
+    valleyCollegeGroundBlocked(px,pz,extension,body.height,.16,onBleacher.id)&&!worldDamage.clears(px,pz,extension,body.height)?null:extension;
+  }
   // The nose may extend beyond the open high end while the wheels are still
   // climbing. Extend the slope for this footprint probe only, never the map.
   if(!wilderness&&vehicleRamp.surfaceAt(x,z)!==undefined&&vehicleRamp.current){
@@ -276,7 +286,7 @@ function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false,modern=fal
    if(local&&local.along>r.length&&Math.abs(local.side)<=r.width/2&&!blocked(px,pz,near))
     return r.y+local.along*r.height/r.length;
   }
-  return clearance(px,pz,support(px,pz,near,blocked,offroad,wilderness,modern,body.height,rampExit,damExit));
+  return clearance(px,pz,support(px,pz,near,blocked,offroad,wilderness,modern,body.height,rampExit,damExit,bleacherExit));
  };
  if(sample(0,-halfWidth,ground)===null||sample(0,halfWidth,ground)===null)return null;
  let front=ground,rear=ground;
@@ -321,7 +331,7 @@ function externalAirBlocked(points,y,height,blocked){
  for(const [x,z] of points)for(let i=0;i<=levels;i++)if(blocked(x,z,y+height*i/levels))return true;
  return false;
 }
-// KITT, the portable ramp and the dam use a free ballistic jump. The original north
+// KITT, the portable ramp, stadium bleachers and dam use a free ballistic jump. The original north
 // garage stunt keeps its original launch and landing route below.
 function movePoweredAirborne(car,controls,dt,blocked,modern,wilderness){
  const body=carBody(car),turn=Number(controls.right||0)-Number(controls.left||0);
@@ -358,6 +368,7 @@ function movePoweredAirborne(car,controls,dt,blocked,modern,wilderness){
   // the real berm below until it clears, while the center always uses normal
   // support and cannot reverse into the elevated spur from ground level.
   car.damDeparture=car.jumpKind==='dam'&&!basinDamLaunchAt(x,z);
+  car.bleacherDeparture=car.jumpKind==='bleacher'?car.bleacherDeparture:null;
   car.y=landingFloor;car.airborne=false;car.verticalSpeed=0;car.pitch=0;car.jumpKind=null;car.damBoostActive=false;car.driftAngle=0;car.driftActive=false;
   car.powerMessage=abilityFor(car)?.kind==='jump'?'Turbo Boost landed':'';
   car.landedOffroad=false;return;
@@ -402,13 +413,14 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
  if(car.rampDeparture&&(!vehicleRamp.current||vehicleRamp.current.id!==car.rampDeparture||
   footprintPoints(car.x,car.z,car.yaw,carBody(car)).every(([x,z])=>vehicleRamp.surfaceAt(x,z)===undefined)))car.rampDeparture=null;
  if(car.damDeparture&&footprintPoints(car.x,car.z,car.yaw,carBody(car)).every(([x,z])=>!basinDamLaunchAt(x,z)))car.damDeparture=false;
+ if(car.bleacherDeparture&&footprintPoints(car.x,car.z,car.yaw,carBody(car)).every(([x,z])=>valleyCollegeBleacherAt(x,z,.17)?.id!==car.bleacherDeparture))car.bleacherDeparture=null;
  if(power==='ghost'){
-  car.y=0;car.pitch=0;car.roll=0;car.airborne=false;car.verticalSpeed=0;car.jumpKind=null;car.damBoostActive=false;
+  car.y=0;car.pitch=0;car.roll=0;car.airborne=false;car.verticalSpeed=0;car.jumpKind=null;car.damBoostActive=false;car.bleacherDeparture=null;
  }
  // Era transitions supply a safe ground pose. Flight must retain its altitude
  // in the landscape, whose ground and obstacles come from the natural scene.
  if(wilderness&&(!car.canFly||car.flightMode==='drive')){
-  car.y=wildernessHeightAt(car.x,car.z)??0;car.pitch=0;car.airborne=false;car.verticalSpeed=0;car.landedOffroad=false;car.damBoostActive=false;
+  car.y=wildernessHeightAt(car.x,car.z)??0;car.pitch=0;car.airborne=false;car.verticalSpeed=0;car.landedOffroad=false;car.damBoostActive=false;car.bleacherDeparture=null;
  }
  if(car.canFly&&car.flightMode!=='drive'){
   const body=carBody(car);
@@ -446,6 +458,18 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
   car.x=x;car.z=z;car.yaw=nextYaw;return;
  }
  if(!wilderness){
+  const bleacher=valleyCollegeBleacherTransition(car,{x,z,yaw:nextYaw});
+  if(bleacher?.launch){
+   const points=footprintPoints(x,z,nextYaw,body);
+   if(!insideWorld(x,z,nextYaw,body)||power!=='smash'&&(externalAirBlocked(points,bleacher.surfaceY,body.height,blocked)||
+    points.some(([px,pz])=>valleyCollegeGroundBlocked(px,pz,bleacher.surfaceY,body.height,.16,bleacher.bleacherId)&&!worldDamage.clears(px,pz,bleacher.surfaceY,body.height)))){
+    car.speed=0;car.driftAngle=0;car.driftActive=false;return;
+   }
+   if(power==='smash')worldDamage.carveSegment(car,{x,z,y:bleacher.surfaceY,yaw:nextYaw},body);
+   car.x=x;car.z=z;car.y=bleacher.surfaceY;car.yaw=nextYaw;
+   car.airborne=true;car.jumpKind='bleacher';car.bleacherDeparture=bleacher.bleacherId;
+   car.verticalSpeed=Math.abs(car.speed)*bleacher.grade;car.pitch=bleacher.pitch*Math.sign(car.speed);return;
+  }
   const transition=vehicleRamp.transition(car,{x,z,yaw:nextYaw});
   if(transition?.launch){
    if(power==='smash')worldDamage.carveSegment(car,{x,z,y:transition.surfaceY,yaw:nextYaw},body);
@@ -484,14 +508,14 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
   // Follow valid streets and grades, then cut the entire swept truck body
   // before entering a blocking structure. Cleared cells provide matching
   // support to cars and pedestrians on subsequent visits and page reloads.
-  const supported=bodyGround(x,z,nextYaw,car.y,clear,car.landedOffroad,false,modern,body,!!car.rampDeparture,!!car.damDeparture);
+  const supported=bodyGround(x,z,nextYaw,car.y,clear,car.landedOffroad,false,modern,body,!!car.rampDeparture,!!car.damDeparture,car.bleacherDeparture);
   const center=support(x,z,car.y,clear,car.landedOffroad,false,modern,body.height);
   const target={x,z,y:supported?.y??center??car.y,yaw:nextYaw};
   worldDamage.carveSegment(car,target,body);
   car.x=x;car.z=z;car.y=target.y;car.yaw=nextYaw;
   car.pitch=approach(car.pitch,supported?.pitch??0,dt*1.35);return;
  }
- const ground=bodyGround(x,z,nextYaw,car.y,blocked,car.landedOffroad,wilderness,modern,body,!!car.rampDeparture,!!car.damDeparture);
+ const ground=bodyGround(x,z,nextYaw,car.y,blocked,car.landedOffroad,wilderness,modern,body,!!car.rampDeparture,!!car.damDeparture,car.bleacherDeparture);
  if(!ground){car.speed=0;car.driftAngle=0;car.driftActive=false;return}
  car.x=x;car.z=z;car.y=ground.y;car.yaw=nextYaw;
  car.pitch=approach(car.pitch,ground.pitch,dt*1.35);

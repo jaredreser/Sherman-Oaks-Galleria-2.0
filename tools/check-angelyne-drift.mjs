@@ -1,4 +1,4 @@
-// Exercise the actual integrator in the reserved northern meadow. Positions
+// Exercise the actual integrator in the retained northwest meadow. Positions
 // are production terrain; checks measure travel/body angles and full-body
 // collision rather than merely checking the chosen tuning constants.
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import {SCALE} from '../dist/plan.mjs';
 const angle=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const close=(a,b,tolerance,message)=>assert(Math.abs(a-b)<=tolerance,`${message}: ${a} / ${b}`);
 const clear=()=>false;
-const spawn=(extra={})=>Object.assign(createDriveState({...home,p:[-100,-3300],y:0,yaw:0}),extra);
+const spawn=(extra={})=>Object.assign(createDriveState({...home,p:[-985,-2200],y:0,yaw:0}),extra);
 function run(car,seconds,input={},dt=1/60,era='photo',blocked=clear,wilderness=false){
  const count=Math.ceil(seconds/dt),step=seconds/count;
  for(let i=0;i<count;i++)advanceCar(car,input,step,era==='brick',blocked,wilderness,era==='modern');
@@ -40,7 +40,7 @@ for(const era of ['brick','photo','modern'])for(const tier of [1,2,3])for(const 
 // Braking from each road tier cancels the slide, stops predictably and never
 // leaves latent sideways velocity after a stop or a reused-state reset.
 for(const tier of [1,2,3]){
- const car=spawn({x:-450,z:-3330,yaw:Math.PI/2,speed:18*tier,driftAngle:.38,driftActive:true}),before={...car};
+ const car=spawn({x:-1235,z:-2320,yaw:Math.PI/2,speed:18*tier,driftAngle:.38,driftActive:true}),before={...car};
  run(car,.4,{brake:true});
  assert(Math.abs(car.driftAngle)<.008&&!car.driftActive,'Braking catches the rear quickly');
  run(car,5,{brake:true});
@@ -107,10 +107,12 @@ run(airborne,1.2,{});assert(!airborne.airborne&&airborne.y===0);assert.equal(air
 // Recorded before the change, this generic-car sequence must remain bit-for-
 // bit the same. The undeveloped flat ground isolates ordinary steering from
 // unrelated new buildings while using the unmodified production controller.
-const ordinary=createDriveState({p:[0,-2500],yaw:0});
+// Translate the old reference 500 grid units south into the compact map;
+// retain its exact recorded displacement, yaw, speed, steering and pitch.
+const ordinary=createDriveState({p:[0,-2000],yaw:0});
 for(const [seconds,input] of [[3,{forward:true}],[.8,{forward:true,right:.8}],[.6,{}],[.4,{brake:true,left:.5}],[.3,{reverse:true}]])
  run(ordinary,seconds,input,1/60,'photo',clear,true);
-for(const [key,value] of Object.entries({x:77.57807625632338,z:-2622.1333366312397,y:0,yaw:.8776205213253168,speed:9.590998695660426,steer:0,pitch:0}))
+for(const [key,value] of Object.entries({x:77.57807625632338,z:-2622.1333366312397+500,y:0,yaw:.8776205213253168,speed:9.590998695660426,steer:0,pitch:0}))
  close(ordinary[key],value,1e-10,'Unchanged ordinary vehicle: '+key);
 console.log('Angelyne drift passed: real lateral slip, three tap tiers and eras, left/right turns, countersteering, lift/brake grip recovery, parking/reverse, 15–120 Hz behavior, full-body barrier stops and ballistic landing.');
 console.log(JSON.stringify({turnCases,collisionCases,comparisons}));

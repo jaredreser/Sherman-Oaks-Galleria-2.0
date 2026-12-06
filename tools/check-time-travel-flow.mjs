@@ -1321,12 +1321,12 @@ for(const era of ['brick','photo','modern']){
 }
 console.log('Airwolf controller passed: three-era airport bookmarks, reachable cabin, pilot prompt, 15-metre chase camera, shared flight buttons, accurate airborne label, landing and exit, separate time-circuit identity, and wilderness restoration.');
 
-// Use a real powered turn in the retained northern meadow to verify the HUD
+// Use a real powered turn in the retained northwest meadow to verify the HUD
 // follows the Corvette's slip and that parking cannot leave a stale drift.
 {
  const test=harness(),e=test.ctx,ef=test.flow;e.ready=true;
  const slot=driving.fleetHomes.findIndex(home=>home.id==='angelyne-corvette'),car=e.cars[slot];
- Object.assign(car,driving.createDriveState({...driving.fleetHomes[slot],p:[0,-3250],y:0,yaw:0}));
+ Object.assign(car,driving.createDriveState({...driving.fleetHomes[slot],p:[-1000,-2200],y:0,yaw:0}));
  ef.driveMode(slot);
  for(let frame=0;frame<130;frame++)driving.advanceCar(car,{forward:true},1/60,false,ef.otherObstacle,false,false);
  for(let frame=0;frame<45;frame++)driving.advanceCar(car,{forward:true,right:.6},1/60,false,ef.otherObstacle,false,false);

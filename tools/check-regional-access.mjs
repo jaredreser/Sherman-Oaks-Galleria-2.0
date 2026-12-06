@@ -20,7 +20,9 @@ const northRoad=regionalAccessRoads.find(r=>r.id==='north-neighborhood-underpass
 const eastRoad=regionalAccessRoads.find(r=>r.id==='east-valley-link');
 // A focused rerun isolates this crossing after unrelated checks have passed.
 const northOnly=process.argv.includes('--north-crossing');
-const checkedRoads=northOnly
+const airportOnly=process.argv.includes('--airport-approach');
+assert(!(northOnly&&airportOnly),'Choose one focused road check');
+const checkedRoads=airportOnly?[regionalAccessRoads.find(r=>r.id==='airport-approach')]:northOnly
  ?[northRoad,{...eastRoad,points:eastRoad.points.slice(0,2)}]:regionalAccessRoads;
 assert.deepEqual(northRoad.points.at(-1),eastRoad.points[0],'The relocated tunnel and East Valley street meet without a jog');
 assert.equal(northRoad.points.length,2,'The old southern detour is removed');
@@ -153,7 +155,8 @@ for(const era of ['brick','photo','modern']){
   assert(Math.abs(x-westShift(z)-edge)<1.5,'The restored wall is at the real freeway edge');closedPortalRays++;
  }
 }
-console.log(JSON.stringify({scope:northOnly?'north-crossing':'all-regional',drives,frames,walking,clearanceRays,floorRays,closedPortalStops,closedPortalRays}));
+console.log(JSON.stringify({scope:airportOnly?'airport-approach':northOnly?'north-crossing':'all-regional',drives,frames,walking,clearanceRays,floorRays,closedPortalStops,closedPortalRays}));
 console.log(northOnly
  ?'North crossing passed: continuous two-lane coupe/truck travel across Sepulveda to the recreation grounds, actual rendered floor and full-width body clearance, six car stops and 54 mesh rays at the sealed former portal, retained pedestrian-tunnel rules, and freeway support and clearance.'
+ :airportOnly?'Airport approach passed: shortened road reaches the moved airport in both directions with coupe and tall truck, actual rendered pavement and complete body-height clearance, retained river bridge and freeway support, plus intact historic tunnel rules.'
  :'Regional access passed: three usable river bridges and three clear vehicle tunnels, the straight north recreation road across Sepulveda, a visibly and physically sealed former tunnel, retained pedestrian tunnel rules, complete roads and airport approach in both directions with coupe and tall truck, actual rendered floor and body clearance, bridge rails, freeway decks, and protected lakes and airport.');

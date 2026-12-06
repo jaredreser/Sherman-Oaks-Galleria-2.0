@@ -11,8 +11,6 @@ const rect=b=>[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const hash=(row,col,salt=0)=>{const n=Math.sin(row*127.1+col*311.7+salt*74.7)*43758.5453;return n-Math.floor(n)};
 export const scatteredHouseFields=freeze([
- freeze({id:'north-meadow',bounds:freeze([-530,-3480,270,-3060])}),
- freeze({id:'northeast-meadow',bounds:freeze([1090,-3425,1535,-2980])}),
  freeze({id:'northwest-meadow',bounds:freeze([-1200,-2480,-765,-2150])}),
  freeze({id:'southeast-meadow',bounds:freeze([810,1135,1190,1470])})
 ]);
@@ -73,19 +71,15 @@ export function scatteredHouseSiteClear(house){
 }
 // The accepted cells are an authored, stable layout. Full-lot reservations are
 // checked in tools/check-scattered-houses.mjs, not rescanned during page load.
+// Trimming the north removes only out-of-bounds or airport-conflicting sites.
+// The original fixed lattice keeps every retained home and saved hole in place.
 // This preserves deterministic identities and avoids a costly browser startup.
 const acceptedCells=freeze([
- [0,11],[0,12],[0,14],[0,15],
- [1,0],[1,11],[1,12],
- [2,11],[2,12],
- [3,6],[3,7],[3,8],[3,11],[3,12],[3,13],[3,14],[3,15],
- [4,6],[4,7],[4,8],[4,9],[4,11],[4,13],[4,14],[4,15],
- [5,0],[5,5],[5,6],[5,7],[5,8],[5,11],[5,12],[5,13],[5,14],
  [6,0],[6,6],[6,7],[6,8],[6,9],[6,11],
- [7,0],[7,2],[7,3],[7,4],[7,5],[7,6],[7,7],[7,9],[7,11],
+ [7,6],[7,7],[7,9],[7,11],
  [8,6],[8,7],[8,8],[8,9],
- [9,0],[9,2],[9,3],[9,4],[9,5],[9,7],[9,8],
- [10,2],[10,3],[10,5],[10,11],
+ [9,0],[9,7],[9,8],
+ [10,11],
  [11,0],[11,5],[11,11],
  [14,11],
  [17,0],[17,1],[17,2],
@@ -97,8 +91,8 @@ const acceptedCells=freeze([
  [24,0],[24,1],[24,4],[24,5],[24,8],[24,10],[24,11],[24,14],[24,15]
 ]);
 const homes=acceptedCells.map(([row,col])=>makeHouse(row,col,[
- basinWorldBounds[0]+100+col*step+(hash(row,col,0)-.5)*23,
- basinWorldBounds[1]+100+row*step+(hash(row,col,1)-.5)*23
+ -1650+100+col*step+(hash(row,col,0)-.5)*23,
+ -3600+100+row*step+(hash(row,col,1)-.5)*23
 ]));
 export const scatteredHouses=freeze(homes);
 

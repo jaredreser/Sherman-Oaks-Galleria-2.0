@@ -286,22 +286,46 @@ const collisionBounds=rect([
  Math.max(bounds[2],...crowns.map(c=>c.p[0]+c.rx/M)),
  Math.max(bounds[3],...crowns.map(c=>c.p[1]+c.rz/M))
 ]);
-export function valleyCollegeGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.10){
+const ownBleacher=(solid,id)=>id&&solid.id.startsWith(id+'-bleacher-tier-');
+export function valleyCollegeGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.10,ignoreBleacher=null){
  if(!inside(x,z,collisionBounds,margin/M)&&!inside(x,z,approach,margin/M))return false;
- if(fixturesAt(x,z,margin).some(s=>overlap(y,bodyHeight,s.bottom,s.top)))return true;
+ if(fixturesAt(x,z,margin).some(s=>!ownBleacher(s,ignoreBleacher)&&overlap(y,bodyHeight,s.bottom,s.top)))return true;
  return crowns.some(c=>{const r=crownRange(c,x,z,margin);return r&&overlap(y,bodyHeight,...r)});
 }
 export function valleyCollegeRoofHeight(x,z){
  if(!valleyCollegeContains(x,z))return undefined;
  const surfaces=roofs.filter(s=>inside(x,z,s.bounds));return surfaces.length?Math.max(...surfaces.map(s=>s.height)):undefined;
 }
-export function valleyCollegeHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=vehicle?.035:.10}={}){
+export function valleyCollegeHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=vehicle?.035:.10,ignoreBleacher=null}={}){
  if(!valleyCollegeContains(x,z,margin/M)||!Number.isFinite(previous))return undefined;
  const step=vehicle?.56:.46;
- const surfaces=roofs.filter(s=>inside(x,z,s.bounds,s.id.includes('bleacher')?margin/M:0)&&Math.abs(s.height-previous)<=step).sort((a,b)=>b.height-a.height);
- for(const roof of surfaces)if(!valleyCollegeGroundBlocked(x,z,roof.height,bodyHeight,margin))return roof.height;
- if(valleyCollegeGroundBlocked(x,z,previous,bodyHeight,margin))return null;
+ const surfaces=roofs.filter(s=>!ownBleacher(s,ignoreBleacher)&&inside(x,z,s.bounds,s.id.includes('bleacher')?margin/M:0)&&Math.abs(s.height-previous)<=step).sort((a,b)=>b.height-a.height);
+ for(const roof of surfaces)if(!valleyCollegeGroundBlocked(x,z,roof.height,bodyHeight,margin,ignoreBleacher))return roof.height;
+ if(valleyCollegeGroundBlocked(x,z,previous,bodyHeight,margin,ignoreBleacher))return null;
  return Math.abs(previous)<=step?0:null;
+}
+export const valleyCollegeBleacherAt=(x,z,margin=0)=>bleachers.find(b=>inside(x,z,b.bounds,margin/M))??null;
+const bleacherHeight=(b,x,z)=>Math.max(...b.tiers.filter(t=>inside(x,z,t.bounds)).map(t=>t.top));
+const bleacherGrade=b=>b.tiers.at(-1).top/((b.bounds[2]-b.bounds[0])*M);
+// Only footprint probes extend the current stand beyond an open edge. This
+// lets the nose leave while the wheels are still on the stairs, without
+// inventing a new platform or letting cars climb a rear wall from ground.
+export function valleyCollegeBleacherFootprintHeight(centerX,centerZ,centerY,x,z){
+ const b=valleyCollegeBleacherAt(centerX,centerZ);if(!b||inside(x,z,b.bounds))return undefined;
+ if(Math.abs(centerY-bleacherHeight(b,centerX,centerZ))>.56)return undefined;
+ const [w,n,e,s]=b.bounds,edgeX=Math.max(w,Math.min(e,x)),edgeZ=Math.max(n,Math.min(s,z));
+ const edge=bleacherHeight(b,edgeX,edgeZ);if(edge<=.56)return undefined;
+ const beyond=Math.max(0,-(x-edgeX)*b.front[0]-(z-edgeZ)*b.front[1]);
+ return edge+beyond*M*bleacherGrade(b);
+}
+export function valleyCollegeBleacherTransition(from,to){
+ if(!from||!to||!Number.isFinite(from.y))return null;
+ const b=valleyCollegeBleacherAt(from.x,from.z);if(!b||inside(to.x,to.z,b.bounds))return null;
+ const surfaceY=bleacherHeight(b,from.x,from.z);
+ if(surfaceY<=.56||Math.abs(from.y-surfaceY)>.56)return null;
+ const dx=to.x-from.x,dz=to.z-from.z,length=Math.hypot(dx,dz);if(length<1e-8)return null;
+ const grade=bleacherGrade(b)*(-dx*b.front[0]-dz*b.front[1])/length;
+ return {launch:true,surfaceY,grade,pitch:Math.atan(grade),bleacherId:b.id};
 }
 export function valleyCollegeFlightHeight(x,z,{ignoreTrees=false}={}){
  if(!inside(x,z,collisionBounds)&&!inside(x,z,approach))return undefined;

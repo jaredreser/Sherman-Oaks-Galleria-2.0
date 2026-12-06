@@ -11,7 +11,7 @@ export const billboardSites=Object.freeze([
   {id:'karate',name:'All Valley Karate Championship',image:'karate',pixels:[1536,704],
    p:sepulvedaPoint([438,799]),yaw:Math.PI+venturaYaw-.45,onlyRenovated:false},
   {id:'angelyne',name:'Angelyne',image:'angelyne',pixels:[1536,668],
-   p:venturaPoint([-735,506]),yaw:venturaYaw+.35,onlyRenovated:false},
+   p:[560,-650],yaw:-Math.PI/2,onlyRenovated:false},
   {id:'power-106',name:'Power 106 FM',image:'power-106',pixels:[1536,704],
    p:[735,40],yaw:-Math.PI/2+.30,onlyRenovated:false},
   {id:'universal',name:'Universal Studios Hollywood',image:'universal',pixels:[1536,705],
