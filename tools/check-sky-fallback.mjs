@@ -149,9 +149,9 @@ for(const [column,era] of ['brick','photo','modern'].entries())for(const id of [
  neighborhoodChecks++;
 }
 console.log(`Neighborhood fallback passed: ${neighborhoodChecks} current era crops for shared neighborhood, basin, airport and rooftop views.`);
-for(const era of ['brick','photo','modern'])for(const id of ['genesta-park','basin-connector-bridge','castle-river-bridge','east-valley-river-bridge']){
+for(const era of ['brick','photo','modern'])for(const id of ['genesta-park','basin-connector-bridge','castle-river-bridge','east-valley-river-bridge','target','wendys','costco','cvs','fedex','marshalls']){
  const draw=show(era,'day',id);
- assert.equal(still.hidden,false,'New park and bridge views remain available in '+era);
+ assert.equal(still.hidden,false,'Shared park, bridge and retail views remain available in '+era+': '+id);
  assert.equal(draw?.src,'./photo-views/'+id+'.webp');
  assert.deepEqual(Array.from(draw.values.slice(0,4)),[0,0,960,576],'Shared outdoor view uses its complete image');
  assert(draw.values[6]<=still.clientWidth&&draw.values[7]<=still.clientHeight,'New outdoor composition fits the phone screen');

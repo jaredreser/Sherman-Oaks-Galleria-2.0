@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {neighborhoodBuildings,infillPoint} from './neighborhood-infill-plan.mjs';
+import {drawRetailBrand,retailBrandSpecs} from './retail-branding.mjs';
 
 export function buildNeighborhoodInfill({material,box,panel,beam,shape,quad,add,at,canvasMap,snowCaps}){
  const mat=(name,color,opts={})=>material('Neighborhood '+name,color,opts);
@@ -12,9 +13,15 @@ export function buildNeighborhoodInfill({material,box,panel,beam,shape,quad,add,
  const roof=mat('roof membrane',0x8c9086,{side:T.DoubleSide,roughness:1}),paving=mat('concrete sidewalk',0xc5bfb0,{roughness:.95});
  const joint=mat('paving joints',0xaaa595),roll=mat('roller door steel',0xaab2af,{roughness:.6,metalness:.13});
  const lamp=mat('porch lamps',0xffedbe,{emissive:0xffcc86,emissiveIntensity:.36});
+ const retailWall=mat('retail pale plaster',0xe3e2db,{roughness:.91}),retailStone=mat('retail stone base',0xbeb9aa,{roughness:.95});
+ const retailAccents=Object.fromEntries(['cvs','fedex','marshalls'].map(id=>[id,mat('retail '+id+' trim',retailBrandSpecs[id].primary,{roughness:.74})]));
  const atlas=canvasMap(2048,512,(g,W,H)=>{
   neighborhoodBuildings.forEach((b,i)=>{
    const x=(i%4)*512,y=Math.floor(i/4)*64;
+   if(b.brand){
+    g.fillStyle='#ffffff';g.fillRect(x,y,512,64);
+    drawRetailBrand(g,b.brand,x+2,y+2,508,60);return;
+   }
    g.fillStyle=['#254740','#673e32','#344d64','#6d593e','#573c52','#2e4545'][b.palette];g.fillRect(x,y,512,64);
    g.strokeStyle='#d7cda9';g.lineWidth=2;g.strokeRect(x+6,y+5,500,54);
    g.textAlign='center';g.textBaseline='middle';g.fillStyle='#faf0d7';
@@ -23,11 +30,12 @@ export function buildNeighborhoodInfill({material,box,panel,beam,shape,quad,add,
  });
  atlas.name='Compact neighborhood storefront names';
  const ink=mat('storefront sign atlas',0xffffff,{map:atlas,roughness:.7,emissive:0xffffff,emissiveIntensity:.08});
+ const brandInk=new T.MeshBasicMaterial({color:0xffffff,map:atlas,toneMapped:false});brandInk.name='Neighborhood exact retail wordmarks';
  function art(b,u,v,y,width,height){
   const a=at(infillPoint(b,u+width/2,v),y),c=at(infillPoint(b,u-width/2,v),y),g=new T.PlaneGeometry(width,height),uv=g.attributes.uv;
   const row=Math.floor(b.index/4),column=b.index%4;
   for(let i=0;i<uv.count;i++)uv.setXY(i,(column*512+2+uv.getX(i)*508)/2048,1-(row*64+2+(1-uv.getY(i))*60)/512);
-  add(g,ink,a.clone().add(c).multiplyScalar(.5),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-Math.atan2(c.z-a.z,c.x-a.x)));g.dispose();
+  add(g,b.brand?brandInk:ink,a.clone().add(c).multiplyScalar(.5),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-Math.atan2(c.z-a.z,c.x-a.x)));g.dispose();
  }
  for(const b of neighborhoodBuildings){
   const {width:w,depth:d,height:h,style}=b,front=-d/2,back=d/2,left=-w/2,right=w/2;
@@ -37,6 +45,35 @@ export function buildNeighborhoodInfill({material,box,panel,beam,shape,quad,add,
   const face=walls[b.palette],accent=accents[b.palette],body=style==='brick-shop'?brick:face;
   shape(b.lotOutline,[],.002,paving);
   for(let u=left-0.5;u<right+.5;u+=2.4)edge([u,front-3.5],[u,front],.009,.008,.018,joint);
+  if(b.brand){
+   const trim=retailAccents[b.brand],doorWidth=b.brand==='marshalls'?3.2:b.brand==='cvs'?2.8:2.2;
+   // Closed retail shells: glass, automatic-door seams and service doors are
+   // opaque surface details. No opening or enterable room is introduced.
+   block(0,0,h/2,w,h,d,retailWall);block(0,0,.18,w+.08,.36,d+.08,retailStone);
+   block(0,front-.065,3.14,w-.45,.16,.12,trim);
+   for(const side of [-1,1]){
+    const u=side*w*.28,ww=w*.32;
+    block(u,front-.055,1.65,ww,2.70,.065,glass);
+    for(const dx of [-ww/2,0,ww/2])block(u+dx,front-.105,1.65,.065,2.78,.065,frame);
+    for(const y of [.28,3.02])block(u,front-.105,y,ww+.12,.065,.065,frame);
+    block(side*(w/2-.28),front-.075,1.78,.38,3.56,.15,retailStone);
+   }
+   block(0,front-.065,1.39,doorWidth,2.76,.07,glass);
+   for(const u of [-doorWidth/2,0,doorWidth/2])block(u,front-.12,1.40,.07,2.80,.07,frame);
+   block(0,front-.12,2.80,doorWidth+.14,.08,.07,frame);
+   for(const u of [-.18,.18])block(u,front-.17,1.08,.035,.45,.04,ivory);
+   const signY=h-.35-b.signHeight/2;
+   block(0,front-.065,signY,b.signWidth+.28,b.signHeight+.20,.12,retailWall);
+   art(b,0,front-.135,signY,b.signWidth,b.signHeight);
+   for(const u of [left-.035,right+.035])for(const v of [-d*.22,0,d*.22]){
+    block(u,v,1.70,.055,1.45,1.8,glass);block(u,v,1.70,.075,1.53,.065,frame);
+   }
+   block(w*.28,back+.045,1.15,1.18,2.25,.055,roll);
+   surface([[left-.10,front-.10],[right+.10,front-.10],[right+.10,back+.10],[left-.10,back+.10]],h+.10,roof);
+   for(const [a,c] of [[[left,front],[right,front]],[[right,front],[right,back]],[[right,back],[left,back]],[[left,back],[left,front]]])edge(a,c,h+.24,.30,.20,retailWall);
+   if(snowCaps)surface([[left,front],[right,front],[right,back],[left,back]],h+.115,snowCaps);
+   continue;
+  }
   block(0,0,h/2,w,h,d,body);
   block(0,0,.16,w+.08,.32,d+.08,accent);
   // A continuous opaque shell makes these decorative infill facades solid.
@@ -125,5 +162,5 @@ export function buildNeighborhoodInfill({material,box,panel,beam,shape,quad,add,
    block(u,v,1.8+floor*3.25,.075,1.33,.055,frame);
   }
  }
- return {buildings:neighborhoodBuildings.length,styles:6,textures:1};
+ return {buildings:neighborhoodBuildings.length,styles:7,textures:1,retailStores:3};
 }

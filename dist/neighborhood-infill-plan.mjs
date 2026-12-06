@@ -1,14 +1,15 @@
 import {sepulvedaCenterX,venturaCenterZ,venturaYaw} from './road-grid.mjs';
 
-// Compact, fictional infill for the reconstruction's intentionally compressed
-// neighborhood. These are scenery parcels, not claims about historical leases.
+// Compact infill for the reconstruction's intentionally compressed neighborhood.
+// The three requested retail conversions share the same closed scenery contract;
+// their locations are game placements, not claims about historical leases.
 const scale=.31;
 const types=['brick-shop','deco-office','spanish-office','walkup','midcentury','workshop'];
 const names=['VALLEY TAILORS','PACIFIC TRAVEL','OAKS DENTAL','PALM COURT','CAMERA REPAIR','VALLEY SERVICE',
  'THE FLOWER BOX','VENTURA OPTICAL','MISSION INSURANCE','SUNSET APARTMENTS','PRINT & COPY','RADIO REPAIR',
  'VALLEY BOOKS','CRESCENT OFFICE','OAK TERRACE','THE COURTYARD','PALM DENTAL','MAPLE APARTMENTS',
  'SILVER SCREEN PHOTO','VALLEY CYCLE','CITRUS COURT','LAUREL COURT','CAMARILLO COTTAGE','OAKS COTTAGE',
- 'VENTURA TRAVEL','MAGNOLIA PRINTS','RAMONA TAILORS','PALM BUNGALOWS','VALLEY TERRACE','SYCAMORE COURT',
+ 'CVS','FedEx','Marshalls','PALM BUNGALOWS','VALLEY TERRACE','SYCAMORE COURT',
  'OAKS DESIGN','VALLEY WORKSHOP'];
 const seeds=[];
 [-310,-235,-160,-85,-10,65,140,215,290].forEach((z,i)=>seeds.push({p:[585+(i%3)*5,z],yaw:Math.PI/2,style:types[i%6],sector:'Sepulveda north',frontage:'sepulveda'}));
@@ -17,8 +18,8 @@ const seeds=[];
 [1030,1150,1270].forEach((z,i)=>seeds.push({p:[sepulvedaCenterX(z)-95,z],yaw:-Math.PI/2,style:types[(i+3)%6],sector:'Sepulveda southwest',frontage:'sepulveda'}));
 // Move these existing parcels south of the dam and its two launch corridors.
 [[-760,25],[-650,25],[-760,130],[-650,130]].forEach((p,i)=>seeds.push({p,yaw:i<2?Math.PI:0,style:i%2?'spanish-office':'walkup',sector:'West of the freeway'}));
-// The two western fictional shops now sit behind Genesta Park, preserving
-// their identities while giving the park its requested Ventura frontage.
+// The two western shops sit behind Genesta Park. Their replacements below keep
+// those general sites while clearing the park and Hayvenhurst's curved curb.
 [-984,-898,-816].forEach((x,i)=>seeds.push({p:[x,i<2?183+i*2:venturaCenterZ(x)-85],yaw:Math.PI+venturaYaw,style:types[i],
  sector:i<2?'North of Genesta Park':'West Ventura',...(i<2?{}:{frontage:'ventura'})}));
 [[-820,770],[-710,785],[-620,805]].forEach((p,i)=>seeds.push({p,yaw:0,style:i===1?'walkup':'spanish-office',sector:'Southwest residential'}));
@@ -34,17 +35,33 @@ export function infillLocal(building,x,z){
 }
 const ring=(b,w,n,e,s)=>[[w,n],[e,n],[e,s],[w,s]].map(([u,v])=>infillPoint(b,u,v));
 const limits=poly=>[Math.min(...poly.map(p=>p[0])),Math.min(...poly.map(p=>p[1])),Math.max(...poly.map(p=>p[0])),Math.max(...poly.map(p=>p[1]))];
+const retailConversions={
+ 25:{retailId:'cvs',brand:'cvs',p:[-975,180],width:20,depth:20,height:6.1,signHeight:1.85,viewDistance:9,fov:78},
+ 26:{retailId:'fedex',brand:'fedex',width:13,depth:14,height:4.8,signHeight:1.2,viewDistance:9,fov:68},
+ 27:{retailId:'marshalls',brand:'marshalls',p:[-780,venturaCenterZ(-780)-105],width:26,depth:20,height:6.4,signHeight:2.3,viewDistance:10,fov:84}
+};
 export const neighborhoodBuildings=Object.freeze(seeds.map((seed,i)=>{
- const floors=['deco-office','walkup'].includes(seed.style)?2:1;
- const width=[9.4,11.2,12.0,10.6,12.8][i%5],depth=[10.4,12.0,11.4,13.2][i%4];
- const height=floors===2?6.65+(i%2)*.35:seed.style==='workshop'?4.3:3.65+(i%3)*.18;
- const b={...seed,id:'infill-'+(i+1),name:names[i],floors,width,depth,height,palette:i%6,index:i};
- b.roofHeight=height+(seed.style==='spanish-office'?1.3:seed.style==='midcentury'?1.05:seed.style==='deco-office'?.62:.40);
+ const retail=retailConversions[i+1],style=retail?'retail-store':seed.style;
+ const floors=!retail&&['deco-office','walkup'].includes(style)?2:1;
+ const width=retail?.width??[9.4,11.2,12.0,10.6,12.8][i%5],depth=retail?.depth??[10.4,12.0,11.4,13.2][i%4];
+ const height=retail?.height??(floors===2?6.65+(i%2)*.35:style==='workshop'?4.3:3.65+(i%3)*.18);
+ const b={...seed,...retail,style,id:'infill-'+(i+1),name:names[i],floors,width,depth,height,palette:i%6,index:i};
+ b.roofHeight=height+(style==='spanish-office'?1.3:style==='midcentury'?1.05:style==='deco-office'?.62:.40);
  b.outline=ring(b,-width/2,-depth/2,width/2,depth/2);b.bounds=limits(b.outline);
  b.lotOutline=ring(b,-width/2-.8,-depth/2-3.6,width/2+.8,depth/2+.8);
- b.awning=['brick-shop','deco-office','walkup','midcentury'].includes(seed.style);
+ b.awning=['brick-shop','deco-office','walkup','midcentury'].includes(style);
+ if(retail){
+  b.signWidth=b.signHeight*508/60;
+  b.discoveryPoint=Object.freeze(infillPoint(b,0,-depth/2-3));
+  b.visitorStop=Object.freeze({id:b.retailId,name:b.name,directoryName:b.name+' · '+b.sector,
+   p:Object.freeze(infillPoint(b,0,-depth/2-b.viewDistance)),target:Object.freeze(infillPoint(b,0,-depth/2)),
+   height:0,level:0,pitch:.14,fov:b.fov,outdoor:true,regional:true,shared:true});
+ }
  return Object.freeze(b);
 }));
+export const neighborhoodRetailStores=Object.freeze(neighborhoodBuildings.filter(b=>b.retailId)
+ .map(b=>Object.freeze({...b,id:b.retailId,infillId:b.id,buildingOutline:b.outline})));
+export const neighborhoodRetailStops=Object.freeze(neighborhoodRetailStores.map(b=>b.visitorStop));
 export const neighborhoodStop=Object.freeze({id:'neighborhood-street',name:'Sepulveda neighborhood storefronts',
  directoryName:'Sepulveda · neighborhood storefronts',p:[531,148],target:[593,112],height:-.11,level:0,pitch:.09,fov:66,outdoor:true,regional:true,shared:true});
 

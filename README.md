@@ -1,6 +1,29 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Target, Wendy's, Costco and the Ventura storefronts
+
+**Target is just north of LAFD Station 88**, on the west side of Sepulveda. **Wendy's is farther north**, and a large **Costco Wholesale** warehouse stands opposite Wendy's on the east side. Their own parking aprons and driveways connect to Sepulveda, while the cross streets beside the fire station, Burbank Boulevard and the East Valley loop remain open.
+
+Three existing neighborhood buildings have new identities: **Ventura Travel becomes a larger CVS**, **Magnolia Prints becomes FedEx**, and **Ramona Tailors becomes a larger Marshalls**. CVS and Marshalls have substantially larger footprints, with small placement adjustments to preserve Hayvenhurst, Ventura and Genesta Park. All six stores are closed exterior scenery with recognizable brand signs, facade details and decorative doors. They appear in each developed era and remain absent from the undeveloped landscape.
+
+| Store | Location in the game | Direct bookmark |
+| --- | --- | --- |
+| Target | North of Station 88, west of Sepulveda | `#target` |
+| Wendy's | North of Target, west of Sepulveda | `#wendys` |
+| Costco Wholesale | Across Sepulveda from Wendy's | `#costco` |
+| CVS | Former Ventura Travel parcel, behind Genesta Park | `#cvs` |
+| FedEx | Former Magnolia Prints parcel, beside CVS | `#fedex` |
+| Marshalls | Enlarged former Ramona Tailors parcel near Ventura | `#marshalls` |
+
+The regional map and location labels include the new stores. Their six exterior discoveries bring the catalog to **48 areas**, with the existing **31 Easter eggs and 48 vehicles** retained. Direct bookmarks preserve the selected era. The public Directory remains ten starting destinations and the Viewpoint selector remains three choices.
+
+The **Ninja Turtle Party Wagon** now parks in the Sepulveda recreation area, beside the Lake Balboa picnic access road. Its parking pad meets the road, and its door, departure path and nearby lawn stay clear. The van retains its existing model, driving behavior and discovery identity.
+
+The signs preserve vector curves: Target's bullseye and lowercase lettering, Wendy's portrait and script, Costco's red/blue Wholesale mark, the CVS heart and lettering, FedEx's arrow and purple/orange lettering, and Marshalls' distinctive blue wordmark. Source SVGs live in `dist/retail-branding/`; `retail-branding.mjs` records each artwork source and reference. Target and CVS paths come directly from their official assets. The other four retained vector marks were compared with their brands' public artwork. Reference pages: [Target](https://corporate.target.com/media/collection/b-roll-and-press-materials/target-logos), [Wendy's](https://www.wendys.com/logos), [Costco](https://www.costco.com/), [CVS artwork](https://www.cvs.com/content/dam/enterprise/headless/retail/nav/en/assets/logos/cvs-logo.svg), [FedEx](https://www.fedex.com/en-us/home.html) and [Marshalls](https://www.marshalls.com/us/store/index.jsp).
+
+The vector painter runs once when the scenery is built and needs no downloaded fonts, remote images or animation loop. The three converted shops reuse the existing neighborhood sign atlas. The three northern sites share each brand texture between facade and roadside signs. All brand signs are opaque and unlit so scene lighting does not wash out their colors.
+
 ## Relocated recreation area, airport and east dam jump
 
 The existing **Sepulveda Dam recreation area now sits south of the 101**, north of the Hayvenhurst and Gelson's neighborhood. **Lake Balboa is west of Hayvenhurst; the dam and Wildlife Lake are east of it.** The compressed park reuses its lakes, island, picnic areas, baseball field, native trees, trails, boardwalk, concrete dam outlets and control house. The dam has a western ascent and open launch ramps to both the **north and east**. The east ramp bridges over the 405 before its jump edge, so even slower vehicles land in the open corridor north of the mall.
@@ -28,7 +51,7 @@ The **green strip behind the Jackson family's Hayvenhurst estate is open from bo
 | Castle Park west bridge | `#castle-river-bridge` |
 | East Valley bridge | `#east-valley-river-bridge` |
 
-The regional map shows the park and new roads. These shared places preserve the selected 1980s, 1990s or 2000s era and have current day fallback views. Entering Genesta Park brings the discovery catalog to **42 areas**. Christmas covers the park grounds with snow, and Retrowave changes the paving while retaining the basketball court stripes. The undeveloped landscape keeps its own scenery. There are now **416 district palms**, with trunks cleared from the new roads, park and rear-estate route.
+The regional map shows the park and new roads. These shared places preserve the selected 1980s, 1990s or 2000s era and have current day fallback views. Genesta Park is one of the **48 discoverable areas**, including the six new retail exteriors. Christmas covers the park grounds with snow, and Retrowave changes the paving while retaining the basketball court stripes. The undeveloped landscape keeps its own scenery. There are now **401 district palms**, with trunks cleared from the new roads, park and rear-estate route.
 
 ## Galleria identity, fuller palms and clearer landmarks
 
@@ -52,7 +75,7 @@ Basin paths and roads reconnect the compact park to Hayvenhurst. The North neigh
 | Lake Balboa promenade | `#lake-balboa` |
 | Wildlife Lake birdwatching boardwalk | `#wildlife-lake` |
 
-The regional map includes all three destinations. These three discoveries and Genesta Park bring the area total to 42. The three-choice Viewpoint selector, ten-entry curated Directory, 48 vehicles and 31 Easter eggs remain intact. Day, Cloudy, Sunset, Night, Christmas and Retrowave use the new scenery; the northern ramp faces the giant Retrowave sun. The new basin has native oak/willow woodland while the commercial district retains its palms.
+The regional map includes all three destinations. These three discoveries, Genesta Park and the six new retail exteriors bring the area total to 48. The three-choice Viewpoint selector, ten-entry curated Directory, 48 vehicles and 31 Easter eggs remain intact. Day, Cloudy, Sunset, Night, Christmas and Retrowave use the new scenery; the northern ramp faces the giant Retrowave sun. The new basin has native oak/willow woodland while the commercial district retains its palms.
 
 The design uses the supplied map and the [US Army Corps of Engineers recreation overview](https://www.spl.usace.army.mil/Media/Fact-Sheets/Article/842461/sepulveda-dam-recreational-opportunities/), [dam overview](https://www.spl.usace.army.mil/Missions/Asset-Management/Sepulveda-Dam/), and [Sepulveda Basin Wildlife Reserve layout/history](https://www.sepulvedabasinwildlife.org/sbwr.html). Wildlife Lake is the separate bird lake east of the larger recreation lake. Geography is compressed for the game, and the launch spur is a playable adaptation. Park scenery is shared across the three developed eras rather than reconstructing every park opening date; the 1880s scene remains undeveloped.
 
@@ -74,7 +97,7 @@ The requested landmarks now occupy these locations:
 
 The storefronts, forecourts, signs, walkways, map footprints, collision and visits move together. Mobil turns 180 degrees to face its new road approach, with a northbound pump loop. Blockbuster’s ticket uses solid royal blue and yellow with an unlit, opaque material, retaining its colors under the scene lighting. Its VHS interior remains open. Existing vehicle homes and saved discovery IDs remain stable.
 
-**416 district palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Fuller fan palms fill safe spaces in the established neighborhoods and expanded north. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs, the new crossings and park, and the airport. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
+**401 district palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Fuller fan palms fill safe spaces in the established neighborhoods and expanded north. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs, the new crossings and park, and the airport. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
 
 The driving chase camera now passes thin streetlight poles and overhead signal arms smoothly. It no longer mistakes those fixtures for solid walls rising from the ground. A separate camera clearance query retains building, roof, terrain and furniture protection. Aircraft continue to use physical flight collision, including palm trunks. The narrow new trunks likewise do not force a sudden driving-camera retraction.
 
@@ -357,7 +380,7 @@ The **Ghostbusters Ecto-1** waits in a small parking apron immediately west of t
 
 Both vehicles are nostalgic crossovers shared across the three mall eras. Their larger bodies have matching collision bounds, exit offsets and steering wheelbases. Ecto-1’s roof equipment exceeds the existing north garage and underground parking entrance clearances, so it stops before those overhead structures. The A-Team van fits the main vehicle lanes; low pedestrian headers and ramp undersides remain solid. The Ecto-1 has white bodywork, red fins and trim, blue rooftop beacons, static equipment and drawn no-ghost badges. The van has black and charcoal bodywork, a rising red stripe, red wheels and a roof spoiler. Silhouette references include the [Hollywood Star Cars Museum’s Ecto-1](https://www.starcarstn.com/cars/ghostbusters-ecto-1/) and an [A-Team van replica owner’s photographs](https://ateamvan.com/). Each vehicle uses one merged mesh and the existing shared material, with no new textures or animated lighting. Combined geometry buffers are 545,778 bytes, about 0.52 MiB. The 1880s hides these vehicles while keeping the DeLorean available beside the trail.
 
-Five additional drivable crossovers are hidden around the neighborhood in all three mall eras: the **Teenage Mutant Ninja Turtles Party Wagon**, **Ferris Bueller’s Ferrari**, **Knight Rider’s KITT**, the **1989 Batmobile**, and a **cartoon Optimus Prime truck**. Their locations have no directory destinations. Each uses one merged mesh and the shared fleet material, without downloaded textures, animated lights or extra simulation. The Ferrari is red with a tan interior; its front and rear **NRVOUS** plates use blue lettering, a white Illinois background, and December 1986 registration details, based on the [production prop documented by Propstore](https://propstoreauction.com/lot-details/index/catalog/397/lot/138079/113-Morris-Frye-s-Ferrari-License-Plate-FERRIS-BUELLER-S-DAY-OFF-1986) and the [Hagerty Drivers Foundation’s film-car register](https://www.driversfoundation.org/registry/1985-modena-spyder-california). Hiding locations are intentionally omitted from this visitor overview.
+Five additional drivable crossovers are hidden around the neighborhood in all three mall eras: the **Teenage Mutant Ninja Turtles Party Wagon**, **Ferris Bueller’s Ferrari**, **Knight Rider’s KITT**, the **1989 Batmobile**, and a **cartoon Optimus Prime truck**. Their locations have no directory destinations. Each uses one merged mesh and the shared fleet material, without downloaded textures, animated lights or extra simulation. The Ferrari is red with a tan interior; its front and rear **NRVOUS** plates use blue lettering, a white Illinois background, and December 1986 registration details, based on the [production prop documented by Propstore](https://propstoreauction.com/lot-details/index/catalog/397/lot/138079/113-Morris-Frye-s-Ferrari-License-Plate-FERRIS-BUELLER-S-DAY-OFF-1986) and the [Hagerty Drivers Foundation’s film-car register](https://www.driversfoundation.org/registry/1985-modena-spyder-california). Other hiding locations are intentionally omitted from this visitor overview.
 
 Damage is saved separately for each era in this browser. When the current era has damage, **Repair scenery** appears beside **Reset view**. It restores the scenery and keeps your discoveries. You can also open **?**, expand **Atmosphere and helpful options**, and select **Restore damaged scenery**.
 

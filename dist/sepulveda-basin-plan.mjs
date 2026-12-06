@@ -91,6 +91,7 @@ export const basinRecreation=freeze({
  ballfield:freeze({center:point([-1455,-445]),radius:64}),picnicArea:rect([-1445,-578,-1185,-536]),
  picnicTables:freeze([-1340,-1300,-1260,-1220,-1180,-1135].map(x=>bal([x,-2094]))),
  shelter:rect([-1423,-598,-1351,-572]),
+ picnicParking:rect([-1235,-507,-1185,-473]),
  boatDock:freeze({bounds:rect([-1248,-644,-1232,-580]),height:.16}),
  birdLookout:freeze({bounds:rect([-944,-736.8,-913,-715.2]),height:.12}),
  meadow:rect([-1550,-1040,-1495,-880])
@@ -186,7 +187,7 @@ const throughRoad=[[-1060,-300],[-1060,-390],[-350,-390],[-285,-300],[501,-300]]
 const trees=[];
 for(let row=0,z=-1020;z< -40;row++,z+=76)for(let col=0,x=-1540;x< -250;col++,x+=78){
  const px=x+Math.sin(row*3.7+col*2.4)*17,pz=z+Math.cos(row*4.1-col*1.8)*16;
- if((row+col)%4===0||!basinLawnPlots.some(p=>basinInsidePolygon(px,pz,p))||basinLandingClearances.some(b=>basinInsideRect(px,pz,b,20))||basinInsideRect(px,pz,basinDam.bounds,18)||basinRoadAt(px,pz,15)||basinWaterAt(px,pz)||basinPathDistance(px,pz,throughRoad)<37||basinInsideRect(px,pz,[-441,-458,-399,-432],15))continue;
+ if((row+col)%4===0||!basinLawnPlots.some(p=>basinInsidePolygon(px,pz,p))||basinLandingClearances.some(b=>basinInsideRect(px,pz,b,20))||basinInsideRect(px,pz,basinDam.bounds,18)||basinRoadAt(px,pz,15)||basinWaterAt(px,pz)||basinPathDistance(px,pz,throughRoad)<37||basinInsideRect(px,pz,basinRecreation.picnicParking,20))continue;
  if(Math.abs(px+1060)<45||basinLakes.some(l=>basinPathDistance(px,pz,[...l.outline,l.outline[0]])<22)||basinTrails.some(p=>basinPathDistance(px,pz,p.points)<p.width/2+12))continue;
  if(Math.hypot(px-basinRecreation.ballfield.center[0],pz-basinRecreation.ballfield.center[1])<80||basinInsideRect(px,pz,basinRecreation.picnicArea,22))continue;
  trees.push(freeze({p:point([px,pz]),height:5.5+((row*13+col*7)%7)*.7,radius:.21,style:(row+col)%3===0?'willow':'oak'}));

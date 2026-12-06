@@ -32,6 +32,7 @@ import {montanaVanSpec,montanaBankVehicleBlocked} from './montana-bank-plan.mjs'
 import {executiveParkingHeight,executiveParkingCeiling,executiveParkedCars} from './executive-parking-plan.mjs';
 import {neighborhoodGroundBlocked} from './neighborhood-infill-plan.mjs';
 import {genestaParkVehicleBlocked} from './genesta-park-plan.mjs';
+import {northRetailHeight,northRetailCeiling} from './north-retail-plan.mjs';
 import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
 import {station76VehicleBlocked} from './ventura-76-plan.mjs';
 import {churchVehicleBlocked} from './st-cyril-plan.mjs';
@@ -142,6 +143,8 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  // support can mistake an obstacle's top for an adjacent drivable surface.
  const imperialRoof=imperialRooftopHeight(x,z,previous,{bodyHeight,margin:.16});
  if(imperialRoof!==undefined)return existingSurface(imperialRoof,false);
+ const retail=northRetailHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
+ if(retail!==undefined)return existingSurface(retail,false);
  // The east dam ramp crosses above the 405. Only a car already at the ramp's
  // real elevation selects it; the freeway and clear ground keep their levels.
  const damDeck=basinDamRaisedHeight(x,z,previous,{vehicle:true,bodyHeight,ignoreLaunch:ignoreDamLaunch});
@@ -206,7 +209,7 @@ function launchHeight(x){
 // Match the existing rendered parking slabs, ramp undersides and low headers.
 // Only taller custom bodies use this extra gate; ordinary cars keep their routes.
 function parkingCeiling(x,z,floor){
- let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor));
+ let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor),northRetailCeiling(x,z,floor));
  const damCeiling=basinDamCeiling(x,z);
  if(damCeiling>floor+.05)ceiling=Math.min(ceiling,damCeiling);
  const overhead=(bottom,top=bottom)=>{if(top>floor+.05)ceiling=Math.min(ceiling,bottom)};

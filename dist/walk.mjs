@@ -27,7 +27,8 @@ import {encinoIhop} from './encino-ihop-plan.mjs';
 import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
 import {montanaBank,montanaBankInside} from './montana-bank-plan.mjs';
 import {executiveParking,executiveParkingStops} from './executive-parking-plan.mjs';
-import {neighborhoodBuildings,neighborhoodStop} from './neighborhood-infill-plan.mjs';
+import {neighborhoodBuildings,neighborhoodStop,neighborhoodRetailStores,neighborhoodRetailStops} from './neighborhood-infill-plan.mjs';
+import {northRetailSites,northRetailStops,northRetailCeiling} from './north-retail-plan.mjs';
 import {vanNuysAirport,airportStops} from './van-nuys-airport-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
@@ -451,9 +452,10 @@ const pinball=createFelixPinball($,()=>{
 function closeArcadeGames(){canyon.close();pinball.close()}
 const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,film);dirty=true});
 const boulevardParcels=[encinoIhop,encinoMcdonalds,montanaBank,stCyril,ventura76,mcgeesStorage,blockbusterVideo,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
+const retailLandmarks=[...northRetailSites,...neighborhoodRetailStores];
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
- modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...airportStops,...basinStops,...regionalAccessStops,genestaPark.visitorStop,airwolfStop];
+ modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...northRetailStops,...neighborhoodRetailStops,...airportStops,...basinStops,...regionalAccessStops,genestaPark.visitorStop,airwolfStop];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -840,6 +842,7 @@ function isOutside(gx,gz){
 }
 const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,genestaPark,...boulevardParcels];
 function streetLocation(gx,gz){
+ for(const site of retailLandmarks)if(inside(gx,gz,site.lotOutline))return site.name;
  if(Math.abs(y)<.46){
   if(genestaParkContains(gx,gz))return genestaPark.name;
   const access=regionalAccessRoadAt(gx,gz);if(access)return access.name;
@@ -1109,6 +1112,7 @@ function drawLowerMap(g,draw,frame){
 }
 function drawPropertyMap(draw){
  for(const b of vanNuysAirport.buildings)draw(b.outline,'#c4cccf','#667e86');
+ for(const b of northRetailSites)draw(b.buildingOutline,b.id==='wendys'?'#c59680':'#c9c2b2','#8e7f75');
  for(const b of neighborhoodBuildings)draw(b.outline,b.floors===2?'#bcb6a5':'#cec9b4','#8d9786');
  for(const site of boulevardParcels)draw(site.buildingOutline,'#c3c7b3','#83917a');
  for(const building of hayvenhurstCorners.buildings)draw(building.outline,'#c3c7b3','#83917a');
@@ -1176,6 +1180,7 @@ function drawRegionalMap(g,draw,frame){
  line([[basinDam.eastLaunch.startX,basinDam.eastLaunch.centerZ],[basinDam.eastLaunch.lipX,basinDam.eastLaunch.centerZ]],basinDam.eastLaunch.halfWidth*2,'#d0b254');
  draw(castlePark.grounds,'#a0b583');draw(castlePark.lotOutline,'#bfc5b9');
  draw(fireStationPlan.outline,'#a0b583');draw(fireStationPlan.apronOutline,'#bfc5b9');
+ for(const site of northRetailSites)draw(site.lotOutline,'#c1c4b8','#8c9585');
  draw(vanNuysAirport.outline,'#cbd3be');draw(vanNuysAirport.accessOutline,'#adb7b2');draw(vanNuysAirport.apronOutline,'#bac3bf');
  draw(vanNuysAirport.runwayOutline,'#6d7c7b','#eff3e9');
  line([[vanNuysAirport.runway.center,vanNuysAirport.runway.north+15],[vanNuysAirport.runway.center,vanNuysAirport.runway.south-15]],k,'#e5e9dd');
@@ -1216,7 +1221,10 @@ function drawRegionalMap(g,draw,frame){
  const [parkX,parkZ]=genestaPark.anchor;
  line([[parkX,parkZ],[parkX-200,parkZ-145]],k,'#64775c');label('GENESTA PARK',parkX-280,parkZ-175);
  line([[340,-718],[740,-718]],1*k,'#64775c');label(finishChoice.value==='brick'?'MALIBU CASTLE':'CASTLE PARK',1000,-718);
- line([[300,-1114],[300,-1215]],1*k,'#64775c');label('LAFD STATION 88',300,-1270);
+ line([[354,-1070],[770,-1100]],1*k,'#64775c');label('LAFD STATION 88',1040,-1100);
+ label('TARGET',180,-1280);
+ line([[340,-1660],[105,-1730]],k,'#64775c');label('WENDY’S',-95,-1785);
+ label('COSTCO',1020,-1820);
  label('VAN NUYS AIRPORT',(vanNuysAirport.bounds[0]+vanNuysAirport.bounds[2])/2,vanNuysAirport.bounds[1]-55);
  label('LAKE BALBOA',basinLakes[0].center[0],basinLakes[0].bounds[1]-55);
  label('WILDLIFE LAKE',basinLakes[1].center[0]+65,basinLakes[1].center[1]);
@@ -1233,7 +1241,7 @@ function drawRegionalMap(g,draw,frame){
 function renderMap(){
  root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===mapLevel)));
  const c=$('map'),g=c.getContext('2d'),f=mapLevel;
- c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, Genesta Park, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve south of the 101, Van Nuys Airport to the north, Castle Park, 101 and 405 freeways, and Los Angeles River bridges and 405 passages with viewpoint markers':'Floor plan with viewpoint markers');
+ c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, Target, Wendy’s, Costco, CVS, FedEx, Marshalls, Genesta Park, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve south of the 101, Van Nuys Airport to the north, Castle Park, 101 and 405 freeways, and Los Angeles River bridges and 405 passages with viewpoint markers':'Floor plan with viewpoint markers');
  g.clearRect(0,0,c.width,c.height);g.save();const frame=mapFrame(f);g.translate(frame.x,frame.y);g.scale(frame.s,frame.s);
  const draw=(points,fill,stroke)=>{g.beginPath();points.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.stroke()}};
  if(in2000s()&&f>=0){
@@ -1610,7 +1618,7 @@ function positionCarCamera(car){
  }
  // Use a driver's-eye view under low ceilings. A tail camera would pass through the deck above.
  const underground=car.y<-.22&&(onParkingDrive(car.x,car.z)||inRect(car.x,car.z,lowerParking));
- const passageCeiling=Math.min(freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z));
+ const passageCeiling=Math.min(freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y));
  const underpass=Number.isFinite(passageCeiling)&&car.y+body.height<passageCeiling;
  const covered=!inWilderness()&&((garage&&car.y<northRoofLaunch.roof-.18)||underground||underpass);
  if(covered){

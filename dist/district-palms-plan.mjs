@@ -3,6 +3,7 @@ import {regionalRoads,pointNearRiver} from './regional-roads-plan.mjs';
 import {freewayDeck,freewayRamps,rampSection,westShift,camarillo,serviceStreet} from './freeway-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
 import {neighborhoodBuildings} from './neighborhood-infill-plan.mjs';
+import {northRetailSites} from './north-retail-plan.mjs';
 import {movieVehicleAprons} from './movie-vehicles-plan.mjs';
 import {hiddenVehicleAprons} from './hidden-vehicles-plan.mjs';
 import {executiveTower} from './executive-tower-plan.mjs';
@@ -58,6 +59,7 @@ const protectedParcels=[
  rect([125,640,284,726]),rect([1320,644,1435,775]),
  rect([540,-382,575,-354]), // Shaq's new quiet roadside court.
  ...sceneryBuildingBounds.map(rect),...neighborhoodBuildings.map(b=>b.lotOutline),
+ ...northRetailSites.map(site=>site.lotOutline),
  ...movieVehicleAprons.map(rect),...hiddenVehicleAprons.map(rect),
  executiveTower.outline,executiveTower.garage,rect(unionBounds),valleyOutline,valleyGarageOutline,
  ...hayvenhurstCorners.buildings.map(b=>b.outline||rect(b.bounds)),
