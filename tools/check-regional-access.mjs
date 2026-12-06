@@ -1,11 +1,12 @@
 // Exercise complete new ground routes through the actual controller and scene.
 import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
-import {SCALE,world,heightAt} from '../dist/plan.mjs';
+import {SCALE,world,grid,heightAt} from '../dist/plan.mjs';
 import {regionalAccessRoads,regionalRiverBridges,regionalAccessHeight,regionalAccessSolids,regionalAccessReservedAt} from '../dist/regional-access-plan.mjs';
 import {freewayVehiclePassages,freewayDeck,freewayDeckHeight,freewayVehicleHeight,freewayPassageCeiling,westPoint} from '../dist/freeway-plan.mjs';
 import {pointNearRiver} from '../dist/regional-roads-plan.mjs';
-import {futureAirportParcel,basinLakes,basinLandingClearance} from '../dist/sepulveda-basin-plan.mjs';
+import {basinLakes,basinLandingClearances,basinInsideRect} from '../dist/sepulveda-basin-plan.mjs';
+import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
 import {createDriveState,fleetHomes,advanceCar} from '../dist/driving.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 
@@ -56,10 +57,16 @@ for(const era of ['brick','photo','modern']){
   near(regionalAccessHeight(...p,0),0,'Bridge deck supports the river crossing');
  }
 }
-// These roads never enter the two lakes, the launch corridor or future airport.
-for(const [label,bounds] of [['future airport',futureAirportParcel],['dam landing',basinLandingClearance],...basinLakes.map(l=>[l.name,l.bounds])]){
+// The northern approach reaches the airport's west entrance without crossing
+// its buildings or runway. The lake water remains clear of new roads.
+for(const [label,bounds] of [['airport runway',vanNuysAirport.runway.bounds],...vanNuysAirport.buildings.map(b=>[b.id,b.bounds]),...basinLakes.map(l=>[l.name,l.bounds])]){
  for(let z=bounds[1];z<=bounds[3];z+=12)for(let x=bounds[0];x<=bounds[2];x+=12)
   assert(!regionalAccessReservedAt(x,z,2),'New roads avoid '+label);
+}
+// A flat connector can cross a jump's landing lawn, but its guardrails cannot.
+for(const solid of regionalAccessSolids)for(const bounds of basinLandingClearances){
+ const [w,n,e,s]=solid.bounds;
+ assert(![[w,n],[e,n],[w,s],[e,s]].some(p=>basinInsideRect(...p,bounds,2)),'Bridge rail blocks a dam landing');
 }
 // Every physical railing remains a real obstacle beside the open lane.
 for(const solid of regionalAccessSolids){
@@ -93,7 +100,7 @@ for(const era of ['brick','photo','modern']){
    const from=v(pa,height),to=v(pb,height),direction=to.sub(from),distance=direction.length();
    ray.set(from,direction.normalize());ray.near=.04;ray.far=distance-.04;
    const hit=ray.intersectObjects(meshes,false)[0];
-   assert(!hit,`${era} ${road.id} visible obstruction ${hit?.object.material?.name} at ${hit?.distance?.toFixed(2)}m, side${side},height${height}`);clearanceRays++;
+   assert(!hit,`${era} ${road.id} visible obstruction ${hit?.object.material?.name} at grid${hit&&grid([hit.point.x,hit.point.z])}, ${hit?.distance?.toFixed(2)}m along ${a} to ${b}, side${side},height${height}`);clearanceRays++;
   }
   const samples=Math.ceil(length/28);
   for(let j=1;j<samples;j++){
@@ -103,4 +110,4 @@ for(const era of ['brick','photo','modern']){
  }
 }
 console.log(JSON.stringify({drives,frames,walking,clearanceRays,floorRays}));
-console.log('Regional access passed: three usable river bridges and three clear vehicle tunnels, complete roads in both directions with coupe and tall truck, actual rendered floor and body clearance, bridge rails, retained freeway decks, and protected park/future airport.');
+console.log('Regional access passed: three usable river bridges and three clear vehicle tunnels, complete roads and relocated airport approach in both directions with coupe and tall truck, actual rendered floor and body clearance, bridge rails, retained freeway decks, and protected lakes and airport.');

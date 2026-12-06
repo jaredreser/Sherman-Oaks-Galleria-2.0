@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {advanceCar,createDriveState,canEnterCar,carContains,carExitPoint,fleetHomes,
  nearestParkedCar,toggleVehicleFlight,toggleDeLoreanFlight,carBody} from '../dist/driving.mjs';
 import {airwolfHome,airwolfDimensions} from '../dist/airwolf-plan.mjs';
-import {vanNuysAirport,airportFlightHeight,airportGroundBlocked} from '../dist/van-nuys-airport-plan.mjs';
+import {vanNuysAirport,airportPoint,airportFlightHeight,airportGroundBlocked} from '../dist/van-nuys-airport-plan.mjs';
 import {executiveParking,executiveParkingPoint} from '../dist/executive-parking-plan.mjs';
 import {flightSolidHeight,flightCeiling} from '../dist/delorean-flight.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
@@ -19,7 +19,7 @@ function run(car,seconds,controls={},modern=false,blocked=clear,dt=tick){
  for(let i=0;i<Math.ceil(seconds/dt);i++)advanceCar(car,controls,dt,false,blocked,false,modern);
  return car;
 }
-function airborne(p=[1100,-1060],y=20,yaw=0){
+function airborne(p=airportPoint(1100,-1060),y=20,yaw=0){
  return Object.assign(createDriveState({...airwolfHome,p,y,yaw}),
   {flightMode:'hover',flightBlend:1,hoverTarget:y,flightTakeoff:false});
 }
@@ -89,7 +89,7 @@ for(const era of ['brick','white','2000s']){
  const exit=carExitPoint(car,false,peers,false,modern);
  assert(exit&&canEnterCar(car,...exit.p,exit.height),'Landing restores exit and reentry');
 
- const runway=airborne([1100,-1250],9);land(runway,modern);near(runway.y,0,'The runway is landable');
+ const runway=airborne(airportPoint(1100,-1250),9);land(runway,modern);near(runway.y,0,'The runway is landable');
  const roof=airborne(executiveParkingPoint(63,102),executiveParking.roof+6);
  land(roof,modern);near(roof.y,executiveParking.roof,'The existing safe garage roof is landable');
  assert(carExitPoint(roof,false,clear,false,modern),'A roof landing restores a safe pedestrian exit');
@@ -98,7 +98,7 @@ for(const era of ['brick','white','2000s']){
 // The fuselage clears this hangar's east wall, but the left rotor arc does
 // not. This diagonal corner approach therefore isolates rotor protection.
 worldDamage.setEra('2000s');
-const wall=vanNuysAirport.hangars[1],rotorOnly=airborne([806,-1170],2);
+const wall=vanNuysAirport.hangars[1],rotorOnly=airborne(airportPoint(806,-1170),2);
 assert(rotorOnly.x-airwolfDimensions.body.halfWidth/SCALE>wall.bounds[2]);
 run(rotorOnly,5,{forward:true},true);
 assert.equal(rotorOnly.speed,0);assert.equal(rotorOnly.flightStatus,'Rise to clear the obstacle');
@@ -110,7 +110,7 @@ assertRotorClear(rotorOnly);
 run(rotorOnly,3,{rise:true},true);run(rotorOnly,2,{forward:true},true);
 assert(rotorOnly.z<wall.bounds[3]-15&&rotorOnly.speed>0,'R clears the actual hangar roof and allows onward flight');
 
-const taxi=createDriveState({...airwolfHome,p:[806,-1170],yaw:0});
+const taxi=createDriveState({...airwolfHome,p:airportPoint(806,-1170),yaw:0});
 run(taxi,6,{forward:true},true);
 assert.equal(taxi.speed,0);assert(taxi.z>wall.bounds[3],'The main rotor is protected during taxi as well');
 assert(airportFlightHeight((w+e)/2,(n+s)/2)>7);
@@ -118,23 +118,24 @@ near(flightSolidHeight((w+e)/2,(n+s)/2,true),airportFlightHeight((w+e)/2,(n+s)/2
 
 // Reverse at triple-tap speed with deliberately long frames. The tail, not
 // the smaller rotor arc or car-sized hull, must stop before the thin barrier.
-const tail=airborne([1100,-1100],10),barrier=(x,z,h)=>x>1094&&x<1106&&z>-1075&&z<-1073&&h>=9&&h<14;
+const tail=airborne(airportPoint(1100,-1100),10),barrierNW=airportPoint(1094,-1075),barrierSE=airportPoint(1106,-1073);
+const barrier=(x,z,h)=>x>barrierNW[0]&&x<barrierSE[0]&&z>barrierNW[1]&&z<barrierSE[1]&&h>=9&&h<14;
 run(tail,4,{reverse:true,reverseSpeedScale:3},true,barrier,.25);
-assert.equal(tail.speed,0);assert(tail.z<-1095,'The full tail length stops behind the barrier');
-assert(tail.z>-1099.8,'Reverse flight approached the barrier');
+assert.equal(tail.speed,0);assert(tail.z<airportPoint(1100,-1095)[1],'The full tail length stops behind the barrier');
+assert(tail.z>airportPoint(1100,-1099.8)[1],'Reverse flight approached the barrier');
 
 const normal=airborne(),fast=airborne();
 run(normal,1,{forward:true});run(fast,1,{forward:true,forwardSpeedScale:3});
 assert(fast.speed>normal.speed*2.8,'Repeated taps retain their existing forward-speed tiers');
-const high=airborne([1100,-1100],flightCeiling-1);run(high,2.5,{rise:true,riseSpeedScale:3});
+const high=airborne(airportPoint(1100,-1100),flightCeiling-1);run(high,2.5,{rise:true,riseSpeedScale:3});
 near(high.y,flightCeiling,'Airwolf obeys the shared altitude ceiling',.001);
 
 // A focused legacy regression exercises the same production entry point.
-const delorean=createDriveState({...fleetHomes.find(h=>h.profile==='DeLorean'),p:[1100,-1120],y:0,yaw:0});
+const delorean=createDriveState({...fleetHomes.find(h=>h.profile==='DeLorean'),p:airportPoint(1100,-1120),y:0,yaw:0});
 assert.equal(delorean.profile,'DeLorean');assert.equal(delorean.canFly,true);
 assert(toggleDeLoreanFlight(delorean).ok);run(delorean,2);near(delorean.y,1.2,'DeLorean hover is preserved');
 run(delorean,1,{rise:true});run(delorean,1,{forward:true});
-assert(delorean.z<-1128&&delorean.y>5,'DeLorean flight still moves and rises');
+assert(delorean.z<airportPoint(1100,-1128)[1]&&delorean.y>5,'DeLorean flight still moves and rises');
 run(delorean,.6,{brake:true});land(delorean,false);assert(carExitPoint(delorean,false));
 
 // New river crossings supply real deck landings, rather than the old blanket

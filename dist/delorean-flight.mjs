@@ -120,7 +120,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  lift(genestaParkFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
  for(const h of roadHeights(x,z,true))lift(h);
  lift(airportFlightHeight(x,z));
- // This reserved northeast parcel is clear of the older city landmarks.
+ // This northern airport parcel is clear of the older city landmarks.
  // Keep dense rotor probes inexpensive without dropping any airport solid.
  if(inRect(x,z,vanNuysAirport.bounds))return top;
  lift(garageTop(x,z,true));

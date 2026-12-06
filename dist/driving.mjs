@@ -12,7 +12,7 @@ import {freewayVehicleHeight,westPoint,westHeading} from './freeway-plan.mjs';
 import {onBoulevard,onSepulveda,hayvenhurstPostBlocks} from './road-grid.mjs';
 import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
 import {regionalAccessHeight} from './regional-access-plan.mjs';
-import {basinDam,basinHeightAt,basinDamSurfaceAt,basinDamFootprintHeight,basinDamTransition} from './sepulveda-basin-plan.mjs';
+import {basinHeightAt,basinDamSurfaceAt,basinDamFootprintHeight,basinDamTransition,basinDamLaunchAt,basinDamRaisedHeight,basinDamCeiling} from './sepulveda-basin-plan.mjs';
 import {lowerParking,lowerPlazaHeight,onParkingDrive,lowerCars,parkingDrive,lowerCeilingBeams} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,coveredSepulvedaParking} from './sepulveda-parking-plan.mjs';
 import {northGarageBounds,northGarageHeight,northRoofLaunch} from './north-parking.mjs';
@@ -142,6 +142,10 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  // support can mistake an obstacle's top for an adjacent drivable surface.
  const imperialRoof=imperialRooftopHeight(x,z,previous,{bodyHeight,margin:.16});
  if(imperialRoof!==undefined)return existingSurface(imperialRoof,false);
+ // The east dam ramp crosses above the 405. Only a car already at the ramp's
+ // real elevation selects it; the freeway and clear ground keep their levels.
+ const damDeck=basinDamRaisedHeight(x,z,previous,{vehicle:true,bodyHeight,ignoreLaunch:ignoreDamLaunch});
+ if(damDeck!==undefined)return existingSurface(damDeck);
  const regional=regionalRoadHeight(x,z,previous,true);
  if(regional!==undefined)return existingSurface(regional);
  const highway=freewayVehicleHeight(x,z,previous,bodyHeight);
@@ -203,6 +207,8 @@ function launchHeight(x){
 // Only taller custom bodies use this extra gate; ordinary cars keep their routes.
 function parkingCeiling(x,z,floor){
  let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor));
+ const damCeiling=basinDamCeiling(x,z);
+ if(damCeiling>floor+.05)ceiling=Math.min(ceiling,damCeiling);
  const overhead=(bottom,top=bottom)=>{if(top>floor+.05)ceiling=Math.min(ceiling,bottom)};
  if(inRect(x,z,northGarageBounds)){
   // buildNorthArrival leaves this rectangle open for four .19 m ramp flights.
@@ -337,7 +343,7 @@ function movePoweredAirborne(car,controls,dt,blocked,modern,wilderness){
   // A slow fall may leave the rear over the high spur. Its footprint follows
   // the real berm below until it clears, while the center always uses normal
   // support and cannot reverse into the elevated spur from ground level.
-  car.damDeparture=car.jumpKind==='dam'&&z<basinDam.launch.lipZ;
+  car.damDeparture=car.jumpKind==='dam'&&!basinDamLaunchAt(x,z);
   car.y=landingFloor;car.airborne=false;car.verticalSpeed=0;car.pitch=0;car.jumpKind=null;
   car.powerMessage=abilityFor(car)?.kind==='jump'?'Turbo Boost landed':'';
   car.landedOffroad=false;return;
@@ -361,10 +367,7 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
  const power=abilityFor(car)?.kind;
  if(car.rampDeparture&&(!vehicleRamp.current||vehicleRamp.current.id!==car.rampDeparture||
   footprintPoints(car.x,car.z,car.yaw,carBody(car)).every(([x,z])=>vehicleRamp.surfaceAt(x,z)===undefined)))car.rampDeparture=null;
- if(car.damDeparture){
-  const L=basinDam.launch;
-  if(footprintPoints(car.x,car.z,car.yaw,carBody(car)).every(([x,z])=>z<L.lipZ||z>L.startZ||Math.abs(x-L.centerX)>L.halfWidth))car.damDeparture=false;
- }
+ if(car.damDeparture&&footprintPoints(car.x,car.z,car.yaw,carBody(car)).every(([x,z])=>!basinDamLaunchAt(x,z)))car.damDeparture=false;
  if(power==='ghost'){
   car.y=0;car.pitch=0;car.roll=0;car.airborne=false;car.verticalSpeed=0;car.jumpKind=null;
  }

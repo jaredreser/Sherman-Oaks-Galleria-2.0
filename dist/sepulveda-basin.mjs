@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {SCALE} from './plan.mjs';
-import {basinBounds,basinLandingClearance,basinDam,basinDamSurfaceAt,basinStructures,
- basinRoads,basinBridges,basinLakes,basinCreek,basinTrails,basinTrees,basinRecreation,
+import {basinBounds,basinLawnPlots,basinLandingClearances,basinDam,basinDamSurfaceAt,basinStructures,
+ basinRoads,basinBridges,basinLakes,basinCreek,basinTrails,basinTrees,basinRecreation,basinBirds,basinSigns,
  basinInsideRect,basinInsidePolygon,basinPathDistance,basinRoadAt} from './sepulveda-basin-plan.mjs';
 
 // All scenery is static and shares the exterior's material batches. Horizontal
@@ -35,7 +35,7 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
  const grow=(outline,center,scale)=>outline.map(([x,z])=>[center[0]+(x-center[0])*scale,center[1]+(z-center[1])*scale]);
  const oval=(p,rx,rz,n=32)=>Array.from({length:n},(_,i)=>[p[0]+Math.cos(i/n*Math.PI*2)*rx,p[1]+Math.sin(i/n*Math.PI*2)*rz]);
  const hash=n=>{const a=Math.sin(n*91.731+13.71)*43758.5453;return a-Math.floor(a)};
- const clear=(x,z,margin=0)=>!basinInsideRect(x,z,basinLandingClearance,margin)&&!basinInsideRect(x,z,basinDam.bounds,margin);
+ const clear=(x,z,margin=0)=>!basinLandingClearances.some(b=>basinInsideRect(x,z,b,margin))&&!basinInsideRect(x,z,basinDam.bounds,margin);
  function stations(points,halfWidth){
   return points.map((p,i)=>{
    const a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz)||1;
@@ -56,16 +56,15 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
   }
  }
 
- // Broad low lawns distinguish the recreation grounds from the dry reserve.
- shape([[-1590,-2700],[-350,-2700],[-350,-1335],[-950,-1335],[-1040,-1390],[-1590,-1550]],[],-.17,lawn);
- shape([[-1520,-2670],[-1010,-2670],[-976,-2480],[-1055,-2150],[-1120,-2068],[-1440,-2072],[-1488,-2290]],[],-.15,meadow);
- shape([[-910,-2600],[-445,-2590],[-411,-2320],[-435,-2040],[-615,-1980],[-800,-2060]],[],-.14,habitat);
- shape([[-705,-1810],[-440,-1830],[-425,-1600],[-670,-1620]],[],-.14,habitat);
+ // Keep all recreation lawns south of the freeway, with Hayvenhurst open.
+ for(const plot of basinLawnPlots)shape(plot,[],-.17,lawn);
+ shape(rect(basinRecreation.meadow),[],-.15,meadow);
+ for(const lake of basinLakes.slice(1))shape(grow(lake.outline,lake.center,1.32),[],-.14,habitat);
  for(const lake of basinLakes){
   const outer=grow(lake.outline,lake.center,lake.id==='lake-balboa'?1.055:1.045);
   shape(outer,[],.004,lake.id==='lake-balboa'?bank:meadow);
   shape(lake.outline,lake.islands,lake.height,lake.id==='lake-balboa'?lakeWater:reserveWater);
-  for(const island of lake.islands){shape(island,[],.07,bank);shape(grow(island,[-635,-2214],.91),[],.085,habitat)}
+  for(const island of lake.islands){const center=[0,1].map(k=>island.reduce((sum,p)=>sum+p[k],0)/island.length);shape(island,[],.07,bank);shape(grow(island,center,.91),[],.085,habitat)}
   // A few fine arcs catch the light without adding animated water surfaces.
   for(let i=0;i<(lake.id==='lake-balboa'?17:9);i++){
    const x=lake.center[0]+(hash(i+17)-.5)*(lake.bounds[2]-lake.bounds[0])*.72,z=lake.center[1]+(hash(i+51)-.5)*(lake.bounds[3]-lake.bounds[1])*.68;
@@ -90,7 +89,7 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
   }
  }
  for(const bridge of basinBridges){
-  const b=bridge.bounds,foot=bridge.id==='wildlife-footbridge';slab(b,bridge.height+.035,foot?.16:.28,foot?wood:concrete);
+  const b=bridge.bounds,foot=bridge.id.endsWith('footbridge');slab(b,bridge.height+.035,foot?.16:.28,foot?wood:concrete);
   if(bridge.id==='river-access-bridge'){
    for(const x of [b[0]+.65,b[2]-.65]){
     panel([x,b[1]+2],[x,b[3]-2],.31,.62,.25,concrete);
@@ -124,44 +123,64 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
  deck(basinRecreation.boatDock.bounds,basinRecreation.boatDock.height);
  deck(basinRecreation.birdLookout.bounds,basinRecreation.birdLookout.height,true);
 
- // The dam is a broad berm, with a continuous graded western approach. The
- // underlying bilinear surface and the north launch lip match the pure plan.
- const d=basinDam,L=d.launch;
- const baseHeight=(x,z)=>d.height*(x<-970?Math.max(0,Math.min(1,(x+1260)/290)):x>-470?Math.max(0,Math.min(1,(-390-x)/80)):1)*Math.max(0,Math.min(1,1-Math.max(0,Math.abs(z+1500)-14)/136));
- // Short subdivisions bound the difference between triangular rendering and
- // the collision plan's bilinear embankment to less than five centimetres.
- const xs=[...Array.from({length:21},(_,i)=>-1260+i*14.5),-850,-700,-600,...Array.from({length:11},(_,i)=>-470+i*8)];
- const zs=[...Array.from({length:9},(_,i)=>-1650+i*17),-1500,...Array.from({length:9},(_,i)=>-1486+i*17)];
- for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++){
-  const a=[xs[i-1],zs[j-1]],b=[xs[i-1],zs[j]],c=[xs[i],zs[j]],e=[xs[i],zs[j-1]];
-  quad([a,b,c,e].map(p=>at(p,baseHeight(...p))),zs[j]<=-1500?earth:concrete);
+ // A graded western ascent reaches the shared crest. Both launch ramps
+ // use the same profile as movement; the eastern extension is a real open
+ // bridge above405, with no wedge of concrete closing the roadway below.
+ const d=basinDam,baseHeight=(x,z)=>basinDamSurfaceAt(x,z,{ignoreLaunch:true})??0;
+ const range=(a,b,step)=>Array.from({length:Math.ceil((b-a)/step)+1},(_,i)=>Math.min(b,a+i*step));
+ const unique=xs=>[...new Set(xs)].sort((a,b)=>a-b);
+ const [dw,dn,de,ds]=d.bounds,[cw,cn,ce,cs]=d.crest,centerZ=d.westCrest[1];
+ const xs=unique([...range(dw,cw,14.5),...range(cw,de,14),ce]);
+ const zs=unique([...range(dn,ds,12),cn,centerZ,cs,-260,-240,-184]);
+ // Subdivide only where the two clearance notches bend across a triangle.
+ // This keeps the rendered surface within4cm of the shared height field.
+ function patch(w,n,e,s,depth=0){
+  const points=[[w,n],[w,s],[e,s],[e,n]],h=points.map(p=>baseHeight(...p));
+  let error=0;
+  for(const u of [0,.25,.5,.75,1])for(const v of [0,.25,.5,.75,1]){
+   const linear=v>=u?h[0]+(h[2]-h[1])*u+(h[1]-h[0])*v:h[0]+(h[3]-h[0])*u+(h[2]-h[3])*v;
+   error=Math.max(error,Math.abs(baseHeight(w+(e-w)*u,n+(s-n)*v)-linear));
+  }
+  if(error>.04&&depth<6){const x=(w+e)/2,z=(n+s)/2;patch(w,n,x,z,depth+1);patch(x,n,e,z,depth+1);patch(w,z,x,s,depth+1);patch(x,z,e,s,depth+1);return}
+  quad(points.map((p,i)=>at(p,h[i])),s<=centerZ?earth:concrete);
  }
+ for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++)patch(xs[i-1],zs[j-1],xs[i],zs[j]);
  ribbon(d.crestPoints,14,.025,asphalt);
- for(const z of [-1511.5,-1488.5]){
-  const pts=d.crestPoints.map(p=>[p[0],z,p[2]]);ribbon(pts,.22,.045,paint);
+ for(const z of [centerZ-11.5,centerZ+11.5])ribbon(d.crestPoints.map(p=>[p[0],z,p[2]]),.22,.045,paint);
+ for(const L of d.launches){
+  const length=L.axis==='x'?L.lipX-L.startX:L.startZ-L.lipZ;
+  const p=(t,side)=>L.axis==='x'?[L.startX+(L.lipX-L.startX)*t,L.centerZ+side*L.halfWidth]:[L.centerX+side*L.halfWidth,L.startZ+(L.lipZ-L.startZ)*t];
+  const height=t=>L.startHeight+(L.height-L.startHeight)*t;
+  const corners=L.axis==='x'?[[0,-1],[0,1],[1,1],[1,-1]]:[[1,-1],[0,-1],[0,1],[1,1]];
+  quad(corners.map(([t,side])=>at(p(t,side),height(t)+.035)),asphalt);
+  const bottom=(t,side)=>L.openUnderside?height(t)-L.thickness:baseHeight(...p(t,side));
+  if(L.openUnderside)quad([...corners].reverse().map(([t,side])=>at(p(t,side),bottom(t,side))),concrete);
+  for(const side of [-1,1]){
+   const a=p(0,side),b=p(1,side),wall=[at(a,bottom(0,side)),at(b,bottom(1,side)),at(b,L.height),at(a,L.startHeight)];
+   quad(side<0?wall.reverse():wall,L.openUnderside?concrete:earth);
+   beam(a,L.startHeight+.055,b,L.height+.055,.055,paint);
+   for(let along=14;along<length-12;along+=18){const t=along/length;beam(p(t,side),height(t),p(t,side),height(t)+.82,.045,metal)}
+   const start=14/length,end=1-14/length;beam(p(start,side),height(start)+.82,p(end,side),height(end)+.82,.04,metal);
+  }
+  quad([at(p(1,-1),bottom(1,-1)),at(p(1,-1),L.height),at(p(1,1),L.height),at(p(1,1),bottom(1,1))],concrete);
  }
- const launchP=(x,z,extra=0)=>at([x,z],L.startHeight+(L.height-L.startHeight)*(L.startZ-z)/(L.startZ-L.lipZ)+extra);
- const lw=L.centerX-L.halfWidth,le=L.centerX+L.halfWidth;
- quad([launchP(lw,L.lipZ,.035),launchP(lw,L.startZ,.035),launchP(le,L.startZ,.035),launchP(le,L.lipZ,.035)],asphalt);
- for(const x of [lw,le]){
-  const a=[x,L.startZ],b=[x,L.lipZ];
-  const side=[at(a,baseHeight(...a)),at(b,baseHeight(...b)),launchP(x,L.lipZ),launchP(x,L.startZ)];
-  quad(x===lw?side.reverse():side,earth);
-  beam(a,L.startHeight+.055,b,L.height+.055,.055,paint);
-  // Side rails stop before the lip, leaving its whole width open for a jump.
-  for(let z=L.startZ-14;z>L.lipZ+12;z-=18){const h=basinDamSurfaceAt(x,z);beam([x,z],h,[x,z],h+.82,.045,metal)}
-  beam([x,L.startZ-14],basinDamSurfaceAt(x,L.startZ-14)+.82,[x,L.lipZ+14],basinDamSurfaceAt(x,L.lipZ+14)+.82,.04,metal);
+ // Shallow concrete seams reveal the dam's scale without changing support.
+ function seam(a,b,depth=0){
+  const ha=baseHeight(...a),hb=baseHeight(...b),mid=a.map((q,i)=>(q+b[i])/2);
+  const error=Math.max(...[.25,.5,.75].map(t=>Math.abs(baseHeight(...a.map((q,i)=>q+(b[i]-q)*t))-(ha+(hb-ha)*t))));
+  if(error>.008&&depth<6){seam(a,mid,depth+1);seam(mid,b,depth+1);return}
+  const dx=b[0]-a[0],dz=b[1]-a[1],half=.026/(2*SCALE*Math.hypot(dx,dz)),normal=[-dz*half,dx*half];
+  const points=[a.map((q,i)=>q+normal[i]),b.map((q,i)=>q+normal[i]),b.map((q,i)=>q-normal[i]),a.map((q,i)=>q-normal[i])];
+  quad(points.map(p=>at(p,baseHeight(...p)+.018)),darkConcrete);
  }
- quad([at([lw,L.lipZ],baseHeight(lw,L.lipZ)),launchP(lw,L.lipZ),launchP(le,L.lipZ),at([le,L.lipZ],baseHeight(le,L.lipZ))],concrete);
- // Repeated shallow seams on the concrete slope reveal the dam's scale.
- for(let x=-940;x<-475;x+=31){
-  const a=[x,-1485],b=[x,-1352];beam(a,baseHeight(...a)+.025,b,baseHeight(...b)+.025,.026,darkConcrete);
+ for(let x=cw+30;x<ce-5;x+=31){const points=range(cs+1,ds-2,12).map(z=>[x,z]);for(let i=1;i<points.length;i++)seam(points[i-1],points[i])}
+ for(const z of [cs+34,cs+68,cs+102]){
+  const points=range(cw+3,ce-3,12).map(x=>[x,z]);
+  for(let i=1;i<points.length;i++)seam(points[i-1],points[i]);
  }
- for(const z of [-1452,-1418,-1384])beam([-967,z],baseHeight(-967,z)+.028,[-473,z],baseHeight(-473,z)+.028,.026,darkConcrete);
- for(const sideZ of [-1514,-1486])for(const [a,b] of [[-968,lw-5],[le+5,-472]]){
-  if(sideZ===-1486){beam([a,sideZ],14.76,[b,sideZ],14.76,.045,metal)}
-  else beam([a,sideZ],14.76,[b,sideZ],14.76,.045,metal);
-  for(let x=a;x<=b;x+=22)beam([x,sideZ],14,[x,sideZ],14.78,.045,metal);
+ for(const z of [cn,cs]){
+  const L=d.launch,segments=z===cn?[[cw+2,L.centerX-L.halfWidth-5],[L.centerX+L.halfWidth+5,ce-2]]:[[cw+2,ce-2]];
+  for(const [a,b] of segments){beam([a,z],14.76,[b,z],14.76,.045,metal);for(let x=a;x<=b;x+=22)beam([x,z],14,[x,z],14.78,.045,metal)}
  }
  // Concrete outlet piers and a separate high control house create the dam's
  // characteristic central works without obstructing the drivable crest.
@@ -173,19 +192,19 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
    for(let x=w+7;x<e-3;x+=13)for(const z of [n-.12,south+.12])panel([x-4,z],[x+4,z],17.55,1.32,.07,dark);
    for(const x of [w+2,e-2])for(const z of [n+2,south-2])beam([x,z],baseHeight(x,z),[x,z],14,.22,darkConcrete);
    if(snowCaps)shape(rect(s.bounds),[],s.height+.012,snowCaps);
-  }else{
+  }else if(s.id.startsWith('outlet-pier')){
    slab([s.bounds[0]-.6,s.bounds[1]-.6,s.bounds[2]+.6,s.bounds[3]+.6],s.height,.18,darkConcrete);
   }
  }
- const piers=basinStructures.filter(s=>s.id.startsWith('outlet-pier'));
+ const piers=basinStructures.filter(s=>s.id.startsWith('outlet-pier')),out=d.outlet.center;
  for(let i=1;i<piers.length;i++){
   const a=piers[i-1].bounds[2],b=piers[i].bounds[0];
-  panel([a,-1340],[b,-1340],6.7,4.1,.25,concrete);
-  panel([a+.7,-1339.5],[b-.7,-1339.5],2.3,4.15,.11,dark);
-  for(let x=a+2;x<b-1;x+=3)beam([x,-1339.15],.32,[x,-1339.15],4.15,.055,metal);
+  panel([a,out[1]+30],[b,out[1]+30],6.7,4.1,.25,concrete);
+  panel([a+.7,out[1]+30.5],[b-.7,out[1]+30.5],2.3,4.15,.11,dark);
+  for(let x=a+2;x<b-1;x+=3)beam([x,out[1]+30.85],.32,[x,out[1]+30.85],4.15,.055,metal);
  }
- shape([[-615,-1336],[-455,-1336],[-455,-1295],[-615,-1295]],[],-.006,darkConcrete);
- ribbon([[-535,-1370],[-535,-1295]],basinCreek.halfWidth,.04,reserveWater);
+ shape(rect([out[0]-80,out[1]+34,out[0]+80,out[1]+75]),[],-.006,darkConcrete);
+ ribbon([out,[out[0],out[1]+75]],basinCreek.halfWidth,.04,reserveWater);
 
  // Recreation field, picnic grove and a compact lakeside shade shelter.
  const ball=basinRecreation.ballfield,bc=ball.center;
@@ -209,8 +228,8 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
    for(const u of [-.66,.66]){const x=p[0]+(Math.cos(yaw)*u+Math.sin(yaw)*side*.47)/SCALE,z=p[1]+(-Math.sin(yaw)*u+Math.cos(yaw)*side*.47)/SCALE;beam([x,z],.06,[x,z],.71,.055,metal)}
   }
  }
- for(const x of [-1340,-1300,-1260,-1220,-1180,-1135])picnicTable([x,-2094],.08);
- const shelter=[-1338,-2138,-1266,-2112];
+ for(const p of basinRecreation.picnicTables)picnicTable(p,.08);
+ const shelter=basinRecreation.shelter;
  for(const x of [shelter[0]+2,shelter[2]-2])for(const z of [shelter[1]+2,shelter[3]-2])beam([x,z],0,[x,z],2.55,.12,wood);
  const mid=(shelter[1]+shelter[3])/2;
  quad([at([shelter[0]-2,shelter[1]-2],2.6),at([shelter[0]-2,mid],3.2),at([shelter[2]+2,mid],3.2),at([shelter[2]+2,shelter[1]-2],2.6)],wood);
@@ -252,7 +271,7 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
   }
  }
  for(let i=0;i<24;i++){
-  const lake=basinLakes[1],a=i/24*Math.PI*2,p=[lake.center[0]+Math.cos(a)*128,lake.center[1]+Math.sin(a)*204];
+  const lake=basinLakes[1],a=i/24*Math.PI*2,p=[lake.center[0]+Math.cos(a)*128,lake.center[1]+Math.sin(a)*151];
   if(!clear(...p,8)||basinRoadAt(...p,8))continue;
   add(stoneG,bank,at(p,.22),q.setFromAxisAngle(up,a),new T.Vector3(.55,.30,.42));
  }
@@ -262,8 +281,8 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
   add(birdG,birdDark,at(p,.19),rot,new T.Vector3(.21,.15,.36));add(birdG,birdWhite,at(shift(0,-.26),.38),rot,new T.Vector3(.13,.13,.13));
   box(shift(0,-.39),.36,.095,.055,.13,reedGold,angle);
  }
- for(const [i,p] of [[-1200,-2220],[-1211,-2214],[-1220,-2220],[-1285,-2355],[-1296,-2350],[-672,-2113],[-663,-2124],[-706,-2262],[-710,-2251],[-611,-1707]].entries())duck(p,i);
- for(const [i,p] of [[-737,-2162],[-558,-2299],[-608,-1746]].entries()){
+ for(const [i,p] of basinBirds.ducks.entries())duck(p,i);
+ for(const [i,p] of basinBirds.egrets.entries()){
   add(birdG,birdWhite,at(p,.55),q.setFromAxisAngle(up,i),new T.Vector3(.18,.22,.34));
   for(const dx of [-.08,.08])beam([p[0]+dx/SCALE,p[1]],.03,[p[0]+dx/SCALE,p[1]],.48,.018,wood);
   const neck=[p[0],p[1]-.16/SCALE],head=[p[0],p[1]-.26/SCALE];beam(neck,.58,neck,1.13,.041,birdWhite);add(birdG,birdWhite,at(head,1.16),new T.Quaternion(),new T.Vector3(.10,.10,.13));
@@ -291,12 +310,7 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
    add(g,signMat,at(center,h),q.setFromAxisAngle(up,yaw+(side<0?Math.PI:0)));g.dispose();
   }
  }
- parkSign([-1260,-1457],3,7.7);
- parkSign([-1230,-2074],1,7.9);
- parkSign([-482,-2000],2,7.8,-.32);
- parkSign([-463,-1585],0,7.8,-.36);
- parkSign([-512,-1770],4,5.5,-.3);
- parkSign([-1120,-1803],5,8.5);
+ for(const s of basinSigns)parkSign(s.p,s.index,s.width,s.yaw??0);
  [trunkG,crownG,stoneG,reedG,seedG,birdG].forEach(g=>g.dispose());
  return {stats:{lakes:basinLakes.length,trees:basinTrees.length,reeds:reedCount,birds:13,roads:basinRoads.length},setSnow(enabled){
   for(const [m,color] of snowMaterials)m.color.setHex(enabled?0xe7ece7:color);

@@ -12,7 +12,7 @@ import {createDriveState,advanceCar,carBody,carContains,carExitPoint,canEnterCar
 
 const eras=['brick','photo','modern'],tick=1/60;
 const approaches=new Map([
- ['tmnt-van',[[-245,-169],[-285,-169],[-285,-245],[-402,-245]]],
+ ['tmnt-van',[[501,-300],[-285,-300],[-350,-390],[-420,-390],[-420,-434]]],
  ['ferris-ferrari',[[-129,480],[-129,320],[-297,320]]],
  ['kitt',[[760,550],[760,420]]],
  // The photographed Valley Center garage occupies the former direct line.

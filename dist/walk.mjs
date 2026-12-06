@@ -5,7 +5,7 @@ import {drawRoofTape} from './roof-keepsake.mjs';
 import {boothSeat,atWindowBooth} from './window-booth.mjs';
 import {camarilloExit,freewayDeck,footPassage,freewayRamps,rampSection,westShift,westStrip,serviceStreet,freewayPassageCeiling} from './freeway-plan.mjs';
 import {regionalBounds,regionalRoads,regionalRoadNameAt,riverBankNorth,riverBankSouth,riverPoints,waterHalfWidth} from './regional-roads-plan.mjs';
-import {basinBounds,basinLakes,basinCreek,basinRoads,basinTrails,basinDam,basinStops,basinLocationAt,futureAirportParcel} from './sepulveda-basin-plan.mjs';
+import {basinLawnPlots,basinLakes,basinCreek,basinRoads,basinTrails,basinDam,basinDamCeiling,basinStops,basinLocationAt,futureAirportParcel} from './sepulveda-basin-plan.mjs';
 import {regionalAccessRoads,regionalRiverBridges,regionalAccessStops,regionalAccessRoadAt} from './regional-access-plan.mjs';
 import {genestaPark,genestaParkContains,genestaParkPoint} from './genesta-park-plan.mjs';
 import {venturaOutline,sepulvedaOutline,venturaCenterZ,hayvenhurstRoad,hayvenhurstAsphalt,hayvenhurstNorthAsphalt,onHayvenhurst} from './road-grid.mjs';
@@ -1161,7 +1161,7 @@ function drawRegionalMap(g,draw,frame){
  g.save();g.beginPath();g.rect(regionalBounds[0],regionalBounds[1],regionalBounds[2]-regionalBounds[0],regionalBounds[3]-regionalBounds[1]);g.clip();
  draw([...riverBankNorth,...riverBankSouth.slice().reverse()],'#bcbfaf');
  line(riverPoints,waterHalfWidth*2,'#71aab7');
- draw(rectOutline(basinBounds),'#c5d2aa');
+ for(const plot of basinLawnPlots)draw(plot,'#c5d2aa');
  draw(rectOutline(futureAirportParcel),'#dce3c9');
  for(const trail of basinTrails)line(trail.points,trail.width,'#bda982');
  line(basinCreek.points,basinCreek.halfWidth*2,'#71aab7');
@@ -1173,6 +1173,7 @@ function drawRegionalMap(g,draw,frame){
  draw(rectOutline(basinDam.bounds),'#b6b394');
  line(basinDam.crestPoints,28,'#a0a9a5');
  line([[basinDam.launch.centerX,basinDam.launch.startZ],[basinDam.launch.centerX,basinDam.launch.lipZ]],basinDam.launch.halfWidth*2,'#d0b254');
+ line([[basinDam.eastLaunch.startX,basinDam.eastLaunch.centerZ],[basinDam.eastLaunch.lipX,basinDam.eastLaunch.centerZ]],basinDam.eastLaunch.halfWidth*2,'#d0b254');
  draw(castlePark.grounds,'#a0b583');draw(castlePark.lotOutline,'#bfc5b9');
  draw(fireStationPlan.outline,'#a0b583');draw(fireStationPlan.apronOutline,'#bfc5b9');
  draw(vanNuysAirport.outline,'#cbd3be');draw(vanNuysAirport.accessOutline,'#adb7b2');draw(vanNuysAirport.apronOutline,'#bac3bf');
@@ -1216,12 +1217,10 @@ function drawRegionalMap(g,draw,frame){
  line([[parkX,parkZ],[parkX-200,parkZ-145]],k,'#64775c');label('GENESTA PARK',parkX-280,parkZ-175);
  line([[340,-718],[740,-718]],1*k,'#64775c');label(finishChoice.value==='brick'?'MALIBU CASTLE':'CASTLE PARK',1000,-718);
  line([[300,-1114],[300,-1215]],1*k,'#64775c');label('LAFD STATION 88',300,-1270);
- label('VAN NUYS AIRPORT',1055,-1504);
- label('LAKE BALBOA',-1270,-2400);
- label('WILDLIFE LAKE',-580,-2210);
- label('SEPULVEDA DAM',-885,-1420);
- label('BURBANK BLVD',-1150,-1790);
- label('VICTORY BLVD',-1060,-2660);
+ label('VAN NUYS AIRPORT',(vanNuysAirport.bounds[0]+vanNuysAirport.bounds[2])/2,vanNuysAirport.bounds[1]-55);
+ label('LAKE BALBOA',basinLakes[0].center[0],basinLakes[0].bounds[1]-55);
+ label('WILDLIFE LAKE',basinLakes[1].center[0]+65,basinLakes[1].center[1]);
+ label('SEPULVEDA DAM',basinDam.launch.centerX-80,basinDam.bounds[3]+85);
  label('GALLERIA LANE',westShift(280)+serviceStreet.center-135,280,-Math.PI/2);
  label('405',westShift(-1100)-145,-1100);
  const main101=regionalRoads.find(road=>road.id==='us101');
@@ -1234,7 +1233,7 @@ function drawRegionalMap(g,draw,frame){
 function renderMap(){
  root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===mapLevel)));
  const c=$('map'),g=c.getContext('2d'),f=mapLevel;
- c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, Genesta Park, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve, Castle Park, 101 and 405 freeways, and new Los Angeles River bridges and 405 passages with viewpoint markers':'Floor plan with viewpoint markers');
+ c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, Genesta Park, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve south of the 101, Van Nuys Airport to the north, Castle Park, 101 and 405 freeways, and Los Angeles River bridges and 405 passages with viewpoint markers':'Floor plan with viewpoint markers');
  g.clearRect(0,0,c.width,c.height);g.save();const frame=mapFrame(f);g.translate(frame.x,frame.y);g.scale(frame.s,frame.s);
  const draw=(points,fill,stroke)=>{g.beginPath();points.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.stroke()}};
  if(in2000s()&&f>=0){
@@ -1611,7 +1610,7 @@ function positionCarCamera(car){
  }
  // Use a driver's-eye view under low ceilings. A tail camera would pass through the deck above.
  const underground=car.y<-.22&&(onParkingDrive(car.x,car.z)||inRect(car.x,car.z,lowerParking));
- const passageCeiling=freewayPassageCeiling(car.x,car.z);
+ const passageCeiling=Math.min(freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z));
  const underpass=Number.isFinite(passageCeiling)&&car.y+body.height<passageCeiling;
  const covered=!inWilderness()&&((garage&&car.y<northRoofLaunch.roof-.18)||underground||underpass);
  if(covered){

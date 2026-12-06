@@ -55,7 +55,7 @@ import {abilityFor} from '../dist/vehicle-powers.mjs';
 import {flightSolidHeight,baseFlightSolidHeight} from '../dist/delorean-flight.mjs';
 import {groundCameraSolidHeight,cameraStreetFixture} from '../dist/car-camera-clearance.mjs';
 import {regionalBounds} from '../dist/regional-roads-plan.mjs';
-import {basinStops,basinLocationAt} from '../dist/sepulveda-basin-plan.mjs';
+import {basinStops,basinLocationAt,basinDamCeiling} from '../dist/sepulveda-basin-plan.mjs';
 import {regionalAccessStops,regionalAccessRoadAt} from '../dist/regional-access-plan.mjs';
 import {genestaPark,genestaParkContains} from '../dist/genesta-park-plan.mjs';
 
@@ -171,7 +171,7 @@ function harness(){
   imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
-  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
+  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
   camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,

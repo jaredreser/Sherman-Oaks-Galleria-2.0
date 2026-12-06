@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
 import {SCALE,heightAt} from '../dist/plan.mjs';
 import {regionalBounds,regionalRoads,pointNearRiver} from '../dist/regional-roads-plan.mjs';
+import {basinBounds,futureAirportParcel} from '../dist/sepulveda-basin-plan.mjs';
 import {fireStationPlan} from '../dist/fire-station-plan.mjs';
 import {sceneryBuildingBounds} from '../dist/district-scenery.mjs';
 import {neighborhoodBuildings} from '../dist/neighborhood-infill-plan.mjs';
@@ -14,14 +15,19 @@ import {baseFlightSolidHeight} from '../dist/delorean-flight.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 
 const overlap=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
-assert(site.bounds[0]>539&&site.bounds[1]>regionalBounds[1]&&site.bounds[2]<regionalBounds[2]);
-assert(site.bounds[3]<-900,'The airport is north of the river and 101, east of Sepulveda and 405');
+assert(site.bounds[0]>regionalBounds[0]&&site.bounds[1]>regionalBounds[1]&&site.bounds[2]<regionalBounds[2]&&site.bounds[3]<regionalBounds[3]);
+assert(site.bounds[0]>=futureAirportParcel[0]&&site.bounds[1]>=futureAirportParcel[1]&&site.bounds[2]<=futureAirportParcel[2]&&site.bounds[3]<=futureAirportParcel[3],'The complete airport occupies the reserved northern parcel');
+assert(site.bounds[3]<basinBounds[1],'The airport remains north of the recreation area');
+assert(site.bounds[3]<Math.min(...regionalRoads.find(r=>r.id==='us101').points.map(p=>p[1])),'The airport remains north of US 101');
+assert(Math.abs((site.bounds[0]+site.bounds[2])/2+1060)<100,'The airport is aligned generally north of Hayvenhurst');
+assert.deepEqual([site.bounds[2]-site.bounds[0],site.bounds[3]-site.bounds[1],site.runway.width],[760,550,22],'Relocation preserves the complete airport and runway dimensions');
 for(const b of [fireStationPlan.bounds,...sceneryBuildingBounds,...neighborhoodBuildings.map(b=>b.bounds),...distantBuildings.map(b=>b.bounds)])assert(!overlap(site.bounds,b),'Existing regional scenery must remain clear of the airport');
 for(const road of regionalRoads)for(const [x,z] of road.points)assert(!overlap(site.bounds,[x-road.halfWidth,z-road.halfWidth,x+road.halfWidth,z+road.halfWidth]));
 for(const p of site.outline)assert(!pointNearRiver(...p));
 assert.equal(site.planes.length,2);assert.equal(site.hangars.length,2);
 assert.equal(airportSolidsAt(0,0),airportSolidsAt(200,200),'Global movement queries should reuse the broad-phase empty value');
 assert(Object.isFrozen(airportSolidsAt(0,0)));
+assert.equal(airportSolidsAt(740,-1130).length,0,'The former northeast terminal must not retain an airport collider');
 
 const scene=new T.Scene(),labels=[],up=new T.Vector3(0,1,0),down=new T.Vector3(0,-1,0);
 const at=(p,y)=>new T.Vector3(p[0]*SCALE,y,p[1]*SCALE);
@@ -49,9 +55,10 @@ function samples(path,spacing=.3){const result=[];for(let i=1;i<path.length;i++)
 // northern taxi route avoids the helicopter even while it occupies its pad.
 let routeSamples=0;
 const parkedWolf=createDriveState(airwolfHome),route=samples(site.driveRoute);
+const entrancePavingStart=Math.min(...site.accessOutline.map(p=>p[0]));
 for(const p of route){
  assert(!airportGroundBlocked(...p));assert(!carContains(parkedWolf,...p,0));
- if(p[0]>540){const hit=cast(p,1.64)[0];assert(hit&&hit.point.y>=.035&&hit.point.y<.08,'Missing visible airport paving at '+p+': '+hit?.point.y)}
+ if(p[0]>entrancePavingStart+1){const hit=cast(p,1.64)[0];assert(hit&&hit.point.y>=.035&&hit.point.y<.08,'Missing visible airport paving at '+p+': '+hit?.point.y)}
  assert(!cast(p,1.64,up,4)[0],'Taxi route has an overhead obstruction at '+p);
  for(const era of ['brick','photo','modern']){
   worldDamage.setEra(era);assert(Number.isFinite(heightAt(...p,0,0,era==='brick',era==='modern')),'Production walking route blocked in '+era+' at '+p);
@@ -75,7 +82,8 @@ for(let z=site.runway.north+4;z<site.runway.south-4;z+=8)for(const dx of [-9,-4,
  assert(!airportGroundBlocked(...p,0,4));assert.equal(airportFlightHeight(...p),undefined);
  assert(cast(p,1.64)[0]?.point.y>=.035);assert(!cast(p,.2,up,20)[0]);runwaySamples++;
 }
-const blockingPoints=[...site.hangars.map(h=>[(h.bounds[0]+h.bounds[2])/2,(h.bounds[1]+h.bounds[3])/2]),[740,-1130],[700,-1140],site.windsock.p,...site.entranceSign.posts];
+const center=b=>[(b[0]+b[2])/2,(b[1]+b[3])/2];
+const blockingPoints=[...site.hangars.map(h=>center(h.bounds)),center(site.terminal.bounds),center(site.tower.base),site.windsock.p,...site.entranceSign.posts];
 for(const p of blockingPoints)assert(airportGroundBlocked(...p),'Visible airport obstruction needs a ground collider');
 for(const p of site.planes){
  const wingPoint=airportPlanePoint(p,4,(p.wing.n+p.wing.s)/2),hit=cast(wingPoint,.2,up,4)[0];

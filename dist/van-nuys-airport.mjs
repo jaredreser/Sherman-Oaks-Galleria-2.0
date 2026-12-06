@@ -1,9 +1,17 @@
 import * as T from './vendor/three.module.min.js';
-import {vanNuysAirport as site,airportPlanePoint} from './van-nuys-airport-plan.mjs';
+import {airportLocalLayout as site,airportPlanePoint,airportPoint} from './van-nuys-airport-plan.mjs';
 
 // Lightweight, shared scenery: the two fixed-wing aircraft are parked display
 // models; Airwolf is supplied separately by the interactive vehicle fleet.
-export function buildVanNuysAirport({material,box,panel,beam,cylinder,shape,quad,add,at,canvasMap,snowCaps}){
+export function buildVanNuysAirport(api){
+ const {material,quad,add,canvasMap,snowCaps}=api,point=p=>airportPoint(...p);
+ // Apply one rigid horizontal translation at the helper boundary. The authored
+ // geometry below retains every dimension, material, marking and sign face.
+ const box=(p,...args)=>api.box(point(p),...args),cylinder=(p,...args)=>api.cylinder(point(p),...args);
+ const panel=(a,b,...args)=>api.panel(point(a),point(b),...args);
+ const beam=(a,ay,b,by,...args)=>api.beam(point(a),ay,point(b),by,...args);
+ const shape=(poly,holes,...args)=>api.shape(poly.map(point),holes.map(poly=>poly.map(point)),...args);
+ const at=(p,y)=>api.at(point(p),y);
  const M=.31,up=new T.Vector3(0,1,0),q=new T.Quaternion();
  const mat=(name,color,extra={})=>material('Van Nuys Airport '+name,color,extra);
  const asphalt=mat('runway asphalt',0x4c5359,{roughness:.98}),apron=mat('apron concrete paving',0x969a98,{roughness:.94});
@@ -30,8 +38,8 @@ export function buildVanNuysAirport({material,box,panel,beam,cylinder,shape,quad
  }
  const airportSign=signMaterial('VAN NUYS AIRPORT','GENERAL AVIATION'),hangarSigns=[signMaterial('HANGAR 1'),signMaterial('HANGAR 2')];
  function art(a,b,y,h,m){const A=at(a,y),B=at(b,y),delta=B.clone().sub(A),geo=new T.PlaneGeometry(delta.length(),h);add(geo,m,A.add(B).multiplyScalar(.5),q.setFromAxisAngle(up,-Math.atan2(delta.z,delta.x)));geo.dispose()}
- // The access road joins Sepulveda's existing east curb; it never paints over
- // the river, freeway or opposite fire station's apparatus driveway.
+ // The translated west entrance meets the northbound Hayvenhurst connection.
+ // Its internal taxi route continues around the occupied helicopter pad.
  shape(site.accessOutline,[],.04,asphalt);shape(site.taxiAccessOutline,[],.04,asphalt);
  for(const z of [-1041,-1019])stripe([548,z],[745,z],.10);
  const [rw,rn,re,rs]=site.runway.bounds;

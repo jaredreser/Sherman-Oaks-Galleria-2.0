@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
-import {world,SCALE} from '../dist/plan.mjs';
+import {world,SCALE,heightAt} from '../dist/plan.mjs';
 import {basinDam,basinDamSurfaceAt,basinBridges,basinStructures,basinParkSolids,
- basinHeightAt,basinSolidHeight,basinInsideRect,futureAirportParcel} from '../dist/sepulveda-basin-plan.mjs';
+ basinHeightAt,basinSolidHeight,basinInsideRect,basinDamCeiling,basinLakes,basinTrails,futureAirportParcel} from '../dist/sepulveda-basin-plan.mjs';
 import {distantBuildings} from '../dist/distant-neighborhood.mjs';
 
 // Construct the real integrated scene. GPU appearance is reviewed separately;
@@ -36,11 +36,36 @@ function checkSurface(p){
  const error=Math.abs(hit.point.y-expected);maxSurfaceError=Math.max(maxSurfaceError,error);
  assert(error<.06,'Dam geometry disagrees with support at '+p+': '+hit.point.y+' / '+expected);damSamples++;
 }
-for(let x=-1255;x<-474;x+=19)checkSurface([x,-1500]);
-for(const x of [-1241,-1173,-1119,-1051,-946,-705,-615,-441,-402])for(const z of [-1634,-1608,-1541,-1525,-1479,-1461,-1391,-1364])checkSurface([x,z]);
-for(const x of [-872,-850,-828])for(const z of [-1501,-1530,-1580,-1639])checkSurface([x,z]);
-const lipHit=cast([basinDam.launch.centerX,basinDam.launch.lipZ-5],8,new T.Vector3(0,0,1),5,surface)[0];
-assert(lipHit&&Math.abs(lipHit.point.z-world([0,basinDam.launch.lipZ])[1])<.02,'The north launch face must be visible from outside');
+const [dw,dn,de,ds]=basinDam.bounds,crestZ=basinDam.westCrest[1];
+for(let x=dw+5;x<basinDam.eastLaunch.startX;x+=19)checkSurface([x,crestZ]);
+for(let x=dw+9;x<de-7;x+=47)for(let z=dn+7;z<ds-4;z+=31){
+ const o=basinDam.outlet.center;
+ if(Math.abs(x-o[0])<83&&z>o[1]-43)continue;
+ checkSurface([x,z]);
+}
+for(const L of basinDam.launches){
+ const p=(t,side=0)=>L.axis==='x'?[L.startX+(L.lipX-L.startX)*t,L.centerZ+side*L.halfWidth]:[L.centerX+side*L.halfWidth,L.startZ+(L.lipZ-L.startZ)*t];
+ for(const side of [-.8,0,.8])for(const t of [.01,.2,.4,.6,.8,.99])checkSurface(p(t,side));
+ const outside=L.axis==='x'?[L.lipX+5,L.centerZ]:[L.centerX,L.lipZ-5],direction=L.axis==='x'?new T.Vector3(-1,0,0):new T.Vector3(0,0,1);
+ const hit=cast(outside,L.height-.18,direction,5,surface)[0];
+ assert(hit&&Math.abs((L.axis==='x'?hit.point.x:hit.point.z)-(L.axis==='x'?world(p(1))[0]:world(p(1))[1]))<.02,L.id+' launch face is visible beyond its open lip');
+}
+let undersideSamples=0;
+for(const x of [-235,-190,-160,-130,-100,-60,-48])for(const z of [-225,-210,-195]){
+ const hit=cast([x,z],10,new T.Vector3(0,1,0),20,surface)[0];
+ assert(hit&&Math.abs(hit.point.y-basinDamCeiling(x,z))<.055,'The eastern bridge has a real, accurate open underside at '+[x,z]);
+ assert(hit.point.y>14,'The overhead bridge preserves ample405 vehicle headroom');undersideSamples++;
+}
+assert(basinLakes[0].outline.every(p=>p[0]<-1060),'All Lake Balboa water remains west of Hayvenhurst');
+assert(basinDam.bounds[0]>-1060,'The complete dam approach remains east of Hayvenhurst');
+let trailSamples=0;
+for(const trail of basinTrails)for(let i=1;i<trail.points.length;i++){
+ const a=trail.points[i-1],b=trail.points[i],steps=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2);
+ for(let j=0;j<=steps;j++){
+  const p=a.map((q,k)=>q+(b[k]-q)*j/steps),h=heightAt(...p,trail.height??0,0,true,false);
+  assert(Number.isFinite(h),'Recreation trail remains walkable across the creek: '+trail.id+' at '+p);trailSamples++;
+ }
+}
 
 const bridge=basinBridges.find(b=>b.id==='river-access-bridge'),bx=(bridge.bounds[0]+bridge.bounds[2])/2;
 let bridgeSamples=0;
@@ -49,9 +74,10 @@ for(let z=bridge.bounds[1]+3;z<bridge.bounds[3]-3;z+=5){
  assert.equal(basinHeightAt(bx,z,0),0,'River bridge must preserve ground walking elevation');bridgeSamples++;
 }
 for(const s of basinStructures){
- const p=[(s.bounds[0]+s.bounds[2])/2,(s.bounds[1]+s.bounds[3])/2],hit=cast(p)[0];
- assert(hit&&Math.abs(hit.point.y-s.height)<.035,'Visible dam structure top disagrees with plan: '+s.id);
- assert(basinSolidHeight(...p)>=hit.point.y-.035,'Aircraft solid height is below '+s.id);
+ const p=[(s.bounds[0]+s.bounds[2])/2,(s.bounds[1]+s.bounds[3])/2];
+ const beam=s.id.startsWith('east-launch-beam'),hit=beam?cast(p,s.base-1,new T.Vector3(0,1,0),2)[0]:cast(p)[0];
+ assert(hit&&Math.abs(hit.point.y-(beam?s.base:s.height))<.055,'Visible dam structure disagrees with plan: '+s.id);
+ assert(basinSolidHeight(...p)>=s.height-.035,'Aircraft solid height is below '+s.id);
 }
 for(const s of basinParkSolids){
  const p=[(s.bounds[0]+s.bounds[2])/2,(s.bounds[1]+s.bounds[3])/2],hit=cast(p)[0];
@@ -59,7 +85,7 @@ for(const s of basinParkSolids){
  if(s.id==='picnic-shelter-roof')assert.notEqual(basinHeightAt(...p,0),null,'The picnic shelter must retain pedestrian headroom');
 }
 
-// New landscape vertices stop before the reserved future airport. Background
+// Recreation vertices stay outside the relocated airport. Background
 // buildings also remain wholly outside it; the northern horizon is tested by
 // triangle/rectangle separation in check-retrowave-environment.mjs.
 const overlap=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
@@ -85,4 +111,4 @@ model.setSnow(true);assert.notEqual(lawn.color.getHex(),lawnColor);assert.equal(
 model.setSnow(false);assert.equal(lawn.color.getHex(),lawnColor);
 const triangles=basin.reduce((sum,m)=>sum+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
 assert(triangles<60000,'The compact static landscape exceeds its triangle budget');
-console.log(`Sepulveda Basin scene passed: ${damSamples} actual dam rays, maximum support deviation ${maxSurfaceError.toFixed(4)} m, ${bridgeSamples} river-bridge rays, shared eras, park solids, clear future airport and ${triangles} static triangles.`);
+console.log(`Sepulveda Basin scene passed: ${damSamples} actual dam rays, maximum support deviation ${maxSurfaceError.toFixed(4)} m, ${bridgeSamples} river-bridge rays, ${undersideSamples} overhead-clearance rays, ${trailSamples} trail walking samples, shared eras, park solids, clear future airport and ${triangles} static triangles.`);

@@ -1,6 +1,14 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Relocated recreation area, airport and east dam jump
+
+The existing **Sepulveda Dam recreation area now sits south of the 101**, north of the Hayvenhurst and Gelson's neighborhood. **Lake Balboa is west of Hayvenhurst; the dam and Wildlife Lake are east of it.** The compressed park reuses its lakes, island, picnic areas, baseball field, native trees, trails, boardwalk, concrete dam outlets and control house. The dam has a western ascent and open launch ramps to both the **north and east**. The east ramp bridges over the 405 before its jump edge, so even slower vehicles land in the open corridor north of the mall.
+
+**Van Nuys Airport moves intact to the northern parcel**, north of both the recreation area and the 101. Its runway, hangars, terminal, tower, parked planes, signs, helipad and Airwolf retain their existing dimensions and layout. Follow Hayvenhurst north under the 101, cross the western river bridge, and continue along the new paved approach to the airport's west entrance. The North neighborhood road bends around the dam before reaching its existing 405 passage.
+
+The regional map, in-game directions, exploration locations and direct bookmarks follow the moved scenery. Use `#sepulveda-dam`, `#lake-balboa`, `#wildlife-lake`, `#van-nuys-airport`, `#airport-runway` and `#airwolf` as before. These positions follow Jared's requested game arrangement; they are not surveyed geographic coordinates.
+
 ## Faster Batmobile, more crossings and Genesta Park
 
 The **1989 Batmobile now reaches twice the Ferrari's Racing-mode top speed** at every matching tap tier. Its normal forward limit is 72 m/s versus the racing Ferrari's 36 m/s; double and triple taps preserve the same 2:1 ratio. The extra speed is always available in the Batmobile, with stronger acceleration and braking. Reverse and the Ferrari's existing Racing toggle retain their behavior. The normal collision sweep still stops the Batmobile at walls at maximum boosted speed.
@@ -20,23 +28,23 @@ The **green strip behind the Jackson family's Hayvenhurst estate is open from bo
 | Castle Park west bridge | `#castle-river-bridge` |
 | East Valley bridge | `#east-valley-river-bridge` |
 
-The regional map shows the park and new roads. These shared places preserve the selected 1980s, 1990s or 2000s era and have current day fallback views. Entering Genesta Park brings the discovery catalog to **42 areas**. Christmas covers the park grounds with snow, and Retrowave changes the paving while retaining the basketball court stripes. The undeveloped landscape keeps its own scenery. There are now **431 district palms**, with trunks cleared from the new roads, park and rear-estate route.
+The regional map shows the park and new roads. These shared places preserve the selected 1980s, 1990s or 2000s era and have current day fallback views. Entering Genesta Park brings the discovery catalog to **42 areas**. Christmas covers the park grounds with snow, and Retrowave changes the paving while retaining the basketball court stripes. The undeveloped landscape keeps its own scenery. There are now **416 district palms**, with trunks cleared from the new roads, park and rear-estate route.
 
 ## Galleria identity, fuller palms and clearer landmarks
 
 A large **Sherman Oaks Galleria** identity now marks the upper west wall between May Company and Robinson's in the two enclosed-mall eras. The existing three-leaf artwork and orange come from the third-floor sign near Perry's Pizza; the green lettering is a lighter version of that palette. The interface keeps its original logo, wording and layout, with green `#317c66` and orange `#ed863b`.
 
-Fuller **fan palms** are scattered through established neighborhoods and the expanded north. They use the folded fronds, green tones and dry lower leaves seen at Gelson's. Existing feather and date varieties add contrast. The planting remains five static rendering batches, with roads, entrances, the basin, dam landing and future airport parcel kept clear.
+Fuller **fan palms** are scattered through established neighborhoods and the expanded north. They use the folded fronds, green tones and dry lower leaves seen at Gelson's. Existing feather and date varieties add contrast. The planting remains five static rendering batches, with roads, entrances, the basin, both dam landings and the relocated airport kept clear.
 
 The distant **Nike platform is now 12.4 metres wide**, up from 5.8 metres, making its square deck and rails distinct from the palm silhouettes. The **Encino Center Car Wash sign** has moved west between Kay's Donuts & Burgers and the brush-bay building; its island, protective bollards and collision geometry move together. Both wash bays remain drivable.
 
 ## Sepulveda Basin, lakes and the dam jump
 
-The map now extends north of the 101 into a compact **Sepulveda Basin Recreation Area**, west of the 405. Lake Balboa has open lawns, a lakeside promenade, picnic tables, a shade shelter, a small dock and a baseball field. Wildlife Lake has an irregular shore, a refuge island, native trees, reeds, water birds and a boardwalk. Haskell Creek, a smaller southern pond and nature trails continue through the South Reserve.
+The compact **Sepulveda Basin Recreation Area** is south of the 101, with Lake Balboa west of Hayvenhurst and the dam and Wildlife Lake to the east. Lake Balboa has open lawns, a lakeside promenade, picnic tables, a shade shelter, a small dock and a baseball field. Wildlife Lake has an irregular shore, a refuge island, native trees, reeds, water birds and a boardwalk. Haskell Creek, a smaller southern pond and nature trails continue through the South Reserve.
 
-**Sepulveda Dam** is a broad earth embankment with a concrete face, outlet bays and a control house. Drive up the western approach to its crest, then turn north onto the rising launch spur. Its open edge sends the car into a real gravity-driven jump with a clear landing meadow. The same support plan is used by walking, vehicle wheels, long vehicle bodies and aircraft. Slow rolls off the edge fall and settle on the actual ground.
+**Sepulveda Dam** is a broad earth embankment with a concrete face, outlet bays and a control house. Drive up the western approach to its crest, then turn north onto the rising launch spur or continue east onto the new launch ramp. Both open edges send the car into real gravity-driven jumps. The same support plan is used by walking, vehicle wheels, long vehicle bodies and aircraft. Slow rolls off either edge fall and settle on the actual supporting surface.
 
-Burbank Boulevard joins the northern end of Sepulveda and crosses the recreation grounds. A second approach comes from Hayvenhurst, under the 101 and over a small river bridge. Woodley Avenue divides the lake areas; Balboa Boulevard and Victory Boulevard bound the northern grounds. **Open land beyond Victory is reserved for the later Van Nuys Airport update.** Existing airport and Airwolf content remains in place.
+Basin paths and roads reconnect the compact park to Hayvenhurst. The North neighborhood connector bends around the dam before passing beneath the 405. The airport approach continues north from Hayvenhurst, under the 101 and across the existing western river bridge, then reaches the relocated airport's western entrance. The former northern airport reservation is now occupied by the moved airport and Airwolf.
 
 | Destination | Direct bookmark |
 | --- | --- |
@@ -66,7 +74,7 @@ The requested landmarks now occupy these locations:
 
 The storefronts, forecourts, signs, walkways, map footprints, collision and visits move together. Mobil turns 180 degrees to face its new road approach, with a northbound pump loop. Blockbuster’s ticket uses solid royal blue and yellow with an unlit, opaque material, retaining its colors under the scene lighting. Its VHS interior remains open. Existing vehicle homes and saved discovery IDs remain stable.
 
-**431 district palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Fuller fan palms fill safe spaces in the established neighborhoods and expanded north. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs, the new crossings and park, and the airport. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
+**416 district palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Fuller fan palms fill safe spaces in the established neighborhoods and expanded north. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs, the new crossings and park, and the airport. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
 
 The driving chase camera now passes thin streetlight poles and overhead signal arms smoothly. It no longer mistakes those fixtures for solid walls rising from the ground. A separate camera clearance query retains building, roof, terrain and furniture protection. Aircraft continue to use physical flight collision, including palm trunks. The narrow new trunks likewise do not force a sudden driving-camera retraction.
 
@@ -86,7 +94,7 @@ Focused checks: `check-imperial-rooftop`, `check-imperial-roof-flight`, `check-i
 
 ## Van Nuys Airport and Airwolf
 
-A compact **Van Nuys Airport** now occupies the northeast part of the playable map, **north of the 101 and east of the 405**, following the requested game layout. It has a marked runway, taxiway and apron, two hangars, a small terminal with a control tower, runway lights, an entrance sign and a windsock. Two parked propeller planes give the airfield a little activity. The entrance road connects to Sepulveda north of the river, with a bypass around the helicopter pad.
+A compact **Van Nuys Airport** occupies the northern parcel, **north of the recreation area and the 101**, following the requested game layout. It has a marked runway, taxiway and apron, two hangars, a small terminal with a control tower, runway lights, an entrance sign and a windsock. Two parked propeller planes give the airfield a little activity. The entrance road connects to the northern Hayvenhurst approach by the western river bridge, with the existing bypass around the helicopter pad.
 
 **Airwolf is pilotable.** Its dark upper fuselage, ivory belly, sloping blue cockpit, side turbine pods, long tail and wheeled gear identify the helicopter. Both sides carry readable **AIRWOLF** lettering. Its main and tail rotors spin up while occupied and coast to a stop after you leave. The aircraft uses three shared-material meshes, and animation changes existing transforms without rebuilding geometry.
 

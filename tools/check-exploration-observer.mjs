@@ -16,7 +16,7 @@ import {castleArcadeStop,insideCastleArcade} from '../dist/castle-arcade-plan.mj
 import {mulberryPizza} from '../dist/mulberry-pizza-plan.mjs';
 import {houseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {blockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
-import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
+import {vanNuysAirport,airportPoint} from '../dist/van-nuys-airport-plan.mjs';
 import {imperialRooftop,imperialGloveStop} from '../dist/imperial-rooftop-plan.mjs';
 import {hayvenhurstEstate} from '../dist/hayvenhurst-estate-plan.mjs';
 import {genestaPark,genestaParkPoint} from '../dist/genesta-park-plan.mjs';
@@ -99,11 +99,11 @@ const areaStops=[
  ['castle-park-arcade','castle-arcade','photo'],['fire-station-88','fire-station-88','photo']
 ];
 for(const era of ['brick','photo','modern']){
- for(const p of [vanNuysAirport.visitorStop.p,vanNuysAirport.airwolfPad,[735,-1030]]){
+ for(const p of [vanNuysAirport.visitorStop.p,vanNuysAirport.airwolfPad,airportPoint(735,-1030)]){
   const {progress,observer}=fresh();observer.sample(stateAt({p,height:0},era));
   assert(progress.has('areas','van-nuys-airport'),'Visiting the airport overview, helipad or entrance must count in '+era);
  }
- for(const [p,height] of [[[650,-1030],0],[vanNuysAirport.airwolfPad,15]]){
+ for(const [p,height] of [[airportPoint(650,-1030),0],[vanNuysAirport.airwolfPad,15],[[884,-1040],0]]){
   const {progress,observer}=fresh();observer.sample(stateAt({p,height},era));
   assert(!progress.has('areas','van-nuys-airport'),'A neighboring road or high fly-by does not count as an airport visit');
  }

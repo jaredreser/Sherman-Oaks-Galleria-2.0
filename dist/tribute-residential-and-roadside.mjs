@@ -1,11 +1,13 @@
 // All poses use the game's 0.31 m plan grid. A display's visible side is local +Z.
+import {portalHouses} from './district-scenery.mjs';
+const monroeBungalow=portalHouses[0];
 export const roadsideDisplays=[
  {id:'shaq',p:[561,-368],y:0,yaw:-Math.PI/2,aim:[-.20,2.50,.793],eras:['photo','modern'],
   clue:'Look up at a quiet driveway hoop on the east side of Sepulveda, just south of the 101.'},
  {id:'eastwood',p:[867,489],y:0,yaw:0,aim:[.59,1.76,.19],eras:['brick','photo','modern'],
   clue:'Look in a dry cleaner’s window on Ventura, east of Sepulveda.'},
- {id:'monroe',p:[-330,-186],y:0,yaw:0,aim:[.97,1.17,-.047],eras:['brick','photo','modern'],
-  clue:'Read the mail on the little bungalow block west of the Camarillo tunnel.'},
+ {id:'monroe',p:[monroeBungalow.x,monroeBungalow.z+21],y:0,yaw:0,aim:[.97,1.17,-.047],eras:['brick','photo','modern'],
+  clue:'Read the mail on the little bungalow block south of the dam, west of the 405.'},
  {id:'dean',p:[-507,606],y:0,yaw:Math.PI,aim:[-.15,.535,2.228],eras:['brick','photo','modern'],
   clue:'Pull up to the air hose at the Ventura service station west of Pioneer Chicken.'}
 ];

@@ -1,18 +1,27 @@
 import {freewayVehiclePassages,freewayDeck,freewayPassageCeiling,westShift} from './freeway-plan.mjs';
 import {riverCenterZ,riverHalfWidth,pointNearRiver} from './regional-roads-plan.mjs';
 import {sepulvedaCenterX} from './road-grid.mjs';
+import {basinBridges} from './sepulveda-basin-plan.mjs';
+import {vanNuysAirport,airportPoint} from './van-nuys-airport-plan.mjs';
 
 // Extra roads join existing streets on both ends. These are gameplay links in
 // the compressed district, not claims about historical street alignments.
 const freeze=Object.freeze,M=.31,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const point=p=>freeze([...p]);
 const road=(id,name,points,halfWidth=18)=>freeze({id,name,halfWidth,points:freeze(points.map(point)),height:0});
+const airportGate=airportPoint(501,-1030),airportApproachZ=vanNuysAirport.bounds[3]+130;
 export const regionalAccessRoads=freeze([
  ...freewayVehiclePassages.map(p=>road(p.id,p.name,p.id==='basin-underpass'
   ?[[-1060,p.z],[160,p.z],[200,-1195],[501,-1195]]
+  :p.id==='north-neighborhood-underpass'
+  ?[[-1060,p.z],[-1060,-390],[-350,-390],[-285,p.z],[sepulvedaCenterX(p.z),p.z]]
   :[[-1060,p.z],[sepulvedaCenterX(p.z),p.z]])),
  road('castle-river-link','Castle Park west river bridge',[[35,-300],[35,-1480]]),
- road('east-valley-link','East Valley river bridge',[[501,-415],[1250,-415],[1490,-360],[1490,-1580],[501,-1580]])
+ road('east-valley-link','East Valley river bridge',[[501,-415],[1250,-415],[1490,-360],[1490,-1580],[501,-1580]]),
+ // Keep the existing west river span, then approach the relocated airport
+ // from its original west entrance. The runway and buildings stay intact.
+ road('airport-approach','Van Nuys Airport approach',[[-1060,195],[-1060,-1270],[-1310,-1270],
+  [-1310,airportApproachZ],[airportGate[0],airportApproachZ],airportGate,vanNuysAirport.driveRoute[1]],21)
 ]);
 const rect=b=>freeze([...b]);
 function horizontalRiverSpan(z,half){
@@ -65,7 +74,9 @@ export function regionalAccessHeight(x,z,previous,{vehicle=false,bodyHeight=1.64
   const passage=freewayVehiclePassages.find(p=>Math.abs(z-p.z)<p.halfWidth-.65);
   if(!passage||bodyHeight+.05>freewayPassageCeiling(x,z))return null;
  }
- if(pointNearRiver(x,z)&&!bridge)return null;
+ // The older west bridge retains its own deck and railing physics in the
+ // basin plan. Let that exact support resolve after these new roads.
+ if(pointNearRiver(x,z)&&!bridge)return basinBridges.some(b=>inside(x,z,b.bounds))?undefined:null;
  return 0;
 }
 export function regionalAccessSolidHeight(x,z){

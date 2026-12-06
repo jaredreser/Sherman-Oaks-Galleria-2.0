@@ -9,9 +9,9 @@ import {venturaCenterZ,sepulvedaCenterX} from '../dist/road-grid.mjs';
 import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
 import {crossingLegs} from '../dist/ventura-junction-plan.mjs';
 import {venturaPoint} from '../dist/road-grid.mjs';
-import {basinBounds,basinLandingClearance,basinRoads,basinInsideRect,basinWorldBounds,futureAirportParcel} from '../dist/sepulveda-basin-plan.mjs';
+import {basinLawnPlots,basinLandingClearances,basinRoads,basinInsideRect,basinInsidePolygon,basinWorldBounds,futureAirportParcel} from '../dist/sepulveda-basin-plan.mjs';
 
-assert(districtPalms.length>=430,'The fuller fan planting must expand the established district');
+assert(districtPalms.length>=400,'Substantial fuller fan planting remains after clearing the relocated basin and airport routes');
 assert.deepEqual([...new Set(districtPalms.map(p=>p.style))].sort(),['date','fan','feather']);
 const quadrants=new Map(),zones=new Map();
 const rect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
@@ -19,7 +19,8 @@ for(const palm of districtPalms){
  assert(districtPalmSiteClear(...palm.p),palm.id+' violates a protected site');
  const [x,z]=palm.p;
  assert(basinInsideRect(x,z,basinWorldBounds),palm.id+' is outside the playable region');
- for(const area of [basinBounds,basinLandingClearance,futureAirportParcel])
+ for(const plot of basinLawnPlots)assert(!basinInsidePolygon(x,z,plot),palm.id+' crowds the recreation grounds');
+ for(const area of [...basinLandingClearances,futureAirportParcel])
   assert(!basinInsideRect(x,z,area),palm.id+' crowds the basin, landing or reserved airport');
  for(const b of districtBuildings)assert(!pointInOutline(x,z,b.outline||rect(b.bounds)),palm.id+' inside '+b.id);
  for(const home of fleetHomes){
@@ -38,7 +39,9 @@ for(const palm of districtPalms){
   assert.equal(heightAt(x,z,0,0,open,modern),null,palm.id+' is missing from actual walking support');
 }
 for(const count of quadrants.values())assert(count>=30,'Each map quadrant needs substantial palms');
-for(const zone of ['ventura','sepulveda','hayvenhurst','camarillo','freeway','neighborhood'])assert(zones.get(zone)>10,'Missing '+zone+' planting');
+// Camarillo's row is cleared by the dam's east landing corridor. The other
+// established boulevards and all map quadrants retain their palm planting.
+for(const zone of ['ventura','sepulveda','hayvenhurst','freeway','neighborhood'])assert(zones.get(zone)>10,'Missing '+zone+' planting');
 assert(zones.get('northern-neighborhood')>=35,'The expanded north needs its own scattered palms');
 
 // Physical clearance at actual lanes, both curbs, and the occupied runway.

@@ -15,7 +15,8 @@ const seeds=[];
 [[720,-260],[720,-95],[730,80],[735,240]].forEach((p,i)=>seeds.push({p,yaw:Math.PI/2,style:types[(i+2)%6],sector:'Northeast back streets'}));
 [1145,1240,1335,1430].forEach((z,i)=>seeds.push({p:[sepulvedaCenterX(z)+95,z],yaw:Math.PI/2,style:types[(i+1)%6],sector:'Sepulveda southeast',frontage:'sepulveda'}));
 [1030,1150,1270].forEach((z,i)=>seeds.push({p:[sepulvedaCenterX(z)-95,z],yaw:-Math.PI/2,style:types[(i+3)%6],sector:'Sepulveda southwest',frontage:'sepulveda'}));
-[[-510,-211],[-590,-210],[-510,-113],[-595,-112]].forEach((p,i)=>seeds.push({p,yaw:i<2?Math.PI:0,style:i%2?'spanish-office':'walkup',sector:'West of the freeway'}));
+// Move these existing parcels south of the dam and its two launch corridors.
+[[-760,25],[-650,25],[-760,130],[-650,130]].forEach((p,i)=>seeds.push({p,yaw:i<2?Math.PI:0,style:i%2?'spanish-office':'walkup',sector:'West of the freeway'}));
 // The two western fictional shops now sit behind Genesta Park, preserving
 // their identities while giving the park its requested Ventura frontage.
 [-984,-898,-816].forEach((x,i)=>seeds.push({p:[x,i<2?183+i*2:venturaCenterZ(x)-85],yaw:Math.PI+venturaYaw,style:types[i],

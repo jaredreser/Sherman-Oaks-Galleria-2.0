@@ -1,6 +1,9 @@
-// A compact airport at Jared's requested northeast map location. Horizontal
-// coordinates use the tracing grid (0.31 m/unit), heights and dimensions metres.
+// Preserve the complete compact airport layout and translate it into the
+// northern parcel above Hayvenhurst. Horizontal coordinates use the tracing
+// grid (0.31 m/unit); heights and aircraft dimensions remain in metres.
 const M=.31,freeze=Object.freeze;
+export const airportOffset=freeze([-2055,-2000]);
+export const airportPoint=(x,z)=>[x+airportOffset[0],z+airportOffset[1]];
 const rect=([w,n,e,s])=>freeze([[w,n],[e,n],[e,s],[w,s]].map(freeze));
 const inside=(x,z,[w,n,e,s],m=0)=>x>=w-m&&x<=e+m&&z>=n-m&&z<=s+m;
 const bounds=freeze([675,-1480,1435,-930]);
@@ -34,12 +37,30 @@ const planes=freeze([plane('airport-light-plane',[929,-1180],-Math.PI/2),plane('
 const lights=freeze([runway.bounds[0]-3,runway.bounds[2]+3].flatMap(x=>Array.from({length:10},(_,i)=>freeze([x,runway.north+12+i*(runway.south-runway.north-24)/9]))));
 const visitorStop=freeze({id:'van-nuys-airport',name:'Van Nuys Airport',directoryName:'Van Nuys Airport · runway and Airwolf',p:freeze([1170,-988]),target:freeze([845,-1230]),height:0,level:0,pitch:.035,fov:72,outdoor:true,regional:true,shared:true});
 const runwayStop=freeze({id:'airport-runway',name:'Van Nuys Airport · runway',p:freeze([1060,-989]),target:freeze([1100,-1390]),height:0,level:0,pitch:.035,fov:62,outdoor:true,regional:true,shared:true});
-export const vanNuysAirport=freeze({id:'van-nuys-airport',name:'Van Nuys Airport',bounds,collisionBounds,outline:rect(bounds),runway,runwayOutline:rect(runway.bounds),apron,apronOutline:rect(apron),taxiway,access,accessOutline,driveRoute,taxiAccessOutline,airwolfPad,helipadRadius,hangars,terminal,tower,windsock,entranceSign,planes,lights,visitorStop,runwayStop,
+export const airportLocalLayout=freeze({id:'van-nuys-airport',name:'Van Nuys Airport',bounds,collisionBounds,outline:rect(bounds),runway,runwayOutline:rect(runway.bounds),apron,apronOutline:rect(apron),taxiway,access,accessOutline,driveRoute,taxiAccessOutline,airwolfPad,helipadRadius,hangars,terminal,tower,windsock,entranceSign,planes,lights,visitorStop,runwayStop,
  discovery:freeze({p:freeze([884,-1040]),height:0,radius:130}),stops:freeze([visitorStop,runwayStop]),buildings:freeze([...hangars.map(h=>({...h,outline:rect(h.bounds)})),{id:'airport-terminal',...terminal,outline:rect(terminal.bounds)},{id:'airport-control-tower',bounds:tower.roof,outline:rect(tower.roof),height:tower.roofTop}]),buildingOutlines:freeze([...hangars.map(b=>rect(b.bounds)),rect(terminal.bounds),rect(tower.roof)]),
  planeFootprints:freeze(planes.map(p=>rect([-p.wing.w,p.fuselage.n,p.wing.w,p.fuselage.s]).map(a=>airportPlanePoint(p,...a))))});
+const worldPoint=p=>freeze(airportPoint(...p)),worldPoints=ps=>freeze(ps.map(worldPoint));
+const worldBounds=([w,n,e,s])=>freeze([...airportPoint(w,n),...airportPoint(e,s)]);
+const worldStop=s=>freeze({...s,p:worldPoint(s.p),target:worldPoint(s.target)});
+const worldVisitorStop=worldStop(visitorStop),worldRunwayStop=worldStop(runwayStop);
+export const vanNuysAirport=freeze({...airportLocalLayout,offset:airportOffset,
+ bounds:worldBounds(bounds),collisionBounds:worldBounds(collisionBounds),outline:worldPoints(airportLocalLayout.outline),
+ runway:freeze({...runway,bounds:worldBounds(runway.bounds),center:runway.center+airportOffset[0],north:runway.north+airportOffset[1],south:runway.south+airportOffset[1]}),
+ runwayOutline:worldPoints(airportLocalLayout.runwayOutline),apron:worldBounds(apron),apronOutline:worldPoints(airportLocalLayout.apronOutline),taxiway:worldBounds(taxiway),
+ access:worldPoints(access),accessOutline:worldPoints(accessOutline),driveRoute:worldPoints(driveRoute),taxiAccessOutline:worldPoints(taxiAccessOutline),airwolfPad:worldPoint(airwolfPad),
+ hangars:freeze(hangars.map(h=>freeze({...h,bounds:worldBounds(h.bounds)}))),
+ terminal:freeze({...terminal,bounds:worldBounds(terminal.bounds),canopy:worldBounds(terminal.canopy)}),
+ tower:freeze({...tower,base:worldBounds(tower.base),cabin:worldBounds(tower.cabin),roof:worldBounds(tower.roof)}),
+ windsock:freeze({...windsock,p:worldPoint(windsock.p)}),entranceSign:freeze({...entranceSign,bounds:worldBounds(entranceSign.bounds),posts:worldPoints(entranceSign.posts)}),
+ planes:freeze(planes.map(p=>freeze({...p,p:worldPoint(p.p)}))),lights:worldPoints(lights),visitorStop:worldVisitorStop,runwayStop:worldRunwayStop,
+ discovery:freeze({...airportLocalLayout.discovery,p:worldPoint(airportLocalLayout.discovery.p)}),stops:freeze([worldVisitorStop,worldRunwayStop]),
+ buildings:freeze(airportLocalLayout.buildings.map(b=>freeze({...b,bounds:worldBounds(b.bounds),outline:worldPoints(b.outline),...(b.canopy?{canopy:worldBounds(b.canopy)}:{})}))),
+ buildingOutlines:freeze(airportLocalLayout.buildingOutlines.map(worldPoints)),planeFootprints:freeze(airportLocalLayout.planeFootprints.map(worldPoints))});
 export const airportStops=vanNuysAirport.stops;
 const overlaps=(h,height,bottom,top)=>h<top&&h+height>bottom;
 export function airportSolidsAt(x,z){
+ x-=airportOffset[0];z-=airportOffset[1];
  // Most walking and vehicle probes are elsewhere in the Valley. Return one
  // immutable empty value before allocating or transforming aircraft points.
  if(!inside(x,z,collisionBounds))return noSolids;

@@ -1,4 +1,4 @@
-import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
+import {vanNuysAirport,airportPoint} from './van-nuys-airport-plan.mjs';
 
 // Deliberately compact game proportions, not surveyed aircraft dimensions.
 // Local -Z is the nose. Keep the overhead rotor separate from the ground hull
@@ -19,4 +19,4 @@ export const airwolfHome=Object.freeze({
 });
 
 export const airwolfStop=Object.freeze({id:'airwolf',name:'Airwolf helipad',level:0,height:0,
- p:Object.freeze([870,-1001]),target:vanNuysAirport.airwolfPad,pitch:.025,fov:62,outdoor:true,regional:true,shared:true});
+ p:Object.freeze(airportPoint(870,-1001)),target:vanNuysAirport.airwolfPad,pitch:.025,fov:62,outdoor:true,regional:true,shared:true});

@@ -40,7 +40,7 @@ import {motorInnBounds,motorInnWing,motorInnFixture} from './motor-inn.mjs';
 import {freewayHeight,freewayDeck,westPoint,serviceStreet,camarillo} from './freeway-plan.mjs';
 import {streetGrid,onBoulevard,hayvenhurstPostBlocks,onSepulveda,venturaPoint} from './road-grid.mjs';
 import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
-import {basinHeightAt,basinStops} from './sepulveda-basin-plan.mjs';
+import {basinHeightAt,basinDamRaisedHeight,basinStops} from './sepulveda-basin-plan.mjs';
 import {regionalAccessHeight,regionalAccessStops} from './regional-access-plan.mjs';
 import {genestaPark,genestaParkGroundBlocked} from './genesta-park-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
@@ -212,6 +212,10 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(parking!==undefined)return parking;
  const tower=executiveTowerHeight(x,z,previous);
  if(tower!==undefined)return tower;
+ // The east dam ramp crosses above the 405. Its upper deck only takes
+ // precedence when the walker is already at that elevation.
+ const raisedDam=basinDamRaisedHeight(x,z,previous);
+ if(raisedDam!==undefined)return raisedDam;
  const regional=regionalRoadHeight(x,z,previous);
  if(regional!==undefined)return regional;
  const highway=freewayHeight(x,z,previous,openTunnel);
