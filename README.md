@@ -1,6 +1,12 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Southern Hayvenhurst house
+
+**A photo-based split-level house stands on the east side of Hayvenhurst's southern turnaround.** Follow the street all the way south from Ventura to find its tan facade, double garage, projecting upper story and large white-framed tan panel. Tall palms frame the driveway and raised stone entrance steps. Shallow gray roofs cover an asymmetric lower wing around a curved courtyard pool, with hedges, a date palm and flowering vines completing the garden.
+
+The model follows the supplied street and aerial photographs while using the requested compact game placement. It appears in the three developed eras. Open `#hayvenhurst-house` for the street-side view. Its driveway meets the turnaround, and the stone steps rise to the closed garden gate. The new discovery brings the catalog to 54 areas, with the existing 31 Easter eggs and 48 vehicles.
+
 ## Sepulveda apartments, restored Ventura frontage and clearer map edges
 
 **The new apartment complex stands across Sepulveda from Fire Station 88, just south of the college entrance road.** Its west-facing exterior follows Jared's supplied photograph: a broad tan two-story facade, shallow brown roof, central entrance gable, white-framed windows, green front lawn, hedge-lined path, tall feather palms and dense tropical planting. The entrance approach and front garden remain open to explore. The building appears in all three developed eras, with a neutral map label and no invented apartment name or street address. Open `#sepulveda-apartments` for its street-side viewpoint.
@@ -185,7 +191,7 @@ The requested landmarks now occupy these locations:
 
 The storefronts, forecourts, signs, walkways, map footprints, collision and visits move together. Mobil turns 180 degrees to face its new road approach, with a northbound pump loop. Blockbuster’s ticket uses solid royal blue and yellow with an unlit, opaque material, retaining its colors under the scene lighting. Its VHS interior remains open. Existing vehicle homes and saved discovery IDs remain stable.
 
-The compact district's **336 palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Fuller fan palms fill safe spaces throughout the retained neighborhoods. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs, the crossings, parks, airport and college grounds. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
+The compact district's **344 palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Fuller fan palms fill safe spaces throughout the retained neighborhoods. The Sepulveda apartment garden and southern Hayvenhurst house add photo-based planting to that shared plan. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs, the crossings, parks, airport and college grounds. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
 
 The driving chase camera now passes thin streetlight poles and overhead signal arms smoothly. It no longer mistakes those fixtures for solid walls rising from the ground. A separate camera clearance query retains building, roof, terrain and furniture protection. Aircraft continue to use physical flight collision, including palm trunks. The narrow new trunks likewise do not force a sudden driving-camera retraction.
 

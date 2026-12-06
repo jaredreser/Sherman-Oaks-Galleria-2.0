@@ -44,6 +44,7 @@ import {northRetailFlightHeight,northRetailRoofHeight} from './north-retail-plan
 import {valleyCollegeFlightHeight,valleyCollegeRoofHeight} from './valley-college-plan.mjs';
 import {fashionSquareFlightHeight,fashionSquareRoofHeight} from './fashion-square-plan.mjs';
 import {apartmentFlightHeight,apartmentRoofHeight} from './sepulveda-apartments-plan.mjs';
+import {southernHouseFlightHeight,southernHouseRoofHeight} from './hayvenhurst-house-plan.mjs';
 import {onBoulevard,hayvenhurstSignalHeight} from './road-grid.mjs';
 import {modernBuildings,modernCanopies,modernEntranceCanopyHeight,modernEntranceOverhangHeight,modernRotunda,modernSurfaces,modernStairs,modernInside} from './modern-galleria-plan.mjs';
 import {wildernessHeightAt,wildernessSolidHeight} from './wilderness.mjs';
@@ -127,6 +128,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  lift(valleyCollegeFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
  lift(fashionSquareFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,ignoreStreetFixtures}));
  lift(apartmentFlightHeight(x,z));
+ lift(southernHouseFlightHeight(x,z));
  for(const h of roadHeights(x,z,true))lift(h);
  lift(airportFlightHeight(x,z));
  // This northern airport parcel is clear of the older city landmarks.
@@ -159,7 +161,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  lift(liberaceSolidHeight(x,z));
  lift(hayvenhurstSolidHeight(x,z));
  for(const b of districtBuildings){
-  if(b.id==='north-garage'||b.id==='executive-garage'||b.id==='castle-park'||b.id==='fire-station-88'||b.id==='sepulveda-apartments'||b.id==='liberace-house'||b.id==='hayvenhurst-estate'||modern&&replaced.has(b.id)||!inRect(x,z,b.bounds)||b.outline&&!pointInOutline(x,z,b.outline))continue;
+  if(b.id==='north-garage'||b.id==='executive-garage'||b.id==='castle-park'||b.id==='fire-station-88'||b.id==='sepulveda-apartments'||b.id==='hayvenhurst-house'||b.id==='liberace-house'||b.id==='hayvenhurst-estate'||modern&&replaced.has(b.id)||!inRect(x,z,b.bounds)||b.outline&&!pointInOutline(x,z,b.outline))continue;
   const officeRoof=cornerOfficeRoofHeight(b.id);
   if(officeRoof!==undefined)lift(officeRoof);
   else if(b.id==='courtyard-marriott'){
@@ -316,7 +318,8 @@ function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  const fashion=wilderness?undefined:fashionSquareRoofHeight(car.x,car.z);
  const residence=wilderness?undefined:scatteredHouseRoofHeight(car.x,car.z);
  const apartments=wilderness?undefined:apartmentRoofHeight(car.x,car.z);
- const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,retail,college,fashion,residence,apartments,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
+ const southernHouse=wilderness?undefined:southernHouseRoofHeight(car.x,car.z);
+ const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,retail,college,fashion,residence,apartments,southernHouse,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
   .filter(h=>Number.isFinite(h)&&h<=car.y+.3).sort((a,b)=>b-a);
  const solid=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
  if(!Number.isFinite(solid)||!wilderness&&pointNearRiver(car.x,car.z)&&!roadHeights(car.x,car.z).length&&!Number.isFinite(basin)&&!Number.isFinite(access))return null;

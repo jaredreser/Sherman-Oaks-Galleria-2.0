@@ -46,6 +46,7 @@ import {buildEncinoCarWash} from './encino-car-wash.mjs';
 import {buildMobilStation} from './mobil-station.mjs';
 import {buildFireStation} from './fire-station.mjs';
 import {buildSepulvedaApartments} from './sepulveda-apartments.mjs';
+import {buildHayvenhurstHouse} from './hayvenhurst-house.mjs';
 import {buildVanNuysAirport} from './van-nuys-airport.mjs';
 import {buildSepulvedaBasin} from './sepulveda-basin.mjs';
 import {buildAnimationStudio} from './animation-studio.mjs';
@@ -343,7 +344,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   }
   if(b.id==='castle-park')return; // The complete enterable park is built below.
   if(b.id==='fire-station-88')return; // The station exterior and forecourt are built below.
-  if(b.id==='sepulveda-apartments')return; // Shared photo-derived walls and garden below.
+  if(b.id==='sepulveda-apartments'||b.id==='hayvenhurst-house')return; // Shared photo-derived walls and garden below.
   if(b.id==='motor-inn-wing')return; // Drawn with the motor inn and its covered court entrance.
   if(b.id==='motor-inn-777'){
    buildMotorInn({canvasMap,material,slab,box,beam,panel,add,at,quad,iron,white,wood,curb,dark,paint});return;
@@ -504,6 +505,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  buildValleyCollege(boulevardKit);
  buildFashionSquare(boulevardKit);
  buildSepulvedaApartments(boulevardKit);
+ buildHayvenhurstHouse(boulevardKit);
  buildVanNuysAirport(boulevardKit);
  const basinDetails=buildSepulvedaBasin(boulevardKit);
  buildStCyril(boulevardKit);
