@@ -17,6 +17,7 @@ import {northGarageBounds,northGarageHeight,northRoofLaunch} from './north-parki
 import {northLinkHeight,garageDeckRise} from './north-garage-stairs.mjs';
 import {toggleFlight,advanceFlight,flightSolidHeight,rotorClear} from './delorean-flight.mjs';
 import {airportGroundBlocked} from './van-nuys-airport-plan.mjs';
+import {imperialRooftopHeight,imperialRooftopCeiling} from './imperial-rooftop-plan.mjs';
 import {wildernessHeightAt} from './wilderness.mjs';
 import {castleParkVehicleBlocked} from './castle-park-plan.mjs';
 import {fireStationPlan,fireStationVehicleBlocked} from './fire-station-plan.mjs';
@@ -132,6 +133,11 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  // An overhead slab removed by a truck below is not an invisible driving
  // surface, and its lower passage is usable only within a normal step.
  const existingSurface=(h,protectedSupport=true)=>h===null||worldDamage.surfaceRemoved(x,z,h,{support:protectedSupport})?passage??null:h;
+ // The retained studio tower has a real 49.60 m deck. The shared roof plan
+ // rejects its service block, parapets and display before generic roof
+ // support can mistake an obstacle's top for an adjacent drivable surface.
+ const imperialRoof=imperialRooftopHeight(x,z,previous,{bodyHeight,margin:.16});
+ if(imperialRoof!==undefined)return existingSurface(imperialRoof,false);
  const regional=regionalRoadHeight(x,z,previous,true);
  if(regional!==undefined)return existingSurface(regional);
  const highway=freewayVehicleHeight(x,z,previous);
@@ -186,7 +192,7 @@ function launchHeight(x){
 // Match the existing rendered parking slabs, ramp undersides and low headers.
 // Only taller custom bodies use this extra gate; ordinary cars keep their routes.
 function parkingCeiling(x,z,floor){
- let ceiling=executiveParkingCeiling(x,z,floor);
+ let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor));
  const overhead=(bottom,top=bottom)=>{if(top>floor+.05)ceiling=Math.min(ceiling,bottom)};
  if(inRect(x,z,northGarageBounds)){
   // buildNorthArrival leaves this rectangle open for four .19 m ramp flights.

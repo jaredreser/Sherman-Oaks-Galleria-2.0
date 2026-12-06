@@ -178,8 +178,11 @@ for(const z of [estate.gallery.display.centerZ+2.6/SCALE,estate.gallery.display.
 for(const x of [streetX(-254.6),streetX(-246.6),streetX(-238.6)])readableFrom([x,941],[x,.98,estate.gallery.bounds[1]+.61]);
 readableFrom([streetX(-246),961],[streetX(-246),1.66,estate.gallery.bounds[3]-.35]);
 const labels=canvases.flatMap(canvas=>canvas.getContext('2d').texts||[]).map(t=>String(t.text));
-for(const name of ['MICHAEL JACKSON','THRILLER','THE WHITE GLOVE','STAGE ICONS','OFF THE WALL','BAD'])
+for(const name of ['MICHAEL JACKSON','THRILLER','MUSIC & MOVEMENT','STAGE ICONS','OFF THE WALL','BAD'])
  assert(labels.some(label=>label.includes(name)),name+' is spelled out on a real display texture');
+assert(!estateMeshes.some(({material})=>/white glove/i.test(material.name)),'The relocated glove must not remain as a second sculpture at Hayvenhurst');
+const estateCaptions=estateMeshes.find(({material})=>material.name==='Hayvenhurst memorabilia captions')?.material.map.image.getContext('2d').texts||[];
+assert(!estateCaptions.some(({text})=>String(text).includes('THE WHITE GLOVE')),'The vacated glove case now describes its replacement music panel');
 
 function resources(){
  const sets={geometries:new Set(),materials:new Set(),textures:new Set()};

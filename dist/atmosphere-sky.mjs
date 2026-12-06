@@ -6,8 +6,8 @@ import {celestialShader} from './sky-celestial.mjs';
 // sky, its shadows, and the building orange at once.
 export const ATMOSPHERE_PALETTES={
  day:{horizon:0xcbe3ed,midSky:0x8abbe3,zenith:0x3476bc,cloud:0xfffdf5,shade:0x92acc5,cover:.49,sky:0xedf3ff,ground:0xc0b6a4,sun:0xfff1da,fill:0xffdfbd,ambient:1.70,key:2.85,indoor:.55,outdoor:.48,exposure:1.08,fog:0xc4d4d7,haze:0xd8dce0,direction:[-12,45,-13]},
- cloudy:{horizon:0xd8e3e7,midSky:0xb1c9dc,zenith:0x7098bd,cloud:0xf9f8f2,shade:0x91a5ba,cover:.405,sky:0xe0eafa,ground:0xadb0af,sun:0xfff4e3,fill:0xffe6ce,ambient:1.78,key:.85,indoor:.72,outdoor:.32,exposure:1.02,fog:0xbecdd2,haze:0xd0d9de,direction:[-22,47,-8]},
- sunset:{horizon:0xf3be91,midSky:0xb1a0bc,zenith:0x50679f,cloud:0xffdfb8,shade:0xa88ba6,cover:.49,sky:0xc9c9e7,ground:0xb0998b,sun:0xffce96,fill:0xffd8b7,ambient:1.28,key:1.90,indoor:.94,outdoor:.39,exposure:1.02,fog:0xc6a9a6,haze:0xd1b9af,direction:[-53,21,-31]},
+ cloudy:{horizon:0xaeb7bd,midSky:0x858f9b,zenith:0x626e80,cloud:0xcbd1d8,shade:0x465364,cover:.94,sky:0xd0d8e3,ground:0xa0a4aa,sun:0xe3e9ef,fill:0xe9e4df,ambient:1.62,key:.24,indoor:.78,outdoor:.38,exposure:1.02,fog:0x9aa7b3,haze:0xb3bdc8,direction:[-22,47,-8]},
+ sunset:{horizon:0xffae65,midSky:0xe789a4,zenith:0x605996,cloud:0xffa3c7,shade:0x85618f,cover:.49,sky:0xe2bfd6,ground:0xb59889,sun:0xffc18a,fill:0xffc3c4,ambient:1.28,key:1.90,indoor:.94,outdoor:.39,exposure:1.02,fog:0xcf9f9e,haze:0xd8aab3,direction:[-53,21,-31]},
  night:{horizon:0x2c3d59,midSky:0x182d4a,zenith:0x0a142c,cloud:0x657b9b,shade:0x293b59,cover:.57,sky:0x9badce,ground:0x636473,sun:0xc2d6f3,fill:0xffd4a0,ambient:.62,key:.42,indoor:1.0,outdoor:.24,exposure:.94,fog:0x35465d,haze:0x666b7e,direction:[-36,22,-32]}
 };
 
@@ -48,6 +48,32 @@ export const atmosphereFragmentShader=`
   float a=mix(mix(skyHash3(i),skyHash3(i+vec3(1.,0.,0.)),f.x),mix(skyHash3(i+vec3(0.,1.,0.)),skyHash3(i+vec3(1.,1.,0.)),f.x),f.y);
   float b=mix(mix(skyHash3(i+vec3(0.,0.,1.)),skyHash3(i+vec3(1.,0.,1.)),f.x),mix(skyHash3(i+vec3(0.,1.,1.)),skyHash3(i+1.),f.x),f.y);
   return mix(a,b,f.z);
+ }
+ // Cloudy has an unbroken, lower stratus ceiling rather than extra fair-
+ // weather cumulus. Domain-warped layers build broad rain banks and finer
+ // scud, with no blue holes or sharp solar disc through the cloud deck.
+ float rainField(vec2 p){
+  vec2 warp=vec2(skyNoise(p*.48+6.1),skyNoise(p*.48+28.7))-.5;
+  p+=warp*1.25;
+  return skyNoise(p)*.55+skyNoise(p*2.07+4.3)*.27+skyNoise(p*4.13+17.2)*.13+skyNoise(p*8.29)*.05;
+ }
+ vec3 rainCeiling(vec3 d){
+  float h=max(d.y,0.);
+  vec2 p=d.xz*(3.25/max(.20,h+.20))+vec2(11.6,24.1);
+  float banks=rainField(p*.77);
+  float nearby=rainField(p*1.52+vec2(18.4,-7.3));
+  float lightSlope=banks-rainField(p*.77+vec2(-.18,.12));
+  float silver=clamp(.37+banks*.47+lightSlope*1.65,0.,1.);
+  vec3 ceiling=mix(darkCloud,litCloud,silver);
+  float underbelly=smoothstep(.39,.67,nearby)*smoothstep(.08,.28,h);
+  ceiling=mix(ceiling,darkCloud,underbelly*.58);
+  float rim=pow(clamp(1.-abs(nearby-.48)*8.,0.,1.),2.);
+  ceiling+=vec3(.048,.050,.052)*rim*(1.-underbelly);
+  float lightDistance=length(d-lightDir);
+  float veiledSun=exp(-lightDistance*lightDistance/.19);
+  ceiling=mix(ceiling,litCloud,veiledSun*.17);
+  // Humid distant air softens the storm banks into a pale gray horizon.
+  return mix(horizon,ceiling,smoothstep(-.025,.22,h));
  }
  void cloudPuff(vec2 p,vec2 center,vec2 radius,float depth,inout vec4 surface,inout float opacity){
   vec2 q=(p-center)/radius;
@@ -107,14 +133,20 @@ export const atmosphereFragmentShader=`
  void main(){
   vec3 d=normalize(ray);
   float h=max(d.y,0.);
+  if(cloudy>.5){gl_FragColor=vec4(clamp(rainCeiling(d),0.,1.),1.);return;}
   vec3 sky=mix(horizon,midSky,smoothstep(0.,.31,h));
   sky=mix(sky,zenith,smoothstep(.18,.93,h));
   vec2 bearing=normalize(d.xz+vec2(.00001));
   vec2 lightBearing=normalize(lightDir.xz+vec2(.00001));
   float sunSide=pow(max(dot(bearing,lightBearing),0.),3.);
-  // The amber afterglow stays near the setting sun. Above it the sky remains
-  // lavender and blue, with a much quieter rose band on the opposite horizon.
-  sky+=dusk*sunSide*(1.-smoothstep(.03,.38,h))*vec3(.065,.015,-.025);
+  // Broad orange afterglow rises into rose, then violet overhead. Its warmth
+  // peaks near the setting sun; pink billows keep their violet undersides.
+  if(dusk>.5){
+   vec3 duskHorizon=mix(vec3(.96,.46,.47),horizon,.54+.46*sunSide);
+   sky=mix(duskHorizon,midSky,smoothstep(0.,.49,h));
+   sky=mix(sky,zenith,smoothstep(.29,.96,h));
+   sky+=sunSide*(1.-smoothstep(.03,.48,h))*vec3(.10,.018,-.035);
+  }
   float lightDistance=length(d-lightDir);
   if(night>.5){
    sky=nightCelestials(sky,d,lightDir);

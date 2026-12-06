@@ -2,9 +2,9 @@ import * as T from './vendor/three.module.min.js';
 
 // The graphic sun is an intentional synthwave composition, fixed due north
 // with its centre on the horizon. Its upper semicircle remains above ground.
-export const RETROWAVE_SUN=Object.freeze({direction:Object.freeze([0,0,-1]),radius:.34});
+export const RETROWAVE_SUN=Object.freeze({direction:Object.freeze([0,0,-1]),radius:.46});
 export const RETROWAVE_PALETTE={
- horizon:0xb52c9d,midSky:0x532683,zenith:0x080d2b,
+ horizon:0xda319f,midSky:0x932d88,zenith:0x080d2b,
  cloud:0xd398ed,shade:0x411d6b,cover:.5,
  sky:0xc4acff,ground:0x843d96,sun:0xff92cb,fill:0x76cfe9,
  ambient:1.22,key:1.65,indoor:.88,outdoor:.50,exposure:1.02,
@@ -55,8 +55,8 @@ export const retrowaveFragmentShader=`
   float triangle=step(mix(local.x,1.-local.x,flip),local.y);
   vec2 seed=vec2(mod(cell.x,24.),cell.y*2.+triangle);
   float tint=retroHash(seed+5.31),brightness=retroHash(seed+43.8);
-  vec3 facet=mix(vec3(.17,.17,.64),vec3(.57,.08,.56),tint);
-  facet=mix(facet,vec3(.24,.08,.53),step(.72,tint)*.48);
+  vec3 facet=mix(vec3(.23,.15,.65),vec3(.87,.15,.62),tint);
+  facet=mix(facet,vec3(.42,.09,.59),step(.72,tint)*.38);
   float faceStrength=.16+.20*brightness;
   faceStrength*=smoothstep(.01,.11,h)*(1.-smoothstep(.72,.96,h));
   sky=mix(sky,facet,faceStrength);

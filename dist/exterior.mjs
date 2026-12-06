@@ -41,6 +41,7 @@ import {buildMobilStation} from './mobil-station.mjs';
 import {buildFireStation} from './fire-station.mjs';
 import {buildVanNuysAirport} from './van-nuys-airport.mjs';
 import {buildAnimationStudio} from './animation-studio.mjs';
+import {buildImperialRooftop} from './imperial-rooftop.mjs';
 import {animationStudio} from './animation-studio-plan.mjs';
 import {buildCornerOffice} from './corner-office.mjs';
 import {buildIntersectionFurniture} from './intersection-furniture.mjs';
@@ -302,6 +303,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
    const service=[w+8,n+11,w+(e-w)*.43,n+(s-n)*.48];
    slab(service,floors*fh+1.08,1.08,sill);
    if(snowCaps)shape(rectOutline(service),[],floors*fh+1.095,snowCaps);
+   buildImperialRooftop({canvasMap,material,slab,box,panel,beam,cylinder,shape,sign,add,at,quad,snowCaps});
   }
  }
  for(const b of districtBuildings){

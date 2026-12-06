@@ -17,6 +17,8 @@ import {mulberryPizza} from '../dist/mulberry-pizza-plan.mjs';
 import {houseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {blockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
 import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
+import {imperialRooftop,imperialGloveStop} from '../dist/imperial-rooftop-plan.mjs';
+import {hayvenhurstEstate} from '../dist/hayvenhurst-estate-plan.mjs';
 
 const fresh=()=>{
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
@@ -29,7 +31,7 @@ const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
  {areas:38,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
-  eggs:30,eras:4,portals:1});
+  eggs:31,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
  assert.equal(new Set(items.map(item=>item.id)).size,items.length,`${group} IDs must be unique`);
  assert.ok(items.every(item=>typeof item.id==='string'&&item.label),`${group} needs readable labels`);
@@ -273,9 +275,30 @@ for(const egg of Object.values(animationStudioDiscoveries)){
  assert.equal(progress.has('areas','animation-studio'),false,'Studio needs an actual visit inside');
  assert.equal(progress.has('areas','tower-records-interior'),false,'Tower browsing needs an actual visit inside');
 }
+// The moved glove is a separate rooftop find. The old gallery visit remains
+// valid, but it cannot discover the glove or leak through the studio below.
+for(const era of ['brick','photo','modern']){
+ const {progress,observer}=fresh(),egg=imperialRooftop.discovery,state=stateAt(imperialGloveStop,era);
+ observer.sample(stateAt(hayvenhurstEstate.discovery,era));
+ assert(progress.has('eggs',hayvenhurstEstate.discovery.id),'The estate collection keeps its existing discovery');
+ observer.sample({...state,height:0});
+ observer.sample({...state,height:state.height+2});
+ observer.sample({...state,yaw:state.yaw+Math.PI});
+ observer.sample({...state,era:'wilderness'});
+ observer.sample(stateAt({p:imperialRooftop.pad.center,target:egg.target,height:egg.height},era));
+ observer.sample(stateAt({p:imperialRooftop.glove.p,target:egg.p,height:egg.height},era));
+ assert(!progress.has('eggs',egg.id),'Gallery, street, flight, pad, display solid and wrong direction cannot reveal the glove');
+ assert.equal(heightAt(state.gx,state.gz,state.height,0,era==='brick',era==='modern'),egg.height,'The inspection spot is physically reachable');
+ observer.sample(state);
+ assert(progress.has('eggs',egg.id),'Looking at the glove from its rooftop approach records the Easter egg');
+ const found=progress.snapshot().counts.eggs.found;
+ observer.sample(state);
+ assert.equal(progress.snapshot().counts.eggs.found,found,'Repeated rooftop visits do not duplicate the glove');
+ assert.equal(progress.has('areas','animation-studio'),false,'The rooftop cannot count as a studio interior visit');
+}
 {
  const {progress,observer}=fresh();
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 38 reachable areas including Van Nuys Airport, the P.F. Chang’s horse, pool-hall interior, video store and pizza patio, interior/wall and wilderness gating, 16 era/floor/facing-gated props, two studio discoveries, moved specialty vehicles, two-metre driving, and tunnel keepsakes.');
+console.log('Exploration observer checks passed: 38 reachable areas, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');

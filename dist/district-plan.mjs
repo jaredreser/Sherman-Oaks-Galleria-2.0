@@ -41,6 +41,7 @@ import {streetGrid,onBoulevard,hayvenhurstPostBlocks,onSepulveda,venturaPoint} f
 import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
 import {animationStudioHeight,animationStudioStop} from './animation-studio-plan.mjs';
+import {imperialRooftopHeight,imperialRooftopStop,imperialGloveStop} from './imperial-rooftop-plan.mjs';
 import {cornerOfficeHeight} from './corner-office-plan.mjs';
 import {intersectionFurnitureBlocked} from './intersection-furniture-plan.mjs';
 import {mayBounds,northGarageBounds,northParkedCars,northParkingPlaces,northArrivalBlocked} from './north-parking.mjs';
@@ -146,6 +147,7 @@ export const retrowaveHorizon={id:'retrowave-horizon',name:'Northern horizon',le
  p:[501,665],target:[501,-14.03],pitch:Math.atan(8.36/210.7),fov:66,outdoor:true,shared:true};
 export const streetPlaces = [
  animationStudioStop,
+ imperialRooftopStop,imperialGloveStop,
  ...movieVehicleStops,courtyardHotelStop,
  {id:'bike-trip',name:'Red bike · Galleria Lane',directoryName:'Ride the red bike · 1990s Galleria Lane',finish:'photo',level:0,p:[bikeTripStart.x+5,bikeTripStart.z-3],target:bikeStartPoint,pitch:-.36,fov:72,outdoor:true},
  {id:'drive',name:'Galleria Lane · coupe pickup',directoryName:'Drive a coupe · Galleria Lane',level:0,p:westPoint([-57,437.1]),target:westPoint([-64,431]),pitch:-.32,fov:83,outdoor:true},
@@ -194,6 +196,10 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(!inRect(x,z,regionalBounds))return null;
  if(intersectionFurnitureBlocked(x,z,previous))return null;
  if(airportGroundBlocked(x,z,previous))return null;
+ // The open roof shares this footprint with the ground-floor studio. Resolve
+ // its elevation first so landing and exiting never snap down into the suite.
+ const imperialRoof=imperialRooftopHeight(x,z,previous);
+ if(imperialRoof!==undefined)return imperialRoof;
  const studio=animationStudioHeight(x,z,previous);
  if(studio!==undefined)return studio;
  const parking=executiveParkingHeight(x,z,previous);

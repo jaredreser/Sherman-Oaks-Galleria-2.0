@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import * as T from '../dist/vendor/three.module.min.js';
 import {createMallLighting} from '../dist/mall-lighting.mjs';
+import {ATMOSPHERE_PALETTES} from '../dist/atmosphere-sky.mjs';
 
 const scene=new T.Scene(),renderer={shadowMap:{needsUpdate:false}};
 const apply=createMallLighting(scene,renderer);
@@ -52,6 +53,21 @@ function resources(){
  return result;
 }
 const toRgb=hex=>[(hex>>16)/255,((hex>>8)&255)/255,(hex&255)/255];
+// Weather revisions must preserve the approved fair-weather and lunar modes.
+// Their GLSL output is also compared pixel-for-pixel in the native review.
+assert.deepEqual(ATMOSPHERE_PALETTES.day,{horizon:0xcbe3ed,midSky:0x8abbe3,zenith:0x3476bc,cloud:0xfffdf5,shade:0x92acc5,cover:.49,sky:0xedf3ff,ground:0xc0b6a4,sun:0xfff1da,fill:0xffdfbd,ambient:1.70,key:2.85,indoor:.55,outdoor:.48,exposure:1.08,fog:0xc4d4d7,haze:0xd8dce0,direction:[-12,45,-13]});
+assert.deepEqual(ATMOSPHERE_PALETTES.night,{horizon:0x2c3d59,midSky:0x182d4a,zenith:0x0a142c,cloud:0x657b9b,shade:0x293b59,cover:.57,sky:0x9badce,ground:0x636473,sun:0xc2d6f3,fill:0xffd4a0,ambient:.62,key:.42,indoor:1.0,outdoor:.24,exposure:.94,fog:0x35465d,haze:0x666b7e,direction:[-36,22,-32]});
+const storm=ATMOSPHERE_PALETTES.cloudy,sunset=ATMOSPHERE_PALETTES.sunset;
+assert(storm.cover>=.90,'Rain-cloud mode must retain an overcast deck');
+assert(storm.key<=.30&&storm.ambient>=1.4,'Overcast must use diffuse readable lighting, without strong direct sunlight');
+for(const key of ['horizon','midSky','zenith']){
+ const rgb=toRgb(storm[key]);
+ assert(Math.max(...rgb)-Math.min(...rgb)<.16,'Rain clouds must keep a muted slate-gray '+key);
+}
+const orange=toRgb(sunset.horizon),pink=toRgb(sunset.cloud),rose=toRgb(sunset.midSky);
+assert(orange[0]>.95&&orange[0]-orange[2]>.5,'Sunset must retain a visibly orange horizon');
+assert(pink[0]>.95&&pink[2]-pink[1]>.10,'Sunset cloud highlights must remain pink');
+assert(rose[0]-rose[1]>.25&&rose[2]>rose[1],'The sunset middle sky must retain its rose transition');
 let christmasChecks=0,modeChecks=0;
 function checkChristmas(area='outdoor',photo=true){
  apply('xmas',area,photo,false);

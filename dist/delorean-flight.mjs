@@ -18,6 +18,7 @@ import {montanaBankFlightHeight} from './montana-bank-plan.mjs';
 import {executiveParkingSolidHeight} from './executive-parking-plan.mjs';
 import {neighborhoodSolidHeight} from './neighborhood-infill-plan.mjs';
 import {airportFlightHeight,vanNuysAirport} from './van-nuys-airport-plan.mjs';
+import {imperialRooftop,imperialRooftopHeight,imperialRooftopSolidHeight} from './imperial-rooftop-plan.mjs';
 import {station76FlightHeight} from './ventura-76-plan.mjs';
 import {churchFlightHeight} from './st-cyril-plan.mjs';
 import {mcgeesFlightHeight} from './mcgees-storage-plan.mjs';
@@ -157,10 +158,11 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
   }else if(b.id==='seven-eleven'){
    lift(sevenEleven.roof+.03);
    if(inRect(x,z,sevenEleven.roofEquipment))lift(5.16);
-  }else if(b.id==='rubins')lift(5.5);
+  }else if(b.id==='imperial')lift(imperialRooftopSolidHeight(x,z));
+  else if(b.id==='rubins')lift(5.5);
   else if(b.id==='motor-inn-777'||b.id==='motor-inn-wing')lift(6.67);
   else if(b.id==='ventura-commercial')lift(13.16);
-  else lift(b.floors*(b.id==='imperial'?3.10:b.id==='union'?3.03:3.63)+1.10);
+  else lift(b.floors*(b.id==='union'?3.03:3.63)+1.10);
  }
  // Covered courtyard connectors and the two landmarks' off-body canopies.
  if(inRect(x,z,[353,-132,376,-100]))lift(6.55);
@@ -288,7 +290,8 @@ function airClear(car,x,z,y,yaw,blocked,modern,body,allowance=.025,wilderness=fa
  return rotorClear(car,x,z,y,yaw,blocked,modern,body,wilderness,allowance);
 }
 function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
- const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
+ const roof=wilderness?undefined:imperialRooftopHeight(car.x,car.z,imperialRooftop.height,{bodyHeight:body.height,margin:0});
+ const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
   .filter(h=>Number.isFinite(h)&&h<=car.y+.3).sort((a,b)=>b-a);
  const solid=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
  if(!Number.isFinite(solid)||!wilderness&&pointNearRiver(car.x,car.z)&&!roadHeights(car.x,car.z).length)return null;
@@ -309,7 +312,7 @@ export function toggleFlight(car,blocked,modern,body,groundAt,wilderness=false){
  if(car.flightMode==='hover'){
   if(!landingSurface(car,blocked,modern,body,groundAt,wilderness)){
    car.flightStatus='Move over open ground to land';
-   return result(car,false,wilderness?'Move over open grass or the dirt trail to land.':'Move over open ground, a road, or a parking roof to land.');
+   return result(car,false,wilderness?'Move over open grass or the dirt trail to land.':'Move over open ground, a road, a parking roof, or a helipad to land.');
   }
   car.flightMode='landing';car.flightTakeoff=false;car.verticalSpeed=0;car.flightStatus='Landing';
   return result(car,true,'Landing. Press F or Rise to return to hover.');

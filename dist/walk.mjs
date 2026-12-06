@@ -38,6 +38,7 @@ import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
 import {encinoCarWash} from './encino-car-wash-plan.mjs';
 import {mobilStation} from './mobil-station-plan.mjs';
 import {electronicsStop,regionalPlaces,retrowaveHorizon,imperialTowerStop} from './district-plan.mjs';
+import {imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop} from './imperial-rooftop-plan.mjs';
 import {wireTradeCounter} from './trade-counter.mjs';
 import {stockFor} from './store-stock.mjs';
 import {shopFontFamilies} from './shop-signs.mjs';
@@ -448,7 +449,7 @@ const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,fil
 const boulevardParcels=[encinoIhop,encinoMcdonalds,montanaBank,stCyril,ventura76,mcgeesStorage,blockbusterVideo,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
- modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,...executiveParkingStops,neighborhoodStop,...airportStops,airwolfStop];
+ modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...airportStops,airwolfStop];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -563,7 +564,8 @@ function syncViewChoice(){
  horizon.hidden=inWilderness();horizon.disabled=inWilderness();
  airport.hidden=inWilderness();airport.disabled=inWilderness();
  const atHorizon=viewId===retrowaveHorizon.id&&Math.hypot(gx-retrowaveHorizon.p[0],gz-retrowaveHorizon.p[1])<12&&Math.abs(y-retrowaveHorizon.height)<.35;
- choice.value=inWilderness()?'atrium':inRect(gx,gz,vanNuysAirport.bounds)?'airport':atHorizon?'retrowave-horizon':onTowerRoof(gx,gz)||towerRide?.to===executiveTower.roofHeight?'roof':isOutside(gx,gz)&&(!in2000s()||!inRect(gx,gz,modernSiteBounds))?'outside':'atrium';
+ const atImperialRoof=imperialRooftopHeight(gx,gz,y)===imperialRooftop.height;
+ choice.value=inWilderness()?'atrium':inRect(gx,gz,vanNuysAirport.bounds)?'airport':atHorizon?'retrowave-horizon':onTowerRoof(gx,gz)||towerRide?.to===executiveTower.roofHeight?'roof':atImperialRoof||isOutside(gx,gz)&&(!in2000s()||!inRect(gx,gz,modernSiteBounds))?'outside':'atrium';
 }
 function chooseView(value){
  if(inWilderness()){
@@ -705,7 +707,7 @@ function changeFinish(finish,bookmark=false){
   }
   if(driving>=0){const car=cars[driving];[x,z]=world([car.x,car.z]);eyeY=y=car.y;yaw=car.yaw}
   else settleEraPose();
-  const sharedView=onTowerRoof(...grid([x,z]))||inTowerLobby(...grid([x,z]))||viewId===towerEntranceStop.id||viewId===retrowaveHorizon.id||places.some(p=>p.id===viewId&&p.shared);
+  const sharedView=onTowerRoof(...grid([x,z]))||imperialRooftopHeight(...grid([x,z]),y)===imperialRooftop.height||inTowerLobby(...grid([x,z]))||viewId===towerEntranceStop.id||viewId===retrowaveHorizon.id||places.some(p=>p.id===viewId&&p.shared);
   if(!sharedView){
    walkFov=69;lensShift=0;leavingPhoto=false;projectView();
    if(in2000s())viewId=modernPlaces.reduce((best,p)=>Math.hypot(...p.p.map((v,i)=>v-grid([x,z])[i]))<Math.hypot(...best.p.map((v,i)=>v-grid([x,z])[i]))?p:best,modernPlaces[0]).id;
@@ -826,6 +828,7 @@ const mayFootprint=districtBuildings.find(b=>b.id==='may').bounds;
 function isOutside(gx,gz){
  if(inWilderness())return true;
  if(driving>=0&&isFlying(cars[driving]))return true;
+ if(imperialRooftopHeight(gx,gz,y)===imperialRooftop.height)return true;
  if(in2000s())return y>=-.18&&!insideTowerRecords(gx,gz,y);
  if(Math.abs(y)<.34&&insideAnimationStudio(gx,gz))return false;
  if(isOnMallRoof(gx,gz,y))return true;
@@ -836,6 +839,7 @@ function isOutside(gx,gz){
 }
 const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,...boulevardParcels];
 function streetLocation(gx,gz){
+ if(imperialRooftopHeight(gx,gz,y)===imperialRooftop.height)return 'Imperial Bank · Rooftop helipad';
  if(inside(gx,gz,executiveParking.outline))return 'Executive parking · '+(Math.abs(y-executiveParking.roof)<.34?'Roof deck':'Deck '+(Math.round(y/executiveParking.rise)+1));
  const sharedStop=places.find(p=>p.id===viewId&&p.shared);
  if(sharedStop&&Math.hypot(gx-sharedStop.p[0],gz-sharedStop.p[1])<12&&Math.abs(y-(sharedStop.height??0))<.35)return sharedStop.name;
@@ -957,6 +961,13 @@ function updateLabels(){
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','tower-controls','screen-portal-hint'])$(id).hidden=true;
   $('level').textContent=(in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s')+' · FLIGHT';
   $('location-name').textContent=fleetHomes[driving].profile+' · Above Sherman Oaks';
+  updateCarPrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
+ }
+ if(imperialRooftopHeight(towerX,towerZ,y)===imperialRooftop.height){
+  currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
+  for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','tower-controls','screen-portal-hint'])$(id).hidden=true;
+  $('level').textContent=(in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s')+' · ROOFTOP';
+  $('location-name').textContent='Imperial Bank · Rooftop helipad';
   updateCarPrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
  if(towerRide||onTowerRoof(towerX,towerZ)||inTowerLobby(towerX,towerZ)){

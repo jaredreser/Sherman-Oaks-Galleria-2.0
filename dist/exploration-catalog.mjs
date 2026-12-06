@@ -22,6 +22,7 @@ import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
 import {valleyTributes} from './valley-tributes.mjs';
 import {liberaceHouse} from './liberace-house-plan.mjs';
 import {hayvenhurstEstate,insideHayvenhurstGallery} from './hayvenhurst-estate-plan.mjs';
+import {imperialRooftop,imperialRooftopHeight} from './imperial-rooftop-plan.mjs';
 
 const classic=['brick','photo'],developed=[...classic,'modern'];
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
@@ -87,6 +88,7 @@ export const explorationCatalog=Object.freeze({
   entry('roof-jump','North garage jump'),entry('tunnel-keepsakes','Tunnel keepsakes'),
   ...valleyTributes.map(t=>entry(t.discovery,t.title)),
   entry(hayvenhurstEstate.discovery.id,'Michael Jackson memorabilia'),
+  entry(imperialRooftop.discovery.id,imperialRooftop.discovery.name),
   ...Object.values(animationStudioDiscoveries).map(({id,name})=>entry(id,name))
  ]),
  eras:entries([entry('brick','1980s'),entry('photo','1990s'),entry('modern','2000s'),entry('wilderness','1880s')]),
@@ -152,6 +154,10 @@ export function createExplorationObserver(progress){
   if(developed.includes(state.era)&&!progress.has('eggs',jacksonDisplay.id)&&insideHayvenhurstGallery(state.gx,state.gz)&&
    Math.abs(state.height-jacksonDisplay.height)<.30&&distance(state.gx,state.gz,jacksonDisplay.p)<4.5&&
    facing(state,jacksonDisplay.target)&&clearPath(state,jacksonDisplay.p,jacksonDisplay.height))record('eggs',jacksonDisplay.id);
+  const roofGlove=imperialRooftop.discovery;
+  if(roofGlove.eras.includes(state.era)&&!progress.has('eggs',roofGlove.id)&&Math.abs(state.height-roofGlove.height)<.30&&
+   distance(state.gx,state.gz,roofGlove.p)<roofGlove.radius&&imperialRooftopHeight(state.gx,state.gz,state.height)===roofGlove.height&&
+   facing(state,roofGlove.target)&&clearPath(state,roofGlove.p,roofGlove.height))record('eggs',roofGlove.id);
   if(state.era!=='wilderness'&&Array.isArray(state.cars))for(const index of specialIndices){
    const id=vehicleProgressId(fleetHomes[index],index),car=state.cars[index];
    if(progress.has('specialFound',id)||!car||![car.x,car.z,car.y].every(Number.isFinite))continue;

@@ -53,7 +53,12 @@ function checkRetrowave(area,photo,natural){
  assert.equal(material.toneMapped,false,'The graphic sky should retain its authored colors');
  assert.equal(dome.renderOrder,-100,'The infinite sky must render behind the world');
  assert.deepEqual(material.uniforms.sunDirection.value.toArray(),[0,0,-1],'The huge sun must face due north with its center on the horizon');
- assert.equal(material.uniforms.sunRadius.value,.34,'The huge sun must retain its intended angular radius');
+ const radius=material.uniforms.sunRadius.value;
+ assert(radius>=.44&&radius<=.49,'The enlarged sun must span roughly 50 to 56 degrees while staying half-set');
+ assert(Math.tan(radius)/Math.tan(.34)>1.35,'The graphic sun must be visibly wider than its previous size');
+ const middle=material.uniforms.midSky.value,horizon=material.uniforms.horizon.value;
+ assert(middle.x>.5&&middle.x>middle.z,'The Retrowave middle sky must now favor pink over blue');
+ assert(horizon.x>.8&&horizon.z>.55&&horizon.y<.25,'The low Retrowave sky must retain a bright saturated pink');
  assert.equal(material.uniforms.sunDirection.value.length(),1);
  assert(renderer.toneMappingExposure>0&&renderer.toneMappingExposure<2);
  const key=lights.find(light=>light.isDirectionalLight&&light.castShadow);

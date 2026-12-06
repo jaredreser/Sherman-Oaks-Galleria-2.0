@@ -11,7 +11,7 @@ const M=.31;
 const atlasSize=512;
 export const hayvenhurstMemorabiliaRegions=Object.freeze({
  header:{x:0,y:0,w:512,h:72},
- jacket:{x:0,y:80,w:256,h:68},glove:{x:256,y:80,w:256,h:68},
+ jacket:{x:0,y:80,w:256,h:68},music:{x:256,y:80,w:256,h:68},
  style:{x:0,y:152,w:256,h:68},replicas:{x:256,y:152,w:256,h:68},
  offTheWall:{x:0,y:230,w:170,h:80},thriller:{x:171,y:230,w:170,h:80},bad:{x:342,y:230,w:170,h:80},
  history:{x:0,y:320,w:512,h:192}
@@ -28,7 +28,7 @@ export function buildHayvenhurstMemorabilia({canvasMap,material,box,panel,beam,c
  const red=material('Hayvenhurst memorabilia Thriller red',0xbd292f,{roughness:.62});
  const dark=material('Hayvenhurst memorabilia charcoal',0x191d22,{roughness:.7});
  const lining=material('Hayvenhurst memorabilia pale backing',0xe5dfcd,{roughness:.9});
- const white=material('Hayvenhurst memorabilia white glove',0xf2f1e5,{roughness:.45,metalness:.06});
+ const white=material('Hayvenhurst memorabilia white stage socks',0xf2f1e5,{roughness:.45,metalness:.06});
  const silver=material('Hayvenhurst memorabilia silver sequins',0xa9c0c9,{roughness:.28,metalness:.65});
  const gold=material('Hayvenhurst memorabilia gold records',0xc6a355,{roughness:.38,metalness:.56});
  const wood=material('Hayvenhurst memorabilia walnut cases',0x45332b,{roughness:.77});
@@ -46,7 +46,7 @@ export function buildHayvenhurstMemorabilia({canvasMap,material,box,panel,beam,c
   }
   tile('header','MICHAEL JACKSON','HAYVENHURST TRIBUTE DISPLAY');
   tile('jacket','THRILLER','Red-and-black jacket · 1983');
-  tile('glove','THE WHITE GLOVE','Sequined stage style');
+  tile('music','MUSIC & MOVEMENT','Rhythm · dance · imagination');
   tile('style','STAGE ICONS','Fedora · loafers · white socks');
   tile('replicas','A MUSICAL FAMILY','Stylized commemorative replicas');
   tile('offTheWall','OFF THE WALL','1979');tile('thriller','THRILLER','1982');tile('bad','BAD','1987');
@@ -100,7 +100,7 @@ export function buildHayvenhurstMemorabilia({canvasMap,material,box,panel,beam,c
  localBox(0,.075,.375,gallery.display.width,.15,.75,wood);
  localBox(0,2.93,.085,6.9,.58,.10,wood);
  localArt('header',0,2.93,.143,6.8,.55);
- for(const [u,label] of [[-2.6,'jacket'],[0,'glove'],[2.6,'style']])caseAt(u,label);
+ for(const [u,label] of [[-2.6,'jacket'],[0,'music'],[2.6,'style']])caseAt(u,label);
 
  // The bold V-shaped contrast, raised collar and sleeve cuffs make the red
  // jacket recognizable even when the visitor is still crossing the court.
@@ -116,18 +116,13 @@ export function buildHayvenhurstMemorabilia({canvasMap,material,box,panel,beam,c
  localBox(-2.6,.99,.33,.85,.052,.016,dark);
  for(const side of [-1,1])localBox(-2.6+side*.29,1.23,.34,.18,.018,.018,dark);
 
- // A raised five-finger silhouette and fixed silver diamonds suggest sequins
- // without animation, particles, or alpha layers.
- const glove=[[-.18,-.28],[.18,-.28],[.20,-.04],[.40,.10],[.46,.28],[.39,.36],[.30,.29],[.22,.18],
-  [.19,.55],[.15,.71],[.08,.70],[.06,.56],[.04,.25],[.02,.76],[-.05,.80],[-.12,.74],[-.12,.26],
-  [-.17,.69],[-.24,.71],[-.30,.65],[-.26,.20],[-.31,.50],[-.38,.51],[-.42,.45],[-.35,.02],[-.30,-.13],[-.24,-.28]];
- polygon(glove,white,0,1.44,.25,.065);
- localBox(-.02,1.18,.30,.45,.17,.08,silver);
- for(const [x,y,r] of [[-.20,-.09,.028],[.03,-.08,.024],[-.10,.06,.028],[.11,.10,.022],[-.20,.24,.023],
-  [-.07,.29,.026],[-.08,.48,.019],[-.07,.66,.021],[.13,.50,.021],[-.23,.53,.023],[-.34,.37,.018],
-  [.32,.22,.023],[-.15,-.19,.020],[.11,-.20,.026],[-.26,.09,.021]]){
-  polygon([[x-r,y],[x,y-r],[x+r,y],[x,y+r]],silver,0,1.44,.321,.008);
- }
+ // The glove now lives beside the Imperial tower helipad. Keep this gallery
+ // complete with a gold-record music panel rather than an empty display case.
+ localGeometry(new T.CircleGeometry(.64,48),gold,0,1.66,.23);
+ localGeometry(new T.CircleGeometry(.22,32),dark,0,1.66,.241);
+ localGeometry(new T.CircleGeometry(.048,16),silver,0,1.66,.249);
+ for(const radius of [.31,.42,.53,.59])localGeometry(new T.TorusGeometry(radius,.007,3,48),wood,0,1.66,.245);
+ localBox(0,.99,.24,1.34,.085,.035,gold);
 
  // A dark felt fedora, pale socks and rounded loafers form the third display.
  localBox(2.6,.91,.40,1.72,.075,.70,wood);
@@ -169,5 +164,5 @@ export function buildHayvenhurstMemorabilia({canvasMap,material,box,panel,beam,c
  const historyX=gw+13.0,historyZ=gs-.20;
  panel([historyX-5.3,historyZ],[historyX+5.3,historyZ],1.66,1.31,.08,wood);
  artwork([historyX+5.1,historyZ-.15],[historyX-5.1,historyZ-.15],1.66,1.23,'history');
- return {atlas,displays:['Thriller jacket','White glove','Fedora and loafers','Off the Wall','Thriller','Bad']};
+ return {atlas,displays:['Thriller jacket','Music and movement','Fedora and loafers','Off the Wall','Thriller','Bad']};
 }

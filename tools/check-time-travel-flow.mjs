@@ -42,6 +42,7 @@ import {airwolfHome,airwolfStop} from '../dist/airwolf-plan.mjs';
 import {houseOfBilliards,insideHouseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {blockbusterVideo,insideBlockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
 import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
+import {imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop} from '../dist/imperial-rooftop-plan.mjs';
 import {insideCornerOffice} from '../dist/corner-office-plan.mjs';
 import {createTapSpeed} from '../dist/tap-speed.mjs';
 import * as castleArcade from '../dist/castle-arcade-plan.mjs';
@@ -158,6 +159,7 @@ function harness(){
  const location=new URL('https://example.test/');
  const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,montanaBank,montanaBankInside,executiveParking,executiveParkingStops,neighborhoodStop,vanNuysAirport,airportStops,airwolfHome,airwolfStop,insideCornerOffice,roofServiceLanding,
   movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,
+  imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,regionalBounds,northGarageBounds,rampModel:null,
@@ -481,6 +483,33 @@ for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards
  assert.equal(store.y,stop.height??0,'Storefront arrival height: '+id);
 }
 console.log('Neighborhood controller passed: storefronts, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.');
+
+// A rooftop visit stays on the 49.60 m roof, including an era change made
+// after walking away from its hidden bookmark. No public link reveals it.
+for(const era of ['brick','photo','modern'])for(const stop of [imperialRooftopStop,imperialGloveStop]){
+ const test=harness(),r=test.ctx,rf=test.flow;
+ assert(rf.changeFinish(era));r.ready=true;r.timeTravel=travel.unlockTimeTravel(r.timeTravel);
+ assert(rf.go(rf.linkedPlace(stop.id),false));
+ assert.equal(r.timeTravel.era,era);assert.equal(r.y,imperialRooftop.height);
+ assert.equal(rf.walkHeight(...plan.grid([r.x,r.z])),imperialRooftop.height);
+ assert.equal(rf.isOutside(...plan.grid([r.x,r.z])),true);
+ rf.actualUpdateLabels();
+ assert.equal(test.get('location-name').textContent,'Imperial Bank · Rooftop helipad');
+ assert.match(test.get('level').textContent,/ROOFTOP/);
+ assert.equal(test.get('street-switch').value,'outside','The high roof is outside even above the 2000s plaza footprint');
+ assert.equal(test.get('visit-action').hidden,true,'A rooftop visitor must not see a ground-level studio action');
+ assert(getDirectoryPlaces(era).every(p=>p.id!==stop.id),'The Easter egg roof is absent from the public Directory');
+ const pose=()=>[r.x,r.z,r.y,r.eyeY,r.yaw,r.pitch,r.walkFov,r.viewId];
+ const before=pose();
+ for(const next of ['brick','photo','modern']){
+  assert(rf.changeFinish(next));assert.deepEqual(pose(),before,'Shared roof bookmark preserves position and lens');
+ }
+ r.viewId=null;
+ const walked=pose();assert(rf.changeFinish('photo'));assert.deepEqual(pose(),walked,'Walking away from bookmark still preserves the roof on an era change');
+ assert(rf.changeFinish('wilderness'));assert.equal(r.y,0,'The natural landscape does not retain an invisible roof');
+ assert(rf.changeFinish('photo'));assert.deepEqual(pose(),walked,'Wilderness return restores the exact rooftop walking pose');
+}
+console.log('Imperial rooftop controller passed: two hidden bookmarks, outdoor labels, 49.60 m walking, three-era pose continuity and exact wilderness return.');
 
 // Exercise the production lighting dropdown, including changes after lockout.
 // Each different setting restores exactly five switches without granting the
