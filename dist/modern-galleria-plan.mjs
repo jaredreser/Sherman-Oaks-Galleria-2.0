@@ -35,7 +35,7 @@ export const modernStairs=[
  // Their feet clear the diagonal plaza edge and the corner flights stop
  // before the adjoining stair's side rail, so the whole entrance is usable.
  stair('ventura-plaza-steps',P([96,839]),P([134,839]),29,0,1.2,8,{wide:true,rails:true}),
- stair('corner-plaza-steps',P([64,943.333333333]),P([102,943.333333333]),24,0,1.2,8,{wide:true,rails:true}),
+ stair('corner-plaza-steps',P([64,943.333333333]),P([102,943.333333333]),24,0,1.2,8,{wide:true,rails:true,bow:3.9}),
  stair('sepulveda-plaza-steps',P([143.391304348,1021]),P([143.391304348,985.333333333]),21.75,0,1.2,8,{wide:true,rails:true}),
  stair('sepulveda-court-steps',P([632,1018]),P([632,971]),10.5,0,1.2,8,{wide:true,rails:true}),
  stair('north-parking-steps',P([1080,716]),P([1039,709]),11,0,1.2,8,{wide:true,rails:true}),
@@ -99,14 +99,115 @@ const liftCenter=shift(center,0,-6.0);
 export const modernLift={bounds:[liftCenter[0]-3.8,liftCenter[1]-3.8,liftCenter[0]+3.8,liftCenter[1]+3.8],base:-5.15,height:20.4};
 export const modernRotunda={p:center,outerRadius:12,innerRadius:7.2,heights:modernFloorHeights,roofHeight:17.6,roofRadius:12.6,wallSegments:[],lift:modernLift};
 export const modernCanopies=[{id:'promenade-canopy',poly:poly([[259,834],[616,834],[616,884],[259,884]]),...(()=>{const b=bounds(poly([[259,834],[616,834],[616,884],[259,884]]));return {west:b[0],north:b[1],east:b[2],south:b[3]}})(),roofWest:16.1,roofEast:14.5}];
+// The lower glass roof at the street entrance is separate from the taller
+// promenade roof. The renderer and flying-car collision share this surface.
+const entranceNear=poly([[182,846],[202,921]]),entranceFar=poly([[267,832],[270,894]]);
+export const modernEntranceCanopy={id:'corner-entrance-canopy',near:entranceNear,far:entranceFar,
+ poly:[entranceNear[0],entranceNear[1],entranceFar[1],entranceFar[0]],bayCount:6,beamDepth:.46};
+export const modernEntranceCanopyPoint=(u,v)=>mix(mix(entranceNear[0],entranceNear[1],v),mix(entranceFar[0],entranceFar[1],v),u);
+export const modernEntranceCanopyLevel=(u,v)=>12.2+1.9*u-2.15*v;
+const entranceRoofTriangles=Array.from({length:modernEntranceCanopy.bayCount},(_,i)=>{
+ const a=i/modernEntranceCanopy.bayCount,b=(i+1)/modernEntranceCanopy.bayCount;
+ const corners=[[a,0],[a,1],[b,1],[b,0]].map(([u,v])=>({p:modernEntranceCanopyPoint(u,v),y:modernEntranceCanopyLevel(u,v)}));
+ return [[corners[0],corners[1],corners[2]],[corners[0],corners[2],corners[3]]];
+}).flat();
+export function modernEntranceCanopyHeight(x,z){
+ for(const [a,b,c] of entranceRoofTriangles){
+  const bx=b.p[0]-a.p[0],bz=b.p[1]-a.p[1],cx=c.p[0]-a.p[0],cz=c.p[1]-a.p[1];
+  const dx=x-a.p[0],dz=z-a.p[1],det=bx*cz-bz*cx;
+  const u=(dx*cz-dz*cx)/det,v=(bx*dz-bz*dx)/det;
+  if(u>=-1e-8&&v>=-1e-8&&u+v<=1+1e-8)return a.y+u*(b.y-a.y)+v*(c.y-a.y);
+ }
+}
+// Street-facing roof projections use the same vertices in the renderer and
+// flight collision. Their narrow overhangs sit outside the building polygons.
+const entranceOffset=(p,n,m)=>[p[0]+n[0]*m/MODERN_SCALE,p[1]+n[1]*m/MODERN_SCALE];
+function entranceNormal(a,b,center){
+ const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+ const direction=(a[0]-center[0])*(-dz)+(a[1]-center[1])*dx>0?1:-1;
+ return [-dz/length*direction,dx/length*direction];
+}
+const pavilion=modernBuildings.find(b=>b.id==='tower-records'),pavilionCenter=P([320,936]);
+const pavilionStreet=pavilion.poly.slice(9,21),pavilionNormals=pavilionStreet.slice(1).map((b,i)=>entranceNormal(pavilionStreet[i],b,pavilionCenter));
+const pavilionRoofPath=distance=>pavilionStreet.map((p,i)=>{
+ const a=pavilionNormals[Math.max(0,i-1)],b=pavilionNormals[Math.min(pavilionNormals.length-1,i)];
+ const divisor=(1+a[0]*b[0]+a[1]*b[1])*MODERN_SCALE;
+ return [p[0]+(a[0]+b[0])*distance/divisor,p[1]+(a[1]+b[1])*distance/divisor];
+});
+const pavilionRoofInner=pavilionRoofPath(-.14),pavilionRoofOuter=pavilionRoofPath(1.05);
+export const modernPavilionRoof={inner:pavilionRoofInner,outer:pavilionRoofOuter,
+ poly:[...pavilionRoofInner,...pavilionRoofOuter.slice().reverse()],height:pavilion.height+.60,copingHeight:.085};
+const entranceWing=modernBuildings.find(b=>b.id==='cheesecake'),entranceWingCenter=P([186,788]);
+export const modernEntranceFacades=[4,5,6,7].map(edge=>{
+ const a=entranceWing.poly[edge],b=entranceWing.poly[(edge+1)%entranceWing.poly.length],n=entranceNormal(a,b,entranceWingCenter);
+ const l=entranceOffset(a,n,.13),r=entranceOffset(b,n,.13),span=Math.hypot(r[0]-l[0],r[1]-l[1])*MODERN_SCALE;
+ const count=Math.max(1,Math.round(span/3.6));
+ const bays=Array.from({length:count},(_,i)=>{
+  const left=mix(a,b,i/count),right=mix(a,b,(i+1)/count),eyebrowLeft=mix(left,right,.035),eyebrowRight=mix(left,right,.965);
+  return {left,right,blade:[entranceOffset(left,n,.08),entranceOffset(left,n,.54)],eyebrowLeft,eyebrowRight,
+   eyebrow:[entranceOffset(eyebrowLeft,n,.12),entranceOffset(eyebrowRight,n,.12),entranceOffset(eyebrowRight,n,1.08),entranceOffset(eyebrowLeft,n,1.08)]};
+ });
+ const pierCount=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*MODERN_SCALE/7.2));
+ return {edge,a,b,n,span,bays,piers:Array.from({length:pierCount+1},(_,i)=>mix(a,b,i/pierCount))};
+});
+export const modernEntranceMonogram={origin:P([163,848]),normal:[1,0],offset:.34,base:16.1,strokes:[
+ [[.63,1.12],[.28,1.58],[-.79,1.46],[-.70,.38]],
+ [[-.70,.38],[-.64,-.26],[.20,-.38],[.53,.14]],
+ [[.53,.14],[.84,.59],[.67,1.14],[.28,1.43]],
+ [[.28,1.43],[.71,1.53],[.69,1.83],[.98,1.67]],
+ [[-.07,-.24],[-.82,-.46],[-.63,-.87],[.08,-.86]],
+ [[.08,-.86],[1.30,-.87],[.66,-1.84],[-.08,-1.94]],
+ [[-.08,-1.94],[-.84,-2.08],[-.94,-1.79],[-.96,-1.63]]
+]};
+function entrancePanelFootprint(a,b,depth){
+ const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),n=[-dz/length,dx/length];
+ return [entranceOffset(a,n,-depth/2),entranceOffset(b,n,-depth/2),entranceOffset(b,n,depth/2),entranceOffset(a,n,depth/2)];
+}
+export const modernEntranceOverhangs=[
+ {kind:'pavilion-roof',poly:modernPavilionRoof.poly,height:modernPavilionRoof.height+modernPavilionRoof.copingHeight/2},
+ {kind:'monogram',poly:rect([modernEntranceMonogram.origin[0]+(.34-.042)/MODERN_SCALE,
+  modernEntranceMonogram.origin[1]-.96/MODERN_SCALE,modernEntranceMonogram.origin[0]+(.34+.042)/MODERN_SCALE,
+  modernEntranceMonogram.origin[1]+1.30/MODERN_SCALE]),height:16.1+1.83+.042},
+ ...modernEntranceFacades.flatMap(({a,b,n,bays,piers})=>[
+  {kind:'parapet',poly:entrancePanelFootprint(entranceOffset(a,n,.13),entranceOffset(b,n,.13),.19),height:entranceWing.height+.64},
+  ...piers.map(([x,z])=>({kind:'facade-pier',poly:rect([x-.24/MODERN_SCALE,z-.24/MODERN_SCALE,x+.24/MODERN_SCALE,z+.24/MODERN_SCALE]),height:entranceWing.height-2.6})),
+  ...bays.flatMap(bay=>[
+   {kind:'eyebrow',poly:bay.eyebrow,height:13.94+.055/2},
+   {kind:'window-blade',poly:entrancePanelFootprint(...bay.blade,.26),height:10.02+7.84/2}
+  ])
+ ])
+].map(projection=>({...projection,bounds:bounds(projection.poly)}));
+const projectionEdgeMargin=.04/MODERN_SCALE;
+const entranceProjectionBounds=bounds(modernEntranceOverhangs.flatMap(projection=>projection.poly));
+function onEntranceProjection(x,z,{poly,bounds:[w,n,e,s]}){
+ if(x<w-projectionEdgeMargin||x>e+projectionEdgeMargin||z<n-projectionEdgeMargin||z>s+projectionEdgeMargin)return false;
+ if(modernInside(x,z,poly))return true;
+ // Include the slim coping and strut widths along the canonical edge.
+ return poly.some((a,i)=>{
+  const b=poly[(i+1)%poly.length],dx=b[0]-a[0],dz=b[1]-a[1],length2=dx*dx+dz*dz;
+  const t=length2?Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/length2)):0;
+  return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<=projectionEdgeMargin;
+ });
+}
+export function modernEntranceOverhangHeight(x,z){
+ const [w,n,e,s]=entranceProjectionBounds;
+ if(x<w-projectionEdgeMargin||x>e+projectionEdgeMargin||z<n-projectionEdgeMargin||z>s+projectionEdgeMargin)return undefined;
+ let top;
+ for(const projection of modernEntranceOverhangs)if(onEntranceProjection(x,z,projection))top=Math.max(top??-Infinity,projection.height);
+ return top;
+}
 export const modernFountain={p:P([130,937]),radius:3.75,base:1.2,height:.55};
 const palm=(u,v,height=8.8)=>({p:P([u,v]),base:1.2,height});
 export const modernPalms=[
  palm(268,846,7.5),palm(358,872,7.8),palm(455,846,7.5),palm(546,872,8.0),
- palm(186,992,9.5),palm(276,1003,9.8),palm(387,1006,10.1),{...palm(512,1008,9.5),p:[445.2,258]},
+ palm(186,992,13.5),palm(276,1003,15.3),palm(387,1006,14.7),{...palm(512,1008,9.5),p:[445.2,258]},
+ palm(137,749,14.2),palm(137,703,15.6),palm(137,660,14.9),
  palm(612,930,7.4),palm(680,928,7.8),palm(905,746,8.5),palm(994,719,8.3)
 ];
-export const modernPlanters=[{p:P([623,906]),radius:.75,base:1.2,height:.62},{p:P([672,908]),radius:.75,base:1.2,height:.62}];
+export const modernPlanters=[
+ ...[[136,749],[136,703],[136,660],[186,992],[276,1003],[387,1006]].map(p=>({p:P(p),base:1.2,radius:.94,height:1.55,hedge:true})),
+ ...[[111,899],[108,968],[158,980]].map(p=>({p:P(p),base:1.2,radius:.23,height:4.65,lamp:true})),
+ {p:P([623,906]),radius:.75,base:1.2,height:.62},{p:P([672,908]),radius:.75,base:1.2,height:.62}];
 export const modernTables=[
  ...[[167,861],[197,867],[226,870]].map(p=>({p:P(p),base:1.2,umbrella:true})),
  ...[[600,816],[635,795],[675,795]].map(p=>({p:P(p),base:1.2,umbrella:false}))
@@ -140,8 +241,8 @@ export const modernShopSigns=[
  sign('tower-records-promenade','TOWER RECORDS',[373,883],[307,883],4.3,.85,'tower'),
  sign('cheesecake-factory','The Cheesecake Factory',[209,833],[270,766],4.25,.8,'red'),
  sign('cheesecake-ventura','The Cheesecake Factory',[147.35,774],[147.35,832],5.40,.60,'red'),
- sign('galleria','galleria',[147.35,747],[147.35,843],16.15,1.65,'brand'),
- sign('sherman-oaks','SHERMAN OAKS',[147.35,753],[147.35,837],17.46,.52,'stone'),
+ sign('galleria','galleria',[147.35,747],[147.35,843],16.08,2.08,'brand'),
+ sign('sherman-oaks','SHERMAN OAKS',[147.35,753],[147.35,837],17.58,.60,'raised'),
  // Facing into the real circular court: DSW south, cinema in the middle,
  // fitness north. The Ventura elevation keeps only Cheesecake and Galleria.
  rotundaSign('dsw','DSW SHOE WAREHOUSE',.18,7.1,9.90,.76,'white'),
@@ -169,7 +270,7 @@ const rotundaStop=(id,name,signId,height,extra={})=>{
  return stop(id,name,p,middle,{height,level:height>9?2:height>5?1:0,pitch:Math.atan2(board.y-height-1.64,distance),...extra});
 };
 export const modernPlaces=[
- stop('modern-corner','2000s · Fountain plaza',P([112,890]),P([244,927]),{pitch:.11,fov:75}),
+ stop('modern-corner','2000s · Fountain plaza',P([61,961]),P([211,890]),{height:0,pitch:.247,fov:60}),
  stop('modern-promenade','Glass-covered promenade',P([282,859]),P([574,859]),{pitch:.08,fov:73}),
  stop('modern-rotunda','Circular retail court',shift(center,9.9,0),center,{pitch:.20,fov:76}),
  stop('modern-cheesecake','The Cheesecake Factory',P([235,869]),P([235,808]),{pitch:.10}),

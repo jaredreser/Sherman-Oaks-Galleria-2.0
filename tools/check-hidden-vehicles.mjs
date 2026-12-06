@@ -15,7 +15,9 @@ const approaches=new Map([
  ['tmnt-van',[[-245,-169],[-285,-169],[-285,-245],[-402,-245]]],
  ['ferris-ferrari',[[-129,480],[-129,320],[-297,320]]],
  ['kitt',[[760,550],[760,420]]],
- ['batmobile-1989',[[461,630],[461,749],[208,749]]],
+ // The photographed Valley Center garage occupies the former direct line.
+ // Follow its open south side from Sepulveda to the hidden parking apron.
+ ['batmobile-1989',[[461,630],[461,800],[288,800],[288,749],[208,749]]],
  ['optimus-prime',[[1050,590],[1050,480]]]
 ]);
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)*SCALE;

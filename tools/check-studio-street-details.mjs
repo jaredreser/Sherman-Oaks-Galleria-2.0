@@ -83,6 +83,19 @@ assert.equal(intersectionPayphones.length,10,'Ten additional payphones');
 assert.equal(intersectionMailboxes.length,4,'Four blue collection boxes');
 assert.equal(intersectionStreetlights.length,6,'Six additional streetlights');
 assert.equal(new Set(intersectionFurnitureSolids.map(p=>p.id)).size,20,'Distinct fixture placements');
+// Measure the actual footprint around the crossing, including Robinson’s
+// independent historic pair. A label on a still-crowded sidewalk would pass
+// a check that merely grouped items by name.
+const distances=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])*SCALE;
+const junction=[501,569],inJunction=p=>distances(p.p,junction)<=50;
+assert.equal([...intersectionPayphones,...phoneSolids.filter(p=>p.y===0)].filter(inJunction).length,2,'Two payphones by the crossing');
+assert.equal(intersectionMailboxes.filter(inJunction).length,2,'Two collection boxes by the crossing');
+const publicFixtures=[...intersectionPayphones,...intersectionMailboxes];
+for(const p of publicFixtures.filter(p=>!inJunction(p))){
+ assert(distances(p.p,junction)>95,p.id+' should serve another block');
+ for(const other of publicFixtures)
+  if(other!==p)assert(distances(p.p,other.p)>30,p.id+' crowds '+other.id);
+}
 for(const p of intersectionFurnitureSolids){
  for(const x of [-p.width/2-.12,p.width/2+.12])for(const z of [-p.depth/2-.12,p.depth/2+.12])
   assert(!onBoulevard(...local(p,x,z)),p.id+' intrudes into a traffic lane');
@@ -90,13 +103,16 @@ for(const p of intersectionFurnitureSolids){
 }
 // A local-facing ray from right in front of the hood also passes a phone
 // facing the wall. Start these rays on the actual adjacent boulevard instead.
-let streetPhoneRays=0;
+let streetPhoneRays=0,streetMailboxRays=0;
+function curbDistance(item){
+ let distance=0;
+ while(distance<24&&!onBoulevard(...local(item,0,distance)))distance+=.15;
+ assert(distance<24,(item.id||'Robinson’s entrance phone')+' must face its boulevard');
+ return distance;
+}
 function verifyStreetPhone(phone,era,robinsons=false){
  const id=phone.id||'Robinson’s entrance phone';
- let roadDistance=0;
- while(roadDistance<24&&!onBoulevard(...local(phone,0,roadDistance)))roadDistance+=.15;
- assert(roadDistance<24,era+' '+id+' must face its boulevard');
- const origin=v3(local(phone,0,roadDistance+1),1.56);
+ const roadDistance=curbDistance(phone),origin=v3(local(phone,0,roadDistance+1),1.56);
  for(const [part,x,y,z,print] of [
   ['receiver',-.148,1.573,.215,null],
   ['keypad',.085,1.352,.148,'outdoor telephone keys'],
@@ -156,6 +172,15 @@ for(const era of ['brick','photo','modern']){
   if(!streetlight)walk(local(p,0,2),local(p,0,.85),era,era+' '+p.id+' approach');
  }
  for(const p of intersectionPayphones)verifyStreetPhone(p,era);
+ for(const box of intersectionMailboxes){
+  const curb=curbDistance(box);
+  const target=v3(local(box,0,.314),.79);
+  const hit=hitAt(v3(local(box,0,curb+1),1.56),target);
+  assert(hit&&hit.point.distanceTo(target)<.025&&hit.object.material.name==='intersection shared printed details',
+   era+' '+box.id+' postal emblem is hidden from the street');
+  walk(local(box,0,curb),local(box,0,.85),era,box.id+' curb to collection slot');
+  streetMailboxRays++;
+ }
  if(era!=='modern'){
   for(const p of phoneSolids.filter(p=>p.y===0))verifyStreetPhone(p,era,true);
   assert.equal(heightAt(...publicPhones.p,publicPhones.height,0,era==='brick'),publicPhones.height,'Robinson’s public phone saved view');
@@ -190,7 +215,7 @@ for(const era of ['brick','photo','modern']){
   assert.equal(Boolean(face),visible,era+' '+board.name);
   if(visible){
    const hit=hitAt(v3(local(board,0,6),9.15),v3(board.p,9.15));
-   assert.equal(hit?.object,face,board.id+' street-facing artwork');
+   assert(hit?.object===face,board.id+' artwork obscured by '+(hit?.object?.material?.name||'missing geometry'));
    // The Power 106 and Universal displays stand back from the boulevard.
    // Follow the face normal to the first traffic lane for a driver's view.
    let streetView;
@@ -220,6 +245,7 @@ const blue=fixtureMaterials.find(m=>m.name==='intersection public-service blue')
 assert(blue.b>blue.g&&blue.g>blue.r,'Collection boxes must be blue');
 assert.equal(exteriorLights,0,'Street lamps and telephone hoods must add no GPU lights');
 assert(written.some(t=>t==='BATMAN')&&written.some(t=>t.includes('THE ANIMATED SERIES')),'The actual studio atlas contains named Batman artwork');
+assert.equal(streetMailboxRays,12,'Street-facing postal emblem on every collection box in each developed era');
 assert.equal(streetPhoneRays,102,'Three street-facing details on ten common and two historic phones in their eras');
 assert(written.includes('PHONE BOOK')&&written.includes('WXY'),'Phone-book and keypad legends');
 assert(written.includes('U.S. MAIL')&&written.includes('POSTAL SERVICE'),'The mailbox atlas identifies postal collection boxes');
@@ -234,4 +260,4 @@ for(const [i,set] of resources().entries())assert.deepEqual(set,before[i],'Repea
 // The live wilderness transition hides this parent, so every new fixture must
 // remain a descendant and disappear together with the developed neighborhood.
 developedWorld.visible=false;assert.equal(meshes().length,0,'1880s hides all developed street fixtures');
-console.log(`Studio and street details passed: ${artworkRays} actual artwork rays, ${fixtureRays} fixture-face rays, ${streetPhoneRays} street-to-phone sightlines, ${walkingSamples} route samples, 10 phones, 4 blue mailboxes, 6 lamps, both classic Batman discoveries, all developed eras, no added GPU lights, and stable shared resources.`);
+console.log(`Studio and street details passed: ${artworkRays} actual artwork rays, ${fixtureRays} fixture-face rays, ${streetPhoneRays} street-to-phone sightlines, ${streetMailboxRays} street-to-mailbox sightlines, ${walkingSamples} route samples, 10 phones, 4 blue mailboxes, 6 lamps, both classic Batman discoveries, all developed eras, no added GPU lights, and stable shared resources.`);

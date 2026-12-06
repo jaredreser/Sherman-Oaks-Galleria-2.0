@@ -4,13 +4,15 @@ import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
 import {heightAt,RISE,SCALE} from '../dist/plan.mjs';
 import {modernPlaces,modernBuildings,modernStairs,modernSurfaces,modernSiteObstacle,modernSiteHeight,
- modernSourcePoint as P,modernFountain,modernRotunda,modernStairHeight,modernInside,modernShopSigns,modernWayfinding} from '../dist/modern-galleria-plan.mjs';
+ modernSourcePoint as P,modernFountain,modernRotunda,modernStairHeight,modernInside,modernShopSigns,modernWayfinding,
+ modernEntranceCanopyHeight} from '../dist/modern-galleria-plan.mjs';
 import {buildModernGalleria} from '../dist/modern-galleria.mjs';
 import {rubinsBounds} from '../dist/ventura-frontage.mjs';
 import {lowerEscalatorPoint} from '../dist/lower-plaza-plan.mjs';
 import {northGarageBounds} from '../dist/north-parking.mjs';
 import {northLinkHeight} from '../dist/north-garage-stairs.mjs';
 import {advanceCar,createDriveState,carExitPoint,canEnterCar,fleetHomes} from '../dist/driving.mjs';
+import {baseFlightSolidHeight} from '../dist/delorean-flight.mjs';
 const modern=(x,z,h)=>heightAt(x,z,h,0,false,true);
 const legacy=(x,z,h)=>heightAt(x,z,h,0,false,false);
 const near=(a,b,message)=>assert(Math.abs(a-b)<.025,message+` (${a} versus ${b})`);
@@ -208,6 +210,33 @@ const makeCanvas=()=>({getContext:()=>new Proxy({},{
 })});
 const scene=new T.Scene(),rendered=buildModernGalleria(scene,makeCanvas);scene.updateMatrixWorld(true);
 const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);
+// Independent source-plan locations probe glass and steel in the lower
+// entrance roof. Previously the flying car saw only the plaza below it.
+const entranceRoofProbes=[[205,860],[220,880],[250,885],[235.25,873.25],[224,898],[252,851]];
+for(const source of entranceRoofProbes){
+ const p=P(source);
+ ray.set(new T.Vector3((p[0]-150)*SCALE,25,(p[1]-195)*SCALE),down);ray.near=0;ray.far=25;
+ const hits=ray.intersectObject(rendered.group,true);
+ const glazing=hits.find(hit=>hit.object.material.name==='2000s roof glazing'&&hit.point.y>9&&hit.point.y<15);
+ assert(glazing,'Missing lower entrance canopy at source '+source);
+ near(modernEntranceCanopyHeight(...p),glazing.point.y,'Canopy query must match actual glass triangles');
+ const top=hits[0].point.y,solid=baseFlightSolidHeight(...p,true);
+ assert(solid>=top-.025,'Flying DeLorean must clear the rendered canopy and its steel framing at '+source);
+ assert(solid-top<.35,'Canopy flight clearance must stay close to the rendered roof at '+source);
+}
+for(const source of [[170,880],[290,880]])
+ assert.equal(modernEntranceCanopyHeight(...P(source)),undefined,'Entrance canopy must not extend over adjacent open space');
+const glassPanes=rendered.group.children.filter(m=>m.material.name.startsWith('2000s pavilion glazed panel'));
+assert(glassPanes.length===4&&new Set(glassPanes.map(m=>m.material.map)).size===1&&glassPanes[0].material.map,
+ 'The pavilion panes must share a continuous reflected street scene');
+const cornerFlight=modernStairs.find(s=>s.id==='corner-plaza-steps');
+const middle=mix(cornerFlight.a,cornerFlight.b,.48);
+const dx=cornerFlight.b[0]-cornerFlight.a[0],dz=cornerFlight.b[1]-cornerFlight.a[1],length=Math.hypot(dx,dz);
+const cornerSamples=[-.91,-.63,-.38,0,.38,.63,.91].map(side=>{
+ const p=[middle[0]-dz/length*cornerFlight.halfWidth*side,middle[1]+dx/length*cornerFlight.halfWidth*side];
+ const h=modernStairHeight(cornerFlight,...p);samples.push({p,h,label:'bowed plaza nosing '+side});return h;
+});
+assert(cornerSamples[3]>cornerSamples[0],'The rounded center of the run must project toward Ventura');
 assert(paintedLabels.includes('ArcLight CINEMAS'),'The actual sign atlas must render ArcLight');
 for(const old of ['PACIFIC GALLERIA 16','NORTH PARKING','SHOPS · FOUNTAIN PLAZA','CINEMA · ROTUNDA'])assert(!paintedLabels.includes(old),'Stale floating/front label: '+old);
 // Probe the rendered text and its immediate solid backing on every curved
@@ -221,7 +250,8 @@ for(const id of ['tower-records','dsw','arclight','fitness','cheesecake-ventura'
   ray.set(origin,n.clone().negate());ray.near=0;ray.far=1.4;
   const hits=ray.intersectObject(rendered.group,true),text=hits.find(h=>h.object.material.name==='2000s shared sign atlas');
   assert(text,id+' must face the visitor on each facade segment');
-  const backing=hits.find(h=>h.distance>text.distance+.001&&h.object.material.name==='2000s graphite steel');
+  const support=s.style==='brand'||s.style==='raised'?'2000s warm limestone':'2000s graphite steel';
+  const backing=hits.find(h=>h.distance>text.distance+.001&&h.object.material.name===support);
   assert(backing&&backing.distance-text.distance<.02,id+' lettering must lie against its solid fascia');
  }
 }
@@ -231,4 +261,4 @@ for(const {p,h,label} of samples){
  assert(hit,'Missing rendered floor at '+label);
  assert(Math.abs(hit.point.y-h)<.035,`Rendered surface disagrees at ${label}: movement ${h}, triangle ${hit.point.y}`);
 }
-console.log(`Traced 2000s layout passed: all destinations, mounted facade signs, continuous promenade, 3 complete rotunda circuits, 9 stair flights and ${entranceLanes} entrance lanes both ways, ${samples.length} actual triangle checks, parking access and all ${fleetHomes.length} shared cars.`);
+console.log(`Traced 2000s layout passed: all destinations, mounted facade signs, continuous promenade, 3 complete rotunda circuits, 9 stair flights and ${entranceLanes} entrance lanes both ways, ${samples.length} actual triangle checks, ${entranceRoofProbes.length} entrance canopy flight checks, parking access and all ${fleetHomes.length} shared cars.`);

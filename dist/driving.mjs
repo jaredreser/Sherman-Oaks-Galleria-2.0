@@ -1,3 +1,5 @@
+import {cornerOfficeGroundBlocked} from './ventura-office-corners-plan.mjs';
+import {junctionSolidHeight} from './ventura-junction-plan.mjs';
 import {deloreanHome} from './delorean.mjs';
 import {movieVehicleHomes} from './movie-vehicles-plan.mjs';
 import {hiddenVehicleHomes} from './hidden-vehicles-plan.mjs';
@@ -92,7 +94,7 @@ const raisedOldPlazas=[plazaBounds,plazaLink,plazaStairs];
 const raisedModernPlazas=[modernPlaza.poly,...modernStairs.filter(s=>s.wide).map(s=>s.poly)];
 function groundBuilding(x,z,modern){
  if(districtBuildings.some(({id,bounds,outline})=>id!=='north-garage'&&
-  !(modern&&replacedBuildings.has(id))&&inRect(x,z,bounds)&&(!outline||pointInOutline(x,z,outline))))return true;
+  !(modern&&replacedBuildings.has(id))&&(cornerOfficeGroundBlocked(id,x,z)??(inRect(x,z,bounds)&&(!outline||pointInOutline(x,z,outline))))))return true;
  if(sceneryBuildingBounds.some(bounds=>inRect(x,z,bounds)))return true;
  if(modern)return modernBuildings.some(b=>inRect(x,z,b.bounds)&&modernInside(x,z,b.poly))||
   raisedModernPlazas.some(poly=>modernInside(x,z,poly));
@@ -138,7 +140,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(liberace!==undefined)return existingSurface(liberace);
  const hayvenhurst=hayvenhurstSurfaceHeight(x,z,previous,{vehicleHeight:bodyHeight});
  if(hayvenhurst!==undefined)return existingSurface(hayvenhurst);
- if(cornersVehicleBlocked(x,z,previous,bodyHeight)||hayvenhurstPostBlocks(x,z,previous))return passage??null;
+ if(cornersVehicleBlocked(x,z,previous,bodyHeight)||hayvenhurstPostBlocks(x,z,previous)||previous<(junctionSolidHeight(x,z,true)??-Infinity))return passage??null;
  if(mcgeesVehicleBlocked(x,z,previous,bodyHeight)||cadillacVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(station76VehicleBlocked(x,z,previous,bodyHeight)||churchVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(ihopVehicleBlocked(x,z,previous,bodyHeight)||mcdonaldsVehicleBlocked(x,z,previous,bodyHeight))return passage??null;

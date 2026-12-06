@@ -1,33 +1,40 @@
-import {venturaPoint} from './road-grid.mjs';
+import {venturaPoint,venturaYaw} from './road-grid.mjs';
+import {gelsonsPoint} from './gelsons-market-plan.mjs';
+import {carWashPoint} from './encino-car-wash-plan.mjs';
+import {encinoIhop} from './encino-ihop-plan.mjs';
+import {mcgeesStorage} from './mcgees-storage-plan.mjs';
+import {laReinaPoint} from './la-reina-plan.mjs';
 
 // Phones sit on the building side of each sidewalk. All
 // measurements below are metres except the shared, north-up plan coordinates.
 // Keep the broad crossing mouths, store doors and modern plaza stair feet open.
 const SCALE=.31;
-const venturaYaw=-Math.atan(.06);
 const item=(id,corner,p,yaw,width,depth,height,ventura=false)=>Object.freeze({
  id,corner,p:Object.freeze(ventura?venturaPoint(p):p),
  yaw:yaw+(ventura?venturaYaw:0),width,depth,height
 });
+// The open face of each telephone and the collection slot of each box point
+// along local +Z. Keep just two of each at Ventura and Sepulveda.
+const south=venturaYaw,north=Math.PI+venturaYaw,east=Math.PI/2,west=-Math.PI/2;
+const phone=(id,location,p,yaw)=>item(id,location,p,yaw,.86,.54,2.11);
+const mailbox=(id,location,p,yaw)=>item(id,location,p,yaw,.76,.70,1.45);
 export const intersectionPayphones=Object.freeze([
- // The northwest pair fits the gap between the two rebuilt plaza stairs.
- // Local +Z is the open hood, facing its street in both mall layouts.
- item('payphone-nw-ventura-1','northwest',[374.6,504.8],venturaYaw,.86,.54,2.11),
- item('payphone-nw-ventura-2','northwest',[379.1,505.8],venturaYaw,.86,.54,2.11),
- item('payphone-nw-sepulveda','northwest',[449.2,322],Math.PI/2,.86,.54,2.11),
- item('payphone-ne-sepulveda','northeast',[580.6,435],-Math.PI/2,.86,.54,2.11),
- item('payphone-ne-ventura','northeast',[600,470.4],venturaYaw,.86,.54,2.11),
- item('payphone-sw-ventura-1','southwest',[380,636.6],Math.PI+venturaYaw,.86,.54,2.11),
- item('payphone-sw-ventura-2','southwest',[385,636.6],Math.PI+venturaYaw,.86,.54,2.11),
- item('payphone-sw-sepulveda','southwest',[450.4,674],Math.PI/2,.86,.54,2.11),
- item('payphone-se-sepulveda','southeast',[574.1,683],-Math.PI/2,.86,.54,2.11),
- item('payphone-se-ventura','southeast',[684,628],Math.PI+venturaYaw,.86,.54,2.11)
+ phone('payphone-ne-ventura','northeast',[590,470.4],south),
+ phone('payphone-sw-sepulveda','southwest',[450.4,674],east),
+ phone('payphone-gelsons','Gelson’s Market',gelsonsPoint(16.6,3.65),north),
+ phone('payphone-car-wash','Encino Center Car Wash',carWashPoint(-3.2,11.95),north),
+ phone('payphone-ihop','IHOP',encinoIhop.point(-8.94,4.85),south),
+ phone('payphone-marriott','Courtyard Marriott',[-198,463.3],south),
+ phone('payphone-fire-station','Fire Station 88',[407,-1072],east),
+ phone('payphone-777','777 Motor Inn',[446.7,-136],east),
+ phone('payphone-mobil','Mobil',[400.1,900],east),
+ phone('payphone-mcgees','McGee’s Self Storage',mcgeesStorage.point(.65,4.95),south)
 ]);
 export const intersectionMailboxes=Object.freeze([
- item('mailbox-nw','northwest',[457,410],-Math.PI/2,.76,.70,1.45),
- item('mailbox-ne','northeast',[621,522],Math.PI,.76,.70,1.45,true),
- item('mailbox-sw','southwest',[427,617],0,.76,.70,1.45,true),
- item('mailbox-se','southeast',[547,647],Math.PI/2,.76,.70,1.45)
+ mailbox('mailbox-nw','northwest',[456,437],east),
+ mailbox('mailbox-se','southeast',[547,647],west),
+ mailbox('mailbox-seven-eleven','7-Eleven by the Marriott',[-382,451.7],south),
+ mailbox('mailbox-la-reina','La Reina Theatre',laReinaPoint(12.25,1.1),north)
 ]);
 export const intersectionStreetlights=Object.freeze([
  item('streetlight-nw-ventura','northwest',[305,524],0,.32,.32,7.30,true),

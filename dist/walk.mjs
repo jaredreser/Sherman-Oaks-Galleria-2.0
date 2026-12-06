@@ -434,7 +434,9 @@ const pinball=createFelixPinball($,()=>{
 function closeArcadeGames(){canyon.close();pinball.close()}
 const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,film);dirty=true});
 const boulevardParcels=[encinoIhop,encinoMcdonalds,stCyril,ventura76,mcgeesStorage,casaDeCadillac,mobilStation];
-const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop)];
+const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
+ ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
+ modernPlaces.find(p=>p.id==='modern-corner')];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -1702,7 +1704,8 @@ function openStillViews(){
    notice.textContent='Castle Park’s castle and miniature-golf gardens need WebGL. The Region map shows its location. Inside the castle, Arcade lineup lets you browse both decades and play Felix pinball or Thunder Blade.';return;
   }
   if(viewId===towerRoofStop.id||viewId===towerLobbyStop.id||viewId===towerEntranceStop.id){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The tower elevator and bird’s-eye view need WebGL. Use the view selector to return to the Galleria or outside.';return}
-  if(in2000s()&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
+  const junctionView=$(viewId+'-files')?.dataset.junction;
+  if(in2000s()&&!junctionView&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
   if(['ghostbusters-car','a-team-van','courtyard-marriott'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
    notice.textContent='The neighborhood landmarks and hidden movie vehicles need WebGL. Open Directory for the main starting points.';return;
@@ -1732,7 +1735,7 @@ function openStillViews(){
   const courtyard=viewId==='elevator-court',weather=!holidayFile&&(courtyard||viewId==='ventura-view');
   const plazaIndex=holidayFile?-1:plazaIds.indexOf(viewId),originalFinish=finishChoice.value==='brick';
   const sunsetKey=viewId==='camarillo-tunnel'?(originalFinish?'camarillo-original':'camarillo-renovated'):viewId;
-  const sunsetIndex=timeChoice.value==='sunset'?sunsetViews.indexOf(sunsetKey):-1;
+  const sunsetIndex=timeChoice.value==='sunset'&&!junctionView?sunsetViews.indexOf(sunsetKey):-1;
   const sheetId=weather?'weather-files':sunsetIndex!==-1?'street-sunset-files':plazaIndex!==-1?'plaza-files':viewId+'-files';
   const asset=(holidayFile||$(sheetId))?.dataset,extra=asset?.model;
   const localWeather=!!asset?.times,eraWeather=asset?.times==='era';

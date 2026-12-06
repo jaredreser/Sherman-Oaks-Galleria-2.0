@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
-import {SCALE,world} from '../dist/plan.mjs';
+import {SCALE,world,heightAt} from '../dist/plan.mjs';
 import {streetPlaces} from '../dist/district-plan.mjs';
+import {filmObstacle} from '../dist/movie-locations.mjs';
+import {modernSiteObstacle} from '../dist/modern-galleria-plan.mjs';
 import {towerRoofStop} from '../dist/executive-tower-plan.mjs';
 import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 import {nikeRadarLandmark,ridgeVertex} from '../dist/distant-ridge-plan.mjs';
@@ -45,12 +47,28 @@ assert(intersection&&intersection.p[0]===568&&intersection.p[1]===631,'Use the p
 assert(site.p[0]<intersection.p[0]&&site.p[1]>intersection.p[1],'The tower is southwest of Ventura and Sepulveda');
 const summit=ridgeVertex(2,107);
 assert.deepEqual(site.p,summit.p);assert(Math.abs(site.baseHeight+.18-summit.height)<1e-9,'The base is anchored to its mountain crest');
-const viewStops=[intersection,towerRoofStop];
+// The photographed Valley Center garage now correctly occludes the original
+// corner ray. Walking 26 m south along the same Sepulveda sidewalk clears both
+// its screen and the existing Karate billboard, without inventing a hole in
+// either structure. Verify that connection as well as the actual sightline.
+const streetView={id:'sepulveda-near-intersection',p:[568,715]};
+const viewStops=[streetView,towerRoofStop];
 let sightlines=0;
 const angularSizes=[];
 for(const era of ['brick','photo','modern']){
  mall.setModern(era==='modern');mall.setFinish(era==='photo');developedWorld.updateMatrixWorld(true);
  assert(visibleMeshes().includes(tower),'The landmark remains visible in '+era);
+ let sidewalkHeight=0;
+ const samples=Math.ceil(Math.hypot(streetView.p[0]-intersection.p[0],streetView.p[1]-intersection.p[1])/.35);
+ for(let i=0;i<=samples;i++){
+  const p=intersection.p.map((v,k)=>v+(streetView.p[k]-v)*i/samples);
+  const next=heightAt(...p,sidewalkHeight,0,era==='brick',era==='modern');
+  assert(Number.isFinite(next)&&Math.abs(next-sidewalkHeight)<.34,era+' sidewalk approach to radar view must be walkable');
+  const obstacle=era==='modern'?modernSiteObstacle(...p,next):filmObstacle(...p,next,era);
+  assert(!obstacle,era+' sidewalk approach to radar view must clear street fixtures');
+  sidewalkHeight=next;
+ }
+ assert(Math.abs(sidewalkHeight)<.01,'The street viewpoint must remain at ground level');
  const bounds=new T.Box3().setFromObject(tower),height=bounds.max.y-bounds.min.y;
  assert(height>16&&height<17,'The actual tower matches the compact scenic design');
  for(const view of viewStops){
@@ -76,4 +94,4 @@ for(const era of ['brick','photo','modern','brick']){
 developedWorld.visible=false;
 assert(!visibleMeshes().includes(tower),'Hiding the developed world for 1880s also hides the Nike site');
 console.log(JSON.stringify({sightlines,triangleCount,metresBeyondMap:Math.round(distanceOutside),angularSizes}));
-console.log('Distant Nike landmark passed: actual platform and antenna rays clear buildings and mountain layers from the intersection and tower roof in all developed eras; tiny southwest silhouette, beyond map limits, one material, no textures/lights, stable resources, and 1880s hiding.');
+console.log('Distant Nike landmark passed: actual platform and antenna rays clear buildings and mountain layers from the nearby Sepulveda sidewalk and tower roof in all developed eras; sidewalk route from intersection verified, tiny southwest silhouette, beyond map limits, one material, no textures/lights, stable resources, and 1880s hiding.');

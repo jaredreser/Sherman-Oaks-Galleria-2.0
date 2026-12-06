@@ -1,3 +1,5 @@
+import {junctionSolidHeight} from './ventura-junction-plan.mjs';
+import {valleyOutline,valleyGarageOutline,unionBounds,cornerOfficeGroundBlocked} from './ventura-office-corners-plan.mjs';
 import {rubinsBounds,rubinsView,rubinsFixture} from './ventura-frontage.mjs';
 import {modernSiteHeight} from './modern-galleria-plan.mjs';
 import {executiveTower,executiveTowerHeight,towerEntranceStop,towerLobbyStop,towerRoofStop} from './executive-tower-plan.mjs';
@@ -86,10 +88,11 @@ export const districtBuildings = [
  {id:'motor-inn-777',label:'777 Motor Inn',bounds:motorInnBounds,floors:2},
  {id:'motor-inn-wing',bounds:motorInnWing,floors:2},
  {id:'imperial',label:'Imperial Bank',bounds:[324,3,445,98],floors:16},
- {id:'valley',label:'Valley Center',bounds:[296,639,448,722],floors:5},
+ officeFootprint('valley','Valley Center',valleyOutline,5),
+ officeFootprint('valley-garage','Valley Center parking',valleyGarageOutline,4),
  {id:'ventura-commercial',label:'Ventura commercial building',bounds:[125,640,284,726],floors:3},
  {id:'rubins',label:'Rubin’s Red Hot',bounds:rubinsBounds,floors:1},
- {id:'union',label:'Union Bank Plaza',bounds:[583,373,698,468],floors:13},
+ {id:'union',label:'Union Bank Plaza',bounds:unionBounds,floors:13},
  {id:'may',bounds:mayBounds,floors:3},
  {id:'north-garage',bounds:northGarageBounds,floors:5}
 ];
@@ -136,10 +139,11 @@ export const streetPlaces = [
  {id:'ventura-view',name:'Across Ventura Boulevard',level:0,p:[344,625],target:[300,480],pitch:.16,outdoor:true},
  {id:'robinsons-sign',name:'Robinson’s on Ventura',level:0,p:[241,616],target:[263,502],pitch:.31,outdoor:true},
  {id:'corner-sign',name:'Galleria corner sign',level:0,p:[452,527],target:[438,503],pitch:.46,outdoor:true},
- {id:'intersection',name:'Ventura & Sepulveda',level:0,p:[568,631],target:[427,470],pitch:.20,outdoor:true},
- {id:'valley-executive-tower',name:'Valley Executive Tower',directoryName:'Valley Executive Tower · southeast corner',level:0,p:[406,525],target:[673,676],pitch:.405,outdoor:true},
+ {id:'intersection',name:'Ventura & Sepulveda',level:0,p:[568,631],target:[427,470],pitch:.20,fov:66,outdoor:true},
+ {id:'valley-executive-tower',name:'Valley Executive Tower',directoryName:'Valley Executive Tower · southeast corner',level:0,p:[406,525],target:[673,676],pitch:.405,fov:68,outdoor:true},
  towerEntranceStop,towerLobbyStop,towerRoofStop,
- {id:'valley-center',name:'Valley Center Freeway Building',level:0,p:[373,513],target:[369,662],pitch:.19,outdoor:true},
+ {id:'valley-center',name:'Valley Center Freeway Building',level:0,p:[547,512],target:[376,667],pitch:.109,fov:37,outdoor:true},
+ {id:'valley-office-plaza',name:'Valley Office Plaza · 15233 Ventura',level:0,p:[455,632],target:[633,440],pitch:.22,fov:56,outdoor:true},
  {id:'promenade',name:'Raised promenade',directoryName:'Raised promenade · Ventura to north parking',level:1,p:[319,432],target:[321,263],pitch:.045,outdoor:true},
  {id:'robinsons-bikes',name:'Bicycles at the Ventura entrance',finish:'photo',level:0,p:[184,517],target:[177.5,507],pitch:-.26,outdoor:true},
  electronicsStop,
@@ -168,6 +172,7 @@ export const anchorWalls=[
 ];
 export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(!inRect(x,z,regionalBounds))return null;
+ if(intersectionFurnitureBlocked(x,z,previous))return null;
  const tower=executiveTowerHeight(x,z,previous);
  if(tower!==undefined)return tower;
  const regional=regionalRoadHeight(x,z,previous);
@@ -177,7 +182,7 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(pointNearRiver(x,z)&&!onSepulveda(x,z))return null;
  const castle=castleParkHeight(x,z,previous);
  if(castle!==undefined)return castle;
- if(cornersGroundBlocked(x,z,previous)||hayvenhurstPostBlocks(x,z,previous))return null;
+ if(cornersGroundBlocked(x,z,previous)||hayvenhurstPostBlocks(x,z,previous)||previous<(junctionSolidHeight(x,z,true)??-Infinity))return null;
  const church=churchHeightAt(x,z,previous);
  if(church!==undefined)return church;
  if(mcgeesGroundBlocked(x,z,previous)||cadillacGroundBlocked(x,z,previous))return null;
@@ -192,7 +197,6 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(liberace!==undefined)return liberace;
  const hayvenhurst=hayvenhurstSurfaceHeight(x,z,previous);
  if(hayvenhurst!==undefined)return hayvenhurst;
- if(intersectionFurnitureBlocked(x,z,previous))return null;
  if(!modern&&Math.abs(previous)<=.34&&(busStopObstacle(x,z)||billboardObstacle(x,z,!openTunnel)))return null;
  if(modern&&!onBoulevard(x,z)){
   const rebuilt=modernSiteHeight(x,z,previous);
@@ -227,6 +231,8 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  for(const {id,bounds,outline} of districtBuildings){
   if(id==='may'||id==='north-garage'||modern&&['corner','middle','north-office','imperial','rubins'].includes(id))continue;
   if(!inRect(x,z,bounds))continue;
+  const cornerBlocked=cornerOfficeGroundBlocked(id,x,z,.45);
+  if(cornerBlocked!==undefined){if(cornerBlocked)return null;continue}
   if(!outline||pointInOutline(x,z,outline))return null;
   if(outline.some((p,i)=>nearSegment(x,z,p,outline[(i+1)%outline.length],.5)))return null;
  }

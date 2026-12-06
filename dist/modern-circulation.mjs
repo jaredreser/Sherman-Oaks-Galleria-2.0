@@ -25,6 +25,16 @@ function onSurface(surface,x,z){
  return inBounds(x,z,surface.bounds)&&modernPolygonContains(x,z,surface.poly)&&
   !holesOf(surface).some(hole=>modernPolygonContains(x,z,hole));
 }
+// The broad corner flight has bowed nosings. Store its eight arc positions
+// in the same measured parameter used to place each visible tread.
+export function modernTreadRun(stair,t,side){
+ if(!stair.bow)return t;
+ const length=Math.hypot(stair.b[0]-stair.a[0],stair.b[1]-stair.a[1]);
+ // Each nosing is rendered as 16 connected chords across the full width.
+ const band=Math.min(7,Math.floor(Math.abs(side)*8)),fraction=Math.abs(side)*8-band;
+ const squared=((1-fraction)*band*band+fraction*(band+1)*(band+1))/64;
+ return t-stair.bow/length*4*t*(1-t)*(1-squared);
+}
 function stairParameter(stair,x,z){
  if(!inBounds(x,z,stair.bounds))return undefined;
  if(stair.poly&&!modernPolygonContains(x,z,stair.poly))return undefined;
@@ -33,6 +43,12 @@ function stairParameter(stair,x,z){
  const u=((x-stair.a[0])*dx+(z-stair.a[1])*dz)/len2;
  const side=Math.abs((x-stair.a[0])*dz-(z-stair.a[1])*dx)/Math.sqrt(len2);
  if(u< -1e-7||u>1+1e-7||side>(stair.halfWidth??Infinity)+1e-7)return undefined;
+ if(stair.bow){
+  for(let i=1;i<=stair.steps;i++){
+   const end=modernTreadRun(stair,i/stair.steps,side/stair.halfWidth);
+   if(u<=end+1e-9)return u<=1e-9?0:i/stair.steps;
+  }
+ }
  return clamp(u,0,1);
 }
 export function modernStairSurface(stair,x,z){

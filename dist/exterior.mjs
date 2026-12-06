@@ -1,3 +1,6 @@
+import {buildVenturaJunction} from './ventura-junction.mjs';
+import {cornerRadius,roundedCorner} from './ventura-junction-plan.mjs';
+import {buildVenturaOfficeCorner} from './ventura-office-corners.mjs';
 import {buildRubins,buildVenturaNeighbor} from './ventura-frontage.mjs';
 import {buildMotorInn} from './motor-inn.mjs';
 import {westLine,westPoint,westStrip,westShift,serviceStreet} from './freeway-plan.mjs';
@@ -38,7 +41,7 @@ import {buildIntersectionFurniture} from './intersection-furniture.mjs';
 import {buildBusStops} from './bus-stops.mjs';
 import {movieVehicleAprons} from './movie-vehicles-plan.mjs';
 import {hiddenVehicleAprons} from './hidden-vehicles-plan.mjs';
-import {buildExecutiveTower} from './valley-executive.mjs';
+import {buildExecutiveTower,buildExecutiveGarage} from './valley-executive.mjs';
 import {portalHouses,backgroundBuildings} from './district-scenery.mjs';
 import {ridgeSegments,ridgeVertex} from './distant-ridge-plan.mjs';
 import {buildDistantLandmarks} from './distant-landmarks.mjs';
@@ -110,7 +113,15 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   // notch rather than a hole touching the polygon's outer edge.
   const outline=i===0?[[w,n],[e,n],[e,d.north],[d.cover,d.north],
    [d.cover,d.south],[e,d.south],[e,s],[w,s]]:rectOutline(b);
-  const ring=outline.map(p=>p[1]===vn||p[1]===vs?venturaPoint(p):p);
+  const ring=outline.flatMap((p,j)=>{
+   if((p[0]===sw||p[0]===se)&&(p[1]===vn||p[1]===vs)){
+    const arc=roundedCorner(outline,j).map(venturaPoint);
+    shape([venturaPoint(p),...arc],[],-.111,asphalt);
+    for(let k=1;k<arc.length;k++)panel(arc[k-1],arc[k],-.058,.093,.13,buff);
+    return arc;
+   }
+   return [p[1]===vn||p[1]===vs?venturaPoint(p):p];
+  });
   shape(ring,i===0?[lowerOpening,parkingDriveCut]:[],-.006,curb);
  });
  const vpanel=(a,b,...rest)=>panel(venturaPoint(a),venturaPoint(b),...rest);
@@ -124,15 +135,15 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  for(const z of [vn,vs])for(const [w,e] of [[-132,sw],[se,850]]){
   const dir=z===vn?-1:1;
   const runs=w>=0?[[w,e]]:z===vn?[[w,-94+westShift(z)],[-52+westShift(z),e]]:[[w,-94+westShift(z)],[-78+westShift(z),e]];
-  for(const [lo,hi] of runs)vpanel([lo,z+dir*.45],[hi,z+dir*.45],-.055,.11,.22,buff);
-  for(let x=w+8;x<e;x+=10)if(runs.some(([lo,hi])=>x>lo&&x<hi))vpanel([x,z+dir],[x,z+dir*10],.001,.006,.021,joint);
+  for(const [lo,hi] of runs)vpanel([lo+(lo===se?cornerRadius:0),z+dir*.45],[hi-(hi===sw?cornerRadius:0),z+dir*.45],-.055,.11,.22,buff);
+  for(let x=w+8;x<e;x+=10)if(runs.some(([lo,hi])=>x>lo&&x<hi)&&Math.min(Math.abs(x-sw),Math.abs(x-se))>cornerRadius)vpanel([x,z+dir],[x,z+dir*10],.001,.006,.021,joint);
  }
  for(const x of [sw,se])for(const [n,s] of [[-165,vn],[vs,798]]){
   const dir=x===sw?-1:1;
   const d=sepulvedaParking;
   const runs=x===sw&&n===-165?[[-158,-127],[-100,d.north],[d.south,s]]:[[n,s]];
-  for(const [lo,hi] of runs)spanel([x+dir*.45,lo],[x+dir*.45,hi],-.055,.11,.22,buff);
-  for(let z=n+8;z<s;z+=10)if(!(x===sw&&z>=d.north&&z<=d.south))
+  for(const [lo,hi] of runs)spanel([x+dir*.45,lo===vs?venturaPoint([x,vs+cornerRadius])[1]:lo],[x+dir*.45,hi===vn?venturaPoint([x,vn-cornerRadius])[1]:hi],-.055,.11,.22,buff);
+  for(let z=n+8;z<s;z+=10)if(!(x===sw&&z>=d.north&&z<=d.south)&&Math.min(Math.abs(z-vn),Math.abs(z-vs))>cornerRadius+3)
    spanel([x+dir,z],[x+dir*10,z],.001,.006,.021,joint);
  }
  const stripe=(a,b,width,m)=>(Math.abs(b[0]-a[0])>=Math.abs(b[1]-a[1])?vpanel:spanel)(a,b,-.102,.012,width,m);
@@ -148,10 +159,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   for(const z of [548,588])stripe([x,z],[x+14,z],.13,paint);
  }
  for(let z=-900;z<1340;z+=37)if(z+14<489||z>650)for(const x of [482,521])stripe([x,z],[x,z+14],.13,paint);
- for(const x of [440,553])for(let z=vn+2;z<vs-2;z+=6)stripe([x,z],[x+11,z],.83,paint);
- for(const z of [506,620])for(let x=sw+2;x<se-2;x+=6)stripe([x,z],[x,z+11],.83,paint);
- vpanel([426,570],[426,vs-2],-.102,.012,.52,paint);vpanel([579,vn+2],[579,567],-.102,.012,.52,paint);
- stripe([sw+2,490],[499,490],.5,paint);stripe([503,649],[se-2,649],.5,paint);
+ buildVenturaJunction({material,panel,modernOnly,shape,box,beam,cylinder,add,at,canvasMap,metal,iron,paint});
 
  freewayScenery(()=>{
   // West access street between the mall and the freeway. Interrupt the
@@ -249,9 +257,8 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  // A few full-height office masses communicate the different corners of the junction.
  function office(b){
   const [w,n,e,s]=b.bounds,floors=b.floors;
-  const valley=b.id==='valley',union=b.id==='union',tower=b.id==='imperial',fh=tower?3.10:union?3.03:3.63;
-  const recess=valley||union?7:3;
-  const lobby=[w+recess,n+recess,e-recess,s-recess];
+  const tower=b.id==='imperial',fh=tower?3.10:3.63;
+  const lobby=[w+3,n+3,e-3,s-3];
   if(b.id==='corner'){
    buildCornerOffice({box,panel,shape,white,dark,bronze,curb,glow});
   }else if(tower){
@@ -277,18 +284,15 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
    box([x,z],fh/2,.43,fh,.45,white);
   }
   for(let f=1;f<floors;f++){
-   const y=f*fh;slab(b.bounds,y+.52,.72,valley?metal:white);
+   const y=f*fh;slab(b.bounds,y+.52,.72,white);
    slab([w+.6,n+.6,e-.6,s-.6],y+fh-.22,fh-.73,smoked);
-   for(const z of [n,s])for(let x=w+5;x<e;x+=valley?6:13)box([x,z],y+fh*.52,.085,fh-.68,.12,valley?trim:bronze);
-   if(union||valley)for(const x of [w,e])for(let z=n+5;z<s;z+=11)box([x,z],y+fh*.52,.16,fh-.64,.08,trim);
-   if(!valley&&!union&&!tower)slab(b.bounds,y+1.22,.74,white);
+   for(const z of [n,s])for(let x=w+5;x<e;x+=13)box([x,z],y+fh*.52,.085,fh-.68,.12,bronze);
+   if(!tower)slab(b.bounds,y+1.22,.74,white);
   }
   slab(b.bounds,floors*fh,.62,white);
   if(snowCaps)shape(rectOutline(b.bounds),[],floors*fh+.015,snowCaps);
   if(tower)lettering([w+9,s+.2],[e-9,s+.2],floors*fh-.3,1.9,'I M P E R I A L   B A N K',{face:'bold 76px Georgia'});
-  if(valley)lettering([e-8,n-.4],[e-64,n-.4],fh+.27,.74,'15300  VENTURA',{face:'bold 82px Arial'});
-  if(union)lettering([w-.4,n+7],[w-.4,s-8],fh+.29,.8,'UNION BANK PLAZA',{face:'bold 78px Arial'});
-  if(valley||union||tower){
+  if(tower){
    const service=[w+8,n+11,w+(e-w)*.43,n+(s-n)*.48];
    slab(service,floors*fh+1.08,1.08,sill);
    if(snowCaps)shape(rectOutline(service),[],floors*fh+1.095,snowCaps);
@@ -320,20 +324,10 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
    buildMotorInn({canvasMap,material,slab,box,beam,panel,add,at,quad,iron,white,wood,curb,dark,paint});return;
   }
   if(b.id==='valley-executive'){
-   buildExecutiveTower(b,{material,canvasMap,add,at,shape,panel,box,lettering,trim,dark,snowCaps});return;
+   buildExecutiveTower(b,{material,canvasMap,add,at,shape,panel,box,lettering,trim,snowCaps,modernOnly});return;
   }
   if(b.id==='executive-garage'){
-   // Open parking decks sit behind the shaft on its Dickens Street side.
-   const ring=b.outline,[w,n,e,s]=b.bounds;
-   slab([w+(e-w)*.35,n+18,e-10,s-10],b.floors*2.8-.25,b.floors*2.8-.25,sill);
-   for(let i=0;i<b.floors;i++){
-    const y=(i+1)*2.8;shape(ring,[],y,curb);
-    ring.forEach((p,k)=>{
-     const end=ring[(k+1)%ring.length];panel(p,end,y+.23,.72,.28,buff);
-     const columns=Math.ceil(Math.hypot(p[0]-end[0],p[1]-end[1])*SCALE/7);
-     for(let j=0;j<columns;j++)box([p[0]+(end[0]-p[0])*j/columns,p[1]+(end[1]-p[1])*j/columns],y-1.4,.42,2.8,.42,buff);
-    });
-   }
+   buildExecutiveGarage(b,{material,at,shape,panel,box});
    return;
   }
   if(b.id==='ventura-commercial'){buildVenturaNeighbor(b,{slab,shape,box,panel,material,smoked,buff,trim,dark,curb});return}
@@ -341,6 +335,10 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   if(b.id==='may'||b.id==='north-garage'){
    buildNorthArrival(b.id,{sign,signboard,at,quad,beam,slab,box,panel,cylinder,lettering,material,white,buff,curb,iron,asphalt,paint,gold,glow,bronze,smoked,wood,tiles,cream,metal,rise:RISE});
    if(b.id==='may')lettering([-17.08,-35],[-17.08,44],11.8,3.1,'May Company',{ink:'#171717',face:'bold 96px Arial, sans-serif',wordWidth:.90});
+   return;
+  }
+  if(['valley','union','valley-garage'].includes(b.id)){
+   buildVenturaOfficeCorner(b.id,{material,canvasMap,add,at,slab,shape,panel,box,beam,cylinder,quad,lettering,snowCaps});
    return;
   }
   office(b);
@@ -450,27 +448,15 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   }
  });
  crown.dispose();
- function signal([x,z],dx,dz,label,span=37,westJunction=false){
-  const p=[x,z],tip=[x+dx*span,z+dz*span];
-  beam(p,0,p,5.9,.104,metal);
-  if(westJunction){
-   const elbow=[x+dx*span*.30,z+dz*span*.30];
-   beam(p,4.55,elbow,5.48,.12,metal,true);beam(elbow,5.48,tip,5.73,.10,metal,true);
-  }else beam(p,5.82,tip,5.52,.12,metal,true);
+ for(const {x,z,dx,dz} of hayvenhurstSignals){
+  const p=[x,z],span=31,blade=t=>[x+dx*t,z+dz*t],tip=blade(span),elbow=blade(span*.30);
+  beam(p,0,p,5.9,.104,metal);beam(p,4.55,elbow,5.48,.12,metal,true);beam(elbow,5.48,tip,5.73,.10,metal,true);
   for(const k of [.76,1]){
-   const h=[x+(tip[0]-x)*k,z+(tip[1]-z)*k];
-   const base=westJunction?5.14:4.98;box(h,base,.47,1.2,.46,iron);
-   for(let j=0;j<3;j++){
-    const a=[h[0]+(westJunction?-dz:Math.abs(dz))*.78,h[1]+(westJunction?dx:Math.abs(dx))*.78];box(a,base+.34-j*.34,.25,.23,.10,j===(dx?0:2)?(dx?scarlet:goGreen):black,dx?0:Math.PI/2);
-   }
+   const h=blade(span*k);box(h,5.14,.47,1.2,.46,iron);
+   for(let j=0;j<3;j++)box([h[0]-dz*.78,h[1]+dx*.78],5.48-j*.34,.25,.23,.10,j===(dx?0:2)?(dx?scarlet:goGreen):black,dx?0:Math.PI/2);
   }
-  const blade=t=>[x+dx*t,z+dz*t];
-  signboard(blade(.24),blade(12.24),4.1,.48,label);
+  signboard(blade(.24),blade(12.24),4.1,.48,dx?'Ventura Blvd':'Hayvenhurst Ave');
  }
- for(const [x,z,dx,dz] of [[457,523,1,0],[546,614,-1,0],[545,523,0,1],[457,615,0,-1]])
-  signal(venturaPoint([x,z]),dx,dz,dx?'Ventura Blvd':'Sepulveda Blvd');
- for(const {x,z,dx,dz} of hayvenhurstSignals)
-  signal([x,z],dx,dz,dx?'Ventura Blvd':'Hayvenhurst Ave',31,true);
  for(const [x,z] of [[148,524],[266,615],[381,524],[555,275],[451,152],[699,615]]){
   const shift=z>500?venturaPoint:point=>point;
   const p=shift([x,z]),a=shift([x+5,z+6]),b=shift([x+7,z+8]);beam(p,0,p,6.6,.09,metal);beam(p,6.6,a,7.18,.075,metal);beam(a,7.18,b,7.2,.07,metal);box(b,7.12,.58,.18,.32,sill);

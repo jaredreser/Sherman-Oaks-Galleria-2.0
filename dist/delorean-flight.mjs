@@ -1,3 +1,5 @@
+import {cornerOfficeRoofHeight} from './ventura-office-corners-plan.mjs';
+import {junctionSolidHeight} from './ventura-junction-plan.mjs';
 import {SCALE,RISE,outer,inside} from './plan.mjs';
 import {districtBuildings,inRect,pointInOutline,plazaBounds,plazaLink} from './district-plan.mjs';
 import {portalHouses,backgroundBuildings} from './district-scenery.mjs';
@@ -25,7 +27,7 @@ import {northGarageBounds,northRoofLaunch} from './north-parking.mjs';
 import {freewayDeck,freewayDeckHeight,freewayRamps,localRampSection,westShift} from './freeway-plan.mjs';
 import {regionalBounds,regionalRoads,pointNearRiver} from './regional-roads-plan.mjs';
 import {onBoulevard,hayvenhurstSignalHeight} from './road-grid.mjs';
-import {modernBuildings,modernCanopies,modernRotunda,modernSurfaces,modernStairs,modernInside} from './modern-galleria-plan.mjs';
+import {modernBuildings,modernCanopies,modernEntranceCanopyHeight,modernEntranceOverhangHeight,modernRotunda,modernSurfaces,modernStairs,modernInside} from './modern-galleria-plan.mjs';
 import {wildernessHeightAt,wildernessSolidHeight} from './wilderness.mjs';
 import {vehicleRamp} from './vehicle-ramp-plan.mjs';
 import {worldDamage} from './world-damage.mjs';
@@ -106,6 +108,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
  lift(fireStationSolidHeight(x,z));
  lift(mobilFlightHeight(x,z));
  lift(hayvenhurstSignalHeight(x,z));
+ lift(junctionSolidHeight(x,z));
  lift(cornersFlightHeight(x,z));
  lift(station76FlightHeight(x,z));
  lift(churchFlightHeight(x,z));
@@ -120,7 +123,9 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
  lift(hayvenhurstSolidHeight(x,z));
  for(const b of districtBuildings){
   if(b.id==='north-garage'||b.id==='castle-park'||b.id==='fire-station-88'||b.id==='liberace-house'||b.id==='hayvenhurst-estate'||modern&&replaced.has(b.id)||!inRect(x,z,b.bounds)||b.outline&&!pointInOutline(x,z,b.outline))continue;
-  if(b.id==='courtyard-marriott'){
+  const officeRoof=cornerOfficeRoofHeight(b.id);
+  if(officeRoof!==undefined)lift(officeRoof);
+  else if(b.id==='courtyard-marriott'){
    lift(courtyardHotel.podiumHeight+.12);
    if(inRect(x,z,courtyardHotel.tower))lift(courtyardHotel.roof+.14);
    if(inRect(x,z,[-297,365,-262,389]))lift(courtyardHotel.roof+1.55);
@@ -153,6 +158,10 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
   for(const canopy of modernCanopies)if(modernInside(x,z,canopy.poly)){
    const t=clamp((x-canopy.west)/(canopy.east-canopy.west),0,1);lift(canopy.roofWest+(canopy.roofEast-canopy.roofWest)*t+.18);
   }
+  const entranceRoof=modernEntranceCanopyHeight(x,z);
+  if(entranceRoof!==undefined)lift(entranceRoof+.18);
+  const entranceOverhang=modernEntranceOverhangHeight(x,z);
+  if(entranceOverhang!==undefined)lift(entranceOverhang+.10);
   if(Math.hypot(x-modernRotunda.p[0],z-modernRotunda.p[1])*SCALE<=modernRotunda.roofRadius)lift(modernRotunda.roofHeight+.20);
   for(const surface of modernSurfaces)if(inRect(x,z,surface.bounds)&&modernInside(x,z,surface.poly)&&!surface.holes.some(p=>modernInside(x,z,p)))lift(surface.height+.04);
   for(const stair of modernStairs)if(inRect(x,z,stair.bounds)&&modernInside(x,z,stair.poly))lift(stair.high+1.05);
