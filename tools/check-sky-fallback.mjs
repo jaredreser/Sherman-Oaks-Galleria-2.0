@@ -1,0 +1,127 @@
+// Run the actual still-view controller with asynchronous image/Canvas adapters.
+// The assertions inspect which production HTML asset is loaded and which era
+// row/time column is drawn, including after switches from a different view.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+import {places,retailRooms,suiteName,world,grid} from '../dist/plan.mjs';
+import {modernPlaces} from '../dist/modern-galleria-plan.mjs';
+import {regionalPlaces} from '../dist/district-plan.mjs';
+import {roofAccess,roofSkylight,roofServiceLanding} from '../dist/roof-walk.mjs';
+import {movieById} from '../dist/movie-locations.mjs';
+import {towerRoofStop,towerLobbyStop,towerEntranceStop} from '../dist/executive-tower-plan.mjs';
+import {venturaDiningStop} from '../dist/ventura-dining-plan.mjs';
+import {gelsonsMarket} from '../dist/gelsons-market-plan.mjs';
+import {houseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
+import {blockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
+
+const [source,html]=await Promise.all([
+ readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8'),
+ readFile(new URL('../dist/index.html',import.meta.url),'utf8')
+]);
+const start=source.indexOf('function openStillViews(){'),end=source.indexOf('\ntry{initialise()',start);
+assert(start>=0&&end>start,'The production fallback controller must be available');
+const controller=source.slice(start,end);
+const nodes=new Map(),draws=[],pending=[],requested=[];
+function element(id){
+ const classes=new Set();
+ return {id,dataset:{},hidden:false,textContent:'',clientWidth:390,clientHeight:680,
+  classList:{contains:key=>classes.has(key),remove:key=>classes.delete(key),toggle(key,on){if(on)classes.add(key);else classes.delete(key)}},
+  getContext:type=>{assert.equal(type,'2d');return {fillRect(){},drawImage(image,...values){draws.push({src:image.src,values})}}}
+ };
+}
+for(const tag of html.matchAll(/<i\b[^>]*\bid="([^"]+)"[^>]*>/g)){
+ const node=element(tag[1]);
+ for(const [,name,value] of tag[0].matchAll(/\bdata-([\w-]+)="([^"]*)"/g)){
+  node.dataset[name.replace(/-([a-z])/g,(_,letter)=>letter.toUpperCase())]=value;
+ }
+ nodes.set(node.id,node);
+}
+for(const id of ['store-still','loading','roof-next'])nodes.set(id,element(id));
+const $=id=>nodes.get(id),still=$('store-still'),notice=$('loading');
+class ImageAdapter{
+ naturalWidth=0;naturalHeight=0;
+ set src(value){this.source=value;requested.push(value);pending.push(this)}
+ get src(){return this.source||''}
+}
+function flushImages(){
+ let count=0;
+ while(pending.length){
+  assert(++count<30,'Fallback image loading did not settle');
+  const image=pending.shift(),asset=[...nodes.values()].find(node=>node.dataset.model===image.src)?.dataset;
+  image.naturalWidth=asset?.skyEras?3840:asset?.eras==='all-developed'?2880:960;
+  image.naturalHeight=asset?.skyEras?asset.skyEras.split(' ').length*576:asset?.paired==='true'?1152:576;
+  image.onload?.();
+ }
+}
+const e={console,Image:ImageAdapter,ResizeObserver:class{observe(){}},$,
+ root:{dataset:{fallbackViews:'./photo-views/fallback.webp'}},canvas:{},redrawStill:null,
+ finishChoice:{value:'photo'},timeChoice:{value:'day'},viewId:'intersection',x:0,z:0,y:0,
+ places,modernPlaces,retailRooms,suiteName,grid,roofAccess,roofSkylight,roofServiceLanding,movieById,
+ towerRoofStop,towerLobbyStop,towerEntranceStop,venturaDiningStop,gelsonsMarket,houseOfBilliards,blockbusterVideo,
+ streetLandmarks:regionalPlaces.map(visitorStop=>({visitorStop})),currentShop:null,go(){},
+ insideCastlePark:()=>false,arcadeEraLabel:()=>'',outside:true};
+e.inWilderness=()=>e.finishChoice.value==='wilderness';e.in2000s=()=>e.finishChoice.value==='modern';
+e.bikeAvailable=()=>e.finishChoice.value==='photo';e.lightingArea=()=>e.outside?'outdoor':'interior';
+vm.createContext(e);vm.runInContext(controller+'\nglobalThis.openFallback=openStillViews;',e);
+e.openFallback();flushImages();
+function show(era,mode,id,outside=true){
+ e.finishChoice.value=era;e.timeChoice.value=mode;e.viewId=id;e.outside=outside;
+ const stop=places.find(place=>place.id===id)||modernPlaces.find(place=>place.id===id);
+ [e.x,e.z]=world(stop?.p||[568,631]);e.y=stop?.height||0;
+ draws.length=0;e.redrawStill();flushImages();
+ return draws.at(-1);
+}
+const modes=['day','night','cloudy','sunset'];
+const anchors={intersection:['brick','photo','modern'],'ventura-view':['brick','photo','modern'],
+ 'elevator-court':['brick','photo'],'modern-corner':['modern']};
+let currentChecks=0,staleChecks=0;
+for(const [view,eras] of Object.entries(anchors)){
+ assert.equal($('sky-'+view+'-files')?.dataset.skyEras,eras.join(' '),'The current-sky row order must be explicit in HTML');
+ for(const [row,era] of eras.entries())for(const [column,mode] of modes.entries()){
+  const draw=show(era,mode,view,view!=='elevator-court');
+  assert.equal(still.hidden,false,'Current sky should be available at '+view+'/'+era+'/'+mode);
+  assert.equal(draw?.src,'./photo-views/sky-'+view+'.webp','An old weather/junction asset won precedence');
+  assert.deepEqual(Array.from(draw.values.slice(0,4)),[column*960,row*576,960,576],'Wrong era row or time column');
+  assert(still.classList.contains('rendered-light'),'Accurate sky stills must bypass old CSS color filters');
+  assert(draw.values[6]<=still.clientWidth&&draw.values[7]<=still.clientHeight,'Phone fallback should retain the full sky composition');
+  assert.match(notice.textContent,/Still view/);currentChecks++;
+ }
+}
+for(const era of ['brick','photo']){
+ assert.equal(show(era,'sunset','modern-corner'),undefined);
+ assert(still.hidden);assert.match(notice.textContent,/belongs to the 2000s/);
+}
+assert.equal(show('modern','day','elevator-court'),undefined);
+assert(still.hidden);assert.match(notice.textContent,/earlier Galleria/);
+
+for(const era of ['photo','modern'])for(const id of ['valley-center','blockbuster-video','mulberry-pizza']){
+ for(const mode of ['night','cloudy','sunset']){
+  assert.equal(show(era,mode,id),undefined,'Stale outdoor mode should not draw an inaccurate sky');
+  assert(still.hidden);assert.match(notice.textContent,new RegExp('updated '+mode+' sky'));
+  assert.match(notice.textContent,/Ventura & Sepulveda or Across Ventura Boulevard/);staleChecks++;
+ }
+ assert(show(era,'day',id),'Existing day views must remain available');assert.equal(still.hidden,false);
+}
+assert.equal(show('photo','sunset','drive'),undefined);assert(still.hidden);staleChecks++;
+assert(!requested.includes('./photo-views/street-sunset.webp'),'Stale street sunset should not be fetched');
+assert(!requested.includes('./photo-views/weather-atrium-street.webp'),'Current anchor views should not fetch the old weather sheet');
+
+// These established interior stops are explicitly indoor even though the
+// district-wide lighting classifier may treat their neighborhood as outside.
+for(const era of ['brick','photo','modern'])for(const mode of modes)for(const id of ['inside-house-of-billiards','inside-blockbuster-video']){
+ const draw=show(era,mode,id,true);
+ assert.equal(draw?.src,'./photo-views/'+id+'.webp','An indoor shop should retain its fallback view');
+ assert.equal(still.hidden,false);
+}
+const holiday=show('modern','xmas','modern-christmas-court');
+assert.equal(holiday?.src,'./photo-views/xmas-modern-christmas-court.webp');
+assert.equal(still.hidden,false);assert(still.classList.contains('rendered-light'));
+const horse=show('modern','xmas','modern-pf-changs');
+assert.equal(horse?.src,'./photo-views/xmas-modern-pf-changs.webp');assert.equal(still.hidden,false);
+assert.equal(show('photo','xmas','intersection'),undefined);
+assert(still.hidden);assert.match(notice.textContent,/snow-covered Christmas scene/);
+assert.equal(show('wilderness','sunset','intersection'),undefined);
+assert(still.hidden);assert.match(notice.textContent,/1880s trail/);
+
+console.log(`Sky fallback passed: ${currentChecks} exact era/time crops, ${staleChecks} stale outdoor views suppressed, both indoor shops retained in 3 eras, and current Christmas views unchanged.`);

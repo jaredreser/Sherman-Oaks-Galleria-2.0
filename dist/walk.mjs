@@ -1716,8 +1716,15 @@ function openStillViews(){
    notice.textContent='Castle Park’s castle and miniature-golf gardens need WebGL. The Region map shows its location. Inside the castle, Arcade lineup lets you browse both decades and play Felix pinball or Thunder Blade.';return;
   }
   if(viewId===towerRoofStop.id||viewId===towerLobbyStop.id||viewId===towerEntranceStop.id){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The tower elevator and bird’s-eye view need WebGL. Use the view selector to return to the Galleria or outside.';return}
+  const skyFile=timeChoice.value==='xmas'?null:$('sky-'+viewId+'-files');
+  const skyEras=skyFile?.dataset.skyEras?.split(' ')||[],skyRow=skyEras.indexOf(finishChoice.value);
+  const currentSky=skyRow>=0?skyFile:null;
+  if(skyFile&&!currentSky){
+   still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
+   notice.textContent=viewId==='modern-corner'?'The fountain plaza belongs to the 2000s. Choose that era to view it.':'This still view belongs to the earlier Galleria. Open Directory for destinations in this era.';return;
+  }
   const junctionView=$(viewId+'-files')?.dataset.junction;
-  const modernStill=$(viewId+'-files')?.dataset.eraModern||$('xmas-'+viewId+'-files')?.dataset.eraModern;
+  const modernStill=currentSky||$(viewId+'-files')?.dataset.eraModern||$('xmas-'+viewId+'-files')?.dataset.eraModern;
   if(in2000s()&&!junctionView&&!modernStill&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&viewId!==houseOfBilliards.interiorStop.id&&viewId!==blockbusterVideo.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
   if(['ghostbusters-car','a-team-van','courtyard-marriott'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
@@ -1744,15 +1751,22 @@ function openStillViews(){
   const next=roofHops.get(viewId);
   roofNext.hidden=!next;if(next)roofNext.textContent=next[1];
   if(next||viewId==='liquid-metal'||movieById.get(viewId)?.roof){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='Walk freely across the roof and skylight in the 3D view. WebGL is needed here; Directory shows the roof layout.';return}
+  const stillPlace=places.find(place=>place.id===viewId)||modernPlaces.find(place=>place.id===viewId);
+  const outdoorStill=!currentSky&&timeChoice.value!=='day'&&timeChoice.value!=='xmas'&&
+   stillPlace?.outdoor!==false&&lightingArea(...grid([x,z]))==='outdoor';
+  if(outdoorStill){
+   still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
+   notice.textContent='The updated '+timeChoice.value+' sky needs WebGL here. Choose Ventura & Sepulveda or Across Ventura Boulevard for current still views.';return;
+  }
   const holidayFile=timeChoice.value==='xmas'?$('xmas-'+viewId+'-files'):null;
-  const courtyard=viewId==='elevator-court',weather=!holidayFile&&(courtyard||viewId==='ventura-view');
-  const plazaIndex=holidayFile?-1:plazaIds.indexOf(viewId),originalFinish=finishChoice.value==='brick';
+  const courtyard=viewId==='elevator-court',weather=!holidayFile&&!currentSky&&(courtyard||viewId==='ventura-view');
+  const plazaIndex=holidayFile||currentSky?-1:plazaIds.indexOf(viewId),originalFinish=finishChoice.value==='brick';
   const sunsetKey=viewId==='camarillo-tunnel'?(originalFinish?'camarillo-original':'camarillo-renovated'):viewId;
-  const sunsetIndex=timeChoice.value==='sunset'&&!junctionView?sunsetViews.indexOf(sunsetKey):-1;
+  const sunsetIndex=timeChoice.value==='sunset'&&!junctionView&&!currentSky?sunsetViews.indexOf(sunsetKey):-1;
   const sheetId=weather?'weather-files':sunsetIndex!==-1?'street-sunset-files':plazaIndex!==-1?'plaza-files':viewId+'-files';
-  const asset=(holidayFile||$(sheetId))?.dataset,extra=asset?.model;
+  const asset=(holidayFile||currentSky||$(sheetId))?.dataset,extra=asset?.model;
   const localWeather=!!asset?.times,eraWeather=asset?.times==='era';
-  still.classList.toggle('rendered-light',!!holidayFile||weather||localWeather||sunsetIndex!==-1||viewId==='cinema-screen');
+  still.classList.toggle('rendered-light',!!holidayFile||!!currentSky||weather||localWeather||sunsetIndex!==-1||viewId==='cinema-screen');
   let i=views.indexOf(viewId);
   if(viewId==='theatre')i=originalFinish?10:9;
   if(viewId==='elevator-court'&&originalFinish)i=11;
@@ -1767,6 +1781,13 @@ function openStillViews(){
   if(!available)return;
   const w=still.clientWidth,h=still.clientHeight;if(!w||!h)return;
   still.width=w;still.height=h;
+  if(currentSky&&separate?.naturalWidth){
+   const sw=separate.naturalWidth/4,sh=separate.naturalHeight/skyEras.length;
+   const moment=Math.max(0,weatherModes.indexOf(timeChoice.value)),scale=Math.min(w/sw,h/sh);
+   const dw=sw*scale,dh=sh*scale,ctx=still.getContext('2d');
+   ctx.fillStyle='#182337';ctx.fillRect(0,0,w,h);
+   ctx.drawImage(separate,moment*sw,skyRow*sh,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);return;
+  }
   if(separate?.naturalWidth&&(weather||localWeather||sunsetIndex!==-1||plazaIndex!==-1)){
    const columns=localWeather&&!eraWeather?2:4,rows=weather?3:sunsetIndex!==-1?Math.ceil(sunsetViews.length/columns):2;
    const sw=separate.naturalWidth/columns,sh=separate.naturalHeight/rows;

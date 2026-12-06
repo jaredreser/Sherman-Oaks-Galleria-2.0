@@ -1,6 +1,16 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Daylight, sunset, and moonlight
+
+The lighting menu now gives each regular time of day a distinct sky. **Day** has clear blue sky, rounded white clouds with bright crowns and cool shaded undersides, and a pale sun. **Cloudy** adds fuller silver-white cloud cover with blue openings and softer light. **Sunset** blends a warm apricot horizon into lavender and blue, with peach-lit clouds and a visible golden sun. **Night** has a deep indigo sky, translucent moonlit clouds, sparse stars, and a near-full moon with darker lunar plains, craters and a soft halo.
+
+The sun and moon share the direction of the scene lighting, and their bearings remain stable while walking, driving or flying. Their positions are composed for this reconstruction rather than calculated for a particular calendar date. Sunset and moonlight are framed above the Galleria from the main Ventura and Sepulveda views. **Xmas keeps its original sky, light, fog, snow and decorations.**
+
+Try `?finish=2000s&time=sunset#intersection` and `?finish=2000s&time=night#intersection`. On devices without WebGL, updated stills cover the intersection and across-Ventura view in all three built eras, the original elevator court in both historic finishes, and the modern fountain plaza. These 36 era/time frames use the current geometry and sky; other outdoor nighttime/cloudy/sunset views point to these current anchors. Christmas stills remain unchanged.
+
+The sky uses one shared dome and a bounded procedural shader, with no additional cloud meshes or image textures. `node tools/check-sky-lighting.mjs` checks mode transitions, celestial alignment, resource stability and exact Christmas preservation. `node tools/check-sky-fallback.mjs` checks the actual still-view controller and era/time image crops. Snow and time-travel checks also pass. The production sky shaders were compiled and visually reviewed with native GLES3, including distant-camera stability and building occlusion. Full-scene offline previews use approximate material shading; the available browser cannot run WebGL, so this review does not establish browser GPU performance.
+
 ## Northern court and neighborhood additions
 
 Jared’s reference photographs now guide four connected additions. In the 2000s Galleria, P.F. Chang’s occupies the north end of the smaller eastern retail building. Its entrance has a curved, ribbed steel sign, red P.F. CHANG’S lettering, a CHINA BISTRO panel, and a white horse sculpture on a tiled plinth. Select **Xmas** to reveal the adjacent northern-court tree with red, gold and silver ornaments, warm lights, a wire starburst, gifts and a silver sleigh. The horse also receives its Christmas wreath. The seasonal geometry is built only on its first use and is hidden again in other lighting modes.
