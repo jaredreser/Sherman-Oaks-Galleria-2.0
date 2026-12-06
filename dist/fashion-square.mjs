@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import {fashionSquare as site} from './fashion-square-plan.mjs';
+import {fashionSquare as site,fashionSquareX as X,fashionSquarePoint as A,fashionSquareBounds as R,fashionSquareScaleX as sx} from './fashion-square-plan.mjs';
 
 // Shared static mall geometry. Only the anchor lettering changes with the
 // existing historic/modern scene groups; circulation and roof physics do not.
@@ -41,13 +41,13 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
   for(const p of points)shape(Array.from({length:16},(_,i)=>[p[0]+Math.cos(i*Math.PI/8)*width/2,p[1]+Math.sin(i*Math.PI/8)*width/2]),[],y,m);
  };
  const labels=[
-  {text:'SHERMAN OAKS   FASHION SQUARE',paper:'#655447',ink:'#fffdf0',font:'500 65px Arial',aspect:19.5/2.1},
-  {text:'The Broadway',paper:'#d9d8cb',ink:'#343b36',font:'600 90px Georgia',aspect:24/2.1},
-  {text:"Bullock’s",paper:'#d9d8cb',ink:'#343b36',font:'italic 600 90px Georgia',aspect:22/2.5},
-  {text:"bloomingdale’s",paper:'#d9d8cb',ink:'#111715',font:'400 85px Arial',aspect:24/2.1},
-  {text:"macy’s",paper:'#d9d8cb',ink:'#111715',font:'500 94px Arial',star:true,aspect:22/2.5},
+  {text:'SHERMAN OAKS   FASHION SQUARE',paper:'#655447',ink:'#fffdf0',font:'500 65px Arial',aspect:19.5*sx/2.1},
+  {text:'The Broadway',paper:'#d9d8cb',ink:'#343b36',font:'600 90px Georgia',aspect:24*sx/2.1},
+  {text:"Bullock’s",paper:'#d9d8cb',ink:'#343b36',font:'italic 600 90px Georgia',aspect:22*sx/2.5},
+  {text:"bloomingdale’s",paper:'#d9d8cb',ink:'#111715',font:'400 85px Arial',aspect:24*sx/2.1},
+  {text:"macy’s",paper:'#d9d8cb',ink:'#111715',font:'500 94px Arial',star:true,aspect:22*sx/2.5},
   {text:'FASHION SQUARE',paper:'#eeeadd',ink:'#3a4c43',font:'500 80px Arial',aspect:4.8},
-  ...['FASHION','JEWELRY','BOOKS & MUSIC','FOOTWEAR','ACCESSORIES','OPTICAL','HOME & GIFTS','SPORTS','BEAUTY','TRAVEL'].map(text=>({text,paper:'#303a3e',ink:'#f2ecda',font:'500 70px Arial',aspect:8.4/.62})),
+  ...['FASHION','JEWELRY','BOOKS & MUSIC','FOOTWEAR','ACCESSORIES','OPTICAL','HOME & GIFTS','SPORTS','BEAUTY','TRAVEL'].map(text=>({text,paper:'#303a3e',ink:'#f2ecda',font:'500 70px Arial',aspect:8.4*sx/.62})),
   {text:'COURT DIRECTORY',paper:'#eeeadd',ink:'#3a4c43',font:'500 74px Arial'}
  ];
  const atlas=canvasMap(2048,labels.length*128,(g,w,h)=>{
@@ -82,13 +82,13 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
    for(let k=14;k<l-14;k+=29){const t=k/l,u=Math.min(l-14,k+12)/l;stroke(a.map((v,j)=>v+(b[j]-v)*t),a.map((v,j)=>v+(b[j]-v)*u),.039,.085,paint)}
   }
  }
- for(const z of [-306,-244,325,444])for(let x=1220;x<2230;x+=9.5){
-  if(z===325&&x>1565&&x<1615)continue;
+ for(const z of [-306,-244,325,444])for(let x=X(1220);x<X(2230);x+=9.5){
+  if(z===325&&x>site.ferrariParking.apron[0]-7&&x<site.ferrariParking.apron[2]+7)continue;
   const end=z===-306||z===325?z+16:z-16;
   stroke([x,z],[x,end],.031,.075,paint);
  }
  for(const path of site.paths)floorPath(path.points,path.width,.027,paving);
- flat([1660,260,1780,327],.029,paving);
+ flat(R([1660,260,1780,327]),.029,paving);
  for(const b of site.concourse)flat(b,.035,paving);
  // Large tile modules make the concourse read as indoor paving without
  // introducing a texture per storefront or fine geometry across the lot.
@@ -96,8 +96,8 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
   for(let x=Math.ceil(b[0]/12)*12;x<b[2];x+=12)stroke([x,b[1]],[x,b[3]],.041,.025,pavingDark);
   for(let z=Math.ceil(b[1]/12)*12;z<b[3];z+=12)stroke([b[0],z],[b[2],z],.041,.025,pavingDark);
  }
- for(const z of [298,310])stroke([1240,z],[2200,z],.041,.14,pavingDark);
- for(let z=370;z<420;z+=6)flat([1705,z,1735,z+2.5],.043,paint);
+ for(const z of [298,310])stroke(A([1240,z]),A([2200,z]),.041,.14,pavingDark);
+ for(let z=370;z<420;z+=6)flat(R([1705,z,1735,z+2.5]),.043,paint);
 
  for(const s of site.solids){
   if(s.kind==='building')volume(s,s.id.includes('anchor')?cream:tan);
@@ -162,29 +162,29 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
  const arch=new T.Shape();arch.moveTo(-8.35,1);arch.lineTo(-8.35,5.0);
  for(let i=0;i<=32;i++){const a=Math.PI-i*Math.PI/32;arch.lineTo(Math.cos(a)*8.35,5+Math.sin(a)*8.35)}
  arch.lineTo(8.35,1);arch.closePath();const archGeo=new T.ShapeGeometry(arch);
- add(archGeo,glass,at([2085,260+.045/M],0));archGeo.dispose();
+ add(archGeo,glass,at([X(2085),260+.045/M],0));archGeo.dispose();
  for(let dx=-7.2;dx<=7.3;dx+=2.4){
-  const top=5+Math.sqrt(Math.max(0,8.35**2-dx*dx));box([2085+dx/M,260+.07/M],(top+1)/2,.075,top-1,.055,metal);
+  const top=5+Math.sqrt(Math.max(0,8.35**2-dx*dx));box([X(2085)+dx/M,260+.07/M],(top+1)/2,.075,top-1,.055,metal);
  }
  for(const y of [3.6,6.0,8.4,10.8]){
-  const half=y<=5?8.35:Math.sqrt(Math.max(0,8.35**2-(y-5)**2));box([2085,260+.075/M],y,half*2,.075,.065,metal);
+  const half=y<=5?8.35:Math.sqrt(Math.max(0,8.35**2-(y-5)**2));box([X(2085),260+.075/M],y,half*2,.075,.065,metal);
  }
  for(const [x,z,normal] of [[1355,260,[0,1]],[1470,40,[1,0]],[1970,40,[-1,0]]]){
-  facade([x+normal[0]*.045/M,z+normal[1]*.045/M],2.1,8.4,4.2,.055,normal,glass);
-  for(const d of [-1,0,1])facade([x+normal[1]*d*4.2/M+normal[0]*.07/M,z-normal[0]*d*4.2/M+normal[1]*.07/M],2.1,.09,4.25,.075,normal,dark);
+  facade([X(x)+normal[0]*.045/M,z+normal[1]*.045/M],2.1,8.4,4.2,.055,normal,glass);
+  for(const d of [-1,0,1])facade([X(x)+normal[1]*d*4.2/M+normal[0]*.07/M,z-normal[0]*d*4.2/M+normal[1]*.07/M],2.1,.09,4.25,.075,normal,dark);
  }
  const storefronts=[];
- for(const z of [10,70])for(const [a,b] of [[1480,1640],[1800,1960]])for(let x=a;x<=b;x+=32)storefronts.push({p:[x,z],normal:[0,z===10?1:-1]});
- for(const x of [1685,1755])for(const z of [-150,-95,-40,142,195])storefronts.push({p:[x,z],normal:[x===1685?1:-1,0]});
+ for(const z of [10,70])for(const [a,b] of [[1480,1640],[1800,1960]])for(let x=a;x<=b;x+=32)storefronts.push({p:A([x,z]),normal:[0,z===10?1:-1],span:sx});
+ for(const x of [1685,1755])for(const z of [-150,-95,-40,142,195])storefronts.push({p:A([x,z]),normal:[x===1685?1:-1,0],span:1});
  for(const [i,shop] of storefronts.entries()){
-  const n=shop.normal,p=[shop.p[0]+n[0]*.03/M,shop.p[1]+n[1]*.03/M],along=[n[1],-n[0]];
-  facade(p,2.05,8.5,3.9,.035,n,glass);facade(p,4.57,8.9,.77,.055,n,dark);
-  for(const d of [-1,-.35,.35,1])facade([p[0]+along[0]*d*4.25/M,p[1]+along[1]*d*4.25/M],2.0,.075,4.02,.065,n,dark);
-  title(6+i%10,[p[0]+n[0]*.05/M,p[1]+n[1]*.05/M],4.57,8.4,.62,n);
+  const n=shop.normal,span=shop.span,p=[shop.p[0]+n[0]*.03/M,shop.p[1]+n[1]*.03/M],along=[n[1],-n[0]];
+  facade(p,2.05,8.5*span,3.9,.035,n,glass);facade(p,4.57,8.9*span,.77,.055,n,dark);
+  for(const d of [-1,-.35,.35,1])facade([p[0]+along[0]*d*4.25*span/M,p[1]+along[1]*d*4.25*span/M],2.0,.075,4.02,.065,n,dark);
+  title(6+i%10,[p[0]+n[0]*.05/M,p[1]+n[1]*.05/M],4.57,8.4*span,.62,n);
   // Tall clerestory bands recall the second-storey galleries without opening
   // unsupported upper floors or adding a second gameplay circulation system.
-  facade(p,6.65,8.5,1.35,.035,n,glass);
-  for(const y of [5.92,7.36])facade(p,y,9.0,.10,.07,n,white);
+  facade(p,6.65,8.5*span,1.35,.035,n,glass);
+  for(const y of [5.92,7.36])facade(p,y,9.0*span,.10,.07,n,white);
  }
  for(const sign of site.signs){
   const p=[sign.p[0]+sign.normal[0]*(sign.depth/2+.007)/M,sign.p[1]+sign.normal[1]*(sign.depth/2+.007)/M],y=sign.bottom+sign.height/2;
@@ -195,8 +195,8 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
    modernOnly(()=>title(west?3:4,p,y,sign.width,sign.height,sign.normal));
   }
  }
- title(5,[1810,429+.02/M],7.65,4.8,1.0,[0,1]);title(5,[1810,421-.02/M],7.65,4.8,1.0,[0,-1]);
- for(const y of [3.4,4.1,4.8,5.5])box([1810,429+.022/M],y,3.8,.075,.025,dark);
+ title(5,[X(1810),429+.02/M],7.65,4.8,1.0,[0,1]);title(5,[X(1810),421-.02/M],7.65,4.8,1.0,[0,-1]);
+ for(const y of [3.4,4.1,4.8,5.5])box([X(1810),429+.022/M],y,3.8,.075,.025,dark);
  for(const bench of site.benches){
   const [x,z]=bench.p;box(bench.p,.44,2.3,.10,.60,wood);box([x,z+.31/M],.75,2.3,.42,.08,wood);
   for(const dx of [-.9,.9])box([x+dx/M,z],.22,.14,.44,.66,dark);
@@ -216,7 +216,7 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
   for(let i=0;i<3;i++){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(grouped[i],3));g.computeVertexNormals();add(g,leaf[i]);g.dispose()}
  }
  const shrub=new T.IcosahedronGeometry(1,1);
- for(const p of site.planters)for(const dx of [-1.4,0,1.4])add(shrub,hedge,at([p.p[0]+dx/M,p.p[1]],.63),new T.Quaternion(),new T.Vector3(.64,.03,.62));
+ for(const p of site.planters)for(const d of [-1.4,0,1.4])add(shrub,hedge,at([p.p[0]+(p.axis==='x'?d/M:0),p.p[1]+(p.axis==='z'?d/M:0)],.63),new T.Quaternion(),new T.Vector3(.64,.03,.62));
  shrub.dispose();
  return {anchors:2,storefronts:storefronts.length,palms:site.palms.length,signTextures:1};
 }

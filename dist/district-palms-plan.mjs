@@ -33,7 +33,7 @@ import {montanaBank} from './montana-bank-plan.mjs';
 import {hayvenhurstCorners} from './hayvenhurst-corners-plan.mjs';
 import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
 import {billboardSites} from './billboards.mjs';
-import {basinReservedAt} from './sepulveda-basin-plan.mjs';
+import {basinReservedAt,basinWorldBounds,basinInsideRect} from './sepulveda-basin-plan.mjs';
 import {genestaParkContains} from './genesta-park-plan.mjs';
 import {regionalAccessReservedAt} from './regional-access-plan.mjs';
 
@@ -75,6 +75,7 @@ const protectedParcels=[
 ].filter(Boolean);
 const localRamps=freewayRamps.map(r=>Array.from({length:61},(_,i)=>rampSection(r,i/60)));
 function clearRoad(x,z){
+ if(!basinInsideRect(x,z,basinWorldBounds,-12))return false;
  if(valleyCollegeReservedAt(x,z,7))return false;
  if(fashionSquareReservedAt(x,z,7))return false;
  if(basinReservedAt(x,z,5))return false;
@@ -123,14 +124,6 @@ for(let row=0,z=-1685;z>-3470;row++,z-=253)for(let col=0,x=-1510;x<1510;col++,x+
  if((row+col)%4===0)continue;
  seed([x+Math.sin(row*3.7+col*4.1)*24,z+Math.cos(row*2.7-col*5.3)*29],'northern-neighborhood',true);
 }
-// Carry the same loose fan-palm skyline into the land opened east of the old
-// airport. These remain north of the college, outside its roads and playing fields.
-for(let row=0;row<4;row++)for(let col=0;col<4;col++)
- seed([1640+col*215+Math.sin(row*2.9+col*4.3)*27,-1700-row*250+Math.cos(row*3.1-col*2.7)*32],'eastern-campus-neighborhood',true);
-// Replace the palms cleared for Fashion Square with loose fan planting on the
-// open southeastern land, leaving its parking and both entrances unobstructed.
-for(let row=0;row<3;row++)for(let col=0;col<4;col++)
- seed([1660+col*205+Math.sin(row*2.9+col*4.3)*27,850+row*225+Math.cos(row*3.1-col*2.7)*32],'southeastern-neighborhood',true);
 const palms=[];
 for(const {p,zone,gelsons} of candidates){
  if(!districtPalmSiteClear(...p)||palms.some(t=>Math.hypot(t.p[0]-p[0],t.p[1]-p[1])<(gelsons?32:22)))continue;

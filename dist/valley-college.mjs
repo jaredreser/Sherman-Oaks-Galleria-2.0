@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import {valleyCollege as site} from './valley-college-plan.mjs';
+import {valleyCollege as site,valleyCollegeAthleticsPoint as athleticPoint,valleyCollegeAthleticsNormal as athleticNormal,valleyCollegeAthleticsYaw as athleticYaw} from './valley-college-plan.mjs';
 
 const institutionalImage=new URL('./valley-college-art/institutional.png',import.meta.url).href;
 const athleticsImage=new URL('./valley-college-art/athletics.jpeg',import.meta.url).href;
@@ -86,10 +86,15 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
  }
 
  for(const g of site.grounds)flat(g,.008,grass);
- flat(site.approach,.014,paving);
+ for(const approach of site.approaches)flat(approach,.014,paving);
  for(const p of site.parking){
   flat(p.bounds,.018,asphalt);
-  for(const z of p.rows){
+  if(p.axis==='z')for(const x of p.rows){
+   const edge=x+p.side*17;
+   for(let z=p.z0;z<=p.z1;z+=9)stroke([x,z],[edge,z],.033,.075,paint);
+   stroke([x,p.z0],[x,p.z1],.033,.075,paint);
+  }
+  else for(const z of p.rows){
    const toward=z<-940?1:-1,edge=z+toward*17;
    for(let x=p.x0;x<=p.x1;x+=9)stroke([x,z],[x,edge],.033,.075,paint);
    stroke([p.x0,z],[p.x1,z],.033,.075,paint);
@@ -106,24 +111,26 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
  flat([1026,-1338,1362,-1107],.024,paving);
  for(const lawn of site.quad.lawns)shape(lawn,[],.030,grass);
  flat([1217,-1181,1427,-1114],.027,paving);
- // The north-south public street stays visible and unobstructed. Only the two
- // deliberate at-grade crossings carry campus paving/white crossing bars.
- for(const z of [-985,-945])for(let x=1464;x<1518;x+=6)flat([x,z-6,x+2.6,z+6],.042,paint);
+ // Keep the public East Valley loop visible. The northern campus link crosses
+ // its existing east-west segment on a short marked pedestrian crossing.
+ for(let x=1464;x<1518;x+=6)flat([x,-951,x+2.6,-939],.042,paint);
+ for(let z=-1596;z<-1564;z+=6)flat([960,z,980,z+2.6],.042,paint);
  if(snowCaps)for(const lawn of site.quad.lawns)shape(lawn,[],.045,snowCaps);
 
  shape(site.track.outline,[],.025,track);shape(site.track.innerOutline,[],.030,grass);
  for(let i=0;i<site.track.lanes;i+=2)shape(site.track.laneOutlines[i+1],[site.track.laneOutlines[i]],.033,trackAlternate);
  for(const loop of site.track.laneOutlines)lineLoop(loop,.041,.055,paint);
  shape(site.field.outline,[],.038,turf);
- const [fw,fn,fe,fs]=site.field.bounds;
- for(let i=1;i<11;i+=2){const a=fw+i*9.144/M;flat([a,fn,Math.min(a+9.144/M,fe),fs],.041,turfLight)}
+ const fp=site.field.point,fw=-54.864,fn=-24.384,fe=54.864,fs=24.384;
+ const fieldFlat=(b,y,m)=>shape([[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(p=>fp(...p)),[],y,m);
+ for(let i=1;i<11;i+=2){const a=fw+i*9.144;fieldFlat([a,fn,Math.min(a+9.144,fe),fs],.041,turfLight)}
  for(const end of site.field.endZones)shape(end,[],.043,endZone);
  lineLoop(site.field.outline,.048,.10,paint);
  for(let i=1;i<12;i++){
-  const x=fw+i*9.144/M;stroke([x,fn],[x,fs],.049,.09,paint);
+  const x=fw+i*9.144;stroke(fp(x,fn),fp(x,fs),.049,.09,paint);
   if(i<11)for(let yard=1;yard<5;yard++){
-   const hx=x+yard*1.8288/M;
-   for(const z of [fn+1.0/M,-1210-2.8/M,-1210+2.8/M,fs-1.0/M])stroke([hx,z-.25/M],[hx,z+.25/M],.049,.07,paint);
+   const hx=x+yard*1.8288;
+   for(const z of [fn+1.0,-2.8,2.8,fs-1.0])stroke(fp(hx,z-.25),fp(hx,z+.25),.049,.07,paint);
   }
  }
  function turfTitle(row,p,width,depth,angle=0){
@@ -131,14 +138,13 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
   for(let i=0;i<uv.count;i++)uv.setY(i,1-(row+1)/labels.length+uv.getY(i)/labels.length);
   g.rotateX(-Math.PI/2);add(g,names,at(p,.053),quat(angle));g.dispose();
  }
- turfTitle(8,[fw+4.572/M,-1210],42,5.7,-Math.PI/2);
- turfTitle(9,[fe-4.572/M,-1210],42,5.7,Math.PI/2);
- turfTitle(10,[1900,fn+6.8/M],81,1.9);turfTitle(10,[1900,fs-6.8/M],81,1.9,Math.PI);
+ turfTitle(8,fp(fw+4.572,0),42,5.7,-Math.PI/2+athleticYaw);
+ turfTitle(9,fp(fe-4.572,0),42,5.7,Math.PI/2+athleticYaw);
+ turfTitle(10,fp(0,fn+6.8),81,1.9,athleticYaw);turfTitle(10,fp(0,fs-6.8),81,1.9,Math.PI+athleticYaw);
  // Simple green/gold center diamond is field paint, separate from the exact
  // supplied athletic artwork on the stadium entrance and scoreboard.
- const [cx,cz]=site.field.center;
- shape([[cx-15,cz],[cx,cz-18],[cx+15,cz],[cx,cz+18]],[],.050,yellow);
- shape([[cx-11,cz],[cx,cz-13],[cx+11,cz],[cx,cz+13]],[],.052,endZone);
+ shape([[-15,0],[0,-18],[15,0],[0,18]].map(p=>fp(p[0]*M,p[1]*M)),[],.050,yellow);
+ shape([[-11,0],[0,-13],[11,0],[0,13]].map(p=>fp(p[0]*M,p[1]*M)),[],.052,endZone);
 
  for(const s of site.solids){
   if(s.kind==='building')physical(s,s.id.includes('rust')?rust:s.id.includes('glass')?glass:s.id.includes('athletics')?sage:cream);
@@ -154,7 +160,8 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
   else if(s.kind==='light'){
    physical(s,dark);const b=s.bounds;
    if(s.id.startsWith('stadium'))for(let i=0;i<5;i++){
-    const x=b[0]+(i+.5)*(b[2]-b[0])/5;box([x,b[3]+.03/M],(s.bottom+s.top)/2,.46,.53,.04,lens);
+    const z=b[1]+(i+.5)*(b[3]-b[1])/5,side=Math.sign(site.field.center[0]-(b[0]+b[2])/2);
+    faceBlock([side>0?b[2]+.03/M:b[0]-.03/M,z],(s.bottom+s.top)/2,.46,.53,.04,[side,0],lens);
    }
    else block(s.bounds,s.bottom,s.bottom+.03,lens);
   }
@@ -207,11 +214,11 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
     for(let i=0;i<=count;i++){const p=a.map((v,k)=>v+(b[k]-v)*i/count);beam(p,3.5,p,4.55,.025,steel,true)}
    }
   }else if(b.style==='athletics'){
-   for(const normal of [[0,1],[1,0]])glazedFace(site.solids.find(s=>s.id==='athletics-glass-hall').bounds,normal,.45,9.5,16);
-   plane([2135,-1404.82],9.15,25,.82,[0,1],names,6);
-   for(let x=1970;x<2055;x+=17){box([x,-1409.94],4.65,1.35,5.0,.04,endZone);box([x+2.0,-1409.91],4.65,.32,5.0,.035,gold)}
+   for(const normal of [[0,1],[1,0]])glazedFace(site.solids.find(s=>s.id==='athletics-glass-hall').bounds,athleticNormal(normal),.45,9.5,16);
+   plane(athleticPoint(2135,-1404.82),9.15,25,.82,athleticNormal([0,1]),names,6);
+   for(let x=1970;x<2055;x+=17){box(athleticPoint(x,-1409.94),4.65,1.35,5.0,.04,endZone,athleticYaw);box(athleticPoint(x+2.0,-1409.91),4.65,.32,5.0,.035,gold,athleticYaw)}
   }else if(b.style==='press'){
-   glazedFace(primary.bounds,[0,1],3.8,2.2,17);plane([1815,-1433.88],3.05,22,.7,[0,1],names,7);
+   glazedFace(primary.bounds,athleticNormal([0,1]),3.8,2.2,17);plane(athleticPoint(1815,-1433.88),3.05,22,.7,athleticNormal([0,1]),names,7);
   }
   const d=b.door,p=[d.p[0]+d.normal[0]*.045/M,d.p[1]+d.normal[1]*.045/M];
   faceBlock(p,d.height/2,d.width,d.height,.06,d.normal,glass);
@@ -221,8 +228,8 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
  }
  for(const stand of site.bleachers){
   for(const tier of stand.tiers){
-   const [w,n,e,s]=tier.bounds,z=stand.north?s-.48/M:n+.48/M;
-   box([(w+e)/2,z],tier.top-.035,(e-w)*M,.07,.31,steel);
+   const [w,n,e,s]=tier.bounds,x=stand.front[0]<0?w+.48/M:e-.48/M;
+   box([x,(n+s)/2],tier.top-.035,.31,.07,(s-n)*M,steel);
   }
  }
  for(const sign of site.signs){
@@ -236,7 +243,7 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
   else if(r.kind==='goal')cylinder(r.p,(r.bottom+r.top)/2,r.radius,r.top-r.bottom,yellow);
   else cylinder(r.p,(r.bottom+r.top)/2,r.radius,r.top-r.bottom,dark);
  }
- for(const g of site.goals){const [x,z]=g.p;beam([x,z-g.width/(2*M)],g.barHeight,[x,z+g.width/(2*M)],g.barHeight,.095,yellow)}
+ for(const g of site.goals)beam(g.a,g.barHeight,g.b,g.barHeight,.095,yellow);
  for(const table of site.tables){
   const [x,z]=table.p;box(table.p,.735,2.32,.09,.76,wood);
   for(const d of [-1,1]){
@@ -245,8 +252,9 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
   }
  }
  for(const bench of site.benches){
-  const [x,z]=bench.p;box(bench.p,.43,2.2,.10,.58,wood);box([x,z+.3/M],.735,2.2,.35,.085,wood);
-  for(const dx of [-.85,.85])box([x+dx/M,z],.2,.15,.4,.65,dark);
+  const [x,z]=bench.p,yaw=bench.yaw||0,c=Math.cos(yaw),s=Math.sin(yaw),p=(u,v)=>[x+(c*u+s*v)/M,z+(-s*u+c*v)/M];
+  box(bench.p,.43,2.2,.10,.58,wood,yaw);box(p(0,.3),.735,2.2,.35,.085,wood,yaw);
+  for(const dx of [-.85,.85])box(p(dx,0),.2,.15,.4,.65,dark,yaw);
  }
  const foliage=new T.SphereGeometry(1,12,8);
  for(const tree of site.trees)for(const [i,c] of tree.foliage.entries())add(foliage,leaves[i%3],at(c.p,c.y),new T.Quaternion(),new T.Vector3(c.rx,c.ry,c.rz));

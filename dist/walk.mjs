@@ -29,7 +29,7 @@ import {montanaBank,montanaBankInside} from './montana-bank-plan.mjs';
 import {executiveParking,executiveParkingStops} from './executive-parking-plan.mjs';
 import {neighborhoodBuildings,neighborhoodStop,neighborhoodRetailStores,neighborhoodRetailStops} from './neighborhood-infill-plan.mjs';
 import {northRetailSites,northRetailStops,northRetailCeiling} from './north-retail-plan.mjs';
-import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeCeiling} from './valley-college-plan.mjs';
+import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeAthleticsContains,valleyCollegeCeiling} from './valley-college-plan.mjs';
 import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling} from './fashion-square-plan.mjs';
 import {vanNuysAirport,airportStops} from './van-nuys-airport-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
@@ -845,7 +845,7 @@ function isOutside(gx,gz){
 const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,genestaPark,...boulevardParcels];
 function streetLocation(gx,gz){
  for(const site of retailLandmarks)if(inside(gx,gz,site.lotOutline))return site.name;
- if(valleyCollegeContains(gx,gz))return gx>1518?'Los Angeles Valley College · Monarch Stadium':valleyCollege.name;
+ if(valleyCollegeContains(gx,gz))return valleyCollegeAthleticsContains(gx,gz)?'Los Angeles Valley College · Monarch Stadium':valleyCollege.name;
  if(fashionSquareContains(gx,gz))return fashionSquareInside(gx,gz,y)?'Sherman Oaks Fashion Square · Center court':fashionSquare.name;
  if(Math.abs(y)<.46){
   if(genestaParkContains(gx,gz))return genestaPark.name;
@@ -1236,9 +1236,13 @@ function drawRegionalMap(g,draw,frame){
  line([[354,-1070],[770,-1100]],1*k,'#64775c');label('LAFD STATION 88',1040,-1100);
  label('TARGET',180,-1280);
  line([[340,-1660],[105,-1730]],k,'#64775c');label('WENDY’S',-95,-1785);
- label('COSTCO',1020,-1820);
- label('LOS ANGELES',1900,-1640);label('VALLEY COLLEGE',1900,-1640+15*k);
- label('SHERMAN OAKS',1720,-85);label('FASHION SQUARE',1720,-85+15*k);
+ const costco=northRetailSites.find(site=>site.id==='costco').building;
+ label('COSTCO',(costco[0]+costco[2])/2,(costco[1]+costco[3])/2);
+ const academic=valleyCollege.grounds[0],collegeLabelX=(academic[0]+academic[2])/2;
+ label('LOS ANGELES',collegeLabelX,academic[1]-40);label('VALLEY COLLEGE',collegeLabelX,academic[1]-40+15*k);
+ label('MONARCH STADIUM',...valleyCollege.track.center);
+ const fashionLabelX=(fashionSquare.bounds[0]+fashionSquare.bounds[2])/2;
+ label('SHERMAN OAKS',fashionLabelX,-85);label('FASHION SQUARE',fashionLabelX,-85+15*k);
  label('VAN NUYS AIRPORT',(vanNuysAirport.bounds[0]+vanNuysAirport.bounds[2])/2,vanNuysAirport.bounds[1]-55);
  label('LAKE BALBOA',basinLakes[0].center[0],basinLakes[0].bounds[1]-55);
  label('WILDLIFE LAKE',basinLakes[1].center[0]+65,basinLakes[1].center[1]);

@@ -1,11 +1,13 @@
-// The campus extends the playable world eastward. Exercise that shared edge,
-// real terrain, retained regional routes and the existing airport/fleet.
+// The compact campus and mall fit the original playable world. Exercise its
+// exact river/gray edge, terrain, retained roads and existing airport/fleet.
 import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
 import {SCALE,world,heightAt} from '../dist/plan.mjs';
 import {valleyCollege,valleyCollegeStops} from '../dist/valley-college-plan.mjs';
+import {fashionSquare,fashionSquareStops} from '../dist/fashion-square-plan.mjs';
+import {northRetailSites} from '../dist/north-retail-plan.mjs';
 import {basinWorldBounds,basinRoads} from '../dist/sepulveda-basin-plan.mjs';
-import {regionalBounds,regionalRoads,pointNearRiver} from '../dist/regional-roads-plan.mjs';
+import {regionalBounds,regionalTerrainBounds,regionalRoads,pointNearRiver,riverPoints,riverCenterZ,riverbedHeight,waterHalfWidth,riverHalfWidth} from '../dist/regional-roads-plan.mjs';
 import {regionalAccessRoads} from '../dist/regional-access-plan.mjs';
 import {wildernessBounds,wildernessHeightAt} from '../dist/wilderness.mjs';
 import {distantBuildings} from '../dist/distant-neighborhood.mjs';
@@ -20,7 +22,15 @@ const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 const center=b=>[(b[0]+b[2])/2,(b[1]+b[3])/2];
 assert.strictEqual(regionalBounds,basinWorldBounds);
 assert.strictEqual(wildernessBounds,regionalBounds);
-assert.deepEqual(regionalBounds,[-1650,-3600,2400,1520]);
+assert.deepEqual(regionalBounds,[-1650,-3600,1595,1520],'Restore the exact pre-college boundary');
+assert.equal(regionalTerrainBounds[2],east,'The visible gray edge and movement edge must agree');
+assert(riverPoints.at(-1)[0]>=east,'The river must reach the eastern off-map scenery');
+for(const site of [valleyCollege,fashionSquare]){
+ assert(inside([site.bounds[0],site.bounds[1]],regionalBounds,20),site.name+' west/north edge is outside the original map');
+ assert(inside([site.bounds[2],site.bounds[3]],regionalBounds,20),site.name+' east/south edge is outside the original map');
+}
+const costco=northRetailSites.find(site=>site.id==='costco');
+for(const grounds of valleyCollege.grounds)assert(!overlaps(grounds,costco.lot),'The compact campus must not occupy the Costco lot');
 assert.deepEqual(WORLD_DAMAGE_BOUNDS,[-1500,-1550,1500,1520],'Preserve the existing saved destruction grid');
 assert.equal(WORLD_DAMAGE_STORAGE_KEY,'galleria-world-damage-v1');
 assert(inside([valleyCollege.bounds[0],valleyCollege.bounds[1]],regionalBounds,30));
@@ -32,14 +42,14 @@ for(const b of airportLocalLayout.buildings){
  assert(!airportGroundBlocked(...p,0),'Old airport buildings must leave no ground collision');
  assert.equal(airportFlightHeight(...p),undefined,'Old airport buildings must leave no flight collision');
 }
-for(const p of valleyCollegeStops.map(s=>s.p))assert(inside(p),'Campus bookmarks remain within the expanded map');
+for(const p of [...valleyCollegeStops,...fashionSquareStops].map(s=>s.p))assert(inside(p),'Campus and mall bookmarks remain inside the original map');
 for(let x=valleyCollege.bounds[0];x<=1600;x+=25)assert(!pointNearRiver(x,valleyCollege.bounds[3]),'The campus southern frontage stays north of the river channel');
 
 let roadPoints=0;
 for(const road of [...regionalRoads,...regionalAccessRoads,...basinRoads])for(const p of road.points){
  assert(inside(p,regionalBounds,road.halfWidth),'A retained road leaves the playable world: '+road.id);roadPoints++;
 }
-assert.equal(fleetHomes.length,48,'World expansion must retain every existing vehicle');
+assert.equal(fleetHomes.length,48,'World compaction must retain every existing vehicle');
 function bodyInside(car){
  const body=carBody(car),s=Math.abs(Math.sin(car.yaw)),c=Math.abs(Math.cos(car.yaw));
  const rx=(s*body.halfLength+c*body.halfWidth)/SCALE,rz=(c*body.halfLength+s*body.halfWidth)/SCALE;
@@ -52,10 +62,10 @@ let walkingSamples=0,boundaryStops=0;
 for(const era of ['brick','photo','modern']){
  worldDamage.setEra(era);const modern=era==='modern';
  for(const z of [-1490,-1320,-1140,-945])for(const x of [1490-12,1490,1490+12,east-45,east-2]){
-  assert(Number.isFinite(heightAt(x,z,0,0,era==='brick',modern)),'Retained road or new east margin is blocked at '+[x,z]);walkingSamples++;
+  assert(Number.isFinite(heightAt(x,z,0,0,era==='brick',modern)),'Retained road or east margin is blocked at '+[x,z]);walkingSamples++;
  }
  for(const x of [east-2,east+2]){
-  assert.equal(heightAt(x,openEast[1],0,0,era==='brick',modern)!==null,x<east,'Walking uses the new exact east boundary');
+  assert.equal(heightAt(x,openEast[1],0,0,era==='brick',modern)!==null,x<east,'Walking uses the restored exact east boundary');
   assert.equal(Number.isFinite(flightSolidHeight(x,openEast[1],modern)),x<east,'Flight uses the same east boundary');
  }
  for(const [home,flying] of [[coupe,false],[helicopter,true],[delorean,true]]){
@@ -63,12 +73,12 @@ for(const era of ['brick','photo','modern']){
   car.speed=flying?18:14;
   if(flying)Object.assign(car,{flightMode:'hover',flightBlend:1,hoverTarget:18,flightTakeoff:false});
   for(let frame=0;frame<300;frame++)advanceCar(car,{forward:true},dt,era==='brick',clear,false,modern);
-  assert(bodyInside(car),'A complete ground or aircraft body crossed the new east edge');
-  assert(car.x>east-70&&car.speed===0,'The new world edge must stop the vehicle after a real approach');
+  assert(bodyInside(car),'A complete ground or aircraft body crossed the restored east edge');
+  assert(car.x>east-70&&car.speed===0,'The restored world edge must stop the vehicle after a real approach');
   assert([car.x,car.z,car.y].every(Number.isFinite));boundaryStops++;
  }
 }
-assert.equal(wildernessHeightAt(east-2,openEast[1]),0,'Wilderness inherits the expanded walkable area');
+assert.equal(wildernessHeightAt(east-2,openEast[1]),0,'Wilderness inherits the original walkable area');
 assert.equal(wildernessHeightAt(east+2,openEast[1]),null);
 assert(Number.isFinite(flightSolidHeight(east-2,openEast[1],false,true)));
 assert.equal(flightSolidHeight(east+2,openEast[1],false,true),Infinity);
@@ -85,10 +95,28 @@ const {buildMall}=await import('../dist/architecture.mjs');
 const scene=new T.Group(),model=buildMall(scene);model.setModern(false);model.setFinish(true);scene.updateMatrixWorld(true);
 const meshes=[];scene.traverseVisible(n=>{if(n.isMesh)meshes.push(n)});
 const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);let terrainRays=0,airportBatches=0;
-for(const p of [[east-2,-1490],[east-2,-1050],[east-2,-580],[east-2,-530],[east-2,-480],[east-45,-945]]){
+for(const p of [[east-2,-1490],[east-2,-1050],[east-2,-580],[east-2,-480],[east-45,-945]]){
  const [x,z]=world(p);ray.set(new T.Vector3(x,1,z),down);ray.near=0;ray.far=2;
  const hit=ray.intersectObjects(meshes,false)[0];
- assert(hit&&Math.abs(hit.point.y+.19)<.025,'Actual expanded ground is absent, floating, or capped incorrectly at '+p);terrainRays++;
+ assert(hit&&Math.abs(hit.point.y+.19)<.025,'Actual eastern ground is absent, floating, or capped incorrectly at '+p);terrainRays++;
+}
+// Use actual scene rays across the bank, channel, low-flow ribbon and gray
+// scenery. Restoring physics alone must not leave the old green end cap.
+let riverEdgeRays=0;
+const surfaceAt=p=>{const [x,z]=world(p);ray.set(new T.Vector3(x,1,z),down);ray.near=0;ray.far=4;return ray.intersectObjects(meshes,false)[0]};
+for(const x of [east-30,east-2])for(const offset of [-riverHalfWidth-3,-waterHalfWidth-3,0,waterHalfWidth+3,riverHalfWidth+3]){
+ const hit=surfaceAt([x,riverCenterZ(x)+offset]);assert(hit,'Missing river-edge geometry');
+ const material=hit.object.material.name;
+ if(Math.abs(offset)>riverHalfWidth)assert.equal(material,'planted strips','Green bank ends beside the channel');
+ else if(offset===0){assert.equal(material,'Los Angeles River low flow');assert(Math.abs(hit.point.y-(riverbedHeight+.025))<.005)}
+ else {assert.equal(material,'Los Angeles River concrete');assert(Math.abs(hit.point.y-riverbedHeight)<.005)}
+ assert.equal(heightAt(x,riverCenterZ(x)+offset,0),Math.abs(offset)>riverHalfWidth?0:null,'The channel has no green driving shortcut');
+ riverEdgeRays++;
+}
+for(const x of [east+2,east+55])for(const offset of [-riverHalfWidth-3,0,riverHalfWidth+3]){
+ const p=[x,riverCenterZ(east)+offset],hit=surfaceAt(p);
+ assert(hit&&hit.object.name==='Distant roof caps and terrain','The river must meet gray scenery immediately at the map edge');
+ assert.equal(heightAt(...p,0),null,'Gray scenery remains undrivable');riverEdgeRays++;
 }
 const campusWorldZ=world([0,valleyCollege.bounds[1]])[1];
 for(const mesh of meshes)if(mesh.material?.name?.startsWith('Van Nuys Airport ')){
@@ -102,6 +130,6 @@ const terrain=scene.getObjectByName('Distant roof caps and terrain'),matrix=new 
 assert(terrain?.isInstancedMesh);
 for(let i=terrain.count-4;i<terrain.count;i++){
  terrain.getMatrixAt(i,matrix);scale.setFromMatrixScale(matrix);
- assert(scale.x>0&&scale.z>0&&matrix.determinant()>0,'A distant ground strip became negative after east expansion');
+ assert(scale.x>0&&scale.z>0&&matrix.determinant()>0,'A distant ground strip became negative after restoring the east edge');
 }
-console.log(`Valley College world passed: ${roadPoints} retained road stations, 48 fleet extents, ${walkingSamples} walking samples, ${boundaryStops} actual car/aircraft boundary stops, ${terrainRays} expanded-ground rays, ${airportBatches} northern airport batches, four positive distant terrain strips, all scenery sectors, and unchanged saved damage bounds.`);
+console.log(`Compact eastern world passed: original east boundary ${east}, ${roadPoints} retained road stations, 48 fleet extents, ${walkingSamples} walking samples, ${boundaryStops} actual car/aircraft boundary stops, ${terrainRays} ground rays, ${riverEdgeRays} river/gray-edge rays, ${airportBatches} northern airport batches, four positive distant terrain strips, all scenery sectors, and unchanged saved damage bounds.`);

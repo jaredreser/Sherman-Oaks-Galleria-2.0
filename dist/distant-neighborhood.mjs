@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {world,SCALE} from './plan.mjs';
-import {regionalBounds} from './regional-roads-plan.mjs';
+import {regionalBounds,regionalTerrainBounds} from './regional-roads-plan.mjs';
 
 // An inexpensive impression of the surrounding Valley, not surveyed parcels.
 // Every footprint lies beyond the movement bounds. Streets, the river, and
@@ -72,7 +72,7 @@ export function createDistantNeighborhood(parent){
  // The existing near landscape ends around this rectangle. Four shallow
  // strips support the distant blocks, leaving its entire river opening and
  // walkable map untouched. They share the roof batch and its snow color.
- const nearW=Math.min(-1600,regionalBounds[0]-100),nearE=Math.max(1600,regionalBounds[2]+100),nearN=Math.min(-1700,regionalBounds[1]-100),nearS=Math.max(1600,regionalBounds[3]+100);
+ const [nearW,nearN,nearE,nearS]=regionalTerrainBounds;
  const farE=Math.max(2820,regionalBounds[2]+1225);
  for(const [w,n,e,s] of [[-2820,regionalBounds[1]-950,farE,nearN],[-2820,nearS,farE,2780],
   [-2820,nearN,nearW,nearS],[nearE,nearN,farE,nearS]]){

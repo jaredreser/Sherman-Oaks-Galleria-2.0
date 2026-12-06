@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
 import {SCALE,world,heightAt} from '../dist/plan.mjs';
-import {fashionSquareFerrariParking as parking} from '../dist/fashion-square-plan.mjs';
+import {fashionSquare as mall,fashionSquareFerrariParking as parking} from '../dist/fashion-square-plan.mjs';
 import {hiddenVehicleHomes,hiddenVehicleAprons} from '../dist/hidden-vehicles-plan.mjs';
 import {fleetHomes,createDriveState,advanceCar,carBody,carContains,carExitPoint,canEnterCar,nearestParkedCar} from '../dist/driving.mjs';
 import {filmObstacle} from '../dist/movie-locations.mjs';
@@ -14,7 +14,7 @@ import {explorationCatalog,createExplorationObserver,vehicleProgressId} from '..
 import {worldDamage} from '../dist/world-damage.mjs';
 
 const id='ferris-ferrari',home=hiddenVehicleHomes.find(h=>h.id===id),slot=fleetHomes.findIndex(h=>h.id===id);
-const oldPoint=[-297,332],oldApron=[-315,323,-279,343],dt=1/60;
+const oldPoint=[-297,332],oldApron=[-315,323,-279,343],priorMallPoint=[1590,350],dt=1/60;
 const near=(a,b,label,tolerance=1e-6)=>assert(Number.isFinite(a)&&Math.abs(a-b)<=tolerance,label+': '+a+' vs '+b);
 const inside=(p,b)=>p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3];
 const fresh=()=>{const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});return {progress,observer:createExplorationObserver(progress)}};
@@ -29,10 +29,15 @@ assert.equal(home.p,parking.p,'The parked model and mall share one point');
 assert.equal(home.yaw,parking.yaw);
 assert.equal(hiddenVehicleAprons[hiddenVehicleHomes.indexOf(home)],parking.apron,'The apron follows the same mall contract');
 assert(hiddenVehicleAprons.every(b=>!inside(oldPoint,b)),'No hidden parking apron remains at the old location');
+assert(hiddenVehicleAprons.every(b=>!inside(priorMallPoint,b)),'No Ferrari apron remains beside the removed eastern map extension');
 assert(inside(home.p,parking.apron));
 assert.deepEqual(parking.exitRoute[0],home.p,'The road route begins at the actual parked Ferrari');
 assert(parking.exitRoute.length>=5,'The verified departure includes the public-road connection');
-assert(Math.hypot(...home.p.map((v,i)=>v-oldPoint[i]))*SCALE>500,'The Ferrari moves to the new eastern mall');
+assert(inside(home.p,mall.bounds),'The Ferrari follows the current compact mall parcel');
+assert(parking.apron[0]>=mall.bounds[0]&&parking.apron[2]<=mall.bounds[2],'Its full parking pocket stays inside the restored map');
+assert.deepEqual(parking.exitRoute.at(-1),mall.southEntry,'The departure reaches the retained Ventura entrance');
+assert.equal(parking.apron[2]-parking.apron[0],36,'Compaction preserves the Ferrari apron width');
+assert.equal(parking.apron[3]-parking.apron[1],24,'Compaction preserves the Ferrari apron depth');
 
 let oldGroundSamples=0,driveTrips=0,driveFrames=0,doorChecks=0,discoveries=0;
 function obstacles(era,fleet,except=slot){
@@ -67,7 +72,7 @@ function follow(car,route,era,fleet){
 for(const era of ['brick','photo','modern']){
  worldDamage.setEra(era);worldDamage.restoreCurrentEra();
  const fleet=fleetHomes.map(createDriveState),car=fleet[slot],blocked=obstacles(era,fleet,-1);
- assert(carContains(car,...home.p,0));assert(!carContains(car,...oldPoint,0));
+ assert(carContains(car,...home.p,0));assert(!carContains(car,...oldPoint,0));assert(!carContains(car,...priorMallPoint,0));
  for(let x=oldApron[0];x<=oldApron[2];x+=3)for(let z=oldApron[1];z<=oldApron[3];z+=2){
   near(heightAt(x,z,0,0,era==='brick',era==='modern'),0,era+': old stall ground stays open');
   assert(!blocked(x,z,0),era+': no car or fixture remains in the vacated stall');oldGroundSamples++;

@@ -11,14 +11,14 @@ import {crossingLegs} from '../dist/ventura-junction-plan.mjs';
 import {venturaPoint} from '../dist/road-grid.mjs';
 import {basinLawnPlots,basinLandingClearances,basinRoads,basinInsideRect,basinInsidePolygon,basinWorldBounds,futureAirportParcel} from '../dist/sepulveda-basin-plan.mjs';
 
-assert(districtPalms.length>=400,'Substantial fuller fan planting remains after clearing the relocated basin and airport routes');
+assert(districtPalms.length>=300,'Substantial fuller fan planting remains within the restored map after clearing the compact campus and mall');
 assert.deepEqual([...new Set(districtPalms.map(p=>p.style))].sort(),['date','fan','feather']);
 const quadrants=new Map(),zones=new Map();
 const rect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
 for(const palm of districtPalms){
  assert(districtPalmSiteClear(...palm.p),palm.id+' violates a protected site');
  const [x,z]=palm.p;
- assert(basinInsideRect(x,z,basinWorldBounds),palm.id+' is outside the playable region');
+ assert(basinInsideRect(x,z,basinWorldBounds,-palm.crown/SCALE),palm.id+' crown extends into gray off-map scenery');
  for(const plot of basinLawnPlots)assert(!basinInsidePolygon(x,z,plot),palm.id+' crowds the recreation grounds');
  for(const area of [...basinLandingClearances,futureAirportParcel])
   assert(!basinInsideRect(x,z,area),palm.id+' crowds the basin, landing or reserved airport');

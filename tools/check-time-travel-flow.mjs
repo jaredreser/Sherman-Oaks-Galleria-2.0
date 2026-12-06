@@ -38,7 +38,7 @@ import {montanaBank,montanaBankInside} from '../dist/montana-bank-plan.mjs';
 import {executiveParking,executiveParkingStops} from '../dist/executive-parking-plan.mjs';
 import {neighborhoodStop,neighborhoodRetailStores,neighborhoodRetailStops} from '../dist/neighborhood-infill-plan.mjs';
 import {northRetailSites,northRetailStops,northRetailCeiling} from '../dist/north-retail-plan.mjs';
-import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeCeiling} from '../dist/valley-college-plan.mjs';
+import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeAthleticsContains,valleyCollegeCeiling} from '../dist/valley-college-plan.mjs';
 import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling} from '../dist/fashion-square-plan.mjs';
 import {vanNuysAirport,airportStops} from '../dist/van-nuys-airport-plan.mjs';
 import {airwolfHome,airwolfStop} from '../dist/airwolf-plan.mjs';
@@ -173,7 +173,7 @@ function harness(){
   movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,freewayPassageCeiling,
   imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop,
   retailLandmarks:[...northRetailSites,...neighborhoodRetailStores],northRetailCeiling,
-  valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeCeiling,
+  valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeAthleticsContains,valleyCollegeCeiling,
   fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
@@ -496,6 +496,10 @@ for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards
  assert(storeFlow.go(stop,false));
  assert.equal(store.timeTravel.era,era,'Storefront visit changed era: '+id);
  assert.equal(store.y,stop.height??0,'Storefront arrival height: '+id);
+ if(id==='valley-college'||id==='monarch-stadium'){
+  storeFlow.actualUpdateLabels();
+  assert.equal(storefronts.get('location-name').textContent,id==='monarch-stadium'?'Los Angeles Valley College · Monarch Stadium':valleyCollege.name,'The north/south campus layout retains the correct location label');
+ }
  if(id==='fashion-square-court'){
   storeFlow.actualUpdateLabels();
   assert.equal(storefronts.get('location-name').textContent,'Sherman Oaks Fashion Square · Center court','The indoor court uses its own location label');

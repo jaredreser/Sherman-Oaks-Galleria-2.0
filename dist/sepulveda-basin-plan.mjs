@@ -5,9 +5,9 @@ const point=p=>freeze([...p]),rect=b=>freeze([...b]);
 export const basinBounds=rect([-1580,-1060,-215,-40]);
 // Compatibility reservation, now occupied by the relocated airport.
 export const futureAirportParcel=rect([-1460,-3520,-500,-2770]);
-// The eastern campus extends beyond the former airport parcel. Every movement
-// controller and the regional map shares this modestly enlarged boundary.
-export const basinWorldBounds=rect([-1650,-3600,2400,1520]);
+// Keep the original playable footprint. The compact college, retail lots and
+// Fashion Square all fit inside the same boundary used by every controller.
+export const basinWorldBounds=rect([-1650,-3600,1595,1520]);
 export const basinLandingClearances=freeze([
  rect([-730,-850,-570,-350]),rect([-45,-265,520,-165])
 ]);

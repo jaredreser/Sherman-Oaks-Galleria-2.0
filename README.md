@@ -1,6 +1,16 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Restored map size and compact eastern district
+
+The playable map has its original eastern boundary again. The temporary 249.55-metre extension is removed, and the Los Angeles River reaches the gray, undrivable scenery at that edge. Walking, driving, aircraft, the natural landscape and the regional map share the restored boundary. The visible green terrain ends there too, without a green strip closing the river mouth.
+
+**Costco is now 62 metres wide and 62 metres deep**, down from 156.55 by 82.15 metres. Its warehouse is about 2.5 times narrower east to west and occupies about 30% of its former area. The smaller parking lot keeps the Sepulveda entrance, recognizable signs, front parking aisle and rear loading access opposite Wendy's.
+
+**Valley College now runs north to south.** The academic buildings remain east of the fire station and north of the river. The full-size ten-lane track, football field, bleachers and athletics buildings move north beside the smaller Costco, with the field rotated a quarter turn. A new campus approach connects the athletics grounds to the existing northern road. The East Valley loop and river bridge remain open.
+
+**Fashion Square also fits inside the restored map.** Its two anchors, central concourse, fountain and parking drives occupy a narrower parcel, with the existing north and Ventura entrances retained. The Ferrari remains in the mall's front lot. Named Ventura landmarks and the complete 48-vehicle collection are retained.
+
 ## Sherman Oaks Fashion Square
 
 **Sherman Oaks Fashion Square fills the open eastern area north of Ventura, south of the 101 and east of the 405.** Turn north from Ventura just west of Casa de Cadillac to reach its southern parking entrance. The northern entrance connects to the East Valley road. A perimeter drive links the two approaches and the parking courts.
@@ -22,7 +32,7 @@ Architectural references include [MTRDC's photographed interior](https://www.mtr
 
 ## Los Angeles Valley College
 
-**Los Angeles Valley College occupies the airport's former neighborhood, east of LAFD Station 88 and north of the Los Angeles River.** Its academic quad begins in the vacated parcel, while the athletics grounds extend farther east. From Sepulveda, turn east directly opposite the fire station onto the college entrance road. The retained East Valley loop passes between the academic buildings and stadium, with open connections into both parts of the campus.
+**Los Angeles Valley College occupies the airport's former neighborhood, east of LAFD Station 88 and north of the Los Angeles River.** Its academic quad remains in the vacated parcel, while the athletics grounds sit to the north beside Costco. From Sepulveda, turn east directly opposite the fire station onto the college entrance road. Use the East Valley loop's northern connector to reach the stadium entrance; the road along the academic campus's eastern side remains open.
 
 The compact campus includes a pale two-story library with a rust-red clerestory and a long shaded colonnade; classroom wings around landscaped lawns and paths; the Student Union's elevated yellow wing and shaded plaza; and Monarch Stadium with a teal running track, marked football field, bleachers and an athletics building. These are exterior buildings with open outdoor circulation. The campus appears in all three developed eras and disappears in the natural landscape. Its mixed-period architecture and compressed placement follow Jared's requested game layout, rather than a surveyed historical campus plan.
 
@@ -85,7 +95,7 @@ The **green strip behind the Jackson family's Hayvenhurst estate is open from bo
 | Castle Park west bridge | `#castle-river-bridge` |
 | East Valley bridge | `#east-valley-river-bridge` |
 
-The regional map shows the park and new roads. These shared places preserve the selected 1980s, 1990s or 2000s era and have current day fallback views. Genesta Park is one of the **48 discoverable areas**, including the six new retail exteriors. Christmas covers the park grounds with snow, and Retrowave changes the paving while retaining the basketball court stripes. The undeveloped landscape keeps its own scenery. There are now **401 district palms**, with trunks cleared from the new roads, park and rear-estate route.
+The regional map shows the park and new roads. These shared places preserve the selected 1980s, 1990s or 2000s era and have current day fallback views. Genesta Park is one of the **52 discoverable areas**, including the six retail exteriors, College and Fashion Square. Christmas covers the park grounds with snow, and Retrowave changes the paving while retaining the basketball court stripes. The undeveloped landscape keeps its own scenery. There are now **367 district palms**, including 281 fuller fan palms, with trunks cleared from roads, buildings and the rear-estate route, and crowns kept inside the restored boundary.
 
 ## Galleria identity, fuller palms and clearer landmarks
 

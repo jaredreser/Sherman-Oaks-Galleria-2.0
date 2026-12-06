@@ -5,6 +5,12 @@ import {basinWorldBounds} from './sepulveda-basin-plan.mjs';
 // Horizontal positions and widths use the plan grid; elevations use metres.
 // Rendering, walking and driving all consume these same sampled centre lines.
 export const regionalBounds=basinWorldBounds;
+// The eastern gray scenery begins at the movement boundary. Retain the
+// established horizon margins on the other three sides of the district.
+export const regionalTerrainBounds=Object.freeze([
+ Math.min(-1600,regionalBounds[0]-100),Math.min(-1700,regionalBounds[1]-100),
+ regionalBounds[2],Math.max(1600,regionalBounds[3]+100)
+]);
 export const riverHalfWidth=38,waterHalfWidth=7,riverbedHeight=-1.8;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 

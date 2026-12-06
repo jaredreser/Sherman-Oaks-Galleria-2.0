@@ -1,8 +1,16 @@
 import {venturaCenterZ} from './road-grid.mjs';
+import {mcgeesStorage} from './mcgees-storage-plan.mjs';
 
 // A compressed Fashion Square in the requested eastern game parcel. Horizontal
 // positions use the .31 m grid. Heights, radii and fixture sizes are metres.
 const M=.31,F=Object.freeze,P=p=>F([...p]),B=b=>F([...b]);
+// Architectural coordinates compact east/west into the restored world. Fixture
+// sizes, round objects, car clearances and street connections stay full-size.
+export const fashionSquareScaleX=9/14;
+export const fashionSquareX=x=>850+(x-1160)*fashionSquareScaleX;
+export const fashionSquarePoint=([x,z])=>P([fashionSquareX(x),z]);
+export const fashionSquareBounds=([w,n,e,s])=>B([fashionSquareX(w),n,fashionSquareX(e),s]);
+const X=fashionSquareX,A=fashionSquarePoint,R=fashionSquareBounds;
 const rect=b=>F([[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(P));
 const inside=(x,z,b,pad=0)=>x>=b[0]-pad&&x<=b[2]+pad&&z>=b[1]-pad&&z<=b[3]+pad;
 const overlap=(y,h,a,b)=>y<b-.015&&y+h>a+.015;
@@ -16,21 +24,29 @@ function polygonHas(poly,x,z,margin=0){
  }
  return yes;
 }
-const bounds=B([1160,-320,2280,480]),southEntry=P([1360,venturaCenterZ(1360)]),northEntry=P([1490,-360]);
+const bounds=R([1160,-320,2280,480]),southEntry=P([1360,venturaCenterZ(1360)]),northEntry=P([1490,-360]);
+// McGee's angled rear lot projects slightly north of the mall's southern edge.
+// A perimeter notch preserves its original paving, shell and ground queries.
+const retainedStorageLot=mcgeesStorage.lotOutline;
+const southCut=(a,b)=>P([a[0]+(b[0]-a[0])*(bounds[3]-a[1])/(b[1]-a[1]),bounds[3]]);
+const [storageSW,storageSE,storageNE,storageNW]=retainedStorageLot;
+const outline=F([[bounds[0],bounds[1]],[bounds[2],bounds[1]],[bounds[2],bounds[3]],
+ southCut(storageSE,storageNE),storageNE,storageNW,southCut(storageSW,storageNW),[bounds[0],bounds[3]]].map(P));
 const southApproach=B([1342,480,1378,southEntry[1]-40]),northApproach=B([1472,-342,1508,-320]);
-export const fashionSquareFerrariParking=F({p:P([1590,350]),yaw:Math.PI/2,apron:B([1572,338,1608,362]),
- apronOutline:rect([1572,338,1608,362]),
- exitRoute:F([[1590,350],[1640,350],[1640,400],[1360,400],southEntry].map(P)),
- approachRoute:F([southEntry,[1360,400],[1590,400],[1590,370]].map(P))});
+const ferrariX=X(1590),ferrariApron=B([ferrariX-18,338,ferrariX+18,362]);
+export const fashionSquareFerrariParking=F({p:P([ferrariX,350]),yaw:Math.PI/2,apron:ferrariApron,
+ apronOutline:rect(ferrariApron),
+ exitRoute:F([[ferrariX,350],[ferrariX+50,350],[ferrariX+50,400],[1360,400],southEntry].map(P)),
+ approachRoute:F([southEntry,[1360,400],[ferrariX,400],[ferrariX,370]].map(P))});
 const solids=[],roundSolids=[],roofs=[],slopedRoofs=[];
 const solid=(id,b,bottom,top,kind='building',poly=null)=>{
  const s=F({id,bounds:B(b),outline:poly||rect(b),bottom,top,kind});solids.push(s);return s;
 };
 const supported=s=>{roofs.push(F({id:s.id,bounds:s.bounds,outline:s.outline,height:s.top}));return s};
-const mass=(id,b,h,poly=null)=>supported(solid(id,b,-.03,h,'building',poly));
-const cover=(id,b,bottom,top,kind='canopy',poly=null)=>supported(solid(id,b,bottom,top,kind,poly));
+const mass=(id,b,h,poly=null)=>supported(solid(id,R(b),-.03,h,'building',poly));
+const cover=(id,b,bottom,top,kind='canopy',poly=null)=>supported(solid(id,R(b),bottom,top,kind,poly));
 const westOutline=F([[1240,-210],[1470,-210],[1470,260],[1266,260],
- ...Array.from({length:11},(_,i)=>{const a=Math.PI/2+i*Math.PI/20;return [1266+Math.cos(a)*26,234+Math.sin(a)*26]})].map(P));
+ ...Array.from({length:11},(_,i)=>{const a=Math.PI/2+i*Math.PI/20;return [1266+Math.cos(a)*26,234+Math.sin(a)*26]})].map(A));
 const westAnchor=mass('west-anchor',[1240,-210,1470,260],15.2,westOutline);
 const eastAnchor=mass('east-anchor',[1970,-210,2200,260],15.6);
 const galleryDefinitions=[
@@ -40,7 +56,7 @@ const galleryDefinitions=[
  ['southeast',[1790,70,1970,230]],['south-court-east',[1755,110,1790,230]]
 ];
 const wings=galleryDefinitions.map(([id,b])=>mass(id,b,8.3));
-const court=B([1650,-20,1790,110]),spine=B([1685,-210,1755,260]),gallery=B([1470,10,1970,70]);
+const court=R([1650,-20,1790,110]),spine=R([1685,-210,1755,260]),gallery=R([1470,10,1970,70]);
 const concourse=F([court,spine,gallery]);
 const galleryCovers=F([
  cover('west-gallery-skylight',[1470,10,1650,70],8.14,8.34,'glazing'),
@@ -52,56 +68,59 @@ const centralRoof=F({id:'court-gabled-skylight',bounds:court,outline:rect(court)
 slopedRoofs.push(centralRoof);
 const gableHeight=(roof,x,z)=>roof.edge+(roof.peak-roof.edge)*(1-Math.abs((x-(roof.bounds[0]+roof.bounds[2])/2)/((roof.bounds[2]-roof.bounds[0])/2)));
 const portalHeaders=F([
- solid('south-entry-header',[1685,258.8,1755,261.2],4.2,9.0,'header'),
- solid('north-entry-header',[1685,-211.2,1755,-208.8],4.2,9.0,'header')
+ solid('south-entry-header',R([1685,258.8,1755,261.2]),4.2,9.0,'header'),
+ solid('north-entry-header',R([1685,-211.2,1755,-208.8]),4.2,9.0,'header')
 ]);
 const diningCanopy=cover('main-entrance-canopy',[1675,260,1765,282],3.65,3.92);
-const eastCanopyOutline=F([[2045,260],[2125,260],...Array.from({length:25},(_,i)=>{const a=i*Math.PI/24;return [2085+Math.cos(a)*40,260+Math.sin(a)*16]})].map(P));
+const eastCanopyOutline=F([[2045,260],[2125,260],...Array.from({length:25},(_,i)=>{const a=i*Math.PI/24;return [2085+Math.cos(a)*40,260+Math.sin(a)*16]})].map(A));
 const eastCanopy=cover('east-anchor-canopy',[2045,260,2125,276],3.55,3.85,'canopy',eastCanopyOutline);
 const westCanopy=cover('west-anchor-canopy',[1312,260,1398,275],3.55,3.85);
 for(const [id,xs,z,top] of [['main',[1679,1761],278,3.65],['east',[2064,2106],270,3.55],['west',[1317,1393],272,3.55]])
- for(const [i,x] of xs.entries())solid(id+'-canopy-column-'+i,[x-.18/M,z-.18/M,x+.18/M,z+.18/M],0,top,'column');
+ for(const [i,x] of xs.entries())solid(id+'-canopy-column-'+i,[X(x)-.18/M,z-.18/M,X(x)+.18/M,z+.18/M],0,top,'column');
 // Real beams/posts frame the glazed concourse without filling its open space.
 for(const z of [12,68])for(const x of [1490,1550,1610,1830,1890,1950])
- solid('gallery-column-'+x+'-'+z,[x-.14/M,z-.14/M,x+.14/M,z+.14/M],0,8.14,'column');
+ solid('gallery-column-'+x+'-'+z,[X(x)-.14/M,z-.14/M,X(x)+.14/M,z+.14/M],0,8.14,'column');
 for(const x of [1687,1753])for(const z of [-190,-120,-50,140,210])
- solid('entry-column-'+x+'-'+z,[x-.14/M,z-.14/M,x+.14/M,z+.14/M],0,9.0,'column');
+ solid('entry-column-'+x+'-'+z,[X(x)-.14/M,z-.14/M,X(x)+.14/M,z+.14/M],0,9.0,'column');
 for(const [i,p] of [[1652,-18],[1788,-18],[1652,108],[1788,108]].entries())
- solid('court-column-'+i,[p[0]-.21/M,p[1]-.21/M,p[0]+.21/M,p[1]+.21/M],0,10.1,'column');
+ solid('court-column-'+i,[X(p[0])-.21/M,p[1]-.21/M,X(p[0])+.21/M,p[1]+.21/M],0,10.1,'column');
 const beams=[];
-for(const x of [1490,1550,1610,1830,1890,1950])beams.push(solid('gallery-crossbeam-'+x,[x-.10/M,10,x+.10/M,70],7.93,8.14,'beam'));
-for(const z of [-190,-120,-50,140,210])beams.push(solid('entry-crossbeam-'+z,[1685,z-.10/M,1755,z+.10/M],8.79,9.0,'beam'));
+for(const x of [1490,1550,1610,1830,1890,1950])beams.push(solid('gallery-crossbeam-'+x,[X(x)-.10/M,10,X(x)+.10/M,70],7.93,8.14,'beam'));
+for(const z of [-190,-120,-50,140,210])beams.push(solid('entry-crossbeam-'+z,[X(1685),z-.10/M,X(1755),z+.10/M],8.79,9.0,'beam'));
 for(const [i,bottom,b] of [[0,15.2,[1270,-170,1295,-145]],[1,15.2,[1405,-100,1430,-75]],
  [2,15.6,[2010,-160,2035,-135]],[3,15.6,[2140,-100,2165,-75]],
  [4,8.3,[1525,-125,1545,-107]],[5,8.3,[1870,-125,1890,-107]],
- [6,8.3,[1525,160,1545,178]],[7,8.3,[1870,160,1890,178]]])solid('roof-equipment-'+i,b,bottom,bottom+1.25,'hvac');
+ [6,8.3,[1525,160,1545,178]],[7,8.3,[1870,160,1890,178]]])solid('roof-equipment-'+i,R(b),bottom,bottom+1.25,'hvac');
 for(const volume of [eastAnchor,...wings]){
  const [w,n,e,s]=volume.bounds,t=.20/M;
  for(const [i,b] of [[w,n,e,n+t],[w,s-t,e,s],[w,n,w+t,s],[e-t,n,e,s]].entries())solid(volume.id+'-parapet-'+i,b,volume.top-.03,volume.top+.25,'parapet');
 }
 // A raised ring and shallow visible basin occupy the fountain's true volumes.
-const fountain=F({p:P([1720,45]),radius:5.2,innerRadius:4.7,rim:.62,water:.42});
+const fountain=F({p:A([1720,45]),radius:5.2,innerRadius:4.7,rim:.62,water:.42});
 roundSolids.push(F({id:'court-fountain-ring',p:fountain.p,radius:5.2,innerRadius:4.7,bottom:0,top:.62,kind:'fountain-ring'}),
  F({id:'court-fountain-basin',p:fountain.p,radius:4.7,bottom:0,top:.42,kind:'fountain-water'}),
  F({id:'court-fountain-sculpture',p:fountain.p,radius:.48,bottom:.42,top:2.4,kind:'fountain'}));
-const benches=F([[1530,23],[1585,57],[1850,23],[1900,57],[1662,45],[1778,45],[1630,315],[1810,315]].map((p,i)=>{
+const benches=F([[1530,23],[1585,57],[1850,23],[1900,57],[1662,45],[1778,45],[1630,315],[1810,315]].map(A).map((p,i)=>{
  const seat=solid('bench-seat-'+i,[p[0]-1.15/M,p[1]-.33/M,p[0]+1.15/M,p[1]+.33/M],0,.49,'bench');
  const back=solid('bench-back-'+i,[p[0]-1.15/M,p[1]+.27/M,p[0]+1.15/M,p[1]+.35/M],.54,.96,'bench');
  return F({p:P(p),seat,back});
 }));
-const bollards=F([-1,1].flatMap(side=>Array.from({length:12},(_,i)=>{
- const p=P([1687+i*6,side>0?284:-230]),r=F({id:'entrance-bollard-'+side+'-'+i,p,radius:.13,bottom:0,top:.92,kind:'bollard'});roundSolids.push(r);return r;
+const bollards=F([-1,1].flatMap(side=>Array.from({length:8},(_,i)=>{
+ const p=P([X(1720)+(i-3.5)*6,side>0?284:-230]),r=F({id:'entrance-bollard-'+side+'-'+i,p,radius:.13,bottom:0,top:.92,kind:'bollard'});roundSolids.push(r);return r;
 })));
-const lights=F([[1172,-230],[2272,-230],[1172,320],[2272,320],[1410,445],[1910,445],[2180,445]].map((p,i)=>{
+const lights=F([[1172,-230],[2272,-230],[1172,320],[2272,320],[1410,445],[1910,445],[2180,445]].map(p=>p[0]===2272?P([1568,p[1]]):A(p)).map((p,i)=>{
  const r=F({id:'parking-lamp-'+i,p:P(p),radius:.095,bottom:0,top:7.5,kind:'lamp'});roundSolids.push(r);
  return F({p:P(p),head:solid('parking-lamp-head-'+i,[p[0]-.40/M,p[1]-.18/M,p[0]+.40/M,p[1]+.18/M],7.35,7.6,'light')});
 }));
-const planters=F([[1225,30],[2225,40],[1228,300],[2222,300],[1550,438],[2010,438]].map((p,i)=>{
- const s=solid('outer-planter-'+i,[p[0]-2.2/M,p[1]-.9/M,p[0]+2.2/M,p[1]+.9/M],0,.66,'planter');return F({p:P(p),solid:s});
+const westVerge=(X(1200)+14+X(1240))/2,eastVerge=(X(2250)-14+X(2200))/2;
+const planters=F([[westVerge,30],[eastVerge,40],[westVerge,300],[eastVerge,300],A([1550,438]),A([2010,438])].map((p,i)=>{
+ const axis=i<4?'z':'x',rx=(axis==='x'?2.2:.9)/M,rz=(axis==='x'?.9:2.2)/M;
+ const s=solid('outer-planter-'+i,[p[0]-rx,p[1]-rz,p[0]+rx,p[1]+rz],0,.66,'planter');return F({p:P(p),axis,solid:s});
 }));
 // Four interior fan palms share their actual folded triangles with flight and
 // headroom queries, so neither leaves nor pots acquire a broad invisible box.
-const palms=F([[1657,-12],[1783,-12],[1657,102],[1783,102]].map((p,index)=>{
+const palmWest=X(1650)+2.3/M,palmEast=X(1790)-2.3/M;
+const palms=F([[palmWest,-12],[palmEast,-12],[palmWest,102],[palmEast,102]].map((p,index)=>{
  const height=6.1+(index%2)*.3,triangles=[];
  const world=v=>P([p[0]+v[0]/M,height+v[1],p[1]+v[2]/M]);
  for(let j=0;j<18;j++){
@@ -117,56 +136,57 @@ const palms=F([[1657,-12],[1783,-12],[1657,102],[1783,102]].map((p,index)=>{
  return F({p:P(p),height,stem,pot,radius:2.1,triangles:F(triangles)});
 }));
 const signs=F([
- F({id:'main-identity',p:P([1720,261.35]),normal:P([0,1]),width:19.5,height:2.1,bottom:5.3,art:'fashion-square'}),
- F({id:'west-anchor-front',p:P([1355,260.25]),normal:P([0,1]),width:24,height:2.1,bottom:10.9,art:'west-anchor'}),
- F({id:'west-anchor-side',p:P([1239.75,0]),normal:P([-1,0]),width:27,height:2.2,bottom:10.9,art:'west-anchor'}),
- F({id:'east-anchor-front',p:P([2085,260.25]),normal:P([0,1]),width:22,height:2.5,bottom:11.1,art:'east-anchor'}),
- F({id:'east-anchor-side',p:P([2200.25,0]),normal:P([1,0]),width:24,height:2.2,bottom:11.3,art:'east-anchor'})
+ F({id:'main-identity',p:A([1720,261.35]),normal:P([0,1]),width:19.5*fashionSquareScaleX,height:2.1,bottom:5.3,art:'fashion-square'}),
+ F({id:'west-anchor-front',p:A([1355,260.25]),normal:P([0,1]),width:24*fashionSquareScaleX,height:2.1,bottom:10.9,art:'west-anchor'}),
+ F({id:'west-anchor-side',p:A([1239.75,0]),normal:P([-1,0]),width:27,height:2.2,bottom:10.9,art:'west-anchor'}),
+ F({id:'east-anchor-front',p:A([2085,260.25]),normal:P([0,1]),width:22*fashionSquareScaleX,height:2.5,bottom:11.1,art:'east-anchor'}),
+ F({id:'east-anchor-side',p:A([2200.25,0]),normal:P([1,0]),width:24,height:2.2,bottom:11.3,art:'east-anchor'})
 ].map(s=>{
  const [x,z]=s.p,half=s.width/(2*M),thin=.045/M,b=s.normal[0]?[x-thin,z-half,x+thin,z+half]:[x-half,z-thin,x+half,z+thin];
  const occupied=solid(s.id,b,s.bottom,s.bottom+s.height,'sign');return F({...s,...occupied,depth:.09});
 }));
-const pylon=solid('fashion-square-pylon',[1802,421,1818,429],0,10.2,'pylon');
+const pylon=solid('fashion-square-pylon',[X(1810)-8,421,X(1810)+8,429],0,10.2,'pylon');
 const buildings=F([F({id:'west-anchor',name:'West department store',bounds:westAnchor.bounds,outline:westAnchor.outline,volume:westAnchor}),
  F({id:'east-anchor',name:'East department store',bounds:eastAnchor.bounds,outline:eastAnchor.outline,volume:eastAnchor}),
  ...wings.map(s=>F({id:s.id,name:'Fashion Square shops',bounds:s.bounds,outline:s.outline,volume:s}))]);
 const path=(id,points,width)=>F({id,points:F(points.map(P)),width});
 const drives=F([
- path('mall-perimeter-drive',[[1200,-285],[2250,-285],[2250,400],[1200,400],[1200,-285]],28),
+ path('mall-perimeter-drive',[[1200,-285],[2250,-285],[2250,400],[1200,400],[1200,-285]].map(A),28),
  path('ventura-entrance',[[1360,southEntry[1]-40],[1360,400]],36),
  path('east-valley-entrance',[[1490,-342],[1490,-285]],36)
 ]);
 const driveRoutes=F([
- F([southEntry,[1360,400],[1200,400],[1200,-285],[1490,-285],northEntry].map(P)),
- F([northEntry,[1490,-285],[2250,-285],[2250,400],[1360,400],southEntry].map(P))
+ F([southEntry,[1360,400],A([1200,400]),A([1200,-285]),[1490,-285],northEntry].map(P)),
+ F([northEntry,[1490,-285],A([2250,-285]),A([2250,400]),[1360,400],southEntry].map(P))
 ]);
 const paths=F([
- path('south-front-walk',[[1270,305],[2190,305]],24),path('mall-arrival-walk',[[1720,450],[1720,285],[1720,110]],26),
- path('concourse-west',[[1475,40],[1650,40]],24),path('concourse-east',[[1790,40],[1965,40]],24),
- path('north-entry-walk',[[1720,-270],[1720,-20]],25)
+ path('south-front-walk',[[1270,305],[2190,305]].map(A),24),path('mall-arrival-walk',[[1720,450],[1720,285],[1720,110]].map(A),26),
+ path('concourse-west',[[1475,40],[1650,40]].map(A),24),path('concourse-east',[[1790,40],[1965,40]].map(A),24),
+ path('north-entry-walk',[[1720,-270],[1720,-20]].map(A),25)
 ]);
 const walkRoutes=F([
- F([[1720,440],[1720,130],[1770,95],[1770,0],[1720,-20],[1720,-270]].map(P)),
- F([[1475,40],[1650,40],[1675,0],[1765,0],[1790,40],[1965,40]].map(P)),
- F([[1675,0],[1765,0],[1765,95],[1675,95],[1675,0]].map(P)),
- F([[1270,305],[2190,305]].map(P))
+ F([[1720,440],[1720,130],[1770,95],[1770,0],[1720,-20],[1720,-270]].map(A)),
+ F([[1475,40],[1650,40],[1675,0],[1765,0],[1790,40],[1965,40]].map(A)),
+ F([[1675,0],[1765,0],[1765,95],[1675,95],[1675,0]].map(A)),
+ F([[1270,305],[2190,305]].map(A))
 ]);
-const parking=F([B([1175,-315,2265,-235]),B([1175,290,2265,465])]);
+const parking=F([R([1175,-315,2265,-235]),R([1175,290,2265,465])]);
 const visitorStop=F({id:'fashion-square',name:'Sherman Oaks Fashion Square',directoryName:'Sherman Oaks Fashion Square · mall entrance',
- p:P([1717,315]),target:P([1720,260]),height:0,level:0,pitch:.151675,fov:64,outdoor:true,regional:true,shared:true});
+ p:A([1717,315]),target:A([1720,260]),height:0,level:0,pitch:.151675,fov:64,outdoor:true,regional:true,shared:true});
 const courtStop=F({id:'fashion-square-court',name:'Fashion Square · skylit court',directoryName:'Fashion Square · skylit court',
- p:P([1720,100]),target:P([1720,35]),height:0,level:0,pitch:.10,fov:78,outdoor:false,regional:true,shared:true});
+ p:A([1720,100]),target:A([1720,35]),height:0,level:0,pitch:.10,fov:78,outdoor:false,regional:true,shared:true});
 const mapSurfaces=F([
- F({outline:rect(bounds),color:'#bec6a7'}),...parking.map(b=>F({outline:rect(b),color:'#aeb2a7'})),
+ F({outline,color:'#bec6a7'}),...parking.map(b=>F({outline:rect(b),color:'#aeb2a7'})),
  ...buildings.map(b=>F({outline:b.outline,color:'#d8d1bb'})),...concourse.map(b=>F({outline:rect(b),color:'#eee5cf'})),
  F({outline:rect(court),color:'#b5d7d2'})
 ]);
-export const fashionSquare=F({id:'fashion-square',name:'Sherman Oaks Fashion Square',bounds,outline:rect(bounds),southEntry,northEntry,southApproach,northApproach,
+export const fashionSquare=F({id:'fashion-square',name:'Sherman Oaks Fashion Square',bounds,outline,southEntry,northEntry,southApproach,northApproach,
  buildings,concourse,court,spine,gallery,galleryCovers,centralRoof,diningCanopy,eastCanopy,westCanopy,portalHeaders,beams:F(beams),
  solids:F(solids),roundSolids:F(roundSolids),roofs:F(roofs),slopedRoofs:F(slopedRoofs),fountain,benches,bollards,lights,planters,palms,signs,pylon,
  drives,driveRoutes,paths,walkRoutes,parking,mapSurfaces,visitorStop,courtStop,ferrariParking:fashionSquareFerrariParking});
 export const fashionSquareStops=F([visitorStop,courtStop]);
-export const fashionSquareContains=(x,z,margin=0)=>inside(x,z,bounds,margin)||inside(x,z,southApproach,margin)||inside(x,z,northApproach,margin);
+export const fashionSquareContains=(x,z,margin=0)=>!polygonHas(retainedStorageLot,x,z)&&
+ (inside(x,z,bounds,margin)||inside(x,z,southApproach,margin)||inside(x,z,northApproach,margin));
 export const fashionSquareReservedAt=(x,z,margin=0)=>fashionSquareContains(x,z,margin+7)||inside(x,z,[1335,480,1385,southEntry[1]],margin)||inside(x,z,[1465,-360,1515,-320],margin);
 export const fashionSquareInside=(x,z,h=0)=>Math.abs(h)<.4&&concourse.some(b=>inside(x,z,b))&&!fashionSquareGroundBlocked(x,z,h);
 const solidAt=(s,x,z,margin=0)=>inside(x,z,s.bounds,margin/M)&&polygonHas(s.outline,x,z,margin);

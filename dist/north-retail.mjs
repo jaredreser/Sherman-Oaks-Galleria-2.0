@@ -69,10 +69,10 @@ export function buildNorthRetail({material,box,panel,beam,cylinder,shape,add,at,
    for(let z=row.z0;z<=row.z1;z+=9.5)stroke([row.x,z],[end,z],.033,.075,line);
    stroke([end,row.z0],[end,row.z1],.033,.075,line);
   }
-  const pathStart=site.id==='costco'?700:410,doorZ=site.entrance[1],pathEnd=site.entrance[0]-site.front*4;
+  const pathStart=site.id==='costco'?site.entrance[0]-54:410,doorZ=site.entrance[1],pathEnd=site.entrance[0]-site.front*4;
   for(let x=Math.min(pathStart,pathEnd);x<Math.max(pathStart,pathEnd);x+=5.8)
    slab([x,doorZ-4.5,x+2.3,doorZ+4.5],.039,.01,line);
-  const accessibleX=site.id==='costco'?704:432;
+  const accessibleX=site.id==='costco'?site.entrance[0]-50:432;
   for(let z=doorZ-17;z<doorZ-7;z+=2.5)stroke([accessibleX-5,z],[accessibleX+5,z+3.8],.038,.085,bluePaint);
   // Main warehouse, entrance block, parapets and canopy are exact plan boxes.
   for(const physical of site.solids){
@@ -132,7 +132,7 @@ export function buildNorthRetail({material,box,panel,beam,cylinder,shape,add,at,
    for(const x of [w-.024/M,e+.024/M])frontBlock(x,(n+s)/2,11.35,.055,.55,(s-n)*M,red);
    for(const z of [n-.024/M,s+.024/M])box([(w+e)/2,z],11.35,(e-w)*M,.55,.055,red);
    frontBlock(w-.028/M,(n+s)/2,1.05,.06,.25,(s-n)*M,blue);
-   for(const z of [-1845,-1770,-1695]){
+   for(const z of [n+35,(n+s)/2,s-35]){
     frontBlock(e+.026/M,z,2.25,.045,4.5,4.8,dark);
     for(let y=.24;y<4.45;y+=.30)frontBlock(e+.039/M,z,y,.05,.045,4.65,metal);
    }

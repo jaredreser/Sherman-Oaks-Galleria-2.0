@@ -6,7 +6,7 @@ import {buildMotorInn} from './motor-inn.mjs';
 import {westLine,westPoint,westStrip,westShift,serviceStreet} from './freeway-plan.mjs';
 import {buildFreeway} from './freeway.mjs';
 import {buildRegionalRoads} from './regional-roads.mjs';
-import {riverBankNorth,riverBankSouth,regionalBounds} from './regional-roads-plan.mjs';
+import {riverBankNorth,riverBankSouth,riverCenterZ,riverHalfWidth,regionalTerrainBounds} from './regional-roads-plan.mjs';
 import {venturaOutline,sepulvedaOutline,venturaPoint,sepulvedaPoint,sepulvedaLine,hayvenhurstRoad,hayvenhurstSignals} from './road-grid.mjs';
 import {lowerOpening,parkingDriveCut,parkingDrive} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,sepulvedaParkingCut} from './sepulveda-parking-plan.mjs';
@@ -113,12 +113,15 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   const angle=-Math.atan2(q.z-p.z,q.x-p.x);add(g,mat,p.add(q).multiplyScalar(.5),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),angle));g.dispose();
  }
  // Separate banks leave a real opening for the shallow concrete river channel.
- const groundW=Math.min(-1600,regionalBounds[0]-100),groundE=Math.max(1600,regionalBounds[2]+100),groundN=Math.min(-1700,regionalBounds[1]-100),groundS=Math.max(1600,regionalBounds[3]+100);
- shape([[groundW,riverBankSouth[0][1]],...riverBankSouth,[groundE,riverBankSouth.at(-1)[1]],[groundE,groundS],[groundW,groundS]],[lowerOpening,parkingDriveCut,sepulvedaParkingCut],-.19,green);
- shape([[groundW,groundN],[groundE,groundN],[groundE,riverBankNorth.at(-1)[1]],...riverBankNorth.slice().reverse(),[groundW,riverBankNorth[0][1]]],[],-.19,green);
- // Close only the distant ends outside the existing river's modeled reach.
+ const [groundW,groundN,groundE,groundS]=regionalTerrainBounds;
+ const eastBank=(bank,side)=>bank.at(-1)[0]>groundE?
+  [...bank.filter(p=>p[0]<groundE),[groundE,riverCenterZ(groundE)+side*riverHalfWidth]]:bank;
+ const northBank=eastBank(riverBankNorth,-1),southBank=eastBank(riverBankSouth,1);
+ shape([[groundW,southBank[0][1]],...southBank,[groundE,groundS],[groundW,groundS]],[lowerOpening,parkingDriveCut,sepulvedaParkingCut],-.19,green);
+ shape([[groundW,groundN],[groundE,groundN],...northBank.slice().reverse(),[groundW,northBank[0][1]]],[],-.19,green);
+ // Only the western horizon needs fill beyond the river. At the eastern
+ // boundary the channel meets gray, undrivable scenery with no green bypass.
  shape(rectOutline([groundW,riverBankNorth[0][1],-1600,riverBankSouth[0][1]]),[],-.19,green);
- shape(rectOutline([1600,riverBankNorth.at(-1)[1],groundE,riverBankSouth.at(-1)[1]]),[],-.19,green);
  const [vn,vs]=boulevard.ventura,[sw,se]=boulevard.sepulveda;
  shape(venturaOutline,[],-.111,asphalt);
  shape(sepulvedaOutline,[],-.111,asphalt);

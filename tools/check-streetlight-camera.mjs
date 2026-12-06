@@ -22,6 +22,7 @@ import {basinDamCeiling} from '../dist/sepulveda-basin-plan.mjs';
 import {northRetailCeiling} from '../dist/north-retail-plan.mjs';
 import {valleyCollegeCeiling} from '../dist/valley-college-plan.mjs';
 import {fashionSquare,fashionSquareCeiling} from '../dist/fashion-square-plan.mjs';
+import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 
 const text=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
 const start=text.indexOf('function positionCarCamera(car){');
@@ -57,7 +58,8 @@ const poles=[
  ...intersectionStreetlights.map(lamp=>({id:lamp.id,p:lamp.p,yaw:Math.PI-lamp.yaw})),
  ...junctionMasts.map((mast,i)=>({id:'junction mast '+i,p:mast.point,yaw:Math.atan2(mast.arm[0],-mast.arm[1])})),
  ...hayvenhurstSignals.map((mast,i)=>({id:'Hayvenhurst mast '+i,p:[mast.x,mast.z],yaw:Math.atan2(mast.dx,-mast.dz)})),
- ...fashionSquare.lights.map((lamp,i)=>({id:'Fashion Square parking lamp '+i,p:lamp.p,yaw:Math.PI/2})),
+ ...fashionSquare.lights.map((lamp,i)=>({id:'Fashion Square parking lamp '+i,p:lamp.p,
+  yaw:lamp.p[0]>(fashionSquare.bounds[0]+fashionSquare.bounds[2])/2?-Math.PI/2:Math.PI/2})),
  {id:'freeway guidepost',p:guidepost,yaw:-Math.PI/2}
 ];
 let armFrames=0,poleFrames=0,palmFrames=0,wallViews=0,furnitureViews=0;
@@ -99,6 +101,10 @@ for(const modern of [false,true]){
     const side=(frame-10)*.05;
     const p=[pole.p[0]+(Math.sin(pole.yaw)*lastProbe+Math.cos(pole.yaw)*side)/SCALE,
      pole.p[1]+(-Math.cos(pole.yaw)*lastProbe+Math.sin(pole.yaw)*side)/SCALE];
+    if(pole.id.startsWith('Fashion Square')){
+     const radius=(Math.abs(Math.sin(pole.yaw))*body.halfLength+Math.abs(Math.cos(pole.yaw))*body.halfWidth)/SCALE;
+     assert(p[0]-radius>=regionalBounds[0]&&p[0]+radius<=regionalBounds[2],'Camera fixture probes must place the whole car inside the restored map');
+    }
     assertSteady(home,p,pole.yaw,modern,era+' '+home.profile+' '+pole.id+' frame '+frame);poleFrames++;
    }
   }
@@ -109,7 +115,9 @@ for(const modern of [false,true]){
   assert(groundCameraSolidHeight(...lamp.p,modern)<1,'The parking lamp does not retract the chase arm');
   assert.equal(fashionSquareCeiling(...lamp.p,0,{ignoreTrees:true,ignoreStreetFixtures:true}),Infinity,'The lamp head is not a covered-passage ceiling');
  }
- for(const p of [fashionSquare.palms[0].p,fashionSquare.benches[0].p,[1810,425]])
+ const pylon=fashionSquare.pylon.bounds,pylonPoint=[(pylon[0]+pylon[2])/2,(pylon[1]+pylon[3])/2];
+ assert(groundCameraSolidHeight(...pylonPoint,modern)>=fashionSquare.pylon.top,'The compact mall pylon remains a real camera obstruction');
+ for(const p of [fashionSquare.palms[0].p,fashionSquare.benches[0].p,pylonPoint])
   assert.equal(cameraStreetFixture(...p,0),false,'Mall pots, benches and the pylon remain camera obstacles');
  // Use real planting sites in every trunk style. Their stems remain solid for
  // walkers and aircraft, while an adjacent driving camera can pass through.
