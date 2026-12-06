@@ -9,6 +9,7 @@ import {venturaOutline,sepulvedaOutline,venturaCenterZ,hayvenhurstRoad,hayvenhur
 import {onParkingDrive,parkingDrive,lowerBounds,lowerOutline,lowerOpening,lowerRestaurant,lowerParking,lowerWalls,boothBlocks,tableCenters} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,sepulvedaParkingCut,onSepulvedaParking} from './sepulveda-parking-plan.mjs';
 import {christmasCourt,holidayObstacle} from './holiday-court.mjs';
+import {modernChristmasCourt,modernNorthernCourt,modernHolidayObstacle} from './modern-holiday-court-plan.mjs';
 import {createMallLighting} from './mall-lighting.mjs';
 import {createTimeTravelState,requestEraChange,unlockTimeTravel,refreshTimeTravelAllowance} from './time-travel.mjs';
 import {createWilderness,wildernessHeightAt,wildernessObstacle,wildernessArrival,wildernessCarHome} from './wilderness.mjs';
@@ -23,6 +24,8 @@ import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
 import {stCyril} from './st-cyril-plan.mjs';
 import {mcgeesStorage} from './mcgees-storage-plan.mjs';
+import {houseOfBilliards,insideHouseOfBilliards} from './house-of-billiards-plan.mjs';
+import {mulberryPizza} from './mulberry-pizza-plan.mjs';
 import {casaDeCadillac} from './casa-de-cadillac-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
 import {encinoCarWash} from './encino-car-wash-plan.mjs';
@@ -323,7 +326,7 @@ function rampEnvironment(checkOccupancy=true){
   blocked:(gx,gz,bottom,top)=>{
    if(baseFlightSolidHeight(gx,gz,in2000s(),false)>bottom+.22)return true;
    for(const h of [bottom,(bottom+top)/2,top]){
-    if(in2000s()?modernSiteObstacle(gx,gz,h,.25):filmObstacle(gx,gz,h,timeTravel.era)||timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))return true;
+    if(in2000s()?modernSiteObstacle(gx,gz,h,.25)||timeChoice.value==='xmas'&&modernHolidayObstacle(gx,gz,h,.25,0):filmObstacle(gx,gz,h,timeTravel.era)||timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))return true;
    }
    return false;
   },
@@ -408,7 +411,7 @@ function toggleCar(){
 }
 function otherObstacle(gx,gz,h,margin=0){
  if(inWilderness())return wildernessObstacle(gx,gz,h,margin)||(driving!==deloreanSlot&&carContains(cars[deloreanSlot],gx,gz,h,margin));
- const scenery=in2000s()?modernSiteObstacle(gx,gz,h,margin):(timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))||filmObstacle(gx,gz,h,finishChoice.value);
+ const scenery=in2000s()?modernSiteObstacle(gx,gz,h,margin)||timeChoice.value==='xmas'&&modernHolidayObstacle(gx,gz,h,margin,0):(timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))||filmObstacle(gx,gz,h,finishChoice.value);
  // Physics samples the base, middle and roof separately. Check this sample's
  // height, while heightAt/bodyGround supply the actor's complete headroom test.
  return scenery&&!worldDamage.clears(gx,gz,h,0)||cars.some((c,i)=>i!==driving&&c.power!=='ghost'&&carContains(c,gx,gz,h,margin));
@@ -433,7 +436,7 @@ const pinball=createFelixPinball($,()=>{
 });
 function closeArcadeGames(){canyon.close();pinball.close()}
 const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,film);dirty=true});
-const boulevardParcels=[encinoIhop,encinoMcdonalds,stCyril,ventura76,mcgeesStorage,casaDeCadillac,mobilStation];
+const boulevardParcels=[encinoIhop,encinoMcdonalds,stCyril,ventura76,mcgeesStorage,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
  modernPlaces.find(p=>p.id==='modern-corner')];
@@ -488,6 +491,7 @@ function syncTimeControls(){
  root.dataset.era=timeTravel.era;
 }
 function walkHeight(gx,gz,previous=y){
+ if(in2000s()&&timeChoice.value==='xmas'&&modernHolidayObstacle(gx,gz,previous,.18))return null;
  return inWilderness()?wildernessHeightAt(gx,gz):heightAt(gx,gz,previous,liftY,timeTravel.era==='brick',in2000s());
 }
 function onTowerRoof(gx,gz,h=y){
@@ -699,7 +703,7 @@ function changeFinish(finish,bookmark=false){
  syncTimeControls();
  motors?.setEra(timeTravel.era);
  if(bikeWorld)bikeWorld.visible=bikeAvailable();
- if(model){model.setFinish(photo||in2000s());model.setModern(in2000s());model.setChristmas(timeChoice.value==='xmas'&&!in2000s()&&!inWilderness());model.setSnow(timeChoice.value==='xmas'&&!inWilderness());worldDamage.bindScene(modernWorld);rampModel?.sync();renderer.shadowMap.needsUpdate=true}
+ if(model){model.setFinish(photo||in2000s());model.setModern(in2000s());model.setChristmas(timeChoice.value==='xmas'&&!inWilderness());model.setSnow(timeChoice.value==='xmas'&&!inWilderness());worldDamage.bindScene(modernWorld);rampModel?.sync();renderer.shadowMap.needsUpdate=true}
  if(panel.open){panel.close();releaseMovement()}
  visits.setFinish(inWilderness()?'brick':finish);dirty=true;if(redrawStill){updateLabels();redrawStill()}if(bookmark)updateBookmark();
  return true;
@@ -723,7 +727,7 @@ finishChoice.onchange=()=>chooseEra(finishChoice.value);
 let redrawStill=null,viewId=null;
 function changeTime(time,bookmark=false){
  if(inWilderness()&&time==='xmas')time='day';
- const festive=time==='xmas'&&!in2000s();
+ const festive=time==='xmas'&&!inWilderness(),court=in2000s()?modernChristmasCourt:christmasCourt;
  timeChoice.value=['day','cloudy','sunset','night','xmas'].includes(time)?time:'day';
  // The dropdown already holds its new value. Compare with the applied light;
  // initial loading and automatic wilderness/return lighting do not replenish.
@@ -735,12 +739,14 @@ function changeTime(time,bookmark=false){
  model?.setSnow(timeChoice.value==='xmas'&&!inWilderness());
  if(model)worldDamage.bindScene(modernWorld);
  // A visitor may be standing on the display floor when they first open it.
- if(festive&&viewId&&holidayObstacle(...grid([x,z]),y)){
-  go(christmasCourt,false);
+ if(festive&&viewId&&(in2000s()?modernHolidayObstacle(...grid([x,z]),y,.18):holidayObstacle(...grid([x,z]),y))){
+  go(court,false);
  }
  if(!festive&&viewId===christmasCourt.id){
   viewId='elevator-court';
  }
+ if(!festive&&viewId===modernChristmasCourt.id)viewId=modernNorthernCourt.id;
+ if(festive&&viewId===modernNorthernCourt.id)viewId=modernChristmasCourt.id;
  if(renderer)renderer.shadowMap.needsUpdate=true;
  if(viewId)updateLabels();
  root.dataset.light=timeChoice.value;dirty=true;redrawStill?.();if(bookmark)updateBookmark();
@@ -865,7 +871,7 @@ function currentMap(){
 const localMapBounds=[-380,-245,825,820];
 const roofPlaces=[roofAccess,roofSkylight];
 function legacyPlace(p){
- if(p.id==='time-machine')return false;
+ if(p.id==='time-machine'||p.shared)return false;
  return !p.modern&&((!p.outdoor&&!['lower-parking','lower-plaza'].includes(p.id))||['rubins-red-hot','robinsons-sign','corner-sign','promenade','robinsons-bikes','doors','may-north-entrance','bike-trip','public-phones'].includes(p.id)||roofPlaces.includes(p)||movieById.has(p.id));
 }
 function mapPlaces(f){
@@ -947,22 +953,26 @@ function updateLabels(){
   if(feature){nearVisit=feature.stop;$('visit-action').textContent=feature.game==='pinball'?'Play Felix pinball · E':'Play Thunder Blade · E'}
   updateCarPrompt(towerX,towerZ);bikePrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
- const inMarket=gelsonsInside(towerX,towerZ,y);
- if(inMarket||(!in2000s()&&Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
+ const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y);
+ if(inMarket||inBilliards||(!in2000s()&&Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])$(id).hidden=true;
   const era=in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s';
-  $('level').textContent=era+(inMarket?' · SALES FLOOR':' · ANIMATION STUDIO');
-  $('location-name').textContent=inMarket?gelsonsMarket.visitorStop.name:'Imperial Bank · Warner Bros. animation studio';
+  $('level').textContent=era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':' · ANIMATION STUDIO');
+  $('location-name').textContent=inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':'Imperial Bank · Warner Bros. animation studio';
   updateCarPrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
  if(in2000s()){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])$(id).hidden=true;
   const [gx,gz]=grid([x,z]),map=currentMap(),site=nearestPlace(map,gx,gz,35);
+  const namedStop=modernPlaces.find(p=>p.id===viewId&&Math.hypot(gx-p.p[0],gz-p.p[1])<12&&Math.abs(y-(p.height??0))<.35);
   const recordShop=insideTowerRecords(gx,gz,y);
+  const atNorthernCourt=Math.hypot(gx-modernChristmasCourt.p[0],gz-modernChristmasCourt.p[1])<14;
+  const nearChristmas=timeChoice.value==='xmas'&&atNorthernCourt;
+  $('holiday-visit').hidden=timeChoice.value!=='xmas'||viewId===modernChristmasCourt.id&&nearChristmas;
   $('level').textContent=recordShop?'2000s · TOWER RECORDS':y<-.18?'2000s · LOWER PARKING':map===1?'2000s · UPPER WALK':map===2?'2000s · CINEMA LEVEL':'2000s · OPEN AIR';
-  $('location-name').textContent=recordShop?'Tower Records · Music, movies & browsing':y<-.05&&onSepulvedaParking(gx,gz)?'Sepulveda parking entrance':site?.name||(y<-.18?'Underground parking':streetLocation(gx,gz));
+  $('location-name').textContent=recordShop?'Tower Records · Music, movies & browsing':atNorthernCourt?(nearChristmas?modernChristmasCourt.name:modernNorthernCourt.name):y<-.05&&onSepulvedaParking(gx,gz)?'Sepulveda parking entrance':namedStop?.name||site?.name||(y<-.18?'Underground parking':streetLocation(gx,gz));
   updateCarPrompt(gx,gz);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
  const f=level(),[gx,gz]=grid([x,z]),outside=isOutside(gx,gz);
@@ -1336,7 +1346,7 @@ panel.addEventListener('close',()=>{closeArcadeGames();visits.reset();releaseMov
 panel.addEventListener('click',e=>{if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()});
 $('street-switch').onchange=()=>chooseView($('street-switch').value);
 $('tower-action').onclick=useTowerLift;
-$('holiday-visit').onclick=()=>go(christmasCourt);
+$('holiday-visit').onclick=()=>go(in2000s()?modernChristmasCourt:christmasCourt);
 $('reset').onclick=()=>inWilderness()?returnToTrail():go(in2000s()?modernPlaces[0]:places[0]);
 $('find-car').onclick=()=>{
  if(inWilderness()){returnToTrail();return}
@@ -1656,6 +1666,7 @@ changeTime(settings.get('time')||root.dataset.initialTime);
 const initialFinish=settings.get('finish')||root.dataset.initialFinish;
 changeFinish(['1980s','1981'].includes(initialFinish)?'brick':['2000s','modern'].includes(initialFinish)?'modern':'photo');
 function linkedPlace(id){
+ if(id===modernChristmasCourt.id&&timeChoice.value==='xmas')return modernChristmasCourt;
  if(id===christmasCourt.id&&timeChoice.value==='xmas')return christmasCourt;
  if(id===roofServiceLanding.id)return roofServiceLanding;
  if(id==='felix-pinball'||id==='thunder-blade')return {...places.find(p=>p.id==='canyon-flight'),finish:id==='felix-pinball'?'brick':'photo'};
@@ -1695,7 +1706,7 @@ function openStillViews(){
   }
   // Old Christmas stills predate the opaque snow roof and white landscape.
   // Keep the current guide/directory usable without showing those old views.
-  if(timeChoice.value==='xmas'){
+  if(timeChoice.value==='xmas'&&!$('xmas-'+viewId+'-files')?.dataset.currentXmas){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
    notice.textContent='The snow-covered Christmas scene needs WebGL. Choose another time of day for available still views, or open Directory to explore.';return;
   }
@@ -1705,7 +1716,8 @@ function openStillViews(){
   }
   if(viewId===towerRoofStop.id||viewId===towerLobbyStop.id||viewId===towerEntranceStop.id){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The tower elevator and bird’s-eye view need WebGL. Use the view selector to return to the Galleria or outside.';return}
   const junctionView=$(viewId+'-files')?.dataset.junction;
-  if(in2000s()&&!junctionView&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
+  const modernStill=$(viewId+'-files')?.dataset.eraModern||$('xmas-'+viewId+'-files')?.dataset.eraModern;
+  if(in2000s()&&!junctionView&&!modernStill&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&viewId!==houseOfBilliards.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
   if(['ghostbusters-car','a-team-van','courtyard-marriott'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
    notice.textContent='The neighborhood landmarks and hidden movie vehicles need WebGL. Open Directory for the main starting points.';return;

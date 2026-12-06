@@ -1,6 +1,20 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Northern court and neighborhood additions
+
+Jared’s reference photographs now guide four connected additions. In the 2000s Galleria, P.F. Chang’s occupies the north end of the smaller eastern retail building. Its entrance has a curved, ribbed steel sign, red P.F. CHANG’S lettering, a CHINA BISTRO panel, and a white horse sculpture on a tiled plinth. Select **Xmas** to reveal the adjacent northern-court tree with red, gold and silver ornaments, warm lights, a wire starburst, gifts and a silver sleigh. The horse also receives its Christmas wreath. The seasonal geometry is built only on its first use and is hidden again in other lighting modes.
+
+Use `?finish=2000s&time=xmas#modern-christmas-court` for the tree, or `?finish=2000s#modern-pf-changs` for the entrance. **Visit Christmas court** now follows the current era: the classic atrium in the 1980s/1990s and the northern courtyard in the 2000s.
+
+On Ventura, **House of Billiards** stands west of La Reina Theatre. A weathered red-and-white pole sign with the top-hatted cue player marks an open, walk-in pool hall: six green tables, burgundy carpet, a tiled ceiling, suspended lamps, brick columns, a wood bar, jukebox and lounge. Bookmarks are `#house-of-billiards` and `#inside-house-of-billiards`; both retain the selected mall era.
+
+**Mulberry Street Pizza** is directly across Ventura from McGee’s Storage. Its compact storefront has the photographed red/green sign identity, a green-and-white scalloped awning, a projecting blade sign, glazed pizza-counter frontage, and four café tables with red-and-white checked cloths. Eight black chairs leave a continuous curbside walking route. Open `#mulberry-pizza` for the street view.
+
+The plans feed both the rendered geometry and walking, driving and flying-car clearance. New exploration areas register the horse, pool-hall interior and pizza patio, bringing the area count to 36 while retaining the ten main Directory destinations. The supplied photos guide appearance and relative placement; small dimensions and architectural details remain interpretations suited to the existing game.
+
+Validation includes actual-mesh floor/headroom and furniture-clearance probes, era-preserving bookmarks, seasonal state and collision checks, production walking routes, all 43 car pickups/driving routes, and native renders of the actual Three.js geometry. The available browser has WebGL disabled, so these renders support visual review and current fallback images; browser GPU behavior and frame rate are not verified here.
+
 ## Explore the model
 
 A first-person Three.js reconstruction of the original three-level mall. The floor plan follows the early-1980s directory. The default view faces the elevator court in its later white-tile finish. Use **1980s Original** and **1990s Renovated** at the top of the walkthrough to switch finishes in place. The original version has white tubular rails, rust-red carpet, and brick paving edged with pale tile. Open `?finish=1980s#court-overlook` for the third-floor view across the elevator court. The north staircase turns around a central column. Four short flights connect the three concourses, with rounded lookouts between floors and bridges at Levels 2 and 3. Open `#north-stairs` for the ground-floor approach. Time-Out in suite 337 has a walk-in arcade interior.

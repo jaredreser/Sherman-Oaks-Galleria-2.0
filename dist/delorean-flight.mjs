@@ -17,6 +17,9 @@ import {mcdonaldsFlightHeight} from './encino-mcdonalds-plan.mjs';
 import {station76FlightHeight} from './ventura-76-plan.mjs';
 import {churchFlightHeight} from './st-cyril-plan.mjs';
 import {mcgeesFlightHeight} from './mcgees-storage-plan.mjs';
+import {billiardsFlightHeight} from './house-of-billiards-plan.mjs';
+import {mulberryFlightHeight} from './mulberry-pizza-plan.mjs';
+import {modernCourtSolidHeight} from './modern-holiday-court-plan.mjs';
 import {cadillacFlightHeight} from './casa-de-cadillac-plan.mjs';
 import {gelsonsFlightHeight} from './gelsons-market-plan.mjs';
 import {carWashFlightHeight} from './encino-car-wash-plan.mjs';
@@ -113,6 +116,8 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
  lift(station76FlightHeight(x,z));
  lift(churchFlightHeight(x,z));
  lift(mcgeesFlightHeight(x,z));
+ lift(billiardsFlightHeight(x,z));
+ lift(mulberryFlightHeight(x,z));
  lift(cadillacFlightHeight(x,z));
  lift(ihopFlightHeight(x,z));
  lift(mcdonaldsFlightHeight(x,z,modern));
@@ -152,6 +157,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
  if(Math.hypot(x-sevenEleven.pylon[0],z-sevenEleven.pylon[1])*SCALE<2.05)lift(sevenEleven.pylonTop);
  for(const b of sceneryBuildings)if(inRect(x,z,b.bounds))lift(b.height+1.05);
  if(modern){
+  lift(modernCourtSolidHeight(x,z));
   for(const b of modernBuildings){
    if(inRect(x,z,b.bounds)&&modernInside(x,z,b.poly)&&!b.holes.some(p=>modernInside(x,z,p)))lift(b.height+.45);
   }

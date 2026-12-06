@@ -26,6 +26,8 @@ import {mcdonaldsVehicleBlocked} from './encino-mcdonalds-plan.mjs';
 import {station76VehicleBlocked} from './ventura-76-plan.mjs';
 import {churchVehicleBlocked} from './st-cyril-plan.mjs';
 import {mcgeesVehicleBlocked} from './mcgees-storage-plan.mjs';
+import {billiardsVehicleBlocked} from './house-of-billiards-plan.mjs';
+import {mulberryVehicleBlocked} from './mulberry-pizza-plan.mjs';
 import {cadillacVehicleBlocked} from './casa-de-cadillac-plan.mjs';
 import {gelsonsVehicleBlocked} from './gelsons-market-plan.mjs';
 import {carWashGroundBlocked,carWashCanopyCeiling} from './encino-car-wash-plan.mjs';
@@ -142,6 +144,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(hayvenhurst!==undefined)return existingSurface(hayvenhurst);
  if(cornersVehicleBlocked(x,z,previous,bodyHeight)||hayvenhurstPostBlocks(x,z,previous)||previous<(junctionSolidHeight(x,z,true)??-Infinity))return passage??null;
  if(mcgeesVehicleBlocked(x,z,previous,bodyHeight)||cadillacVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
+ if(billiardsVehicleBlocked(x,z,previous,bodyHeight)||mulberryVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(station76VehicleBlocked(x,z,previous,bodyHeight)||churchVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(ihopVehicleBlocked(x,z,previous,bodyHeight)||mcdonaldsVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(gelsonsVehicleBlocked(x,z,previous,bodyHeight))return passage??null;

@@ -28,6 +28,8 @@ import {buildEncinoMcdonalds} from './encino-mcdonalds.mjs';
 import {buildVentura76} from './ventura-76.mjs';
 import {buildStCyril} from './st-cyril.mjs';
 import {buildMcgeesStorage} from './mcgees-storage.mjs';
+import {buildHouseOfBilliards} from './house-of-billiards.mjs';
+import {buildMulberryPizza} from './mulberry-pizza.mjs';
 import {buildCasaDeCadillac} from './casa-de-cadillac.mjs';
 import {diningCrosswalk} from './ventura-dining-plan.mjs';
 import {buildGelsonsMarket} from './gelsons-market.mjs';
@@ -473,6 +475,8 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  buildEncinoMcdonalds(boulevardKit);
  buildStCyril(boulevardKit);
  buildMcgeesStorage(boulevardKit);
+ buildHouseOfBilliards(boulevardKit);
+ buildMulberryPizza(boulevardKit);
  buildCasaDeCadillac(boulevardKit);
  buildVentura76(boulevardKit);
  for(const [a,b] of diningCrosswalk)panel(a,b,-.095,.012,.16,paint);

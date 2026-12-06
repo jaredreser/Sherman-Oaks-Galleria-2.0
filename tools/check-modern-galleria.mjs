@@ -226,7 +226,7 @@ for(const source of entranceRoofProbes){
 }
 for(const source of [[170,880],[290,880]])
  assert.equal(modernEntranceCanopyHeight(...P(source)),undefined,'Entrance canopy must not extend over adjacent open space');
-const glassPanes=rendered.group.children.filter(m=>m.material.name.startsWith('2000s pavilion glazed panel'));
+const glassPanes=rendered.group.children.filter(m=>m.material?.name.startsWith('2000s pavilion glazed panel'));
 assert(glassPanes.length===4&&new Set(glassPanes.map(m=>m.material.map)).size===1&&glassPanes[0].material.map,
  'The pavilion panes must share a continuous reflected street scene');
 const cornerFlight=modernStairs.find(s=>s.id==='corner-plaza-steps');

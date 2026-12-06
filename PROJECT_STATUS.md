@@ -9,6 +9,16 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
+## Northern Christmas court and Ventura storefronts
+
+- `modern-holiday-court*.mjs`: permanent curved P.F. Chang’s / China Bistro sign and white horse on a slate plinth, at the north end of the smaller eastern modern building. The adjacent northern-court Christmas tree, starburst, gifts, silver sleigh and horse wreath appear only with Xmas selected. Geometry uses Jared’s six supplied reference photographs, with estimated scale and simplified details.
+- `architecture.mjs` retains Christmas state across eras; `modern-galleria.mjs` forwards it to the separate modern display. `walk.mjs` selects the correct era’s Christmas destination, walking obstruction and vehicle callbacks. Daytime leaves no seasonal collision. The modern P.F. Chang’s viewpoint replaces the former west-facing flat-sign stop.
+- `house-of-billiards*.mjs`: south Ventura frontage at grid x1208, west of La Reina. The central doorway opens into six green pool tables, burgundy carpet, suspended lamps, brick columns, bar and rear lounge. The interior stop is explicitly shared by the three developed eras.
+- `mulberry-pizza*.mjs`: south Ventura frontage at grid x1282, directly opposite McGee’s. Green/white awning, red/green signs, four checkered café tables, eight black chairs and a continuous curbside walking route. Its discovery target is on the patio, not the camera viewpoint in the roadway.
+- `district-plan.mjs`, `driving.mjs` and `delorean-flight.mjs` use the same parcel and furniture plans for walking, vehicle and flying-car clearance. `exploration-catalog.mjs` now contains 36 areas; the public Directory remains ten destinations per mall era.
+- New bookmarks: `?finish=2000s&time=xmas#modern-christmas-court`, `?finish=2000s#modern-pf-changs`, `#house-of-billiards`, `#inside-house-of-billiards`, `#mulberry-pizza`.
+- Relevant checks: `check-house-of-billiards`, `check-mulberry-pizza`, `check-modern-holiday-court`, `check-modern-galleria`, `check-time-travel-flow`, `check-ventura-landmarks`, `check-driving`, `check-exploration-observer`, `check-curated-directory`.
+
 ## Photo-based Ventura and Sepulveda revision
 
 Jared supplied seven street photographs in December 2026. The Galleria is northwest, the tallest Executive Tower southeast, the five-story Valley Center southwest, and white concrete Valley Office Plaza northeast. Grid +x is east and +z is south.

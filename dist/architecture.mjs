@@ -44,7 +44,7 @@ export function buildMall(worldScene) {
  const surroundings=new T.Group();surroundings.name='Shared neighborhood and parking';worldScene.add(surroundings);
  const modernExterior=new T.Group();modernExterior.name='2000s neighborhood and parking details';modernExterior.visible=false;surroundings.add(modernExterior);
  const distantNeighborhood=createDistantNeighborhood(surroundings);
- let redevelopment=null,snowEnabled=false,finishPhoto=true,modernEnabled=false;
+ let redevelopment=null,snowEnabled=false,christmasEnabled=false,finishPhoto=true,modernEnabled=false;
  const snowGlazingMeshes=[],snowCapMeshes=[];
  function setModern(enabled){
   modernEnabled=!!enabled;
@@ -53,11 +53,13 @@ export function buildMall(worldScene) {
   if(enabled&&!redevelopment){redevelopment=buildModernGalleria(worldScene);redevelopment.setSnow(snowEnabled)}
   scene.visible=!enabled;modernExterior.visible=enabled;
   if(redevelopment)redevelopment.group.visible=enabled;
+  setChristmas(christmasEnabled);
  }
  const balconyRuns=[];
  let holidayGroup;
  function setChristmas(enabled){
-  if(enabled&&!holidayGroup){
+  christmasEnabled=!!enabled;
+  if(christmasEnabled&&!modernEnabled&&!holidayGroup){
    const display=new T.Group();
    display.name='Christmas in the Galleria';
    const tree=buildHolidayTree(T),santa=buildSanta(T);
@@ -66,7 +68,8 @@ export function buildMall(worldScene) {
    display.add(tree,santa,buildHolidayTrim(T,balconyRuns));
    holidayGroup=display;scene.add(display);
   }
-  if(holidayGroup)holidayGroup.visible=enabled;
+  if(holidayGroup)holidayGroup.visible=christmasEnabled&&!modernEnabled;
+  redevelopment?.setChristmas(christmasEnabled);
  }
  function dressedBalcony(a,b,y){
   railBetween(a,b,y);

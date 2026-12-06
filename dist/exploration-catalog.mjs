@@ -14,6 +14,8 @@ import {towerRecordsInterior,insideTowerRecords} from './tower-records-plan.mjs'
 import {castleParkStop,castleParkStops,insideCastlePark} from './castle-park-plan.mjs';
 import {castleArcadeStop,insideCastleArcade} from './castle-arcade-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
+import {houseOfBilliards,insideHouseOfBilliards} from './house-of-billiards-plan.mjs';
+import {mulberryPizza} from './mulberry-pizza-plan.mjs';
 import {fireStationPlan} from './fire-station-plan.mjs';
 import {valleyTributes} from './valley-tributes.mjs';
 import {liberaceHouse} from './liberace-house-plan.mjs';
@@ -41,6 +43,7 @@ const areas=[
  at('retail-court','2000s circular retail court','modern-rotunda',['modern'],6),
  at('cinema-gallery','2000s upper cinema gallery','modern-upper-gallery',['modern'],6),
  at('garden-court','2000s garden court','modern-garden-court',['modern'],7),
+ at('pf-changs-horse','P.F. Chang’s horse and northern court','modern-pf-changs',['modern'],7),
  at('ventura-sepulveda','Ventura and Sepulveda','intersection',developed,22),
  at('galleria-lane','Galleria Lane','west-parking-drive',developed,8),
  at('camarillo-underpass','Camarillo underpass approach','camarillo-tunnel',developed,8),
@@ -56,6 +59,8 @@ const areas=[
  {...area('castle-park-golf','Castle Park miniature-golf grounds',castleParkStops.find(stop=>stop.id==='castle-golf'),developed,7.5),contains:insideCastlePark},
  {...area('castle-park-arcade','Inside Castle Park arcade',castleArcadeStop,developed,8),contains:insideCastleArcade},
  {...area(gelsonsMarket.id,gelsonsMarket.visitorStop.name,{p:gelsonsMarket.interiorCenter,height:0},developed,25),contains:gelsonsInside},
+ {...area('house-of-billiards','Inside House of Billiards',houseOfBilliards.interiorStop,developed,9),contains:insideHouseOfBilliards},
+ area('mulberry-pizza','Mulberry Street Pizza',{p:mulberryPizza.walkRoute[1],height:0},developed,9),
  area('fire-station-88','LAFD Fire Station 88',fireStationPlan.visitorStop,developed,11),
  area('ventura-trail','1880s Ventura trail',trailArrival,['wilderness'],12),
  area('oak-grove','1880s oak landscape',{p:[120,490],height:0},['wilderness'],25)

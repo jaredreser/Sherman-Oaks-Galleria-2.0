@@ -5,6 +5,7 @@ import {towerDoorContains,towerDoorSpans} from './tower-records-plan.mjs';
 import {buildTowerRecords} from './tower-records.mjs';
 import {modernTreadRun} from './modern-circulation.mjs';
 import {buildModernEntrance} from './modern-galleria-entrance.mjs';
+import {buildModernHolidayCourt} from './modern-holiday-court.mjs';
 
 const parkingPlanes=[[0,sepulvedaParking.cover,true],[0,sepulvedaParking.start,false],
  [1,sepulvedaParking.north,true],[1,sepulvedaParking.south,false]];
@@ -560,5 +561,6 @@ export function buildModernGalleria(parent,makeCanvas=()=>document.createElement
   roofGlass.needsUpdate=true;roofFinish.color.set(snowy?0xf1f4f6:0xece1c8);
   for(const mesh of group.children)if(mesh.material===roofGlass){mesh.castShadow=snowy;mesh.receiveShadow=snowy}
  }
- return {group,stats,setSnow,setVisible(visible){this.group.visible=visible}};
+ const northernCourt=buildModernHolidayCourt(group,makeCanvas);
+ return {group,stats,northernCourt,setSnow,setChristmas:northernCourt.setChristmas,setVisible(visible){this.group.visible=visible}};
 }

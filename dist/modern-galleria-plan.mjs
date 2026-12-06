@@ -5,6 +5,7 @@
 import {tracedModernBuildings,sourceToModernGrid,modernRotundaFacade} from './modern-footprints.mjs';
 import {modernPlazaOutline,sepulvedaPlazaEdges} from './modern-plaza-outline.mjs';
 import {modernHeight,modernObstacle,modernPolygonContains,modernStairSurface} from './modern-circulation.mjs';
+import {pfChangsCourt,modernNorthernCourt,modernCourtObstacle} from './modern-holiday-court-plan.mjs';
 import {towerRecordsInterior} from './tower-records-plan.mjs';
 export const modernBuildings=tracedModernBuildings.map(b=>b.id==='tower-records'?{...b,interior:towerRecordsInterior}:b);
 export const modernSourcePoint=sourceToModernGrid;
@@ -249,7 +250,6 @@ export const modernShopSigns=[
  rotundaSign('arclight','ArcLight CINEMAS',.50,8.0,12.9,.95,'arclight'),
  rotundaSign('fitness','24 HOUR FITNESS',.82,7.1,13.50,1.0,'red'),
  sign('el-torito','EL TORITO',[330,834],[392,834],4.3,.87,'white'),
- sign('pf-changs',"P.F. CHANG’S",[578,884],[494,884],4.3,.90,'white'),
  sign('starbucks','STARBUCKS COFFEE',[710,760.18],[733,760.18],4.1,.73,'green'),
  sign('ben-jerrys','BEN & JERRY’S',[408,833],[430,833],4.15,.7,'white'),
  sign('robeks','ROBEKS',[825,736.10],[836,731.70],4.1,.75,'gold'),
@@ -276,7 +276,8 @@ export const modernPlaces=[
  stop('modern-cheesecake','The Cheesecake Factory',P([235,869]),P([235,808]),{pitch:.10}),
  stop('modern-tower-records','Tower Records · Curved corner',P([162,924]),P([183.42,936.60]),{pitch:.65,fov:70}),
  towerRecordsInterior.bookmark,
- stop('modern-pf-changs',"P.F. Chang’s",P([529,860]),P([529,884]),{pitch:.07}),
+ pfChangsCourt.visitorStop,
+ modernNorthernCourt,
  stop('modern-starbucks','Starbucks',P([721,761]),P([718,724]),{pitch:.06}),
  stop('modern-ben-jerrys','Ben & Jerry’s',P([421,860]),P([421,834]),{pitch:.05}),
  stop('modern-robeks','Robeks',P([835,752]),P([827,728]),{pitch:.05}),
@@ -292,5 +293,5 @@ export const modernPlaces=[
  stop('modern-north-parking','North parking connection',P([1089,718]),P([1050,712]),{height:0,pitch:.04})
 ];
 export const modernLayout={scale:MODERN_SCALE,bounds:modernSiteBounds,buildings:modernBuildings,surfaces:modernSurfaces,stairs:modernStairs,rails:modernRails,fountain:modernFountain,palms:modernPalms,planters:modernPlanters,tables:modernTables,benches:modernBenches,lift:modernLift};
-export const modernSiteObstacle=(x,z,y=0,margin=0)=>modernObstacle(modernLayout,x,z,y,margin);
-export const modernSiteHeight=(x,z,previous=0)=>modernHeight(modernLayout,x,z,previous);
+export const modernSiteObstacle=(x,z,y=0,margin=0)=>modernObstacle(modernLayout,x,z,y,margin)||modernCourtObstacle(x,z,y,margin,0);
+export const modernSiteHeight=(x,z,previous=0)=>modernCourtObstacle(x,z,previous,.10)?null:modernHeight(modernLayout,x,z,previous);

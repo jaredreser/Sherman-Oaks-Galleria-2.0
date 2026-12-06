@@ -19,6 +19,7 @@ import {deloreanHome,deloreanStop} from '../dist/delorean.mjs';
 import {archiveViews} from '../dist/visits.mjs';
 import {movieStops,movieById,filmObstacle,publicPhones} from '../dist/movie-locations.mjs';
 import {christmasCourt,holidayObstacle} from '../dist/holiday-court.mjs';
+import {modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle} from '../dist/modern-holiday-court-plan.mjs';
 import {protectorStop} from '../dist/protector-display.mjs';
 import {camarilloExit,freewayDeck} from '../dist/freeway-plan.mjs';
 import {arcadeEraLabel} from '../dist/arcade-art.mjs';
@@ -33,6 +34,7 @@ import {venturaCenterZ,hayvenhurstRoad} from '../dist/road-grid.mjs';
 import {valleyTributes} from '../dist/valley-tributes.mjs';
 import {insideTowerRecords} from '../dist/tower-records-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from '../dist/gelsons-market-plan.mjs';
+import {houseOfBilliards,insideHouseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
 import {insideCornerOffice} from '../dist/corner-office-plan.mjs';
 import {createTapSpeed} from '../dist/tap-speed.mjs';
@@ -147,7 +149,7 @@ function harness(){
  const window={matchMedia:()=>({matches:false})};window.self=window.top=window;
  const location=new URL('https://example.test/');
  const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,insideCornerOffice,roofServiceLanding,
-  movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,protectorStop,camarilloExit,freewayDeck,
+  movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,protectorStop,camarilloExit,freewayDeck,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,regionalBounds,rampModel:null,
@@ -384,17 +386,37 @@ assert(sf.changeFinish('brick'));sf.changeTime('xmas');
 assert.equal(season.model.snow,true);assert.equal(season.model.christmas,true);
 assert(sf.changeFinish('photo'));assert.equal(season.model.snow,true);
 assert(sf.changeFinish('modern'));assert.equal(season.model.snow,true);
-assert.equal(season.model.christmas,false,'The old Christmas court must not appear in the rebuilt mall');
+assert.equal(season.model.christmas,true,'The rebuilt mall must receive its own Christmas display');
+assert.equal(sf.linkedPlace(modernChristmasCourt.id),modernChristmasCourt,'The modern Christmas bookmark must retain the correct era and northern court');
+assert(sf.go(modernChristmasCourt,false));
+assert.equal(season.timeTravel.era,'modern','Visiting the northern tree must stay in the 2000s');
+assert.equal(sf.walkHeight(...modernChristmasDisplay.p,modernChristmasDisplay.base),null,'The active tree must obstruct a walking body');
 sf.changeTime('day');assert.equal(season.model.snow,false);
+assert.equal(season.viewId,modernNorthernCourt.id,'Daytime retains the northern court camera and its own bookmark');
+assert.notEqual(sf.walkHeight(...modernChristmasDisplay.p,modernChristmasDisplay.base),null,'The absent tree must leave no daytime collision');
 sf.changeTime('xmas');assert.equal(season.model.snow,true);
+assert.equal(season.viewId,modernChristmasCourt.id,'The same court camera restores its Christmas bookmark');
 season.timeTravel=travel.unlockTimeTravel(season.timeTravel);
 assert(sf.changeFinish('wilderness'));assert.equal(season.model.snow,false);
 assert.equal(season.timeChoice.value,'day');
 assert(sf.changeFinish('modern'));assert.equal(season.timeChoice.value,'xmas');
-assert.equal(season.model.snow,true);assert.equal(season.model.christmas,false);
+assert.equal(season.model.snow,true);assert.equal(season.model.christmas,true);
 assert(sf.changeFinish('brick'));assert.equal(season.model.snow,true);assert.equal(season.model.christmas,true);
 sf.changeTime('cloudy');assert.equal(season.model.snow,false);assert.equal(season.model.christmas,false);
-console.log('Snow controller passed: Christmas in all three mall eras, separate classic decorations, Day/Cloudy clearing, and saved snow restored after the 1800s.');
+console.log('Snow controller passed: era-specific Christmas displays, modern northern court bookmarks and tree collision, Day/Cloudy clearing, and saved snow restored after the 1800s.');
+
+// Shared neighborhood interiors must retain the era on visits and bookmarks.
+const storefronts=harness(),store=storefronts.ctx,storeFlow=storefronts.flow;
+for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza']){
+ assert(storeFlow.changeFinish(era));
+ const stop=storeFlow.linkedPlace(id);
+ assert(stop,'Missing shared storefront bookmark '+id);
+ assert.equal(storeFlow.legacyPlace(stop),false,'Shared storefront must not request the old mall: '+id);
+ assert(storeFlow.go(stop,false));
+ assert.equal(store.timeTravel.era,era,'Storefront visit changed era: '+id);
+ assert.equal(store.y,stop.height??0,'Storefront arrival height: '+id);
+}
+console.log('Storefront controller passed: exterior and pool-hall interior bookmarks retain all three developed eras.');
 
 // Exercise the production lighting dropdown, including changes after lockout.
 // Each different setting restores exactly five switches without granting the
