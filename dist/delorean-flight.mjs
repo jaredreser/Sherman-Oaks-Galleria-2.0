@@ -17,6 +17,7 @@ import {mcdonaldsFlightHeight} from './encino-mcdonalds-plan.mjs';
 import {montanaBankFlightHeight} from './montana-bank-plan.mjs';
 import {executiveParkingSolidHeight} from './executive-parking-plan.mjs';
 import {neighborhoodSolidHeight} from './neighborhood-infill-plan.mjs';
+import {airportFlightHeight,vanNuysAirport} from './van-nuys-airport-plan.mjs';
 import {station76FlightHeight} from './ventura-76-plan.mjs';
 import {churchFlightHeight} from './st-cyril-plan.mjs';
 import {mcgeesFlightHeight} from './mcgees-storage-plan.mjs';
@@ -40,7 +41,7 @@ import {vehicleRamp} from './vehicle-ramp-plan.mjs';
 import {worldDamage} from './world-damage.mjs';
 
 // Flight uses compact footprint/height queries, not per-frame mesh raycasts.
-// Elevated structures are conservative solid columns: the DeLorean must leave
+// Elevated structures are conservative solid columns: aircraft must leave
 // covered parking before engaging hover and fly above an elevated road deck.
 export const flightCeiling=120;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -110,6 +111,10 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
  let top=onBoulevard(x,z)?-.11:0;
  const lift=h=>{if(Number.isFinite(h))top=Math.max(top,h)};
  for(const h of roadHeights(x,z,true))lift(h);
+ lift(airportFlightHeight(x,z));
+ // This reserved northeast parcel is clear of the older city landmarks.
+ // Keep dense rotor probes inexpensive without dropping any airport solid.
+ if(inRect(x,z,vanNuysAirport.bounds))return top;
  lift(garageTop(x,z,true));
  lift(castleParkSolidHeight(x,z));
  lift(fireStationSolidHeight(x,z));
@@ -189,25 +194,98 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
 function footprint(car,x,z,yaw,body){
  const s=Math.sin(yaw)/SCALE,c=Math.cos(yaw)/SCALE;
  // The BTTF hover wheels extend beyond the normal driving body.
- const width=Math.max(body.halfWidth,1.32),points=[];
- for(const row of [-1,-.5,0,.5,1])for(const side of [-1,0,1]){
-  const along=row*body.halfLength,across=side*width;
+ // The shared flight dynamics limit pitch and bank to .12 radians. Include
+ // the hull's horizontal displacement under that tilt in its air envelope.
+ const tiltMargin=body.mainRotor?body.height*Math.sin(.12):0;
+ const length=body.halfLength+tiltMargin,width=body.mainRotor?body.halfWidth+tiltMargin:Math.max(body.halfWidth,1.32),points=[];
+ const rows=body.mainRotor?Math.max(2,Math.ceil(length/1.1)):2;
+ for(let row=-rows;row<=rows;row++)for(const side of [-1,0,1]){
+  const along=row*length/rows,across=side*width;
   points.push([x+s*along+c*across,z-c*along+s*across]);
  }
  return points;
 }
+// Protect the whole rotating disk, not just the blade's current angle. Dense
+// edge samples stop diagonal corner cuts; interior samples catch poles and
+// narrow structures already beneath the sweep. Heights remain separate from
+// the fuselage, so a low wall or a person beneath the rotor stays passable.
+const rotorOffsets=new WeakMap(),flightQueries=new WeakMap();
+function rotorFootprint(x,z,yaw,body){
+ if(!body.mainRotor)return [];
+ let offsets=rotorOffsets.get(body);
+ if(!offsets){
+  // Pitch and bank translate the elevated hub horizontally as well as
+  // tilting its blades. Cover both axes at the shared .12-radian limits.
+  const {center,radius}=body.mainRotor,r=radius+.12+center[1]*Math.sin(.12)*Math.SQRT2,spacing=.85;
+  offsets=[];
+  for(let along=-Math.floor(r/spacing);along<=Math.floor(r/spacing);along++)
+   for(let side=-Math.floor(r/spacing);side<=Math.floor(r/spacing);side++){
+    const a=along*spacing,b=side*spacing;
+    if(a*a+b*b<=r*r)offsets.push([a-center[2],b+center[0]]);
+   }
+  const count=Math.ceil(2*Math.PI*r/.42);
+  for(let i=0;i<count;i++){
+   const a=i/count*Math.PI*2;offsets.push([Math.cos(a)*r-center[2],Math.sin(a)*r+center[0]]);
+  }
+  rotorOffsets.set(body,offsets);
+ }
+ const s=Math.sin(yaw)/SCALE,c=Math.cos(yaw)/SCALE;
+ return offsets.map(([along,across])=>[x+s*along+c*across,z-c*along+s*across]);
+}
+export function resetFlightQueries(body){flightQueries.delete(body)}
+function shapeAt(car,x,z,yaw,modern,body,wilderness){
+ // Repeated vertical and horizontal checks share exact terrain samples. The
+ // four-pose cache is invalidated by destruction, era changes and ramp moves;
+ // dynamic actor callbacks are always checked afresh at their current height.
+ let recent=flightQueries.get(body);
+ if(!recent){recent=[];flightQueries.set(body,recent)}
+ let shape=recent.find(q=>q.x===x&&q.z===z&&q.yaw===yaw&&q.modern===modern&&q.wilderness===wilderness&&q.revision===worldDamage.revision&&q.ramp===vehicleRamp.current);
+ if(!shape){
+  shape={x,z,yaw,modern,wilderness,revision:worldDamage.revision,ramp:vehicleRamp.current,body:footprint(car,x,z,yaw,body),rotor:rotorFootprint(x,z,yaw,body)};
+  recent.unshift(shape);if(recent.length>4)recent.pop();
+ }
+ return shape;
+}
+function sampleHeight(point,modern,wilderness){
+ if(point.length===2)point.push(flightSolidHeight(point[0],point[1],modern,wilderness));
+ return point[2];
+}
+function rotorOffsetsY(car,body){
+ const rotor=body.mainRotor;
+ const pitch=car?.pitch||0,roll=car?.roll||0,sp=Math.abs(Math.sin(pitch)),sr=Math.abs(Math.sin(roll));
+ const hubShift=rotor.center[1]*(1-Math.cos(pitch)*Math.cos(roll))+Math.abs(rotor.center[2])*sp+Math.abs(rotor.center[0])*sr;
+ const tilt=rotor.radius*(sp+sr)+hubShift;
+ return [rotor.center[1]-rotor.halfThickness-tilt,rotor.center[1]+rotor.halfThickness+tilt];
+}
+export function rotorClear(car,x,z,y,yaw,blocked,modern,body,wilderness=false,allowance=.025){
+ if(!body.mainRotor)return true;
+ const [bottom,top]=rotorOffsetsY(car,body),height=top-bottom;
+ for(const point of shapeAt(car,x,z,yaw,modern,body,wilderness).rotor){
+  const [px,pz]=point;
+  if(y+bottom+allowance<sampleHeight(point,modern,wilderness)&&
+   (wilderness||!worldDamage.clears(px,pz,y+bottom,height)))return false;
+  for(const h of [y+bottom,y+(bottom+top)/2,y+top])if(blocked(px,pz,h))return false;
+ }
+ return true;
+}
 function footprintFloor(car,x,z,yaw,modern,body,wilderness=false){
  let floor=-Infinity;
- for(const [px,pz] of footprint(car,x,z,yaw,body))floor=Math.max(floor,flightSolidHeight(px,pz,modern,wilderness));
+ const shape=shapeAt(car,x,z,yaw,modern,body,wilderness);
+ for(const point of shape.body)floor=Math.max(floor,sampleHeight(point,modern,wilderness));
+ if(body.mainRotor){
+  const [bottom]=rotorOffsetsY(car,body);
+  for(const point of shape.rotor)floor=Math.max(floor,sampleHeight(point,modern,wilderness)-bottom);
+ }
  return floor;
 }
 function airClear(car,x,z,y,yaw,blocked,modern,body,allowance=.025,wilderness=false){
- for(const [px,pz] of footprint(car,x,z,yaw,body)){
-  if(y+allowance<flightSolidHeight(px,pz,modern,wilderness)&&
+ for(const point of shapeAt(car,x,z,yaw,modern,body,wilderness).body){
+  const [px,pz]=point;
+  if(y+allowance<sampleHeight(point,modern,wilderness)&&
    (wilderness||!worldDamage.clears(px,pz,y,body.height)))return false;
   for(const h of [y,y+body.height*.5,y+body.height])if(blocked(px,pz,h))return false;
  }
- return true;
+ return rotorClear(car,x,z,y,yaw,blocked,modern,body,wilderness,allowance);
 }
 function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
@@ -222,7 +300,8 @@ function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
 }
 const result=(car,ok,message)=>({ok,mode:car.flightMode||'drive',message});
 export function toggleFlight(car,blocked,modern,body,groundAt,wilderness=false){
- if(!car.canFly)return result(car,false,'Only the DeLorean has hover conversion.');
+ resetFlightQueries(body);
+ if(!car.canFly)return result(car,false,'This vehicle cannot fly.');
  if(car.flightMode==='landing'){
   car.flightMode='hover';car.hoverTarget=car.y;car.verticalSpeed=0;car.flightStatus='Hover';
   return result(car,true,'Landing cancelled. Holding altitude.');

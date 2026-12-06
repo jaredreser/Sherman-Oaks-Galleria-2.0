@@ -29,7 +29,9 @@ for(const [id,kind] of Object.entries(expected)){
  assert.equal(createDriveState(home(id)).raceMode,false,'Fleet resets must start a fresh power state');
 }
 for(const id of ['tmnt-van','batmobile-1989','lafd-truck-88','angelyne-corvette'])assert.equal(abilityFor(home(id)),null,'Unapproved abilities must not appear');
-assert.equal(fleetHomes.length,43,'The fleet order/count must stay intact');
+assert.deepEqual(fleetHomes.slice(33,44).map(h=>h.id||h.profile),['DeLorean','ecto-1','a-team-van','tmnt-van','ferris-ferrari','kitt','batmobile-1989','optimus-prime','lafd-truck-88','angelyne-corvette','montana-realty-van'],'Existing specialty vehicle slots must stay intact');
+assert.equal(abilityFor(home('airwolf')).kind,'flight');
+assert.equal(fleetHomes[47].id,'airwolf','The helicopter follows all existing vehicles');
 
 // Ecto ignores all supplied obstacles and all real building/road/river floors.
 const ghost=at('ecto-1',550,200,-Math.PI/2,8);

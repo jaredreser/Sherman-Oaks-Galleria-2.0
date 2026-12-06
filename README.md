@@ -1,9 +1,31 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Van Nuys Airport and Airwolf
+
+A compact **Van Nuys Airport** now occupies the northeast part of the playable map, **north of the 101 and east of the 405**, following the requested game layout. It has a marked runway, taxiway and apron, two hangars, a small terminal with a control tower, runway lights, an entrance sign and a windsock. Two parked propeller planes give the airfield a little activity. The entrance road connects to Sepulveda north of the river, with a bypass around the helicopter pad.
+
+**Airwolf is pilotable.** Its dark upper fuselage, ivory belly, sloping blue cockpit, side turbine pods, long tail and wheeled gear identify the helicopter. Both sides carry readable **AIRWOLF** lettering. Its main and tail rotors spin up while occupied and coast to a stop after you leave. The aircraft uses three shared-material meshes, and animation changes existing transforms without rebuilding geometry.
+
+Choose **Van Nuys Airport** in the viewpoint menu, or open one of these shared bookmarks:
+
+| View | Bookmark |
+| --- | --- |
+| Airport runway and buildings | `#van-nuys-airport` |
+| Runway approach | `#airport-runway` |
+| Airwolf helipad | `#airwolf` |
+
+Walk beside the cabin and press **E** or **Pilot Airwolf**. Press **F** to lift into hover, use **W/S** to fly forward or backward, **A/D** to turn, **R/C** or **Page Up/Page Down** to rise or descend, and **Space** to brake. The existing double-tap and triple-tap speed controls work in flight. Press **F** over clear ground, the runway or a suitable parking roof to land; press it again to cancel landing. Land and stop before pressing **E** to leave. Touch users have matching direction, Rise, Lower, Brake and Land controls.
+
+Airwolf appears in the **1980s, 1990s and 2000s**. It joins the existing 47 vehicles as the 48th, preserving their identities and saved discovery IDs. The DeLorean retains its time-travel unlock and its special role in the 1880s. Airport scenery and Airwolf disappear with the developed neighborhood in that landscape.
+
+Walking and driving use the airport's actual buildings and parked-aircraft shapes. Airwolf's overhead rotor has a separate collision envelope so the cabin remains approachable while its rotating sweep and long tail clear buildings in flight. The wider chase camera keeps the whole helicopter in view. Runway markings and lights remain readable in the lighting modes, including Retrowave. The airport adds one exploration area, bringing the catalog to 38, while the public Directory retains ten starting destinations.
+
+Relevant production checks are `check-van-nuys-airport`, `check-airwolf-model`, `check-airwolf-flight`, `check-driving`, `check-time-travel-flow`, `check-vehicle-tap-speed`, `check-vehicle-powers`, `check-exploration-observer`, `check-retrowave-environment` and `check-sky-fallback`. They cover the airport route, mesh clearance, readable lettering, rotor animation, three-era pickup/flight/landing/exit, roof landing, existing vehicle behavior, era transitions and fallback image crops. Visual review uses actual scene geometry and production sky shaders in native GLES, with approximate material shading. The review browser does not provide WebGL, so browser GPU frame rate remains unmeasured.
+
 ## Neighborhood and parking update
 
-The unfinished building immediately south of Executive Tower is now a **blue-gray parking garage with five usable decks**, based on the open-deck character of the garage behind the Galleria. Floors are 2.91 m apart, and four ramp flights connect the ground entrance to the roof. Parking markings, guardrails, columns and lights complete the structure. Three parked cars can be driven, including one on the roof; they are appended after the Montana van so existing vehicle identities stay stable. The fleet now contains 47 vehicles.
+The unfinished building immediately south of Executive Tower is now a **blue-gray parking garage with five usable decks**, based on the open-deck character of the garage behind the Galleria. Floors are 2.91 m apart, and four ramp flights connect the ground entrance to the roof. Parking markings, guardrails, columns and lights complete the structure. Three parked cars can be driven, including one on the roof; they are appended after the Montana van so existing vehicle identities stay stable. That update brought the fleet to 47 vehicles.
 
 The **original Imperial Bank tower and Warner Bros. animation studio remain through all three developed eras**. The 2000s replacement tower has been removed. A ground-level forecourt preserves the studio's south entrance, and a broad eight-tread staircase joins it to the modern plaza. The studio retains its classic art and discoveries in the 2000s, while the Animaniacs addition still belongs to the 1990s.
 

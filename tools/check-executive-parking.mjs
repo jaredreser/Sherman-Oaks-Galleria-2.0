@@ -193,7 +193,7 @@ for(const era of [eras[0],eras[2]]){
 
 // The three added cars must be selectable and usable amid the live fleet,
 // including the car on the upper deck. Keep the older fleet indices stable.
-assert.deepEqual(fleetHomes.slice(-3).map(h=>h.p),executiveParkedCars.map(h=>h.p));
+assert.deepEqual(executiveParkedCars.map(parked=>fleetHomes.find(home=>home.p[0]===parked.p[0]&&home.p[1]===parked.p[1])?.p),executiveParkedCars.map(h=>h.p));
 for(const era of [eras[0],eras[2]]){
  const fleet=fleetHomes.map(createDriveState);
  for(let index=fleet.length-3;index<fleet.length;index++){

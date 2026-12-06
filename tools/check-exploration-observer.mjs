@@ -16,6 +16,7 @@ import {castleArcadeStop,insideCastleArcade} from '../dist/castle-arcade-plan.mj
 import {mulberryPizza} from '../dist/mulberry-pizza-plan.mjs';
 import {houseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {blockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
+import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
 
 const fresh=()=>{
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
@@ -26,7 +27,7 @@ const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],he
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:37,props:16,cars:fleetHomes.length,
+ {areas:38,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
   eggs:30,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
@@ -89,9 +90,20 @@ const areaStops=[
  ['courtyard-marriott','courtyard-marriott','photo'],['tower-lobby','tower-lobby','photo'],
  ['tower-roof','tower-overlook','photo'],['freeway-interchange','interchange-overlook','photo'],
  ['los-angeles-river','los-angeles-river','photo'],
+ ['van-nuys-airport','van-nuys-airport','photo'],
  ['castle-park-entrance','castle-park','photo'],['castle-park-golf','castle-golf','photo'],
  ['castle-park-arcade','castle-arcade','photo'],['fire-station-88','fire-station-88','photo']
 ];
+for(const era of ['brick','photo','modern']){
+ for(const p of [vanNuysAirport.visitorStop.p,vanNuysAirport.airwolfPad,[735,-1030]]){
+  const {progress,observer}=fresh();observer.sample(stateAt({p,height:0},era));
+  assert(progress.has('areas','van-nuys-airport'),'Visiting the airport overview, helipad or entrance must count in '+era);
+ }
+ for(const [p,height] of [[[650,-1030],0],[vanNuysAirport.airwolfPad,15]]){
+  const {progress,observer}=fresh();observer.sample(stateAt({p,height},era));
+  assert(!progress.has('areas','van-nuys-airport'),'A neighboring road or high fly-by does not count as an airport visit');
+ }
+}
 const {progress:areaProgress,observer:areaObserver}=fresh();
 areaObserver.sample(stateAt({p:mulberryPizza.walkRoute[1],height:0},'photo'));
 for(const era of ['brick','photo','modern']){
@@ -266,4 +278,4 @@ for(const egg of Object.values(animationStudioDiscoveries)){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 37 reachable areas including the P.F. Chang’s horse, pool-hall interior, video store and pizza patio, interior/wall and wilderness gating, 16 era/floor/facing-gated props, two studio discoveries, moved specialty vehicles, two-metre driving, and tunnel keepsakes.');
+console.log('Exploration observer checks passed: 38 reachable areas including Van Nuys Airport, the P.F. Chang’s horse, pool-hall interior, video store and pizza patio, interior/wall and wilderness gating, 16 era/floor/facing-gated props, two studio discoveries, moved specialty vehicles, two-metre driving, and tunnel keepsakes.');

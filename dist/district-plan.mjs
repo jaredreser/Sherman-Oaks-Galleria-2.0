@@ -18,6 +18,8 @@ import {encinoMcdonalds,mcdonaldsGroundBlocked} from './encino-mcdonalds-plan.mj
 import {montanaBank,montanaBankGroundBlocked} from './montana-bank-plan.mjs';
 import {executiveParkingHeight,executiveParkingStops} from './executive-parking-plan.mjs';
 import {neighborhoodGroundBlocked,neighborhoodStop} from './neighborhood-infill-plan.mjs';
+import {airportGroundBlocked,airportStops} from './van-nuys-airport-plan.mjs';
+import {airwolfStop} from './airwolf-plan.mjs';
 import {ventura76,station76GroundBlocked} from './ventura-76-plan.mjs';
 import {stCyril,churchHeightAt} from './st-cyril-plan.mjs';
 import {mcgeesStorage,mcgeesGroundBlocked} from './mcgees-storage-plan.mjs';
@@ -126,6 +128,7 @@ export const regionalPlaces=[
  encinoCarWash.visitorStop,venturaDiningStop,encinoIhop.visitorStop,encinoMcdonalds.visitorStop,
  montanaBank.visitorStop,montanaBank.interiorStop,
  ...executiveParkingStops,neighborhoodStop,
+ ...airportStops,airwolfStop,
  stCyril.visitorStop,ventura76.visitorStop,mcgeesStorage.visitorStop,casaDeCadillac.visitorStop,
  houseOfBilliards.visitorStop,houseOfBilliards.interiorStop,mulberryPizza.visitorStop,
  blockbusterVideo.visitorStop,blockbusterVideo.interiorStop,
@@ -190,6 +193,7 @@ export const anchorWalls=[
 export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(!inRect(x,z,regionalBounds))return null;
  if(intersectionFurnitureBlocked(x,z,previous))return null;
+ if(airportGroundBlocked(x,z,previous))return null;
  const studio=animationStudioHeight(x,z,previous);
  if(studio!==undefined)return studio;
  const parking=executiveParkingHeight(x,z,previous);

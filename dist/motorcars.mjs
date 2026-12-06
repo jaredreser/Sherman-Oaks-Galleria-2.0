@@ -9,6 +9,8 @@ import {createAngelyneCorvette} from './angelyne-corvette.mjs';
 import {angelyneCorvetteSpec} from './angelyne-corvette-plan.mjs';
 import {createMontanaRealtyVan} from './montana-realty-van.mjs';
 import {montanaVanSpec} from './montana-bank-plan.mjs';
+import {createAirwolf} from './airwolf.mjs';
+import {airwolfHome} from './airwolf-plan.mjs';
 import * as T from './vendor/three.module.min.js';
 import {world} from './plan.mjs';
 import {fleetHomes} from './driving.mjs';
@@ -170,7 +172,7 @@ export function createMotorcars(scene){
  const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.46,metalness:.16});
  const fleet=new T.Group();fleet.name='Galleria motorcars';fleet.userData.noWorldDamage=true;scene.add(fleet);
  const forms=new Map(),variants=new Map();
- const timeMachine=createTimeMachine();
+ const timeMachine=createTimeMachine(),airwolf=createAirwolf(material);
  function car({profile,paint,roof,name}){
   if(profile===montanaVanSpec.profile){
    const model=createMontanaRealtyVan(material);model.name=name;fleet.add(model);return model;
@@ -182,6 +184,7 @@ export function createMotorcars(scene){
    const model=createFireTruck(material);model.name=name;fleet.add(model);return model;
   }
   if(profile==='DeLorean'){fleet.add(timeMachine.root);return timeMachine.root}
+  if(profile===airwolfHome.profile){fleet.add(airwolf.root);return airwolf.root}
   if(profile==='Optimus Prime'){
    const model=createOptimusPrime(material);model.name=name;fleet.add(model);return model;
   }
@@ -246,9 +249,10 @@ export function createMotorcars(scene){
  const cars=fleetHomes.map(car);
  function setPlayer(x,z,y,yaw,pitch=0,slot=0,onGround=true,flightBlend=0,roll=0){
   const mesh=cars[slot],[wx,wz]=world([x,z]);mesh.position.set(wx,y,wz);
-  const timeCar=mesh===timeMachine.root;
-  mesh.rotation.set(pitch,-yaw,timeCar?roll:0,'YXZ');
+  const timeCar=mesh===timeMachine.root,helicopter=mesh===airwolf.root;
+  mesh.rotation.set(pitch,-yaw,timeCar||helicopter?roll:0,'YXZ');
   if(timeCar)timeMachine.setFlight(flightBlend);
+  if(helicopter)airwolf.setFlight(flightBlend);
   grounded[slot]=onGround;shadow(slot,mesh,onGround);
  }
  function setWilderness(enabled){
@@ -261,5 +265,7 @@ export function createMotorcars(scene){
   }
  }
  for(const [i,home] of fleetHomes.entries())setPlayer(...home.p,home.y??0,home.yaw,0,i);
- return {setPlayer,setWilderness,vehicleAt:slot=>cars[slot],setEra:timeMachine.setEra,setDriver(slot){timeMachine.setOccupied(cars[slot]===timeMachine.root)}};
+ return {setPlayer,setWilderness,vehicleAt:slot=>cars[slot],setEra:timeMachine.setEra,
+  advance(dt){return !wilderness&&airwolf.advance(dt)},
+  setDriver(slot){timeMachine.setOccupied(cars[slot]===timeMachine.root);airwolf.setOccupied(cars[slot]===airwolf.root)}};
 }

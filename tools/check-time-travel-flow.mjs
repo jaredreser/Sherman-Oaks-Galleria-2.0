@@ -37,6 +37,8 @@ import {gelsonsMarket,gelsonsInside} from '../dist/gelsons-market-plan.mjs';
 import {montanaBank,montanaBankInside} from '../dist/montana-bank-plan.mjs';
 import {executiveParking,executiveParkingStops} from '../dist/executive-parking-plan.mjs';
 import {neighborhoodStop} from '../dist/neighborhood-infill-plan.mjs';
+import {vanNuysAirport,airportStops} from '../dist/van-nuys-airport-plan.mjs';
+import {airwolfHome,airwolfStop} from '../dist/airwolf-plan.mjs';
 import {houseOfBilliards,insideHouseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {blockbusterVideo,insideBlockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
 import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
@@ -154,11 +156,11 @@ function harness(){
   setDriver(slot){this.driver=slot},setWilderness(value){this.natural=value},setEra(value){this.era=value}};
  const window={matchMedia:()=>({matches:false})};window.self=window.top=window;
  const location=new URL('https://example.test/');
- const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,montanaBank,montanaBankInside,executiveParking,executiveParkingStops,neighborhoodStop,insideCornerOffice,roofServiceLanding,
+ const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,montanaBank,montanaBankInside,executiveParking,executiveParkingStops,neighborhoodStop,vanNuysAirport,airportStops,airwolfHome,airwolfStop,insideCornerOffice,roofServiceLanding,
   movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
-  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,regionalBounds,rampModel:null,
+  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,regionalBounds,northGarageBounds,rampModel:null,
   camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
@@ -1211,6 +1213,58 @@ console.log('Discovery controller passed: real cinema portal, DeLorean dashboard
  const other=e.cars[0];ef.toggleFlightMode();assert.equal(other.flightMode,'drive');
 }
 console.log('DeLorean flight controller passed: contextual controls, no airborne exit, landing cancellation, time circuits, classic-era continuity, safe wilderness/2000s transitions and reset.');
+
+// Airwolf uses the same actual UI and flight controller while remaining separate
+// from the DeLorean's time-circuit identity and wilderness-only vehicle.
+for(const era of ['brick','photo','modern']){
+ const test=harness(),e=test.ctx,ef=test.flow,ag=test.get;
+ e.ready=true;e.gaze=new T.Vector3();ef.changeFinish(era);const initialTrips=e.timeTravel.switches;
+ const slot=driving.fleetHomes.findIndex(home=>home.id==='airwolf'),car=e.cars[slot];
+ assert(slot>=0,'Airwolf is registered as a pilotable vehicle');
+ assert(ef.chooseView('airport'));
+ assert.equal(e.viewId,vanNuysAirport.visitorStop.id);ef.syncViewChoice();
+ assert.equal(ag('street-switch').value,'airport');
+ assert(ef.go(airwolfStop));
+ assert.equal(ef.streetLocation(...airwolfStop.p),airwolfStop.name);
+ const door=driving.carExitPoint(car,era==='brick',(a,b,h)=>e.cars.some((peer,index)=>index!==slot&&driving.carContains(peer,a,b,h)),false,era==='modern');
+ assert(door,era+' Airwolf cabin must be reachable');
+ [e.x,e.z]=plan.world(door.p);e.y=e.eyeY=door.height;
+ ef.updateCarPrompt(...door.p);
+ assert.equal(ag('car-action').textContent,'Pilot Airwolf · E');
+ ef.toggleCar();assert.equal(e.driving,slot);
+ assert.equal(e.timeTravel.unlocked,false,'Airwolf does not unlock time circuits');
+ assert.equal(e.timeTravel.switches,initialTrips);
+ assert.equal(ag('flight-controls').hidden,false);
+ e.yaw=car.yaw;ef.positionCarCamera(car);
+ const distance=Math.hypot(e.camera.position.x-e.x,e.camera.position.z-e.z);
+ assert(distance>12,'Airwolf chase camera clears the long tail and rotor');
+ assert(Math.abs(e.camera.position.y-car.y-6.2)<.001);
+ ef.activateCurrentVehiclePower();assert.equal(car.flightMode,'hover');
+ for(let frame=0;frame<180;frame++)driving.advanceCar(car,{rise:1},1/60,era==='brick',ef.otherObstacle,false,era==='modern');
+ assert(car.y>5,'Airwolf rises using the shared flight controls');
+ [e.x,e.z]=plan.world([car.x,car.z]);e.y=e.eyeY=car.y;
+ ef.updateCarPrompt(car.x,car.z);ef.actualUpdateLabels();
+ assert.equal(ag('location-name').textContent,'Airwolf · Above Sherman Oaks');
+ assert.equal(ag('car-action').textContent,'Land to exit');
+ assert.equal(ag('flight-rise').hidden,false);
+ ef.toggleCar();assert.equal(e.driving,slot,'Airborne exit is blocked');
+ ef.toggleFlightMode();assert.equal(car.flightMode,'landing');
+ ef.toggleFlightMode();assert.equal(car.flightMode,'hover','Airwolf can cancel landing');
+ ef.toggleFlightMode();
+ for(let frame=0;frame<1800&&car.flightMode!=='drive';frame++)driving.advanceCar(car,{},1/60,era==='brick',ef.otherObstacle,false,era==='modern');
+ assert.equal(car.flightMode,'drive');
+ ef.toggleCar();assert.equal(e.driving,-1,'Airwolf can be exited after landing');
+ assert.equal(e.timeTravel.unlocked,false);
+ const parked={x:car.x,z:car.z,y:car.y};
+ e.timeTravel=travel.unlockTimeTravel(e.timeTravel);
+ ef.changeFinish('wilderness');
+ assert(e.motors.natural,'The developed-era airport fleet is hidden in wilderness');ef.syncViewChoice();
+ assert.equal(ag('street-switch').querySelector('[value="airport"]').disabled,true);
+ ef.changeFinish(era);
+ assert.deepEqual({x:car.x,z:car.z,y:car.y},parked,'Wilderness round-trip preserves parked Airwolf');ef.syncViewChoice();
+ assert.equal(ag('street-switch').querySelector('[value="airport"]').disabled,false);
+}
+console.log('Airwolf controller passed: three-era airport bookmarks, reachable cabin, pilot prompt, 15-metre chase camera, shared flight buttons, accurate airborne label, landing and exit, separate time-circuit identity, and wilderness restoration.');
 
 // Rapid movement must never carry through a modal, vehicle change, teleport or
 // era transition. These are the real controller calls, not reset substitutes.

@@ -1,6 +1,7 @@
 import {cornerOfficeGroundBlocked} from './ventura-office-corners-plan.mjs';
 import {junctionSolidHeight} from './ventura-junction-plan.mjs';
 import {deloreanHome} from './delorean.mjs';
+import {airwolfHome} from './airwolf-plan.mjs';
 import {movieVehicleHomes} from './movie-vehicles-plan.mjs';
 import {hiddenVehicleHomes} from './hidden-vehicles-plan.mjs';
 import {SCALE,RISE,heightAt,outer,inside} from './plan.mjs';
@@ -14,7 +15,8 @@ import {lowerParking,lowerPlazaHeight,onParkingDrive,lowerCars,parkingDrive,lowe
 import {sepulvedaParking,coveredSepulvedaParking} from './sepulveda-parking-plan.mjs';
 import {northGarageBounds,northGarageHeight,northRoofLaunch} from './north-parking.mjs';
 import {northLinkHeight,garageDeckRise} from './north-garage-stairs.mjs';
-import {toggleFlight,advanceFlight,flightSolidHeight} from './delorean-flight.mjs';
+import {toggleFlight,advanceFlight,flightSolidHeight,rotorClear} from './delorean-flight.mjs';
+import {airportGroundBlocked} from './van-nuys-airport-plan.mjs';
 import {wildernessHeightAt} from './wilderness.mjs';
 import {castleParkVehicleBlocked} from './castle-park-plan.mjs';
 import {fireStationPlan,fireStationVehicleBlocked} from './fire-station-plan.mjs';
@@ -71,11 +73,12 @@ export const fleetHomes=[
   return {p,y:-RISE,yaw,profile,paint:undergroundPaint[color],roof:0xe1d8c1,name:color[0].toUpperCase()+color.slice(1)+' '+profile};
  }),
  deloreanHome,...movieVehicleHomes,...hiddenVehicleHomes,fireTruckHome,angelyneCorvetteHome,montanaVanSpec,
- ...executiveParkedCars.map(({p,angle,tint,y},i)=>({p,y,yaw:Math.PI/2-angle,profile:i===1?'wagon':'sedan',paint:paints[tint],roof:roofs[tint],name:finishes[tint]+' executive parking '+(i===1?'wagon':'sedan')}))
+ ...executiveParkedCars.map(({p,angle,tint,y},i)=>({p,y,yaw:Math.PI/2-angle,profile:i===1?'wagon':'sedan',paint:paints[tint],roof:roofs[tint],name:finishes[tint]+' executive parking '+(i===1?'wagon':'sedan')})),
+ airwolfHome
 ];
 export function createDriveState(home=playerCarSpawn){
- return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,
-  airborne:false,verticalSpeed:0,landedOffroad:false,canFly:home.profile==='DeLorean',
+ return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,profile:home.profile,name:home.name,
+  airborne:false,verticalSpeed:0,landedOffroad:false,canFly:home.canFly===true||home.profile==='DeLorean',
   flightMode:'drive',flightBlend:0,flightTakeoff:false,hoverTarget:null,flightStatus:'',roll:0,
   ...initialPowerState(home),...(home.body?{body:home.body}:{}),...(home.handling?{handling:home.handling}:{}),...(home.camera?{camera:home.camera}:{})};
 }
@@ -90,11 +93,21 @@ export function nearestParkedCar(cars,x,z,y){
  return nearest;
 }
 export function carContains(car,x,z,y,margin=0){
- const {halfLength,halfWidth,height}=carBody(car),reach=Math.hypot(halfLength,halfWidth)+1.42*margin;
+ const {halfLength,halfWidth,height,mainRotor}=carBody(car);
  const dx=(x-car.x)*SCALE,dz=(z-car.z)*SCALE;
- if(Math.abs(y-car.y)>height||Math.abs(dx)>reach||Math.abs(dz)>reach)return false;
+ const broad=Math.max(halfLength+halfWidth,mainRotor?mainRotor.radius+Math.abs(mainRotor.center[0])+Math.abs(mainRotor.center[2]):0)+1.42*margin;
+ if(Math.abs(dx)>broad||Math.abs(dz)>broad||Math.abs(y-car.y)>Math.max(height,mainRotor?mainRotor.center[1]+mainRotor.halfThickness+margin:0))return false;
+ const reach=Math.hypot(halfLength,halfWidth)+1.42*margin;
+ const outsideBody=Math.abs(y-car.y)>height||Math.abs(dx)>reach||Math.abs(dz)>reach;
+ if(outsideBody&&!mainRotor)return false;
  const s=Math.sin(car.yaw),c=Math.cos(car.yaw);
- return Math.abs(dx*s-dz*c)<halfLength+margin&&Math.abs(dx*c+dz*s)<halfWidth+margin;
+ const along=dx*s-dz*c,across=dx*c+dz*s;
+ // The stopped rotor is overhead, not a five-metre-wide wall around the
+ // cabin. Pedestrians can reach the doors, while elevated bodies see it.
+ if(mainRotor&&Math.abs(y-car.y-mainRotor.center[1])<=mainRotor.halfThickness+margin&&
+  Math.hypot(along+mainRotor.center[2],across-mainRotor.center[0])<=mainRotor.radius+margin)return true;
+ if(outsideBody)return false;
+ return Math.abs(along)<halfLength+margin&&Math.abs(across)<halfWidth+margin;
 }
 const replacedBuildings=new Set(['corner','middle','north-office','may','rubins']);
 const raisedOldPlazas=[plazaBounds,plazaLink,plazaStairs];
@@ -154,7 +167,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(billiardsVehicleBlocked(x,z,previous,bodyHeight)||blockbusterVehicleBlocked(x,z,previous,bodyHeight)||mulberryVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(station76VehicleBlocked(x,z,previous,bodyHeight)||churchVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(ihopVehicleBlocked(x,z,previous,bodyHeight)||mcdonaldsVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
- if(gelsonsVehicleBlocked(x,z,previous,bodyHeight)||montanaBankVehicleBlocked(x,z,previous,bodyHeight)||neighborhoodGroundBlocked(x,z,previous,bodyHeight))return passage??null;
+ if(gelsonsVehicleBlocked(x,z,previous,bodyHeight)||montanaBankVehicleBlocked(x,z,previous,bodyHeight)||neighborhoodGroundBlocked(x,z,previous,bodyHeight)||airportGroundBlocked(x,z,previous,bodyHeight))return passage??null;
  if(carWashGroundBlocked(x,z,previous)||previous+bodyHeight+.05>carWashCanopyCeiling(x,z))return passage??null;
  if(mobilGroundBlocked(x,z,previous)||previous+bodyHeight+.05>mobilCanopyCeiling(x,z)||laReinaVehicleBlocked(x,z,bodyHeight))return passage??null;
  if(castleParkVehicleBlocked(x,z)||fireStationVehicleBlocked(x,z))return passage??null;
@@ -237,7 +250,9 @@ function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false,modern=fal
   }
   if(sign===1)front=h;else rear=h;
  }
- return {y:ground,pitch:Math.atan2(front-rear,2*halfLength)};
+ const pitch=Math.atan2(front-rear,2*halfLength);
+ if(body.mainRotor&&!rotorClear({pitch},x,z,ground,yaw,blocked,modern,body,wilderness))return null;
+ return {y:ground,pitch};
 }
 function footprintPoints(x,z,yaw,body){
  const s=Math.sin(yaw)/SCALE,c=Math.cos(yaw)/SCALE,points=[];
@@ -414,17 +429,20 @@ export function advanceCar(car,controls,dt,openTunnel,blocked=clear,wilderness=f
   car.airborne?Math.abs(car.verticalSpeed)+9.81*elapsed:0;
  const steering=Math.min(.65,Math.abs(car.steer)+(turn?(handling?.steerResponse??2.9)*elapsed:0));
  const rotation=flying?Math.abs(turn)*1.3:horizontal*Math.tan(steering)/body.wheelbase;
- const reach=Math.hypot(body.halfLength,flying?Math.max(body.halfWidth,1.32):body.halfWidth);
+ const tiltMargin=body.mainRotor?body.height*.2:0;
+ const reach=Math.hypot((body.flightHalfLength??body.halfLength)+tiltMargin,(body.flightHalfWidth??(flying?Math.max(body.halfWidth,1.32):body.halfWidth))+tiltMargin);
  // Bound both translation and the sweep of the body's corners to 18 cm.
  // The original 120 Hz floor remains, including at ordinary driving speeds.
  const steps=Math.max(1,Math.ceil(elapsed*120),Math.ceil(elapsed*(Math.hypot(horizontal,vertical)+reach*rotation)/.18));
  for(let i=0;i<steps;i++)driveStep(car,controls,elapsed/steps,blocked,wilderness,modern);
  return car;
 }
-export function toggleDeLoreanFlight(car,blocked=clear,modern=false,wilderness=false){
+export function toggleVehicleFlight(car,blocked=clear,modern=false,wilderness=false){
  const body=carBody(car);
  return toggleFlight(car,blocked,modern,body,(x,z,yaw,h)=>bodyGround(x,z,yaw,h,blocked,false,wilderness,modern,body),wilderness);
 }
+// Existing bookmarks, integrations and flight checks retain this entry point.
+export const toggleDeLoreanFlight=toggleVehicleFlight;
 export function activateCarPower(car,blocked=clear,modern=false,wilderness=false){
  if(abilityFor(car)?.kind==='jump'&&!car.airborne&&(car.powerCooldown||0)<=0){
   const body=carBody(car),points=footprintPoints(car.x,car.z,car.yaw,body);

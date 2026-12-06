@@ -184,9 +184,12 @@ function allParkedCars(){
   assert(pickup,label+' lacks a walkable door');
   assert.equal(nearestParkedCar(fleet,...pickup.p,pickup.height),i,label+' cannot be selected');
   const drives=[];
+  // A long aircraft taxis more slowly than the ordinary cars. Give each
+  // body enough throttle time to move its tail clear of its former centre.
+  const departureSeconds=Math.max(110/60,1+2*(car.body?.halfLength??2.18)/(car.handling?.forwardSpeed??18));
   for(const reverse of [false,true]){
    const moved={...car};
-   for(let k=0;k<110;k++)advanceCar(moved,{forward:!reverse,reverse},1/60,true,peers);
+   for(let k=0;k<Math.ceil(departureSeconds*60);k++)advanceCar(moved,{forward:!reverse,reverse},1/60,true,peers);
    drives.push(moved);
   }
   const travelled=c=>SCALE*Math.hypot(c.x-car.x,c.z-car.z);

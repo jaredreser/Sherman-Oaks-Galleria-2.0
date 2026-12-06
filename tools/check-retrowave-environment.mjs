@@ -56,8 +56,9 @@ const originals=new Map(meshes().map(node=>[node,node.material]));
 const groundByName=name=>[...originals].filter(([,m])=>(Array.isArray(m)?m:[m]).some(material=>material.name===name));
 const expected=['planted strips','weathered asphalt','sidewalk concrete','court floor','garage asphalt',
  'Distant neighborhood roofs and ground','Hayvenhurst corners jointed concrete','Castle Park planted gardens',
- 'Casa de Cadillac motor court','Encino IHOP lot asphalt','Gelsons store sidewalk concrete'];
-const paint=groundByName('crosswalk paint');assert(paint.length,'Production crosswalk paint is present');
+ 'Casa de Cadillac motor court','Encino IHOP lot asphalt','Gelsons store sidewalk concrete',
+ 'Van Nuys Airport runway asphalt','Van Nuys Airport apron concrete paving'];
+const paint=['crosswalk paint','Van Nuys Airport runway traffic paint','Van Nuys Airport taxiway traffic paint'].flatMap(name=>{const entries=groundByName(name);assert(entries.length,'Production road/airfield markings are present: '+name);return entries});
 const fleet=scene.getObjectByName('Galleria motorcars'),fleetMaterials=new Map();
 fleet.traverse(node=>{if(node.isMesh)fleetMaterials.set(node,node.material)});
 const hash=array=>createHash('sha256').update(new Uint8Array(array.buffer,array.byteOffset,array.byteLength)).digest('hex');

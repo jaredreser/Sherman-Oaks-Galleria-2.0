@@ -39,6 +39,7 @@ import {buildGelsonsMarket} from './gelsons-market.mjs';
 import {buildEncinoCarWash} from './encino-car-wash.mjs';
 import {buildMobilStation} from './mobil-station.mjs';
 import {buildFireStation} from './fire-station.mjs';
+import {buildVanNuysAirport} from './van-nuys-airport.mjs';
 import {buildAnimationStudio} from './animation-studio.mjs';
 import {animationStudio} from './animation-studio-plan.mjs';
 import {buildCornerOffice} from './corner-office.mjs';
@@ -478,6 +479,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  buildEncinoMcdonalds(boulevardKit);
  buildMontanaBank(boulevardKit);
  buildNeighborhoodInfill(boulevardKit);
+ buildVanNuysAirport(boulevardKit);
  buildStCyril(boulevardKit);
  buildMcgeesStorage(boulevardKit);
  buildHouseOfBilliards(boulevardKit);

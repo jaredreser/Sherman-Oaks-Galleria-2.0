@@ -25,6 +25,8 @@ import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
 import {montanaBank,montanaBankInside} from './montana-bank-plan.mjs';
 import {executiveParking,executiveParkingStops} from './executive-parking-plan.mjs';
 import {neighborhoodBuildings,neighborhoodStop} from './neighborhood-infill-plan.mjs';
+import {vanNuysAirport,airportStops} from './van-nuys-airport-plan.mjs';
+import {airwolfStop} from './airwolf-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
 import {stCyril} from './st-cyril-plan.mjs';
 import {mcgeesStorage} from './mcgees-storage-plan.mjs';
@@ -43,7 +45,7 @@ import {buildMall} from './architecture.mjs';
 import {modernPlaces,modernBuildings,modernSiteBounds,modernSurfaces,modernStairs,modernFountain,modernRotunda,modernCourtyards,modernCanopies,modernSourcePoint,modernFloorHeights,modernSiteObstacle} from './modern-galleria-plan.mjs';
 import {world,grid,RISE,canyonCabinet,arcade,outer,holes,blocks,inside,retailRooms,retailRoomActive,places,placeName,suiteName,heightAt,baseHeightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
-import {carContains,carBody,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleDeLoreanFlight,activateCarPower} from './driving.mjs';
+import {carContains,carBody,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower} from './driving.mjs';
 import {flightSolidHeight,baseFlightSolidHeight} from './delorean-flight.mjs';
 import {abilityFor} from './vehicle-powers.mjs';
 import {worldDamage} from './world-damage.mjs';
@@ -313,7 +315,7 @@ function updateFlightControls(){
 }
 function toggleFlightMode(){
  if(!ready||panel.open||driving<0||!cars[driving].canFly)return;
- const car=cars[driving],result=toggleDeLoreanFlight(car,otherObstacle,in2000s(),inWilderness());
+ const car=cars[driving],result=toggleVehicleFlight(car,otherObstacle,in2000s(),inWilderness());
  releaseMovement();showCar(driving);updateFlightControls();dirty=true;updateLabels();
  if(!result.ok)travelNotice(result.message||'Move somewhere with clear space above before hovering.');
  canvas.focus({preventScroll:true});
@@ -389,7 +391,7 @@ function updateCarPrompt(gx,gz){
  const flying=on&&isFlying(car),stop=on&&(car.airborne||flying||Math.abs(car.speed)>.25);
  const noSpace=on&&!stop&&!carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s());
  const spec=fleetHomes[on?driving:carNearby];
- const text=on?(flying?'Land to exit':stop?'Stop to exit':noSpace?'Move to exit':'Exit '+spec.profile+' · E'):'Drive '+spec.profile+' · E';
+ const text=on?(flying?'Land to exit':stop?'Stop to exit':noSpace?'Move to exit':'Exit '+spec.profile+' · E'):(spec.id==='airwolf'?'Pilot ':'Drive ')+spec.profile+' · E';
  if(button.textContent!==text)button.textContent=text;
  button.disabled=stop||noSpace;
  const status=on?(flying?(car.flightMode==='landing'?'Landing':'Hover')+' · '+Math.max(0,Math.round(car.y*3.281))+' ft · ':car.camera?.type==='ladder'?'Ladder view · 80 ft · ':'')+(car.speed<-.25?'R · ':'')+Math.round(Math.abs(car.speed)*2.237)+' mph':spec.name;
@@ -416,7 +418,9 @@ function toggleCar(){
 }
 function otherObstacle(gx,gz,h,margin=0){
  if(inWilderness())return wildernessObstacle(gx,gz,h,margin)||(driving!==deloreanSlot&&carContains(cars[deloreanSlot],gx,gz,h,margin));
- const scenery=in2000s()?modernSiteObstacle(gx,gz,h,margin)||timeChoice.value==='xmas'&&modernHolidayObstacle(gx,gz,h,margin,0):(timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))||filmObstacle(gx,gz,h,finishChoice.value);
+ // Airport buildings and static aircraft are handled by the shared plan.
+ // Older city props are outside this reserved parcel; keep rotor probes cheap.
+ const scenery=!inRect(gx,gz,vanNuysAirport.bounds)&&(in2000s()?modernSiteObstacle(gx,gz,h,margin)||timeChoice.value==='xmas'&&modernHolidayObstacle(gx,gz,h,margin,0):(timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))||filmObstacle(gx,gz,h,finishChoice.value));
  // Physics samples the base, middle and roof separately. Check this sample's
  // height, while heightAt/bodyGround supply the actor's complete headroom test.
  return scenery&&!worldDamage.clears(gx,gz,h,0)||cars.some((c,i)=>i!==driving&&c.power!=='ghost'&&carContains(c,gx,gz,h,margin));
@@ -444,7 +448,7 @@ const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,fil
 const boulevardParcels=[encinoIhop,encinoMcdonalds,montanaBank,stCyril,ventura76,mcgeesStorage,blockbusterVideo,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
- modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,...executiveParkingStops,neighborhoodStop];
+ modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,...executiveParkingStops,neighborhoodStop,...airportStops,airwolfStop];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -552,20 +556,21 @@ function updateTowerControls(gx,gz){
 }
 function syncViewChoice(){
  const choice=$('street-switch'),[gx,gz]=grid([x,z]);
- const atrium=choice.querySelector('[value="atrium"]'),outside=choice.querySelector('[value="outside"]'),roof=choice.querySelector('[value="roof"]'),horizon=choice.querySelector('[value="retrowave-horizon"]');
+ const atrium=choice.querySelector('[value="atrium"]'),outside=choice.querySelector('[value="outside"]'),roof=choice.querySelector('[value="roof"]'),horizon=choice.querySelector('[value="retrowave-horizon"]'),airport=choice.querySelector('[value="airport"]');
  atrium.textContent=inWilderness()?'Landscape':in2000s()?'Galleria plaza':'Atrium';
  outside.textContent=inWilderness()?'Return to trail':'Outside';
  roof.hidden=inWilderness();roof.disabled=inWilderness();
  horizon.hidden=inWilderness();horizon.disabled=inWilderness();
+ airport.hidden=inWilderness();airport.disabled=inWilderness();
  const atHorizon=viewId===retrowaveHorizon.id&&Math.hypot(gx-retrowaveHorizon.p[0],gz-retrowaveHorizon.p[1])<12&&Math.abs(y-retrowaveHorizon.height)<.35;
- choice.value=inWilderness()?'atrium':atHorizon?'retrowave-horizon':onTowerRoof(gx,gz)||towerRide?.to===executiveTower.roofHeight?'roof':isOutside(gx,gz)&&(!in2000s()||!inRect(gx,gz,modernSiteBounds))?'outside':'atrium';
+ choice.value=inWilderness()?'atrium':inRect(gx,gz,vanNuysAirport.bounds)?'airport':atHorizon?'retrowave-horizon':onTowerRoof(gx,gz)||towerRide?.to===executiveTower.roofHeight?'roof':isOutside(gx,gz)&&(!in2000s()||!inRect(gx,gz,modernSiteBounds))?'outside':'atrium';
 }
 function chooseView(value){
  if(inWilderness()){
   if(value==='outside')returnToTrail();
   syncViewChoice();return false;
  }
- const destination=value==='retrowave-horizon'?retrowaveHorizon:value==='roof'?towerRoofStop:value==='outside'?places.find(p=>p.id==='ventura-view'):in2000s()?modernPlaces[0]:places.find(p=>p.id==='elevator-court');
+ const destination=value==='airport'?vanNuysAirport.visitorStop:value==='retrowave-horizon'?retrowaveHorizon:value==='roof'?towerRoofStop:value==='outside'?places.find(p=>p.id==='ventura-view'):in2000s()?modernPlaces[0]:places.find(p=>p.id==='elevator-court');
  return go(destination);
 }
 function enterWilderness(previousEra){
@@ -834,6 +839,7 @@ function streetLocation(gx,gz){
  if(inside(gx,gz,executiveParking.outline))return 'Executive parking · '+(Math.abs(y-executiveParking.roof)<.34?'Roof deck':'Deck '+(Math.round(y/executiveParking.rise)+1));
  const sharedStop=places.find(p=>p.id===viewId&&p.shared);
  if(sharedStop&&Math.hypot(gx-sharedStop.p[0],gz-sharedStop.p[1])<12&&Math.abs(y-(sharedStop.height??0))<.35)return sharedStop.name;
+ if(inRect(gx,gz,vanNuysAirport.bounds))return inside(gx,gz,vanNuysAirport.runwayOutline)?'Van Nuys Airport · Runway':Math.hypot(gx-vanNuysAirport.airwolfPad[0],gz-vanNuysAirport.airwolfPad[1])*.31<vanNuysAirport.helipadRadius?'Van Nuys Airport · Airwolf helipad':'Van Nuys Airport';
  if(Math.hypot(gx-neighborhoodStop.p[0],gz-neighborhoodStop.p[1])<60)return neighborhoodStop.name;
  if(viewId===retrowaveHorizon.id&&Math.hypot(gx-retrowaveHorizon.p[0],gz-retrowaveHorizon.p[1])<12&&Math.abs(y-retrowaveHorizon.height)<.35)return retrowaveHorizon.name;
  if(!in2000s()&&Math.hypot(gx-publicPhones.target[0],gz-publicPhones.target[1])<13)return publicPhones.name;
@@ -950,7 +956,7 @@ function updateLabels(){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','tower-controls','screen-portal-hint'])$(id).hidden=true;
   $('level').textContent=(in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s')+' · FLIGHT';
-  $('location-name').textContent='DeLorean · Above Sherman Oaks';
+  $('location-name').textContent=fleetHomes[driving].profile+' · Above Sherman Oaks';
   updateCarPrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
  if(towerRide||onTowerRoof(towerX,towerZ)||inTowerLobby(towerX,towerZ)){
@@ -1085,6 +1091,7 @@ function drawLowerMap(g,draw,frame){
  g.font='11px Arial';g.fillText('Both ramps connect to the same garage.',17,415);g.textAlign='right';g.fillText('N ↑',322,42);g.restore();
 }
 function drawPropertyMap(draw){
+ for(const b of vanNuysAirport.buildings)draw(b.outline,'#c4cccf','#667e86');
  for(const b of neighborhoodBuildings)draw(b.outline,b.floors===2?'#bcb6a5':'#cec9b4','#8d9786');
  for(const site of boulevardParcels)draw(site.buildingOutline,'#c3c7b3','#83917a');
  for(const building of hayvenhurstCorners.buildings)draw(building.outline,'#c3c7b3','#83917a');
@@ -1139,6 +1146,10 @@ function drawRegionalMap(g,draw,frame){
  line(riverPoints,waterHalfWidth*2,'#71aab7');
  draw(castlePark.grounds,'#a0b583');draw(castlePark.lotOutline,'#bfc5b9');
  draw(fireStationPlan.outline,'#a0b583');draw(fireStationPlan.apronOutline,'#bfc5b9');
+ draw(vanNuysAirport.outline,'#cbd3be');draw(vanNuysAirport.accessOutline,'#adb7b2');draw(vanNuysAirport.apronOutline,'#bac3bf');
+ draw(vanNuysAirport.runwayOutline,'#6d7c7b','#eff3e9');
+ line([[vanNuysAirport.runway.center,vanNuysAirport.runway.north+15],[vanNuysAirport.runway.center,vanNuysAirport.runway.south-15]],k,'#e5e9dd');
+ for(const poly of vanNuysAirport.planeFootprints)draw(poly,'#eee9d6','#69818b');
  for(const path of castleParkPaths)line(path.points,path.width/.31,'#d6a7a0');
  for(const hole of castleParkHoles)draw(hole.poly,['#4b826b','#527d90','#9b6661'][hole.course]);
  for(const water of [castlePark.pond,castlePark.pool])draw(rectOutline(water),'#71aab7');
@@ -1169,6 +1180,7 @@ function drawRegionalMap(g,draw,frame){
  label('HAYVENHURST',hayvenhurstRoad.centerX+95,1040,-Math.PI/2);
  line([[340,-718],[740,-718]],1*k,'#64775c');label(finishChoice.value==='brick'?'MALIBU CASTLE':'CASTLE PARK',1000,-718);
  line([[300,-1114],[300,-1215]],1*k,'#64775c');label('LAFD STATION 88',300,-1270);
+ label('VAN NUYS AIRPORT',1055,-1504);
  label('GALLERIA LANE',westShift(280)+serviceStreet.center-135,280,-Math.PI/2);
  label('405',westShift(-1100)-145,-1100);
  const main101=regionalRoads.find(road=>road.id==='us101');
@@ -1540,15 +1552,21 @@ function positionCarCamera(car){
  }
  const body=carBody(car),extraLength=body.halfLength-2.18,extraHeight=body.height-1.55;
  const sn=Math.sin(yaw),cs=Math.cos(yaw),garage=inRect(car.x,car.z,northGarageBounds);
- if(isFlying(car)){
-  let distance=7.4;
-  for(let d=1;d<=7.4;d+=.35){
-   const [a,b]=grid([x-sn*d,z+cs*d]),h=y+1.1+2.2*d/7.4;
+ if(isFlying(car)||car.camera?.type==='aircraft'){
+  const aircraft=car.camera?.type==='aircraft',arm=aircraft?car.camera.followDistance:7.4,base=aircraft?2.2:1.1,height=aircraft?car.camera.followHeight:3.3;
+  let distance=arm;
+  for(let d=1;d<=arm;d+=.35){
+   const [a,b]=grid([x-sn*d,z+cs*d]),h=y+base+(height-base)*d/arm;
    if(flightSolidHeight(a,b,in2000s(),inWilderness())+.22>=h&&
     (inWilderness()||!worldDamage.clears(a,b,h,.2))){distance=Math.max(.8,d-.4);break}
   }
-  camera.position.set(x-sn*distance,y+1.1+2.2*distance/7.4,z+cs*distance);
-  camera.lookAt(gaze.set(x+sn*3.4,y+1.0,z-cs*3.4));return;
+  if(aircraft&&distance<body.halfLength+.75){
+   const forward=body.halfLength+.18;
+   camera.position.set(x+sn*forward,y+body.driverEye,z-cs*forward);
+   camera.rotation.set(car.pitch-.055,-yaw,0,'YXZ');return;
+  }
+  camera.position.set(x-sn*distance,y+base+(height-base)*distance/arm,z+cs*distance);
+  camera.lookAt(gaze.set(x+sn*3.4,y+(aircraft?car.camera.targetHeight:1.0),z-cs*3.4));return;
  }
  // Use a driver's-eye view under low ceilings. A tail camera would pass through the deck above.
  const underground=car.y<-.22&&(onParkingDrive(car.x,car.z)||inRect(car.x,car.z,lowerParking));
@@ -1661,6 +1679,7 @@ function tick(time){
  }
  if(Math.abs(eyeY-y)>.001){eyeY+=(y-eyeY)*(1-Math.exp(-dt*16));dirty=true}
  else eyeY=y;
+ if(!panel.open&&motors?.advance(dt))dirty=true;
  updateProgress(time);
  if(worldDamage.revision!==damageRevision){damageRevision=worldDamage.revision;pendingDamageShadow=true;dirty=true}
  if(pendingDamageShadow&&time>=nextDamageShadow){renderer.shadowMap.needsUpdate=true;pendingDamageShadow=false;nextDamageShadow=time+250;dirty=true}
