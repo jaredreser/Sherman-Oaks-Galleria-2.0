@@ -35,6 +35,7 @@ import {valleyTributes} from '../dist/valley-tributes.mjs';
 import {insideTowerRecords} from '../dist/tower-records-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from '../dist/gelsons-market-plan.mjs';
 import {houseOfBilliards,insideHouseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
+import {blockbusterVideo,insideBlockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
 import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
 import {insideCornerOffice} from '../dist/corner-office-plan.mjs';
 import {createTapSpeed} from '../dist/tap-speed.mjs';
@@ -149,7 +150,7 @@ function harness(){
  const window={matchMedia:()=>({matches:false})};window.self=window.top=window;
  const location=new URL('https://example.test/');
  const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,insideCornerOffice,roofServiceLanding,
-  movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,protectorStop,camarilloExit,freewayDeck,
+  movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,camarilloExit,freewayDeck,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,regionalBounds,rampModel:null,
@@ -407,7 +408,7 @@ console.log('Snow controller passed: era-specific Christmas displays, modern nor
 
 // Shared neighborhood interiors must retain the era on visits and bookmarks.
 const storefronts=harness(),store=storefronts.ctx,storeFlow=storefronts.flow;
-for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza']){
+for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video']){
  assert(storeFlow.changeFinish(era));
  const stop=storeFlow.linkedPlace(id);
  assert(stop,'Missing shared storefront bookmark '+id);
@@ -416,7 +417,7 @@ for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards
  assert.equal(store.timeTravel.era,era,'Storefront visit changed era: '+id);
  assert.equal(store.y,stop.height??0,'Storefront arrival height: '+id);
 }
-console.log('Storefront controller passed: exterior and pool-hall interior bookmarks retain all three developed eras.');
+console.log('Storefront controller passed: exterior, pool-hall and video-store interior bookmarks retain all three developed eras.');
 
 // Exercise the production lighting dropdown, including changes after lockout.
 // Each different setting restores exactly five switches without granting the

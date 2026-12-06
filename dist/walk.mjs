@@ -25,6 +25,7 @@ import {ventura76} from './ventura-76-plan.mjs';
 import {stCyril} from './st-cyril-plan.mjs';
 import {mcgeesStorage} from './mcgees-storage-plan.mjs';
 import {houseOfBilliards,insideHouseOfBilliards} from './house-of-billiards-plan.mjs';
+import {blockbusterVideo,insideBlockbusterVideo} from './blockbuster-video-plan.mjs';
 import {mulberryPizza} from './mulberry-pizza-plan.mjs';
 import {casaDeCadillac} from './casa-de-cadillac-plan.mjs';
 import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
@@ -436,7 +437,7 @@ const pinball=createFelixPinball($,()=>{
 });
 function closeArcadeGames(){canyon.close();pinball.close()}
 const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,film);dirty=true});
-const boulevardParcels=[encinoIhop,encinoMcdonalds,stCyril,ventura76,mcgeesStorage,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
+const boulevardParcels=[encinoIhop,encinoMcdonalds,stCyril,ventura76,mcgeesStorage,blockbusterVideo,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
  modernPlaces.find(p=>p.id==='modern-corner')];
@@ -953,13 +954,13 @@ function updateLabels(){
   if(feature){nearVisit=feature.stop;$('visit-action').textContent=feature.game==='pinball'?'Play Felix pinball · E':'Play Thunder Blade · E'}
   updateCarPrompt(towerX,towerZ);bikePrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
- const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y);
- if(inMarket||inBilliards||(!in2000s()&&Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
+ const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y),inBlockbuster=insideBlockbusterVideo(towerX,towerZ,y);
+ if(inMarket||inBilliards||inBlockbuster||(!in2000s()&&Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])$(id).hidden=true;
   const era=in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s';
-  $('level').textContent=era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':' · ANIMATION STUDIO');
-  $('location-name').textContent=inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':'Imperial Bank · Warner Bros. animation studio';
+  $('level').textContent=era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':inBlockbuster?' · VIDEO STORE':' · ANIMATION STUDIO');
+  $('location-name').textContent=inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':inBlockbuster?'Blockbuster Video · VHS shelves':'Imperial Bank · Warner Bros. animation studio';
   updateCarPrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
  if(in2000s()){
@@ -1717,7 +1718,7 @@ function openStillViews(){
   if(viewId===towerRoofStop.id||viewId===towerLobbyStop.id||viewId===towerEntranceStop.id){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The tower elevator and bird’s-eye view need WebGL. Use the view selector to return to the Galleria or outside.';return}
   const junctionView=$(viewId+'-files')?.dataset.junction;
   const modernStill=$(viewId+'-files')?.dataset.eraModern||$('xmas-'+viewId+'-files')?.dataset.eraModern;
-  if(in2000s()&&!junctionView&&!modernStill&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&viewId!==houseOfBilliards.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
+  if(in2000s()&&!junctionView&&!modernStill&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&viewId!==houseOfBilliards.interiorStop.id&&viewId!==blockbusterVideo.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
   if(['ghostbusters-car','a-team-van','courtyard-marriott'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
    notice.textContent='The neighborhood landmarks and hidden movie vehicles need WebGL. Open Directory for the main starting points.';return;

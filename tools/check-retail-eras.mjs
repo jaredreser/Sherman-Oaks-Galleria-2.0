@@ -29,7 +29,14 @@ function makeCanvas(){
  canvas.getContext=type=>{assert.equal(type,'2d');return context};
  canvasRecords.set(canvas,record);canvases.push(canvas);return canvas;
 }
-globalThis.document={createElement:tag=>{assert.equal(tag,'canvas');return makeCanvas()}};
+globalThis.document={
+ createElement:tag=>{assert.equal(tag,'canvas');return makeCanvas()},
+ // Existing neighborhood billboards load images in the browser. Their image
+ // downloads are unrelated to the synchronous merchandise atlas under test.
+ createElementNS:(_namespace,tag)=>{
+  assert.equal(tag,'img');return {addEventListener(){},removeEventListener(){}};
+ }
+};
 
 const {storeStock,originalStock,stockFor,allStockItems}=await import('../dist/store-stock.mjs');
 const {retailRooms,retailRoomActive,RISE,SCALE,grid,inside}=await import('../dist/plan.mjs');

@@ -29,6 +29,7 @@ import {buildVentura76} from './ventura-76.mjs';
 import {buildStCyril} from './st-cyril.mjs';
 import {buildMcgeesStorage} from './mcgees-storage.mjs';
 import {buildHouseOfBilliards} from './house-of-billiards.mjs';
+import {buildBlockbusterVideo} from './blockbuster-video.mjs';
 import {buildMulberryPizza} from './mulberry-pizza.mjs';
 import {buildCasaDeCadillac} from './casa-de-cadillac.mjs';
 import {diningCrosswalk} from './ventura-dining-plan.mjs';
@@ -476,6 +477,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  buildStCyril(boulevardKit);
  buildMcgeesStorage(boulevardKit);
  buildHouseOfBilliards(boulevardKit);
+ buildBlockbusterVideo(boulevardKit);
  buildMulberryPizza(boulevardKit);
  buildCasaDeCadillac(boulevardKit);
  buildVentura76(boulevardKit);

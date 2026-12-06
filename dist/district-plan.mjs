@@ -19,6 +19,7 @@ import {ventura76,station76GroundBlocked} from './ventura-76-plan.mjs';
 import {stCyril,churchHeightAt} from './st-cyril-plan.mjs';
 import {mcgeesStorage,mcgeesGroundBlocked} from './mcgees-storage-plan.mjs';
 import {houseOfBilliards,billiardsHeight} from './house-of-billiards-plan.mjs';
+import {blockbusterVideo,blockbusterHeight} from './blockbuster-video-plan.mjs';
 import {mulberryPizza,mulberryGroundBlocked} from './mulberry-pizza-plan.mjs';
 import {casaDeCadillac,cadillacGroundBlocked} from './casa-de-cadillac-plan.mjs';
 import {gelsonsMarket,gelsonsGroundBlocked} from './gelsons-market-plan.mjs';
@@ -119,6 +120,7 @@ export const regionalPlaces=[
  encinoCarWash.visitorStop,venturaDiningStop,encinoIhop.visitorStop,encinoMcdonalds.visitorStop,
  stCyril.visitorStop,ventura76.visitorStop,mcgeesStorage.visitorStop,casaDeCadillac.visitorStop,
  houseOfBilliards.visitorStop,houseOfBilliards.interiorStop,mulberryPizza.visitorStop,
+ blockbusterVideo.visitorStop,blockbusterVideo.interiorStop,
  {...mobilStation.visitorStop,outdoor:true,regional:true},
  {...fireStationPlan.visitorStop,height:0,outdoor:true,regional:true},
  {id:'interchange-overlook',name:'101 / 405 interchange',directoryName:'101 / 405 interchange · north view',level:0,p:[449,-387],target:[-230,-650],pitch:.075,fov:70,outdoor:true,regional:true},
@@ -192,6 +194,8 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(mulberryGroundBlocked(x,z,previous))return null;
  const billiards=billiardsHeight(x,z,previous);
  if(billiards!==undefined)return billiards;
+ const blockbuster=blockbusterHeight(x,z,previous);
+ if(blockbuster!==undefined)return blockbuster;
  if(station76GroundBlocked(x,z,previous)||ihopGroundBlocked(x,z,previous)||mcdonaldsGroundBlocked(x,z,previous))return null;
  if(gelsonsGroundBlocked(x,z,previous))return null;
  if(mobilGroundBlocked(x,z,previous)||carWashGroundBlocked(x,z,previous))return null;

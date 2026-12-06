@@ -18,6 +18,7 @@ import {station76FlightHeight} from './ventura-76-plan.mjs';
 import {churchFlightHeight} from './st-cyril-plan.mjs';
 import {mcgeesFlightHeight} from './mcgees-storage-plan.mjs';
 import {billiardsFlightHeight} from './house-of-billiards-plan.mjs';
+import {blockbusterFlightHeight} from './blockbuster-video-plan.mjs';
 import {mulberryFlightHeight} from './mulberry-pizza-plan.mjs';
 import {modernCourtSolidHeight} from './modern-holiday-court-plan.mjs';
 import {cadillacFlightHeight} from './casa-de-cadillac-plan.mjs';
@@ -117,6 +118,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false){
  lift(churchFlightHeight(x,z));
  lift(mcgeesFlightHeight(x,z));
  lift(billiardsFlightHeight(x,z));
+ lift(blockbusterFlightHeight(x,z));
  lift(mulberryFlightHeight(x,z));
  lift(cadillacFlightHeight(x,z));
  lift(ihopFlightHeight(x,z));

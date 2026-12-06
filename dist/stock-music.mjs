@@ -36,12 +36,12 @@ function jewelCase(cover){
  };
 }
 
-function album(artist,name,year,category,paint,{format='CD',note='',memory=false}={}){
+function album(artist,name,year,category,paint,{format='CD',note='',memory=false,backCatalog=false}={}){
  const cover=jacket(paint);
  return {artist,name,year,releaseYear:year,category,genre:category,format,
-  detail:artist+' · '+year+' · '+format+(note?' · '+note:''),
+  detail:artist+' · '+year+' · '+format+(backCatalog?' · BACK CATALOG':'')+(note?' · '+note:''),
   size:format==='vinyl LP'?LP:CD,art:format==='vinyl LP'?cover:jewelCase(cover),
-  memory,backCatalog:false};
+  memory,backCatalog};
 }
 
 function existing(name,year,category,{format='vinyl LP',backCatalog=false,note=''}={}){
@@ -70,6 +70,53 @@ const threeFeet=album('De La Soul','3 Feet High and Rising',1989,rap,({rect,path
  type('DE LA SOUL',60,14,20,'#344648');rect('#e8df78',8,102,104,15);type('3 FEET HIGH AND RISING',60,110,10,'#3d5350');
 },{format:'vinyl LP'});
 
+// Shared, face-out LPs for Licorice Pizza / Sam Goody and modern Tower Records.
+// Dates and cover references: https://www.zappa.com/releases-archive/hot-rats/
+// https://store.tompetty.com/products/damn-the-torpedoes-remastered
+// These are small original illustrations, following the other modeled jackets.
+const hotRats=album('Frank Zappa','Hot Rats',1969,rock,({g,rect,path,oval,line,type})=>{
+ rect('#eec5c6',0,0,120,120);
+ // Infrared pink foliage above the pale lip of an empty concrete pool.
+ for(let i=0;i<19;i++){
+  const x=(i*37)%125,y=29+(i*17)%48;
+  oval(i%3?'#b4568f':'#d47ca4',x,y,12+i%4,10+i%5);
+ }
+ path('#d8c3b9',[0,74],[38,61],[120,83],[120,120],[0,120]);
+ path('#797270',[0,94],[38,76],[120,94],[120,120],[0,120]);
+ path('#c8b8ab',[0,83],[38,69],[120,88],[120,96],[38,78],[0,95]);
+ line('#f1d5c5',2,[0,82],[38,68],[120,87]);
+ // The red-haired figure peeks over the far pool edge.
+ oval('#8d334e',75,54,14,20);oval('#d09d8b',75,54,8,11);
+ path('#6b303d',[62,59],[61,41],[66,31],[77,29],[87,39],[88,58],[83,48],[77,39],[66,46],[67,58]);
+ path('#cc9990',[65,67],[69,60],[81,61],[85,72]);
+ line('#42383d',1,[70,53],[73,53]);line('#42383d',1,[78,53],[81,52]);
+ line('#9b5b63',1,[73,59],[78,59]);
+ rect('#efcad0',0,0,120,24);type('FRANK ZAPPA',60,13,16,'#29232d');
+ rect('#ead4c7',0,104,120,16);type('HOT RATS',60,112,16,'#29232d');
+},{format:'vinyl LP',backCatalog:true});
+
+const damnTheTorpedoes=album('Tom Petty & the Heartbreakers','Damn the Torpedoes',1979,rock,({g,rect,path,oval,line,type})=>{
+ rect('#b83d65',0,0,120,120);
+ // Blond hair, black jacket and Rickenbacker silhouette against the red sleeve.
+ path('#20202b',[31,120],[35,69],[45,59],[65,60],[77,80],[84,120]);
+ path('#8a263f',[49,66],[58,64],[67,113],[47,116]);
+ oval('#d5a38b',55,49,10,15);
+ path('#d7bb82',[43,60],[40,47],[43,31],[50,25],[62,28],[69,39],[67,59],[62,53],[64,39],[56,34],[46,40],[47,54]);
+ path('#b99960',[43,45],[46,31],[53,28],[49,38],[46,49]);
+ line('#342831',1,[49,48],[52,48]);line('#342831',1,[58,47],[61,47]);
+ line('#9c5a5c',1,[52,57],[58,57]);
+ path('#e5d2ba',[53,77],[63,84],[66,94],[60,104],[45,103],[40,94],[44,86],[48,86]);
+ path('#8d482e',[53,80],[61,87],[62,96],[57,100],[47,99],[44,92],[48,86]);
+ line('#d7b895',5,[58,87],[99,64]);line('#75533a',2.6,[58,87],[99,64]);
+ path('#d3ba93',[96,65],[105,60],[108,64],[101,70]);
+ for(let i=0;i<4;i++)line('#e6d4bd',.5,[57,88+i*.45],[103,63+i*.5]);
+ oval('#c9967d',82,76,7,4);oval('#cea08b',48,92,5,6);
+ type('TOM PETTY',60,10,16,'#f1eee3');type('AND THE HEARTBREAKERS',60,22,8,'#f1eee3');
+ g.save();g.translate(72,109);g.rotate(-.12);type('Damn the Torpedoes',0,0,10,'#f4eee0','italic bold Georgia',95);g.restore();
+},{format:'vinyl LP',backCatalog:true});
+
+export const classicVinylAlbums=[hotRats,damnTheTorpedoes];
+
 // The earlier collection keeps all twelve existing 1980s jackets selected for this project.
 export const musicStock1980s=[
  existing('Thriller',1982,rock),
@@ -84,7 +131,7 @@ export const musicStock1980s=[
  existing('Make It Last Forever',1987,soul),
  existing('Rapture',1986,soul),
  existing('Diamond Life',1984,soul),
- raisingHell,threeFeet
+ raisingHell,threeFeet,...classicVinylAlbums
 ];
 
 const loveAlways=album('K-Ci & JoJo','Love Always',1997,soul,({g,rect,oval,line,type,person})=>{
@@ -176,5 +223,6 @@ export const musicStock1990s=[
  existing('Purple Rain',1984,rock,{backCatalog:true}),
  existing('Rapture',1986,soul,{backCatalog:true}),
  existing('Diamond Life',1984,soul,{backCatalog:true}),
- existing('What’s Going On',1971,soul,{backCatalog:true})
+ existing('What’s Going On',1971,soul,{backCatalog:true}),
+ ...classicVinylAlbums
 ];

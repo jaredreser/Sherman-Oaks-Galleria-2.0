@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {towerRecordsInterior as room} from './tower-records-plan.mjs';
+import {classicVinylAlbums} from './stock-music.mjs';
 
 // One small print atlas supplies all the repeated CD / DVD cases and posters.
 // No audio, animation, extra lights or independent model loads are required.
@@ -18,7 +19,9 @@ export function buildTowerRecords({box,panel,floor,mat,sign,add,at,makeCanvas}){
  ctx.textAlign='center';ctx.textBaseline='middle';
  for(let i=0;i<8;i++){
   const x=i%4*256,y=Math.floor(i/4)*256;ctx.save();ctx.translate(x,y);
-  if(i<6){
+  if(i<classicVinylAlbums.length){
+   classicVinylAlbums[i].art(ctx,256,256);
+  }else if(i<6){
    const [title,sub,bg,fg]=covers[i];ctx.fillStyle=bg;ctx.fillRect(0,0,256,256);
    ctx.strokeStyle=fg;ctx.lineWidth=5;
    for(let r=24;r<=78;r+=18){ctx.beginPath();ctx.arc(128,123,r,0,Math.PI*2);ctx.stroke()}
@@ -38,6 +41,7 @@ export function buildTowerRecords({box,panel,floor,mat,sign,add,at,makeCanvas}){
   ctx.restore();
  }
  const map=new T.CanvasTexture(atlas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
+ map.userData.featuredVinyl=classicVinylAlbums;map.userData.atlasColumns=4;
  const prints=mat('Tower Records shared album atlas',0xffffff,{map,roughness:.8,emissive:0xffffff,emissiveIntensity:.15,side:T.DoubleSide});
  function art(a,b,y,h,index){
   const a3=at(a,y),b3=at(b,y),g=new T.PlaneGeometry(a3.distanceTo(b3),h),uv=g.attributes.uv;
@@ -70,7 +74,7 @@ export function buildTowerRecords({box,panel,floor,mat,sign,add,at,makeCanvas}){
     box([x-1.0,z],y,.58,.045,f.depth,yellow);
     for(let col=0;col<13;col++){
      const zz=z-8.3+col*1.35;
-     art([x-1.96,zz],[x-1.96,zz+1.14],y+.24,.43,(col+row)%6);
+     art([x-1.96,zz],[x-1.96,zz+1.14],y+.24,.43,2+(col+row)%4);
     }
    }
    sign([x-1.97,z-7.5],[x-1.97,z+7.5],base+f.height+.23,.30,f.label,'tower',{offset:0});
@@ -86,10 +90,24 @@ export function buildTowerRecords({box,panel,floor,mat,sign,add,at,makeCanvas}){
   for(const side of [-1,1])box([x,z+side*(f.depth/2-.025)/scale],base+.89,f.width,.18,.05,red);
   for(const side of [-1,1])box([x+side*(f.width/2-.03)/scale,z],base+.89,.06,.18,f.depth,red);
   const count=Math.floor(f.width/.23);
+  const vinyl=f.id==='rock'||f.id==='staff-picks';
   for(let row=0;row<3;row++)for(let col=0;col<count;col++){
+   // Keep two full-size LP sleeves face-out on the existing front bin wall.
+   // Their top stays at the same height as the previous CD display.
+   if(vinyl&&row===0&&Math.abs((col-(count-1)/2)*.23)<.47)continue;
    const xx=x+(col-(count-1)/2)*.23/scale,zz=z+(.30-row*.28)/scale;
    box([xx,zz-.035],base+1.005,.21,.21,.055,dark);
-   art([xx-.105/scale,zz+.06],[xx+.105/scale,zz+.06],base+1.005,.21,(col+row+(f.id==='hip-hop'?1:0))%6);
+   art([xx-.105/scale,zz+.06],[xx+.105/scale,zz+.06],base+1.005,.21,2+(col+row+(f.id==='hip-hop'?1:0))%4);
+  }
+  if(vinyl){
+   const zz=z+(f.depth/2+.021)/scale;
+   classicVinylAlbums.forEach((item,i)=>{
+    const xx=x+(i-.5)*.43/scale,[w,h,d]=item.size,y=base+.80+h/2;
+    box([xx,zz],y,w,h,d,dark);
+    art([xx-w/(2*scale),zz+(d/2+.002)/scale],[xx+w/(2*scale),zz+(d/2+.002)/scale],y,h,i);
+   });
+   sign([x-2.65,z+(f.depth/2+.014)/scale],[x+2.65,z+(f.depth/2+.014)/scale],base+.62,.17,
+    'ZAPPA / TOM PETTY  ·  VINYL','tower',{offset:0});
   }
   const poleZ=z-(f.depth/2+.035)/scale;
   box([x,poleZ],base+1.21,.035,.42,.035,dark);

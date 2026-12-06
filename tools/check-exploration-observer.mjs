@@ -15,6 +15,7 @@ import {castleParkStop,castleParkStops} from '../dist/castle-park-plan.mjs';
 import {castleArcadeStop,insideCastleArcade} from '../dist/castle-arcade-plan.mjs';
 import {mulberryPizza} from '../dist/mulberry-pizza-plan.mjs';
 import {houseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
+import {blockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
 
 const fresh=()=>{
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
@@ -25,7 +26,7 @@ const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],he
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:36,props:16,cars:43,specials:10,eggs:30,eras:4,portals:1});
+ {areas:37,props:16,cars:43,specials:10,eggs:30,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
  assert.equal(new Set(items.map(item=>item.id)).size,items.length,`${group} IDs must be unique`);
  assert.ok(items.every(item=>typeof item.id==='string'&&item.label),`${group} needs readable labels`);
@@ -80,6 +81,7 @@ const areaStops=[
  ['garden-court','modern-garden-court','modern'],
  ['pf-changs-horse','modern-pf-changs','modern'],
  ['house-of-billiards','inside-house-of-billiards','photo'],
+ ['blockbuster-video','inside-blockbuster-video','photo'],
  ['ventura-sepulveda','intersection','photo'],['galleria-lane','west-parking-drive','photo'],
  ['camarillo-underpass','camarillo-tunnel','brick'],['underground-parking','lower-parking','photo'],
  ['courtyard-marriott','courtyard-marriott','photo'],['tower-lobby','tower-lobby','photo'],
@@ -94,6 +96,8 @@ for(const era of ['brick','photo','modern']){
  const {progress,observer}=fresh();
  observer.sample(stateAt(houseOfBilliards.interiorStop,era));
  assert(progress.has('areas','house-of-billiards'),'Walking into the pool hall records its discovery in '+era);
+ observer.sample(stateAt(blockbusterVideo.interiorStop,era));
+ assert(progress.has('areas','blockbuster-video'),'Walking into the video store records its discovery in '+era);
  for(const p of [mulberryPizza.walkRoute[1],mulberryPizza.entrance]){
   observer.sample(stateAt({p,height:0},era));
   assert(progress.has('areas','mulberry-pizza'),'The pizza patio records discovery without crossing into traffic in '+era);
@@ -259,4 +263,4 @@ for(const egg of Object.values(animationStudioDiscoveries)){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 36 reachable areas including the P.F. Chang’s horse, pool-hall interior and pizza patio, interior/wall and wilderness gating, 16 era/floor/facing-gated props, two studio discoveries, moved specialty vehicles, two-metre driving, and tunnel keepsakes.');
+console.log('Exploration observer checks passed: 37 reachable areas including the P.F. Chang’s horse, pool-hall interior, video store and pizza patio, interior/wall and wilderness gating, 16 era/floor/facing-gated props, two studio discoveries, moved specialty vehicles, two-metre driving, and tunnel keepsakes.');
