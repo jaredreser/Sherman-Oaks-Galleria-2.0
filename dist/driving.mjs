@@ -11,6 +11,7 @@ import {modernBuildings,modernInside,modernPlaza,modernStairs} from './modern-ga
 import {freewayVehicleHeight,westPoint,westHeading} from './freeway-plan.mjs';
 import {onBoulevard,onSepulveda,hayvenhurstPostBlocks} from './road-grid.mjs';
 import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
+import {basinDam,basinHeightAt,basinDamSurfaceAt,basinDamFootprintHeight,basinDamTransition} from './sepulveda-basin-plan.mjs';
 import {lowerParking,lowerPlazaHeight,onParkingDrive,lowerCars,parkingDrive,lowerCeilingBeams} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,coveredSepulvedaParking} from './sepulveda-parking-plan.mjs';
 import {northGarageBounds,northGarageHeight,northRoofLaunch} from './north-parking.mjs';
@@ -123,7 +124,7 @@ function groundBuilding(x,z,modern){
  return inside(x,z,outer[0])||inRect(x,z,anchorBounds)||raisedOldPlazas.some(bounds=>inRect(x,z,bounds));
 }
 // x and z use the original tracing grid. Heights, velocities and car dimensions use metres.
-function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=false,bodyHeight=defaultBody.height,ignoreRamp=false){
+function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=false,bodyHeight=defaultBody.height,ignoreRamp=false,ignoreDamLaunch=false){
  if(blocked(x,z,wilderness?0:previous))return null;
  if(wilderness)return wildernessHeightAt(x,z);
  if(!inRect(x,z,regionalBounds))return null;
@@ -143,6 +144,8 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(regional!==undefined)return existingSurface(regional);
  const highway=freewayVehicleHeight(x,z,previous);
  if(highway!==undefined)return existingSurface(highway);
+ const basin=basinHeightAt(x,z,previous,{vehicle:true,bodyHeight,ignoreLaunch:ignoreDamLaunch});
+ if(basin!==undefined)return existingSurface(basin);
  if(pointNearRiver(x,z)&&!onSepulveda(x,z))return passage??null;
  const executiveGarage=executiveParkingHeight(x,z,previous,{bodyHeight,margin:.16});
  if(executiveGarage!==undefined)return existingSurface(executiveGarage);
@@ -224,7 +227,7 @@ function parkingCeiling(x,z,floor){
  }
  return ceiling;
 }
-function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false,modern=false,body=defaultBody,rampExit=false){
+function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false,modern=false,body=defaultBody,rampExit=false,damExit=false){
  const {halfLength,halfWidth}=body;
  const clearance=(px,pz,h)=>h!==null&&!wilderness&&body.height>defaultBody.height&&
   h+body.height>parkingCeiling(px,pz,h)-.015&&!worldDamage.clears(px,pz,h,body.height)?null:h;
@@ -232,11 +235,16 @@ function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false,modern=fal
  if(ground===null)return null;
  const s=Math.sin(yaw)/SCALE,c=Math.cos(yaw)/SCALE;
  const approachingLip=!wilderness&&ground>=northRoofLaunch.roof&&x>=northRoofLaunch.start&&x<=northRoofLaunch.lip;
+ const onDam=!wilderness&&Math.abs(ground-(basinDamSurfaceAt(x,z)??Infinity))<.02;
  // Keep long trucks sampled as closely as ordinary cars, including the trailer.
  // Adjacent heights cross ramp crests without selecting another garage deck.
  const sample=(along,side,near)=>{
   const px=x+s*along+c*side,pz=z-c*along+s*side;
   if(approachingLip&&beyondLip(px,pz)&&!blocked(px,pz,near))return launchHeight(px);
+  if(onDam){
+   const extension=basinDamFootprintHeight(x,z,px,pz);
+   if(extension!==undefined&&!blocked(px,pz,near))return extension;
+  }
   // The nose may extend beyond the open high end while the wheels are still
   // climbing. Extend the slope for this footprint probe only, never the map.
   if(!wilderness&&vehicleRamp.surfaceAt(x,z)!==undefined&&vehicleRamp.current){
@@ -244,7 +252,7 @@ function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false,modern=fal
    if(local&&local.along>r.length&&Math.abs(local.side)<=r.width/2&&!blocked(px,pz,near))
     return r.y+local.along*r.height/r.length;
   }
-  return clearance(px,pz,support(px,pz,near,blocked,offroad,wilderness,modern,body.height,rampExit));
+  return clearance(px,pz,support(px,pz,near,blocked,offroad,wilderness,modern,body.height,rampExit,damExit));
  };
  if(sample(0,-halfWidth,ground)===null||sample(0,halfWidth,ground)===null)return null;
  let front=ground,rear=ground;
@@ -289,7 +297,7 @@ function externalAirBlocked(points,y,height,blocked){
  for(const [x,z] of points)for(let i=0;i<=levels;i++)if(blocked(x,z,y+height*i/levels))return true;
  return false;
 }
-// KITT and the portable ramp use a free ballistic jump. The original north
+// KITT, the portable ramp and the dam use a free ballistic jump. The original north
 // garage stunt keeps its original launch and landing route below.
 function movePoweredAirborne(car,controls,dt,blocked,modern,wilderness){
  const body=carBody(car),turn=Number(controls.right||0)-Number(controls.left||0);
@@ -321,6 +329,10 @@ function movePoweredAirborne(car,controls,dt,blocked,modern,wilderness){
  if(car.verticalSpeed<=0&&y<=landingFloor+.035){
   const departure=vehicleRamp.current&&vehicleRamp.local(x,z);
   car.rampDeparture=departure&&departure.along>vehicleRamp.current.length?vehicleRamp.current.id:null;
+  // A slow fall may leave the rear over the high spur. Its footprint follows
+  // the real berm below until it clears, while the center always uses normal
+  // support and cannot reverse into the elevated spur from ground level.
+  car.damDeparture=car.jumpKind==='dam'&&z<basinDam.launch.lipZ;
   car.y=landingFloor;car.airborne=false;car.verticalSpeed=0;car.pitch=0;car.jumpKind=null;
   car.powerMessage=abilityFor(car)?.kind==='jump'?'Turbo Boost landed':'';
   car.landedOffroad=false;return;
@@ -344,6 +356,10 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
  const power=abilityFor(car)?.kind;
  if(car.rampDeparture&&(!vehicleRamp.current||vehicleRamp.current.id!==car.rampDeparture||
   footprintPoints(car.x,car.z,car.yaw,carBody(car)).every(([x,z])=>vehicleRamp.surfaceAt(x,z)===undefined)))car.rampDeparture=null;
+ if(car.damDeparture){
+  const L=basinDam.launch;
+  if(footprintPoints(car.x,car.z,car.yaw,carBody(car)).every(([x,z])=>z<L.lipZ||z>L.startZ||Math.abs(x-L.centerX)>L.halfWidth))car.damDeparture=false;
+ }
  if(power==='ghost'){
   car.y=0;car.pitch=0;car.roll=0;car.airborne=false;car.verticalSpeed=0;car.jumpKind=null;
  }
@@ -394,6 +410,14 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
    car.airborne=true;car.jumpKind='ramp';car.verticalSpeed=Math.max(0,car.speed*(transition.grade??Math.tan(transition.pitch)));
    car.pitch=transition.pitch;return;
   }
+  const dam=basinDamTransition(car,{x,z,yaw:nextYaw});
+  if(dam?.launch){
+   if(power==='smash')worldDamage.carveSegment(car,{x,z,y:dam.surfaceY,yaw:nextYaw},body);
+   car.x=x;car.z=z;car.y=dam.surfaceY;car.yaw=nextYaw;
+   car.airborne=true;car.jumpKind='dam';car.damDeparture=false;
+   car.verticalSpeed=Math.abs(car.speed)*dam.grade;
+   car.pitch=dam.pitch*Math.sign(car.speed);return;
+  }
  }
  if(!wilderness&&car.y>=northRoofLaunch.roof&&car.x<=northRoofLaunch.lip&&beyondLip(x,z)){
   car.airborne=true;
@@ -409,14 +433,14 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
   // Follow valid streets and grades, then cut the entire swept truck body
   // before entering a blocking structure. Cleared cells provide matching
   // support to cars and pedestrians on subsequent visits and page reloads.
-  const supported=bodyGround(x,z,nextYaw,car.y,clear,car.landedOffroad,false,modern,body,!!car.rampDeparture);
+  const supported=bodyGround(x,z,nextYaw,car.y,clear,car.landedOffroad,false,modern,body,!!car.rampDeparture,!!car.damDeparture);
   const center=support(x,z,car.y,clear,car.landedOffroad,false,modern,body.height);
   const target={x,z,y:supported?.y??center??car.y,yaw:nextYaw};
   worldDamage.carveSegment(car,target,body);
   car.x=x;car.z=z;car.y=target.y;car.yaw=nextYaw;
   car.pitch=approach(car.pitch,supported?.pitch??0,dt*1.35);return;
  }
- const ground=bodyGround(x,z,nextYaw,car.y,blocked,car.landedOffroad,wilderness,modern,body,!!car.rampDeparture);
+ const ground=bodyGround(x,z,nextYaw,car.y,blocked,car.landedOffroad,wilderness,modern,body,!!car.rampDeparture,!!car.damDeparture);
  if(!ground){car.speed=0;return}
  car.x=x;car.z=z;car.y=ground.y;car.yaw=nextYaw;
  car.pitch=approach(car.pitch,ground.pitch,dt*1.35);

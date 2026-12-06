@@ -29,7 +29,7 @@ const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],he
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:38,props:16,cars:fleetHomes.length,
+ {areas:41,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
   eggs:31,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
@@ -93,6 +93,7 @@ const areaStops=[
  ['tower-roof','tower-overlook','photo'],['freeway-interchange','interchange-overlook','photo'],
  ['los-angeles-river','los-angeles-river','photo'],
  ['van-nuys-airport','van-nuys-airport','photo'],
+ ['sepulveda-dam','sepulveda-dam','photo'],['lake-balboa','lake-balboa','modern'],['wildlife-lake','wildlife-lake','brick'],
  ['castle-park-entrance','castle-park','photo'],['castle-park-golf','castle-golf','photo'],
  ['castle-park-arcade','castle-arcade','photo'],['fire-station-88','fire-station-88','photo']
 ];
@@ -301,4 +302,4 @@ for(const era of ['brick','photo','modern']){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 38 reachable areas, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');
+console.log('Exploration observer checks passed: 41 reachable areas including the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');

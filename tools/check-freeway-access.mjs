@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {advanceCar,createDriveState,carExitPoint} from '../dist/driving.mjs';
 import {SCALE} from '../dist/plan.mjs';
-import {freewayDeck,freewayRamps,rampSection,westPoint,westShift,eastParapets} from '../dist/freeway-plan.mjs';
+import {freewayDeck,freewayDeckHeight,freewayRamps,rampSection,westPoint,westShift,eastParapets} from '../dist/freeway-plan.mjs';
 import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -68,6 +68,10 @@ for(const local of [freewayDeck.west+23,freewayDeck.east-23]){
  const points=[];
  for(let z=740;z<freewayDeck.south-90;z+=3)points.push(westPoint([local,z]));
  const end=drive(points,freewayDeck.height,'Extended south 405 lane');
- assert(end.z>freewayDeck.south-110);assert.equal(end.y,freewayDeck.height);
+ assert(end.z>freewayDeck.south-110);
+ // This long-established terminal now descends toward its ground apron.
+ // Verify the driven car follows that grade instead of assuming a flat deck.
+ assert(Math.abs(end.y-freewayDeckHeight(end.z))<.03);
+ assert(end.y>0&&end.y<freewayDeck.height,'The southern lane descends toward its open ground exit');
 }
 console.log('Freeway access passed: all three ramps driven both ways at ±1.55m offsets, street feet and merges, visible parapet clearance, and both extended southern lanes.');

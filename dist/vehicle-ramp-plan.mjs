@@ -1,13 +1,15 @@
+import {regionalBounds} from './regional-roads-plan.mjs';
+
 // The A-Team van's reusable ramp. Horizontal coordinates use the tracing grid;
-// local dimensions and all heights are metres. This module deliberately has no
-// scene/terrain imports: callers provide the actual era's placement checks.
+// local dimensions and all heights are metres. There are no scene dependencies:
+// callers provide the actual era's placement checks within the shared world.
 export const vehicleRampSpec=Object.freeze({
  scale:.31,length:9,width:4.6,height:2.2,bumperGap:.85,
  maxDeploySpeed:.6,placementMargin:.25,sampleSpacing:.42,
  flatTolerance:.045,headroom:3.4,walkStep:.48,vehicleStep:.34
 });
 const builtEras=new Set(['brick','photo','modern']);
-const defaultBounds=Object.freeze([-1500,-1550,1500,1520]);
+const defaultBounds=regionalBounds;
 const finite=Number.isFinite;
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const fail=(code,message)=>({ok:false,code,message});

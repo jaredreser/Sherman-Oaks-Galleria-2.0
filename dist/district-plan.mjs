@@ -40,6 +40,7 @@ import {motorInnBounds,motorInnWing,motorInnFixture} from './motor-inn.mjs';
 import {freewayHeight,freewayDeck,westPoint,serviceStreet,camarillo} from './freeway-plan.mjs';
 import {streetGrid,onBoulevard,hayvenhurstPostBlocks,onSepulveda,venturaPoint} from './road-grid.mjs';
 import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
+import {basinHeightAt,basinStops} from './sepulveda-basin-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
 import {animationStudioHeight,animationStudioStop} from './animation-studio-plan.mjs';
 import {imperialRooftopHeight,imperialRooftopStop,imperialGloveStop} from './imperial-rooftop-plan.mjs';
@@ -130,7 +131,7 @@ export const regionalPlaces=[
  encinoCarWash.visitorStop,venturaDiningStop,encinoIhop.visitorStop,encinoMcdonalds.visitorStop,
  montanaBank.visitorStop,montanaBank.interiorStop,
  ...executiveParkingStops,neighborhoodStop,
- ...airportStops,airwolfStop,
+ ...airportStops,airwolfStop,...basinStops,
  stCyril.visitorStop,ventura76.visitorStop,mcgeesStorage.visitorStop,casaDeCadillac.visitorStop,
  houseOfBilliards.visitorStop,houseOfBilliards.interiorStop,mulberryPizza.visitorStop,
  blockbusterVideo.visitorStop,blockbusterVideo.interiorStop,
@@ -212,6 +213,8 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(regional!==undefined)return regional;
  const highway=freewayHeight(x,z,previous,openTunnel);
  if(highway!==undefined)return highway;
+ const basin=basinHeightAt(x,z,previous);
+ if(basin!==undefined)return basin;
  if(pointNearRiver(x,z)&&!onSepulveda(x,z))return null;
  const castle=castleParkHeight(x,z,previous);
  if(castle!==undefined)return castle;

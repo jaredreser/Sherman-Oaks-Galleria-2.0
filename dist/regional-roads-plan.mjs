@@ -1,9 +1,10 @@
 import {freewayDeck,westPoint} from './freeway-plan.mjs';
+import {basinWorldBounds} from './sepulveda-basin-plan.mjs';
 
 // A compact interpretation of the regional road geometry in the supplied map.
 // Horizontal positions and widths use the plan grid; elevations use metres.
 // Rendering, walking and driving all consume these same sampled centre lines.
-export const regionalBounds=Object.freeze([-1500,-1550,1595,1520]);
+export const regionalBounds=basinWorldBounds;
 export const riverHalfWidth=38,waterHalfWidth=7,riverbedHeight=-1.8;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 

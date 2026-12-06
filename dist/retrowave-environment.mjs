@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {world} from './plan.mjs';
+import {northernSceneryExpansion} from './distant-ridge-plan.mjs';
 
 // This is scene radiance, before the existing exposure, ACES and fog stages.
 // The same function is exported for native reviews of the production grid.
@@ -38,7 +39,10 @@ const explicitGround=new Set([
  'Castle Park planted gardens','Station 88 forecourt grass','Gelsons corner grass',
  'Hayvenhurst brick courtyard','Hayvenhurst corners jointed concrete',
  'Casa de Cadillac motor court','Encino wash forecourt',
- 'garage painted concrete','Executive garage deck','Los Angeles River concrete'
+ 'garage painted concrete','Executive garage deck','Los Angeles River concrete',
+ 'Sepulveda Basin recreation grass','Sepulveda Basin dry meadow',
+ 'Sepulveda Basin wetland ground','Sepulveda Basin dam earth embankment',
+ 'Sepulveda Basin dam concrete','Sepulveda Basin dam weathered concrete'
 ]);
 const naturalGround=new Set(['Open grassland','Approximate Ventura dirt path',
  'Sandy natural riverbanks','Shallow trail ford and store approach']);
@@ -77,7 +81,7 @@ function buildMountainBand(layer){
   const ring=[];
   for(let index=0;index<=segments;index++){
    const i=index%segments,angle=(i+(hash(i+layer*137)-.5)*.42)/segments*Math.PI*2;
-   const r=radius+(row-1)*spread;
+   const r=radius+(row-1)*spread+northernSceneryExpansion(Math.sin(angle),-Math.cos(angle))*.31;
    // North is -z. The low center frames the half-set northern sun; the
    // surrounding shoulders rise sharply into the purple mountain ranges.
    const northDistance=Math.acos(Math.cos(angle));

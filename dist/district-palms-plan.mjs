@@ -30,6 +30,7 @@ import {montanaBank} from './montana-bank-plan.mjs';
 import {hayvenhurstCorners} from './hayvenhurst-corners-plan.mjs';
 import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
 import {billboardSites} from './billboards.mjs';
+import {basinReservedAt} from './sepulveda-basin-plan.mjs';
 
 // One deterministic planting plan supplies rendering and every collision path.
 // The broad frontage rows alternate tall fan, arching feather and stout date
@@ -68,6 +69,7 @@ const protectedParcels=[
 ].filter(Boolean);
 const localRamps=freewayRamps.map(r=>Array.from({length:61},(_,i)=>rampSection(r,i/60)));
 function clearRoad(x,z){
+ if(basinReservedAt(x,z,5))return false;
  if(Math.abs(z-venturaCenterZ(x))<48||Math.abs(x-sepulvedaCenterX(z))<47)return false;
  if(near(x,z,hayvenhurstAsphalt,7)||near(x,z,hayvenhurstNorthAsphalt,7))return false;
  const localX=x-westShift(z);

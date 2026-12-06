@@ -57,7 +57,9 @@ const groundByName=name=>[...originals].filter(([,m])=>(Array.isArray(m)?m:[m]).
 const expected=['planted strips','weathered asphalt','sidewalk concrete','court floor','garage asphalt',
  'Distant neighborhood roofs and ground','Hayvenhurst corners jointed concrete','Castle Park planted gardens',
  'Casa de Cadillac motor court','Encino IHOP lot asphalt','Gelsons store sidewalk concrete',
- 'Van Nuys Airport runway asphalt','Van Nuys Airport apron concrete paving'];
+ 'Van Nuys Airport runway asphalt','Van Nuys Airport apron concrete paving',
+ 'Sepulveda Basin recreation grass','Sepulveda Basin dry meadow','Sepulveda Basin wetland ground',
+ 'Sepulveda Basin road asphalt','Sepulveda Basin dam earth embankment'];
 const paint=['crosswalk paint','Van Nuys Airport runway traffic paint','Van Nuys Airport taxiway traffic paint'].flatMap(name=>{const entries=groundByName(name);assert(entries.length,'Production road/airfield markings are present: '+name);return entries});
 const fleet=scene.getObjectByName('Galleria motorcars'),fleetMaterials=new Map();
 fleet.traverse(node=>{if(node.isMesh)fleetMaterials.set(node,node.material)});
@@ -116,17 +118,31 @@ assert(mountains.every(node=>node.material.fog===false&&node.material.toneMapped
 assert(wires.every(node=>node.userData.retrowaveLines&&node.material.depthWrite===false));
 assert.equal(retro.group.userData.noWorldDamage,true);
 const center=world([360,385]),[w,n,e,s]=regionalBounds;
-const playRadius=Math.max(...[[w,n],[w,s],[e,n],[e,s]].map(p=>{const q=world(p);return Math.hypot(q[0]-center[0],q[1]-center[1])}));
-let high=0,near=Infinity,northHighest=0,triangles=0;
+const cornerNW=world([w,n]),cornerSE=world([e,s]);
+const protectedRectangle=[[cornerNW[0]-20,cornerNW[1]-20],[cornerSE[0]+20,cornerNW[1]-20],[cornerSE[0]+20,cornerSE[1]+20],[cornerNW[0]-20,cornerSE[1]+20]];
+function triangleClearOfRectangle(triangle){
+ const axes=[[1,0],[0,1],...triangle.map((p,i)=>{const q=triangle[(i+1)%3];return [p[1]-q[1],q[0]-p[0]]})];
+ // The separating-axis test covers full projected triangle edges and faces,
+ // including a diagonal cutting a rectangle corner with all vertices outside.
+ return axes.some(([x,z])=>{
+  if(Math.hypot(x,z)<1e-8)return false;
+  const a=triangle.map(p=>p[0]*x+p[1]*z),b=protectedRectangle.map(p=>p[0]*x+p[1]*z);
+  return Math.max(...a)<Math.min(...b)-1e-6||Math.min(...a)>Math.max(...b)+1e-6;
+ });
+}
+let high=0,northHighest=0,triangles=0;
 for(const node of mountains){
  const positions=node.geometry.attributes.position;triangles+=positions.count/3;
+ for(let i=0;i<positions.count;i+=3){
+  const triangle=[0,1,2].map(k=>[positions.getX(i+k),positions.getZ(i+k)]);
+  assert(triangleClearOfRectangle(triangle),'Scenic mountain triangle intersects the playable rectangle or its 20 m margin');
+ }
  for(let i=0;i<positions.count;i++){
   const x=positions.getX(i)-center[0],z=positions.getZ(i)-center[1],height=positions.getY(i);
-  near=Math.min(near,Math.hypot(x,z));high=Math.max(high,height);
+  high=Math.max(high,height);
   if(Math.abs(Math.atan2(x,-z))<.28)northHighest=Math.max(northHighest,height);
  }
 }
-assert(near>playRadius+20,'Scenic mountains must remain outside the playable road bounds');
 assert(high>280,'Retrowave mountains need substantially higher jagged peaks');
 assert(northHighest<=12.01,'Keep a low opening for the half-set northern sun');
 assert.equal(triangles,1152);assert.equal(retro.stats.mountainTriangles,triangles);

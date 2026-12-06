@@ -5,6 +5,7 @@ import {drawRoofTape} from './roof-keepsake.mjs';
 import {boothSeat,atWindowBooth} from './window-booth.mjs';
 import {camarilloExit,freewayDeck,footPassage,freewayRamps,rampSection,westShift,westStrip,serviceStreet} from './freeway-plan.mjs';
 import {regionalBounds,regionalRoads,regionalRoadNameAt,riverBankNorth,riverBankSouth,riverPoints,waterHalfWidth} from './regional-roads-plan.mjs';
+import {basinBounds,basinLakes,basinCreek,basinRoads,basinTrails,basinDam,basinStops,basinLocationAt,futureAirportParcel} from './sepulveda-basin-plan.mjs';
 import {venturaOutline,sepulvedaOutline,venturaCenterZ,hayvenhurstRoad,hayvenhurstAsphalt,hayvenhurstNorthAsphalt,onHayvenhurst} from './road-grid.mjs';
 import {onParkingDrive,parkingDrive,lowerBounds,lowerOutline,lowerOpening,lowerRestaurant,lowerParking,lowerWalls,boothBlocks,tableCenters} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,sepulvedaParkingCut,onSepulvedaParking} from './sepulveda-parking-plan.mjs';
@@ -450,7 +451,7 @@ const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,fil
 const boulevardParcels=[encinoIhop,encinoMcdonalds,montanaBank,stCyril,ventura76,mcgeesStorage,blockbusterVideo,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
- modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...airportStops,airwolfStop];
+ modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...airportStops,...basinStops,airwolfStop];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -837,6 +838,7 @@ function isOutside(gx,gz){
 }
 const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,...boulevardParcels];
 function streetLocation(gx,gz){
+ const basinName=basinLocationAt(gx,gz);if(basinName)return basinName;
  if(imperialRooftopHeight(gx,gz,y)===imperialRooftop.height)return 'Imperial Bank · Rooftop helipad';
  if(inside(gx,gz,executiveParking.outline))return 'Executive parking · '+(Math.abs(y-executiveParking.roof)<.34?'Roof deck':'Deck '+(Math.round(y/executiveParking.rise)+1));
  const sharedStop=places.find(p=>p.id===viewId&&p.shared);
@@ -1153,6 +1155,18 @@ function drawRegionalMap(g,draw,frame){
  g.save();g.beginPath();g.rect(regionalBounds[0],regionalBounds[1],regionalBounds[2]-regionalBounds[0],regionalBounds[3]-regionalBounds[1]);g.clip();
  draw([...riverBankNorth,...riverBankSouth.slice().reverse()],'#bcbfaf');
  line(riverPoints,waterHalfWidth*2,'#71aab7');
+ draw(rectOutline(basinBounds),'#c5d2aa');
+ draw(rectOutline(futureAirportParcel),'#dce3c9');
+ for(const trail of basinTrails)line(trail.points,trail.width,'#bda982');
+ line(basinCreek.points,basinCreek.halfWidth*2,'#71aab7');
+ for(const lake of basinLakes){
+  draw(lake.outline,'#75b1bf','#558996');
+  for(const island of lake.islands)draw(island,'#6d985c');
+ }
+ for(const road of basinRoads)line(road.points,road.halfWidth*2,'#aeb8a8');
+ draw(rectOutline(basinDam.bounds),'#b6b394');
+ line(basinDam.crestPoints,28,'#a0a9a5');
+ line([[basinDam.launch.centerX,basinDam.launch.startZ],[basinDam.launch.centerX,basinDam.launch.lipZ]],basinDam.launch.halfWidth*2,'#d0b254');
  draw(castlePark.grounds,'#a0b583');draw(castlePark.lotOutline,'#bfc5b9');
  draw(fireStationPlan.outline,'#a0b583');draw(fireStationPlan.apronOutline,'#bfc5b9');
  draw(vanNuysAirport.outline,'#cbd3be');draw(vanNuysAirport.accessOutline,'#adb7b2');draw(vanNuysAirport.apronOutline,'#bac3bf');
@@ -1190,6 +1204,11 @@ function drawRegionalMap(g,draw,frame){
  line([[340,-718],[740,-718]],1*k,'#64775c');label(finishChoice.value==='brick'?'MALIBU CASTLE':'CASTLE PARK',1000,-718);
  line([[300,-1114],[300,-1215]],1*k,'#64775c');label('LAFD STATION 88',300,-1270);
  label('VAN NUYS AIRPORT',1055,-1504);
+ label('LAKE BALBOA',-1270,-2400);
+ label('WILDLIFE LAKE',-580,-2210);
+ label('SEPULVEDA DAM',-885,-1420);
+ label('BURBANK BLVD',-1150,-1790);
+ label('VICTORY BLVD',-1060,-2660);
  label('GALLERIA LANE',westShift(280)+serviceStreet.center-135,280,-Math.PI/2);
  label('405',westShift(-1100)-145,-1100);
  const main101=regionalRoads.find(road=>road.id==='us101');
@@ -1202,7 +1221,7 @@ function drawRegionalMap(g,draw,frame){
 function renderMap(){
  root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===mapLevel)));
  const c=$('map'),g=c.getContext('2d'),f=mapLevel;
- c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, Castle Park, 101 and 405 freeways, and Los Angeles River with viewpoint markers':'Floor plan with viewpoint markers');
+ c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve, Castle Park, 101 and 405 freeways, and Los Angeles River with viewpoint markers':'Floor plan with viewpoint markers');
  g.clearRect(0,0,c.width,c.height);g.save();const frame=mapFrame(f);g.translate(frame.x,frame.y);g.scale(frame.s,frame.s);
  const draw=(points,fill,stroke)=>{g.beginPath();points.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.stroke()}};
  if(in2000s()&&f>=0){
@@ -1644,7 +1663,7 @@ function tick(time){
    const changed=[car.x,car.z,car.y,car.yaw,car.pitch,car.roll,car.flightBlend,car.flightMode,car.flightStatus,car.speed,Math.ceil(car.powerCooldown||0)].some((value,i)=>value!==before[i]);
    if(changed)showCar(driving);
    discoveryObserver.recordDriving(driving,Math.hypot(car.x-beforeX,car.z-beforeZ)*.31);
-   if(!wasAirborne&&car.airborne&&car.jumpKind!=='turbo'&&
+   if(!wasAirborne&&car.airborne&&car.jumpKind!=='turbo'&&car.jumpKind!=='dam'&&
     (car.jumpKind!=='ramp'||beforeX>=northRoofLaunch.start&&beforeX<=northRoofLaunch.lip&&beforeZ>northRoofLaunch.north&&beforeZ<northRoofLaunch.south))recordDiscovery('eggs','roof-jump');
    [x,z]=world([car.x,car.z]);y=car.y;yaw=car.yaw;dirty=dirty||changed;
   }

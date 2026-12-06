@@ -29,7 +29,7 @@ for(const [row,x] of [1680,1900,2130,2360].entries()){
 for(const [row,x] of [-1680,-1880,-2080].entries()){
  for(let column=0;column<9;column++)addBuilding('west',x+(rnd()-.5)*36,-1300+column*352+(row%2)*90+(rnd()-.5)*36,row,column);
 }
-for(const [row,z] of [-1780,-1960,-2140].entries()){
+for(const [row,z] of [230,410,590].map(offset=>regionalBounds[1]-offset).entries()){
  for(let column=0;column<11;column++)addBuilding('north',-1420+column*282+(row%2)*60+(rnd()-.5)*30,z+(rnd()-.5)*28,row,column);
 }
 for(const [row,z] of [1700,1940,2180,2420].entries()){
@@ -72,8 +72,9 @@ export function createDistantNeighborhood(parent){
  // The existing near landscape ends around this rectangle. Four shallow
  // strips support the distant blocks, leaving its entire river opening and
  // walkable map untouched. They share the roof batch and its snow color.
- for(const [w,n,e,s] of [[-2820,-2500,2820,-1700],[-2820,1600,2820,2780],
-  [-2820,-1700,-1600,1600],[1600,-1700,2820,1600]]){
+ const nearW=Math.min(-1600,regionalBounds[0]-100),nearE=Math.max(1600,regionalBounds[2]+100),nearN=Math.min(-1700,regionalBounds[1]-100),nearS=Math.max(1600,regionalBounds[3]+100);
+ for(const [w,n,e,s] of [[-2820,regionalBounds[1]-950,2820,nearN],[-2820,nearS,2820,2780],
+  [-2820,nearN,nearW,nearS],[nearE,nearN,2820,nearS]]){
   const [x,z]=world([(w+e)/2,(n+s)/2]);
   box(caps,x,groundY-.07,z,(e-w)*SCALE,.13,(s-n)*SCALE);
  }

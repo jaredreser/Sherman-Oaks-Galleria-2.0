@@ -996,6 +996,7 @@ export function buildMall(worldScene) {
  function setSnow(enabled){
   snowEnabled=!!enabled;applySnow();
   distantNeighborhood.setSnow(snowEnabled);redevelopment?.setSnow(snowEnabled);
+  exteriorDetails?.setBasinSnow?.(snowEnabled);
  }
  function setFinish(photo){
   finishPhoto=!!photo;

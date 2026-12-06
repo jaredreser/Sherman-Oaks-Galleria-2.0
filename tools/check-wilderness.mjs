@@ -131,17 +131,28 @@ const litScene=new T.Scene(),renderer={shadowMap:{}},apply=createMallLighting(li
 const [hemi,sun,,fill,sky]=litScene.children;
 apply('day','outdoor',false);
 const modern={fill:fill.intensity,ground:hemi.groundColor.getHex(),target:sun.target.position.clone()};
-assert.equal(sky.material.uniforms.daySun.value,0);
+const dayAtmosphere=sky.material;
+assert.equal(dayAtmosphere.name,'Galleria atmosphere');
+assert.equal(dayAtmosphere.uniforms.night.value,0);
 apply('day','outdoor',false,true);
-assert.equal(sky.material.uniforms.daySun.value,1,'Natural daylight has a visible sun.');
+assert.equal(sky.material,dayAtmosphere,'Natural daylight uses the same visible sun and atmosphere as developed daylight.');
+assert.equal(sky.material.uniforms.night.value,0);
 assert.equal(fill.intensity,0,'The valley has no artificial window-light fill.');
 assert.equal(sun.target.position.x,wx);assert.equal(sun.target.position.z,wz);
 for(const mode of ['cloudy','night','sunset','xmas']){
  apply(mode,'outdoor',false,true);
- assert.equal(fill.intensity,0);assert.equal(sky.material.uniforms.daySun.value,0);
+ assert.equal(fill.intensity,0);
+ if(mode==='xmas')assert.equal(sky.material.uniforms.daySun.value,0);
+ else{
+  assert.equal(sky.material,dayAtmosphere);
+  assert.equal(sky.material.uniforms.night.value,mode==='night'?1:0);
+  assert.equal(sky.material.uniforms.dusk.value,mode==='sunset'?1:0);
+  assert.equal(sky.material.uniforms.cloudy.value,mode==='cloudy'?1:0);
+ }
 }
 apply('day','outdoor',false);
 assert.equal(fill.intensity,modern.fill);assert.equal(hemi.groundColor.getHex(),modern.ground);
 assert(sun.target.position.equals(modern.target),'Returning to the modern era restores its shadow coverage.');
-assert.equal(sky.material.uniforms.daySun.value,0);
+assert.equal(sky.material,dayAtmosphere);
+assert.equal(sky.material.uniforms.night.value,0);
 console.log('Verified sparse oak landscape, ten cabins, ten teepees, connected creek, nearby DeLorean, walkable general store, clear dirt path, trail-side arrival, visible collisions, natural sunlight and modern lighting restoration.');

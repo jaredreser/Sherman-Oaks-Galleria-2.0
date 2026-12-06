@@ -13,6 +13,7 @@ import {worldDamage} from './world-damage.mjs';
 import {vehicleRamp} from './vehicle-ramp-plan.mjs';
 import {freewayHeight} from './freeway-plan.mjs';
 import {regionalRoadHeight} from './regional-roads-plan.mjs';
+import {basinHeightAt} from './sepulveda-basin-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
 // The retail directory is diagrammatic. Metres and elevations are estimates.
 export const SCALE = gridMetres;
@@ -422,7 +423,7 @@ export function heightAt(x,z,previous,liftY=0,openTunnel=false,modern=false) {
  if(Number.isFinite(base)){
   const same=h=>Number.isFinite(h)&&Math.abs(h-base)<.001;
   const support=Math.abs(base)<.26||same(northGarageHeight(x,z,previous))||
-   same(freewayHeight(x,z,previous,openTunnel))||same(regionalRoadHeight(x,z,previous))||
+   same(freewayHeight(x,z,previous,openTunnel))||same(regionalRoadHeight(x,z,previous))||same(basinHeightAt(x,z,previous))||
    (onParkingDrive(x,z)||inRect(x,z,lowerParking))&&same(lowerPlazaHeight(x,z,previous,RISE,modern));
   if(!worldDamage.surfaceRemoved(x,z,base,{support}))return base;
  }

@@ -4,6 +4,7 @@ import {districtBounds,inRect} from './district-plan.mjs';
 import {venturaTrailZ,venturaTrailHalfWidth,trailSign,trailArrival,createVenturaTrail} from './ventura-trail.mjs';
 import {wildernessBounds,wildernessGeneralStore,wildernessReservedArea,wildernessSettlementObstacle,wildernessSettlementSolidHeight} from './wilderness-plan.mjs';
 import {createWildernessSettlement} from './wilderness-settlement.mjs';
+import {ridgeVertex} from './distant-ridge-plan.mjs';
 // Keep the visitor beside the marker and DeLorean, while making the welcoming
 // general-store frontage the first view on arrival and Return to trail.
 export const wildernessArrival=Object.freeze({...trailArrival,target:wildernessGeneralStore.entrance,pitch:.02});
@@ -140,12 +141,10 @@ export function createWilderness(scene,makeCanvas){
 
  // These are the original three ridge profiles, with no urban frontage.
  for(let layer=0;layer<3;layer++){
-  const radius=4300-layer*800,base=20-layer*7,points=[],positions=[];
+  const points=[],positions=[];
   for(let i=0;i<=120;i++){
-   const a=(i%120)/120*Math.PI*2;
-   const rolling=24*Math.sin(3*a+.7)+14*Math.sin(8*a+layer)+8*Math.cos(17*a)+4*Math.sin(36*a);
-   const h=base+95*Math.max(0,Math.cos(a-.12))+(24+rolling)*(.65+.35*Math.cos(a));
-   const [x,z]=world([360+radius*Math.sin(a),385+radius*Math.cos(a)]);
+   const vertex=ridgeVertex(layer,i),h=vertex.height;
+   const [x,z]=world(vertex.p);
    points.push([[x,h,z],[x,-3,z]]);
   }
   for(let i=1;i<points.length;i++){

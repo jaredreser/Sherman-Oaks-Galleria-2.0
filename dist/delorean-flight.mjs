@@ -36,6 +36,7 @@ import {roofSurfaceHeight} from './roof-walk.mjs';
 import {northGarageBounds,northRoofLaunch} from './north-parking.mjs';
 import {freewayDeck,freewayDeckHeight,freewayRamps,localRampSection,westShift} from './freeway-plan.mjs';
 import {regionalBounds,regionalRoads,pointNearRiver} from './regional-roads-plan.mjs';
+import {basinSolidHeight,basinHeightAt} from './sepulveda-basin-plan.mjs';
 import {onBoulevard,hayvenhurstSignalHeight} from './road-grid.mjs';
 import {modernBuildings,modernCanopies,modernEntranceCanopyHeight,modernEntranceOverhangHeight,modernRotunda,modernSurfaces,modernStairs,modernInside} from './modern-galleria-plan.mjs';
 import {wildernessHeightAt,wildernessSolidHeight} from './wilderness.mjs';
@@ -112,6 +113,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  if(!inRect(x,z,regionalBounds))return Infinity;
  let top=onBoulevard(x,z)?-.11:0;
  const lift=h=>{if(Number.isFinite(h))top=Math.max(top,h)};
+ lift(basinSolidHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
  for(const h of roadHeights(x,z,true))lift(h);
  lift(airportFlightHeight(x,z));
  // This reserved northeast parcel is clear of the older city landmarks.
@@ -293,10 +295,11 @@ function airClear(car,x,z,y,yaw,blocked,modern,body,allowance=.025,wilderness=fa
 }
 function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  const roof=wilderness?undefined:imperialRooftopHeight(car.x,car.z,imperialRooftop.height,{bodyHeight:body.height,margin:0});
- const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
+ const basin=wilderness?undefined:basinHeightAt(car.x,car.z,basinSolidHeight(car.x,car.z)??0,{vehicle:true,bodyHeight:body.height});
+ const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
   .filter(h=>Number.isFinite(h)&&h<=car.y+.3).sort((a,b)=>b-a);
  const solid=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
- if(!Number.isFinite(solid)||!wilderness&&pointNearRiver(car.x,car.z)&&!roadHeights(car.x,car.z).length)return null;
+ if(!Number.isFinite(solid)||!wilderness&&pointNearRiver(car.x,car.z)&&!roadHeights(car.x,car.z).length&&!Number.isFinite(basin))return null;
  for(const h of candidates){
   const ground=groundAt(car.x,car.z,car.yaw,h);
   if(ground&&(solid-ground.y<.27||!wilderness&&footprint(car,car.x,car.z,car.yaw,body).every(([px,pz])=>worldDamage.clears(px,pz,ground.y,body.height))))return ground;

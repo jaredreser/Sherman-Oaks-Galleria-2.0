@@ -1,6 +1,24 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Sepulveda Basin, lakes and the dam jump
+
+The map now extends north of the 101 into a compact **Sepulveda Basin Recreation Area**, west of the 405. Lake Balboa has open lawns, a lakeside promenade, picnic tables, a shade shelter, a small dock and a baseball field. Wildlife Lake has an irregular shore, a refuge island, native trees, reeds, water birds and a boardwalk. Haskell Creek, a smaller southern pond and nature trails continue through the South Reserve.
+
+**Sepulveda Dam** is a broad earth embankment with a concrete face, outlet bays and a control house. Drive up the western approach to its crest, then turn north onto the rising launch spur. Its open edge sends the car into a real gravity-driven jump with a clear landing meadow. The same support plan is used by walking, vehicle wheels, long vehicle bodies and aircraft. Slow rolls off the edge fall and settle on the actual ground.
+
+Burbank Boulevard joins the northern end of Sepulveda and crosses the recreation grounds. A second approach comes from Hayvenhurst, under the 101 and over a small river bridge. Woodley Avenue divides the lake areas; Balboa Boulevard and Victory Boulevard bound the northern grounds. **Open land beyond Victory is reserved for the later Van Nuys Airport update.** Existing airport and Airwolf content remains in place.
+
+| Destination | Direct bookmark |
+| --- | --- |
+| Sepulveda Dam and concrete outlet | `#sepulveda-dam` |
+| Lake Balboa promenade | `#lake-balboa` |
+| Wildlife Lake birdwatching boardwalk | `#wildlife-lake` |
+
+The regional map includes all three destinations. Visiting them adds three discoveries, bringing the area total to 41. The three-choice Viewpoint selector, ten-entry curated Directory, 48 vehicles and 31 Easter eggs remain intact. Day, Cloudy, Sunset, Night, Christmas and Retrowave use the new scenery; the northern ramp faces the giant Retrowave sun. The new basin has native oak/willow woodland while the commercial district retains its palms.
+
+The design uses the supplied map and the [US Army Corps of Engineers recreation overview](https://www.spl.usace.army.mil/Media/Fact-Sheets/Article/842461/sepulveda-dam-recreational-opportunities/), [dam overview](https://www.spl.usace.army.mil/Missions/Asset-Management/Sepulveda-Dam/), and [Sepulveda Basin Wildlife Reserve layout/history](https://www.sepulvedabasinwildlife.org/sbwr.html). Wildlife Lake is the separate bird lake east of the larger recreation lake. Geography is compressed for the game, and the launch spur is a playable adaptation. Park scenery is shared across the three developed eras rather than reconstructing every park opening date; the 1880s scene remains undeveloped.
+
 ## Neighborhood rearrangement and a smoother driving view
 
 The quick Viewpoint selector now offers **Atrium/Galleria plaza, Outside, and Bird’s-eye view**. Northern horizon and Van Nuys Airport have been removed from this menu. Both places and their direct bookmarks remain available, and Airwolf remains at the airport.
@@ -19,7 +37,7 @@ The requested landmarks now occupy these locations:
 
 The storefronts, forecourts, signs, walkways, map footprints, collision and visits move together. Mobil turns 180 degrees to face its new road approach, with a northbound pump loop. Blockbuster’s ticket uses solid royal blue and yellow with an unlit, opaque material, retaining its colors under the scene lighting. Its VHS interior remains open. Existing vehicle homes and saved discovery IDs remain stable.
 
-**386 additional palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs and the airport. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
+**378 district palms** spread three complementary silhouettes across Ventura, Sepulveda, Hayvenhurst, Camarillo, freeway edges and neighborhood spaces: tall fan palms, arching feather palms and shorter date palms. Eight background palms from the initial 386-tree planting were cleared for the new basin approaches. A shared planting plan keeps their stems clear of traffic lanes, entrances, parked vehicles, signs and the airport. Five static instanced batches render the planting without per-frame tree work. The developed eras share the palms; the natural landscape retains its own vegetation.
 
 The driving chase camera now passes thin streetlight poles and overhead signal arms smoothly. It no longer mistakes those fixtures for solid walls rising from the ground. A separate camera clearance query retains building, roof, terrain and furniture protection. Aircraft continue to use physical flight collision, including palm trunks. The narrow new trunks likewise do not force a sudden driving-camera retraction.
 
