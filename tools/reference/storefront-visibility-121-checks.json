@@ -1,0 +1,190 @@
+{
+  "release": 121,
+  "status": "PASS",
+  "command": "node tools/check-storefront-visibility.mjs",
+  "foodPrimaries": {
+    "brick": 17,
+    "photo": 16
+  },
+  "lettering": {
+    "allocations": 146,
+    "sheets": 3
+  },
+  "verification": {
+    "views": 18,
+    "unobstructedRays": 162,
+    "roomFootprintSamples": 1993,
+    "walkingSamples": 1244,
+    "activeRackCollisionProbes": 36,
+    "formerRackPositionsClear": 12,
+    "physicalStockTrianglesChecked": 504
+  },
+  "relocatedRooms": [
+    {
+      "id": 133,
+      "level": 0,
+      "width": 6.24,
+      "footprintDepth": 4.26,
+      "doorway": 2.1,
+      "sideClearance": 0.1753452
+    },
+    {
+      "id": 380,
+      "level": 1,
+      "width": 4.62,
+      "footprintDepth": 3.71,
+      "doorway": 2.1,
+      "sideClearance": 1.7585655
+    }
+  ],
+  "verifiedViews": [
+    {
+      "suite": 354,
+      "view": "theatre-side central balcony",
+      "gridPosition": [
+        123,
+        216.2
+      ],
+      "eras": [
+        "brick",
+        "photo"
+      ],
+      "clearSamplesPerEra": 9
+    },
+    {
+      "suite": 364,
+      "view": "central court overlook",
+      "gridPosition": [
+        142,
+        191
+      ],
+      "eras": [
+        "brick",
+        "photo"
+      ],
+      "clearSamplesPerEra": 9
+    },
+    {
+      "suite": 141,
+      "view": "central stair approach",
+      "gridPosition": [
+        162,
+        201
+      ],
+      "eras": [
+        "brick",
+        "photo"
+      ],
+      "clearSamplesPerEra": 9
+    },
+    {
+      "suite": 133,
+      "view": "central stair approach",
+      "gridPosition": [
+        162,
+        201
+      ],
+      "eras": [
+        "brick",
+        "photo"
+      ],
+      "clearSamplesPerEra": 9
+    },
+    {
+      "suite": 380,
+      "view": "second-floor central balcony",
+      "gridPosition": [
+        150,
+        241
+      ],
+      "eras": [
+        "brick",
+        "photo"
+      ],
+      "clearSamplesPerEra": 9
+    },
+    {
+      "suite": 230,
+      "view": "northern corner approach",
+      "gridPosition": [
+        111,
+        63
+      ],
+      "eras": [
+        "brick",
+        "photo"
+      ],
+      "clearSamplesPerEra": 9
+    },
+    {
+      "suite": 129,
+      "view": "northeastern corridor approach",
+      "gridPosition": [
+        218,
+        162
+      ],
+      "eras": [
+        "brick",
+        "photo"
+      ],
+      "clearSamplesPerEra": 9
+    },
+    {
+      "suite": 363,
+      "view": "central food-court sign view",
+      "gridPosition": [
+        172,
+        144
+      ],
+      "eras": [
+        "brick"
+      ],
+      "clearSamplesPerEra": 9
+    },
+    {
+      "suite": 359,
+      "view": "central food-court seating",
+      "gridPosition": [
+        183,
+        166
+      ],
+      "eras": [
+        "brick"
+      ],
+      "clearSamplesPerEra": 9
+    },
+    {
+      "suite": 341,
+      "view": "southern food-court passage",
+      "gridPosition": [
+        214,
+        205
+      ],
+      "eras": [
+        "brick"
+      ],
+      "clearSamplesPerEra": 9
+    },
+    {
+      "suite": 390,
+      "view": "northern food-court passage",
+      "gridPosition": [
+        196,
+        133
+      ],
+      "eras": [
+        "brick"
+      ],
+      "clearSamplesPerEra": 9
+    }
+  ],
+  "sourceHashes": {
+    "architecture.mjs": "eb96ef649bcad542a5d34b8a752221da2917b32d60a9822e4a2d99855dcfa484",
+    "plan.mjs": "45862697b52b5de501b06d96cea2fabb0cd23beddc50cd5484b7b19ed7ef41c3",
+    "storefront-sign-placement.mjs": "731f34a6b15feba634ba01130bfdea93a6fb13761c661f965d4d73c720786edf",
+    "retail-tenants.mjs": "d102c0b7e28268a0f784566372fbd24ae9fede3ba62e2209269a74268b55b659",
+    "shop-signs.mjs": "6536499cf8833a218709cd7549a797a4a99e97b5cfb8e57645e283b5e14f9c17",
+    "food-signs-1980s.mjs": "98a961e25bd675a5e1f1a10d51c30ab2aa9cd0ab0acbdfd56b3ebae4edafae22"
+  },
+  "method": "Production mounted-lettering allocations and opaque Three.js triangle intersections; translucent glass and alpha-cutout foliage excluded. Walking and shelf collisions use the production heightAt and room selectors. This does not rasterize sign artwork or measure browser GPU performance."
+}

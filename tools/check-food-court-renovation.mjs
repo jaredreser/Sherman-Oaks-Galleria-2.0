@@ -1,5 +1,7 @@
 // The remodel must improve 1990s circulation while preserving the original
-// Food Park. Baseline digests come from release 116 before any remodel edits.
+// Food Park. Structural baselines predate the remodel. Release 121's requested
+// retail swaps and sign-face choices are presentation changes, so keep those
+// separate from the frozen physical storefront edges and original food blocks.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import * as plan from '../dist/plan.mjs';
@@ -11,13 +13,16 @@ const {SCALE,RISE,blocks,blocksForEra,shopFace,foodCourtFace,placeForEra,heightA
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const shell=Object.fromEntries(['outer','mallWalls','holes','groundCourtOutline','flights','halfLandings','bridgeRims','landings','liftDock','escalatorEnds','lookouts'].map(key=>[key,plan[key]]));
 assert.equal(hash(shell),'b56093d98ecbcf3eb40f8f139b907eeee2419e3f00f489c1179df73e2e916b31','The shell, atrium, columns and original stairs must survive the interior remodel');
-assert.equal(hash(blocks),'b0dff760a9e4ede0a289420ab0aa8e01fcaf6717774351f3342a3ba6f4926bb0','The 1980s tenant blocks must retain their exact shapes and assignments');
+assert.equal(hash(blocks.map(rows=>rows.map(b=>({front:b.front,poly:b.poly})))),
+ '1be101e8d0719afd4c736392c6ab3856ab10a30e78ffba8a06d74b4082235994','All original tenant-block shapes and frontage edges remain exact');
+assert.equal(hash(blocks[2].slice(3,8)),
+ '533ba3eb9a55aae59b3024781b2fdbe6608c0a11759fd791cb12e8a4e5cdfd8d','The original Food Park and arcade geometry assignments remain exact');
 assert.equal(blocksForEra('brick'),blocks,'The original mode uses its original plan');
 const faces=blocks.map(rows=>rows.map(b=>b.ids.map((id,i)=>{
- const f=shopFace(b,i);return{id,open:f.open,w:f.w,windows:f.windows,
+ const f=shopFace(b,i);return{open:f.open,w:f.w,windows:f.windows,
   points:[0,.25,.5,.75,1].flatMap(u=>[-1.45,-.82,-.12,0,.7,1.1].map(d=>f.point(u,d)))};
 })));
-assert.equal(hash(faces),'994d6db1e6d8bb6e71bda6ccb6cf28297c8dff654c6a206f3004562c18565231','No original entrance or serving face changes');
+assert.equal(hash(faces),'0fd84ca8861505c7f471259c68478c56a26548626441c24b8664f91c0d3be253','No original entrance or serving face changes');
 const originalSamples=[];
 for(let x=108;x<=282;x++)for(let z=88;z<=246;z++)originalSamples.push([x,z,heightAt(x,z,RISE*2,0,true),filmObstacle(x,z,RISE*2,'brick')]);
 assert.equal(hash(originalSamples),'23ac04e35c1b74a6218c3ed0b5b7fff9f5596762a713ad7896955c91f81f4fb6','All 27,825 original walking and film-collision samples must remain exact');

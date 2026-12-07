@@ -16,6 +16,7 @@ import {cabinetArtFor} from './arcade-art.mjs';
 import {castleArcadeBounds,castleArcadeFloor,castleArcadeCabinets,castleArcadeFeatures} from './castle-arcade-plan.mjs';
 import {polishedStone,courtReflection,rustCarpet,benchTimber} from './atrium-finishes.mjs';
 import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
+import {resolveStorefrontPresentation} from './storefront-sign-placement.mjs';
 import {createFoodCounterDetails} from './food-counter-details.mjs';
 import {foodCourtTables,foodCourtPlanters} from './food-court-plan.mjs';
 import {buildRenovatedFoodCourt} from './renovated-food-court.mjs';
@@ -207,6 +208,7 @@ export function buildMall(worldScene) {
  }
  buildHistoryWall({base:2*RISE,panel,add,at,trim,variant:(era,draw)=>variant(era==='brick'?original:renovated,draw)});
  const storefrontSigns=createShopSigns();
+ const appendedOriginalSigns=[];
  const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering});
  const windowMerchandise=createWindowMerchandise({scene,at,wood,black,cream,brass,trim,goods});
  variant(original,()=>displays.electronics('brick'));
@@ -294,8 +296,10 @@ export function buildMall(worldScene) {
   for(let i=0;i<b.front.length-1;i++){
    const {point,open,w,windows}=shopFace(b,i);
    const a=point(0),c=point(1);
-   const id=b.ids[i],name=suiteName(id,era||'photo'),wall=b.renovatedFoodBank?courtStone:palette[id%palette.length],isArc=isArcadeBlock(b);
+   const id=b.ids[i],wall=b.renovatedFoodBank?courtStone:palette[id%palette.length],isArc=isArcadeBlock(b);
    const mainSign=(b.signFaces?.[id]??longest.get(id))===i;
+   const {signId,facadeId,menuId,menuWidth}=resolveStorefrontPresentation(b,i,era||'photo',mainSign);
+   const name=signId===null?'':suiteName(signId,era||'photo');
    const changing=hasStockEraChange(id)||hasTenantEraChange(id);
    // Suite 251's east face is a window opening in the perimeter wall.
    if(id===251&&b.front[i][0]===250&&b.front[i+1][0]===250)continue;
@@ -307,14 +311,14 @@ export function buildMall(worldScene) {
    panel(point(0,-.01),point(1,-.01),base+RISE-.44,.86,.28,isArc?black:cream);
    panel(point(0,.11),point(1,.11),base+RISE-.83,.08,.1,isArc?pink:trim);
    if(isArc)continue;
-   const foodRow=[355,357,359].includes(id);
+   const foodRow=[355,357,359].includes(facadeId);
    if(b.renovatedFoodBank){
     // Straight pale pilasters and continuous green cornices unify the new banks.
     panel(point(0,.035),point(1,.035),base+4.40,.12,.30,courtGreen);
     panel(point(0,.06),point(1,.06),base+3.30,.055,.18,guardBrass);
     box(point(0,-.06),base+1.65,.20,3.30,.35,courtStone);
     box(point(1,-.06),base+1.65,.20,3.30,.35,courtStone);
-   }else if(foodRow&&mainSign){
+   }else if(foodRow&&signId!==null){
     // Frame the serving face; unlettered side returns keep ordinary architectural trim.
     const n=Math.ceil(w/.14);
     panel(point(0,.024),point(1,.024),base+3.89,1.08,.18,foodTimber);
@@ -388,27 +392,31 @@ export function buildMall(worldScene) {
     box(point(.5,-1.35),base+RISE-.44,.68,.08,.44,glow);
    }
    // One principal wordmark per tenant, including storefronts that turn a corner.
-   if((name||suiteName(id,'brick')) && id!==350 && mainSign && w>1.7){
+   if(signId!==null && (name||suiteName(signId,'brick')) && signId!==350 && w>1.7){
     if(era){
-     if(name)storefrontSign(point,w,base,id,name,era);
-    }else if(hasTenantEraChange(id)){
-     if(suiteName(id,'brick'))variant(original,()=>storefrontSign(point,w,base,id,suiteName(id,'brick'),'brick'));
-     if(name)variant(renovated,()=>storefrontSign(point,w,base,id,name,'photo'));
-    }else storefrontSign(point,w,base,id,name);
-    if(foodRow){
-     // A suspended lightbox can be read through the open doorway from the seating area.
-     const width=Math.min(2.7,w*.75),half=width/(2*w),lo=.5-half,hi=.5+half;
-     const y=base+2.72;
-     panel(point(lo,-1.75),point(hi,-1.75),y,.59,.19,wood);
-     mountedLettering(point(lo,-1.64),point(hi,-1.64),y,.54,id,name,'counter-menu',era||'photo');
-     for(const t of [lo+.04,hi-.04]){
-      const p=point(t,-1.75);beam(p,y+.28,p,base+RISE-.20,.018,black);
+     if(name){
+      if(era==='brick'&&signId===390)appendedOriginalSigns.push(()=>storefrontSign(point,w,base,signId,name,era));
+      else storefrontSign(point,w,base,signId,name,era);
      }
-    }
-    if(level===0 && [125,138,142,130].includes(id))variant(renovated,()=>{
+    }else if(hasTenantEraChange(signId)){
+     if(suiteName(signId,'brick'))variant(original,()=>storefrontSign(point,w,base,signId,suiteName(signId,'brick'),'brick'));
+     if(name)variant(renovated,()=>storefrontSign(point,w,base,signId,name,'photo'));
+    }else storefrontSign(point,w,base,signId,name);
+    if(level===0 && [125,138,142,130].includes(signId))variant(renovated,()=>{
      panel(point(.12,.22),point(.88,.22),base+3.23,.045,.045,neon);
      panel(point(.17,.21),point(.83,.21),base+3.14,.035,.04,neon);
     });
+   }
+   if(menuId!==null&&w>1.7){
+    // The lightbox follows its restaurant's displayed identity. A moved menu
+    // can retain its exact size instead of inheriting the new face's width.
+    const width=menuWidth??Math.min(2.7,w*.75),half=width/(2*w),lo=.5-half,hi=.5+half;
+    const y=base+2.72,menuName=suiteName(menuId,era||'photo');
+    panel(point(lo,-1.75),point(hi,-1.75),y,.59,.19,wood);
+    mountedLettering(point(lo,-1.64),point(hi,-1.64),y,.54,menuId,menuName,'counter-menu',era||'photo');
+    for(const t of [lo+.04,hi-.04]){
+     const p=point(t,-1.75);beam(p,y+.28,p,base+RISE-.20,.018,black);
+    }
    }
    panel(point(0,.62),point(1,.62),base+.014,.023,1.22,paving);
   }
@@ -497,6 +505,9 @@ export function buildMall(worldScene) {
   }
  });
  seed=beforeRenovationSeed;
+ // Append the new original-only identity after the established allocations,
+ // keeping the remodeled court's atlas positions and painted pixels exact.
+ variant(original,()=>{for(const draw of appendedOriginalSigns)draw();});
  underside.side=T.DoubleSide;shape(roofPlan.mainOutline,[roofHole],roofPlan.levels.main,roofSurface);
  buildRoofWalk({add,at,material,box,panel,beam,quad,sign,trim,roofMaterial:roofSurface});
  // Only a thin visible dusting is added to the two anchor roofs. Walking

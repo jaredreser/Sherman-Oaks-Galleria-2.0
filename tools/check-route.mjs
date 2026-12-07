@@ -80,7 +80,7 @@ console.log('Verified film-prop visits, payphone clearances and routes through t
 for(const [level,suite,name] of [
  [0,144,'Comic City'],[0,114,'Foot Locker'],[0,106,'KB Toys'],[0,133,"Miller's Outpost"],
  [1,279,'Metropolis Clothing'],[1,238,'Software Etc.'],[2,350,'Pacific Four Theaters'],
- [2,380,'Radio Shack'],[2,375,'Sam Goody Records'],[2,352,'The Chipyard'],[2,363,'Fast and Natural']
+ [1,380,'Radio Shack'],[2,375,'Sam Goody Records'],[2,352,'The Chipyard'],[2,363,'Fast and Natural']
 ]){
  assert.equal(suiteName(suite),name);
  assert.equal(blocks[level].filter(b=>b.ids.includes(suite)).length,1,name+' needs one location');

@@ -1,4 +1,4 @@
-# Original Food Park sign artwork, release 119
+# Original Food Park sign artwork and placement, releases 119 and 121
 
 ## Scope and design authority
 
@@ -6,15 +6,52 @@ Jared requested a colorful, visually pleasing collection of 1980s food-court
 signs using the supplied **Galleria_Food_Court_Logos_Expanded(1).pdf** and its
 linked references. This is a decade-wide reconstruction, not an assertion
 that every sign appeared together on opening day in 1981. Pages 3–12 contain
-nineteen early-period options. The later-period options on pages 13–17 are
-reserved for a separate 1990s artwork pass.
+nineteen early-period options. The later-period options on pages 13–17 were
+handled separately in the [release 120 artwork pass](food-signs-1990s.md).
 
 The supplied food-court layout, retained as `food-court-layout.png`, remains
-the allocation authority. Sixteen existing primary food signs receive new
-artwork in the original `brick` era. Three additional designs remain ready
-but unallocated: Belgian Waffle, Smooth Moves Frozen Yogurt, and Fast &
-Natural. No tenant is displaced to make a bay for them. Time-Out and the
-rest of the retail signage are outside this artwork pass.
+the source of the traced original shop footprints. Release 119 installed
+sixteen primary food signs in the original `brick` era and prepared three
+additional designs without assigning them to storefronts. Release 121
+incorporates Jared's subsequent visibility corrections and installs Belgian
+Waffle on the visible north frontage vacated by Amir's. The current collection
+has **seventeen active primary signs and two unallocated options**, Smooth
+Moves Frozen Yogurt and Fast & Natural.
+
+The food-front changes below apply only to the 1980s. The broader release
+121 also corrects retail visibility in both classic decades, including
+Donna's Hallmark, Vince's Pets, Helen Grace Chocolates / Swiss Jewelers,
+Miller's Outpost / Galleria Fitness Center, and Radio Shack / Judy's. Those
+changes are summarized in the [project README](../../README.md).
+
+## Current original-era presentation overrides
+
+The current food signs use `storefront-sign-placement.mjs` to resolve the
+displayed identity, facade treatment and menu separately from the traced
+shop's geometric ID. Block and face indices in this table are zero-based
+within `blocks[2]`; coordinates are the existing plan grid, not recovered
+historical measurements.
+
+| Displayed business | Sign identity | Current mount | Front endpoints | Placement change |
+| --- | --- | --- | --- | --- |
+| Sandwiches Unlimited | 341 | Block 5, face 9 | `[224,193]` to `[231,200]` | Takes the blank face beside Orange Julius; its former arcade-facing primary on face 11 is removed. |
+| Mexican Dan's | 359 | Block 5, face 5 | `[192,159]` to `[201,167]` | Occupies the blank return between Kaboby and Perry's; its suspended menu moves with it. |
+| Amir's Falafel | 363 | Block 5, face 3 | `[201,140]` to `[192,147]` | Replaces the former Mexican Dan's sign; the Mexican menu is removed from this face. |
+| Belgian Waffle | 390, presentation only | Block 4, face 7 | `[198,124]` to `[209,114]` | Uses the prepared PDF design on the former Amir's north frontage, which is visible from central dining. |
+
+Each active food business keeps one primary wordmark. Kaboby remains on
+block 5, face 4, and Perry's remains on face 6. Their menus keep their existing
+mounts and dimensions. Mexican Dan's menu retains its original 2.650907863 m
+width, height and artwork while moving to the newly signed face. The
+food-court polygons, geometric tenant IDs, counter fittings, and Perry's and
+Swensen's film-display anchors remain unchanged.
+
+Belgian Waffle's yellow-green lettering has a partial period-reference basis,
+with obscured portions completed interpretively. Neither that reference nor
+its new sign identity establishes a historical lease for this exact face.
+ID 390 is a presentation identifier, not a recovered directory suite number.
+Its name is active only in the original era. The 1990s food identities,
+restaurant layout, signs and menus remain the separately reconstructed set.
 
 ## Evidence and reconstruction choices
 
@@ -43,7 +80,7 @@ explicitly distinguishes these cases; the artwork does too.
 | Sandwiches Unlimited | 341 | 9 | Documented tenant name; no authenticated logo found in the supplied research. Interpretive artwork. |
 | Swensen’s Ice Cream | 353 | 10 | Ornamental orange/yellow wordmark from the advertisement identified as 1982 in the PDF. The color treatment is selected over the white illuminated Galleria variant. |
 | The Chipyard | 375 in original era | 10 | Original 1979 trademark drawing and its cookie mascot, with the documented trademark color palette. The later Boston ship emblem is not substituted. |
-| Belgian Waffle | Unallocated option | 11 | Partial yellow-green lettering from the early film reference. Hidden letters are reconstructed. |
+| Belgian Waffle | Active presentation 390 | 11 | Partial yellow-green lettering from the early film reference. Hidden letters are reconstructed; the current north-face placement is interpretive. |
 | Smooth Moves Frozen Yogurt | Unallocated option | 11 | Historical name with no authenticated sign. Interpretive artwork; it is not identified as Chill Factory. |
 | Fast & Natural | Unallocated option | 12 | Yellow script on a dark ground from the early film reference. Hidden letters are reconstructed. |
 
@@ -83,8 +120,26 @@ Canvas paths so the distinctive letterforms survive the sign’s actual
 proportions. Bundled fonts supply the reconstructed lettering where a
 complete trace is unavailable.
 
-The `shop-signs.mjs` hook runs only for `era === 'brick'`. It does not change
-`storefrontTreatment`, physical frames, storefront allocation, suspended
-menu panels, the food-court plan, walking collision, or the 1990s artwork.
-The optional three designs are callable artwork, not additional storefronts.
+The `shop-signs.mjs` artwork hook runs only for `era === 'brick'`. Release
+119 changed the sixteen existing paintings without changing their frames,
+mounts, menus or the walking layout. Release 121 adds the separate
+`resolveStorefrontPresentation(block,index,era,primarySignBoolean)` contract,
+returning `{signId,facadeId,menuId,menuWidth}`. The architecture uses that
+presentation for visible signs, matching facade treatment and suspended
+menus while retaining geometric IDs for counter fittings. The resolver
+leaves `foodCourtFace` and the food-court footprints intact.
+
+`foodSignSuites80` now includes the seventeen active identities, including
+390. That identity dispatches to the existing `belgian-waffle` optional painter.
+`optionalFoodSigns80` lists the two still-unallocated designs. Belgian
+Waffle's allocation is appended after the established storefronts so the
+1990s food bank keeps its existing atlas positions. All artwork remains
+local, and the three atlas sheets are retained.
+
+Run `node tools/check-storefront-visibility.mjs` for the focused production
+placement and visibility gate. It checks one primary per active food tenant,
+era separation, matching menus, clear opaque-triangle sightlines from public
+positions, and the relocated retail rooms' entrances, merchandise and walking
+collision. This is a bounded geometry and interaction check, not a browser
+GPU performance measurement.
 

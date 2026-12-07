@@ -13,6 +13,8 @@ const earlyTenants=Object.freeze({
  279:'Laury’s',
  238:'Orofino Fine Jewelers',
  375:'The Chipyard',
+ // Presentation-only identity on the original face vacated by Amir's.
+ 390:'Belgian Waffle',
  352:''
 });
 
@@ -25,6 +27,7 @@ const laterTenants=Object.freeze({
  242:'Essex',
  233:'Hudson Goodman Jewelry',
  141:'Swiss Jewelers',
+ 390:'',
  ...foodCourtTenantNames90
 });
 
