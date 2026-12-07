@@ -7,14 +7,14 @@ import {mallFloorRise} from './north-garage-stairs.mjs';
 const puddle=Object.freeze([232,213]),roofCamera=Object.freeze([239,213]);
 const fluidYaw=Math.atan2(roofCamera[0]-puddle[0],roofCamera[1]-puddle[1]);
 export const liquidMetalLocation=Object.freeze({
- p:puddle,height:roofSurfaceHeight(...puddle),finish:'photo',radius:1.05,
+ p:puddle,height:roofSurfaceHeight(...puddle),eras:Object.freeze(['brick','photo']),radius:1.05,
  view:Object.freeze({p:roofCamera,target:puddle,height:roofSurfaceHeight(...roofCamera),yaw:fluidYaw})
 });
 const mirrorOrigin=[87.9,167],mirrorYaw=Math.PI/2;
 const insideShop=(x,z)=>[mirrorOrigin[0]+z/.31,mirrorOrigin[1]-x/.31];
 
 export const reflectionStops=[
- {id:'liquid-metal',name:'T-1000 · Liquid metal on the roof',film:'Terminator 2',where:'Solid roof beside the skylight',roof:true,outdoor:true,finish:'photo',
+ {id:'liquid-metal',name:'T-1000 · Liquid metal on the roof',film:'Terminator 2',where:'Solid roof beside the skylight',roof:true,outdoor:true,
   p:roofCamera,target:puddle,height:liquidMetalLocation.height,level:2,pitch:-.59,fov:42},
  {id:'missing-reflection',name:'The missing reflection',film:'Buffy the Vampire Slayer',where:'Cherokee · Level 2',finish:'photo',
   p:insideShop(-.67,3.61),target:insideShop(.02,.20),level:1,pitch:-.133,fov:53}
@@ -295,5 +295,7 @@ function missingReflection(kit){
 }
 
 export function buildFilmReflections(kit){
- kit.mode('photo',()=>{liquidMetal(kit);missingReflection(kit)});
+ // The time-travel visitor belongs to both enclosed-mall decades.
+ liquidMetal(kit);
+ kit.mode('photo',()=>missingReflection(kit));
 }

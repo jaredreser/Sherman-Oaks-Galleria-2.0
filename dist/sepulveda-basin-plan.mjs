@@ -73,6 +73,12 @@ export const basinTrails=freeze([
  freeze({id:'wildlife-boardwalk',name:'Birdwatching boardwalk',width:7,points:freeze([[-792,-2098],[-745,-2105],[-720,-2130]].map(wet)),height:.12})
 ]);
 const northLaunch=freeze({id:'north',axis:'z',direction:-1,centerX:-650,halfWidth:26,startZ:-210,lipZ:-350,startHeight:14,height:17});
+// Directional paint follows the existing southern slope into the north ramp.
+// The final shorter arrow fits entirely on the flat crest; dimensions are metres.
+const northApproach=freeze({centerX:northLaunch.centerX,direction:-1,startZ:-20,joinZ:northLaunch.startZ,
+ arrows:freeze([-20,-50,-77,-102,-127,-152,-177,-203].map((z,i)=>freeze({
+  p:point([northLaunch.centerX,z]),width:3.4,length:i===7?3.8:5.6
+ }))) });
 // The east stunt uses paint on the existing level crest. No extra ramp,
 // cantilever, piers or raised collision surface extends toward the freeway.
 const eastLaunch=freeze({id:'east',axis:'x',direction:1,centerZ:-210,halfWidth:13.5,startX:-425,lipX:-335,startHeight:14,height:14,
@@ -81,7 +87,7 @@ export const basinDam=freeze({
  name:'Sepulveda Dam',bounds:rect([-1020,-360,-215,-60]),crest:rect([-730,-224,-335,-196]),height:14,
  westToe:point([-1020,-210,0]),westCrest:point([-730,-210,14]),
  crestPoints:freeze([[-1020,-210,0],[-730,-210,14],[-335,-210,14]].map(point)),
- launch:northLaunch,eastLaunch,launches:freeze([northLaunch,eastLaunch]),
+ launch:northLaunch,eastLaunch,launches:freeze([northLaunch,eastLaunch]),northApproach,
  outlet:freeze({center:point([-400,-80]),width:140,depth:70}),
  controlHouse:freeze({bounds:rect([-494,-260,-436,-230]),base:14,height:20.5})
 });

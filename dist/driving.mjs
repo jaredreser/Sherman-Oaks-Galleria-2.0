@@ -91,7 +91,7 @@ export const fleetHomes=[
  airwolfHome
 ];
 export function createDriveState(home=playerCarSpawn){
- return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,profile:home.profile,name:home.name,
+ return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,reverseBrake:false,profile:home.profile,name:home.name,
   airborne:false,verticalSpeed:0,landedOffroad:false,damBoostActive:false,bleacherDeparture:null,driftAngle:0,driftActive:false,canFly:home.canFly===true||home.profile==='DeLorean',
   flightMode:'drive',flightBlend:0,flightTakeoff:false,hoverTarget:null,flightStatus:'',roll:0,
   ...(home.profile==='Airwolf'||home.id==='airwolf'?{flightVX:0,flightVZ:0,flightYawRate:0,flightMotionReady:false}:{}),
@@ -541,6 +541,13 @@ export function advanceCar(car,controls,dt,openTunnel,blocked=clear,wilderness=f
  if(!Number.isFinite(dt)||dt<=0)return car;
  const elapsed=Math.min(dt,.25);
  const flying=car.canFly&&car.flightMode!=='drive',handling=handlingFor(car),body=carBody(car);
+ // The backward pedal is a full brake while rolling forward on the ground.
+ // Keep the stop for this hold; a released and newly pressed pedal reverses.
+ // Flight and airborne powers retain their existing direction controls.
+ if(!controls.reverse||flying||car.airborne)car.reverseBrake=false;
+ if(!flying&&!car.airborne&&controls.reverse&&(car.speed>0||car.reverseBrake)){
+  car.reverseBrake=true;controls={...controls,forward:false,reverse:false,brake:true};
+ }
  const forwardScale=speedScale(controls.forwardSpeedScale),reverseScale=speedScale(controls.reverseSpeedScale);
  const gas=Number(controls.forward||0)-Number(controls.reverse||0),turn=Number(controls.right||0)-Number(controls.left||0);
  const acceleration=Math.abs(gas)*Math.max(flying?14:(handling?.brake??8.4),

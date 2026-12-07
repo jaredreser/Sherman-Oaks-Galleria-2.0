@@ -15,7 +15,8 @@ function makeCanvas(){
  const context=new Proxy(state,{get:(o,k)=>k in o?o[k]:noop,set:(o,k,v)=>(o[k]=v,true)});
  canvas.getContext=()=>context;return canvas;
 }
-globalThis.document={createElement:tag=>{assert.equal(tag,'canvas');return makeCanvas()}};
+globalThis.document={createElement:tag=>{assert.equal(tag,'canvas');return makeCanvas()},
+ createElementNS:(_namespace,tag)=>{assert.equal(tag,'img');return {addEventListener(){},removeEventListener(){}}}};
 const {buildMall}=await import('../dist/architecture.mjs');
 const parent=new T.Group(),model=buildMall(parent);
 const materialNames=node=>(Array.isArray(node.material)?node.material:[node.material]).filter(Boolean).map(m=>m.name);
@@ -31,7 +32,7 @@ for(const mesh of roof)assert(!mesh.material.transparent&&mesh.material.opacity=
 model.setFinish(true);model.setModern(false);parent.updateMatrixWorld(true);
 
 const stop=reflectionStops.find(s=>s.id==='liquid-metal');
-assert.equal(stop.finish,'photo');assert.equal(stop.height,roofPlan.levels.main);
+assert.equal(stop.finish,undefined);assert.deepEqual(liquidMetalLocation.eras,['brick','photo']);assert.equal(stop.height,roofPlan.levels.main);
 assert.equal(stop.height,liquidMetalLocation.height);assert.deepEqual(stop.target,liquidMetalLocation.p);
 assert(!inside(...liquidMetalLocation.p,roofPlan.glassOutline),'The prop anchor must be outside the skylight');
 assert.equal(roofSurfaceHeight(...liquidMetalLocation.p),roofPlan.levels.main);
@@ -109,7 +110,7 @@ assert(!ray.intersectObjects(roof,false).some(hit=>hit.distance<direction.length
 
 function visibleLiquid(){let count=0;parent.traverseVisible(node=>{if(isLiquid(node))count++});return count}
 assert(visibleLiquid()>0,'The discovery must be visible in the 1990s');
-model.setFinish(false);assert.equal(visibleLiquid(),0,'The discovery must remain absent in the 1980s');
+model.setFinish(false);assert(visibleLiquid()>0,'The discovery must also be visible in the 1980s');
 model.setFinish(true);model.setModern(true);assert.equal(visibleLiquid(),0,'The discovery must remain absent in the 2000s');
 model.setModern(false);assert(visibleLiquid()>0,'The discovery must return with the enclosed 1990s mall');
-console.log(`Roof T-1000 passed: ${vertices} actual vertices on solid roof, ${supportChecks} support rays, ${blockedViews} blocked interior sightlines from ${eyes.length} positions, ${routes} walking routes, a clear rooftop view, and 1990s-only visibility.`);
+console.log(`Roof T-1000 passed: ${vertices} actual vertices on solid roof, ${supportChecks} support rays, ${blockedViews} blocked interior sightlines from ${eyes.length} positions, ${routes} walking routes, a clear rooftop view, and both classic eras.`);

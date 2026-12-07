@@ -1,9 +1,10 @@
 import * as T from './vendor/three.module.min.js';
 import {courtyardApartments as site,courtyardRoofFaces} from './courtyard-apartments-plan.mjs';
+import {addApartmentLettering} from './apartment-lettering.mjs';
 
 // Photo-based south frontage with tiled caps, pale flat roof decks and a real
-// open central court. Screenshot labels and private apartment interiors are
-// deliberately absent. All hard parts come from the shared physical plan.
+// open central court. Private interiors remain closed. The requested door
+// lettering is attached to its existing green panel, with no altered opening.
 export function buildCourtyardApartments({material,box,panel,beam,shape,add,at,quad,snowCaps}){
  const M=.31,identity=new T.Quaternion(),up=new T.Vector3(0,1,0);
  const mats={
@@ -92,6 +93,8 @@ export function buildCourtyardApartments({material,box,panel,beam,shape,add,at,q
   unitDoor([680.3,-1162.94],floor,'z',1);window([692,-1162.94],floor+1.68,2.8,1.5);
   unitDoor([703.8,-1162.94],floor,'z',1);
  }
+ const namedDoor=site.northeastDoorLabel;
+ addApartmentLettering({add,at},namedDoor.text,namedDoor.p,namedDoor.y,namedDoor.width,mats.trim,namedDoor.heading);
  for(const [w,e] of [[628,643],[743,758]])for(let y=.82;y<6.9;y+=.19)
   panel([w,-1084.90],[e,-1084.90],y,.012,.014,mats.plinth);
  for(const b of site.balconies){

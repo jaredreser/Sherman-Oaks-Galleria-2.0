@@ -110,7 +110,9 @@ export function buildBusStops({material,box,beam,add,at,SCALE}){
     // Reflective white 1984-style RTD sign, with the trademark stripe colors.
     // Route numbers are deliberately omitted rather than inventing historical service.
     const post=pt(1.91,-.12);
-    beam(post,.02,post,3.28,.047,iron);
+    // Keep the pole entirely behind both printed faces. The former radius
+    // protruded through the sign panel and drew a line over its lettering.
+    beam(post,.02,post,3.28,.028,iron);
     box(post,2.64,.57,1.03,.07,edge,yaw);
     printed(stop,1.91,-.077,2.64,.50,.96,face);
     printed(stop,1.91,-.163,2.64,.50,.96,face,true);

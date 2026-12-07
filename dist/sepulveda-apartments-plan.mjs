@@ -30,6 +30,9 @@ export const sepulvedaApartments=F({
  walls,roofs,palms,wallHeight:6.4,roofTop:8.2,
  lawn:bounds([545,-1003,586,-877]),path:bounds([539,-943.5,590,-936.5]),
  entrance:point([589.5,-940]),entranceClearHeight:2.55,
+ northDoor:F({p:point([609.5,-995.17]),width:1.20,height:2.40,label:'MNOP',
+  labelPoint:point([609.5,-995.30]),labelHeight:1.66,labelWidth:.79,
+  approach:bounds([607.1,-1002.4,611.9,-995])}),
  hedges:F([bounds([552,-949,574,-944.5]),bounds([552,-935.5,574,-931])]),
  broadleafClumps:F([[-991,581],[-982,580],[-970,581],[-958,578],[-922,578],[-911,580],[-900,581],[-889,580]]
   .map(([z,x],i)=>F({p:point([x,z]),height:3.2+(i%3)*.45,yaw:i*1.39}))),

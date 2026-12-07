@@ -14,6 +14,17 @@ const front=[[-9.5,1.9],[-4.8,-2.25],[4.8,-2.25],[9.5,1.9]];
 const outside=14,depth=26,rearWall=8.8,wingStart=1.9;
 const booth={v:2.8,ru:1.04,rv:1.22};
 const canopyBottom=3.86,canopyRoof=4.12;
+// Curated decade programs requested for the scene. These are not a claim
+// about La Reina's historical bookings or its later retail conversion.
+export const laReinaPrograms=Object.freeze({
+ brick:Object.freeze({era:'brick',decade:'1980s',title:'Blade Runner',year:1982,credit:'HARRISON FORD',
+  source:'https://catalog.afi.com/Film/68260-Blade-Runner',presentation:'decade-themed reconstruction'}),
+ photo:Object.freeze({era:'photo',decade:'1990s',title:'Jurassic Park',year:1993,credit:'STEVEN SPIELBERG',
+  source:'https://www.universalpicturesathome.com/movies/jurassic-park',presentation:'decade-themed reconstruction'}),
+ modern:Object.freeze({era:'modern',decade:'2000s',title:'The Dark Knight',year:2008,credit:'A CHRISTOPHER NOLAN FILM',
+  source:'https://www.legendary.com/film/thedarkknight/',presentation:'decade-themed reconstruction'})
+});
+export const laReinaProgramForEra=era=>laReinaPrograms[era]??laReinaPrograms.photo;
 export const laReinaPlan=Object.freeze({
  id:'la-reina-theatre',name:'La Reina Theatre',anchor,front,outside,depth,rearWall,wingStart,booth,canopyBottom,canopyRoof,
  visitorStop:{id:'la-reina-theatre',name:'La Reina Theatre',directoryName:'La Reina Theatre · Ventura Boulevard',level:0,height:-.11,

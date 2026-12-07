@@ -103,7 +103,8 @@ export const explorationCatalog=Object.freeze({
  specials:entries(specialIndices.map(index=>entry(vehicleProgressId(fleetHomes[index],index),fleetHomes[index].name))),
  eggs:entries([
   entry('theater-portal','Theater screen portal'),entry('pines-sign','The changing pines'),
-  entry('wilderness','The valley before the mall'),entry('roof-mixtape','Rooftop mixtape'),
+  entry('wilderness','The valley before the mall'),entry('roof-mixtape','Galleria After Hours mixtape'),
+  entry('roof-mixtape-message','The night crew’s hidden message'),entry('after-hours-signal','After Hours signal found'),
   entry('jumping-fries','Jumping fries'),entry('snow-day','Christmas snow day'),
   entry('bike-trip','A bicycle ride'),entry('thunder-blade','Thunder Blade flight'),entry('felix-pinball','Felix the Cat pinball'),
   entry('roof-jump','North garage jump'),entry('tunnel-keepsakes','Tunnel keepsakes'),

@@ -26,8 +26,8 @@ export function drawRoofTape(g,width,height,side){
   disc(x,93,20,reverse===(i===1)?'#75533e':'#9a6c49');disc(x,93,13,'#e2dac1');disc(x,93,8,ink);
   for(let j=0;j<6;j++){const a=j*Math.PI/3;disc(x+8*Math.cos(a),93+8*Math.sin(a),2.3,'#e2dac1')}
  }
- write(reverse?'Camarillo':'Ventura',60,41,'italic bold 24px serif','#fff2d1');
- write('DUBBED  /  8.16.86',30,135,'10px monospace','#37524e');
+ write(reverse?'The Signal':'After Hours',60,41,'italic bold 23px serif','#fff2d1');
+ write('GALLERIA  /  8.16.86',30,135,'10px monospace','#37524e');
  write('NORMAL BIAS',237,135,'8px sans-serif','#464f48');
  g.beginPath();g.moveTo(38,196);g.lineTo(56,157);g.lineTo(268,157);g.lineTo(286,196);g.closePath();g.fillStyle=edge;g.fill();
  g.beginPath();g.moveTo(42,196);g.lineTo(58,160);g.lineTo(265,160);g.lineTo(282,196);g.closePath();g.fillStyle=shell;g.fill();
@@ -55,8 +55,8 @@ export function buildRoofKeepsake({add,at,material},origin,yaw=0,floorHeight=0){
  rect(0,0,512,256,'#302a2b');rect(0,0,250,112,wine);rect(6,6,238,100,'#58343a');
  g.strokeStyle='#da985d';g.setLineDash([3,3]);g.strokeRect(4,4,242,104);g.setLineDash([]);
  rect(18,11,213,86,paper);rect(20,12,5,84,'#e26b51');rect(26,12,4,84,'#daae55');rect(31,12,4,84,'#498685');
- type('SIDE A',43,38,'bold 10px sans-serif','#9b4c3e');type('Ventura',88,39,'italic 25px serif',ink);line(41,46,216,46,'#9fa9a0');
- type('SIDE B',43,68,'bold 10px sans-serif','#9b4c3e');type('Camarillo',88,70,'italic 24px serif',ink);line(41,76,216,76,'#9fa9a0');
+ type('SIDE A',43,38,'bold 10px sans-serif','#9b4c3e');type('After Hours',88,39,'italic 19px serif',ink);line(41,46,216,46,'#9fa9a0');
+ type('SIDE B',43,68,'bold 10px sans-serif','#9b4c3e');type('The Signal',88,70,'italic 20px serif',ink);line(41,76,216,76,'#9fa9a0');
  type('8 / 16 / 86',222,91,'italic 12px serif','#485c60','right');
  // Fit the native 1.62:1 cassette face into its atlas cell. The prop restores that aspect.
  g.save();g.translate(256,0);g.scale(252/324,117/200);drawRoofTape(g,324,200,'A');g.restore();

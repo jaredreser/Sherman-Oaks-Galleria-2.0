@@ -1,0 +1,3214 @@
+{
+  "schema": 1,
+  "release": 126,
+  "status": "PASS",
+  "scope": "Rooftop cassette and time-travel visitor, apartment identities, La Reina decade programs, dam approach arrows, RTD signs and driving controls",
+  "provenance": {
+    "date": "2026-12-07",
+    "paths": "dist/ and tools/ are repository-relative. verification/release-126 and verification/release-125 are evidence provenance labels, not runtime dependencies. Essential results and hashes are embedded.",
+    "sceneSnapshot": "verification/release-126/publish-dist",
+    "frameSnapshot": "verification/release-126/final-dist, proven scene-equivalent to publication",
+    "reviewers": [
+      "root",
+      "classic_sign_references",
+      "open_air_sign_references",
+      "recovered_change_review"
+    ]
+  },
+  "sourceBinding": {
+    "sourceModuleDigest": "e3f80a8b6e9ce3b6b577ef2702c6fc3a3bc9ddc0c9fc9b3349304b20cb2ab488",
+    "modulesSha256": {
+      "dist/airwolf-plan.mjs": "011264173e330a622e4cde3890103010b46b20fe9aa3e1692ca812e6cf5f3375",
+      "dist/airwolf.mjs": "6065f15a023c9fbe583deaac68d9efdc9a8aeb74b079c16ae2f056bb171bedb8",
+      "dist/anchor-store-sign-traces.mjs": "09c692f800cdeca03c1acb9b5f10fd864e34dd9b435ddd42c58599247ed0db29",
+      "dist/anchor-store-signs.mjs": "8cf3df198d38cac56bab7d261ad8e52e78e69d87f307bbae6b84b7d9bd074188",
+      "dist/angelyne-corvette-plan.mjs": "10b1546dd25d97e8d499fafe1c02176dfbeded3c35eaa0a496a03e0c5a296090",
+      "dist/angelyne-corvette.mjs": "e56488aff2256df3a10866c12bc9072799b0fb7c510dbfbbb8571fe01c7d7c96",
+      "dist/animation-studio-art.mjs": "4949c64a223aeccea7d204fb30c171ffc6435f02183427b058c1680be19bea8a",
+      "dist/animation-studio-plan.mjs": "5285a386f9924f45afced2f76ee25f9d304d42d2329b9ac191502e1c053424fe",
+      "dist/animation-studio.mjs": "ddf6596b0e30dc96f3148ec72969aa9d826becf6ade52a1d880cea4f72952962",
+      "dist/apartment-lettering-traces.mjs": "248600262fe8ce5d29e61d550aa5b55128cceeab1406f7d4fd89bc57744d6b4c",
+      "dist/apartment-lettering.mjs": "bd3a98ecf14e04eebbb9b91d1bdca39fa6a1137da74c991494681e752b2d5b63",
+      "dist/arcade-art.mjs": "ce92cc8f670fb4a333f2552284eba0f1a36255d9f6095dee5c4a8350534a725e",
+      "dist/arcade-era-art.mjs": "658fec94c3bde48b8e7796e9b23143d73cf1dfe7cda0f47b5d0957912d690d9e",
+      "dist/arcade-lineup.mjs": "14c1ccc148053abe407852ff8f2cbe8265b87a75a2d4f2e01a508a4e4f546f75",
+      "dist/architecture.mjs": "40688003fe0167fd4db7ead06645490a16a834f58a494622969defc3ae1327e8",
+      "dist/atmosphere-sky.mjs": "9886f393d1ec6c7832ff613a9e365b7392d05f501c7693004d3d14fe18c29135",
+      "dist/atrium-finishes.mjs": "4cf3f2a4b68a44e54cceeb8d86ac0f3cab31ac1928f97dd34e674568838db666",
+      "dist/auditorium.mjs": "0e7888507fffa09478eab33944c887bfef5a20476dc33a7975e249e71cc27c27",
+      "dist/bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+      "dist/billboards.mjs": "878ee844c345b00c01fa5a0d423c1619b258ca468e1e7692a08965d912979ba0",
+      "dist/blockbuster-video-plan.mjs": "60728f45ca5e87b8e19fe84867e1ab65c15816257b09ea334da328dbc3f18ce9",
+      "dist/blockbuster-video.mjs": "680cccff04f3fb2d4e98e0dc076254c89cd1a992866cb2f659f49dfdac30e68d",
+      "dist/bus-stops.mjs": "66dc021b19048e09619cf9d5cd0f4fc1a7c6a2296c1a3e21280d8fa4bd831d48",
+      "dist/cadillac-display-cars.mjs": "396bc3c80a665e9fd9d79249f9fda01bf90b2a2ccd51ee984e86b0b96799f1c3",
+      "dist/camera-window.mjs": "b4428b9204e6bbecf96fb8d58b65fcea4b1ee90839b66bebb91e54b6e48b3a29",
+      "dist/canyon-cabinet.mjs": "4736c0ceaf9bec7e1343f878146a69f3885fdb1bd46c2b44a245fe479733da13",
+      "dist/canyon-flight.mjs": "4c4633eb9caa99b18b0dd3dbaeff61934ab49fbcee0752ef0394d5af14f92358",
+      "dist/car-camera-clearance.mjs": "5bb4313bbad500bb0175982f389972787a647d0015eb26630d405f50aee15219",
+      "dist/casa-de-cadillac-plan.mjs": "be9d70c46dcfc0b63ef7ea4d2ef106684476c605acd8708e90cbf483ee863dc1",
+      "dist/casa-de-cadillac.mjs": "0d5bada136901016333a2be00a0a97fb371c37b1587057ebe59ec9bc96693d1f",
+      "dist/castle-arcade-plan.mjs": "02cf78daa2bbdf50556e328cb8e42ae9170fc3eb26aca2b00eba00d82f5f382e",
+      "dist/castle-park-plan.mjs": "d1b2043e2d9faba76dd284735e7c680239592c408e817216836ebc8146379e32",
+      "dist/castle-park-prop-specs.mjs": "94490d15d61e691c6b4798eba169372b254060634e02055106c3ee33b948ea12",
+      "dist/castle-park-props.mjs": "1954bf32db2d62ed57020bd9fd998186c1b23f3c542024209e70cfe90cb1a075",
+      "dist/castle-park.mjs": "0c673557655137fb9ab014f9d483151c7bf0e11e48eb18f75ca3e0a8a9048d6f",
+      "dist/cinema-programs.mjs": "71862abe01475746770acefe5e395bcdf4f6bd0a683abf8aabe34f251322e578",
+      "dist/classic-retail-sign-traces.mjs": "88944319b75a07d3d63e75b9948caf036b66a051b8960e8ce62f6549151cc28e",
+      "dist/classic-retail-signs.mjs": "1419b8fc81fb69e9e8fc08a295b2948a3a01cfcda68cc64217ed8a73c2d0897d",
+      "dist/controls-guide.mjs": "bd1422e2d3cfd99edda6130fb2c960a047b8c8d07379b2d4ba3caae2f2245b17",
+      "dist/corner-office-plan.mjs": "54cd8251494905d6813b17c6418e21a846e813a068fa9f1659f298e8f3ab53b7",
+      "dist/corner-office.mjs": "6e7eb3f32209172e0f802240e5eeeb8bb88add9cc1a323704bd9899d52894b20",
+      "dist/courtyard-apartments-plan.mjs": "1374a45ee06d6d5ef1b04682862c08a5019317234895525d313d9581e80fd735",
+      "dist/courtyard-apartments.mjs": "c1e29033e0259670ce3e6e51452e34ed25f61fe502f005dba45778ce140025fe",
+      "dist/courtyard-marriott-plan.mjs": "880b67c6ebf4bab3ca016351109f1b810e495c890e9d86af460a5ca202736674",
+      "dist/courtyard-marriott.mjs": "c4377367fd143ab6c275d4059b1fe7e0a940d4ab337af49ce04e5f17f9902225",
+      "dist/curated-directory.mjs": "c1144c4e899f869b348819f1de969addd3ee528ff14973a62cd75a7f7040a742",
+      "dist/delorean-flight.mjs": "7e3a9c359d5c4efb8630b7a39561b6b61ede1337162dd8d9ba308cf06b30f2ed",
+      "dist/delorean.mjs": "4202d84b9181ce4aba3c6ed6622b3d460ea0a0121afecc73d86c40833c00214f",
+      "dist/discovery-reward.mjs": "58b25a3134198e29568140bcb5feb6c6208f9c228a5168294ed8af42ac001f02",
+      "dist/distant-landmarks.mjs": "56009d04a2b610b6f30c4a531cbf2d5978711d87481a017f56e4c7a7b81cc11b",
+      "dist/distant-neighborhood.mjs": "f6b10623e8758b4b9aaf64052a8a79749f369821d39faefb7947d612c19c3545",
+      "dist/distant-ridge-plan.mjs": "21532b9e2d7ec335f8d36a22499ff15cd36cc05d89ae60f357f174d410d3abae",
+      "dist/district-palms-plan.mjs": "a81f20d7ff193af5084c112dc642edccc70124ca18e404139b7eeecc988cbea3",
+      "dist/district-palms.mjs": "6bb6456b384dd630683a58e4b1d44359fb4b9d7fa87e300024a3395f635e3448",
+      "dist/district-plan.mjs": "9b00b6c0d71090dff1cbfc5534bb0e5376597dd9fff9901f39a2f202a165380f",
+      "dist/district-scenery.mjs": "fd20e841ff1df82042be20ee0e775b2088d8cf2f063605beca7aae35a791b4cb",
+      "dist/driving.mjs": "c0b51118c880bd855ef72cba51ce2fc231b1e16cfa81e44f400d353d53bf128d",
+      "dist/eastern-house-plan.mjs": "3318e095e5441a1b54ea8a165c4cb9c408d3e192b7109ff0f22f14887bfa101d",
+      "dist/eastern-house.mjs": "62d84c0a623d0d1d74a6e0d99d723279745f572648a5376ed92cbf3f7116e0b3",
+      "dist/encino-car-wash-plan.mjs": "e2f29d36c57aa1b78f2181090b4e111c95e96d41d3e0176a8288f0a7f074b0be",
+      "dist/encino-car-wash.mjs": "460c608d5d16b8de5b73237917d39f1085d7c2c6d208e5d0b301fd90bf7ef35e",
+      "dist/encino-ihop-plan.mjs": "3399c515dd2e8212003250037750bd9965db9d32ad009c45dab1429de2c85454",
+      "dist/encino-ihop.mjs": "34f41457374a58955ba8cf219cf5292bae02b3c0019a92640222b702f01eeaca",
+      "dist/encino-mcdonalds-plan.mjs": "68fb982fb9b28d22dfa0cc38a0e8e50765adef2b07579b4a191efc919b264a08",
+      "dist/encino-mcdonalds.mjs": "7974380037c571cd764d7997911c6d4ee937d23e13ee3dd6ad80875008f185d2",
+      "dist/executive-parking-plan.mjs": "e5061d9ed02e689e87fa6c814c04dd0fe362d326ff5324e3546283c8c3ab11e5",
+      "dist/executive-parking.mjs": "6a87d9e520404a11ce83ab47b28aa3a79ae92f73800ff075d415bfcd2f7bed87",
+      "dist/executive-tower-plan.mjs": "e60c1322b33d7bcefcf873134e85d89e6d458f9aa6b8f2c5ddd82d7d5b961ddb",
+      "dist/exploration-activity.mjs": "3dd9377ac9dba2cff04d715d1e48342260c5bd885f8a3a0400f58a1c664c42e1",
+      "dist/exploration-catalog.mjs": "c7f27cb18628f5c30beb8e085f51f672c3c7fe3eba9b6d65b558ba2f2af4335b",
+      "dist/exploration-progress.mjs": "7b7303b045a16ba9f606fa765a24f93e60596e500f93ae216408e67a3a0bd4e1",
+      "dist/exterior-tree-growth.mjs": "053ebac30d2ef00cc7bd13bdd78f76a9b2adbd6890246a5e3290b2af846ab570",
+      "dist/exterior.mjs": "3789dd54bf4b9a3828bf9be0450deaa239f4baecfdce059af8bb3db2760d1771",
+      "dist/fashion-square-plan.mjs": "8c2f9b02cf02ec4dcfa90f9bbc490a16c0e2da15f4e10ec2510d1149e01eec14",
+      "dist/fashion-square.mjs": "e076723190bd777123c1412199932f04d0ffbd4eaf16d114f62a61e370517bf1",
+      "dist/felix-pinball-art.mjs": "13ebf768680bd9be5ab418c126b19ec54a5de101ca019bfaf8d955d95c054670",
+      "dist/felix-pinball-cabinet.mjs": "e4d8dce407108ac503d28d3531caca0429ac9b4242eb42661476f09a57a1c19e",
+      "dist/felix-pinball-plan.mjs": "633a29c9bcb6a85edac22ce87f3d1faa6aacd0260568274f292c969e1f422613",
+      "dist/felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241",
+      "dist/film-curios.mjs": "eb33232e823c5340e91122ee61fe96674620f03f29082040efc5e178f5897e41",
+      "dist/film-kit.mjs": "227c4c7b8181cf3bea69b3b542878c55cbf0264528f54c86646d82ab55628424",
+      "dist/film-phones.mjs": "616eef7455895b7af5c6f370e72d0532cea9b3ac2f714c78a397c6b1ba406c07",
+      "dist/film-reflections.mjs": "d146e9a7d6fa2cad14cc45a77f7828445628eef93422d67551e8cbb61737d40d",
+      "dist/film-shopping.mjs": "f1cd63cb22709673ee596195f843f9cae53f3900d4d762f920e06a594be36b89",
+      "dist/film-tempest.mjs": "cac75d511dc0f59d84683f3bdac24983e3ee8b9a4978345e286691c777416cef",
+      "dist/fire-station-plan.mjs": "7c8d76a413576dd02b8956dedb0085428d85538a5969e03347a829c2f1d5a2ca",
+      "dist/fire-station.mjs": "838b65c95a226667fb24125d4ac367f92bea4da253ff612cd45be59bc2c8b008",
+      "dist/fire-truck-camera.mjs": "66797c958d6d6889acc4374e172ec1a12a8119a5d21e984751edd368a8cb8aa3",
+      "dist/fire-truck-plan.mjs": "874ee7e69bc36ec9b0382fc9c505e87f116e026423cf0c0b9a6c1128f95d4585",
+      "dist/fire-truck.mjs": "5af5d924d740358eea7f525b67e2a510ef9bb23c2911c610f061dbb6427c7967",
+      "dist/food-counter-details.mjs": "cc6df07712724527ff4d85061f6442b6d2d17d6b37979297e2c097b15190d9d1",
+      "dist/food-court-plan.mjs": "74311c5bdf3ead22640abb4ec95fd6b9dc2b53884c80ce08e39517c1621be44d",
+      "dist/food-court-tenants-1990s.mjs": "7681fa904dbacc94ca842ca2f20d3507bd2091d13b9c242494dfce4b7e94df4b",
+      "dist/food-signs-1980s-a-traces.mjs": "2df1f8d463bd1cc5ece1710ecb0789eaedcf9ce739fc54427b89dd149d46b8f0",
+      "dist/food-signs-1980s-a.mjs": "09c7d9dec30ce89178c1fc3df41c4904a806550b023517d1d5103eea04a3e665",
+      "dist/food-signs-1980s-b-traces.mjs": "f6fdad81e8e97e55ba31e4eb112f1c2f579da426d59a5c057a2731e3b474c74d",
+      "dist/food-signs-1980s-b.mjs": "b58d76f9afc2954f53e525ccc730245ef53b7ab240eca0be5acdc40e1f4ad9ab",
+      "dist/food-signs-1980s.mjs": "98a961e25bd675a5e1f1a10d51c30ab2aa9cd0ab0acbdfd56b3ebae4edafae22",
+      "dist/food-signs-1990s-a-traces.mjs": "27552a9465ba88b6669d437a78226efa7f2edd85ae78b9c5453cbc03d47abf3d",
+      "dist/food-signs-1990s-a.mjs": "ea62ee5c056bf8004f1228023ae5f850cb921b2c4b6439ff0a7fbefcd46d781c",
+      "dist/food-signs-1990s-b-traces.mjs": "8656f974fc0d8f902a8bb3ebe524c9829365a76d5e1f355eb76876a6005f9111",
+      "dist/food-signs-1990s-b.mjs": "45005558e12ec2d11d307de5f02e3f820500e19e0d703df2fde1378e664b9236",
+      "dist/food-signs-1990s-classic.mjs": "e225ac8054eae5eceaca2ae448a081923addebd865a736d6eea45a63371b6374",
+      "dist/food-signs-1990s.mjs": "5eba6ff5306fb409eee7bd8a3603546e767d0a0a62e1e773c2f16ed59b4c1bea",
+      "dist/freeway-passages-plan.mjs": "2fe737931e5478c3f27649ed2cf261dc52804ceca27208f8b8efc3d94e0a1193",
+      "dist/freeway-plan.mjs": "322124ee66c52a16cf218014466a1d0d63fe96766eedfe565d5851e78508c2fe",
+      "dist/freeway.mjs": "cdb26ac4f5f536e49bac4bb9deef5455d55e3624ccda514b723478763e577550",
+      "dist/galleria-branding.mjs": "bf8695ea9404d3a0213a050a1cd362381a66a9fcd016380f3c10b43761adc1aa",
+      "dist/galleria-history.mjs": "dce6bde9c022669ac5d89787e70382d56360820a5b17346f829007df236c1cd1",
+      "dist/gap-shop-stock.mjs": "4a46a693626c66a33e4215768206f19fab725c9fc59451d6c8ba0f7571a6c590",
+      "dist/gelsons-groceries.mjs": "ff443a0ef0c764af2be5ccb4f3bb1b494c06d011aed823093842b42bac9076e5",
+      "dist/gelsons-market-plan.mjs": "2fa9384cff4971a1b0bb58af3ca34b8ef046ecdc6ab35432d400440481deb8be",
+      "dist/gelsons-market.mjs": "255ae02df47f8295227cc8551bc1f3e9850b7b8e2986500ed302458c25611fe1",
+      "dist/genesta-park-plan.mjs": "1330b93b995c41e4436fe87e21db84053b6e7021700386d04309ecfd723b236a",
+      "dist/genesta-park.mjs": "2c0b16d7308b320e16db1e8dff5dbf7b4989cb0f0d49c67be8aacf9acefb997c",
+      "dist/hayvenhurst-corners-plan.mjs": "604bf1a3830e24e3033bf350331b72e4052cf7ae432f32d04747159d5130252c",
+      "dist/hayvenhurst-corners.mjs": "5d2fce008c3f61934b63440e5c748693c56e91b712cd7a35d458ee0248afcb58",
+      "dist/hayvenhurst-estate-plan.mjs": "af70aa2757042ec3830a60c0096efe207a3a679b941cd9821d59950d52c1d0e7",
+      "dist/hayvenhurst-estate.mjs": "6f1a11915e4b79bd6b72ad49f8ca68eeba4072176b246a1e381a6f8a4a188a74",
+      "dist/hayvenhurst-house-plan.mjs": "124da03adb826440a8b57dc46d14a7d020eafe8ac3c0e24d7b0651587362dfc6",
+      "dist/hayvenhurst-house.mjs": "e876d9f95f13865e555c5f9c7a2cdde42380a1cde2d85d8198687bd9c7a4bb04",
+      "dist/hayvenhurst-memorabilia.mjs": "6311970a65cfd1184d8c144cb9e375531b29dd38c7e403147768ba64871514bd",
+      "dist/hayvenhurst-road.mjs": "3b5d2e41ef075f7edc8d77bd68f94d46adb2b98796ee025a0d93ea6c1235d927",
+      "dist/hidden-film-vehicles.mjs": "ed516166c2e01251c86840bd4667c89c91d130572b30c2a24a0a8dd8a7e07efd",
+      "dist/hidden-tv-vehicles.mjs": "a928a4916daca4e0c73b95cc17342fdc4f248887f6645f59551d3979dbfecf7f",
+      "dist/hidden-vehicles-plan.mjs": "de9aed3d7a2180fab189b07403fdf5123fd1d2e248f13d5c9d6a298f461f9ddf",
+      "dist/history-reader.mjs": "4eed75ffa898d40506b3223ebd151eff6b82f4c8e15b1cda394b7d820bb7e5fc",
+      "dist/history-wall.mjs": "42b4c6471e88acfea5bc867eb1260e02a2d565407e4c8edf43dd96fb6bbfce5f",
+      "dist/holiday-court.mjs": "a852d3aa77eac58097a54137aa638190d08b007b161f1daf48d1f600d1e149b2",
+      "dist/holiday-santa.mjs": "b1825040826f4aaee598b1379a3988958a83ce2eec38315447edd9eb8448aef2",
+      "dist/holiday-tree.mjs": "65017bd5210cdb3fff2a4e9057cd5bd62ba0630d61b21878fd70be8e88bdef38",
+      "dist/holiday-trim.mjs": "e9bad44e9954bf9945470403e8e12a8f15791dca5a7c45d0f8ef68dd196a6c22",
+      "dist/hot-dog-period-sign.mjs": "665e7e3397d81f68db425d94b7202cddc216afbb4b73c3cabe9b8c6ef36fb23d",
+      "dist/hot-dog-period-traces.mjs": "ac08eca25212ac0445ce7b0e1b1f68f9ae062c7e88c99f679f3777a779c716f3",
+      "dist/house-of-billiards-plan.mjs": "925d45d282f59e552d6d2ff4597cce7dd2ad3f97c6d6d4493ce1013e8d92b1b7",
+      "dist/house-of-billiards.mjs": "7620ab1c494cc1b18a4d245d2399680b6508d256c311ca403b834853c2224154",
+      "dist/imperial-rooftop-plan.mjs": "8a4f1bbc82defcd493a9ccea286b15fc53ba50977843bf2da66c167f41385ecc",
+      "dist/imperial-rooftop.mjs": "5cd1fd62084c88eb958c907de44ca4e8b3d9fb9a2ad4e17f8ea601da853bbb8f",
+      "dist/intersection-furniture-plan.mjs": "b9fd6025e9adaa55562efff6e5e12266c183ed77c1feb38dc8a99b8e746fc5cf",
+      "dist/intersection-furniture.mjs": "822553d1e6b5a38733414549bbf540d2c2eb16d07298e2b1c6f4b38212f85532",
+      "dist/la-reina-plan.mjs": "33cdee52839f3923fbca5edb58649adaee849a90b61435a3fad0c6311eb2f7b8",
+      "dist/la-reina.mjs": "e7deafc390bb0d228f049c81e278b39896afc421f3d9e8a17102c6ad361340c7",
+      "dist/liberace-house-plan.mjs": "6b07d8d28929d8f8ff52b035b0beecdb63a15335c01dfffab6aac2cddad83763",
+      "dist/liberace-house.mjs": "8e37b8b34f8fc93cf0af1ac1c590309e0c4ad536afc0b97af0eff09bb0470fbb",
+      "dist/lower-plaza-plan.mjs": "4f122d62c01a6ae5e12c509625d7377fa88340a78a57490c5b16431f4ccb5209",
+      "dist/lower-plaza.mjs": "1588bb2e614c6ee770b682dd96bb5b3bcb63549fd823e8687454b92b049f0be5",
+      "dist/mall-lighting.mjs": "bc3592e2258dd02fac3c62be14e7c8f7dd115c9eb84bf07eae33db8dcdaded08",
+      "dist/mall-sound.mjs": "97b813d2e5c11814736ab7da8b0ce670e63bef2d7953575c6b3db5c9b82e8e66",
+      "dist/marriott-logo.mjs": "f029c04116163a4784704043bdab703488fd962d78e23d458b10e1e6be22070a",
+      "dist/mcgees-storage-plan.mjs": "807287099b6ddffc375e0760e3dd7a15793e5bd477ac350cc83fe1556199b3f3",
+      "dist/mcgees-storage.mjs": "8beb7f99cb3f1e0cc57c591c9eee82bbe669e5a8b0cf3a1ad93e55082d2e3569",
+      "dist/mobil-station-plan.mjs": "fb154da90ff30769775d0e9535d30e10c11ca33d53388d3f452e76dd51d665a2",
+      "dist/mobil-station.mjs": "e29283f326e42e6d65475d12ca4aaf963696cd16b48ce74eeae1314aee7327f3",
+      "dist/modern-circulation.mjs": "0facce0e07d900f99de6bc665fc1e42dd583f4fde33bcd92b366b8f2955f26d5",
+      "dist/modern-footprints.mjs": "8233966b48a269233ada4e850c484b9f19e1f8af69e2aa4a0dd8b11562f0e16c",
+      "dist/modern-galleria-entrance.mjs": "90c36d762433696ca3695e04c6ea432e4ffdf22f905ca36d302d2cb39cf5e359",
+      "dist/modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111",
+      "dist/modern-galleria.mjs": "61d926fa45494d1317672400f61abdceb34a41bb03b260364c1467737b45c3c8",
+      "dist/modern-holiday-court-plan.mjs": "d5f7e79ed21f690b9d04d03e1f59dbe943c17d3117f876b9424f9a9d94d5370e",
+      "dist/modern-holiday-court.mjs": "3ca2b8d568c9a817f6dc9f18e4e979e92637fea6c4b3f42f4a8a89161de68782",
+      "dist/modern-plaza-outline.mjs": "dba4424deb43d8db378c36eedb40ae3d436a9341bbf440c5fd02e5827fe862b3",
+      "dist/modern-store-sign-traces.mjs": "c517e42dca0af959dd3f6e2fa5fce3bce970c31da3a329ff0453d6eb9c378876",
+      "dist/modern-store-signs.mjs": "4022a8899daf8e814592751742e6d37df2aae22ee0268494d1e1c95422ea6f9e",
+      "dist/montana-bank-plan.mjs": "d8f40ec760ba8456c5fdc05bb828371637436f236b7e49d0e27a561a5ed60939",
+      "dist/montana-bank.mjs": "77470300772edc4ab3b091113bbf82d6965abae77fdf7d82a8bc9c973921c4aa",
+      "dist/montana-realty-van.mjs": "1caff68e9b83b5e2afdbd2aef63b87dafc91122af465951fc315e8c68c2c20f8",
+      "dist/motor-inn.mjs": "b3e8cbd067c53df201562d3cfafb7b27abfaf46acda8ab43b87f1571f56cb44e",
+      "dist/motorcars.mjs": "29b39b5434c1be7c85ffbd27bace86822c90d68ec99da674a82381ae98045444",
+      "dist/movie-locations.mjs": "50a47a76e18b9f0150796970de75b8f200bbffbbd7e7b67680401d5c4ce417ee",
+      "dist/movie-vehicles-plan.mjs": "a5fb7c889d66e4b6339084b38d6c5e47622c557bae1e715f1e98882a83d076ce",
+      "dist/movie-vehicles.mjs": "cdd8dc0c3457d42a86d31879d892a95fefb1595a616dd9af7f1d53ed0ae0e27e",
+      "dist/mulberry-pizza-plan.mjs": "9f4afd60305c570eb9e232c594510cdb177a09091d12465feb6fe2d5828a1bfd",
+      "dist/mulberry-pizza.mjs": "2f3e7b70a49fa3847bf1038728b376af43c4acf2c0537374dd00fea50dbbe5ff",
+      "dist/neighborhood-infill-plan.mjs": "c2b4213ccf02cfb4b85d58fe96ccec93211dd829b88c12b3357bbdf630d21191",
+      "dist/neighborhood-infill.mjs": "0f8848e0a861e2ff43b0294494c14e574c715f2365f9fc7160e9ad48a88cd0ea",
+      "dist/newcastle-towers-plan.mjs": "51f44934d8100651c814fb8bdd0e1e6612f57df0da562c7187df5f36653b14b2",
+      "dist/newcastle-towers.mjs": "02e0b2fcb277eaa74cf7cff301ad3604a1ca19673ca334436613484e475d564f",
+      "dist/north-garage-stairs.mjs": "f32227eb74f4b948060b4af3c3e627a78f9ef8d42a8a92e49b21b392fccf11cb",
+      "dist/north-parking.mjs": "cbdc01f841028e78d62ef0a2671d2d8d6bc5f29f864fb62bff03958000901ab0",
+      "dist/north-retail-plan.mjs": "56521af8149bff74e5864e94d0fd88d9a8ec1b7c8c009e0e9840ffba13038042",
+      "dist/north-retail.mjs": "52651bdee466203a15539e6eeca9146ed45a59e4d7412dceaf82869ba054f8c3",
+      "dist/optimus-prime.mjs": "cd46608daf4f92f1df4e15bd87553c261e990312ce8e5f60abbcc8c9d4119c17",
+      "dist/outdoor-payphone.mjs": "35b26bcb70cdfca1c05fc7fabd85479c39038492c792aaf3fdd3278df43f387e",
+      "dist/pacific-theater.mjs": "f32a876984eceac1ca92f7d3f605898a6105dfb7acc097cb1f66f2fa13ae8549",
+      "dist/parking-mural-art.mjs": "508215fcdafdf4277cd35a66ee287947774d5c94f07c536d5095df4d51f97670",
+      "dist/pioneer-chicken-plan.mjs": "4d54e03412038b543d6e945ba169db988b81f28b55b65ceb888bdc7d072e7684",
+      "dist/pioneer-chicken.mjs": "fdf75e07333ba6e55b760612ace2aacf4a3c721524a801f1e80c5ea3022ffdcc",
+      "dist/plan.mjs": "1b59e9cf66b6dd09ac23afba8c109d692ae8f9a9ed875d3a3f07dd9e3adc11f9",
+      "dist/progress-ui.mjs": "19771291207728eaca3077e2c8c7095f18fa2ffb8198182485800d152c67c403",
+      "dist/protector-display.mjs": "b3fcd8003ffccf3c5a3d2ec3a0a492d2c966eeb59bb6e5a00e0290c581e941e9",
+      "dist/regional-access-plan.mjs": "111677380aff0a5776e66fb8e701bac0be2d0541ee24ddcf40315acc229a98ee",
+      "dist/regional-access.mjs": "48337a38f8ea622cce485583fbb2c6c20fa6c33ca2d8ba7bd6f6c8efcf3c3747",
+      "dist/regional-roads-plan.mjs": "81efd0ab348e2abf7e3e88386e00d762343916b7fcb7d7be03b93e4e4281e6e0",
+      "dist/regional-roads.mjs": "b1fc47fd04bb6dcd9082490b8bc9b329d9338b5b03d7b40c5890235af421edba",
+      "dist/remembered-games.mjs": "6ee28f73c84cbb925cc7dc7704b903b62446e0dcd714c06b35ef39b0300e373b",
+      "dist/renovated-food-court-plan.mjs": "560c965b90c00ee968b87ec05e8c1c3ea2f65c1a8e8ca1fa3b6247eb8625de5c",
+      "dist/renovated-food-court.mjs": "8ed3be049832491913e66439ece78c457c28b799b50a98b2f21d9ff23cfc787c",
+      "dist/retail-branding-data.mjs": "f27add44453d8258771235ee088f5e9a06991c69c09c0f410b676f02e33f57d3",
+      "dist/retail-branding.mjs": "72ca23bf54a599ef56d80697ba2ae49657416cf2543effe75ad90cdbfd511417",
+      "dist/retail-tenants.mjs": "f306ba9e7c468bf40c73054cb480bc7c111ea4820b59cf2ba401a17898513c26",
+      "dist/retrowave-environment.mjs": "68ec91397510d6b82e2daeb306faeaa12e5c6fb776652dc337011c2862393be6",
+      "dist/retrowave-sky.mjs": "f8cba4bce22fff726d8cb6c29718fe4d7fbbd8496fc27759865ccb81131557d3",
+      "dist/road-grid.mjs": "967fd829f4708f6ccafdc54de2883a8eb380c5dea56e84c8b6e3604822be6468",
+      "dist/robinsons-front.mjs": "a535a15277add6f81e439b1c7ce4ac4b1438d3a958fb46f60736e66fd07a5765",
+      "dist/roof-keepsake.mjs": "29dcae0a5c6f29933ad529e1de65d3c760c9456e5ec7f17afa56c3f54bb6de18",
+      "dist/roof-mixtape-player.mjs": "bec2d28cab694ef53907874cac0ec7163b66f3963c476aff31540dc5dd5ac44b",
+      "dist/roof-walk.mjs": "9aa7bcc37c0900c39e123585d37da08b164ce7ef5c6cde10016431e18f6ee08b",
+      "dist/scattered-houses-plan.mjs": "e9176792227779b073d9bdb47cc89d520c03d5dcae88fbdd17b8dc88400ce167",
+      "dist/scattered-houses.mjs": "359abf884412d76b84fa27255c9d89b7fb779ffd7f1e2ed1c738f5058e748572",
+      "dist/security-bot.mjs": "272cd465c7e1f914d86e1527023bf13a3627a6791fb9a5511b1a64e30285066b",
+      "dist/security-showroom.mjs": "6e7f8f209e10fbc891049120cfacd5469e2f4fed2747ea3a8df911cfe5b3a42f",
+      "dist/sepulveda-apartments-plan.mjs": "03ddd84b6eee2169e013dbc7cca6e4bd3a9fb238bd7983d3f79f5b986d29418d",
+      "dist/sepulveda-apartments.mjs": "afe93424dc930a058187d26d58bb1cc045fe4b35e46bae9c1f6a4040c2ac7e6c",
+      "dist/sepulveda-basin-plan.mjs": "48950cb31e35c40d80da104b055b9225a185eea433942060447a3805d9e7f47a",
+      "dist/sepulveda-basin.mjs": "3014a787a7518dbdf4e2984117a1043c8ea8ff936f767a624294260550c75213",
+      "dist/sepulveda-parking-plan.mjs": "98d759299f5e2be6b6bfa8e82cc2891b2b82cb3e2f446a4c483b9ca7b90a5497",
+      "dist/seven-eleven-plan.mjs": "2d0677aa8a47d93aa2ce4a91fe26d4d8aba758e2db7ae6235710d81e162b0a7d",
+      "dist/seven-eleven.mjs": "7f8c39bd1af4b1b4a4aee4154365ecb6b829c5b703eaf98541566ab05f7011fc",
+      "dist/shop-signs.mjs": "e51781270fe91995d928757180e7f1fff0fa34adae3dc15362ada212bfa67238",
+      "dist/simply-italian-sign.mjs": "4741ee246d068a759d4362a5d3953a90e19cf951d6dc918e2ad92f1bab5c5017",
+      "dist/sky-celestial.mjs": "52afb9b17b57d1b033f3e7a6d2732598b5b44a80d3e2e1e46f4eac38906a8294",
+      "dist/skylight-plan.mjs": "c8cd8564ed6ae6feb3df73fd6832560cf99d7093cd6894cbd9f990f5cf16347d",
+      "dist/st-cyril-plan.mjs": "1ff485dccaea07e07d393592fff6ac66dde39922938f3c58feefca6066533f92",
+      "dist/st-cyril.mjs": "1f783abdca4a1658f759e90fc26d79906e7c5886a03ccaa940295b33b1d09370",
+      "dist/stock-apparel.mjs": "55b55be92ab78d3b5e3179c144acdc976551afc289a36a3f8c12a08688166d02",
+      "dist/stock-books.mjs": "2b64b2013ce031c0335d9e9552db6a2caf2b2c1873cab760d6553b835ccccc4f",
+      "dist/stock-comics.mjs": "81e5350866f416e4690e3a7a8247f85061dcbe52af8765feadcc5b1115200195",
+      "dist/stock-games.mjs": "edf31208ab89d8bba85681e8b2abed2489d39e3c27fbc6e7c258b07126baf1ef",
+      "dist/stock-music.mjs": "4c82e8b39fbdde7ae8984142e4d48507d8c5220cdafb70454b0b300c99f0691d",
+      "dist/stock-shoes.mjs": "074c7e6c51f6b0eabc68fefa0bf19df96dc00fbe90d8b16ae3aa26fadedf9d89",
+      "dist/stock-specialty.mjs": "34bce4d332325d4f0b54a4ced920c65dba7f4a7a29a19e94deb5c019317505b1",
+      "dist/stock-toys.mjs": "2f69a26d1a713a9209b8382b6679ca73882b2afd5c8f8d7644271a1c6d2543d4",
+      "dist/store-stock.mjs": "0b1c557461c4c1cb43efe866be2def77e587235380e84c58b45c5c209e09e8a2",
+      "dist/store-windows.mjs": "99ce6fcbe4c6b7da4ba2376a8e611712470b48520f326c9f541b8b3bd896e4a7",
+      "dist/storefront-sign-placement.mjs": "731f34a6b15feba634ba01130bfdea93a6fb13761c661f965d4d73c720786edf",
+      "dist/tap-speed.mjs": "f20060e739607390e2bd476946c8f9e7518297543c05e6064cf5e02562f13e25",
+      "dist/time-out-room.mjs": "ce0ab608a930eca3249e6bbccd66dd5657603e3ee09dd1d9fc604014563da316",
+      "dist/time-travel.mjs": "db06eb7bd75cce2585f5cc4cbea23328f3200de99479fa895b1c7dae850b6ffb",
+      "dist/tower-records-plan.mjs": "48d95016b9d3dc7283b85f85a71c5518bd529a3630ed75d36ce3df7e23126a6d",
+      "dist/tower-records.mjs": "9930a644b424e0a94152450336e12489abd28fc5dc67bca19a745b54cb734555",
+      "dist/trade-counter.mjs": "2b194849b2774545fa66914eb2b5410507875ddf76e1bdce3ce3751cb224f8ea",
+      "dist/tribute-antiques-and-ballfields.mjs": "0f91f13b28b80ea7f452a51a4b76437bd8a2c87e3738bab9a0b9d2323c01be42",
+      "dist/tribute-history.mjs": "fd4cdba3a5e4a3aca74d7b10dc7b451967fc8b5d5ecddc07d14bf0673651ae22",
+      "dist/tribute-kit.mjs": "785a970627b8a2cb5e08352c41cae06f0e104194f0c2e94a1f8f79e5dbd7c940",
+      "dist/tribute-mall-and-service.mjs": "18af44a85c84748ebc3951046a77962b04ef5e38c93ff497a3f779abbcbbccb5",
+      "dist/tribute-plaza-rooftop-and-ranch.mjs": "f8c5c94167b815e36290b0a9edf00411ae51127e7eee6ee17d11dc9b1df76f45",
+      "dist/tribute-reader.mjs": "18b4c0f2c1c2faf40dc46eef6811ebbfc8b803b7a54d61cca77c7fff4f3562c1",
+      "dist/tribute-residential-and-roadside.mjs": "7d2b7209a7cc77f182d30965eb3346303349217fe13adf48aad6a6ed1fef5b2f",
+      "dist/valley-college-plan.mjs": "c8e5f4281371196867038487f8cdb24b48423e59ef47a00b14c11b9526b76deb",
+      "dist/valley-college.mjs": "cbd64ac725d11e82cd2a0425dd44aa9c977ec94ed6d6c497115fb0da1c9e05c7",
+      "dist/valley-executive.mjs": "7216f74cfa9ddd1de9b6db64e508b030053a8a7b022d235b23c1fe644aa749dd",
+      "dist/valley-tributes.mjs": "991021bdaee21adc3da9815905950405dca1187abdf76e9a277c214860bbd3fb",
+      "dist/van-nuys-airport-plan.mjs": "ddc6d4cf9a5f07489f6596336689db793043a71b6691857f425c53a757147ad5",
+      "dist/van-nuys-airport.mjs": "cd594c8a70c6495e9fb2b7ecc56fb3c9b89936956faf5a91ed8a5a430adf80d3",
+      "dist/vehicle-powers.mjs": "d01b7ab5638314065cd21e31082d83473b95bbeb838c8429254178eef5faa595",
+      "dist/vehicle-ramp-plan.mjs": "35efdf731744e59683d15a19ff1d1afc982fcecd67feed3db28dd98a6118ba98",
+      "dist/vehicle-ramp.mjs": "6c85b48ecd2dbadfcd1e63e05103574a102137737b49f0f4c350c6a845b761b3",
+      "dist/vendor/three.module.min.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+      "dist/ventura-76-plan.mjs": "6e3c5238f026019aa557d15edac0076f3c12dbd058f3e93f6cc6b4ba8002ddd0",
+      "dist/ventura-76.mjs": "f2725f0f9fa67f2c5e481b9914ffc7d3ab790e18f21cfabd04193546fa778a92",
+      "dist/ventura-dining-plan.mjs": "9df78668a9ed830e7eaa3faac36805e6e8747e8f4334a76eb27fe330f3748d75",
+      "dist/ventura-frontage.mjs": "a25047d0ce8d348be16895aefad340ed79a5f608ad19e29c0f87f264535aa468",
+      "dist/ventura-junction-plan.mjs": "c2a3973a0ca41a1bd0159e686f441e426c5526d30c8f3e3844ab1c1ba2c6d351",
+      "dist/ventura-junction.mjs": "0131beaee26fc72981339429443f3f2fe645ceefa43c3799e751a0570783ce8b",
+      "dist/ventura-office-corners-plan.mjs": "184b3dd5750cbbdbc3c4c985068ee94c2f9772c3040892702fa4f3cbb514fd90",
+      "dist/ventura-office-corners.mjs": "b7e23cb2f20efc4ca4914f03c589f47ea3ebf9fb7463faaf9a3de011dfaf0534",
+      "dist/ventura-trail.mjs": "e71193aa626f15d444eafc2922c8d759e615e70e5cccb9a44bd45efa25875a17",
+      "dist/visits.mjs": "986c16d1ed1bc1d63370b33ee60cb7b18950b7d6465f9f6d99a4f18faff38d6f",
+      "dist/walk.mjs": "8d43c19a35917b38583f02f890ea4d075350002b62894ba2b7e080fa637e658d",
+      "dist/wheel-walk.mjs": "3e5c49151f855905965f599419ab39aabd4aa17e7d0d3f9c04086424a6618c38",
+      "dist/wilderness-plan.mjs": "053a6ca3f1e1049f1b5172b86d46b62b3de6c83d0dc9525e59ed92963d8d08ba",
+      "dist/wilderness-settlement.mjs": "63ee9f835f2de19ede2366aeed3b93fe6672fc464eca046d0e7207499bdf0ae5",
+      "dist/wilderness.mjs": "88504cb1af71930377cc9e7132d9e8dd27dd686f0328056d18ac234c1989ad1e",
+      "dist/window-booth.mjs": "0fb1a2ca239efee8de2d77eeb6bd8f0046a4bc5d3622d8e599c3cfc3f6342712",
+      "dist/window-merchandise.mjs": "1bc7f2a25e845d18405c519996bd327d9a7e2ffe264a593f412166875c639c54",
+      "dist/world-damage.mjs": "b9505c0b747eece09d745cfedde2a772b33e029b52c41f2c81170595eca0e467"
+    },
+    "loadedArtworkSha256": {
+      "dist/vendor/shop-type/court-block.woff": "3f8b11595264675e28bfd0b3ecefb3f3b51e4d4fc6ab4f8f098bf02945b1c4f5",
+      "dist/vendor/shop-type/court-script.woff": "882d7382d924b851aea4be70e088078f0899130c2802820154f294cae9c3ad18",
+      "dist/vendor/shop-type/court-geometric.woff": "a456244cab98f95aa504d5539fa478c7a2e0aede4b4f664115feffe1789f43db",
+      "dist/billboard-images/karate.webp": "b2a44a27a83747f8c30caf40897f2013fa32f442b5bba438c3176f2598d05ceb",
+      "dist/billboard-images/angelyne.webp": "2f60992c1357833b0ca52524bec57d2bdb426db2966847575dc085beb986dbb9",
+      "dist/billboard-images/power-106.webp": "5f1e8cb4418ff863314a719be46fe3b2d879072dce89938031fb2a12a9a314b1",
+      "dist/billboard-images/universal.webp": "6ee0644df0d32d76d8bab9718352f3fce703bbc143202208cdce42436f3943cb",
+      "dist/billboard-images/cadillac.webp": "b6c7e03192c6065ddd6df4119e68e9c0a1f0894d2acea3daf92ffc8f0bba0df0",
+      "dist/billboard-images/secession.webp": "dbbf925ba9d1a766389d04bd542ed3229f548ef7071fd6f73eacc9a48792ad8d",
+      "dist/billboard-images/gta-sherman-oaks.webp": "cfbdcbaee119f866b4f1422449ae9ef931adf4dc0297de411d8b1aa012503413",
+      "dist/artwork/pioneer-chicken-sign.webp": "63542b10f265c56d050bc80f1db0fabc3f309c87d1055d7cbb8d0f1f2cdd61e0",
+      "dist/valley-college-art/institutional.png": "4277974989d5c7160d68bda35404a6a1d6d556e6a57d864183222306eee5ef15",
+      "dist/valley-college-art/athletics.jpeg": "8d7d2febb01210d160086cb087f6afeb752ab649047fad70e2c88c356297579c",
+      "dist/artwork/st-cyril-ornament.webp": "3e3d35ac294b64f2e0e673ff58092c88592d30683ff4c7d905701dc48e8875a2",
+      "dist/vehicle-art/montana-realty.jpeg": "9c103fa1ff5fa998ad6c51de1ae6914259499f8ef3e6763e43858cf45ce48185"
+    },
+    "uiSha256": {
+      "dist/index.html": "69b8d532c241c4a465bb14f6592adc03876c79e209b305b26cfb514733be17c0",
+      "dist/style.css": "a957bebd289fad805ef9716864e0f4aaf4670263ed859ef3139ffc06e24ee613",
+      "dist/progress.css": "1f5342ccf22f6a7c4d58aafe76520c1e30dd135f2d4f770c1a3525b03b8334e3"
+    },
+    "otherStaticFilesSha256": {
+      "dist/vendor/three.LICENSE": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",
+      "dist/retail-branding/cvs.svg": "b60ab6268c104d6d3421d6821c6d0b3200c41f5848f4ab3010dea29c4fae685f",
+      "dist/retail-branding/wendys.svg": "948b94cbb090aef0fafe36608e706f44c3c2636aadd0d50969fb12104e1f04b6",
+      "dist/retail-branding/target.svg": "5ba19468648e1a129d9e0aff1d2fe97e929aafc4af827ab39cc60d9c078d8f1f",
+      "dist/retail-branding/fedex.svg": "b582f1087ae3b74fd2940ea2cea6bcf0022c426a22d75ffb0e3f92b0fb880691",
+      "dist/retail-branding/marshalls.svg": "b8e3205dd29dee876d03708ad06db50045ef18350c602eee11e65882d8546cb2",
+      "dist/retail-branding/costco.svg": "49d792f08d7f10c3ca758b7ed90db12ce18e1aafb3dd04ca63c32bdd4aeb1bb6",
+      "dist/music/saxophone-sunshine.mp3": "70ae9c4a02e2b22e2f57e623296ae6f9b79d4993f8d9c14b3537c967f76cec2d",
+      "dist/music/neon-sunset-drive.mp3": "b182f8ec54cd4a400ced8bafff31028414c574f4556f1c44611a3de12befe667",
+      "dist/music/galleria-1.mp3": "674719e915ab0386dde469ba0b847e4ea22a021c5269143736098973fc99f5ec",
+      "dist/vendor/shop-type/LICENSE.txt": "cf4ba2baefb044459ea919b536c5e4e572c6ca56dd282c677f914d621fa47581"
+    },
+    "boundNonFallbackFiles": 305,
+    "checkoutMatchesPublicationHashes": true,
+    "testToolsSha256": {
+      "tools/check-bus-stop-signs.mjs": "313aedcd93ee6185f4a18c9a758349a271d58b3cc6f5b3c2a575333a3db47947",
+      "tools/check-courtyard-apartments.mjs": "14c4d8559ccacedcc32a2b498e65685b8b10647d4e6f8a0ed2f5f0ae3a170670",
+      "tools/check-dam-approach-arrows.mjs": "83c3b8dd56bd03675add234fa0f141ae51fbca4edde3a57bf9f497c6e8c4475c",
+      "tools/check-driving-hud.mjs": "57cf9dbbec15bae9a35b6291c3f9067955ba18b7a7b7d384534346f590f1bd30",
+      "tools/check-hud-layout.mjs": "1a56fbba1d230e3c17270d2542c4d8eeb97ac9b1b38b161b2ab699eebab5b6f9",
+      "tools/check-mall-sound.mjs": "370c784796ccdd1416fba5ea99a1408b215bcf74950c5032cf6f62ed33f25240",
+      "tools/check-neighborhood-identities.mjs": "d670ab9b45af59d5f1977bc6c905b4cafb34e9f2537b1d6cc903d06ed5090703",
+      "tools/check-neighborhood-infill.mjs": "a5eea670ac2cc9519c12cffc8a907890f4aab7fee3edc625035428b8b65ea1d5",
+      "tools/check-roof-liquid-metal.mjs": "c30edc75fe6a0b51b30a6e1422addf5042a98c9dc437195f747068642f23f136",
+      "tools/check-roof-mixtape.mjs": "1d0b5e11cf2aae8bf22c8db16232ed45e862e432915302d37a160b6c7a6c873e",
+      "tools/check-sepulveda-apartments.mjs": "37fec46979b1c071708b5f3427ad9c2f9c39f5158979e9f123ae853689518d41",
+      "tools/check-sky-fallback.mjs": "aad7b8c7acf55a682753610f53e934eadc8b1997a146931ab9432ed975e99c45"
+    },
+    "publicationSourceChecks": {
+      "status": "pass",
+      "baselineCommit": "240f7dfa2ddfe165ffb30f93e13dc36ae632aad3",
+      "publicationSnapshotMatchesAllNonFallbackDistFiles": true,
+      "productionFileCount": 296,
+      "deferredCollegeFilesUnchanged": {
+        "dist/valley-college-plan.mjs": "c8e5f4281371196867038487f8cdb24b48423e59ef47a00b14c11b9526b76deb",
+        "dist/valley-college.mjs": "cbd64ac725d11e82cd2a0425dd44aa9c977ec94ed6d6c497115fb0da1c9e05c7"
+      },
+      "noTemporaryHudFixture": true,
+      "diffWhitespaceCheck": "pass"
+    }
+  },
+  "focusedTests": {
+    "busStops": {
+      "command": "node tools/check-bus-stop-signs.mjs",
+      "result": {
+        "status": "PASS",
+        "stops": 8,
+        "printedFaces": 16,
+        "unobstructedSignRays": 144
+      }
+    },
+    "damArrows": {
+      "command": "node tools/check-dam-approach-arrows.mjs",
+      "result": {
+        "status": "PASS",
+        "arrows": 8,
+        "triangles": 40,
+        "vertices": 120,
+        "supportRays": 8,
+        "clearanceRays": 192,
+        "maxPaintOffset": 0.012001468289282613,
+        "walkingSamples": 3429,
+        "driveFrames": 2127,
+        "drives": [
+          {
+            "era": "brick",
+            "vehicle": "Garnet touring coupe",
+            "frames": 315,
+            "end": [
+              -650,
+              14.031629224270311,
+              -211.4760304659479
+            ]
+          },
+          {
+            "era": "brick",
+            "vehicle": "Optimus Prime · cartoon truck",
+            "frames": 394,
+            "end": [
+              -650,
+              14.02937788018434,
+              -211.37096774193583
+            ]
+          },
+          {
+            "era": "photo",
+            "vehicle": "Garnet touring coupe",
+            "frames": 315,
+            "end": [
+              -650,
+              14.031629224270311,
+              -211.4760304659479
+            ]
+          },
+          {
+            "era": "photo",
+            "vehicle": "Optimus Prime · cartoon truck",
+            "frames": 394,
+            "end": [
+              -650,
+              14.02937788018434,
+              -211.37096774193583
+            ]
+          },
+          {
+            "era": "modern",
+            "vehicle": "Garnet touring coupe",
+            "frames": 315,
+            "end": [
+              -650,
+              14.031629224270311,
+              -211.4760304659479
+            ]
+          },
+          {
+            "era": "modern",
+            "vehicle": "Optimus Prime · cartoon truck",
+            "frames": 394,
+            "end": [
+              -650,
+              14.02937788018434,
+              -211.37096774193583
+            ]
+          }
+        ]
+      }
+    },
+    "drivingHud": {
+      "command": "node tools/check-driving-hud.mjs",
+      "result": {
+        "status": "PASS",
+        "brakeCases": 14,
+        "vehicleProfiles": 7,
+        "reverseTiers": 3,
+        "flightProfiles": 2,
+        "airbornePower": true,
+        "realKeyboardAndTouchRelease": true,
+        "paceLabels": [
+          "On foot",
+          "Walk 2×",
+          "Walk 3×"
+        ],
+        "hudStates": 4
+      }
+    },
+    "roofMixtape": {
+      "command": "node tools/check-roof-mixtape.mjs",
+      "result": {
+        "status": "PASS",
+        "eraChecks": 4,
+        "discoveryOrders": 2,
+        "persistedTrail": true,
+        "idempotentAward": true,
+        "playerActions": 5,
+        "autoplayOnReading": false
+      }
+    },
+    "roofLiquidMetal": {
+      "command": "node tools/check-roof-liquid-metal.mjs",
+      "status": "PASS",
+      "stdout": "Roof T-1000 passed: 38652 actual vertices on solid roof, 400 support rays, 13797 blocked interior sightlines from 1533 positions, 2 walking routes, a clear rooftop view, and both classic eras."
+    },
+    "mallSound": {
+      "command": "node tools/check-mall-sound.mjs",
+      "status": "PASS",
+      "stdout": "Mall sound passed: silent walking, Time-Out and Castle ambience, no coordinate-only 1880s leak, three-track loop, cassette selection/pause/resume, saved mute, and one audio context."
+    },
+    "neighborhoodIdentities": {
+      "command": "node tools/check-neighborhood-identities.mjs OUTPUT BASELINE_DIST",
+      "result": {
+        "ok": true,
+        "letters": [
+          {
+            "text": "The Madison",
+            "samples": 25,
+            "triangles": 737
+          },
+          {
+            "text": "MNOP",
+            "samples": 25,
+            "triangles": 217
+          },
+          {
+            "text": "on that mug",
+            "samples": 25,
+            "triangles": 808
+          }
+        ],
+        "marqueeText": {
+          "brick": [
+            "HARRISON FORD",
+            "Blade Runner",
+            "1980s feature 1982"
+          ],
+          "photo": [
+            "STEVEN SPIELBERG",
+            "Jurassic Park",
+            "1990s feature 1993"
+          ],
+          "modern": [
+            "A CHRISTOPHER NOLAN FILM",
+            "The Dark Knight",
+            "2000s feature 2008"
+          ]
+        },
+        "posterHashes": {
+          "brick": "c992f0b0c68126249f24a08a69f161a21ff384004b9846d73df7c4a1d2450d21",
+          "photo": "3c9fa537bf67cd1acd2cb90b27f34339d5195578aec5f5479eff14d7e0a5a419",
+          "modern": "2656122bd7da30b9807bd968a796a4e43eab2f0c88fe10e7cacb65302678f0c8"
+        },
+        "baseline": {
+          "checked": true,
+          "retainedInfillPlans": 32,
+          "retainedInfillMeshes": 2753,
+          "retainedTheatreMeshes": 519,
+          "nameAtlasExact": true
+        },
+        "cameras": [
+          "madison-front",
+          "madison-neighbors",
+          "mnop-north-door",
+          "courtyard-mug-door",
+          "la-reina-program"
+        ]
+      }
+    },
+    "neighborhoodInfill": {
+      "command": "node tools/check-neighborhood-infill.mjs",
+      "status": "PASS",
+      "metrics": {
+        "sceneryParcels": 33,
+        "protectedLotChecks": 2541,
+        "roadSamples": 13407,
+        "walkingSamples": 30168,
+        "facadeRays": 99,
+        "roofOverhangRays": 3489,
+        "headroomRays": 54,
+        "controlledCarStops": 99,
+        "parkedVehicleDoors": 48,
+        "eras": 3
+      },
+      "evidence": "Production check completed by classic_sign_references; result retained from the session tool output."
+    },
+    "sepulvedaApartments": {
+      "command": "node tools/check-sepulveda-apartments.mjs",
+      "status": "PASS",
+      "metrics": {
+        "materials": 15,
+        "triangles": 7171,
+        "roofRays": 78,
+        "wallRays": 7,
+        "approachRays": 3,
+        "walkingSamples": 612,
+        "routes": 48,
+        "stops": 12,
+        "landings": 3,
+        "controllerFrames": 19215,
+        "districtPalms": 344
+      },
+      "evidence": "Production check completed by classic_sign_references; result retained from the session tool output."
+    },
+    "courtyardApartments": {
+      "command": "node tools/check-courtyard-apartments.mjs",
+      "status": "PASS",
+      "metrics": {
+        "materials": 24,
+        "triangles": 36552,
+        "roofRays": 303,
+        "wallRays": 5,
+        "surfaceRays": 56,
+        "clearanceRays": 9,
+        "treeRays": 4,
+        "railChecks": 5,
+        "walkingSamples": 6939,
+        "walkingRoutes": 27,
+        "driveRoutes": 48,
+        "vehicleStops": 9,
+        "roofLandings": 30,
+        "roofRejections": 15,
+        "controllerFrames": 25350,
+        "palms": 344,
+        "homes": 62
+      },
+      "evidence": "Production check completed by classic_sign_references; result retained from the session tool output."
+    }
+  },
+  "browserUi": {
+    "hudLayout": {
+      "status": "PASS",
+      "cases": 24,
+      "review": "Rendered and measured through CUA cloud browser using the production HTML/CSS and controller-produced HUD states",
+      "productionHashes": {
+        "index.html": "69b8d532c241c4a465bb14f6592adc03876c79e209b305b26cfb514733be17c0",
+        "style.css": "a957bebd289fad805ef9716864e0f4aaf4670263ed859ef3139ffc06e24ee613",
+        "progress.css": "1f5342ccf22f6a7c4d58aafe76520c1e30dd135f2d4f770c1a3525b03b8334e3"
+      },
+      "pointer": "Fine pointer; narrow viewport rules verify 44px touch actions",
+      "rows": [
+        {
+          "state": "on-foot",
+          "width": 1366,
+          "height": 768,
+          "hudHeight": 0,
+          "hudWidth": 0,
+          "footerHeight": 51.375,
+          "sceneHeight": 628.625,
+          "keyGraphics": 3,
+          "errors": []
+        },
+        {
+          "state": "on-foot",
+          "width": 1024,
+          "height": 768,
+          "hudHeight": 0,
+          "hudWidth": 0,
+          "footerHeight": 51.375,
+          "sceneHeight": 628.625,
+          "keyGraphics": 3,
+          "errors": []
+        },
+        {
+          "state": "on-foot",
+          "width": 768,
+          "height": 1024,
+          "hudHeight": 0,
+          "hudWidth": 0,
+          "footerHeight": 98.375,
+          "sceneHeight": 799.09375,
+          "keyGraphics": 3,
+          "errors": []
+        },
+        {
+          "state": "on-foot",
+          "width": 390,
+          "height": 844,
+          "hudHeight": 0,
+          "hudWidth": 0,
+          "footerHeight": 53,
+          "sceneHeight": 632.96875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "on-foot",
+          "width": 320,
+          "height": 640,
+          "hudHeight": 0,
+          "hudWidth": 0,
+          "footerHeight": 89,
+          "sceneHeight": 392.96875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "on-foot",
+          "width": 844,
+          "height": 390,
+          "hudHeight": 0,
+          "hudWidth": 0,
+          "footerHeight": 51.375,
+          "sceneHeight": 212.09375,
+          "keyGraphics": 3,
+          "errors": []
+        },
+        {
+          "state": "ferrari",
+          "width": 1366,
+          "height": 768,
+          "hudHeight": 44,
+          "hudWidth": 283.34375,
+          "footerHeight": 51,
+          "sceneHeight": 629,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ferrari",
+          "width": 1024,
+          "height": 768,
+          "hudHeight": 44,
+          "hudWidth": 283.34375,
+          "footerHeight": 51,
+          "sceneHeight": 629,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ferrari",
+          "width": 768,
+          "height": 1024,
+          "hudHeight": 44,
+          "hudWidth": 283.34375,
+          "footerHeight": 51,
+          "sceneHeight": 846.46875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ferrari",
+          "width": 390,
+          "height": 844,
+          "hudHeight": 54,
+          "hudWidth": 287.34375,
+          "footerHeight": 53,
+          "sceneHeight": 632.96875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ferrari",
+          "width": 320,
+          "height": 640,
+          "hudHeight": 103,
+          "hudWidth": 240,
+          "footerHeight": 89,
+          "sceneHeight": 392.96875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ferrari",
+          "width": 844,
+          "height": 390,
+          "hudHeight": 44,
+          "hudWidth": 283.34375,
+          "footerHeight": 51,
+          "sceneHeight": 212.46875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "airwolf",
+          "width": 1366,
+          "height": 768,
+          "hudHeight": 83,
+          "hudWidth": 500,
+          "footerHeight": 51,
+          "sceneHeight": 629,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "airwolf",
+          "width": 1024,
+          "height": 768,
+          "hudHeight": 83,
+          "hudWidth": 500,
+          "footerHeight": 51,
+          "sceneHeight": 629,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "airwolf",
+          "width": 768,
+          "height": 1024,
+          "hudHeight": 83,
+          "hudWidth": 500,
+          "footerHeight": 98,
+          "sceneHeight": 799.46875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "airwolf",
+          "width": 390,
+          "height": 844,
+          "hudHeight": 124.25,
+          "hudWidth": 310,
+          "footerHeight": 53,
+          "sceneHeight": 632.96875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "airwolf",
+          "width": 320,
+          "height": 640,
+          "hudHeight": 152,
+          "hudWidth": 240,
+          "footerHeight": 89,
+          "sceneHeight": 392.96875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "airwolf",
+          "width": 844,
+          "height": 390,
+          "hudHeight": 83,
+          "hudWidth": 500,
+          "footerHeight": 51,
+          "sceneHeight": 212.46875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ecto",
+          "width": 1366,
+          "height": 768,
+          "hudHeight": 44,
+          "hudWidth": 197.546875,
+          "footerHeight": 51,
+          "sceneHeight": 629,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ecto",
+          "width": 1024,
+          "height": 768,
+          "hudHeight": 44,
+          "hudWidth": 197.546875,
+          "footerHeight": 51,
+          "sceneHeight": 629,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ecto",
+          "width": 768,
+          "height": 1024,
+          "hudHeight": 44,
+          "hudWidth": 197.546875,
+          "footerHeight": 51,
+          "sceneHeight": 846.46875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ecto",
+          "width": 390,
+          "height": 844,
+          "hudHeight": 54,
+          "hudWidth": 199.546875,
+          "footerHeight": 53,
+          "sceneHeight": 632.96875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ecto",
+          "width": 320,
+          "height": 640,
+          "hudHeight": 54,
+          "hudWidth": 189.203125,
+          "footerHeight": 89,
+          "sceneHeight": 392.96875,
+          "keyGraphics": 0,
+          "errors": []
+        },
+        {
+          "state": "ecto",
+          "width": 844,
+          "height": 390,
+          "hudHeight": 44,
+          "hudWidth": 197.546875,
+          "footerHeight": 51,
+          "sceneHeight": 212.46875,
+          "keyGraphics": 0,
+          "errors": []
+        }
+      ]
+    },
+    "cassetteInteraction": {
+      "status": "PASS",
+      "evidence": "Managed-preview review by recovered_change_review and root",
+      "checks": [
+        "Open works",
+        "Play starts existing music",
+        "Pause works",
+        "Reading Side B immediately shows hidden note found in WebGL fallback",
+        "Returning to Side A retains the session-local clue state",
+        "Fallback reading does not award a 3D discovery"
+      ]
+    },
+    "limits": [
+      "Production HTML/CSS and controller-generated HUD states were measured in the cloud browser with a fine pointer. Narrow viewport rules exercise 44px touch actions; this is not real-device emulation.",
+      "Ground driving and braking use the production Node integrator, not a browser GPU driving session."
+    ],
+    "temporaryFixtureRemoved": true
+  },
+  "nativeReview": {
+    "approvedViewCount": 16,
+    "frames": [
+      {
+        "id": "madison-front",
+        "file": "verification/release-126/qa-frames/photo-madison-front-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            124,
+            1.64,
+            46.5
+          ],
+          "look": [
+            140.74,
+            3.5,
+            46.5
+          ],
+          "fov": 68,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "0fcfba5ecdbd8079feba6981eb11648f031803cb96b12bb5c9c4edd924371bab",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-photo-receipt.json"
+      },
+      {
+        "id": "madison-neighbors",
+        "file": "verification/release-126/qa-frames/photo-madison-neighbors-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            116.87,
+            6.5,
+            45.88
+          ],
+          "look": [
+            141.05,
+            4.1,
+            46.19
+          ],
+          "fov": 79,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "452fed72bc200204040b33712e0940b5bd67db9d5714643dece5987e041f87ce",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-photo-receipt.json"
+      },
+      {
+        "id": "mnop-north-door",
+        "file": "verification/release-126/qa-frames/photo-mnop-north-door-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            142.445,
+            1.64,
+            -373.24
+          ],
+          "look": [
+            142.445,
+            1.6,
+            -368.9
+          ],
+          "fov": 48,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "dbf277516061c6c3125425d26d6fbd46d350598b20854e6a3e5c5dfe29cc09ee",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-photo-receipt.json"
+      },
+      {
+        "id": "courtyard-mug-door",
+        "file": "verification/release-126/qa-frames/photo-courtyard-mug-door-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            171.678,
+            2.28,
+            -416.64
+          ],
+          "look": [
+            171.678,
+            2.19,
+            -420.9614
+          ],
+          "fov": 48,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "d04482e0115574e79a9ee9e1e438cb7c6b590c7f96bad9784ea5c9c3f15da737",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-photo-receipt.json"
+      },
+      {
+        "id": "la-reina-program",
+        "file": "verification/release-126/qa-frames/photo-la-reina-program-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            377.5045955956076,
+            1.5299999999999998,
+            125.06851454590951
+          ],
+          "look": [
+            379.9402154185441,
+            5.505746856022107,
+            151.26140969093154
+          ],
+          "fov": 66,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "b9a80f02f79d52651399bf0fa075f5bb17ad7422037a1ef2c96f2692b7d8f89d",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-photo-receipt.json"
+      },
+      {
+        "id": "rtd-sign-front",
+        "file": "verification/release-126/qa-frames/photo-rtd-sign-front-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            6.107441463478613,
+            1.7,
+            98.15502413130737
+          ],
+          "look": [
+            6.251182961225686,
+            2.64,
+            95.75933250218951
+          ],
+          "fov": 42,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "7ed4b48cd501aaf41e58d96c6755c8167fe87bd602e30cf7babd0ac44115e87a",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-photo-receipt.json"
+      },
+      {
+        "id": "roof-tape-close",
+        "file": "verification/release-126/qa-frames/photo-roof-tape-close-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -17.98,
+            16.97,
+            14.508000000000003
+          ],
+          "look": [
+            -17.98,
+            16.42,
+            13.64
+          ],
+          "fov": 45,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "058c07590691ade9d9da6cf1cdb4f462fdb3ebe17241d69227bc2a7d2991db1e",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-photo-receipt.json"
+      },
+      {
+        "id": "la-reina-program",
+        "file": "verification/release-126/qa-frames/brick-la-reina-program-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            377.5045955956076,
+            1.5299999999999998,
+            125.06851454590951
+          ],
+          "look": [
+            379.9402154185441,
+            5.505746856022107,
+            151.26140969093154
+          ],
+          "fov": 66,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "15ff8a98e3d1f413229c87e5d7c7bc381ba5c0a75ba59bbe90b55b55eae3e9d2",
+        "era": "brick",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-brick-receipt.json"
+      },
+      {
+        "id": "liquid-metal",
+        "file": "verification/release-126/qa-frames/brick-liquid-metal-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            27.59,
+            17.11,
+            5.58
+          ],
+          "look": [
+            25.419999999999998,
+            15.657064248884595,
+            5.58
+          ],
+          "fov": 42,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "db0fa23873eeb3d027026ebf3d20edf55a5d8742dfd0ee7fc62f8aa2cf3dc557",
+        "era": "brick",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-brick-receipt.json"
+      },
+      {
+        "id": "roof-tape-close",
+        "file": "verification/release-126/qa-frames/brick-roof-tape-close-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -17.98,
+            16.97,
+            14.508000000000003
+          ],
+          "look": [
+            -17.98,
+            16.42,
+            13.64
+          ],
+          "fov": 45,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "d9c0109f79642fd9bdbf58ae180681938db9b206d8b7646844c823131901329e",
+        "era": "brick",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-brick-receipt.json"
+      },
+      {
+        "id": "rtd-sign-front",
+        "file": "verification/release-126/qa-frames/brick-rtd-sign-front-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            6.107441463478613,
+            1.7,
+            98.15502413130737
+          ],
+          "look": [
+            6.251182961225686,
+            2.64,
+            95.75933250218951
+          ],
+          "fov": 42,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "81594368e2441510bda8cd38cb3eee6b61a19ba099a7afb8a47d3fef87f4f74e",
+        "era": "brick",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-brick-receipt.json"
+      },
+      {
+        "id": "la-reina-program",
+        "file": "verification/release-126/qa-frames/modern-la-reina-program-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            377.5045955956076,
+            1.5299999999999998,
+            125.06851454590951
+          ],
+          "look": [
+            379.9402154185441,
+            5.505746856022107,
+            151.26140969093154
+          ],
+          "fov": 66,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "a175c3e18daaa896d14d93e97010ea6b7f95df1c73257e9ed1b8de1fe4017905",
+        "era": "modern",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-modern-receipt.json"
+      },
+      {
+        "id": "dam-north-arrow-approach",
+        "file": "verification/release-126/qa-frames/photo-dam-north-arrow-approach-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -248,
+            1.64,
+            -62.93
+          ],
+          "look": [
+            -248,
+            8.717097566830969,
+            -113.15
+          ],
+          "fov": 70,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "243c673273a5220b774b7bdd23397cd865014683470d5b4ddeaea924f2e67dcf",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-dam-receipt.json"
+      },
+      {
+        "id": "dam-north-crest-opening",
+        "file": "verification/release-126/qa-frames/photo-dam-north-crest-opening-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -248,
+            15.12529411764706,
+            -119.66
+          ],
+          "look": [
+            -248,
+            16.505944851728177,
+            -147.25
+          ],
+          "fov": 68,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "cf4da22cad7c96eb43cc8817f3f93ccb9b196ed6e68908eef36d0687c99600a0",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-dam-receipt.json"
+      },
+      {
+        "id": "dam-north-alignment",
+        "file": "verification/release-126/qa-frames/photo-dam-north-alignment-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -227.85,
+            56.64,
+            -32.55
+          ],
+          "look": [
+            -248,
+            7.961675724584531,
+            -113.15
+          ],
+          "fov": 76,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "379e11c0eb21abc0c2c00061f98c30811f386f07d1e22d45cc718b9415fc698e",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-dam-receipt.json"
+      },
+      {
+        "id": "rtd-sign-back-clear",
+        "file": "verification/release-126/qa-frames/photo-rtd-sign-back-clear-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            92.29700000000001,
+            1.7,
+            31.569999999999993
+          ],
+          "look": [
+            94.697,
+            2.64,
+            31.569999999999993
+          ],
+          "fov": 42,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "sha256": "72e4c10e72b55d157c7bc07da655520ce26926b40d9b89e6f15fb8dc2c53cd3f",
+        "era": "photo",
+        "approved": true,
+        "sourceReceipt": "verification/release-126/qa-rtd-back-receipt.json"
+      }
+    ],
+    "excludedFrames": [
+      {
+        "era": "photo",
+        "id": "rtd-sign-back",
+        "replacement": "photo:rtd-sign-back-clear",
+        "reason": "Superseded camera, excluded from approved native views and preview."
+      }
+    ],
+    "receipts": [
+      {
+        "file": "verification/release-126/qa-photo-receipt.json",
+        "sha256": "df115934bc447eae7bdf5480f148913213992473364cd896326ae8651f9db9cb",
+        "era": "photo",
+        "sourceManifestSha256": "a5c38d3bfdd6ebd74b3312677c21e8992d321b92292a2cb5ec8a315a8e7bd651",
+        "geometrySha256": "b0b2913fc0925aeadaa709f448af563c5e3feb4f756fce2fcc736df57b3e4f64",
+        "sceneJsonSha256": "b86c5ea518b98955be069ec2ff894d659e18915f65b396599cbec26493fbfb2f",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+        "rendererSha256": "c311164773d1d877660194698add6c075fa5740723c0a75aa84e2c991abdee07",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "approvedFrameIds": [
+          "madison-front",
+          "madison-neighbors",
+          "mnop-north-door",
+          "courtyard-mug-door",
+          "la-reina-program",
+          "rtd-sign-front",
+          "roof-tape-close"
+        ]
+      },
+      {
+        "file": "verification/release-126/qa-brick-receipt.json",
+        "sha256": "345690cc0bee3db687b17daf5bcbbf7b5e228f87c501f5163f51890d34dce96d",
+        "era": "brick",
+        "sourceManifestSha256": "9a0ef633949852cc7d353b67aed918e1bd9050155071e0e52419a407fa45b180",
+        "geometrySha256": "06abfcc52eeed1a7a35950485f93e509aa07dfdbc06ee7a278becc2d1dcfa47f",
+        "sceneJsonSha256": "77c8c36f1c47589d040188ae379f97d541d814a9404cfe60e85235a65e092716",
+        "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af",
+        "rendererSha256": "c311164773d1d877660194698add6c075fa5740723c0a75aa84e2c991abdee07",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "approvedFrameIds": [
+          "la-reina-program",
+          "liquid-metal",
+          "roof-tape-close",
+          "rtd-sign-front"
+        ]
+      },
+      {
+        "file": "verification/release-126/qa-modern-receipt.json",
+        "sha256": "4db81bb5bccd5fe38598a8c2dacc09826d4607539bb4f1c301cac7fe18eb346f",
+        "era": "modern",
+        "sourceManifestSha256": "3b28bbb6c137dda9bcf90ee7420ce627d9f1f011a143ebe5ecb7fb501ed5902b",
+        "geometrySha256": "0d3b72d23a2a5664ec11e9cc3821b3b82d2844514db8a1a0e4f51bf13eb3e32f",
+        "sceneJsonSha256": "5a51481ab06adbd2f837b5b207d39d2cfbac48abba63a2f5f6a01f671997f5d3",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+        "rendererSha256": "c311164773d1d877660194698add6c075fa5740723c0a75aa84e2c991abdee07",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "approvedFrameIds": [
+          "la-reina-program"
+        ]
+      },
+      {
+        "file": "verification/release-126/qa-dam-receipt.json",
+        "sha256": "d64816445041820422dc0fce1e242bef30998cac38436bba6a05ff6312e607b4",
+        "era": "photo",
+        "sourceManifestSha256": "a5c38d3bfdd6ebd74b3312677c21e8992d321b92292a2cb5ec8a315a8e7bd651",
+        "geometrySha256": "b0b2913fc0925aeadaa709f448af563c5e3feb4f756fce2fcc736df57b3e4f64",
+        "sceneJsonSha256": "b86c5ea518b98955be069ec2ff894d659e18915f65b396599cbec26493fbfb2f",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+        "rendererSha256": "c311164773d1d877660194698add6c075fa5740723c0a75aa84e2c991abdee07",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "approvedFrameIds": [
+          "dam-north-arrow-approach",
+          "dam-north-crest-opening",
+          "dam-north-alignment"
+        ]
+      },
+      {
+        "file": "verification/release-126/qa-rtd-back-receipt.json",
+        "sha256": "ec2bd47da4f4c433d1ff4582beb7df096283a6d6eddcd3dcf1bbb66ca5415b62",
+        "era": "photo",
+        "sourceManifestSha256": "a5c38d3bfdd6ebd74b3312677c21e8992d321b92292a2cb5ec8a315a8e7bd651",
+        "geometrySha256": "b0b2913fc0925aeadaa709f448af563c5e3feb4f756fce2fcc736df57b3e4f64",
+        "sceneJsonSha256": "b86c5ea518b98955be069ec2ff894d659e18915f65b396599cbec26493fbfb2f",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+        "rendererSha256": "c311164773d1d877660194698add6c075fa5740723c0a75aa84e2c991abdee07",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "approvedFrameIds": [
+          "rtd-sign-back-clear"
+        ]
+      }
+    ],
+    "publicationSceneEquivalence": {
+      "schema": 1,
+      "release": 126,
+      "reviewer": "classic_sign_references",
+      "result": "pass",
+      "priorSource": "verification/release-126/final-dist",
+      "publicationSource": "verification/release-126/publish-dist",
+      "sourceSnapshotComparison": {
+        "files": 575,
+        "added": [],
+        "removed": [],
+        "changed": [
+          {
+            "file": "roof-mixtape-player.mjs",
+            "priorSha256": "0b303e32e93bee9d865cea1fc976bfd96c6e7e6ad0e39bbe321e31b1418bdb0f",
+            "publishSha256": "bec2d28cab694ef53907874cac0ec7163b66f3963c476aff31540dc5dd5ac44b"
+          },
+          {
+            "file": "style.css",
+            "priorSha256": "2d29d9ea9bac8943cca1488bdeec499e66f6252377cb18890f16ef90aa1fde50",
+            "publishSha256": "a957bebd289fad805ef9716864e0f4aaf4670263ed859ef3139ffc06e24ee613"
+          }
+        ],
+        "onlyModuleDelta": "roof-mixtape-player.mjs",
+        "changeDescriptions": {
+          "roof-mixtape-player.mjs": "Session-local noteRead flag keeps the cassette clue display correct when saved discovery state is unavailable.",
+          "style.css": "Small-screen Airwolf control-row wrapping at max-width 360px."
+        }
+      },
+      "sceneDependencyIsolation": {
+        "sceneExportRoots": [
+          "architecture.mjs",
+          "motorcars.mjs",
+          "mall-lighting.mjs",
+          "vendor/three.module.min.js"
+        ],
+        "reachableModuleCount": 250,
+        "playerReachableFromSceneExport": false,
+        "playerImporters": [
+          "walk.mjs"
+        ],
+        "dynamicImports": 0,
+        "directionNote": "The UI player imports roof-keepsake.mjs artwork. No scene module imports the UI player; walk.mjs is the only importer."
+      },
+      "priorSourceModuleDigest": "5259c6ffd163029c5d91bf4e9b73a0ece543fd8c29e3e84a7a78f05e82619556",
+      "publicationSourceModuleDigest": "e3f80a8b6e9ce3b6b577ef2702c6fc3a3bc9ddc0c9fc9b3349304b20cb2ab488",
+      "fontManifestNote": "All 11 font files and hashes are exact. Three bundled-font absolute paths differ solely by the final-dist versus publish-dist snapshot root.",
+      "eras": [
+        {
+          "era": "photo",
+          "result": "exact scene equivalence",
+          "sceneBinSha256": "b0b2913fc0925aeadaa709f448af563c5e3feb4f756fce2fcc736df57b3e4f64",
+          "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+          "recordCount": 1527,
+          "recordsSha256": "26178fc420a40c3bf3fce98710f17a2bad1e22a76b13b9f35e9f17e519b5658d",
+          "vertices": 5979132,
+          "triangles": 1993044,
+          "textures": 301,
+          "textureFilesAndHashesSha256": "beba78dee725d5c993fa27b33d148197f7f2954c54a690cf0a94a1ff118bfa39",
+          "allTextureFilesByteIdentical": true,
+          "allGeometryAndMaterialRecordsByteIdentical": true,
+          "allLightingByteIdentical": true,
+          "sceneJsonOnlyChangedKey": "sourceModuleDigest",
+          "sceneJsonExactAfterDigestSubstitution": true,
+          "priorSceneJsonSha256": "b86c5ea518b98955be069ec2ff894d659e18915f65b396599cbec26493fbfb2f",
+          "publishSceneJsonSha256": "e9cd13a6e18905c996c48c8971310ff5291c33b13c5fa58ee87387ae2aa0170d",
+          "priorManifestSha256": "a5c38d3bfdd6ebd74b3312677c21e8992d321b92292a2cb5ec8a315a8e7bd651",
+          "publishManifestSha256": "dd3f8460190979b7bffeb95d9f5a3b96fb06b11bb2186e81a5aac7a06ea73e9c",
+          "validatedFilesPerExport": {
+            "modules": 276,
+            "assets": 15,
+            "outputs": 304,
+            "fonts": 11
+          }
+        },
+        {
+          "era": "brick",
+          "result": "exact scene equivalence",
+          "sceneBinSha256": "06abfcc52eeed1a7a35950485f93e509aa07dfdbc06ee7a278becc2d1dcfa47f",
+          "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af",
+          "recordCount": 1483,
+          "recordsSha256": "c04e37c07fcb1fa953cf2b1dc6a088cff714af70db6e406ba2c2bd530be02fc0",
+          "vertices": 5815080,
+          "triangles": 1938360,
+          "textures": 295,
+          "textureFilesAndHashesSha256": "572078b6565506d73dedadc5dcc37165ede8d0c83bde59b2431ae7bb140f96e1",
+          "allTextureFilesByteIdentical": true,
+          "allGeometryAndMaterialRecordsByteIdentical": true,
+          "allLightingByteIdentical": true,
+          "sceneJsonOnlyChangedKey": "sourceModuleDigest",
+          "sceneJsonExactAfterDigestSubstitution": true,
+          "priorSceneJsonSha256": "77c8c36f1c47589d040188ae379f97d541d814a9404cfe60e85235a65e092716",
+          "publishSceneJsonSha256": "71141fa1d740a3627396037bf6f697f095b5cb9fa235fb60ed030119fec7c4b7",
+          "priorManifestSha256": "9a0ef633949852cc7d353b67aed918e1bd9050155071e0e52419a407fa45b180",
+          "publishManifestSha256": "6506ef70bf2dbbf20a233e5e0d6ba593ee96a0e9f2c1901a79866bd4498613f1",
+          "validatedFilesPerExport": {
+            "modules": 276,
+            "assets": 15,
+            "outputs": 298,
+            "fonts": 11
+          }
+        },
+        {
+          "era": "modern",
+          "result": "exact scene equivalence",
+          "sceneBinSha256": "0d3b72d23a2a5664ec11e9cc3821b3b82d2844514db8a1a0e4f51bf13eb3e32f",
+          "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+          "recordCount": 1169,
+          "recordsSha256": "ac0b51c239e7dcb42734bbb7565e2a93f7be553537e8bd9585b23c3a914d06e8",
+          "vertices": 4336719,
+          "triangles": 1445573,
+          "textures": 237,
+          "textureFilesAndHashesSha256": "5c10079f840e79a2c48f0db4b729992e6d74bed0ebc2cc5531d34d6f0420f8fc",
+          "allTextureFilesByteIdentical": true,
+          "allGeometryAndMaterialRecordsByteIdentical": true,
+          "allLightingByteIdentical": true,
+          "sceneJsonOnlyChangedKey": "sourceModuleDigest",
+          "sceneJsonExactAfterDigestSubstitution": true,
+          "priorSceneJsonSha256": "5a51481ab06adbd2f837b5b207d39d2cfbac48abba63a2f5f6a01f671997f5d3",
+          "publishSceneJsonSha256": "456cd7b2145f33b8d0e3595ac42b1a370a6aead7ca850b8096864cc904a2ee32",
+          "priorManifestSha256": "3b28bbb6c137dda9bcf90ee7420ce627d9f1f011a143ebe5ecb7fb501ed5902b",
+          "publishManifestSha256": "0a9acd2e8fb47ee37520d8973217775dafdef15954e6d616d335235610141ca2",
+          "validatedFilesPerExport": {
+            "modules": 276,
+            "assets": 15,
+            "outputs": 240,
+            "fonts": 11
+          }
+        }
+      ],
+      "retainedEvidence": "Existing QA and fallback frames rendered from final-photo/final-brick/final-modern remain bound to identical publication geometry, material records, texture bytes, and lighting. No rerenders are needed for the two UI-only changes.",
+      "sourceEditsPerformed": false,
+      "rerendersPerformed": false
+    },
+    "sourceAndImageHashesVerified": true,
+    "approval": "All seven identity views approved by classic_sign_references. Rooftop, RTD, T-1000, all three dam views and corrected RTD reverse view approved by root.",
+    "limits": "Native GLES 3.2, 24-bit depth, actual production geometry and artwork, approximate material lighting, no local shadows. Not browser GPU performance validation."
+  },
+  "fallbackReview": {
+    "visibility": {
+      "method": "Exact frozen primitive/artwork deltas, conservative frustum cull, then before/after depth-tested 640×360 masks. Every nonzero visible pixel is included. Canonical reusable cells are identified by the production still controller.",
+      "atlasHandling": "Physical primitives are compared without UV allocation. Each matched primitive compares decoded actual artwork pixels and orientation at its old/new UV bounds. Ancestor names do not affect rendered identity.",
+      "activeControllerCells": 238,
+      "activeControllerSheets": 113,
+      "cameraCounts": {
+        "brick": {
+          "activeCanonicalPoses": 58,
+          "frustumSurvivors": 47
+        },
+        "photo": {
+          "activeCanonicalPoses": 104,
+          "frustumSurvivors": 77
+        },
+        "modern": {
+          "activeCanonicalPoses": 33,
+          "frustumSurvivors": 23
+        }
+      },
+      "maskReceipts": {
+        "baseline-brick": {
+          "path": "verification/release-126/fallback-masks/baseline-brick-render-receipt.json",
+          "sha256": "d4e492b70b9ead0617447453c0dda5d8363e396463fc2f7ca78f00c684131b14",
+          "sourceManifest": {
+            "verified": true,
+            "manifestSha256": "8463c558025713cdfab1e011874d57e5ddd7c825c0344043a9bd2a233488d164",
+            "distRoot": "verification/release-125/final-dist",
+            "era": "brick",
+            "files": {
+              "modules": 273,
+              "assets": 15,
+              "outputs": 298
+            }
+          },
+          "frames": 47,
+          "nonzeroFrames": 9
+        },
+        "final-brick": {
+          "path": "verification/release-126/fallback-masks/final-brick-render-receipt.json",
+          "sha256": "17ae81a9296b39df2b5ec911ae2af371427ee675e72468f2dbab55764b6ea096",
+          "sourceManifest": {
+            "verified": true,
+            "manifestSha256": "cd23993d0ec080907f853b164f434817ae1427619256685f141c951abeb1b7d8",
+            "distRoot": "verification/release-126/final-dist",
+            "era": "brick",
+            "files": {
+              "modules": 276,
+              "assets": 15,
+              "outputs": 298
+            }
+          },
+          "frames": 47,
+          "nonzeroFrames": 9
+        },
+        "baseline-photo": {
+          "path": "verification/release-126/fallback-masks/baseline-photo-render-receipt.json",
+          "sha256": "868f55cc011e078de42b2e0082f6d0d17571b326b096a27aa29e7ae6a3a09eb1",
+          "sourceManifest": {
+            "verified": true,
+            "manifestSha256": "0ff91cba1f3ab18e8e610442d695971c8d756ef09dc91eaf76539ad3b7e7a525",
+            "distRoot": "verification/release-125/final-dist",
+            "era": "photo",
+            "files": {
+              "modules": 273,
+              "assets": 15,
+              "outputs": 304
+            }
+          },
+          "frames": 77,
+          "nonzeroFrames": 13
+        },
+        "final-photo": {
+          "path": "verification/release-126/fallback-masks/final-photo-render-receipt.json",
+          "sha256": "0dd909d5e1c09acf102351aaca3b7c13c1e2bf3f7881092c3549ae117771bca2",
+          "sourceManifest": {
+            "verified": true,
+            "manifestSha256": "90108e6f5ce18b1f5fa29b2965623cb0dbaf8e4d7606fecc1df079ae089f583a",
+            "distRoot": "verification/release-126/final-dist",
+            "era": "photo",
+            "files": {
+              "modules": 276,
+              "assets": 15,
+              "outputs": 304
+            }
+          },
+          "frames": 77,
+          "nonzeroFrames": 14
+        },
+        "baseline-modern": {
+          "path": "verification/release-126/fallback-masks/baseline-modern-render-receipt.json",
+          "sha256": "0b2907eb58910111b4d7b03b8a869afa5d9aabd4c2c7f6ed42a3da786a5f574f",
+          "sourceManifest": {
+            "verified": true,
+            "manifestSha256": "4ef9c90a5af71b1e4b591218095b975f280e52f9095b4290dcdd8da43c19ab44",
+            "distRoot": "verification/release-125/final-dist",
+            "era": "modern",
+            "files": {
+              "modules": 273,
+              "assets": 15,
+              "outputs": 240
+            }
+          },
+          "frames": 23,
+          "nonzeroFrames": 5
+        },
+        "final-modern": {
+          "path": "verification/release-126/fallback-masks/final-modern-render-receipt.json",
+          "sha256": "f984006136b0c19f7a59f3eb33515c3888b004f7b430d6b6f827828079ade2c4",
+          "sourceManifest": {
+            "verified": true,
+            "manifestSha256": "b41df8ec3fc237f96630964ca003b363d84e8ee768443466105d3ae3b5da4223",
+            "distRoot": "verification/release-126/final-dist",
+            "era": "modern",
+            "files": {
+              "modules": 276,
+              "assets": 15,
+              "outputs": 240
+            }
+          },
+          "frames": 23,
+          "nonzeroFrames": 8
+        }
+      },
+      "selectedViewIds": [
+        "courtyard-apartments-court",
+        "encino-ihop",
+        "gelsons-market",
+        "intersection",
+        "la-reina-theatre",
+        "mobil-station",
+        "mulberry-pizza",
+        "retrowave-horizon",
+        "sepulveda-dam",
+        "time-machine",
+        "valley-center",
+        "valley-executive-tower",
+        "valley-office-plaza",
+        "ventura-view"
+      ],
+      "selectedCellCount": 55,
+      "selectedSheetCount": 16,
+      "selectedCells": [
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "brick",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 16,
+            "final": 5
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "brick",
+          "mode": "night",
+          "maskPixels": {
+            "baseline": 16,
+            "final": 5
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "brick",
+          "mode": "cloudy",
+          "maskPixels": {
+            "baseline": 16,
+            "final": 5
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "brick",
+          "mode": "sunset",
+          "maskPixels": {
+            "baseline": 16,
+            "final": 5
+          }
+        },
+        {
+          "file": "photo-views/retrowave-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "brick",
+          "mode": "retrowave",
+          "maskPixels": {
+            "baseline": 16,
+            "final": 5
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 15,
+            "final": 4
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "photo",
+          "mode": "night",
+          "maskPixels": {
+            "baseline": 15,
+            "final": 4
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "photo",
+          "mode": "cloudy",
+          "maskPixels": {
+            "baseline": 15,
+            "final": 4
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "photo",
+          "mode": "sunset",
+          "maskPixels": {
+            "baseline": 15,
+            "final": 4
+          }
+        },
+        {
+          "file": "photo-views/retrowave-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "photo",
+          "mode": "retrowave",
+          "maskPixels": {
+            "baseline": 15,
+            "final": 4
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "modern",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 5,
+            "final": 5
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "modern",
+          "mode": "night",
+          "maskPixels": {
+            "baseline": 5,
+            "final": 5
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "modern",
+          "mode": "cloudy",
+          "maskPixels": {
+            "baseline": 5,
+            "final": 5
+          }
+        },
+        {
+          "file": "photo-views/sky-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "modern",
+          "mode": "sunset",
+          "maskPixels": {
+            "baseline": 5,
+            "final": 5
+          }
+        },
+        {
+          "file": "photo-views/retrowave-ventura-view.webp",
+          "id": "ventura-view",
+          "era": "modern",
+          "mode": "retrowave",
+          "maskPixels": {
+            "baseline": 5,
+            "final": 5
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "brick",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 213
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "brick",
+          "mode": "night",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 213
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "brick",
+          "mode": "cloudy",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 213
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "brick",
+          "mode": "sunset",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 213
+          }
+        },
+        {
+          "file": "photo-views/retrowave-intersection.webp",
+          "id": "intersection",
+          "era": "brick",
+          "mode": "retrowave",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 213
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 213
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "photo",
+          "mode": "night",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 213
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "photo",
+          "mode": "cloudy",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 213
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "photo",
+          "mode": "sunset",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 213
+          }
+        },
+        {
+          "file": "photo-views/retrowave-intersection.webp",
+          "id": "intersection",
+          "era": "photo",
+          "mode": "retrowave",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 213
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "modern",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 0,
+            "final": 210
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "modern",
+          "mode": "night",
+          "maskPixels": {
+            "baseline": 0,
+            "final": 210
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "modern",
+          "mode": "cloudy",
+          "maskPixels": {
+            "baseline": 0,
+            "final": 210
+          }
+        },
+        {
+          "file": "photo-views/sky-intersection.webp",
+          "id": "intersection",
+          "era": "modern",
+          "mode": "sunset",
+          "maskPixels": {
+            "baseline": 0,
+            "final": 210
+          }
+        },
+        {
+          "file": "photo-views/retrowave-intersection.webp",
+          "id": "intersection",
+          "era": "modern",
+          "mode": "retrowave",
+          "maskPixels": {
+            "baseline": 0,
+            "final": 210
+          }
+        },
+        {
+          "file": "photo-views/valley-executive-tower.webp",
+          "id": "valley-executive-tower",
+          "era": "brick",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 7,
+            "final": 6
+          }
+        },
+        {
+          "file": "photo-views/valley-executive-tower.webp",
+          "id": "valley-executive-tower",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 7,
+            "final": 6
+          }
+        },
+        {
+          "file": "photo-views/valley-executive-tower.webp",
+          "id": "valley-executive-tower",
+          "era": "modern",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 4,
+            "final": 4
+          }
+        },
+        {
+          "file": "photo-views/valley-center.webp",
+          "id": "valley-center",
+          "era": "brick",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 22,
+            "final": 13
+          }
+        },
+        {
+          "file": "photo-views/valley-center.webp",
+          "id": "valley-center",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 22,
+            "final": 13
+          }
+        },
+        {
+          "file": "photo-views/valley-office-plaza.webp",
+          "id": "valley-office-plaza",
+          "era": "brick",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 4,
+            "final": 691
+          }
+        },
+        {
+          "file": "photo-views/valley-office-plaza.webp",
+          "id": "valley-office-plaza",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 4,
+            "final": 711
+          }
+        },
+        {
+          "file": "photo-views/valley-office-plaza.webp",
+          "id": "valley-office-plaza",
+          "era": "modern",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 0,
+            "final": 709
+          }
+        },
+        {
+          "file": "photo-views/la-reina-theatre.webp",
+          "id": "la-reina-theatre",
+          "era": "brick",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 5572,
+            "final": 5572
+          }
+        },
+        {
+          "file": "photo-views/la-reina-theatre.webp",
+          "id": "la-reina-theatre",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 6879,
+            "final": 6879
+          }
+        },
+        {
+          "file": "photo-views/la-reina-theatre.webp",
+          "id": "la-reina-theatre",
+          "era": "modern",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 6879,
+            "final": 6879
+          }
+        },
+        {
+          "file": "photo-views/gelsons-market.webp",
+          "id": "gelsons-market",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 2,
+            "final": 2
+          }
+        },
+        {
+          "file": "photo-views/gelsons-market.webp",
+          "id": "gelsons-market",
+          "era": "modern",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 2,
+            "final": 2
+          }
+        },
+        {
+          "file": "photo-views/encino-ihop.webp",
+          "id": "encino-ihop",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 18,
+            "final": 17
+          }
+        },
+        {
+          "file": "photo-views/sepulveda-dam.webp",
+          "id": "sepulveda-dam",
+          "era": "brick",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 2,
+            "final": 2
+          }
+        },
+        {
+          "file": "photo-views/sepulveda-dam.webp",
+          "id": "sepulveda-dam",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 2,
+            "final": 2
+          }
+        },
+        {
+          "file": "photo-views/sepulveda-dam.webp",
+          "id": "sepulveda-dam",
+          "era": "modern",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 2,
+            "final": 2
+          }
+        },
+        {
+          "file": "photo-views/mulberry-pizza.webp",
+          "id": "mulberry-pizza",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 22,
+            "final": 12
+          }
+        },
+        {
+          "file": "photo-views/mobil-station.webp",
+          "id": "mobil-station",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 6,
+            "final": 65
+          }
+        },
+        {
+          "file": "photo-views/courtyard-apartments-court.webp",
+          "id": "courtyard-apartments-court",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 0,
+            "final": 7
+          }
+        },
+        {
+          "file": "photo-views/time-machine.webp",
+          "id": "time-machine",
+          "era": "brick",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 16,
+            "final": 18
+          }
+        },
+        {
+          "file": "photo-views/time-machine.webp",
+          "id": "time-machine",
+          "era": "photo",
+          "mode": "day",
+          "maskPixels": {
+            "baseline": 16,
+            "final": 18
+          }
+        },
+        {
+          "file": "photo-views/retrowave-retrowave-horizon.webp",
+          "id": "retrowave-horizon",
+          "era": "brick",
+          "mode": "retrowave",
+          "maskPixels": {
+            "baseline": 19,
+            "final": 282
+          }
+        },
+        {
+          "file": "photo-views/retrowave-retrowave-horizon.webp",
+          "id": "retrowave-horizon",
+          "era": "photo",
+          "mode": "retrowave",
+          "maskPixels": {
+            "baseline": 19,
+            "final": 289
+          }
+        },
+        {
+          "file": "photo-views/retrowave-retrowave-horizon.webp",
+          "id": "retrowave-horizon",
+          "era": "modern",
+          "mode": "retrowave",
+          "maskPixels": {
+            "baseline": 0,
+            "final": 275
+          }
+        }
+      ],
+      "selectedRenderReceipts": {
+        "brick": {
+          "path": "verification/release-126/fallback-frames/brick-selected-receipt.json",
+          "sha256": "2d24022dabe3aabe90f5336fde3831fd87021a02384a25ad4f957433e616694c",
+          "frameCount": 17,
+          "sourceManifest": {
+            "verified": true,
+            "manifestSha256": "9a0ef633949852cc7d353b67aed918e1bd9050155071e0e52419a407fa45b180",
+            "distRoot": "verification/release-126/final-dist",
+            "era": "brick",
+            "files": {
+              "modules": 276,
+              "assets": 15,
+              "outputs": 298
+            }
+          }
+        },
+        "photo": {
+          "path": "verification/release-126/fallback-frames/photo-selected-receipt.json",
+          "sha256": "2f27ab604f00ac61f57b4d58cf201856d494ad8efa866cdbbaf0b4795f13fa4a",
+          "frameCount": 22,
+          "sourceManifest": {
+            "verified": true,
+            "manifestSha256": "a5c38d3bfdd6ebd74b3312677c21e8992d321b92292a2cb5ec8a315a8e7bd651",
+            "distRoot": "verification/release-126/final-dist",
+            "era": "photo",
+            "files": {
+              "modules": 276,
+              "assets": 15,
+              "outputs": 304
+            }
+          }
+        },
+        "modern": {
+          "path": "verification/release-126/fallback-frames/modern-selected-receipt.json",
+          "sha256": "2d29231d2a9925b0ec2f84d1f76b2f5801af8ec577003051c1c873f8bfe787dc",
+          "frameCount": 16,
+          "sourceManifest": {
+            "verified": true,
+            "manifestSha256": "3b28bbb6c137dda9bcf90ee7420ce627d9f1f011a143ebe5ecb7fb501ed5902b",
+            "distRoot": "verification/release-126/final-dist",
+            "era": "modern",
+            "files": {
+              "modules": 276,
+              "assets": 15,
+              "outputs": 240
+            }
+          }
+        }
+      },
+      "retainedGuards": [
+        "Classic Christmas views remain disabled and byte-identical, including xmas-commando-phone",
+        "Rooftop, old arcade and merchandise-room stills remain disabled and unchanged",
+        "Both active modern Christmas camera delta masks contain zero exposed changes; their assets are preserved"
+      ],
+      "layoutException": "La Reina now has brick/photo/modern columns. WebP 960×1152 becomes 2880×576; AVIF 480×576 becomes 1440×288. Each era cell retains 960×576 or 480×288 resolution.",
+      "limits": "Native geometry/artwork visibility, 24-bit depth and exact frozen source hashes. Lighting is approximate and omits local shadows. A 640×360 conservative wide audit selects any nonzero changed pixel; it is not browser GPU or performance validation."
+    },
+    "packSummary": {
+      "stagedRoot": "verification/release-126/fallback-staged-dist",
+      "catalog": "verification/release-126/fallback-catalog.json",
+      "sheets": 16,
+      "changedFiles": 32,
+      "unchangedFallbackFiles": 238,
+      "totalFallbackFiles": 270,
+      "changedCells": 55,
+      "retainedCellsCopiedExactlyBeforeEncoding": 2,
+      "maxEncodingRms": 5.38703727722168,
+      "maxRetainedCellRms": 1.6304625272750854,
+      "totalChangedBytes": 5669996,
+      "dimensionsPreservedExcept": [
+        "photo-views/la-reina-theatre.webp",
+        "photo-views/la-reina-theatre.avif"
+      ],
+      "perCellResolutionPreserved": true,
+      "eraAndTimeOrderPreserved": true,
+      "disabledChristmasAndRoofAssetsPreserved": true
+    },
+    "packedFiles": [
+      {
+        "file": "photo-views/courtyard-apartments-court.webp",
+        "beforeSize": [
+          960,
+          576
+        ],
+        "size": [
+          960,
+          576
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 1,
+        "rows": 1,
+        "bytes": 55672,
+        "beforeSha256": "97e9dee255f312e5d7b93a4f1f6a7b25ddb904aa993a5ee079a6476c78da3675",
+        "afterSha256": "60fcb11c2b964fd8e95758e00d7180109da086a0c24b3fc445fb52cd843cdda5",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/courtyard-apartments-court.avif",
+        "beforeSize": [
+          480,
+          288
+        ],
+        "size": [
+          480,
+          288
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 1,
+        "rows": 1,
+        "bytes": 20019,
+        "beforeSha256": "0d2219dbd2320ccceb36ba0a021431ae5cdc4bca57ba6cb77a8570386c1c3b57",
+        "afterSha256": "6b36346ba5a3647059d46f7705d37c58e071742bc9257f4de77bbd4485a10f53",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/encino-ihop.webp",
+        "beforeSize": [
+          960,
+          576
+        ],
+        "size": [
+          960,
+          576
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 1,
+        "rows": 1,
+        "bytes": 89104,
+        "beforeSha256": "ae9687c815fa5255aec7544d0354166eadebee054e301a64b5d9cc82e52181f5",
+        "afterSha256": "81f843ed712dd46293c3e27de43fcad1b8a73c4bcbfa687a65c8c355c4c3c218",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/encino-ihop.avif",
+        "beforeSize": [
+          480,
+          288
+        ],
+        "size": [
+          480,
+          288
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 1,
+        "rows": 1,
+        "bytes": 28506,
+        "beforeSha256": "4bc72408b8284cfbc9e1f7e237f460b1b86f3d3f3e3a9563f56716bb859f9def",
+        "afterSha256": "4f0ae9be34fe6bdf2b2d686600384f2b6f426377f2bbff833006766c213af037",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/gelsons-market.webp",
+        "beforeSize": [
+          1920,
+          576
+        ],
+        "size": [
+          1920,
+          576
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 2,
+        "rows": 1,
+        "bytes": 185324,
+        "beforeSha256": "b85f639d970d8b2dece0f721f0a397b5e3197113d90a62742449596050573eac",
+        "afterSha256": "f281a84f881bb1f865ee591c8bcae580d7a06834e386e3bee6567994d3de514c",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/gelsons-market.avif",
+        "beforeSize": [
+          960,
+          288
+        ],
+        "size": [
+          960,
+          288
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 2,
+        "rows": 1,
+        "bytes": 59822,
+        "beforeSha256": "d495e65f20c666242e8b6ab178bb89b04797e78f9db9ed48aa2dbf441d009429",
+        "afterSha256": "0d5d0161e2214377bbca20f68e16aeffd73b7e7c4435d7ae13469a54efee9f1d",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/la-reina-theatre.webp",
+        "beforeSize": [
+          960,
+          1152
+        ],
+        "size": [
+          2880,
+          576
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 3,
+        "rows": 1,
+        "bytes": 246458,
+        "beforeSha256": "92bed332fbef59671e03908aded8cdcc00747eb095c95ce82922154646f9b004",
+        "afterSha256": "91995d90b5a98ff9e7754429d37644b7475e8ad611f289da611732e9699f6e98",
+        "layoutChange": "Three era columns replace historic pair; per-cell resolution preserved"
+      },
+      {
+        "file": "photo-views/la-reina-theatre.avif",
+        "beforeSize": [
+          480,
+          576
+        ],
+        "size": [
+          1440,
+          288
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 3,
+        "rows": 1,
+        "bytes": 81721,
+        "beforeSha256": "631ef54d37ac97a9d81538578ea6e47a2611226eca8d8bd2dc4c9b495cfff09f",
+        "afterSha256": "0a2b295ce512d8a49c883c65028505c5599a32f680a78f0551278c1b8a8c99c5",
+        "layoutChange": "Three era columns replace historic pair; per-cell resolution preserved"
+      },
+      {
+        "file": "photo-views/mobil-station.webp",
+        "beforeSize": [
+          960,
+          576
+        ],
+        "size": [
+          960,
+          576
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 1,
+        "rows": 1,
+        "bytes": 103782,
+        "beforeSha256": "6a66f96f2deef1f4c9c042c3714ba7de04894708e788d34af85c7a132d73fe06",
+        "afterSha256": "12404fd2d2dc19db37625b89b50ea32bddcdf22f50b0021fb64f8a020355531d",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/mobil-station.avif",
+        "beforeSize": [
+          480,
+          288
+        ],
+        "size": [
+          480,
+          288
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 1,
+        "rows": 1,
+        "bytes": 32560,
+        "beforeSha256": "b4ff56e6cf13f1dd392fa20a251a9186fe299babc72c68885c6fab1869667649",
+        "afterSha256": "4610e1938c4fafe69032d492b0d66016bfe816a84b33fa729e46a914c8aa3aca",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/mulberry-pizza.webp",
+        "beforeSize": [
+          960,
+          576
+        ],
+        "size": [
+          960,
+          576
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 1,
+        "rows": 1,
+        "bytes": 82630,
+        "beforeSha256": "bfb1de96e632bb1d37b7e00d5e7904aeccdf909aa76ea59774dc25c93e386c5d",
+        "afterSha256": "047378eb36c10bb873ae84779a8cc0dbd03dee106a0fa43bcc122f78435f3346",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/mulberry-pizza.avif",
+        "beforeSize": [
+          480,
+          288
+        ],
+        "size": [
+          480,
+          288
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 1,
+        "rows": 1,
+        "bytes": 28562,
+        "beforeSha256": "0dccc80990c78b4434f41829de225bc397e0441422298b993ec2519814ef66d6",
+        "afterSha256": "f7e4c55bf76b24be34eff8e6f3ffafdb9c8859e50f50fb564f2859f42ae4e523",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/retrowave-intersection.webp",
+        "beforeSize": [
+          960,
+          1728
+        ],
+        "size": [
+          960,
+          1728
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 1,
+        "rows": 3,
+        "bytes": 234594,
+        "beforeSha256": "62ae6cda337764e2693ffe586f4b1e7f2a900d8328a9edba74f6e0f7a796b5c7",
+        "afterSha256": "452508852a4752e92bfbc3934b5288fbba0df48d01498685d79ffc955d741aa3",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/retrowave-intersection.avif",
+        "beforeSize": [
+          480,
+          864
+        ],
+        "size": [
+          480,
+          864
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 1,
+        "rows": 3,
+        "bytes": 73911,
+        "beforeSha256": "797a6358ee20049703f053516e0a0d301c42647e7dba26579a02ae21eb1dc14d",
+        "afterSha256": "fce340cb0902a7bfc7ecf4d35cba3a8f758b7e20fb74642c2fd409c34e4e6817",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/retrowave-retrowave-horizon.webp",
+        "beforeSize": [
+          960,
+          1728
+        ],
+        "size": [
+          960,
+          1728
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 1,
+        "rows": 3,
+        "bytes": 266232,
+        "beforeSha256": "b254d50ac4687829f54315999b09596906475aafc0c591dd7bbd8940b504888e",
+        "afterSha256": "2863fc00027c3f1cb7ce2914f9e2af169c45c49fb0998b0db6f18b37bc605101",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/retrowave-retrowave-horizon.avif",
+        "beforeSize": [
+          480,
+          864
+        ],
+        "size": [
+          480,
+          864
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 1,
+        "rows": 3,
+        "bytes": 84007,
+        "beforeSha256": "82678a060c5afcca1ba674dfd420e55b8d3f016e33a707d3a5588132f1827a31",
+        "afterSha256": "39fcb9c625bd461abb426b22c3398df80a0f65595660f6fcab12e104ba5b17ef",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/retrowave-ventura-view.webp",
+        "beforeSize": [
+          960,
+          1728
+        ],
+        "size": [
+          960,
+          1728
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 1,
+        "rows": 3,
+        "bytes": 149622,
+        "beforeSha256": "dc992cfb49bc7e89a1b5b0b27de1e1d0e1b30746087361eed91332a671c6791f",
+        "afterSha256": "86b6d43f9d7cd512f97cc6b31e70f331991bb2cd933496352d88db023963047d",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/retrowave-ventura-view.avif",
+        "beforeSize": [
+          480,
+          864
+        ],
+        "size": [
+          480,
+          864
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 1,
+        "rows": 3,
+        "bytes": 54553,
+        "beforeSha256": "01aab3dbea0253b7507c8e2feb5782cb189ab4054ea8b04501058ca886ffa264",
+        "afterSha256": "2cef577f30d1df56f06ec182595a2cc5b339831780ab15de41d1c420c729d7f5",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/sepulveda-dam.webp",
+        "beforeSize": [
+          2880,
+          576
+        ],
+        "size": [
+          2880,
+          576
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 3,
+        "rows": 1,
+        "bytes": 185502,
+        "beforeSha256": "e9b0950241d6838f37904d8d5d08071ff3dca2dd8fa78886e42d948dacc5e4a3",
+        "afterSha256": "f538077d6f37cbda0c1fe52aaae99477446127caa31b740c423e5a88550aa32a",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/sepulveda-dam.avif",
+        "beforeSize": [
+          1440,
+          288
+        ],
+        "size": [
+          1440,
+          288
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 3,
+        "rows": 1,
+        "bytes": 65802,
+        "beforeSha256": "a8f71e7af008e8c3e9b1a980b44093826bdbd6e057907e6c89a9f4fba45114df",
+        "afterSha256": "86500dabfd52fe673894e240c6ac2a3134bdbf51fa9cd46af85daa6867a14a1d",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/sky-intersection.webp",
+        "beforeSize": [
+          3840,
+          1728
+        ],
+        "size": [
+          3840,
+          1728
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 4,
+        "rows": 3,
+        "bytes": 954366,
+        "beforeSha256": "276a3fd5f36000443bfc534b6ff903b76cc2ec566f3baf27baa5da1a806fbecb",
+        "afterSha256": "43989ea9d22cdce17ef6f0fe352c8e940540c9143fb0cab4a46c44d1f4b7efe5",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/sky-intersection.avif",
+        "beforeSize": [
+          1920,
+          864
+        ],
+        "size": [
+          1920,
+          864
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 4,
+        "rows": 3,
+        "bytes": 303887,
+        "beforeSha256": "a39f3139ecca83571325d977355b53c9e17baf10f651c225a1303f5ec8b8031e",
+        "afterSha256": "a21e2a4d1b650f01463121e54b7913410568aa64143522caa69e94b9394e98c1",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/sky-ventura-view.webp",
+        "beforeSize": [
+          3840,
+          1728
+        ],
+        "size": [
+          3840,
+          1728
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 4,
+        "rows": 3,
+        "bytes": 644274,
+        "beforeSha256": "e46759f4f2193b2063f761ea67cde17d022e9a01c8ac0cde159032a2b81cc501",
+        "afterSha256": "678482d48df415702da0eb592e3532fff2cf5f577c8fb6277cecf7ca2b9a9372",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/sky-ventura-view.avif",
+        "beforeSize": [
+          1920,
+          864
+        ],
+        "size": [
+          1920,
+          864
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 4,
+        "rows": 3,
+        "bytes": 234390,
+        "beforeSha256": "bfc71dcd1e5127add7756666ce981c208c1921ce1d7783ef01a855d35ba565ee",
+        "afterSha256": "9b954bd51c1010ca8d8e6dc0d8023af5cbfb55b901c45af0a38edeb6b5fcb182",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/time-machine.webp",
+        "beforeSize": [
+          832,
+          998
+        ],
+        "size": [
+          832,
+          998
+        ],
+        "cellSize": [
+          832,
+          499
+        ],
+        "columns": 1,
+        "rows": 2,
+        "bytes": 85554,
+        "beforeSha256": "d0f250aebdc40cddf3ba37f58af8947663451600c3d5877f543b454edf02f116",
+        "afterSha256": "8ae3c7253cd3fd419ee77327207407aaca0e493fa93f017201584e2672796052",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/time-machine.avif",
+        "beforeSize": [
+          288,
+          346
+        ],
+        "size": [
+          288,
+          346
+        ],
+        "cellSize": [
+          288,
+          173
+        ],
+        "columns": 1,
+        "rows": 2,
+        "bytes": 17514,
+        "beforeSha256": "7b9d7aa1eb48c5806b4fac8d767c3ae5cb975336e96de5dfbc2d945eac4a5d90",
+        "afterSha256": "546c64909f9d63aef023bb84941f6fdf5c35ecc6948bcd06ef6f566ece72f7ce",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/valley-center.webp",
+        "beforeSize": [
+          2880,
+          576
+        ],
+        "size": [
+          2880,
+          576
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 3,
+        "rows": 1,
+        "bytes": 264300,
+        "beforeSha256": "04bab77e5f348f67f08077b6c3a21f2836f53c889f78e11f9f6c99a3002ba7dd",
+        "afterSha256": "8a95810386356e67c739e59b7ebc5fdae3370c213736fed8a55bdf124fb1b466",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/valley-center.avif",
+        "beforeSize": [
+          1440,
+          288
+        ],
+        "size": [
+          1440,
+          288
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 3,
+        "rows": 1,
+        "bytes": 84661,
+        "beforeSha256": "d05de4e91be2a6a1f2e8002ca04d254054197e416c51f361f4912b9ff1b76cfa",
+        "afterSha256": "18fc2647220766235384fe554fc9c82fe770184f919dfa2841c1a8fc9f8a02fd",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/valley-executive-tower.webp",
+        "beforeSize": [
+          2880,
+          576
+        ],
+        "size": [
+          2880,
+          576
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 3,
+        "rows": 1,
+        "bytes": 385240,
+        "beforeSha256": "8fc17632e296a690934efe2ba100e3aa4b4ae21a5ae479badf8ec9b1162dfa6f",
+        "afterSha256": "8ef04d05b06c4b2993f7c22c25e5c97fba6af1147b7a145e5f31b3678552117e",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/valley-executive-tower.avif",
+        "beforeSize": [
+          1440,
+          288
+        ],
+        "size": [
+          1440,
+          288
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 3,
+        "rows": 1,
+        "bytes": 122998,
+        "beforeSha256": "ceb188a7e1ebca40a199d77ed25f2f9dda6e1dbd3a94c7075bfb7560a86940d4",
+        "afterSha256": "aefd16d6e7754739d882c73de60377befbf8e8580b1584699db0d825a5a99434",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/valley-office-plaza.webp",
+        "beforeSize": [
+          2880,
+          576
+        ],
+        "size": [
+          2880,
+          576
+        ],
+        "cellSize": [
+          960,
+          576
+        ],
+        "columns": 3,
+        "rows": 1,
+        "bytes": 344510,
+        "beforeSha256": "8d0dcecb54c5a3456e99af290563bdc7f1fdc7c6cb4afb91fa858ae4b24e9292",
+        "afterSha256": "45f25fc44412a429d062882f6d086873d57471a48e4016cfa836c0347dea9539",
+        "layoutChange": null
+      },
+      {
+        "file": "photo-views/valley-office-plaza.avif",
+        "beforeSize": [
+          1440,
+          288
+        ],
+        "size": [
+          1440,
+          288
+        ],
+        "cellSize": [
+          480,
+          288
+        ],
+        "columns": 3,
+        "rows": 1,
+        "bytes": 99919,
+        "beforeSha256": "2ed47d61a18a8e67b913bdf123f18bec80b7919bd08a2b7e939f872d96e7361a",
+        "afterSha256": "8e4fe8d8f97d13fe23163e0f40d513c6c2c29031da0a944769a1c8ced919c7e6",
+        "layoutChange": null
+      }
+    ],
+    "installation": {
+      "release": 126,
+      "checkout": "repository",
+      "catalog": "verification/release-126/fallback-catalog.json",
+      "packReport": "verification/release-126/fallback-pack-report.json",
+      "catalogScope": "Immediate .webp and .avif children of final-dist/photo-views and final-dist/shop-views only. This excludes other world textures, previews and archive source files elsewhere.",
+      "catalogFiles": 270,
+      "changedFiles": 32,
+      "retainedFilesByteIdentical": 238,
+      "stagedShaGuardsPassed": true,
+      "beforeAndAfterCatalogShaGuardsPassed": true,
+      "approvedLaReinaDimensions": {
+        "webp": [
+          2880,
+          576
+        ],
+        "avif": [
+          1440,
+          288
+        ]
+      },
+      "perEraCellDimensionsPreserved": true,
+      "allOtherImageDimensionsPreserved": true,
+      "sourceFilesPreservedDuringInstall": 278,
+      "loadedAssetHashCounts": {
+        "brick": 15,
+        "photo": 15,
+        "modern": 15
+      },
+      "sourceModuleDifferencesFromFrozenSceneBeforeInstall": {
+        "brick": [
+          "roof-mixtape-player.mjs"
+        ],
+        "photo": [
+          "roof-mixtape-player.mjs"
+        ],
+        "modern": [
+          "roof-mixtape-player.mjs"
+        ]
+      },
+      "check": {
+        "command": "node tools/check-sky-fallback.mjs",
+        "exitCode": 0,
+        "seconds": 0.435,
+        "output": "Neighborhood fallback passed: 51 current era crops for shared neighborhood, basin, airport and rooftop views.\nSky fallback passed: 36 exact regular era/time crops, 12 Retrowave crops, 19 stale outdoor views suppressed, both indoor shops retained in 3 eras, and current Christmas views unchanged.\n",
+        "stderr": "",
+        "log": "verification/release-126/fallback-install-check.log"
+      }
+    },
+    "installedFinalHashesMatchPackAndCheckout": true,
+    "catalogFiles": 270,
+    "changedFiles": 32,
+    "retainedFilesByteIdentical": 238,
+    "publicationBinding": "The immutable scene snapshot precedes fallback installation. All scene modules and loaded artwork stay exact; these 32 approved fallback outputs are installed in the final checkout.",
+    "sourceArtifacts": [
+      "verification/release-126/fallback-visibility-audit.json",
+      "verification/release-126/fallback-pack-report.json",
+      "verification/release-126/fallback-installation-checks.json"
+    ]
+  },
+  "historicalTreatment": {
+    "laReinaPrograms": "Curated decade-themed reconstructions, not recovered historical bookings. Original simplified poster illustrations.",
+    "films": [
+      {
+        "era": "1980s",
+        "title": "Blade Runner",
+        "year": 1982,
+        "source": "https://catalog.afi.com/Film/68260-Blade-Runner"
+      },
+      {
+        "era": "1990s",
+        "title": "Jurassic Park",
+        "year": 1993,
+        "source": "https://www.universalpicturesathome.com/movies/jurassic-park"
+      },
+      {
+        "era": "2000s",
+        "title": "The Dark Knight",
+        "year": 2008,
+        "source": "https://www.legendary.com/film/thedarkknight/"
+      }
+    ]
+  },
+  "preview": {
+    "file": "tools/reference/rooftop-neighborhood-controls-126-preview.jpg",
+    "sha256": "6f44879faddf8e099480dd461d9a59f42e82c18df590f3f3ad7ab3898538e63e",
+    "size": [
+      2016,
+      1566
+    ],
+    "panels": [
+      {
+        "era": "photo",
+        "id": "madison-front",
+        "sourceFrameSha256": "0fcfba5ecdbd8079feba6981eb11648f031803cb96b12bb5c9c4edd924371bab"
+      },
+      {
+        "era": "photo",
+        "id": "mnop-north-door",
+        "sourceFrameSha256": "dbf277516061c6c3125425d26d6fbd46d350598b20854e6a3e5c5dfe29cc09ee"
+      },
+      {
+        "era": "photo",
+        "id": "courtyard-mug-door",
+        "sourceFrameSha256": "d04482e0115574e79a9ee9e1e438cb7c6b590c7f96bad9784ea5c9c3f15da737"
+      },
+      {
+        "era": "brick",
+        "id": "la-reina-program",
+        "sourceFrameSha256": "15ff8a98e3d1f413229c87e5d7c7bc381ba5c0a75ba59bbe90b55b55eae3e9d2"
+      },
+      {
+        "era": "modern",
+        "id": "la-reina-program",
+        "sourceFrameSha256": "a175c3e18daaa896d14d93e97010ea6b7f95df1c73257e9ed1b8de1fe4017905"
+      },
+      {
+        "era": "photo",
+        "id": "rtd-sign-back-clear",
+        "sourceFrameSha256": "72e4c10e72b55d157c7bc07da655520ce26926b40d9b89e6f15fb8dc2c53cd3f"
+      },
+      {
+        "era": "photo",
+        "id": "dam-north-arrow-approach",
+        "sourceFrameSha256": "243c673273a5220b774b7bdd23397cd865014683470d5b4ddeaea924f2e67dcf"
+      },
+      {
+        "era": "photo",
+        "id": "roof-tape-close",
+        "sourceFrameSha256": "058c07590691ade9d9da6cf1cdb4f462fdb3ebe17241d69227bc2a7d2991db1e"
+      },
+      {
+        "era": "brick",
+        "id": "liquid-metal",
+        "sourceFrameSha256": "db0fa23873eeb3d027026ebf3d20edf55a5d8742dfd0ee7fc62f8aa2cf3dc557"
+      }
+    ],
+    "method": "Nine approved native frames resized proportionally, with captions outside the images. No generated or altered scene content.",
+    "visuallyReviewed": true
+  },
+  "inputEvidenceSha256": {
+    "verification/release-126/publish-brick/manifest.json": "6506ef70bf2dbbf20a233e5e0d6ba593ee96a0e9f2c1901a79866bd4498613f1",
+    "verification/release-126/publish-photo/manifest.json": "dd3f8460190979b7bffeb95d9f5a3b96fb06b11bb2186e81a5aac7a06ea73e9c",
+    "verification/release-126/publish-modern/manifest.json": "0a9acd2e8fb47ee37520d8973217775dafdef15954e6d616d335235610141ca2",
+    "verification/release-126/publication-source-checks.json": "54036e072a83cbc32da6f6f4b143068a317544a4ce374690183a1b6d232cc74b",
+    "verification/release-126/publication-scene-equivalence.json": "eb2af97322adca643b265068733c70876078304c9fcc38bbac42b0067fc7f0d6",
+    "verification/release-126/neighborhood-identities/identity-check-receipt.json": "e4f7ad429b388ca6b09115b27ca258d8be6be9e009cd81df58f69c21f84425b2",
+    "verification/release-126/neighborhood-identities/native-visual-review.json": "9519bcba905d3003ddb0017f619ddb3ae49b6b83e3936ea6fde043a40b0c6186",
+    "verification/release-126/hud-layout-checks.json": "4a6a456e3e1e27d150642fb630eac79199a905d0c37416468dd50ce5c004a625",
+    "verification/release-126/bus-stop-checks.json": "2ba83e6fcefd6717c3688c2ad365ca313847940b3e50143f0a6dbc9b87efed09",
+    "verification/release-126/dam-approach-checks.json": "4887d44823c261cd06fe9023b0c8115d2d4ba54d5735269932e7172119e311ce",
+    "verification/release-126/driving-hud-checks.json": "44b84bc38d0033b0680c76e6ec183a17e2416d8305d9c28cd7c6b88202eb683e",
+    "verification/release-126/mixtape-checks.json": "4bb11a90d693d849b6b9f39e37db6cccc445aad8dd0f4fe64c0d0dd78e438310",
+    "verification/release-126/roof-liquid-metal-check.log": "894f3e47a4918ee6bd655efa483b848465f5f90582bc40cd27e24b02a1dc9ce8",
+    "verification/release-126/mall-sound-check.log": "a071dfa06ce282ccba9a8cecb23c4729ea60f506fb385703a61f8bf1096c9c33",
+    "verification/release-126/qa-photo-receipt.json": "df115934bc447eae7bdf5480f148913213992473364cd896326ae8651f9db9cb",
+    "verification/release-126/qa-brick-receipt.json": "345690cc0bee3db687b17daf5bcbbf7b5e228f87c501f5163f51890d34dce96d",
+    "verification/release-126/qa-modern-receipt.json": "4db81bb5bccd5fe38598a8c2dacc09826d4607539bb4f1c301cac7fe18eb346f",
+    "verification/release-126/qa-dam-receipt.json": "d64816445041820422dc0fce1e242bef30998cac38436bba6a05ff6312e607b4",
+    "verification/release-126/qa-rtd-back-receipt.json": "ec2bd47da4f4c433d1ff4582beb7df096283a6d6eddcd3dcf1bbb66ca5415b62",
+    "verification/release-126/fallback-visibility-audit.json": "01c29af98432df676e02201840b92df2ff783d75acbaa6f0c2d7c19039f1b123",
+    "verification/release-126/fallback-pack-report.json": "f7b0972453bc67b096eef7f22be1ed89a562dc595919198073aa819fd2a7bb6c",
+    "verification/release-126/fallback-installation-checks.json": "38040094cca85aaac848927e8f095fd0e573e53dc4d420d32132eaff0948e5cb",
+    "verification/release-126/fallback-selection.json": "1123de477ca3ca37bfa3b8ff7adaa232d4b3ad2b373d0afd39e32fe3d6bdd79b",
+    "verification/release-126/fallback-catalog.json": "87ed755a99017f2a8ed12bf59d7c101b43c570714311a2580c6dd30d26e5dc9e",
+    "verification/release-126/active-fallback-cells.json": "4dabe8aee74496b5280e0bba6d7bf1ae59d0dee9151de10edbb1520b5fdb78da",
+    "verification/release-126/fallback-masks/baseline-brick-render-receipt.json": "d4e492b70b9ead0617447453c0dda5d8363e396463fc2f7ca78f00c684131b14",
+    "verification/release-126/fallback-masks/final-brick-render-receipt.json": "17ae81a9296b39df2b5ec911ae2af371427ee675e72468f2dbab55764b6ea096",
+    "verification/release-126/fallback-masks/baseline-photo-render-receipt.json": "868f55cc011e078de42b2e0082f6d0d17571b326b096a27aa29e7ae6a3a09eb1",
+    "verification/release-126/fallback-masks/final-photo-render-receipt.json": "0dd909d5e1c09acf102351aaca3b7c13c1e2bf3f7881092c3549ae117771bca2",
+    "verification/release-126/fallback-masks/baseline-modern-render-receipt.json": "0b2907eb58910111b4d7b03b8a869afa5d9aabd4c2c7f6ed42a3da786a5f574f",
+    "verification/release-126/fallback-masks/final-modern-render-receipt.json": "f984006136b0c19f7a59f3eb33515c3888b004f7b430d6b6f827828079ade2c4",
+    "verification/release-126/fallback-frames/brick-selected-receipt.json": "2d24022dabe3aabe90f5336fde3831fd87021a02384a25ad4f957433e616694c",
+    "verification/release-126/fallback-frames/photo-selected-receipt.json": "2f27ab604f00ac61f57b4d58cf201856d494ad8efa866cdbbaf0b4795f13fa4a",
+    "verification/release-126/fallback-frames/modern-selected-receipt.json": "2d29231d2a9925b0ec2f84d1f76b2f5801af8ec577003051c1c873f8bfe787dc"
+  }
+}

@@ -1,7 +1,21 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## New shops, a straight food court and clearer signs (release 125)
+## After Hours on the roof, neighborhood details and clearer controls (release 126)
+
+**The rooftop cassette is now Galleria After Hours, a playable keepsake and a small discovery trail.** Its Play/Pause and Next controls use the existing Galleria soundtrack, which can continue while you explore. Flip to Side B to read the hidden note, then follow its directions to the solid roof east of the skylight and look down. Inspecting the cassette, reading its note and finding the T-1000 together complete the After Hours signal discovery. The fictional 1986 story is an invented nostalgic detail.
+
+**The T-1000 appears in both the 1980s and 1990s.** The cassette cabinet remains west of the skylight, and the silver puddle with its partly emerging face remains on the east side. Choose **Galleria roof** in the Directory and use the north parking stairs, or open `#roof-service-landing` and `#liquid-metal` in either classic era. **Bird’s-eye view** still leads to the separate Executive Tower rooftop.
+
+**The footer now shows WASD and the four arrow keys in compact key boxes.** A matching `↑ + ↑ = 2×` graphic says “tap, then hold,” matching the existing double-press speed control. The normal walking pace reads **On foot** instead of Walkthrough. The smaller driving panel retains speed in mph, special actions and Exit, with flight controls when needed. While a ground vehicle is moving forward, Down, S or the touch backward control brakes with the same strength as Space. Holding backward keeps the vehicle stopped; release and press again to reverse. Space braking, reverse speed tiers and aircraft controls retain their existing behavior.
+
+Neighborhood additions include **The Madison**, a two-story apartment building between Mission Insurance and Union Bank Plaza; a north-facing **MNOP** door on the tan Sepulveda apartment building; and the exact lowercase lettering **on that mug** on the existing courtyard apartment door. These are user-directed placements within the compressed reconstruction. The RTD stop pole sits behind its printed sign faces, and a straight line of painted arrows follows the dam’s existing southern approach into the north launch ramp.
+
+**La Reina has a different marquee and poster program in each developed era:** *Blade Runner* (1982) in the 1980s, *Jurassic Park* (1993) in the 1990s and *The Dark Knight* (2008) in the 2000s. These are curated decade selections, not claims about the theatre’s actual bookings or later operating history. [The neighborhood notes](tools/reference/neighborhood-identities-126.md) record the placement and artwork choices.
+
+The proposed gymnastics and LAVC work was deferred at Jared’s request; the college and gym source remains byte-identical. The [release preview](tools/reference/rooftop-neighborhood-controls-126-preview.jpg) and [verification receipt](tools/reference/rooftop-neighborhood-controls-126-checks.json) cover sixteen approved native scene views, twenty-four responsive UI cases and focused controller checks. Thirty-two fallback image files refresh sixteen sheets, fifty-five era/time cells and fourteen public cameras; the other 238 files in the fallback catalog remain byte-identical.
+
+## Previous update: New shops, a straight food court and clearer signs (release 125)
 
 **Sunglass Hut and Things Remembered now fill the empty upper-floor pocket between Vince’s Pets and Donna’s Hallmark.** Both enclosed-mall eras have furnished, browsable interiors, with sunglasses, an engraved frame and a presentation clock. These two tenant placements are reconstruction choices. The main Hallmark front and the nearby phone alcove remain accessible.
 
@@ -11,11 +25,11 @@ Hot Dog on a Stick uses the older playful lettering, vertical ON/A oval and red,
 
 [Preview the finished changes](tools/reference/shops-food-court-125-preview.jpg). [The verification receipt](tools/reference/shops-food-court-125-checks.json) records focused walking, storefront visibility, merchandise, sign orientation and native scene checks.
 
-### Finding the rooftop details
+### Rooftop behavior recorded in release 125, superseded by release 126
 
-The **rooftop mixtape** is an invented nostalgic keepsake. Its two label faces mention a 1986 date, Ventura, Camarillo and meeting at the glass after the last show. You can inspect it and flip the tape, which records a discovery. It does not play audio or unlock another object. The cabinet is on the west side of the skylight. [Open its rooftop view](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#roof-service-landing).
+In release 125, the **rooftop mixtape** was an invented nostalgic keepsake whose two label faces mentioned a 1986 date, Ventura, Camarillo and meeting at the glass after the last show. Inspecting and flipping it recorded a discovery, but it did not play audio or unlock another object. **Release 126 replaces that inspect-only behavior with the player and joint discovery trail described above.** The cabinet remains on the west side of the skylight. [Open its rooftop view](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#roof-service-landing).
 
-The **T-1000** is a small silver liquid-metal puddle with a face partly emerging, only in the 1990s. It sits on the solid roof on the east side of the skylight. It is beyond its draw distance when standing at the cassette cabinet, so walk around to the opposite side and look down. [Open the T-1000 view directly](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#liquid-metal). To walk there, choose **Galleria roof** in the Directory and use the north parking stairs. **Bird’s-eye view** takes you to the separate Executive Tower rooftop.
+In release 125, the **T-1000** appeared only in the 1990s. **Release 126 extends it to both classic eras.** Its small silver liquid-metal puddle and partly emerging face remain on the solid roof east of the skylight. Walk around from the cassette cabinet to the opposite side and look down. [Open the T-1000 view directly](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#liquid-metal). The Directory’s **Galleria roof** route uses the north parking stairs; **Bird’s-eye view** belongs to the separate Executive Tower rooftop.
 
 ## Original department-store signs at the corridor ends (release 124)
 

@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {sepulvedaApartments as site,apartmentRoofPlaneHeight} from './sepulveda-apartments-plan.mjs';
+import {addApartmentLettering} from './apartment-lettering.mjs';
 
 // Photo-derived exterior only. Shared wall and roof parts also supply actual
 // walking, car, flight and camera collision. Shrubs and leaves are soft scenery;
@@ -38,6 +39,16 @@ export function buildSepulvedaApartments({material,box,panel,beam,shape,add,at,q
  for(const z of [-944.85,-940,-935.15])box([589.76,z],1.23,.06,2.46,.055,windowTrim);
  for(const y of [.06,2.44])panel([589.74,-944.85],[589.74,-935.15],y,.055,.06,windowTrim);
  box([589.67,-939.55],1.05,.07,.31,.035,rail);
+ // The requested north-facing door is centered in the existing end wall.
+ // It is closed exterior detail; the original west recess stays accessible.
+ const north=site.northDoor,[nx,nz]=north.p;
+ shape(rectangle(north.approach),[],.035,path);
+ box(north.p,north.height/2+.035,north.width+.16,north.height+.07,.055,windowTrim);
+ box([nx,nz-.08],north.height/2+.035,north.width,north.height,.025,dark);
+ for(const x of [nx-(north.width/2-.12)/M,nx+(north.width/2-.12)/M])
+  box([x,nz-.14],1.11,.035,.38,.035,rail);
+ panel([nx-north.width*.39/M,nz-.13],[nx+north.width*.39/M,nz-.13],.32,.18,.016,rail);
+ addApartmentLettering({add,at},north.label,north.labelPoint,north.labelHeight,north.labelWidth,windowTrim,Math.PI);
  // Broad apartment windows have thin ivory frames and a quiet curtain fold.
  function window(x,z,y,width=2.5,height=1.35,normal=-1){
   box([x,z],y,.075,height+.13,width+.13,windowTrim);

@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {neighborhoodBuildings,infillPoint} from './neighborhood-infill-plan.mjs';
 import {drawRetailBrand,retailBrandSpecs} from './retail-branding.mjs';
+import {addApartmentLettering} from './apartment-lettering.mjs';
 
 export function buildNeighborhoodInfill({material,box,panel,beam,shape,quad,add,at,canvasMap,snowCaps}){
  const mat=(name,color,opts={})=>material('Neighborhood '+name,color,opts);
@@ -17,6 +18,7 @@ export function buildNeighborhoodInfill({material,box,panel,beam,shape,quad,add,
  const retailAccents=Object.fromEntries(['cvs','fedex','marshalls'].map(id=>[id,mat('retail '+id+' trim',retailBrandSpecs[id].primary,{roughness:.74})]));
  const atlas=canvasMap(2048,512,(g,W,H)=>{
   neighborhoodBuildings.forEach((b,i)=>{
+   if(b.residential)return; // The Madison uses physical letters, preserving all 32 atlas cells.
    const x=(i%4)*512,y=Math.floor(i/4)*64;
    if(b.brand){
     g.fillStyle='#ffffff';g.fillRect(x,y,512,64);
@@ -86,14 +88,14 @@ export function buildNeighborhoodInfill({material,box,panel,beam,shape,quad,add,
    }
    block(0,front-.1,3.55,w*.87,.68,.18,accent);art(b,0,front-.20,3.55,w*.72,.53);
   }else{
-   const doorU=style==='deco-office'?0:w*.21,doorWidth=1.05;
+   const doorU=b.residential||style==='deco-office'?0:w*.21,doorWidth=b.residential?1.35:1.05;
    block(doorU,front-.06,1.25,doorWidth,2.45,.05,glass);
    for(const u of [doorU-doorWidth/2-.055,doorU+doorWidth/2+.055])block(u,front-.1,1.26,.08,2.55,.08,frame);
    block(doorU+.29,front-.16,1.04,.055,.36,.045,ivory);
-   const windows=style==='spanish-office'?[-w*.29,w*.28]:[-w*.30,-w*.02];
+   const windows=b.residential?[-w*.34,-w*.17,w*.17,w*.34]:style==='spanish-office'?[-w*.29,w*.28]:[-w*.30,-w*.02];
    for(const u of windows){
     if(Math.abs(u-doorU)<1.2)continue;
-    const ww=style==='spanish-office'?1.45:w*.22;
+    const ww=b.residential?1.65:style==='spanish-office'?1.45:w*.22;
     block(u,front-.06,1.65,ww,1.63,.06,glass);
     for(const dx of [-ww/2,0,ww/2])block(u+dx,front-.11,1.65,.055,1.71,.07,frame);
     block(u,front-.12,.80,ww+.14,.11,.16,ivory);
@@ -103,13 +105,22 @@ export function buildNeighborhoodInfill({material,box,panel,beam,shape,quad,add,
      add(g,glass,p,new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),b.yaw+Math.PI));g.dispose();
     }
    }
-   if(style!=='spanish-office'){
+   if(b.residential){
+    block(0,front-.075,3.18,4.30,.72,.14,accent);
+    addApartmentLettering({add,at},'The Madison',point(0,front-.153),3.18,3.86,ivory,b.yaw+Math.PI);
+   }else if(style!=='spanish-office'){
     block(0,front-.075,3.20,w*.86,.69,.14,accent);art(b,0,front-.16,3.20,w*.72,.55);
    }else{block(0,front-.07,3.24,w*.70,.48,.09,accent);art(b,0,front-.12,3.24,w*.64,.40)}
    for(const u of [-w*.44,w*.44]){block(u,front-.10,2.52,.18,.32,.18,frame);block(u,front-.20,2.52,.13,.23,.08,lamp)}
   }
   if(b.floors===2){
-   for(let u=left+1.25;u<right-.5;u+=2.2){
+   if(b.residential)for(const u of [-4.85,0,4.85]){
+    // Three upper residential bays open visually onto the shallow balcony.
+    block(u,front-.06,4.98,1.45,2.08,.07,glass);
+    for(const dx of [-.75,0,.75])block(u+dx,front-.11,4.98,.055,2.18,.08,ivory);
+    for(const y of [3.91,6.05])block(u,front-.11,y,1.55,.06,.08,ivory);
+   }
+   else for(let u=left+1.25;u<right-.5;u+=2.2){
     block(u,front-.06,4.96,1.24,1.65,.07,glass);
     for(const dx of [-.64,0,.64])block(u+dx,front-.11,4.96,.055,1.73,.08,ivory);
     block(u,front-.12,4.11,1.42,.10,.17,ivory);

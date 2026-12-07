@@ -14,6 +14,7 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
  const bank=snowMat('shoreline gravel paving',0xb9b493),trail=snowMat('nature trail paving',0xc8b992),paving=mat('promenade concrete paving',0xc8c9b9,{roughness:.95});
  const earth=mat('dam earth embankment',0xa5a48b,{roughness:1}),concrete=mat('dam concrete',0xb4b8ad,{roughness:.94}),darkConcrete=mat('dam weathered concrete',0x8b958e,{roughness:.96});
  const asphalt=mat('road asphalt',0x646d6b,{roughness:.98}),paint=mat('road traffic paint',0xe6dfc8,{roughness:.85}),yellow=mat('yellow traffic paint',0xdcb65b,{roughness:.85});
+ const northArrowPaint=mat('north jump approach arrows',0xf0cb42,{roughness:.82});
  const wood=mat('weathered wood and bark',0x77664d,{roughness:.98}),metal=mat('park rail metal',0x647477,{roughness:.68,metalness:.18}),dark=mat('outlet shadows',0x263c3d,{roughness:1});
  const leaves=[0x536f49,0x688551,0x7d915b].map((color,i)=>mat('native tree foliage '+i,color,{roughness:1,flatShading:true}));
  const reed=mat('wetland reeds',0x86985d,{roughness:1,side:T.DoubleSide}),reedGold=mat('dry reed seedheads',0x9c8759,{roughness:1,side:T.DoubleSide});
@@ -146,6 +147,23 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
  for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++)patch(xs[i-1],zs[j-1],xs[i],zs[j]);
  ribbon(d.crestPoints,14,.025,asphalt);
  for(const z of [centerZ-11.5,centerZ+11.5])ribbon(d.crestPoints.map(p=>[p[0],z,p[2]]),.22,.045,paint);
+ // Ground paint leads straight up the existing southern slope, through the
+ // crest opening and onto the north ramp. It adds no slab or collision volume.
+ for(const mark of d.northApproach.arrows){
+  const half=mark.length/2,shaft=.50,head=mark.width/2,shoulder=-half*.05;
+  const outline=[[-shaft,half],[shaft,half],[shaft,shoulder],[head,shoulder],[0,-half],[-head,shoulder],[-shaft,shoulder]];
+  const geometry=new T.ShapeGeometry(new T.Shape(outline.map(([x,z])=>new T.Vector2(x,-z))));
+  geometry.rotateX(-Math.PI/2);
+  const position=geometry.attributes.position;
+  for(let i=0;i<position.count;i++){
+   const p=[mark.p[0]+position.getX(i)/SCALE,mark.p[1]+position.getZ(i)/SCALE];
+   const damHeight=basinDamSurfaceAt(...p);
+   const ground=damHeight===undefined?(basinLawnPlots.some(poly=>basinInsidePolygon(...p,poly))?-.17:-.19):damHeight;
+   const paving=damHeight!==undefined&&basinInsideRect(...p,d.crest)?.025:0;
+   const v=at(p,ground+paving+.012);position.setXYZ(i,v.x,v.y,v.z);
+  }
+  geometry.computeVertexNormals();add(geometry,northArrowPaint);geometry.dispose();
+ }
  for(const L of d.launches){
   const length=L.axis==='x'?L.lipX-L.startX:L.startZ-L.lipZ;
   const p=(t,side)=>L.axis==='x'?[L.startX+(L.lipX-L.startX)*t,L.centerZ+side*L.halfWidth]:[L.centerX+side*L.halfWidth,L.startZ+(L.lipZ-L.startZ)*t];
@@ -187,7 +205,8 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
   for(let i=1;i<points.length;i++)seam(points[i-1],points[i]);
  }
  for(const z of [cn,cs]){
-  const L=d.launch,segments=z===cn?[[cw+2,L.centerX-L.halfWidth-5],[L.centerX+L.halfWidth+5,ce-2]]:[[cw+2,ce-2]];
+  const L=d.launch,gap=L.halfWidth+(z===cn?5:0);
+  const segments=[[cw+2,L.centerX-gap],[L.centerX+gap,ce-2]];
   for(const [a,b] of segments){beam([a,z],14.76,[b,z],14.76,.045,metal);for(let x=a;x<=b;x+=22)beam([x,z],14,[x,z],14.78,.045,metal)}
  }
  // Concrete outlet piers and a separate high control house create the dam's

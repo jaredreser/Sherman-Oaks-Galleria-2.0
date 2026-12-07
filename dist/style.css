@@ -61,8 +61,13 @@ html,body{margin:0;height:100%}
 #galleria-window footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 clamp(16px,3.1vw,54px);height:51px;flex:none;border-top:1px solid #ada995;background:var(--paper);font-size:14px}
 #galleria-window .walk-status{display:flex;gap:9px;align-items:center;font-weight:650}
 #galleria-window .walk-status i{height:7px;width:7px;display:block;border-radius:50%;background:var(--rust)}
-#galleria-window .hint{color:#50635b}#galleria-window .desktop-hint{display:flex;align-items:center;gap:7px}#galleria-window .desktop-hint b{margin:0 4px}
+#galleria-window .hint{color:#50635b;min-width:0}#galleria-window .desktop-hint{display:flex;align-items:center;gap:8px;font-size:12px;white-space:nowrap}
 #galleria-window kbd{font:600 10px/1.2 monospace;border:1px solid #aab2a4;padding:2px 3px;border-radius:2px}
+#galleria-window .movement-keys,#galleria-window .tap-speed-hint{display:grid;gap:2px;text-align:center;flex:none}
+#galleria-window .movement-keys kbd,#galleria-window .tap-speed-hint kbd{display:inline-flex;align-items:center;justify-content:center;min-height:18px;padding:2px 4px;font-size:11px;letter-spacing:.025em}
+#galleria-window .tap-speed-hint{margin-inline:3px}
+#galleria-window .tap-speed-hint small{font-size:10px;line-height:1.2}
+#galleria-window .interact-hint{display:flex;align-items:center;gap:5px}
 #galleria-window .keyrow{display:flex;gap:2px;margin-left:-5px}
 #galleria-window .footbutton{font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
 #galleria-window .mobile-hint,#galleria-window .touchpad{display:none}
@@ -207,18 +212,20 @@ html,body{margin:0;height:100%}
 #galleria-window #car-status{font-variant-numeric:tabular-nums}
 #galleria-window #bike-controls button,#galleria-window #car-action{padding:9px 12px;border-radius:3px;background:var(--brand-green);color:#fff8e9;font-weight:bold}
 #galleria-window #car-action:disabled{color:#4c6357;background:#e0dfcf;cursor:default}
-#galleria-window #car-controls{max-width:calc(100% - 80px);flex-wrap:wrap}
-#galleria-window #flight-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex-basis:100%;border-top:1px solid #cbd1c2;padding-top:7px}
-#galleria-window #flight-controls button{min-height:44px;padding:9px 12px;border-radius:3px;background:var(--brand-green);color:#f8f7e9;font-weight:700;touch-action:none;user-select:none}
+#galleria-window #car-controls{max-width:min(500px,calc(100% - 80px));flex-wrap:wrap;gap:5px 8px;padding:5px 7px 5px 10px}
+#galleria-window #car-status{order:0}
+#galleria-window #car-action{order:3;min-height:34px;padding:7px 9px}
+#galleria-window #flight-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;order:1}
+#galleria-window #flight-controls button{min-height:34px;padding:7px 9px;border-radius:3px;background:var(--brand-green);color:#f8f7e9;font-weight:700;touch-action:none;user-select:none}
 #galleria-window #flight-toggle[aria-pressed=true]{background:var(--brand-orange);color:var(--ink)}
 #galleria-window #flight-controls button:active{background:var(--brand-orange);color:var(--ink)}
-#galleria-window #flight-status{flex-basis:100%;max-width:335px;color:#38574b;font-size:12px;line-height:1.35}
+#galleria-window #flight-status{max-width:190px;color:#38574b;font-size:11px;line-height:1.25}
 #galleria-window #flight-status:empty{display:none}
-#galleria-window #vehicle-power-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-basis:100%;border-top:1px solid #cbd1c2;padding-top:7px}
-#galleria-window #vehicle-power-action{min-height:44px;padding:9px 12px;border-radius:3px;background:var(--brand-green);color:#f8f7e9;font-weight:700;touch-action:manipulation}
+#galleria-window #vehicle-power-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;order:1}
+#galleria-window #vehicle-power-action{min-height:34px;padding:7px 9px;border-radius:3px;background:var(--brand-green);color:#f8f7e9;font-weight:700;touch-action:manipulation}
 #galleria-window #vehicle-power-action[aria-pressed=true]{background:var(--brand-orange);color:var(--ink)}
 #galleria-window #vehicle-power-action:disabled{background:#dfe4d8;color:#4c6357;cursor:default}
-#galleria-window #vehicle-power-status{max-width:345px;font-size:12px;line-height:1.4;color:#38574b}
+#galleria-window #vehicle-power-status{max-width:140px;font-size:11px;line-height:1.25;color:#38574b}
 #galleria-window #restore-scenery{margin-top:5px;color:var(--ink);font-weight:bold;min-height:44px}
 #galleria-window.driving-flight #drive-hint{max-width:440px;display:block;line-height:1.4}
 #galleria-window #tower-controls{position:absolute;top:16px;left:16px;z-index:1;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:7px 8px 7px 12px;border-radius:4px;color:var(--ink);background:#fcf8ec;box-shadow:0 2px 8px #174b3d33;font:600 14px/1.3 Arial}
@@ -230,7 +237,8 @@ html,body{margin:0;height:100%}
 #galleria-window.driving .desktop-hint,#galleria-window.driving .mobile-hint,#galleria-window.filming #car-controls,#galleria-window.filming #bike-controls{display:none}
 #galleria-window .touchpad button[data-move=brake]{grid-row:1;grid-column:3;font:bold 11px Arial}
 #galleria-window #find-car{color:var(--ink);font-weight:bold}
-@media(pointer:coarse),(max-width:620px){#galleria-window #car-controls{top:9px;left:9px}#galleria-window #car-action{min-height:44px}#galleria-window #drive-hint{font-size:12px}}
+@media(pointer:coarse),(max-width:620px){#galleria-window #car-controls{top:9px;left:9px}#galleria-window #car-action,#galleria-window #flight-controls button,#galleria-window #vehicle-power-action{min-height:44px;padding:8px 10px}#galleria-window #drive-hint{font-size:12px}}
+@media(max-width:360px){#galleria-window #car-status{font-size:12px}#galleria-window #car-action{order:0;font-size:12px;padding-inline:8px}#galleria-window #flight-controls{flex-basis:100%}}
 
 #galleria-window #trade-counter{margin:16px 0 0;padding:15px 0 0;border-top:1px solid #b8ac91}
 #galleria-window #trade-counter p{margin:7px 0 12px;line-height:1.4}

@@ -24,6 +24,11 @@ const seeds=[];
  sector:i<2?'North of Genesta Park':'West Ventura',...(i<2?{}:{frontage:'ventura'})}));
 [[-820,770],[-710,785],[-620,805]].forEach((p,i)=>seeds.push({p,yaw:0,style:i===1?'walkup':'spanish-office',sector:'Southwest residential'}));
 [[70,800],[150,920]].forEach((p,i)=>seeds.push({p,yaw:0,style:i?'workshop':'midcentury',sector:'South of Ventura'}));
+// Jared's named apartment addition fills the clear parcel between Mission
+// Insurance and Union Bank Plaza. Retain every prior seed and atlas index.
+seeds.push({id:'the-madison',name:'The Madison',p:[604,345],yaw:Math.PI/2,
+ style:'walkup',sector:'Sepulveda north',frontage:'sepulveda',width:15,depth:12,
+ height:6.85,floors:2,residential:true,palette:3});
 
 export function infillPoint(building,u,v){
  const c=Math.cos(building.yaw),s=Math.sin(building.yaw);
@@ -46,10 +51,10 @@ const retailConversions={
 };
 export const neighborhoodBuildings=Object.freeze(seeds.map((seed,i)=>{
  const retail=retailConversions[i+1],style=retail?'retail-store':seed.style;
- const floors=!retail&&['deco-office','walkup'].includes(style)?2:1;
- const width=retail?.width??[9.4,11.2,12.0,10.6,12.8][i%5],depth=retail?.depth??[10.4,12.0,11.4,13.2][i%4];
- const height=retail?.height??(floors===2?6.65+(i%2)*.35:style==='workshop'?4.3:3.65+(i%3)*.18);
- const b={...seed,...retail,style,id:'infill-'+(i+1),name:names[i],floors,width,depth,height,palette:i%6,index:i};
+ const floors=seed.floors??(!retail&&['deco-office','walkup'].includes(style)?2:1);
+ const width=retail?.width??seed.width??[9.4,11.2,12.0,10.6,12.8][i%5],depth=retail?.depth??seed.depth??[10.4,12.0,11.4,13.2][i%4];
+ const height=retail?.height??seed.height??(floors===2?6.65+(i%2)*.35:style==='workshop'?4.3:3.65+(i%3)*.18);
+ const b={...seed,...retail,style,id:seed.id??'infill-'+(i+1),name:seed.name??names[i],floors,width,depth,height,palette:seed.palette??i%6,index:i};
  b.roofHeight=height+(style==='spanish-office'?1.3:style==='midcentury'?1.05:style==='deco-office'?.62:.40);
  b.outline=ring(b,-width/2,-depth/2,width/2,depth/2);b.bounds=limits(b.outline);
  b.lotOutline=ring(b,-width/2-.8,-depth/2-(b.frontageDepth??3.6),width/2+.8,depth/2+.8);
@@ -65,8 +70,12 @@ export const neighborhoodBuildings=Object.freeze(seeds.map((seed,i)=>{
    p:Object.freeze(infillPoint(b,0,-depth/2-b.viewDistance)),target:Object.freeze(infillPoint(b,0,-depth/2)),
    height:0,level:0,pitch:.14,fov:b.fov,outdoor:true,regional:true,shared:true});
  }
+ if(b.residential)b.visitorStop=Object.freeze({id:b.id,name:b.name,directoryName:b.name+' · Sepulveda apartments',
+  p:Object.freeze(infillPoint(b,0,-depth/2-12)),target:Object.freeze(infillPoint(b,0,-depth/2)),
+  height:0,level:0,pitch:.12,fov:62,outdoor:true,regional:true,shared:true});
  return Object.freeze(b);
 }));
+export const madisonApartments=neighborhoodBuildings.find(b=>b.id==='the-madison');
 export const neighborhoodRetailStores=Object.freeze(neighborhoodBuildings.filter(b=>b.retailId)
  .map(b=>Object.freeze({...b,id:b.retailId,infillId:b.id,buildingOutline:b.outline})));
 export const neighborhoodRetailStops=Object.freeze(neighborhoodRetailStores.map(b=>b.visitorStop));

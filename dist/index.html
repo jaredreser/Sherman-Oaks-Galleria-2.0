@@ -31,9 +31,9 @@
   <div class="touchpad" aria-label="Movement controls"><button data-move="forward" aria-label="Move forward" title="Hold to move. Tap twice or three times and hold for 2× or 3× speed.">▲</button><button data-move="left" aria-label="Step left">◀</button><button data-move="back" aria-label="Move back" title="Hold to move. Tap twice or three times and hold for 2× or 3× speed.">▼</button><button data-move="right" aria-label="Step right">▶</button><button data-move="brake" aria-label="Brake" hidden>Brake</button></div>
  </section>
  <footer>
-  <div class="walk-status"><i></i><span id="walk-pace" aria-live="polite">Walkthrough</span></div>
+  <div class="walk-status"><i></i><span id="walk-pace" aria-live="polite">On foot</span></div>
   <button type="button" id="progress-meter" aria-haspopup="dialog" aria-controls="progress-content">Explored 0%</button>
-  <div class="hint"><span id="drive-hint" hidden></span><span class="desktop-hint"><kbd>WASD</kbd> Move <b>·</b> Drag to look <b>·</b> <kbd>E</kbd> Interact</span><span class="mobile-hint">Pad to move · Drag to look</span></div>
+  <div class="hint"><span id="drive-hint" hidden></span><span class="desktop-hint"><span class="movement-keys"><kbd>WASD</kbd><kbd aria-label="Arrow keys">↑ ← ↓ →</kbd></span><span>Move</span><span class="tap-speed-hint" title="Quickly tap Up or W, release, then press and hold for twice the speed."><kbd aria-label="Tap Up, release, then hold Up for twice the speed">↑ + ↑ = 2×</kbd><small>tap, then hold</small></span><span class="look-hint">Drag to look</span><span class="interact-hint"><kbd>E</kbd> Interact</span></span><span class="mobile-hint">Pad to move · Drag to look</span></div>
   <audio id="soundtrack" preload="none" data-tracks="./music/galleria-1.mp3 ./music/saxophone-sunshine.mp3 ./music/neon-sunset-drive.mp3"></audio>
   <div class="foot-actions"><button class="footbutton" id="sound-switch" aria-pressed="true" title="Mute music and arcade sounds">Sound on</button><button class="footbutton" id="film-view" aria-keyshortcuts="H" title="Hide controls for recording. Press H, Esc, or tap to restore.">Hide controls</button><button class="footbutton" id="reset">Reset view</button><button type="button" class="footbutton" id="repair-scenery" title="Repair Optimus damage in this era" hidden>Repair scenery</button></div>
  </footer>
@@ -105,7 +105,7 @@
    <i id="photo-north-stairs-files" data-model="./photo-views/north-stairs-model.webp" data-archive="./photo-views/north-stairs.webp"></i>
    <i id="photo-elevator-court-files" data-model="./photo-views/elevator-court-model.webp" data-archive="./photo-views/elevator-court.webp"></i>
    <img id="projected-title" alt="" src="./photo-views/galleria-title.webp">
-   <i id="la-reina-theatre-files" data-paired="true" data-model="./photo-views/la-reina-theatre.webp"></i>
+   <i id="la-reina-theatre-files" data-eras="all-developed" data-era-modern="true" data-model="./photo-views/la-reina-theatre.webp"></i>
    <i id="ventura-76-files" data-model="./photo-views/ventura-76.webp"></i>
    <i id="casa-de-cadillac-files" data-eras="all-developed" data-model="./photo-views/casa-de-cadillac.webp"></i>
    <i id="mcgees-storage-files" data-eras="all-developed" data-model="./photo-views/mcgees-storage.webp"></i>
@@ -271,7 +271,7 @@
    <p>East along Ventura, find <strong>Mulberry Street Pizza</strong> directly south of Angelyne’s pink Corvette, with striped awnings and sidewalk tables. Nearby <strong>House of Billiards</strong> sits west of La Reina Theatre. Its open entrance leads to green pool tables, red carpet, and a lounge. Directly south of Optimus Prime, step into <strong>Blockbuster Video</strong> beneath its blue-and-yellow ticket sign to browse the VHS aisles.</p>
    <h3>Take a drive</h3>
    <p>Scattered ranch houses, bungalows and Spanish-style homes dot the open land. Explore the wide grassy gaps between them, with larger fields and recreation grounds left open for off-road driving.</p>
-   <p>Walk up to a parked car and press <strong>E</strong>. Use <strong>W / S</strong> or <strong>Up / Down</strong> to accelerate or reverse, <strong>A / D</strong> to steer, and <strong>Space</strong> to brake. Double-tap or triple-tap a forward or reverse key and hold the last press for <strong>2×</strong> or <strong>3×</strong> speed. Stop and press E to get out. Bicycles use the same tap speeds and appear in the 1990s.</p>
+   <p>Walk up to a parked car and press <strong>E</strong>. Use <strong>W / Up</strong> to accelerate and <strong>A / D</strong> or <strong>Left / Right</strong> to steer. While driving forward, <strong>S / Down</strong> brakes and holds the car stopped; release it, then press again to reverse. <strong>Space</strong> or the Brake button also stops the car. Double-tap or triple-tap a forward or reverse key and hold the last press for <strong>2×</strong> or <strong>3×</strong> speed. Stop and press E to get out. Bicycles use the same tap speeds and appear in the 1990s.</p>
    <p><strong>Airwolf and the DeLorean</strong> share flight controls. While piloting either, press <strong>F</strong> to hover, use <strong>R / C</strong> or <strong>Page Up / Page Down</strong> to rise or descend, and fly with the usual driving keys. Double-tap or triple-tap the height control and hold the last press to rise or descend at <strong>2×</strong> or <strong>3×</strong> speed. The Rise and Lower buttons work the same way. Press <strong>F</strong> again over open ground, a road, or the parking roof to land.</p>
    <p><strong>Airwolf</strong> carries momentum through smooth banked turns and glides when you release the accelerator. Hold <strong>Space</strong> or <strong>Brake</strong> to settle into a hover. <strong>Angelyne’s pink Corvette</strong> drifts automatically through faster turns. Ease off, countersteer, or brake to regain grip.</p>
    <details class="guide-extra"><summary>Special vehicle abilities</summary>

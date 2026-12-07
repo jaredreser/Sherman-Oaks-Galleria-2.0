@@ -1,7 +1,7 @@
 // The essentials stay visible; less common controls are optional disclosures.
 // Match the production walking, vehicle and contextual action handlers.
 export const controlsEssentials=[
- ['Move','W A S D','W / S walk forward and backward. A / D step sideways.'],
+ ['Move','W A S D or arrow keys','W / S or Up / Down walk forward and backward. A / D step sideways; Left / Right turn. “On foot” means the normal walking pace.'],
  ['Look','Left mouse + drag','Hold the left mouse button and drag across the scene.'],
  ['Use something','E','Use the action shown near a shop, vehicle, or object. You can click its button instead.'],
  ['Open the directory','M','Jump to one of the main destinations.'],
@@ -21,10 +21,10 @@ export const controlsSections=[
  ]},
  {id:'vehicles',title:'Driving and cycling',rows:[
   ['Enter or leave a car','E or the displayed Drive / Exit button','Walk close to enter. Stop and leave enough space beside the car before getting out.'],
-  ['Accelerate or reverse','W / S or Up / Down','S brakes a forward-moving car, then reverses. Quickly tap either direction twice or three times and hold the last press for 2× or 3× acceleration and top speed. This also works on bicycles and in flight.'],
+  ['Accelerate or reverse','W / S or Up / Down','W / Up accelerates. In a ground vehicle moving forward, S / Down brakes and holds it stopped. Release, then press again to reverse. Quickly tap either direction twice or three times and hold the last press for 2× or 3× acceleration and top speed. Tap speeds also work on bicycles and in flight.'],
   ['Steer','A / D or Left / Right','The arrow keys steer while driving or cycling.'],
   ['Drift Angelyne’s Corvette','Turn at speed with the normal steering controls','The pink Corvette slides through faster turns automatically. Ease off the accelerator, countersteer, or brake to bring it back into line. Low-speed turns and parking keep their grip.'],
-  ['Brake','Space or the Brake button','Hold to stop. The camera follows you while driving.'],
+  ['Brake','S / Down, Space, or the Brake button','In a ground vehicle moving forward, S / Down uses the same brakes as Space and holds the stop until released. At rest, a fresh S / Down press reverses. Space and the Brake button stop in either direction, including in flight.'],
   ['Use a special vehicle power','F or the displayed power button','The same button switches the Ferrari’s racing mode, makes KITT jump, or builds the A-Team ramp. Ecto-1 and Optimus work automatically. Airwolf and the DeLorean use the hover and landing action.'],
   ['Drive like a ghost','Drive Ecto-1 normally','It passes through buildings, other vehicles, walls, water and road structures automatically. It stays level at ground height and does not climb ramps. The map boundary still applies. Stop in clear space before getting out.'],
   ['Smash through scenery','Drive Optimus Prime normally','The truck leaves visible, passable openings behind its full cab and trailer. Openings remain in that era and are saved on this browser when storage is available. They do not heal when you change cars or reset parked vehicles.'],
@@ -39,7 +39,7 @@ export const controlsSections=[
   ['Land your aircraft','F or Land','Move above open ground, a road, or the north parking roof, then land. If the spot is blocked, move to a clear area. Press F again to cancel landing. Land and stop before pressing E to get out.'],
   ['Ride a bicycle','E or the displayed bike button','Bicycles are available in the 1990s. W / S pedal or back up; use the same steering and brake controls as a car.'],
   ['Walk, remount, or park a bike','E when the action appears','The displayed label changes with your position. Leave bike lets you step away without using a rack.'],
-  ['Use touch controls','Direction pad + Brake','Up / down control forward and reverse. Double-tap or triple-tap and hold the final press for 2× or 3× speed. Left / right steer.'],
+  ['Use touch controls','Direction pad + Brake','Up accelerates. In a ground vehicle moving forward, Down brakes and holds the stop; release and press again to reverse. In flight or on a bicycle, Down controls backward movement. Double-tap or triple-tap and hold the final press for 2× or 3× speed. Left / right steer.'],
   ['Restore parked vehicles','Reset parked cars in the visitor guide','Moves you outside and returns all vehicles to their starting spots. It does not erase exploration progress or repair Optimus’s openings.'],
   ['Repair the current era','Repair scenery beside Reset view, or Restore damaged scenery in the visitor guide','Moves you to a safe outdoor viewpoint and repairs the current era. Vehicles inside repaired scenery return to their starting spots. Other eras and your exploration progress stay intact.']
  ],note:'Cars stay where you leave them during the current visit. Releasing a control ends its boost; vehicles coast or brake normally. Opening a panel, changing eras or vehicles, or leaving the game window clears the tap sequence.'},

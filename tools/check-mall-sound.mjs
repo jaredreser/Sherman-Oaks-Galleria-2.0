@@ -52,6 +52,7 @@ try{
  const player={paused:true,dataset:{tracks},currentTime:0,addEventListener:(k,f)=>handlers.set(k,f),
   play(){this.paused=false;played.push(this.src);return Promise.resolve()},pause(){this.paused=true}};
  const sound=createMallSound(player);assert.equal(sound.enabled,true);
+ const primaryEnded=handlers.get('ended');
  sound.update(cx,cz,0,true,true);
  assert.equal(calls.contexts,0,'There is no audio allocation before Sound on');
  sound.start();
@@ -76,8 +77,21 @@ try{
  assert.equal(player.paused,true);assert.equal(createMallSound(player).enabled,false,'Mute survives reload');
  assert.equal(await sound.toggle(),true);assert.equal(player.currentTime,17);assert.equal(player.paused,false);
  assert.equal(calls.contexts,1);assert.equal(calls.buffers,0,'Walking noise requires no audio buffer');
+ // The roof cassette reuses this same media element and context. Pausing
+ // the mix must survive unrelated input and must not mute arcade ambience.
+ assert.equal(sound.trackCount,3);assert.equal(sound.playTrack(2),true);
+ assert.equal(player.src,order[2]);assert.equal(sound.trackIndex,2);assert.equal(sound.musicPlaying,true);
+ assert.equal(sound.playTrack(-1),false);assert.equal(sound.playTrack(3),false);assert.equal(sound.trackIndex,2);
+ player.currentTime=41;sound.pauseMusic();sound.start();
+ assert.equal(player.paused,true,'Input does not resume a deliberately paused cassette');assert.equal(sound.enabled,true);
+ sound.resumeMusic();assert.equal(player.currentTime,41,'Cassette Play resumes at the paused position');
+ assert.equal(sound.musicPlaying,true);
+ player.paused=true;primaryEnded();assert.equal(sound.trackIndex,0,'Track selection still wraps the complete soundtrack');
+ await sound.toggle();assert.equal(sound.enabled,false);
+ sound.resumeMusic();assert.equal(sound.enabled,true,'Explicit cassette Play can turn Sound on');
+ assert.equal(prefs.get('galleria-sound-muted'),'0');assert.equal(calls.contexts,1);
  await sound.toggle();
 }finally{
  if(previousWindow===undefined)delete globalThis.window;else globalThis.window=previousWindow;
 }
-console.log('Mall sound passed: silent walking, Time-Out and Castle ambience, no coordinate-only 1880s leak, three-track loop, saved mute, resume and allocation checks.');
+console.log('Mall sound passed: silent walking, Time-Out and Castle ambience, no coordinate-only 1880s leak, three-track loop, cassette selection/pause/resume, saved mute, and one audio context.');

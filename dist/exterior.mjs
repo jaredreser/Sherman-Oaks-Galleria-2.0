@@ -501,7 +501,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  historic(()=>buildBusStops({material,box,beam,add,at,SCALE}));
  buildIntersectionFurniture({material,box,beam,cylinder,add,at,metal,iron,glow});
  const castleDetails=buildCastlePark({material,box,panel,beam,cylinder,shape,add,at,canvasMap,asphalt,paint,curb,black,trim,glow,snowCaps,buildCastleArcade});
- buildLaReina({material,box,panel,beam,cylinder,shape,add,at,canvasMap,original,renovated});
+ const laReinaDetails=buildLaReina({material,box,panel,beam,cylinder,shape,add,at,canvasMap,original,renovated});
  buildHayvenhurstCorners({material,box,panel,beam,cylinder,shape,add,at,canvasMap});
  const boulevardKit={material,box,panel,beam,cylinder,shape,add,at,quad,canvasMap,historic,modernOnly,original,renovated,originalHistoric,renovatedHistoric,snowCaps};
  buildGenestaPark(boulevardKit);
@@ -551,6 +551,6 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   for(let i=1;i<points.length;i++)quad([points[i-1][0],points[i][0],points[i][1],points[i-1][1]],hills[layer]);
  }
  buildDistantLandmarks({material,box,cylinder,beam});
- return {setTreeGrowth:treeGrowth.setTreeGrowth,setEra:castleDetails.setEra,castlePark:castleDetails,
+ return {setTreeGrowth:treeGrowth.setTreeGrowth,setEra:era=>{castleDetails.setEra(era);laReinaDetails.setEra(era)},castlePark:castleDetails,
   setBasinSnow:basinDetails.setSnow,basinStats:basinDetails.stats};
 }

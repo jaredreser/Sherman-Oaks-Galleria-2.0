@@ -16,7 +16,7 @@ export function createMallSound(player){
  const preference='galleria-sound-muted';
  let enabled=true;
  try{enabled=window.localStorage.getItem(preference)!=='1'}catch{}
- let context,master,note=0,nextCall=0,track=0,loaded=false,failures=0,pending=null;
+ let context,master,note=0,nextCall=0,track=0,loaded=false,failures=0,pending=null,musicPaused=false;
  function start(){
   if(!enabled||pending)return;
   if(!loaded){
@@ -30,10 +30,10 @@ export function createMallSound(player){
    player.src=tracks[track];loaded=true;
   }
   // Both calls must begin during the gesture on browsers with autoplay limits.
-  if(player.paused||context&&context.state!=='running'){
+  if(!musicPaused&&player.paused||context&&context.state!=='running'){
    const requests=[];
    if(context&&context.state!=='running')requests.push(context.resume());
-   if(player.paused)requests.push(player.play());
+   if(!musicPaused&&player.paused)requests.push(player.play());
    const attempt=Promise.allSettled(requests);
    pending=attempt;
    attempt.then(()=>{if(pending===attempt)pending=null});
@@ -51,11 +51,23 @@ export function createMallSound(player){
   player.muted=!enabled;
   if(master)master.gain.value=enabled ? .44 : 0;
   if(enabled){
+   musicPaused=false;
    if(player.error){failures=0;player.load()}
    start();
   }else{pending=null;player.pause()}
   return enabled;
  }
+ // The roof cassette controls the existing soundtrack. Keep one media
+ // element and one AudioContext, and require a deliberate Play/Next gesture.
+ function playTrack(index=track){
+  if(!Number.isInteger(index)||index<0||index>=tracks.length)return false;
+  pending=null;musicPaused=false;track=index;failures=0;
+  if(loaded){player.pause();player.src=tracks[track]}
+  if(!enabled)toggle();else start();
+  return true;
+ }
+ function pauseMusic(){musicPaused=true;pending=null;player.pause()}
+ function resumeMusic(){musicPaused=false;pending=null;if(!enabled)toggle();else start()}
  function pulse(source,filter,time,volume,duration){
   const gain=context.createGain();source.connect(filter);filter.connect(gain);gain.connect(master);
   gain.gain.setValueAtTime(.00001,time);
@@ -75,7 +87,10 @@ export function createMallSound(player){
   pulse(osc,filter,time,(sweep?.065:.032)*volume,sweep?.31:.115);
   note++;nextCall=time+[.21,.39,.17,1.45,.62,.25,1.9][(note-1)%7];
  }
- return {start,toggle,get enabled(){return enabled},update(x,z,y,outdoors,castle=false,finish='photo'){
+ return {start,toggle,playTrack,pauseMusic,resumeMusic,get enabled(){return enabled},
+ get trackIndex(){return track},get trackCount(){return tracks.length},
+ get musicPlaying(){return enabled&&!musicPaused&&!player.paused},
+ update(x,z,y,outdoors,castle=false,finish='photo'){
   if(!enabled||context?.state!=='running')return;
   const t=context.currentTime;
   if(t>=nextCall){

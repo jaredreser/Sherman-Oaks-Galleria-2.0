@@ -1,7 +1,7 @@
 import {movieStops,movieById,publicPhones,filmObstacle} from './movie-locations.mjs';
 import {protectorStop,nearProtector} from './protector-display.mjs';
 import {roofPlan,roofAccess,roofSkylight,roofServiceLanding,isOnMallRoof,atRoofKeepsake} from './roof-walk.mjs';
-import {drawRoofTape} from './roof-keepsake.mjs';
+import {createRoofMixtapePlayer} from './roof-mixtape-player.mjs';
 import {boothSeat,atWindowBooth} from './window-booth.mjs';
 import {camarilloExit,freewayDeck,footPassage,freewayRamps,rampSection,westShift,westStrip,serviceStreet,freewayPassageCeiling} from './freeway-plan.mjs';
 import {regionalBounds,regionalRoads,regionalRoadNameAt,riverBankNorth,riverBankSouth,riverPoints,waterHalfWidth} from './regional-roads-plan.mjs';
@@ -132,7 +132,7 @@ function updateProgress(time){
   const [gx,gz]=grid([x,z]);
   discoveryObserver.sample({era:timeTravel.era,gx,gz,height:y,yaw,cars});
  }
- if(time>=nextProgressPaint){nextProgressPaint=time+1000;progressUI.render(progress.snapshot())}
+ if(time>=nextProgressPaint){nextProgressPaint=time+1000;progressUI.render(progress.snapshot());roofMixtape.update()}
 }
 for(const event of ['pointerdown','keydown','wheel'])root.addEventListener(event,()=>playClock.note(performance.now()),{passive:true,capture:true});
 root.addEventListener('pointermove',event=>{if(event.buttons)playClock.note(performance.now())},{passive:true});
@@ -247,6 +247,8 @@ function walkingPace(direction){
 }
 function updateMovementPace(){
  const direction=forwardInput();let label;
+ // Observe actual releases, even when a quick new press precedes the next frame.
+ if(driving>=0&&!pressed('KeyS','ArrowDown')&&!held.has('back'))cars[driving].reverseBrake=false;
  if(driving>=0||bike.active()){
   const flying=driving>=0&&isFlying(cars[driving]);
   const vertical=flying?Number(pressed('KeyR','PageUp')||held.has('rise'))-Number(pressed('KeyC','PageDown')||held.has('descend')):0;
@@ -255,7 +257,7 @@ function updateMovementPace(){
   label=(flying?'Flight':driving>=0?'Drive':'Bike')+(scale>1?' '+scale+'×':'');
  }else{
   const pace=walkingPace(direction);
-  label=pace===1?'Walkthrough':pace===5.2/2.9?'Fast walk':'Walk '+pace+'×';
+  label=pace===1?'On foot':pace===5.2/2.9?'Fast walk':'Walk '+pace+'×';
  }
  if($('walk-pace').textContent!==label)$('walk-pace').textContent=label;
 }
@@ -291,23 +293,24 @@ function updateVehiclePowerControls(){
  button.hidden=power.automatic;button.disabled=false;
  button.removeAttribute('aria-pressed');
  let text=power.description;
- if(power.kind==='ghost')text='Ghost driving · Always on · Pass through everything at ground level.';
- if(power.kind==='smash')text=worldDamage.persistenceError?'Smash through scenery · Damage lasts this visit. Browser storage is unavailable.':'Smash through scenery · Your openings stay saved in this era.';
+ if(power.kind==='ghost')text='Ghost mode';
+ if(power.kind==='smash')text=worldDamage.persistenceError?'Smash · This visit':'Smash mode';
  if(power.kind==='race'){
   button.textContent=car.raceMode?'Racing off · F':'Racing on · F';
   button.setAttribute('aria-pressed',String(!!car.raceMode));
-  text=car.raceMode?'Racing mode on · Faster acceleration, stronger brakes, higher road speed.':'Cruising · Press F for racing mode.';
+  text=car.raceMode?'Racing':'Cruising';
  }
  if(power.kind==='jump'){
   const waiting=(car.powerCooldown||0)>0;
   button.textContent=waiting?'Recharging '+Math.ceil(car.powerCooldown)+'s':'Turbo Boost · F';
   button.disabled=car.airborne||waiting;
-  text=car.airborne?'Turbo Boost · Airborne.':waiting?'Turbo Boost is recharging.':'Press F to jump. Keep driving to leap forward.';
+  text=car.airborne?'Airborne':waiting?'Recharging':'Ready';
  }
  if(power.kind==='ramp'){
   button.textContent='Build ramp · F';button.disabled=car.airborne||Math.abs(car.speed)>.6;
-  text=Math.abs(car.speed)>.6?'Stop in an open, flat area to build a ramp.':'Build a ramp ahead. Building another moves the unoccupied ramp.';
+  text=Math.abs(car.speed)>.6?'Stop to build':'Ramp ready';
  }
+ $('vehicle-power-status').title=power.description;
  if($('vehicle-power-status').textContent!==text)$('vehicle-power-status').textContent=text;
 }
 function updateFlightControls(){
@@ -318,7 +321,8 @@ function updateFlightControls(){
   toggle.textContent=landing?'Cancel landing · F':flying?'Land · F':'Hover · F';
   toggle.setAttribute('aria-pressed',String(flying));
   $('flight-rise').hidden=!flying;$('flight-lower').hidden=!flying;
-  const message=flying?(car.flightStatus||'Hovering. Use R / C to change height.'):'Lift off outdoors with clear space above.';
+  const message=flying?(car.flightStatus||'Hovering'):'Ready to hover';
+  $('flight-status').title=flying?'R / C change height. F lands over clear ground.':'Lift off outdoors with clear space above.';
   if($('flight-status').textContent!==message)$('flight-status').textContent=message;
  }
  updateVehiclePowerControls();
@@ -326,8 +330,8 @@ function updateFlightControls(){
  const touch=window.matchMedia?.('(pointer: coarse)').matches;
  const power=abilityFor(car),action=power&&!power.automatic&&power.kind!=='flight'?(touch?' · Use the power button':' · F '+(power.kind==='race'?'racing':power.kind==='jump'?'jump':'build ramp')):'';
  const hint=car.damBoostActive?'Dam boost · Automatic jump over the 405':car.driftActive?'Drifting · Ease off or brake to regain grip':flying?(touch?'Arrows to fly · Rise / Lower · Brake · Land':'W/S fly · A/D turn · R/C height · Space brakes · F lands'):
-  car.camera?.type==='ladder'?(touch?'Arrows to drive · Drag to look · Brake to stop':'W/S pedals · A/D steer · Drag to look · Space brakes'):
-  touch?'Arrows to drive · Brake to stop'+action:available?'W/S pedals · A/D steer · Space brakes · F hover':'W/S pedals · A/D steer · Space brakes'+action;
+  car.camera?.type==='ladder'?(touch?'Arrows to drive · Drag to look · Down brakes':'W/↑ drive · S/↓ or Space brake · Drag to look'):
+  touch?'Arrows to drive · Down / Brake to stop'+action:available?'W/↑ drive · S/↓ or Space brake · F hover':'W/↑ drive · S/↓ or Space brake'+action;
  if($('drive-hint').textContent!==hint)$('drive-hint').textContent=hint;
 }
 function toggleFlightMode(){
@@ -408,7 +412,8 @@ function updateCarPrompt(gx,gz){
  const flying=on&&isFlying(car),stop=on&&(car.airborne||flying||Math.abs(car.speed)>.25);
  const noSpace=on&&!stop&&!carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s());
  const spec=fleetHomes[on?driving:carNearby];
- const text=on?(flying?'Land to exit':stop?'Stop to exit':noSpace?'Move to exit':'Exit '+spec.profile+' · E'):(spec.id==='airwolf'?'Pilot ':'Drive ')+spec.profile+' · E';
+ const text=on?(flying?'Land to exit':stop?'Stop to exit':noSpace?'Move to exit':'Exit · E'):(spec.id==='airwolf'?'Pilot ':'Drive ')+spec.profile+' · E';
+ button.title=on?'Exit '+spec.name:'Enter '+spec.name;
  if(button.textContent!==text)button.textContent=text;
  button.disabled=stop||noSpace;
  const status=on?(car.damBoostActive?'Dam boost · ':car.driftActive?'Drifting · ':flying?(car.flightMode==='landing'?'Landing':car.profile==='Airwolf'&&Math.abs(car.speed)>.8?'Flying':'Hover')+' · '+Math.max(0,Math.round(car.y*3.281))+' ft · ':car.camera?.type==='ladder'?'Ladder view · 80 ft · ':'')+(car.speed<-.25?'R · ':'')+Math.round(Math.abs(car.speed)*2.237)+' mph':spec.name;
@@ -1400,15 +1405,7 @@ $('stock-prev').onclick=()=>showItem($('stock-select').selectedIndex-1);
 $('stock-next').onclick=()=>showItem($('stock-select').selectedIndex+1);
 $('browse-stock').onclick=()=>openPanel('stock');
 $('arcade-lineup').onclick=()=>openPanel('arcade');
-let tapeSide='A';
-function showTape(side){
- tapeSide=side;
- const art=$('tape-art'),ctx=art.getContext('2d');
- ctx.clearRect(0,0,art.width,art.height);drawRoofTape(ctx,art.width,art.height,side);
- art.setAttribute('aria-label',side==='A'?'Hand-labeled cassette, side A, Ventura':'Hand-labeled cassette, side B, Camarillo');
- $('tape-inscription').textContent=side==='A'?'Side A · Ventura. August 16, 1986. A Time-Out token is tucked into the cassette wallet.':'Side B · Camarillo. Someone penciled “Meet me at the glass after the last show.”';
-}
-$('flip-tape').onclick=()=>showTape(tapeSide==='A'?'B':'A');
+const roofMixtape=createRoofMixtapePlayer({container:$('keepsake-content'),sound,progress,discover:recordDiscovery,onSoundChange:renderSoundSwitch});
 function openVisit(){
  if(!nearVisit)return;
  const p=nearVisit;
@@ -1464,8 +1461,8 @@ function openPanel(type){
  if(type==='canyon'){$('panel-title').textContent='Thunder Blade';$('panel-kicker').textContent=castle?'CASTLE PARK · MOTION CABINET':'TIME-OUT · MOTION CABINET';canyon.ready()}
  if(type==='pinball'){$('panel-title').textContent='Felix the Cat Pinball';$('panel-kicker').textContent=castle?'CASTLE PARK · FELIX PINBALL':'1980s · TIME-OUT';pinball.ready()}
  if(type==='keepsake'){
-  $('panel-title').textContent='The rooftop mixtape';$('panel-kicker').textContent='FOUND ON THE MALL ROOF';
-  showTape('A');recordDiscovery('eggs','roof-mixtape');
+  $('panel-title').textContent='Galleria After Hours';$('panel-kicker').textContent='ROOFTOP MIXTAPE · 1986';
+  roofMixtape.open();
  }
  if(type==='history'){
   $('panel-title').textContent='Sherman Oaks Galleria';$('panel-kicker').textContent='THE HISTORY WALL';
