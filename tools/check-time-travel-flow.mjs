@@ -1645,6 +1645,51 @@ console.log('A-Team controller passed: real placement button/callbacks, slow-spe
 }
 console.log('Damage lifecycle controller passed: safe driver/walker era transitions, retained era-specific holes, safe scenery restore, ghost exception, and preserved other-era damage/discovery progress.');
 
+// The 1990s food court has different walls and counter viewpoints. Exercise
+// the actual go/changeFinish/step functions, including unbookmarked walkers.
+{
+ const {ctx:e,flow:f}=harness();e.ready=true;e.timeTravel=travel.unlockTimeTravel(e.timeTravel);
+ const ids=['food','food-court-signs','food-court-seating','perrys-pizza','orange-julius','sam-goody','perrys-shift','protective-ice'];
+ let arrivals=0;
+ for(const era of ['brick','photo'])for(const id of ids){
+  assert(f.changeFinish(era));
+  const source=plan.places.find(p=>p.id===id)||movieById.get(id),stop=plan.placeForEra(source,era);
+  assert(f.go(source,false));
+  assert.deepEqual([e.x,e.z],plan.world(stop.p),id+' uses the selected era arrival');
+  assert.equal(e.y,2*plan.RISE);assert(!filmObstacle(...stop.p,e.y,era));
+  assert(f.go(stop,false));
+  assert.deepEqual([e.x,e.z],plan.world(stop.p),'An already resolved directory/link entry keeps its arrival');
+  const other=era==='brick'?'photo':'brick',next=plan.placeForEra(source,other);
+  assert(f.changeFinish(other));
+  assert.deepEqual([e.x,e.z],plan.world(next.p),id+' follows its restaurant across eras');
+  assert.equal(e.viewId,id);assert.equal(e.y,2*plan.RISE);arrivals++;
+ }
+ for(const [from,to,p] of [['brick','photo',[172,142]],['photo','brick',[201,175]]]){
+  assert(f.changeFinish(from));
+  assert.equal(plan.heightAt(...p,2*plan.RISE,0,from==='brick'),2*plan.RISE,'Free-walk fixture starts on a valid floor');
+  assert.equal(plan.heightAt(...p,2*plan.RISE,0,to==='brick'),null,'The other era places a wall at the fixture');
+  [e.x,e.z]=plan.world(p);e.y=e.eyeY=2*plan.RISE;e.viewId=null;
+  assert(f.changeFinish(to));
+  const safe=plan.placeForEra(plan.places.find(p=>p.id==='food'),to);
+  assert.deepEqual([e.x,e.z],plan.world(safe.p),'A reappearing food-court wall returns a walker to the same-floor passage');
+  assert.equal(e.y,2*plan.RISE);assert(!filmObstacle(...safe.p,e.y,to));
+ }
+ for(const [from,to] of [['brick','photo'],['photo','brick']]){
+  assert(f.changeFinish(from));
+  const p=[180,158];[e.x,e.z]=plan.world(p);e.y=e.eyeY=2*plan.RISE;e.yaw=.4;e.pitch=-.1;e.viewId=null;
+  assert(f.changeFinish(to));
+  assert.deepEqual([e.x,e.z],plan.world(p),'Time travel preserves an already clear walking position');
+  assert.equal(e.yaw,.4);assert.equal(e.pitch,-.1);
+ }
+ assert(f.changeFinish('photo'));f.go(plan.places.find(p=>p.id==='food'),false);
+ const start=[...plan.grid([e.x,e.z])],end=[242,158],dx=(end[0]-start[0])*plan.SCALE;
+ for(let i=0;i<200;i++)f.step(dx/200,0);
+ const arrived=plan.grid([e.x,e.z]);
+ assert(Math.hypot(arrived[0]-end[0],arrived[1]-end[1])<.01,'The production walking controller crosses the renovated corridor');
+ assert.equal(e.y,2*plan.RISE);
+ console.log('Food-court controller passed: '+arrivals+' era-resolved bookmark pairs, both wall-appearance rescues, unchanged clear poses, and a continuous third-floor walk.');
+}
+
 // Walk the last stretch from the public side of every street, shop, or roof
 // display using the same incremental movement and collision rules as playing.
 {
@@ -1656,7 +1701,8 @@ console.log('Damage lifecycle controller passed: safe driver/walker era transiti
   for(const stop of valleyTributes.filter(t=>t.eras.includes(era)&&t.id!=='liberace')){
    const [x,z]=plan.world(stop.p),sn=Math.sin(stop.yaw),cs=Math.cos(stop.yaw);
    const targetX=x+stop.aim[0]*cs+stop.aim[2]*sn,targetZ=z-stop.aim[0]*sn+stop.aim[2]*cs;
-   const from=4,to=2.1;
+   // Sam Goody now faces a 3.1 m public passage behind the new north bank.
+   const from=era==='photo'&&stop.id==='michael'?3:4,to=2.1;
    walker.x=targetX+sn*from;walker.z=targetZ+cs*from;walker.y=walker.eyeY=stop.y;walker.viewId=null;
    for(let i=0;i<32;i++)controls.step(-sn*(from-to)/32,-cs*(from-to)/32);
    const remaining=Math.hypot(walker.x-targetX,walker.z-targetZ);

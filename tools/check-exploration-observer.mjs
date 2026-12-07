@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 import {explorationCatalog,vehicleProgressId,createExplorationObserver} from '../dist/exploration-catalog.mjs';
-import {SCALE,RISE,places,heightAt} from '../dist/plan.mjs';
+import {SCALE,RISE,places,heightAt,placeForEra,foodCourtFace} from '../dist/plan.mjs';
 import {movieStops,filmObstacle} from '../dist/movie-locations.mjs';
 import {fleetHomes,createDriveState} from '../dist/driving.mjs';
 import {modernPlaces} from '../dist/modern-galleria-plan.mjs';
@@ -35,8 +35,11 @@ const fresh=()=>{
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
  return {progress,observer:createExplorationObserver(progress)};
 };
-const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],height:place.height??(place.level||0)*RISE,
- yaw:place.target?Math.atan2(place.target[0]-place.p[0],place.p[1]-place.target[1]):0,...extra});
+const stateAt=(source,era='photo',extra={})=>{
+ const place=placeForEra(source,era);
+ return {era,gx:place.p[0],gz:place.p[1],height:place.height??(place.level||0)*RISE,
+  yaw:place.target?Math.atan2(place.target[0]-place.p[0],place.p[1]-place.target[1]):0,...extra};
+};
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
@@ -77,13 +80,15 @@ for(const prop of props){
   assert.equal(progress.has('props',prop.id),false,`${prop.id} is era-specific`);
  }
 }
-{
- const {progress,observer}=fresh(),prop=props.find(p=>p.id==='perrys-shift');
- // Stand inside the Perry entrance, where the counter jamb separates the nearby viewpoint.
- const state=stateAt(prop,'photo',{gx:prop.p[0]+5.1,gz:prop.p[1]-2.65});
+for(const era of ['brick','photo']){
+ const {progress,observer}=fresh(),prop=placeForEra(props.find(p=>p.id==='perrys-shift'),era);
+ // Both footprints have a supported point just inside the doorway where the
+ // counter jamb blocks a direct path to the nearby film-display viewpoint.
+ const front=foodCourtFace(355,era),point=era==='brick'?[prop.p[0]+5.1,prop.p[1]-2.65]:front.point(.5+.28/front.w,-.155);
+ const state=stateAt(prop,era,{gx:point[0],gz:point[1]});
  state.yaw=Math.atan2(prop.target[0]-state.gx,state.gz-prop.target[1]);
  assert.ok(Math.hypot(state.gx-prop.p[0],state.gz-prop.p[1])*SCALE<1.8,'Nearby point is inside discovery radius');
- assert.equal(heightAt(state.gx,state.gz,state.height),state.height,'Other side of divider has a valid floor');
+ assert.equal(heightAt(state.gx,state.gz,state.height,0,era==='brick'),state.height,'Other side of divider has a valid floor');
  observer.sample(state);
  assert.equal(progress.has('props',prop.id),false,'A separating solid blocks discovery even at close range');
 }

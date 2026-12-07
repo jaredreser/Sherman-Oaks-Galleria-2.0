@@ -51,7 +51,7 @@ import {stockFor} from './store-stock.mjs';
 import {shopFontFamilies} from './shop-signs.mjs';
 import {buildMall} from './architecture.mjs';
 import {modernPlaces,modernBuildings,modernSiteBounds,modernSurfaces,modernStairs,modernFountain,modernRotunda,modernCourtyards,modernCanopies,modernSourcePoint,modernFloorHeights,modernSiteObstacle} from './modern-galleria-plan.mjs';
-import {world,grid,RISE,canyonCabinet,arcade,outer,holes,blocks,inside,retailRooms,retailRoomActive,places,placeName,suiteName,heightAt,baseHeightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
+import {world,grid,RISE,canyonCabinet,arcade,outer,holes,blocksForEra,inside,retailRooms,retailRoomActive,places,placeName,placeForEra,suiteName,heightAt,baseHeightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
 import {carContains,carBody,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower} from './driving.mjs';
 import {flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from './delorean-flight.mjs';
@@ -685,7 +685,7 @@ function changeFinish(finish,bookmark=false){
  if(!inWilderness()&&!in2000s()&&viewId&&finish!==previous){
   const [gx,gz]=grid([x,z]);
   if(filmObstacle(gx,gz,y,finish)&&!filmObstacle(gx,gz,y,previous)){
-   const stop=movieStops.filter(p=>p.finish===finish&&Math.abs((p.height??p.level*RISE)-y)<.35)
+   const stop=movieStops.map(p=>placeForEra(p,finish)).filter(p=>p.finish===finish&&Math.abs((p.height??p.level*RISE)-y)<.35)
     .sort((a,b)=>Math.hypot(a.p[0]-gx,a.p[1]-gz)-Math.hypot(b.p[0]-gx,b.p[1]-gz))[0];
    if(stop){[x,z]=world(stop.p);yaw=Math.atan2(stop.target[0]-stop.p[0],stop.p[1]-stop.target[1]);pitch=stop.pitch;viewId=stop.id}
   }
@@ -702,6 +702,24 @@ function changeFinish(finish,bookmark=false){
    const point=shop.front.point(.5,.85),target=shop.front.point(.5,-1);
    [x,z]=world(point);eyeY=y=shop.level*RISE;viewId=shop.slug;
    yaw=Math.atan2(target[0]-point[0],point[1]-target[1]);pitch=.10;wheel.clear();
+  }
+ }
+ // Counter bookmarks follow the reconstructed restaurant banks. Free walking
+ // keeps its position unless a newly appearing wall or fitting occupies it.
+ if(transition.changed&&driving<0&&['brick','photo'].includes(previous)&&['brick','photo'].includes(finish)&&Math.abs(y-2*RISE)<.32){
+  const [gx,gz]=grid([x,z]);
+  if(gx>=125&&gx<=270&&gz>=92&&gz<=240){
+   const source=movieById.get(viewId)||places.find(p=>p.id===viewId);
+   const before=source&&placeForEra(source,previous),after=source&&placeForEra(source,finish);
+   const atBookmark=before&&Math.hypot(gx-before.p[0],gz-before.p[1])<.35;
+   const clear=p=>Number.isFinite(heightAt(p[0],p[1],2*RISE,liftY,finish==='brick'))&&!filmObstacle(p[0],p[1],2*RISE,finish);
+   let arrival=atBookmark&&after&&clear(after.p)?after:null;
+   if(!arrival&&!clear([gx,gz]))arrival=placeForEra(places.find(p=>p.id==='food'),finish);
+   if(arrival){
+    [x,z]=world(arrival.p);eyeY=y=2*RISE;viewId=arrival.id;
+    yaw=Math.atan2(arrival.target[0]-arrival.p[0],arrival.p[1]-arrival.target[1]);
+    pitch=arrival.pitch;walkFov=arrival.fov||69;lensShift=arrival.lensShift||0;projectView();wheel.clear();
+   }
   }
  }
  if(!inWilderness()&&finish!==previous&&(finish==='modern'||previous==='modern')&&transition.changed){
@@ -790,6 +808,7 @@ const go=(p,bookmark=true)=>{
   if(p.id==='time-machine'){returnToTrail();return true}
   if(!changeFinish('brick',false))return false;
  }
+ p=placeForEra(p,finishChoice.value);
  stopTowerRide();
  boothReturn=null;
  park();if(bike.active())leaveBike();releaseMovement();viewId=p.id;
@@ -1047,7 +1066,8 @@ function updateLabels(){
  nearVisit=null;
  if(!outside&&!currentShop&&Math.abs(y-f*RISE)<.32){
   let closest=Infinity;
-  for(const p of visitStops){
+  for(const source of visitStops){
+   const p=placeForEra(source,finishChoice.value);
    if(p.id==='galleria-history'&&(gx<193||gx>201||gz<215||gz>240))continue;
    if(p.id==='canyon-flight'&&!inside(gx,gz,arcade.poly))continue;
    const p0=p.id==='canyon-flight'?canyonCabinet:p.p;
@@ -1065,7 +1085,7 @@ function updateLabels(){
   visitButton.textContent=nearVisit.id==='canyon-flight'&&finishChoice.value==='brick'?'Play Felix pinball · E':visitActions[nearVisit.id]||'Compare photograph';
   if(nearVisit.id==='canyon-flight')name=placeName(nearVisit,finishChoice.value);
  }
- const film=movieById.get(viewId);
+ const film=placeForEra(movieById.get(viewId),finishChoice.value);
  const atFilm=film&&driving<0&&Math.abs(y-(film.height??film.level*RISE))<.35&&Math.hypot(gx-film.p[0],gz-film.p[1])<4.5;
  $('holiday-visit').hidden=timeChoice.value!=='xmas'||(viewId===christmasCourt.id&&f===0&&Math.hypot(gx-christmasCourt.p[0],gz-christmasCourt.p[1])<3);
  if(atFilm&&(!film.finish||film.finish===finishChoice.value)&&film.id!==protectorStop.id)name=film.name;
@@ -1304,7 +1324,7 @@ function renderMap(){
  }else if(f===-1){
   drawLowerMap(g,draw,frame);
  }else{
-  draw(outer[f],'#efe9d8','#4a5a4c');for(const b of blocks[f])draw(b.poly,'#c2cab6','#82917b');
+  draw(outer[f],'#efe9d8','#4a5a4c');for(const b of blocksForEra(finishChoice.value)[f])draw(b.poly,'#c2cab6','#82917b');
   if(f===0){
    draw(rectOutline(anchorBounds),'#efe9d8','#899783');draw(rectOutline(mayFootprint),'#efe9d8','#899783');
    draw(lowerOpening,'#c2ad92','#897760');
@@ -1782,7 +1802,8 @@ function linkedPlace(id){
  if(id===christmasCourt.id&&timeChoice.value==='xmas')return christmasCourt;
  if(id===roofServiceLanding.id)return roofServiceLanding;
  if(id==='felix-pinball'||id==='thunder-blade')return {...places.find(p=>p.id==='canyon-flight'),finish:id==='felix-pinball'?'brick':'photo'};
- return modernPlaces.find(p=>p.id===id)||movieById.get(id)||(id===publicPhones.id?publicPhones:null)||places.find(p=>p.id===id);
+ const place=modernPlaces.find(p=>p.id===id)||movieById.get(id)||(id===publicPhones.id?publicPhones:null)||places.find(p=>p.id===id);
+ return placeForEra(place,finishChoice.value);
 }
 const requestedPast=initialFinish==='1800s'||window.location.hash==='#1800s';
 const initialPlace=linkedPlace(window.location.hash.slice(1)||root.dataset.start);
@@ -1876,7 +1897,7 @@ function openStillViews(){
   }
   const holidayFile=timeChoice.value==='xmas'?$('xmas-'+viewId+'-files'):null;
   const courtyard=viewId==='elevator-court',weather=!holidayFile&&!currentSky&&(courtyard||viewId==='ventura-view');
-  const plazaIndex=holidayFile||currentSky?-1:plazaIds.indexOf(viewId),originalFinish=finishChoice.value==='brick';
+  const plazaIndex=holidayFile||currentSky||$(viewId+'-files')?.dataset.standalone==='true'?-1:plazaIds.indexOf(viewId),originalFinish=finishChoice.value==='brick';
   const sunsetKey=viewId==='camarillo-tunnel'?(originalFinish?'camarillo-original':'camarillo-renovated'):viewId;
   const sunsetIndex=timeChoice.value==='sunset'&&!junctionView&&!currentSky?sunsetViews.indexOf(sunsetKey):-1;
   const sheetId=weather?'weather-files':sunsetIndex!==-1?'street-sunset-files':plazaIndex!==-1?'plaza-files':viewId+'-files';

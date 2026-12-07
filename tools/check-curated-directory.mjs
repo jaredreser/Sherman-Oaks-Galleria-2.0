@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {places,placeName} from '../dist/plan.mjs';
+import {places,placeName,placeForEra} from '../dist/plan.mjs';
 import {modernPlaces} from '../dist/modern-galleria-plan.mjs';
 import {getDirectoryPlaces,directoryMapPlaces} from '../dist/curated-directory.mjs';
 
@@ -13,7 +13,7 @@ for(const era of ['brick','photo','modern']){
  assert.equal(new Set(ids(entries)).size,10);
  assert.strictEqual(getDirectoryPlaces(era),entries,'The complete list must retain stable references');
  for(const entry of entries){
-  const source=catalog.get(entry.id);
+  const source=placeForEra(catalog.get(entry.id),era);
   for(const [key,value] of Object.entries(source)){
    if(['name','directoryName'].includes(key))continue;
    assert.deepEqual(entry[key],value,era+' must preserve the arrival metadata '+entry.id+'.'+key);

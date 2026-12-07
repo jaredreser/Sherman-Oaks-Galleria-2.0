@@ -5,21 +5,28 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 
-const output=resolve(process.argv[2]||'native-cameras.json');
-const dist=resolve(process.argv[3]||fileURLToPath(new URL('../../dist',import.meta.url)));
+const args=process.argv.slice(2),eraIndex=args.indexOf('--era');
+const era=eraIndex<0?'photo':args[eraIndex+1];
+if(!['brick','photo','modern'].includes(era))throw new Error('--era must be brick, photo or modern');
+if(eraIndex>=0)args.splice(eraIndex,2);
+const output=resolve(args[0]||'native-cameras.json');
+const dist=resolve(args[1]||fileURLToPath(new URL('../../dist',import.meta.url)));
 const mod=name=>import(pathToFileURL(resolve(dist,name)).href);
-const [{places,world,RISE},{modernPlaces},{retrowaveHorizon},{movieStops}]=await Promise.all([
+const [plan,{modernPlaces},{retrowaveHorizon},{movieStops}]=await Promise.all([
  mod('plan.mjs'),mod('modern-galleria-plan.mjs'),mod('district-plan.mjs'),mod('movie-locations.mjs')
 ]);
+const {places,world,RISE}=plan;
+// Frozen older sources predate the remodel's per-era arrival resolver.
+const placeForEra=plan.placeForEra||((place)=>place);
 const html=await readFile(resolve(dist,'index.html'),'utf8');
 const stops=new Map([...places,...modernPlaces,...movieStops,retrowaveHorizon].map(p=>[p.id,p]));
 const cameras={},layouts={};
 for(const match of html.matchAll(/<i\b[^>]*\bid="([^"]+)-files"[^>]*>/g)){
- const id=match[1],p=stops.get(id);if(!p?.p||!p.target||!p.outdoor)continue;
+ const id=match[1],base=stops.get(id),p=base&&placeForEra(base,era);if(!p?.p||!p.target)continue;
  const data=Object.fromEntries([...match[0].matchAll(/data-([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
  if(!data.model||data.times==='era'||data.junction)continue;
  const [x,z]=world(p.p),[tx,tz]=world(p.target),height=(p.height??p.level*RISE)+1.64;
- cameras[id]={eye:[x,height,z],look:[tx,height+Math.hypot(tx-x,tz-z)*Math.tan(p.pitch??0),tz],fov:p.fov||69,near:.065,far:2250,area:'outdoor',mode:'day',lensShift:p.lensShift||0};
+ cameras[id]={eye:[x,height,z],look:[tx,height+Math.hypot(tx-x,tz-z)*Math.tan(p.pitch??0),tz],fov:p.fov||69,near:.065,far:2250,area:p.outdoor?'outdoor':'indoor',mode:'day',lensShift:p.lensShift||0};
  const cells=data.eras==='all-developed'?[['brick','day'],['photo','day'],['modern','day']]:
   data.eras==='historic-modern'?[['photo','day'],['modern','day']]:
   data.paired==='true'?[['photo','day'],['brick','day']]:
@@ -29,4 +36,4 @@ for(const match of html.matchAll(/<i\b[^>]*\bid="([^"]+)-files"[^>]*>/g)){
 await mkdir(dirname(output),{recursive:true});
 await writeFile(output,JSON.stringify(cameras,null,2)+'\n');
 await writeFile(output.replace(/\.json$/,'.layouts.json'),JSON.stringify(layouts,null,2)+'\n');
-console.log(JSON.stringify({cameras:Object.keys(cameras).length,output}));
+console.log(JSON.stringify({cameras:Object.keys(cameras).length,era,output}));

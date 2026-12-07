@@ -57,6 +57,12 @@ lenses directly from the production plans. It also writes a neighboring
 poses belong in a separate camera JSON file. Do not replace bookmark cameras
 with those poses.
 
+Use `--era brick`, `--era photo` (the default), or `--era modern` to resolve
+each bookmark in the same era as the exported scene. This matters for the
+1990s food-court remodel, whose counters and film displays have different
+positions. Generate a separate camera file for each era while retaining the
+same public view IDs. Indoor bookmarks automatically select indoor lighting.
+
 ## Refresh selected fallbacks
 
 After reviewing the frames, pack only the selected affected views:

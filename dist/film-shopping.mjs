@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {gridMetres} from './district-plan.mjs';
 import {mallFloorRise} from './north-garage-stairs.mjs';
-import {blocks,shopFace} from './plan.mjs';
+import {blocks,shopFace,foodCourtFace} from './plan.mjs';
 
 // The anchors sit on existing shop fittings. X runs along each counter, +Z faces the customer.
 const fast='Fast Times at Ridgemont High',valley='Valley Girl';
@@ -9,6 +9,14 @@ const foodBlock=blocks[2][5],perryFace=shopFace(foodBlock,foodBlock.ids.indexOf(
 const perryWindow=perryFace.windows.at(-1),perryStart=perryFace.point(0),perryEnd=perryFace.point(1);
 const perryAnchor=perryFace.point((perryWindow[0]+perryWindow[1])/2,-.67);
 const perryYaw=-Math.atan2(perryEnd[1]-perryStart[1],perryEnd[0]-perryStart[0]);
+// The 1990s display moves with its new counter; the 1980s anchor stays exact.
+const renovatedPerryFace=foodCourtFace(355,'photo');
+const renovatedPerryWindow=renovatedPerryFace.windows.at(-1);
+const renovatedPerryStart=renovatedPerryFace.point(0),renovatedPerryEnd=renovatedPerryFace.point(1);
+const renovatedPerry={
+ anchor:renovatedPerryFace.point((renovatedPerryWindow[0]+renovatedPerryWindow[1])/2,-.67),
+ yaw:-Math.atan2(renovatedPerryEnd[1]-renovatedPerryStart[1],renovatedPerryEnd[0]-renovatedPerryStart[0])
+};
 const scenes=[
  {id:'damones-tickets',name:'Damone’s concert tickets',film:fast,where:'Pacific Four',level:2,anchor:[119.6525,228.5846],yaw:2.872425,eye:[.16,1.86],look:[0,.63],lookY:1.32,fov:39},
  {id:'perrys-shift',name:'Stacy and Linda’s shift',film:fast,where:'Perry’s Pizza',level:2,anchor:perryAnchor,yaw:perryYaw,eye:[.06,1.94],look:[0,.14],lookY:1.87,fov:53},
@@ -24,7 +32,8 @@ function point({anchor,yaw},x,z){
 export const shoppingStops=scenes.map(scene=>{
  const {id,name,film,where,finish,level,eye,look,lookY,fov}=scene;
  return {id,name,film,where,finish,level,p:point(scene,...eye),target:point(scene,...look),
-  pitch:Math.atan2(lookY-1.64,Math.hypot(eye[0]-look[0],eye[1]-look[1])),fov};
+  pitch:Math.atan2(lookY-1.64,Math.hypot(eye[0]-look[0],eye[1]-look[1])),fov,
+  ...(id==='perrys-shift'?{eraOverrides:{photo:{p:point(renovatedPerry,...eye),target:point(renovatedPerry,...look)}}}:{})};
 });
 // These two shallow fixtures extend a few inches beyond the existing racks.
 export const shoppingSolids=[
@@ -345,5 +354,10 @@ export function buildFilmShopping(kit){
  m.brass=kit.mat('Movie shop brushed brass',0xb39a76,{roughness:.46,metalness:.38});
  m.gold=kit.mat('Movie shop polished gold',0xe0ba62,{roughness:.37,metalness:.37});
  const build=[tickets,pizza,footLocker,jewelry,records,gown];
- for(const [i,s] of scenes.entries())kit.mode(s.finish||'shared',()=>build[i](kit.prop(s.anchor,s.level*mallFloorRise,s.yaw),a,m));
+ for(const [i,s] of scenes.entries()){
+  if(s.id==='perrys-shift'){
+   kit.mode('brick',()=>build[i](kit.prop(s.anchor,s.level*mallFloorRise,s.yaw),a,m));
+   kit.mode('photo',()=>build[i](kit.prop(renovatedPerry.anchor,s.level*mallFloorRise,renovatedPerry.yaw),a,m));
+  }else kit.mode(s.finish||'shared',()=>build[i](kit.prop(s.anchor,s.level*mallFloorRise,s.yaw),a,m));
+ }
 }

@@ -11,12 +11,13 @@ export function polishedStone(){
   const grain=((Math.imul(x+71,y+271)*23)>>>2)%13/5;
   const mottle=3*Math.sin(2*u+v)+2*Math.cos(2*v-u)+2*Math.sin(9*v+3*u)+grain;
   const variation=((col*7+row*11)%9)-4;
-  const base=219+variation+mottle-7*Math.exp(-Math.abs(vein)*16);
-  const i=4*(y*size+x);p[i]=base+4;p[i+1]=base+3;p[i+2]=base;p[i+3]=255;
+  const base=228+variation+mottle-7*Math.exp(-Math.abs(vein)*16);
+  const i=4*(y*size+x);p[i]=base+7;p[i+1]=base+5;p[i+2]=base-2;p[i+3]=255;
  }
  g.putImageData(img,0,0);g.fillStyle='rgba(104,108,105,.23)';
  for(let i=0;i<size;i+=cell){g.fillRect(i,0,1,size);g.fillRect(0,i,size,1)}
- for(const [col,row,color] of [[1,1,'#4f5663'],[5,1,'#70545a'],[1,5,'#77585f'],[5,5,'#555961']]){
+ // The 1992 account describes cream marble with green and terra-cotta insets.
+ for(const [col,row,color] of [[1,1,'#436f5c'],[5,1,'#b47a60'],[1,5,'#b47a60'],[5,5,'#436f5c']]){
   const x=(col+.5)*cell-14,y=(row+.5)*cell-14;g.fillStyle='#aaa9a4';g.fillRect(x-1,y-1,30,30);g.fillStyle=color;g.fillRect(x,y,28,28);
  }
  const tex=new T.CanvasTexture(c);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(1/4.8,1/4.8);

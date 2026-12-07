@@ -18,6 +18,7 @@ import {polishedStone,courtReflection,rustCarpet,benchTimber} from './atrium-fin
 import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
 import {createFoodCounterDetails} from './food-counter-details.mjs';
 import {foodCourtTables,foodCourtPlanters} from './food-court-plan.mjs';
+import {buildRenovatedFoodCourt} from './renovated-food-court.mjs';
 import {createFavoriteDisplays} from './store-windows.mjs';
 import {hasStockEraChange,stockFor} from './store-stock.mjs';
 import {hasTenantEraChange} from './retail-tenants.mjs';
@@ -34,7 +35,7 @@ import {buildBillboards} from './billboards.mjs';
 import {buildModernGalleria} from './modern-galleria.mjs';
 import {createDistantNeighborhood} from './distant-neighborhood.mjs';
 import {buildScatteredHouses} from './scattered-houses.mjs';
-import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinetsForEra,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
+import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,blocksForEra,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinetsForEra,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
 
 import {holidayTreePoint,santaPoint,santaYaw} from './holiday-court.mjs';
 import {buildHolidayTree} from './holiday-tree.mjs';
@@ -173,7 +174,10 @@ export function buildMall(worldScene) {
  const mirror=material('elevator chrome',0xc7d0db,{metalness:.86,roughness:.19,envMap:reflections});
  const gunmetal=material('graphite steel',0x424852,{metalness:.6,roughness:.29,envMap:reflections});
  const darkRail=material('balcony handrail',0x272b30,{metalness:.32,roughness:.32,envMap:reflections});
- const smoked=material('smoked balcony glass',0x687985,{transparent:true,opacity:.31,side:T.DoubleSide,depthWrite:false,roughness:.19,envMap:reflections,envMapIntensity:.48});
+ const smoked=material('smoked balcony glass',0x9ab8b5,{transparent:true,opacity:.19,side:T.DoubleSide,depthWrite:false,roughness:.19,envMap:reflections,envMapIntensity:.48});
+ const guardBrass=material('renovated balcony brass rail',0xb59b62,{metalness:.66,roughness:.29,envMap:reflections,envMapIntensity:.52});
+ const courtGreen=material('renovated court green stone',0x47705f,{roughness:.28,envMap:reflections,envMapIntensity:.30});
+ const courtStone=material('renovated court cream stone',0xeee5d1,{map:stoneMap,roughness:.29});
  const graphiteGlass=material('shaft glazing',0x344254,{transparent:true,opacity:.65,side:T.DoubleSide,depthWrite:false,roughness:.18,metalness:.28,envMap:reflections});
  const trough=material('brushed planter',0xbcbac0,{metalness:.44,roughness:.40,envMap:reflections});
  const neon=material('rose storefront lighting',0xffb7ba,{emissive:0xff546e,emissiveIntensity:.98});
@@ -248,7 +252,7 @@ export function buildMall(worldScene) {
  function glassGuard(a,b,y,by=y){
   quad([at(a,y+.15),at(b,by+.15),at(b,by+.94),at(a,y+.94)],smoked);
   beam(a,y+.13,b,by+.13,.067,darkRail,true);
-  beam(a,y+1.02,b,by+1.02,.043,darkRail);
+  beam(a,y+1.02,b,by+1.02,.043,guardBrass);
  }
  function railBetween(a,b,y,by=y) {
   const len=at(a,y).distanceTo(at(b,by)),count=Math.max(1,Math.ceil(len/1.7));
@@ -283,14 +287,14 @@ export function buildMall(worldScene) {
   beam(a.slice(0,2),a[2],b.slice(0,2),b[2],size,kind==='rib'?cream:rail,true);
  }
  // The same direction is used for displays and collision geometry.
- function shopRow(b,level,base){
+ function shopRow(b,level,base,era){
   const lengths=b.front.slice(1).map((z,i)=>Math.hypot(z[0]-b.front[i][0],z[1]-b.front[i][1]));
   const longest=new Map();b.ids.forEach((id,i)=>{if(!longest.has(id)||lengths[i]>lengths[longest.get(id)])longest.set(id,i)});
   if(b!==arcade)shape(b.poly,[],base+RISE-.20,underside);
   for(let i=0;i<b.front.length-1;i++){
    const {point,open,w,windows}=shopFace(b,i);
    const a=point(0),c=point(1);
-   const id=b.ids[i],name=suiteName(id),wall=palette[id%palette.length],isArc=b===arcade;
+   const id=b.ids[i],name=suiteName(id,era||'photo'),wall=b.renovatedFoodBank?courtStone:palette[id%palette.length],isArc=b===arcade;
    const mainSign=(b.signFaces?.[id]??longest.get(id))===i;
    const changing=hasStockEraChange(id)||hasTenantEraChange(id);
    // Suite 251's east face is a window opening in the perimeter wall.
@@ -304,7 +308,13 @@ export function buildMall(worldScene) {
    panel(point(0,.11),point(1,.11),base+RISE-.83,.08,.1,isArc?pink:trim);
    if(isArc)continue;
    const foodRow=[355,357,359].includes(id);
-   if(foodRow&&mainSign){
+   if(b.renovatedFoodBank){
+    // Straight pale pilasters and continuous green cornices unify the new banks.
+    panel(point(0,.035),point(1,.035),base+4.40,.12,.30,courtGreen);
+    panel(point(0,.06),point(1,.06),base+3.30,.055,.18,guardBrass);
+    box(point(0,-.06),base+1.65,.20,3.30,.35,courtStone);
+    box(point(1,-.06),base+1.65,.20,3.30,.35,courtStone);
+   }else if(foodRow&&mainSign){
     // Frame the serving face; unlettered side returns keep ordinary architectural trim.
     const n=Math.ceil(w/.14);
     panel(point(0,.024),point(1,.024),base+3.89,1.08,.18,foodTimber);
@@ -319,6 +329,30 @@ export function buildMall(worldScene) {
      panel(point(lo,-.13),point(hi,-.13),base+1.83,3.60,.035,shopGlass);
      panel(point(lo,-.13),point(hi,-.13),base+.29,.54,.12,wood);
     }
+   }else if(b.renovatedFoodBank&&![355,343].includes(id)){
+    // Open serving counters replace retail display windows in the new banks.
+    // Their front and rear edges follow the same windows as walking collision.
+    const ang=-Math.atan2(c[1]-a[1],c[0]-a[0]);
+    panel(point(0,-3.6),point(1,-3.6),base+2.02,4.04,.12,courtStone);
+    for(const [lo,hi] of windows){
+     const center=(lo+hi)/2,width=w*(hi-lo),p=point(center,-.45);
+     box(p,base+.47,Math.max(.05,width-.05),.92,.70,courtStone,ang);
+     box(point(center,-.43),base+.97,Math.max(.05,width-.025),.075,.83,courtGreen,ang);
+     panel(point(lo,-.015),point(hi,-.015),base+.17,.20,.025,courtGreen);
+     panel(point(lo+.035,-.14),point(hi-.035,-.14),base+1.39,.40,.015,shopGlass);
+     for(const u of [lo+.035,hi-.035])beam(point(u,-.14),base+1.04,point(u,-.14),base+1.64,.022,trim);
+     const menuW=Math.min(width*.86,1.20),half=menuW/(2*w);
+     panel(point(center-half,-1.12),point(center+half,-1.12),base+2.35,.58,.075,black);
+     for(let line=0;line<4;line++){
+      panel(point(center-half+.035,-1.075),point(center+half-.035,-1.075),base+2.52-line*.11,.023,.006,line===0?glow:cream);
+     }
+     for(const u of [.30,.67]){
+      const q=point(lo+(hi-lo)*u,-.45);
+      cylinder(q,base+1.025,.12,.018,trim,true);
+      cylinder(q,base+1.048,.089,.032,id===353?cream:goods[id%goods.length],true);
+     }
+     box(point(center,-.70),base+3.08,Math.min(width*.75,1.25),.04,.15,glow,ang);
+    }
    }else if(!drawFoodCounter(id,point,w,base,windows))for(const [lo,hi] of windows){
     const pt=(u,depth)=>point(lo+(hi-lo)*u,depth);
     panel(pt(0,-.82),pt(1,-.82),base+1.96,3.91,.14,wall);
@@ -327,7 +361,9 @@ export function buildMall(worldScene) {
     const ang=-Math.atan2(c[1]-a[1],c[0]-a[0]);
     let dedicated;
     const eraDedicated={};
-    if(changing){
+    if(era){
+     dedicated=displays.window(id,pt,nw,spans,ang,base,lo,era);
+    }else if(changing){
      variant(original,()=>{eraDedicated.brick=displays.window(id,pt,nw,spans,ang,base,lo,'brick')});
      variant(renovated,()=>{eraDedicated.photo=displays.window(id,pt,nw,spans,ang,base,lo,'photo')});
     }else dedicated=displays.window(id,pt,nw,spans,ang,base,lo);
@@ -339,7 +375,9 @@ export function buildMall(worldScene) {
      box(pt(u,-.52),base+.75,nw/spans*.65,.14,.45,wood,ang);
      const variation=[random(),random(),random()];
      const section=2*(i-b.ids.indexOf(id))+(lo===0?0:1);
-     if(changing){
+     if(era){
+      if(!dedicated)windowMerchandise.dress(id,pt,nw,j,spans,ang,base,section,variation,era);
+     }else if(changing){
       for(const era of ['brick','photo'])if(!eraDedicated[era])windowMerchandise.dress(id,pt,nw,j,spans,ang,base,section,variation,era);
      }else if(!dedicated)windowMerchandise.dress(id,pt,nw,j,spans,ang,base,section,variation);
     }
@@ -351,7 +389,9 @@ export function buildMall(worldScene) {
    }
    // One principal wordmark per tenant, including storefronts that turn a corner.
    if((name||suiteName(id,'brick')) && id!==350 && mainSign && w>1.7){
-    if(hasTenantEraChange(id)){
+    if(era){
+     if(name)storefrontSign(point,w,base,id,name,era);
+    }else if(hasTenantEraChange(id)){
      if(suiteName(id,'brick'))variant(original,()=>storefrontSign(point,w,base,id,suiteName(id,'brick'),'brick'));
      if(name)variant(renovated,()=>storefrontSign(point,w,base,id,name,'photo'));
     }else storefrontSign(point,w,base,id,name);
@@ -377,7 +417,7 @@ export function buildMall(worldScene) {
   const y=f*RISE,cut=f?[holes[f]]:[];
   if(f){
    variant(original,()=>shape(outer[f],cut,y,redCarpet));
-   variant(renovated,()=>shape(outer[f],cut,y,carpet));
+   variant(renovated,()=>shape(outer[f],cut,y,tiles));
   }else{
    shape(outer[0],[lowerOpening],0,tiles);
    variant(original,()=>{
@@ -405,12 +445,18 @@ export function buildMall(worldScene) {
    // Underside is visible from the level below.
    const soft=underside;soft.side=T.DoubleSide;shape(outer[f],cut,y-.39,soft);
   }
-  blocks[f].forEach(b=>{
-   shopRow(b,f,y);
-   if(b!==arcade)for(const [a,c] of backWalls(b)){
-    panel(a,c,y+2.25,4.5,.13,cream);
-    panel(a,c,y+.15,.28,.17,wood);
-   }
+  blocks[f].forEach((b,index)=>{
+   const draw=(era)=>{
+    shopRow(b,f,y,era);
+    if(b!==arcade)for(const [a,c] of backWalls(b)){
+     panel(a,c,y+2.25,4.5,.13,cream);
+     panel(a,c,y+.15,.28,.17,wood);
+    }
+   };
+   // The 1980s islands are wholly absent in the renovated era, including
+   // their soffits, service walls, signs, counter fittings and glazing.
+   if(f===2&&index>=4&&index<=6)variant(original,()=>draw('brick'));
+   else draw();
   });
   for(const room of retailRooms.filter(r=>r.level===f)){
    if(hasStockEraChange(room.id)){
@@ -439,6 +485,18 @@ export function buildMall(worldScene) {
    for(let i=-2;i<=2;i++)box([xx+i*4,z+side*.7],y+1,.07,2,.08,brass);
   }
  }
+ // Keep later procedural details deterministic when the extra era is built.
+ const beforeRenovationSeed=seed;
+ variant(renovated,()=>{
+  for(const b of blocksForEra('photo')[2].filter(b=>!blocks[2].includes(b))){
+   shopRow(b,2,2*RISE,'photo');
+   for(const [a,c] of backWalls(b)){
+    panel(a,c,2*RISE+2.25,4.5,.13,cream);
+    panel(a,c,2*RISE+.15,.28,.17,courtGreen);
+   }
+  }
+ });
+ seed=beforeRenovationSeed;
  underside.side=T.DoubleSide;shape(roofPlan.mainOutline,[roofHole],roofPlan.levels.main,roofSurface);
  buildRoofWalk({add,at,material,box,panel,beam,quad,sign,trim,roofMaterial:roofSurface});
  // Only a thin visible dusting is added to the two anchor roofs. Walking
@@ -466,7 +524,7 @@ export function buildMall(worldScene) {
    const count=Math.floor(length/3.5),y=level*RISE;
    for(let i=0;i<count;i++){
     const edge=mix(a,b,(i+.5)/count);
-    if(edge[1]<199||isDeck(...edge,level)||nearEscalatorDock(...edge,level,.94/SCALE)||lookouts.some(q=>Math.hypot(q[0]-edge[0],q[1]-edge[1])<5))continue;
+    if(isDeck(...edge,level)||nearEscalatorDock(...edge,level,.94/SCALE)||lookouts.some(q=>Math.hypot(q[0]-edge[0],q[1]-edge[1])<5))continue;
     let nx=-Math.sin(angle),nz=Math.cos(angle);
     if(!inside(edge[0]+nx,edge[1]+nz,holes[level])){nx=-nx;nz=-nz}
     const p=[edge[0]+nx*.57,edge[1]+nz*.57],r=qYaw(-angle);
@@ -517,14 +575,18 @@ export function buildMall(worldScene) {
  }
  function pipeRail(points,y){
   let distance=0;
+  const post=p=>{
+   variant(original,()=>beam(p,y,p,y+1.04,.033,rail));
+   variant(renovated,()=>beam(p,y,p,y+1.04,.041,darkRail,true));
+  };
   for(let i=1;i<points.length;i++){
    const a=points[i-1],b=points[i],len=at(a,y).distanceTo(at(b,y));
    variant(original,()=>{for(const h of [.16,.37,.58,.79,1.04])beam(a,y+h,b,y+h,h===1.04?.041:.024,rail)});
    variant(renovated,()=>glassGuard(a,b,y));
-   if(i===1||distance>=1.15){beam(a,y,a,y+1.04,.033,rail);distance=0}
+   if(i===1||distance>=1.15){post(a);distance=0}
    distance+=len;
   }
-  const end=points[points.length-1];beam(end,y,end,y+1.04,.033,rail);
+  post(points[points.length-1]);
  }
  const northTread=material('north stair tile',0x785f58);
  for(const flight of flights){
@@ -787,6 +849,7 @@ export function buildMall(worldScene) {
  // Photo-based food-court furniture keeps the original table and seat centers.
  // Slim chair backs stay within the old stools' footprints.
  const foodBase=2*RISE;
+ variant(original,()=>{
  for(const p of foodCourtTables){
   cylinder(p,foodBase+.779,.596,.077,wood,true);
   cylinder(p,foodBase+.78,.58,.08,cream,true);
@@ -846,6 +909,12 @@ export function buildMall(worldScene) {
    }
   }
  }
+ });
+ variant(renovated,()=>buildRenovatedFoodCourt({
+  base:foodBase,at,add,box,panel,cylinder,beam,quad,shape,material,
+  cream:courtStone,green:courtGreen,metal:trim,brass:guardBrass,
+  soil,leaf,lilyBlade,glass:smoked,glow
+ }));
  const arcadeBase=RISE*2;
  const carpetCanvas=document.createElement('canvas');carpetCanvas.width=carpetCanvas.height=128;
  const cg=carpetCanvas.getContext('2d');cg.fillStyle='#241d38';cg.fillRect(0,0,128,128);
@@ -1065,7 +1134,8 @@ export function buildMall(worldScene) {
   openRoad.visible=!photo;closedRoad.visible=photo;
   earlyGroup.visible=!photo;photoGroup.visible=photo;
   tiles.map=photo?stoneMap:brickMap;tiles.color.set(photo?0xffffff:0xd3cac3);tiles.roughness=photo ? .23 : .75;tiles.envMapIntensity=photo ? .52 : 0;
-  carpet.color.set(photo?0xb5b4b4:0x974528);paving.color.set(photo?0xe1e0db:0xc7bda9);
+  if(!!carpet.map!==!!photo){carpet.map=photo?stoneMap:null;carpet.needsUpdate=true}
+  carpet.color.set(photo?0xffffff:0x974528);carpet.roughness=photo?.25:.76;paving.color.set(photo?0xe8e0cc:0xc7bda9);
   skylightG.color.set(photo?0xb8e3ee:0xf4f3e9);skylightG.opacity=photo ? .13 : .48;
   underside.color.set(photo?0xe1e0dc:0xddd5cb);cream.color.set(photo?0xf2f0e9:0xf4f1ea);
   seatWood.color.set(photo?0xfff5e1:0xf5c8b1);

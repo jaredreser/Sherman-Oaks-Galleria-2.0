@@ -1,6 +1,6 @@
 // Discovery coordinates come from the same plans as the walkable scene.
 // Positions use the plan grid; radii, elevation and driven distance use metres.
-import {SCALE,RISE,places,heightAt} from './plan.mjs';
+import {SCALE,RISE,places,heightAt,placeForEra} from './plan.mjs';
 import {movieStops,filmObstacle} from './movie-locations.mjs';
 import {fleetHomes,carBody} from './driving.mjs';
 import {modernPlaces} from './modern-galleria-plan.mjs';
@@ -39,7 +39,7 @@ const classic=['brick','photo'],developed=[...classic,'modern'];
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const heightOf=place=>place.height??(place.level||0)*RISE;
 const area=(id,label,place,eras,radius)=>({id,label,eras,p:place.p,height:heightOf(place),radius});
-const at=(id,label,placeId,eras,radius)=>area(id,label,byId.get(placeId),eras,radius);
+const at=(id,label,placeId,eras,radius)=>({...area(id,label,byId.get(placeId),eras,radius),placeId});
 const garageCenter=[(northGarageBounds[0]+northGarageBounds[2])/2,-114];
 const areas=[
  at('classic-atrium','Classic atrium','atrium',classic,8),
@@ -151,10 +151,13 @@ export function createExplorationObserver(progress){
    if(progress.has('areas',zone.id)||!zone.eras.includes(state.era))continue;
    if(zone.contains&&!zone.contains(state.gx,state.gz,state.height))continue;
    if(zone.roof){if(isOnMallRoof(state.gx,state.gz,state.height))record('areas',zone.id);continue}
-   if(Math.abs(state.height-zone.height)>.34||distance(state.gx,state.gz,zone.p)>zone.radius)continue;
-   if(clearPath(state,zone.p,zone.height))record('areas',zone.id);
+   const pose=zone.placeId?placeForEra(byId.get(zone.placeId),state.era):zone;
+   const height=zone.placeId?heightOf(pose):zone.height;
+   if(Math.abs(state.height-height)>.34||distance(state.gx,state.gz,pose.p)>zone.radius)continue;
+   if(clearPath(state,pose.p,height))record('areas',zone.id);
   }
-  if(classic.includes(state.era))for(const prop of props){
+  if(classic.includes(state.era))for(const source of props){
+   const prop=placeForEra(source,state.era);
    if(progress.has('props',prop.id)||(prop.finish&&prop.finish!==state.era))continue;
    const height=heightOf(prop);
    if(Math.abs(state.height-height)>.30||distance(state.gx,state.gz,prop.p)>1.8||!facing(state,prop.target))continue;

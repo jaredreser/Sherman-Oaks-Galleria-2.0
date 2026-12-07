@@ -10,7 +10,7 @@ import {lowerEscalatorPoint,lowerOpening,plazaCover,plazaHalfWidth} from '../dis
 import assert from 'node:assert/strict';
 import {createWheelWalk} from '../dist/wheel-walk.mjs';
 import {carContains,createDriveState,fleetHomes} from '../dist/driving.mjs';
-import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,SCALE,retailRooms,courtBenches,places,suiteName,placeName,cinema,cinemaEntrance,cinemaBooth,arcade,inside,holes,escalatorEnds,escalatorPoint,liftCenter,arcadeCabinetsForEra} from '../dist/plan.mjs';
+import {heightAt,stairPoint,northPier,flights,flightPoint,blocks,shopFace,RISE,SCALE,retailRooms,courtBenches,places,suiteName,placeName,placeForEra,cinema,cinemaEntrance,cinemaBooth,arcade,inside,holes,escalatorEnds,escalatorPoint,liftCenter,arcadeCabinetsForEra} from '../dist/plan.mjs';
 const [entry,leftLower,rightUpper,leftUpper]=flights;
 const foot=flightPoint(entry,entry.start+2),middle=stairPoint(24,0),top=stairPoint(24,0);
 const floorStarts=[foot,middle,top];
@@ -62,14 +62,15 @@ for(const flight of flights){
   assert.equal(walkPath(lane,flight.base),flight.base+RISE/2);
  }
 }
-for(const p of places){
+for(const source of places){
+ const p=placeForEra(source,source.finish||'photo');
  const arrival=p.height??p.level*RISE;
  assert.equal(heightAt(...p.p,arrival,0,p.finish==='brick'),arrival,p.id+' has no floor at its arrival height');
  if(!p.outdoor)assert(reach(p.level<0?places.find(stop=>stop.id==='lower-plaza').p:floorStarts[p.level],p.p,p.level,p.finish||'photo'),p.id+' unreachable');
 }
-for(const p of [...movieStops,publicPhones]){
- const arrival=p.height??p.level*RISE;
- for(const finish of p.finish?[p.finish]:['brick','photo']){
+for(const source of [...movieStops,publicPhones]){
+ for(const finish of source.finish?[source.finish]:['brick','photo']){
+  const p=placeForEra(source,finish),arrival=p.height??p.level*RISE;
   assert.equal(heightAt(...p.p,arrival,0,finish==='brick'),arrival,p.id+' must land on a floor');
   assert(!filmObstacle(...p.p,arrival,finish),p.id+' arrival intersects a film prop');
   if(!p.outdoor)assert(reach(floorStarts[p.level],p.p,p.level,finish),p.id+' must be reachable on foot');
@@ -311,7 +312,9 @@ for(const distance of [.50,1.1,1.65,2.25]){
 }
 console.log('Verified continuous level walking along both directions of the Metropolis gallery.');
 
-walkPath([[190,178],[195,192],[195,201],places.find(p=>p.id==='orange-julius').p],2*RISE);
+const juliusStop=places.find(p=>p.id==='orange-julius');
+walkPath([[190,178],[195,192],[195,201],placeForEra(juliusStop,'brick').p],2*RISE,0,true);
+walkPath([[160,158],[226,158],placeForEra(juliusStop,'photo').p],2*RISE);
 const wheel=createWheelWalk();
 wheel.roll(-100,false);assert(wheel.advance(.05)>0);
 wheel.roll(100,false);assert(wheel.advance(.05)<0);

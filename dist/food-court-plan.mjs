@@ -1,5 +1,6 @@
 // Compact planting beside the original level-three food-court seating.
 // Grid positions match plan.mjs; lengths, widths and elevations are metres.
+import {renovatedFoodCourtTables,renovatedFoodCourtPlanting} from './renovated-food-court-plan.mjs';
 const M=.31,F=Object.freeze;
 const point=p=>F([...p]);
 
@@ -27,12 +28,16 @@ export const foodCourtPlanters=F([
  }),
  planter('atrium-seating-planter',[167,184],[175,188.4])
 ]);
+export const renovatedFoodCourtPlanters=F(renovatedFoodCourtPlanting.map(bed=>
+ F({...planter(bed.id,bed.a,bed.b),seasonal:bed.seasonal})));
+export const foodCourtTablesForEra=(finish='photo')=>finish==='brick'?foodCourtTables:renovatedFoodCourtTables;
+export const foodCourtPlantersForEra=(finish='photo')=>finish==='brick'?foodCourtPlanters:renovatedFoodCourtPlanters;
 
 // A small pedestrian allowance hugs the actual trough; no broad barrier is
 // added across the adjacent tables, atrium edge or storefront approaches.
-export function foodCourtBlocked(x,z,level=2,margin=.12){
+export function foodCourtBlocked(x,z,level=2,margin=.12,finish='brick'){
  if(level!==2)return false;
- return foodCourtPlanters.some(p=>{
+ return foodCourtPlantersForEra(finish).some(p=>{
   const dx=p.b[0]-p.a[0],dz=p.b[1]-p.a[1],n=Math.hypot(dx,dz);
   const along=((x-p.a[0])*dx+(z-p.a[1])*dz)/n*M;
   const across=((z-p.a[1])*dx-(x-p.a[0])*dz)/n*M;

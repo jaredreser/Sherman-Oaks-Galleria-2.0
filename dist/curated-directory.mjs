@@ -1,6 +1,6 @@
 // The public directory lists landmarks only. Hidden discoveries and vehicle
 // bookmarks remain in their own catalogs and never become directory links.
-import {places,placeName} from './plan.mjs';
+import {places,placeName,placeForEra} from './plan.mjs';
 import {modernPlaces} from './modern-galleria-plan.mjs';
 
 const classicEntries=[
@@ -32,7 +32,7 @@ const resolve=(entries,era)=>Object.freeze(entries.map(([id,directoryName,direct
  const source=catalog.get(id);
  if(!source)throw new Error('Missing directory destination: '+id);
  // Keep the production coordinates, floor, explicit height and arrival lens.
- return Object.freeze({...source,name:placeName(source,era),directoryName,directoryHint});
+ return Object.freeze({...placeForEra(source,era),name:placeName(source,era),directoryName,directoryHint});
 }));
 const empty=Object.freeze([]);
 const eras=Object.freeze({

@@ -15,6 +15,7 @@ import {freewayHeight} from './freeway-plan.mjs';
 import {regionalRoadHeight} from './regional-roads-plan.mjs';
 import {basinHeightAt} from './sepulveda-basin-plan.mjs';
 import {foodCourtBlocked} from './food-court-plan.mjs';
+import {renovatedFoodBlocks,renovatedFoodCourtViews} from './renovated-food-court-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
 // The retail directory is diagrammatic. Metres and elevations are estimates.
 export const SCALE = gridMetres;
@@ -200,6 +201,25 @@ export const blocks=[
  ]
 ];
 export const arcade = blocks[2][7];
+// The original tracing stays immutable by convention. Only the renovated era
+// exchanges its three irregular Food Park blocks for two straight tenant banks.
+const renovatedBlocks=[blocks[0],blocks[1],[...blocks[2].slice(0,4),...renovatedFoodBlocks,arcade,blocks[2][8]]];
+export const blocksForEra=(finish='photo')=>finish==='brick'?blocks:renovatedBlocks;
+export function placeForEra(place,finish='photo'){
+ if(!place)return place;
+ const view=place.eraOverrides?.[finish]??place.eraViews?.[finish]??(finish==='photo'?renovatedFoodCourtViews[place.id]:null);
+ return view?{...place,...view}:place;
+}
+export function foodCourtFace(id,finish='photo'){
+ const b=blocksForEra(finish)[2].find(b=>b.ids.includes(id));
+ if(!b)return undefined;
+ const i=b.signFaces?.[id]??b.ids.reduce((best,suite,index)=>{
+  if(suite!==id)return best;
+  const length=j=>Math.hypot(b.front[j+1][0]-b.front[j][0],b.front[j+1][1]-b.front[j][1]);
+  return best<0||length(index)>length(best)?index:best;
+ },-1);
+ return {...shopFace(b,i),block:b,index:i};
+}
 // Both eras use the same twenty positions. Larger multiplayer machines stay in
 // the back-to-back center bank, preserving the two three-metre play aisles.
 const westWall=238.6,eastWall=268.4,bankCenter=253.5,bankOffset=1.3;
@@ -243,11 +263,12 @@ export function shopFace(b,i){
   [a,c]=[c,a];nx=-nx;nz=-nz;
  }
  const point=(u,offset=0)=>[a[0]+(c[0]-a[0])*u+nx*offset/SCALE,a[1]+(c[1]-a[1])*u+nz*offset/SCALE];
- const f=blocks.findIndex(rows=>rows.includes(b)),approach=point(.5,.70);
+ const layout=b.finish==='photo'?renovatedBlocks:blocks;
+ const f=b.level??layout.findIndex(rows=>rows.includes(b)),approach=point(.5,.70);
  const open=b!==arcade && w>=3 && inside(...point(.5,-1.45),b.poly) && inside(...approach,outer[f])
-  && !blocks[f].some(other=>other!==b&&inside(...approach,other.poly));
+  && !layout[f].some(other=>other!==b&&inside(...approach,other.poly));
  // Perry's compact frontage retains a one-metre entry between its serving counters.
- const half=Math.min(.31,(b.ids[i]===355?.50:1.05)/w);
+ const half=Math.min(.31,(b.ids[i]===355?.50:(b.doorWidth??2.1)/2)/w);
  const windows=open?[[0,.5-half],[.5+half,1]]:[[0,1]];
  return {point,open,w,windows};
 }
@@ -319,7 +340,7 @@ export const canyonCabinet=[266.4,201.6];
 export const canyonCabinetYaw=westFacing;
 export const arcadeChanger={p:[263.55,191.02],yaw:-Math.atan2(11,10)};
 export const arcadeCounterBounds=[237,219,238.6,228];
-export const shopWalls=blocks.map(floor=>floor.flatMap(b=>{
+function makeShopWalls(layout){return layout.map(floor=>floor.flatMap(b=>{
  const walls=[];
  for(let i=0;i<b.front.length-1&&b!==arcade;i++){
   const {point,windows}=shopFace(b,i);
@@ -331,7 +352,10 @@ export const shopWalls=blocks.map(floor=>floor.flatMap(b=>{
   if(Math.hypot(q[0]-a[0],q[1]-a[1])>.01)walls.push([a,q]);
  }
  return walls;
-}));
+}));}
+export const shopWalls=makeShopWalls(blocks);
+const renovatedShopWalls=makeShopWalls(renovatedBlocks);
+export const shopWallsForEra=(finish='photo')=>finish==='brick'?shopWalls:renovatedShopWalls;
 // North court, in a local frame aligned with the vaulted atrium. The central
 // pier carries the round half-landings and the bridges at both shopping floors.
 export const northPier=[138.5,184.5];
@@ -495,12 +519,12 @@ export function baseHeightAt(x,z,previous,liftY=0,openTunnel=false,modern=false)
  if(f===1&&boothFurniture(x,z))return null;
  if(f===0 && protectorBlocks(x,z))return null;
  if(f===0 && courtBenches.some(b=>atBench(x,z,b)))return null;
- if(foodCourtBlocked(x,z,f))return null;
+ if(foodCourtBlocked(x,z,f,.12,openTunnel?'brick':'photo'))return null;
  if(f===2&&pacificAuditorium.blocked(x,z))return null;
  if(retailRooms.some(r=>r.level===f && retailRoomActive(r,openTunnel?'brick':'photo') && inRect(x,z,r.bounds) && r.racks.some(s=>s.blocks(x,z))))return null;
  if(isDeck(x,z,f))return f*RISE;
  if(f && inside(x,z,holes[f]))return null;
- if(shopWalls[f].some(edge=>nearSegment(x,z,edge,.55)))return null;
+ if(shopWallsForEra(openTunnel?'brick':'photo')[f].some(edge=>nearSegment(x,z,edge,.55)))return null;
  if(f===2 && Math.hypot(x-boxOfficeCenter[0],z-boxOfficeCenter[1])*SCALE<cinemaBooth.radius+.08)return null;
  if(f===2 && (inRect(x,z,arcadeCounterBounds)||Math.hypot(x-arcadeChanger.p[0],z-arcadeChanger.p[1])<1.6||arcadeJambs.some(line=>nearSegment(x,z,line,.72))))return null;
  if(f===2 && Math.abs(x-canyonCabinet[0])*SCALE<1.13 && Math.abs(z-canyonCabinet[1])*SCALE<.74)return null;
