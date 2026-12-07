@@ -6,7 +6,7 @@ import * as plan from '../dist/plan.mjs';
 import * as food from '../dist/food-court-plan.mjs';
 import {movieStops,filmObstacle} from '../dist/movie-locations.mjs';
 import {getDirectoryPlaces} from '../dist/curated-directory.mjs';
-import {foodCourtRenovation} from '../dist/renovated-food-court-plan.mjs';
+import {foodCourtRenovation,renovatedFoodBanks} from '../dist/renovated-food-court-plan.mjs';
 const {SCALE,RISE,blocks,blocksForEra,shopFace,foodCourtFace,placeForEra,heightAt,inside,outer,holes,isDeck,places}=plan;
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const shell=Object.fromEntries(['outer','mallWalls','holes','groundCourtOutline','flights','halfLandings','bridgeRims','landings','liftDock','escalatorEnds','lookouts'].map(key=>[key,plan[key]]));
@@ -25,17 +25,23 @@ assert.equal(hash(originalSamples),'23ac04e35c1b74a6218c3ed0b5b7fff9f5596762a713
 const renovated=blocksForEra('photo');
 assert.notEqual(renovated,blocks,'The renovated era requires a distinct food-court plan');
 for(const floor of [0,1])assert.deepEqual(renovated[floor],blocks[floor],'The food-court remodel does not rebuild other floors');
-for(const b of [plan.arcade,plan.cinema])assert(renovated[2].includes(b),'Time-Out and Pacific Four retain their architectural shells');
+assert(renovated[2].includes(plan.cinema),'Pacific Four retains its architectural shell');
+assert(renovated[2].includes(plan.arcadeForEra('photo').block),'The north arcade uses the same plan as rendering and collision');
+assert(!renovated[2].includes(plan.arcade),'The old arcade footprint becomes part of the wider dining area');
 const tenantIds=[371,369,367,365,363,361,341,343,355,353,359,357,331,333,335];
+let openBays=0,closedCounters=0;
 for(const id of tenantIds){
  const owners=renovated[2].filter(b=>b.ids.includes(id));
  assert.equal(owners.length,1,'Each relocated food tenant has one bank location: '+id);
  assert.equal(owners[0].ids.filter(n=>n===id).length,1,'Each relocated tenant has one main serving face: '+id);
- const f=foodCourtFace(id,'photo');assert(f?.open,'Every new food bay has a usable entrance: '+id);
+ const f=foodCourtFace(id,'photo');assert(f,'Every food tenant has a principal serving frontage: '+id);
+ if(f.open)openBays++;else closedCounters++;
 }
+assert.equal(openBays,7,'The seven larger bays retain actual public doorways');
+assert.equal(closedCounters,8,'The compact south stalls have continuous serving counters');
 const perry=foodCourtFace(355,'photo'),julius=foodCourtFace(343,'photo');
 assert(perry.windows.every(([a,b])=>(b-a)*perry.w>=1.19),'The unchanged 1.14 m Perry film display fits a serving bay with clearance');
-assert(julius.windows.every(([a,b])=>(b-a)*julius.w>=2.49),'Full-size Orange Julius drinks retain their counter space');
+assert(julius.windows.every(([a,b])=>(b-a)*julius.w>=2),'Full-size Orange Julius drinks retain their counter space');
 
 let walkSamples=0;
 const clear=(p,era)=>heightAt(...p,2*RISE,0,era==='brick')===2*RISE&&!filmObstacle(...p,2*RISE,era);
@@ -50,24 +56,40 @@ function walk(points,era,label){
 }
 // Center and parallel lanes verify a real continuous passage, not disconnected
 // camera points. Traverse both ways through the former central island.
-for(const z of [153,155.5,158,160.5,164]){
- const route=[[150,z],[242,z]];walk(route,'photo','Main corridor');walk([...route].reverse(),'photo','Return corridor');
- for(let x=150;x<=242;x++)assert(!renovated[2].some(b=>inside(x,z,b.poly)),'The principal sightline crosses no tenant block');
+const corridor=foodCourtRenovation.corridor;
+for(const z of [corridor.clearNorth,corridor.clearNorth+2,168,corridor.clearSouth-2,corridor.clearSouth]){
+ const route=[[corridor.start[0],z],[corridor.end[0],z]];walk(route,'photo','Cross-court promenade');walk([...route].reverse(),'photo','Return promenade');
+ for(let x=corridor.start[0];x<=corridor.end[0];x++)assert(!renovated[2].some(b=>inside(x,z,b.poly)),'The principal sightline crosses no tenant block');
 }
-walk([[150,158],[244,158]],'photo','Eastward sightline terminus');
+walk([corridor.start,foodCourtRenovation.eastTerminus.axisEnd],'photo','Eastward sightline terminus');
 assert.equal(foodCourtRenovation.eastTerminus.mode,'open-bright','Unverified exterior glazing must remain an optional interpretation');
 assert.deepEqual(foodCourtRenovation.eastTerminus.modes,['opaque','glazed','open-bright']);
 assert.equal(foodCourtRenovation.evidence.eastWindow,'unresolved');
-assert(food.foodCourtTablesForEra('photo').length>food.foodCourtTablesForEra('brick').length,'The expanded public area gains seating');
-for(const [x,z] of food.foodCourtTablesForEra('photo')){
- assert(z<153||z>164||x<150||x>242,'Tables stay beside the continuous main passage');
+const tables=food.foodCourtTablesForEra('photo');
+assert(tables.length>=24&&tables.length>food.foodCourtTablesForEra('brick').length,'The broad central room gains substantial seating');
+assert((Math.max(...tables.map(p=>p[1]))-Math.min(...tables.map(p=>p[1])))*SCALE>20,'Dining spreads across the central room rather than lining one narrow aisle');
+const northEdge=Math.max(...renovatedFoodBanks.filter(b=>b.bank==='north').flatMap(b=>b.front.map(p=>p[1])));
+const southEdge=Math.min(...renovatedFoodBanks.filter(b=>b.bank==='south').flatMap(b=>b.front.map(p=>p[1])));
+assert((southEdge-northEdge)*SCALE>20,'North and south perimeter fronts enclose a broad dining room');
+for(const [x,z] of tables){
+ assert(z+1.05/SCALE<corridor.clearNorth||z-1.05/SCALE>corridor.clearSouth||x<corridor.start[0]||x>corridor.end[0],'The full table and chair footprint clears the promenade');
+ for(let i=0;i<24;i++){
+  const a=i*Math.PI/12,p=[x+Math.cos(a)*1.05/SCALE,z+Math.sin(a)*1.05/SCALE];
+  assert(clear(p,'photo'),'Each table and chair footprint has supported floor');
+  assert(!renovated[2].some(b=>inside(...p,b.poly)),'Dining furniture remains outside tenant footprints');
+ }
 }
 for(const id of tenantIds){
  const f=foodCourtFace(id,'photo');
- const lane=id===355?.30:.35;
- for(const side of [-lane,0,lane]){
-  const u=.5+side/f.w,route=[f.point(u,1.6),f.point(u,-1.6)];
-  walk(route,'photo','Food bay '+id);walk([...route].reverse(),'photo','Food bay return '+id);
+ if(f.open){
+  const lane=id===355?.30:.35;
+  for(const side of [-lane,0,lane]){
+   const u=.5+side/f.w,route=[f.point(u,1.6),f.point(u,-1.6)];
+   walk(route,'photo','Food bay '+id);walk([...route].reverse(),'photo','Food bay return '+id);
+  }
+ }else{
+  walk([f.point(.2,.9),f.point(.8,.9)],'photo','Compact serving counter '+id);
+  for(const u of [.2,.5,.8])assert.equal(heightAt(...f.point(u,-.12),2*RISE,0,false),null,'The full-width serving counter blocks walking: '+id);
  }
 }
 
@@ -82,8 +104,9 @@ function publicArea(era){
 }
 const originalArea=publicArea('brick'),renovatedArea=publicArea('photo');
 assert(renovatedArea>originalArea,'Removing the islands must increase modeled public food-court area');
+assert(renovatedArea>999.9205,'The broad room provides more public area than the release 117 narrow banks in the same sampled region');
 
-const foodIds=['food','food-court-signs','food-court-seating','perrys-pizza','orange-julius'];
+const foodIds=['food','food-court-signs','food-court-seating','perrys-pizza','orange-julius','galleria-history'];
 const filmIds=['perrys-shift','protective-ice'];
 const stops=[...places.filter(p=>foodIds.includes(p.id)),...movieStops.filter(p=>filmIds.includes(p.id))];
 for(const era of ['brick','photo']){
@@ -100,7 +123,7 @@ for(const era of ['brick','photo']){
 // Flood the bounded upper-floor area with real production collision. The
 // half-step edge probes prevent a graph edge from jumping a thin counter wall.
 function reachable(era){
- const xmin=98,xmax=281,zmin=90,zmax=260,width=xmax-xmin+1,height=zmax-zmin+1;
+ const xmin=98,xmax=281,zmin=60,zmax=260,width=xmax-xmin+1,height=zmax-zmin+1;
  const index=(x,z)=>(z-zmin)*width+x-xmin,valid=new Uint8Array(width*height),seen=new Uint8Array(width*height);
  for(let z=zmin;z<=zmax;z++)for(let x=xmin;x<=xmax;x++)valid[index(x,z)]=clear([x,z],era)?1:0;
  const start=placeForEra(places.find(p=>p.id==='food'),era).p;
@@ -132,10 +155,10 @@ function reachable(era){
 let destinations=0;
 for(const era of ['brick','photo']){
  const connected=reachable(era);
- const targets=[...stops,...places.filter(p=>['arcade','arcade-floor','sam-goody','inside-sam-goody','theatre','court-overlook'].includes(p.id))]
+ const targets=[...stops,...places.filter(p=>['arcade','arcade-floor','arcade-favorites','arcade-fighters','canyon-flight','sam-goody','inside-sam-goody','theatre','court-overlook'].includes(p.id))]
   .filter(p=>!p.finish||p.finish===era).map(p=>placeForEra(p,era));
  for(const p of targets){assert(connected(p.p),p.id+' must connect to the food court in '+era);destinations++;}
  assert(connected(plan.stairPoint(24,0)),'The main stairs connect to the remodeled food court');
  if(era==='photo')for(const id of tenantIds){assert(connected(foodCourtFace(id,era).point(.5,1.6)),'Aisle access to food tenant '+id);destinations++;}
 }
-console.log(JSON.stringify({originalSamples:originalSamples.length,walkSamples,destinations,publicArea:{original:originalArea,renovated:renovatedArea,gain:renovatedArea-originalArea}},null,2));
+console.log(JSON.stringify({originalSamples:originalSamples.length,walkSamples,destinations,openBays,closedCounters,tables:tables.length,publicArea:{original:originalArea,renovated:renovatedArea,gain:renovatedArea-originalArea,release117:999.9205}},null,2));

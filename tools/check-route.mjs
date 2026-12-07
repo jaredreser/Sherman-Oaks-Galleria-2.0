@@ -5,7 +5,7 @@ import {freewayDeck,freewayRamps,rampSection,camarillo,camarilloExit,westLine,se
 import {venturaPoint} from '../dist/road-grid.mjs';
 import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 import {plazaNorthStairs} from '../dist/district-plan.mjs';
-import {arcadePortal,canyonCabinet,pacificAuditorium} from '../dist/plan.mjs';
+import {arcadeForEra,pacificAuditorium} from '../dist/plan.mjs';
 import {lowerEscalatorPoint,lowerOpening,plazaCover,plazaHalfWidth} from '../dist/lower-plaza-plan.mjs';
 import assert from 'node:assert/strict';
 import {createWheelWalk} from '../dist/wheel-walk.mjs';
@@ -113,7 +113,7 @@ for(const finish of arcadeEras){
  assert.equal(new Set(cabinets.map(c=>c.game.title)).size,20,'No duplicate game in '+finish);
  for(const {game,p} of cabinets){
   assert(Number.isInteger(game.year)&&game.year>=1970&&game.year<=lastYear,game.title+' is outside the '+finish+' era');
-  if(game.players>2)assert([252.2,254.8].includes(p[0]),game.title+' needs a central multiplayer position');
+  if(game.players>2)assert([252.2,254.8].some(x=>Math.abs(x-arcadeForEra(finish).toLocal(p)[0])<1e-8),game.title+' needs a central multiplayer position');
  }
  for(const id of ['arcade','arcade-floor','arcade-favorites','arcade-fighters']){
   assert(placeName(places.find(p=>p.id===id),finish).includes(finish==='brick'?'1980s':'1990s'),'Arcade directory label must follow the era');
@@ -124,8 +124,11 @@ const earlyTitles=new Set(earlyCabinets.map(c=>c.game.title));
 assert.deepEqual(laterCabinets.map(c=>c.game.title).filter(title=>earlyTitles.has(title)).sort(),['Galaga','Pac-Man']);
 const laterCarryovers=new Set(['Galaga','Pac-Man','Teenage Mutant Ninja Turtles']);
 assert(laterCabinets.every(c=>c.game.year>=1990||laterCarryovers.has(c.game.title)),'Only identified classics may predate the 1990s lineup');
-assert.deepEqual(earlyCabinets.map(({p,yaw})=>({p,yaw})),laterCabinets.map(({p,yaw})=>({p,yaw})),'Switching eras must preserve cabinet positions and aisles');
-assert(inside(245.4,220,arcade.poly));assert(reach(places.find(p=>p.id==='arcade').p,[245.4,220],2));assert.equal(heightAt(169,218,RISE),null);
+for(let i=0;i<earlyCabinets.length;i++){
+ const expected=arcadeForEra('photo').point(earlyCabinets[i].p),actual=laterCabinets[i].p;
+ assert(Math.hypot(expected[0]-actual[0],expected[1]-actual[1])<1e-8,'The later room preserves local cabinet stations');
+}
+assert(inside(245.4,220,arcade.poly));assert(reach(places.find(p=>p.id==='arcade').p,[245.4,220],2,'brick'));assert.equal(heightAt(169,218,RISE),null);
 
 // Simulate a continuous walk in both directions, including curb and stair height changes.
 function walkPath(points,startY,liftY=0,openTunnel=false){
@@ -221,46 +224,9 @@ for(let f=0;f<3;f++){
  assert.equal(heightAt(...liftCenter,y,((f+1)%3)*RISE),null);
  assert(reach(floorStarts[f],route[0],f));
 }
-const aisleCenters=[245.4,261.6],arcadeY=2*RISE;
-const aisleLoop=[[245.4,207.5],[245.4,234.2],[261.6,234.2],[261.6,207.5],[245.4,207.5]];
-const welcome=[places.find(p=>p.id==='arcade').p,arcadePortal.point(.5)];
-const [simX,simZ]=canyonCabinet;
-for(const finish of arcadeEras){
- const original=finish==='brick';
- for(const cabinet of arcadeCabinetsForEra(finish)){
-  assert.equal(heightAt(...cabinet.p,arcadeY,0,original),null);
-  const [xx,zz]=cabinet.p;
-  const controls=[xx+Math.sin(cabinet.yaw)*3,zz+Math.cos(cabinet.yaw)*3];
-  assert(inside(...cabinet.p,arcade.poly));
-  assert.equal(heightAt(...controls,arcadeY,0,original),arcadeY);
-  assert(reach(welcome[0],controls,2,finish),cabinet.game.title+' controls unreachable in '+finish);
-  const aisle=Math.cos(cabinet.yaw)<-.99?[xx,234.2]:[controls[0]<253.5?245.4:261.6,zz];
-  walkPath([aisle,controls,aisle],arcadeY,0,original);
- }
- // Walk both edges of each three-metre aisle, plus both crossovers and the
- // original entrance and Thunder Blade approaches, with that era's widths.
- for(const x of aisleCenters)for(const side of [-1,0,1]){
-  const lane=x+side*1.5/SCALE;
-  walkPath([[lane,211],[lane,231.5]],arcadeY,0,original);
- }
- walkPath(aisleLoop,arcadeY,0,original);walkPath([...aisleLoop].reverse(),arcadeY,0,original);
- walkPath([...welcome,[252.2,206],aisleLoop[0]],arcadeY,0,original);
- walkPath([...welcome,[254.4,202.1],[simX-8,simZ],[simX-3.9,simZ]],arcadeY,0,original);
-}
-// A narrower replacement must release floor space instead of leaving the
-// previous era's wider, invisible cabinet collider behind.
-let changingWidths=0;
-for(let i=0;i<earlyCabinets.length;i++){
- const early=earlyCabinets[i],later=laterCabinets[i];
- if(early.width===later.width)continue;
- changingWidths++;
- const lateral=(early.width+later.width)/4+.015,depth=.2;
- const p=[early.p[0]+(lateral*Math.cos(early.yaw)+depth*Math.sin(early.yaw))/SCALE,
-  early.p[1]+(-lateral*Math.sin(early.yaw)+depth*Math.cos(early.yaw))/SCALE];
- assert.equal(heightAt(...p,arcadeY,0,true),early.width>later.width?null:arcadeY,'1980s collision must match the visible cabinet width');
- assert.equal(heightAt(...p,arcadeY,0,false),later.width>early.width?null:arcadeY,'1990s collision must match the visible cabinet width');
-}
-assert(changingWidths>0);
+// Keep the full route suite tied to the same bounded, era-aware arcade check.
+// It is also runnable independently when an unrelated regional route fails.
+await import('./check-time-out-relocation.mjs');
 console.log('Verified both escalator runs, elevator landings, twenty reachable arcade games per era, era-specific cabinet collisions, and two three-metre arcade aisles with both crossovers.');
 
 // Test the visitor's path through the glass frontage to each department and back.

@@ -1,11 +1,17 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {arcadeVolume,createMallSound} from '../dist/mall-sound.mjs';
-import {RISE} from '../dist/plan.mjs';
+import {RISE,arcadeForEra} from '../dist/plan.mjs';
 import {castleArcadeBounds,castleFeaturedGames} from '../dist/castle-arcade-plan.mjs';
 
 const [w,n,e,s]=castleArcadeBounds,cx=(w+e)/2,cz=(n+s)/2;
-assert.equal(arcadeVolume(251,212,2*RISE,false),1,'Time-Out retains its original sound center');
+for(const era of ['brick','photo']){
+ const room=arcadeForEra(era),other=arcadeForEra(era==='brick'?'photo':'brick');
+ assert.equal(arcadeVolume(...room.soundCenter,2*RISE,false,false,era),1,'Time-Out sound follows its '+era+' room');
+ assert.equal(arcadeVolume(...other.soundCenter,2*RISE,false,false,era),0,'No arcade ambience remains at the inactive room');
+ assert.equal(arcadeVolume(...room.soundCenter,2*RISE,true,false,era),0,'The outdoor audio guard remains in '+era);
+}
+assert.equal(arcadeVolume(...arcadeForEra('photo').soundCenter,2*RISE,false),1,'The legacy call defaults to the current later-era room');
 assert.equal(arcadeVolume(251,212,2*RISE,true),0,'The old outdoor audio guard remains');
 assert.equal(arcadeVolume(cx,cz,0,true),0,'Castle coordinates alone cannot enable the hidden 1880s arcade');
 const centerVolume=arcadeVolume(cx,cz,0,true,true);
@@ -60,8 +66,10 @@ try{
  const arcadeCount=calls.starts.filter(event=>event.kind==='arcade').length;
  audio.currentTime=10;sound.update(cx,cz,0,true,false);
  assert.equal(calls.starts.filter(event=>event.kind==='arcade').length,arcadeCount,'Removing Castle context silences the arcade in the 1880s or gardens');
- audio.currentTime=11;sound.update(251,212,2*RISE,false);
- assert.equal(calls.starts.filter(event=>event.kind==='arcade').length,arcadeCount+1,'The legacy Time-Out call signature still plays');
+ audio.currentTime=11;sound.update(...arcadeForEra('photo').soundCenter,2*RISE,false);
+ assert.equal(calls.starts.filter(event=>event.kind==='arcade').length,arcadeCount+1,'The legacy Time-Out call signature still plays in the selected default room');
+ audio.currentTime=13;sound.update(...arcadeForEra('brick').soundCenter,2*RISE,false,false,'brick');
+ assert.equal(calls.starts.filter(event=>event.kind==='arcade').length,arcadeCount+2,'The explicit original-era sound center still plays');
  const beforeMute=calls.starts.length;
  assert.equal(await sound.toggle(),false);audio.currentTime=12;sound.update(cx,cz,0,true,true);
  assert.equal(calls.starts.length,beforeMute,'Sound off suppresses footsteps and arcade phrases');

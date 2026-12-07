@@ -115,7 +115,9 @@ const arcadeBindings=[
 assert(arcadeBindings.every(Boolean),'Both production game-discovery callbacks must exist');
 const inputHelpers=source.slice(source.indexOf('const tapSpeedKeys='),source.indexOf('const moveLabels='));
 assert(inputHelpers,'Production movement helpers must exist');
-const controllerSource=inputHelpers+'\n'+names.map(name=>controller(name)).join('\n')+'\n'+controller('bikeAvailable',true)+'\n'+controller('go',true)+'\n'+eraBindings.join('\n')+
+const visitBindings=['visitActions','visitStops'].map(name=>source.match(new RegExp('^const '+name+'=[^\\n]+','m'))?.[0]);
+assert(visitBindings.every(Boolean),'The production physical visit-action bindings must exist');
+const controllerSource=inputHelpers+'\n'+visitBindings.join('\n')+'\n'+names.map(name=>controller(name)).join('\n')+'\n'+controller('bikeAvailable',true)+'\n'+controller('go',true)+'\n'+eraBindings.join('\n')+
  '\n'+arcadeBindings.join('\n')+'\n'+pointerBinding+'\n'+controller('updateLabels').replace('function updateLabels(','function actualUpdateLabels(')+
  '\nglobalThis.flow={'+[...names,'bikeAvailable','go','actualUpdateLabels'].join(',')+'};';
 
@@ -891,24 +893,43 @@ for(const era of ['brick','photo','modern']){
  assert.equal(t.timeChoice.value,'sunset');assertTowerFloor('Tower return from wilderness');
 }
 
-// The arcade catalog changes in place. If a wider cabinet appears around the
-// visitor, the real controller must return them to a clear point on Level 3.
+// Time-Out moves to the north bank only in the renovated era. Exercise actual
+// bookmark resolution, physical prompts and free walking across that transform.
 for(const [from,to] of [['brick','photo'],['photo','brick']]){
  const test=harness(),a=test.ctx,af=test.flow;
  af.changeFinish(from);a.ready=true;a.timeTravel=travel.unlockTimeTravel(a.timeTravel);
- const floor=2*plan.RISE,oldLayout=plan.arcadeCabinetsForEra(from),newLayout=plan.arcadeCabinetsForEra(to);
- const pose=p=>{[a.x,a.z]=plan.world(p);a.y=a.eyeY=floor;a.viewId='arcade-floor'};
- const clear=plan.places.find(p=>p.id==='arcade-floor').p;pose(clear);
+ const floor=2*plan.RISE,beforeRoom=plan.arcadeForEra(from),afterRoom=plan.arcadeForEra(to);
+ const oldLayout=plan.arcadeCabinetsForEra(from),newLayout=plan.arcadeCabinetsForEra(to);
+ const pose=p=>{[a.x,a.z]=plan.world(p);a.y=a.eyeY=floor;a.viewId=null};
+ const close=(actual,expected,label)=>assert(Math.hypot(actual[0]-expected[0],actual[1]-expected[1])<1e-8,label);
+ for(const id of ['arcade','arcade-floor','arcade-favorites','arcade-fighters','canyon-flight']){
+  af.changeFinish(from);
+  const base=plan.places.find(p=>p.id===id),old=plan.placeForEra(base,from),next=plan.placeForEra(base,to);
+  for(const input of [base,old,plan.placeForEra(base,to)]){
+   assert(af.go(input,false));close([a.x,a.z],plan.world(old.p),'Raw or already resolved arcade views arrive once');
+  }
+  assert(af.changeFinish(to));close([a.x,a.z],plan.world(next.p),'An arcade bookmark follows the selected room');
+  assert.equal(a.viewId,id);assert.equal(a.y,floor);
+ }
+ af.changeFinish(from);af.go(plan.places.find(p=>p.id==='arcade-floor'),false);
  af.openPanel('arcade');assert.equal(test.calls.arcadeReader,from);
  assert(test.get('arcade-content').hidden===false);
  assert.equal(test.get('panel-title').textContent,arcadeEraLabel(from)+' arcade lineup');
- const before=[a.x,a.z,a.y];assert(af.changeFinish(to));
- assert.deepEqual([a.x,a.z,a.y],before,'A clear arcade viewpoint stays in place');
- assert.equal(a.panel.open,false,'Time travel closes the old lineup');
+ assert(af.changeFinish(to));assert.equal(a.panel.open,false,'Time travel closes the old lineup');
  af.openPanel('arcade');assert.equal(test.calls.arcadeReader,to);
  assert.equal(test.get('panel-title').textContent,arcadeEraLabel(to)+' arcade lineup');
  const names=af.mapPlaces(2).filter(p=>p.id.startsWith('arcade'));
  assert.equal(names.length,1);assert.equal(names[0].id,'arcade');assert(names[0].name.includes(arcadeEraLabel(to)));
+ assert.deepEqual(names[0].p,plan.placeForEra(plan.places.find(p=>p.id==='arcade'),to).p,'Directory map marker follows the moved room');
+ for(const local of [[245.4,220],[261.6,226],[253.5,234.2]]){
+  af.changeFinish(from);const old=beforeRoom.point(local),next=afterRoom.point(local);
+  assert.equal(plan.heightAt(...old,floor,0,from==='brick'),floor);
+  assert.equal(plan.heightAt(...next,floor,0,to==='brick'),floor);
+  pose(old);a.yaw=.72;a.pitch=-.11;
+  assert(af.changeFinish(to));close([a.x,a.z],plan.world(next),'A free walker retains the local arcade position');
+  assert(Math.abs(a.yaw-(.72+beforeRoom.yaw-afterRoom.yaw))<1e-10,'A free walker keeps their heading relative to the room');
+  assert.equal(a.pitch,-.11);assert.equal(a.y,floor);
+ }
  af.changeFinish(from);
  let expandingPoint=null;
  for(let i=0;i<oldLayout.length&&!expandingPoint;i++){
@@ -916,16 +937,27 @@ for(const [from,to] of [['brick','photo'],['photo','brick']]){
   for(const sign of [-1,1]){
    const lateral=sign*((old.width+next.width)/4+.015)/plan.SCALE;
    const p=[old.p[0]+Math.cos(old.yaw)*lateral,old.p[1]-Math.sin(old.yaw)*lateral];
-   if(plan.heightAt(...p,floor,0,from==='brick')===floor&&plan.heightAt(...p,floor,0,to==='brick')===null){expandingPoint=p;break}
+   const mapped=afterRoom.point(beforeRoom.toLocal(p));
+   if(plan.heightAt(...p,floor,0,from==='brick')===floor&&plan.heightAt(...mapped,floor,0,to==='brick')===null){expandingPoint=p;break}
   }
  }
- assert(expandingPoint,'Exercise a real cabinet that grows in this era');
+ assert(expandingPoint,'Exercise a replacement cabinet that is wider at the corresponding local position');
  pose(expandingPoint);assert(af.changeFinish(to));
- assert.equal(a.y,floor,'Arcade time travel must keep the player on Level 3');assert.equal(a.eyeY,floor);
+ const safe=plan.placeForEra(plan.places.find(p=>p.id==='arcade-floor'),to);
+ close([a.x,a.z],plan.world(safe.p),'A wider cabinet sends the walker to the selected room entrance');
+ assert.equal(a.y,floor);assert.equal(a.eyeY,floor);
  assert.equal(af.walkHeight(...plan.grid([a.x,a.z]),a.y),floor,'New cabinet must not trap the visitor');
- assert.notDeepEqual([a.x,a.z],plan.world(expandingPoint));
 }
-console.log('Arcade controller passed: era-specific reader and directory, unchanged clear poses, and safe same-floor relocation when cabinets expand in either direction.');
+{
+ const test=harness(),a=test.ctx,af=test.flow;
+ af.changeFinish('photo');a.ready=true;a.timeTravel=travel.unlockTimeTravel(a.timeTravel);
+ // This is supported dining floor where the old featured cabinet stood.
+ [a.x,a.z]=plan.world(plan.arcadeForEra('brick').canyon.p);a.y=a.eyeY=2*plan.RISE;a.viewId=null;
+ assert.equal(af.walkHeight(...plan.grid([a.x,a.z]),a.y),a.y);
+ af.actualUpdateLabels();assert.equal(test.get('arcade-lineup').hidden,true,'The vacated room has no stale lineup prompt');
+ assert.notEqual(a.nearVisit?.id,'canyon-flight','The vacated room has no stale play prompt');
+}
+console.log('Arcade controller passed: ten raw/resolved bookmark pairs, moved map marker, six rigid free-walk poses, safe wider-cabinet rescue in both directions, and no old-room prompts.');
 
 // The same physical stop launches a different playable game in each classic
 // era. Switching panels, eras, or closing the dialog must stop both game loops.
@@ -935,7 +967,10 @@ assert(plan.placeName(playableStop,'photo').includes('Thunder Blade'));
 for(const era of ['brick','photo']){
  const test=harness(),a=test.ctx,af=test.flow,expected=era==='brick'?'pinball':'canyon',inactive=expected==='pinball'?'canyon':'pinball';
  af.changeFinish(era);a.ready=true;a.timeTravel=travel.unlockTimeTravel(a.timeTravel);
- a.nearVisit=playableStop;af.openVisit();
+ assert(af.go(playableStop,false));af.actualUpdateLabels();
+ assert.equal(a.nearVisit?.id,'canyon-flight','The physical featured cabinet supplies the play action');
+ assert.equal(test.get('arcade-lineup').hidden,false,'The physical room supplies its lineup action');
+ af.openVisit();
  assert.equal(test.get(expected+'-content').hidden,false,'The cabinet action opens the current-era game');
  assert.equal(test.get(inactive+'-content').hidden,true,'The other decade game stays hidden');
  assert.equal(a[expected].active,true);assert.equal(a[inactive].active,false);
@@ -1649,7 +1684,7 @@ console.log('Damage lifecycle controller passed: safe driver/walker era transiti
 // the actual go/changeFinish/step functions, including unbookmarked walkers.
 {
  const {ctx:e,flow:f}=harness();e.ready=true;e.timeTravel=travel.unlockTimeTravel(e.timeTravel);
- const ids=['food','food-court-signs','food-court-seating','perrys-pizza','orange-julius','sam-goody','perrys-shift','protective-ice'];
+ const ids=['food','food-court-signs','food-court-seating','perrys-pizza','orange-julius','sam-goody','galleria-history','perrys-shift','protective-ice'];
  let arrivals=0;
  for(const era of ['brick','photo'])for(const id of ids){
   assert(f.changeFinish(era));
@@ -1664,7 +1699,7 @@ console.log('Damage lifecycle controller passed: safe driver/walker era transiti
   assert.deepEqual([e.x,e.z],plan.world(next.p),id+' follows its restaurant across eras');
   assert.equal(e.viewId,id);assert.equal(e.y,2*plan.RISE);arrivals++;
  }
- for(const [from,to,p] of [['brick','photo',[172,142]],['photo','brick',[201,175]]]){
+ for(const [from,to,p] of [['brick','photo',[202,224]],['photo','brick',[201,175]]]){
   assert(f.changeFinish(from));
   assert.equal(plan.heightAt(...p,2*plan.RISE,0,from==='brick'),2*plan.RISE,'Free-walk fixture starts on a valid floor');
   assert.equal(plan.heightAt(...p,2*plan.RISE,0,to==='brick'),null,'The other era places a wall at the fixture');
@@ -1676,18 +1711,42 @@ console.log('Damage lifecycle controller passed: safe driver/walker era transiti
  }
  for(const [from,to] of [['brick','photo'],['photo','brick']]){
   assert(f.changeFinish(from));
-  const p=[180,158];[e.x,e.z]=plan.world(p);e.y=e.eyeY=2*plan.RISE;e.yaw=.4;e.pitch=-.1;e.viewId=null;
+  const p=[180,168];[e.x,e.z]=plan.world(p);e.y=e.eyeY=2*plan.RISE;e.yaw=.4;e.pitch=-.1;e.viewId=null;
   assert(f.changeFinish(to));
   assert.deepEqual([e.x,e.z],plan.world(p),'Time travel preserves an already clear walking position');
   assert.equal(e.yaw,.4);assert.equal(e.pitch,-.1);
  }
- assert(f.changeFinish('photo'));f.go(plan.places.find(p=>p.id==='food'),false);
- const start=[...plan.grid([e.x,e.z])],end=[242,158],dx=(end[0]-start[0])*plan.SCALE;
+ assert(f.changeFinish('photo'));
+ const start=[150,168],end=[249,168],dx=(end[0]-start[0])*plan.SCALE;
+ [e.x,e.z]=plan.world(start);e.y=e.eyeY=2*plan.RISE;e.viewId=null;
  for(let i=0;i<200;i++)f.step(dx/200,0);
  const arrived=plan.grid([e.x,e.z]);
  assert(Math.hypot(arrived[0]-end[0],arrived[1]-end[1])<.01,'The production walking controller crosses the renovated corridor');
  assert.equal(e.y,2*plan.RISE);
  console.log('Food-court controller passed: '+arrivals+' era-resolved bookmark pairs, both wall-appearance rescues, unchanged clear poses, and a continuous third-floor walk.');
+}
+
+// The old history board's supporting island disappears from the later room.
+// Its physical approach and interaction now follow the east perimeter display.
+{
+ const test=harness(),a=test.ctx,f=test.flow,base=plan.places.find(p=>p.id==='galleria-history');
+ a.ready=true;a.timeTravel=travel.unlockTimeTravel(a.timeTravel);
+ assert.deepEqual(base.p,[193.9,227.5]);assert.deepEqual(base.target,[201,227.5]);
+ for(const era of ['brick','photo']){
+  f.changeFinish(era);const stop=plan.placeForEra(base,era);
+  const start=era==='photo'?[266,215]:[193.9,231];
+  [a.x,a.z]=plan.world(start);a.y=a.eyeY=2*plan.RISE;a.viewId=null;
+  const end=plan.world(stop.p),dx=end[0]-a.x,dz=end[1]-a.z;
+  assert.equal(f.walkHeight(...start,a.y),a.y,'History approach starts on supported floor');
+  for(let i=0;i<100;i++)f.step(dx/100,dz/100);
+  assert(Math.hypot(a.x-end[0],a.z-end[1])<1e-8,'The history wall is physically approachable in '+era);
+  f.actualUpdateLabels();assert.equal(a.nearVisit?.id,'galleria-history','The selected history display supplies its read action');
+  f.openVisit();assert.equal(test.get('history-content').hidden,false,'The physical display opens the history panel');a.panel.close();
+ }
+ f.changeFinish('photo');[a.x,a.z]=plan.world(base.p);a.y=a.eyeY=2*plan.RISE;a.viewId=null;
+ assert.equal(f.walkHeight(...base.p,a.y),a.y,'The removed display location is supported public floor');
+ f.actualUpdateLabels();assert.notEqual(a.nearVisit?.id,'galleria-history','The removed display has no stale history action');
+ console.log('History display passed: original pose retained, both physical approaches and read actions, and no stale action at the removed later-era board.');
 }
 
 // Walk the last stretch from the public side of every street, shop, or roof
@@ -1701,8 +1760,7 @@ console.log('Damage lifecycle controller passed: safe driver/walker era transiti
   for(const stop of valleyTributes.filter(t=>t.eras.includes(era)&&t.id!=='liberace')){
    const [x,z]=plan.world(stop.p),sn=Math.sin(stop.yaw),cs=Math.cos(stop.yaw);
    const targetX=x+stop.aim[0]*cs+stop.aim[2]*sn,targetZ=z-stop.aim[0]*sn+stop.aim[2]*cs;
-   // Sam Goody now faces a 3.1 m public passage behind the new north bank.
-   const from=era==='photo'&&stop.id==='michael'?3:4,to=2.1;
+   const from=4,to=2.1;
    walker.x=targetX+sn*from;walker.z=targetZ+cs*from;walker.y=walker.eyeY=stop.y;walker.viewId=null;
    for(let i=0;i<32;i++)controls.step(-sn*(from-to)/32,-cs*(from-to)/32);
    const remaining=Math.hypot(walker.x-targetX,walker.z-targetZ);

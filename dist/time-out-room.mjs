@@ -1,5 +1,9 @@
 import * as T from './vendor/three.module.min.js';
-import {RISE,SCALE,arcadePortal,arcadeJambWidth,arcadeCounterBounds,arcadeChanger} from './plan.mjs';
+import {RISE,SCALE,arcadePortal,arcadeJambWidth,arcadeCounterBounds,arcadeChanger,arcadeForEra} from './plan.mjs';
+
+// Both rooms belong to one mall build, so their fixed illustrations share art.
+// The material factory is unique to that build and does not retain old scenes.
+const roomResources=new WeakMap();
 
 function roomGraphic(width,height,draw){
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
@@ -49,7 +53,18 @@ function scoreBoard(g,w,h,photo=false){
  }
 }
 
-export function buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,trim,brass}){
+export function buildTimeOutRoom(ctx,{finish='brick'}={}){
+ const {material,add,black,wood,trim,brass}=ctx,placement=arcadeForEra(finish);
+ const at=(p,y)=>ctx.at(placement.point(p),y);
+ const box=(p,y,w,h,d,mat,yaw=0)=>ctx.box(placement.point(p),y,w,h,d,mat,yaw+placement.yaw);
+ const panel=(a,b,...rest)=>ctx.panel(placement.point(a),placement.point(b),...rest);
+ const cylinder=(p,...rest)=>ctx.cylinder(placement.point(p),...rest);
+ if(!roomResources.has(material))roomResources.set(material,new Map());
+ const resources=roomResources.get(material);
+ const graphic=(key,w,h,draw)=>{
+  if(!resources.has(key))resources.set(key,roomGraphic(w,h,draw));
+  return resources.get(key);
+ };
  const floor=RISE*2,turn=angle=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),angle);
  const enamel=material('arcade oxblood enamel',0x562a3e),lamplight=material('marquee bulbs',0xffe5a9,{emissive:0xffba63,emissiveIntensity:1.4});
  const gold=material('arcade honey trim',0xedac49),red=material('arcade vermilion',0xe26542),blue=material('arcade blue stripe',0x438c9e);
@@ -71,7 +86,7 @@ export function buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,
  for(const [width,mat] of [[.19,gold],[.22,red],[.15,blue],[arcadeJambWidth-.56,lamplight]]){
   const profile=new T.Shape();outline(profile,inset,false);outline(profile,inset+width,true);profile.closePath();
   const geo=new T.ExtrudeGeometry(profile,{depth:.23,bevelEnabled:false,curveSegments:12});
-  add(geo,mat,at(point(.5,-.07),floor+.015),turn(yaw));geo.dispose();inset+=width;
+  add(geo,mat,at(point(.5,-.07),floor+.015),turn(yaw+placement.yaw));geo.dispose();inset+=width;
  }
  const bulb=new T.SphereGeometry(.046,8,6),jambLight=u=>point(u,.182);
  for(let i=0;i<=20;i++)add(bulb,lamplight,at(jambLight(.135+i*.73/20),floor+top-.09));
@@ -79,15 +94,15 @@ export function buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,
  bulb.dispose();
  panel(point(.24,.18),point(.76,.18),floor+3.82,.76,.14,enamel);
  for(const u of [.012,.988])panel(point(u,.02),point(u,arcadePortal.recess),floor+4.13,.24,.18,enamel);
- const logo=roomGraphic(824,152,entranceClock);
+ const logo=graphic('entrance clock',824,152,entranceClock);
  picture(point(.245,.255),point(.755,.255),3.82,.72,logo);
  // The return sign faces visitors approaching from the food court along the shorter frontage.
  panel([230,203.9],[230,211.1],floor+3.50,.67,.25,enamel);
  picture([229.54,204],[229.54,211],3.50,.57,logo);
  for(const z of [204.3,205.6,206.9,208.2,209.5,210.8])box([229.56,z],floor+3.12,.08,.045,.08,lamplight);
 
- picture([269.70,196.7],[269.70,239.6],3.16,2.02,roomGraphic(1536,260,horizonMural));
- const scores=roomGraphic(560,242,scoreBoard);
+ picture([269.70,196.7],[269.70,239.6],3.16,2.02,graphic('horizon mural',1536,260,horizonMural));
+ const scores=graphic('scores '+finish,560,242,(g,w,h)=>scoreBoard(g,w,h,finish==='photo'));
  scores.name='Time-Out high scores';
  panel([254.8,239.67],[244.2,239.67],floor+3.09,1.42,.13,wood);
  picture([254.65,239.41],[244.35,239.41],3.09,1.34,scores);
@@ -98,11 +113,11 @@ export function buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,
  box([x0+.27,zc],floor+1.72,.12,1.14,counterLength-.15,black);
  for(const end of [z0+.3,z1-.3])box([x0+.43,end],floor+1.74,.10,1.28,.09,trim);
  box([x0+.44,zc],floor+2.38,.13,.15,counterLength,gold);
- const windowSign=roomGraphic(512,92,(g,w,h)=>{
+ const windowSign=graphic('token exchange',512,92,(g,w,h)=>{
   g.fillStyle='#632d3c';g.fillRect(0,0,w,h);g.font='bold 47px Arial';g.fillStyle='#ffe4a7';g.textBaseline='middle';g.textAlign='center';g.fillText('TOKEN EXCHANGE',w/2,h/2,w*.94);
  });
  picture([x0+.72,z1-.55],[x0+.72,z0+.55],2.38,.34,windowSign);
- const serviceWindow=roomGraphic(512,200,(g,w,h)=>{
+ const serviceWindow=graphic('service window',512,200,(g,w,h)=>{
   const wash=g.createLinearGradient(0,0,0,h);wash.addColorStop(0,'#744533');wash.addColorStop(.64,'#45323b');wash.addColorStop(1,'#292733');g.fillStyle=wash;g.fillRect(0,0,w,h);
   for(let col=0;col<18;col++){g.fillStyle=col%3?'#a3714c':'#83543e';g.fillRect(12+col*14,40,5,29)}
   g.fillStyle='#bba283';g.fillRect(0,71,278,6);g.fillStyle='#e3bd86';g.fillRect(357,30,120,85);
@@ -121,7 +136,7 @@ export function buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,
  const changerPoint=(u,v)=>[cx+(Math.cos(changerAngle)*u+Math.sin(changerAngle)*v)/SCALE,cz+(-Math.sin(changerAngle)*u+Math.cos(changerAngle)*v)/SCALE];
  box(arcadeChanger.p,floor+.76,.75,1.52,.65,wood,changerAngle);
  box(changerPoint(0,.335),floor+.78,.67,1.39,.04,trim,changerAngle);
- const changerFace=roomGraphic(280,480,(g,w,h)=>{
+ const changerFace=graphic('change machine',280,480,(g,w,h)=>{
   g.fillStyle='#472a35';g.fillRect(0,0,w,h);g.fillStyle='#dfa24d';g.fillRect(0,0,w,95);g.fillStyle='#402837';g.font='bold 52px Arial';g.textAlign='center';g.fillText('TOKENS',w/2,65);
   g.strokeStyle='#dfaa55';g.lineWidth=6;g.beginPath();g.arc(w/2,180,50,0,Math.PI*2);g.stroke();g.fillStyle='#ffe3a0';g.font='bold 32px Georgia';g.fillText('T·O',w/2,190);
   g.fillStyle='#f6dbad';g.font='bold 16px monospace';g.fillText('INSERT BILL',w/2,274);g.fillText('COLLECT TOKENS',w/2,378);
@@ -139,7 +154,7 @@ export function buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,
   cylinder([x,z],floor+4.25,.035,.28,black);box([x,z],floor+3.92,.38,.49,.34,black);box([x,z+.56],floor+3.92,.30,.40,.016,trim);
   for(let i=0;i<6;i++)box([x,z+.60],floor+3.77+i*.058,.29,.028,.016,black);
  }
- let scoreEra=false;
+ let scoreEra=finish==='photo';
  return {setFinish(photo){
   if(photo===scoreEra)return;
   const canvas=scores.map.image;

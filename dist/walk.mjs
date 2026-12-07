@@ -51,7 +51,7 @@ import {stockFor} from './store-stock.mjs';
 import {shopFontFamilies} from './shop-signs.mjs';
 import {buildMall} from './architecture.mjs';
 import {modernPlaces,modernBuildings,modernSiteBounds,modernSurfaces,modernStairs,modernFountain,modernRotunda,modernCourtyards,modernCanopies,modernSourcePoint,modernFloorHeights,modernSiteObstacle} from './modern-galleria-plan.mjs';
-import {world,grid,RISE,canyonCabinet,arcade,outer,holes,blocksForEra,inside,retailRooms,retailRoomActive,places,placeName,placeForEra,suiteName,heightAt,baseHeightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
+import {world,grid,RISE,arcadeForEra,outer,holes,blocksForEra,inside,retailRooms,retailRoomActive,places,placeName,placeForEra,suiteName,heightAt,baseHeightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
 import {carContains,carBody,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower} from './driving.mjs';
 import {flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from './delorean-flight.mjs';
@@ -689,12 +689,6 @@ function changeFinish(finish,bookmark=false){
     .sort((a,b)=>Math.hypot(a.p[0]-gx,a.p[1]-gz)-Math.hypot(b.p[0]-gx,b.p[1]-gz))[0];
    if(stop){[x,z]=world(stop.p);yaw=Math.atan2(stop.target[0]-stop.p[0],stop.p[1]-stop.target[1]);pitch=stop.pitch;viewId=stop.id}
   }
-  // A wider multiplayer cabinet can appear around a walker during time travel.
-  // Keep the visitor on this floor and return them to the clear arcade entrance.
-  if(['brick','photo'].includes(previous)&&Math.abs(y-2*RISE)<.32&&inside(gx,gz,arcade.poly)&&heightAt(gx,gz,y,liftY,finish==='brick')===null){
-   const stop=places.find(p=>p.id==='arcade-floor');
-   [x,z]=world(stop.p);eyeY=y=2*RISE;viewId=stop.id;wheel.clear();
-  }
   // A changed tenant can remove the old room or put shelves around a visitor.
   // Step out through that same doorway so the new storefront is easy to see.
   const shop=retailRooms.find(room=>Math.abs(y-room.level*RISE)<.32&&inside(gx,gz,room.poly));
@@ -704,11 +698,32 @@ function changeFinish(finish,bookmark=false){
    yaw=Math.atan2(target[0]-point[0],point[1]-target[1]);pitch=.10;wheel.clear();
   }
  }
+ // Time-Out moves as a complete room. A visitor already inside keeps their
+ // position and heading relative to its cabinets when changing decades.
+ if(transition.changed&&driving<0&&['brick','photo'].includes(previous)&&['brick','photo'].includes(finish)&&Math.abs(y-2*RISE)<.32){
+  const [gx,gz]=grid([x,z]),beforeRoom=arcadeForEra(previous),afterRoom=arcadeForEra(finish);
+  const source=places.find(p=>p.id===viewId&&['arcade','arcade-floor','arcade-favorites','arcade-fighters','canyon-flight'].includes(p.id));
+  const before=source&&placeForEra(source,previous);
+  const atBookmark=before&&Math.hypot(gx-before.p[0],gz-before.p[1])<.35;
+  const clear=p=>{
+   const floor=heightAt(p[0],p[1],2*RISE,liftY,finish==='brick');
+   return typeof floor==='number'&&Math.abs(floor-2*RISE)<.01&&!filmObstacle(p[0],p[1],2*RISE,finish);
+  };
+  let arrival=atBookmark?placeForEra(source,finish):null,point=null;
+  if(!arrival&&inside(gx,gz,beforeRoom.block.poly))point=afterRoom.point(beforeRoom.toLocal([gx,gz]));
+  if((arrival&&!clear(arrival.p))||(point&&!clear(point))||(!arrival&&!point&&inside(gx,gz,afterRoom.block.poly)&&!clear([gx,gz])))arrival=placeForEra(places.find(p=>p.id==='arcade-floor'),finish);
+  if(arrival){
+   point=arrival.p;viewId=arrival.id;
+   yaw=Math.atan2(arrival.target[0]-point[0],point[1]-arrival.target[1]);
+   pitch=arrival.pitch;walkFov=arrival.fov||69;lensShift=arrival.lensShift||0;projectView();
+  }else if(point)yaw+=beforeRoom.yaw-afterRoom.yaw;
+  if(point){[x,z]=world(point);eyeY=y=2*RISE;wheel.clear()}
+ }
  // Counter bookmarks follow the reconstructed restaurant banks. Free walking
  // keeps its position unless a newly appearing wall or fitting occupies it.
  if(transition.changed&&driving<0&&['brick','photo'].includes(previous)&&['brick','photo'].includes(finish)&&Math.abs(y-2*RISE)<.32){
   const [gx,gz]=grid([x,z]);
-  if(gx>=125&&gx<=270&&gz>=92&&gz<=240){
+  if(gx>=125&&gx<=282&&gz>=60&&gz<=240){
    const source=movieById.get(viewId)||places.find(p=>p.id===viewId);
    const before=source&&placeForEra(source,previous),after=source&&placeForEra(source,finish);
    const atBookmark=before&&Math.hypot(gx-before.p[0],gz-before.p[1])<.35;
@@ -1062,15 +1077,16 @@ function updateLabels(){
  if(!outside&&f===0&&Math.abs(y)<.2&&Math.abs(gx-electronicsStop.target[0])<12&&gz>electronicsStop.target[1]&&gz<electronicsStop.target[1]+17)currentShop=electronicsShop;
  if(currentShop)name=placeName(currentShop.view,finishChoice.value).slice(7);
  $('browse-stock').hidden=!currentShop;
- $('arcade-lineup').hidden=outside||f!==2||!(inside(gx,gz,arcade.poly)||(site?.id==='arcade'&&Math.hypot(gx-site.p[0],gz-site.p[1])<10));
+ const arcadeRoom=arcadeForEra(finishChoice.value);
+ $('arcade-lineup').hidden=outside||f!==2||!(inside(gx,gz,arcadeRoom.block.poly)||(site?.id==='arcade'&&Math.hypot(gx-site.p[0],gz-site.p[1])<10));
  nearVisit=null;
  if(!outside&&!currentShop&&Math.abs(y-f*RISE)<.32){
   let closest=Infinity;
   for(const source of visitStops){
    const p=placeForEra(source,finishChoice.value);
-   if(p.id==='galleria-history'&&(gx<193||gx>201||gz<215||gz>240))continue;
-   if(p.id==='canyon-flight'&&!inside(gx,gz,arcade.poly))continue;
-   const p0=p.id==='canyon-flight'?canyonCabinet:p.p;
+   if(p.id==='galleria-history'&&(gx<p.target[0]-(finishChoice.value==='photo'?22:8)||gx>p.target[0]||Math.abs(gz-p.target[1])>12.5))continue;
+   if(p.id==='canyon-flight'&&!inside(gx,gz,arcadeRoom.block.poly))continue;
+   const p0=p.id==='canyon-flight'?arcadeRoom.canyon.p:p.p;
    const d=Math.hypot(gx-p0[0],gz-p0[1]);
    if(p.level===f&&d<(p.id==='canyon-flight'?10:p.id==='theatre'?25:18)&&d<closest){closest=d;nearVisit=p}
   }
@@ -1789,7 +1805,7 @@ function tick(time){
  }
  updateTributePrompt(time);
  if(sound.enabled&&!panel.open){
-  sound.update(gx,gz,y,in2000s()||isOutside(gx,gz),!inWilderness()&&insideCastleArcade(gx,gz,y));
+  sound.update(gx,gz,y,in2000s()||isOutside(gx,gz),!inWilderness()&&insideCastleArcade(gx,gz,y),timeTravel.era);
  }
 }
 const settings=new URLSearchParams(window.location.search);

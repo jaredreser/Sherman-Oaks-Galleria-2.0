@@ -10,7 +10,6 @@ export function buildRenovatedFoodCourt(ctx,{eastTerminus=foodCourtRenovation.ea
   cream,green,metal,brass,soil,leaf,lilyBlade,glass,glow}=ctx;
  const permitted=foodCourtRenovation.eastTerminus.modes;
  if(!permitted.includes(eastTerminus))throw new RangeError('Unknown food-court east terminus: '+eastTerminus);
- const terra=material('renovated court terra cotta',0xb87e63,{roughness:.35});
  const enamel=material('renovated dining ivory enamel',0xf6efdc,{roughness:.25,metalness:.09});
  const seat=material('renovated dining sage',0x5b7c6a,{roughness:.66});
  const flowerColors=[0xb95074,0xe5c1b5,0xf7efdd,0xd88b9d].map((c,i)=>
@@ -21,13 +20,8 @@ export function buildRenovatedFoodCourt(ctx,{eastTerminus=foodCourtRenovation.ea
  const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
  const local=(p,x,z,a=0)=>[p[0]+(Math.cos(a)*x+Math.sin(a)*z)/M,p[1]+(-Math.sin(a)*x+Math.cos(a)*z)/M];
 
- // Light marble covers the common floor. Narrow bands and inset diamonds
- // articulate the principal east-west route without changing its elevation.
- for(const z of [152.2,164.8])panel([148,z],[241,z],base+.012,.014,.085,green);
- for(const x of [160,176,192,208,224,239]){
-  const z=158.5,r=.27/M;
-  shape([[x-r,z],[x,z-r],[x+r,z],[x,z+r]],[],base+.023,terra);
- }
+ // The common marble finish already provides green and terra-cotta inlays.
+ // Keep this dining floor open, without lane stripes or centerline diamonds.
 
  for(const p of foodCourtTablesForEra('photo')){
   cylinder(p,base+.765,.57,.075,brass,true);

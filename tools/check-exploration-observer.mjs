@@ -211,6 +211,14 @@ for(const [id,placeId,era] of areaStops){
  areaObserver.sample(stateAt(byId.get(placeId),era));
  assert.equal(areaProgress.has('areas',id),true,`${id} reachable at a production route anchor`);
 }
+for(const era of ['brick','photo']){
+ const {progress,observer}=fresh(),source=byId.get('arcade-floor');
+ const other=placeForEra(source,era==='brick'?'photo':'brick');
+ observer.sample(stateAt({p:other.p,level:2},era));
+ assert(!progress.has('areas','time-out'),'The inactive arcade location cannot award Time-Out discovery');
+ observer.sample(stateAt(source,era));
+ assert(progress.has('areas','time-out'),'Time-Out discovery follows its physical '+era+' room');
+}
 const garageCenter=[(northGarageBounds[0]+northGarageBounds[2])/2,-114];
 for(const [id,place,era] of [
  [gelsonsMarket.id,{p:gelsonsMarket.interiorCenter,height:0},'photo'],

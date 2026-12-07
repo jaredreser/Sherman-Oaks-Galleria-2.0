@@ -35,7 +35,7 @@ import {buildBillboards} from './billboards.mjs';
 import {buildModernGalleria} from './modern-galleria.mjs';
 import {createDistantNeighborhood} from './distant-neighborhood.mjs';
 import {buildScatteredHouses} from './scattered-houses.mjs';
-import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,blocksForEra,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinetsForEra,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
+import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,blocksForEra,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinetsForEra,arcadeForEra,isArcadeBlock,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
 
 import {holidayTreePoint,santaPoint,santaYaw} from './holiday-court.mjs';
 import {buildHolidayTree} from './holiday-tree.mjs';
@@ -205,7 +205,7 @@ export function buildMall(worldScene) {
   for(let i=0;i<uv.count;i++)uv.setXY(i,(px+1+uv.getX(i)*510)/2048,1-(py+1+(1-uv.getY(i))*(signHeight-2))/2048);
   const ang=-Math.atan2(vb.z-va.z,vb.x-va.x);add(geo,signMat,va.add(vb).multiplyScalar(.5),qYaw(ang));geo.dispose();
  }
- buildHistoryWall({base:2*RISE,panel,add,at,trim});
+ buildHistoryWall({base:2*RISE,panel,add,at,trim,variant:(era,draw)=>variant(era==='brick'?original:renovated,draw)});
  const storefrontSigns=createShopSigns();
  const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering});
  const windowMerchandise=createWindowMerchandise({scene,at,wood,black,cream,brass,trim,goods});
@@ -290,11 +290,11 @@ export function buildMall(worldScene) {
  function shopRow(b,level,base,era){
   const lengths=b.front.slice(1).map((z,i)=>Math.hypot(z[0]-b.front[i][0],z[1]-b.front[i][1]));
   const longest=new Map();b.ids.forEach((id,i)=>{if(!longest.has(id)||lengths[i]>lengths[longest.get(id)])longest.set(id,i)});
-  if(b!==arcade)shape(b.poly,[],base+RISE-.20,underside);
+  if(!isArcadeBlock(b))shape(b.poly,[],base+RISE-.20,underside);
   for(let i=0;i<b.front.length-1;i++){
    const {point,open,w,windows}=shopFace(b,i);
    const a=point(0),c=point(1);
-   const id=b.ids[i],name=suiteName(id,era||'photo'),wall=b.renovatedFoodBank?courtStone:palette[id%palette.length],isArc=b===arcade;
+   const id=b.ids[i],name=suiteName(id,era||'photo'),wall=b.renovatedFoodBank?courtStone:palette[id%palette.length],isArc=isArcadeBlock(b);
    const mainSign=(b.signFaces?.[id]??longest.get(id))===i;
    const changing=hasStockEraChange(id)||hasTenantEraChange(id);
    // Suite 251's east face is a window opening in the perimeter wall.
@@ -448,14 +448,14 @@ export function buildMall(worldScene) {
   blocks[f].forEach((b,index)=>{
    const draw=(era)=>{
     shopRow(b,f,y,era);
-    if(b!==arcade)for(const [a,c] of backWalls(b)){
+    if(!isArcadeBlock(b))for(const [a,c] of backWalls(b)){
      panel(a,c,y+2.25,4.5,.13,cream);
      panel(a,c,y+.15,.28,.17,wood);
     }
    };
-   // The 1980s islands are wholly absent in the renovated era, including
-   // their soffits, service walls, signs, counter fittings and glazing.
-   if(f===2&&index>=4&&index<=6)variant(original,()=>draw('brick'));
+   // The old Food Park and arcade move out of the renovated dining room.
+   // Include their soffits and service walls, and the trimmed north retail row.
+   if(f===2&&index>=3&&index<=7)variant(original,()=>draw('brick'));
    else draw();
   });
   for(const room of retailRooms.filter(r=>r.level===f)){
@@ -490,7 +490,7 @@ export function buildMall(worldScene) {
  variant(renovated,()=>{
   for(const b of blocksForEra('photo')[2].filter(b=>!blocks[2].includes(b))){
    shopRow(b,2,2*RISE,'photo');
-   for(const [a,c] of backWalls(b)){
+   if(!isArcadeBlock(b))for(const [a,c] of backWalls(b)){
     panel(a,c,2*RISE+2.25,4.5,.13,cream);
     panel(a,c,2*RISE+.15,.28,.17,courtGreen);
    }
@@ -925,13 +925,16 @@ export function buildMall(worldScene) {
  const carpetTex=new T.CanvasTexture(carpetCanvas);carpetTex.colorSpace=T.SRGBColorSpace;
  carpetTex.wrapS=carpetTex.wrapT=T.RepeatWrapping;carpetTex.repeat.set(.46,.46);carpetTex.anisotropy=4;
  const arcadeCarpet=material('arcade carpet',0xffffff,{map:carpetTex});
- shape(arcade.poly,[],arcadeBase+.021,arcadeCarpet);
  const ceiling=material('arcade ceiling',0x202431,{side:T.DoubleSide});
- shape(arcade.poly,[],arcadeBase+4.38,ceiling);
- for(let i=arcade.front.length-1;i<arcade.poly.length;i++){
-  const a=arcade.poly[i],b=arcade.poly[(i+1)%arcade.poly.length];
-  panel(a,b,arcadeBase+2.1,4.25,.10,palette[4]);panel(a,b,arcadeBase+2.9,.075,.14,pink);panel(a,b,arcadeBase+2.73,.045,.15,teal);
- }
+ for(const [finish,group] of [['brick',original],['photo',renovated]])variant(group,()=>{
+  const {block:room}=arcadeForEra(finish);
+  shape(room.poly,[],arcadeBase+.021,arcadeCarpet);
+  shape(room.poly,[],arcadeBase+4.38,ceiling);
+  for(let i=room.front.length-1;i<room.poly.length;i++){
+   const a=room.poly[i],b=room.poly[(i+1)%room.poly.length];
+   panel(a,b,arcadeBase+2.1,4.25,.10,palette[4]);panel(a,b,arcadeBase+2.9,.075,.14,pink);panel(a,b,arcadeBase+2.73,.045,.15,teal);
+  }
+ });
  const screenTextures=[];
  function artwork(canvas,game,animated=false){
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;
@@ -1009,7 +1012,7 @@ export function buildMall(worldScene) {
  variant(original,()=>arcadeCabinetsForEra('brick').forEach(cabinet));
  variant(renovated,()=>arcadeCabinetsForEra('photo').forEach(cabinet));
  let bankCanyonSeat;
- variant(renovated,()=>{bankCanyonSeat=buildCanyonCabinet({scene,box,at,add,black,trim,material})});
+ variant(renovated,()=>{bankCanyonSeat=buildCanyonCabinet({scene,box,at,add,black,trim,material,placement:arcadeForEra('photo').canyon})});
  const felixPinball=buildFelixPinballCabinet();
  let bankCastleCanyonSeat;
  function buildCastleArcade(){
@@ -1031,9 +1034,15 @@ export function buildMall(worldScene) {
   }
   return {uprights:castleArcadeCabinets.length,features:games};
  }
- for(const z of [208,221,232]){panel([244.8,z],[262.2,z],arcadeBase+4.20,.075,.12,teal);}
+ for(const [finish,group] of [['brick',original],['photo',renovated]])variant(group,()=>{
+  const {point}=arcadeForEra(finish);
+  for(const z of [208,221,232])panel(point([244.8,z]),point([262.2,z]),arcadeBase+4.20,.075,.12,teal);
+ });
  const windowBooth=buildWindowBooth({scene,add,base:RISE,box,panel,cylinder,shape,material,cream,trim,wood,black,glow,shopGlass,sign,at});
- const timeOutRoom=buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,trim,brass});
+ const timeOutRooms={};
+ for(const [finish,group] of [['brick',original],['photo',renovated]])variant(group,()=>{
+  timeOutRooms[finish]=buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,trim,brass},{finish});
+ });
  const freewayGroup=new T.Group(),openRoad=new T.Group(),closedRoad=new T.Group();
  freewayGroup.name='West freeway';freewayGroup.add(openRoad,closedRoad);surroundings.add(freewayGroup);
  const modernExteriorBatches=new Map(),exteriorBatches=new Map(),roadBatches=new Map(),openBatches=new Map(),closedBatches=new Map();
@@ -1130,7 +1139,7 @@ export function buildMall(worldScene) {
   exteriorDetails?.setEra(modernEnabled?'modern':finishPhoto?'photo':'brick');
   tributes.setEra(modernEnabled?'modern':finishPhoto?'photo':'brick');
   exteriorDetails?.setTreeGrowth(photo);
-  timeOutRoom.setFinish(photo);
+  timeOutRooms.brick.setFinish(false);timeOutRooms.photo.setFinish(true);
   openRoad.visible=!photo;closedRoad.visible=photo;
   earlyGroup.visible=!photo;photoGroup.visible=photo;
   tiles.map=photo?stoneMap:brickMap;tiles.color.set(photo?0xffffff:0xd3cac3);tiles.roughness=photo ? .23 : .75;tiles.envMapIntensity=photo ? .52 : 0;

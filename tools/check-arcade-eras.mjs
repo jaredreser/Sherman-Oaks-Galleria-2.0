@@ -60,7 +60,7 @@ globalThis.document={
 };
 
 const {arcadeGamesForEra,cabinetGames,games1980s,games1990s,thunderBlade,cabinetArtFor}=await import('../dist/arcade-art.mjs');
-const {arcadeCabinetsForEra}=await import('../dist/plan.mjs');
+const {arcadeCabinetsForEra,arcadeForEra,RISE,world,grid,inside,places,placeForEra}=await import('../dist/plan.mjs');
 const {buildMall}=await import('../dist/architecture.mjs');
 const sorted=items=>[...items].sort();
 const titles=games=>sorted(games.map(game=>game.title));
@@ -125,17 +125,22 @@ const materialList=node=>node.material?(Array.isArray(node.material)?node.materi
 const artworkRecords=[];
 const thunderBladeParts=[];
 const scoreMaterials=new Set();
+const scoreRecords=[],roomSurfaces=[],historyRecords=[];
 original.traverse(node=>{
  for(const material of materialList(node)){
   if(material.userData.arcadeTitle)artworkRecords.push({node,material,...material.userData});
   if(material.name.startsWith('Thunder Blade'))thunderBladeParts.push(node);
-  if(material.name==='Time-Out high scores')scoreMaterials.add(material);
+  if(material.name==='Time-Out high scores'){scoreMaterials.add(material);scoreRecords.push({node,material})}
+  if(['arcade carpet','arcade ceiling'].includes(material.name))roomSurfaces.push({node,material});
+  if(material.map?.name==='Galleria history wall lettering')historyRecords.push({node,material});
  }
 });
-assert.equal(scoreMaterials.size,1,'The room must reuse one high-scoreboard material');
-const [scoreMaterial]=scoreMaterials;
-const scoreTexture=scoreMaterial.map,scoreCanvas=scoreTexture.image;
-assert(canvasRecords.has(scoreCanvas),'The high-scoreboard must be a generated canvas');
+assert.equal(scoreMaterials.size,2,'The two physical rooms retain one fixed scoreboard per era');
+const scoreReferences=new Map([...scoreMaterials].map(material=>{
+ const texture=material.map,canvas=texture.image;
+ assert(canvasRecords.has(canvas),'Each high-scoreboard must be a generated canvas');
+ return [material,{texture,canvas}];
+}));
 
 // Artwork is constructed by the real mall builder. Reading it again must hit
 // its cache, and different games must not silently share a canvas or scene.
@@ -190,6 +195,11 @@ for(const era of eras){
  }
 }
 assert.notStrictEqual(eras[0].group,eras[1].group,'Era artwork cannot share one visibility group');
+for(const era of eras){
+ const scores=scoreRecords.filter(record=>eraAncestor(record.node)===era.group);
+ assert.equal(scores.length,1,era.label+' has exactly one physical scoreboard');
+ era.score=scores[0];
+}
 assert.strictEqual(eraAncestor(motionSeat),eras[1].group,'Thunder Blade must share the 1990s visibility group');
 assert.strictEqual(eraAncestor(pinball),eras[0].group,'Felix pinball must share the 1980s visibility group');
 assert(thunderBladeParts.length>=2,'The original Thunder Blade hull materials must remain in the scene');
@@ -200,6 +210,43 @@ for(const title of expectedShared)for(const part of ['screen','marquee']){
  assert.strictEqual(records[0].material,records[1].material,title+' '+part+' material should be shared');
  assert.strictEqual(records[0].material.map,records[1].material.map,title+' '+part+' texture should be shared');
 }
+
+// Compare actual generated mesh positions with the same plan used for walking.
+// These are world-space vertex bounds, so moving only the collisions or a
+// camera bookmark cannot make this check pass.
+const centerOf=node=>new T.Box3().setFromObject(node).getCenter(new T.Vector3());
+const expectedCenter=(p,y)=>{const [x,z]=world(p);return new T.Vector3(x,y,z)};
+const close=(actual,expected,label)=>assert(actual.distanceTo(expected)<.0001,label+' follows the physical room');
+for(const era of eras){
+ const room=arcadeForEra(era.finish),layout=arcadeCabinetsForEra(era.finish);
+ for(const record of artworkRecords.filter(record=>record.group===era.group)){
+  const cabinet=layout.find(c=>c.game.title===record.arcadeTitle);
+  const depth=record.arcadePart==='screen'?.364:.464;
+  const p=[cabinet.p[0]+Math.sin(cabinet.yaw)*depth/.31,cabinet.p[1]+Math.cos(cabinet.yaw)*depth/.31];
+  const actual=centerOf(record.node);
+  close(actual,expectedCenter(p,2*RISE+(record.arcadePart==='screen'?1.39:1.91)),era.label+' '+record.arcadeTitle+' '+record.arcadePart);
+  assert(inside(...grid([actual.x,actual.z]),room.block.poly),'The visible cabinet belongs to its era room');
+  if(era.photo)assert(!inside(...grid([actual.x,actual.z]),arcadeForEra('brick').block.poly),'No later-era upright remains at the former room');
+ }
+ const surfaces=roomSurfaces.filter(record=>eraAncestor(record.node)===era.group);
+ assert.equal(surfaces.length,2,era.label+' has one carpet and one ceiling');
+ for(const {node,material} of surfaces){
+  const center=centerOf(node),local=room.toLocal(grid([center.x,center.z]));
+  assert(inside(...local,arcadeForEra('brick').block.poly),era.label+' '+material.name+' retains the room footprint');
+  if(era.photo)assert(!inside(...grid([center.x,center.z]),arcadeForEra('brick').block.poly),'No later-era room surface remains in the old dining footprint');
+ }
+ close(centerOf(era.score.node),expectedCenter(room.point([249.5,239.41]),2*RISE+3.09),era.label+' high scoreboard');
+ const history=historyRecords.filter(record=>eraAncestor(record.node)===era.group);
+ assert.equal(history.length,1,era.label+' retains one physical history display');
+ const stop=placeForEra(places.find(p=>p.id==='galleria-history'),era.finish);
+ close(centerOf(history[0].node),expectedCenter([stop.target[0]-.46,stop.target[1]],2*RISE+1.99),era.label+' history display');
+}
+const motion=arcadeForEra('photo').canyon;
+close(motionSeat.getWorldPosition(new T.Vector3()),expectedCenter([
+ motion.p[0]+Math.sin(motion.yaw)*.02/.31,motion.p[1]+Math.cos(motion.yaw)*.02/.31
+],motion.base+.39),'Thunder Blade motion seat');
+assert(Math.abs(motionSeat.rotation.y-motion.yaw)<1e-12,'The featured cabinet rotates with the room');
+assert(!inside(...grid([motionSeat.position.x,motionSeat.position.z]),arcadeForEra('brick').block.poly),'The later playable cabinet leaves the old dining footprint');
 
 function snapshot(){
  const nodes=new Set(),geometries=new Set(),materials=new Set(),textures=new Set();
@@ -233,9 +280,15 @@ function assertVisibleEra(era){
  assert.equal(visible.has(motionSeat),era.photo,'Thunder Blade must only be visible in the 1990s');
  for(const part of thunderBladeParts)assert.equal(visible.has(part),era.photo,'The inactive helicopter cabinet hull stays hidden');
  assert.equal(visible.has(pinball),!era.photo,'Felix pinball must only be visible in the 1980s');
- assert.strictEqual(scoreMaterial.map,scoreTexture,'High-scoreboard texture must be reused');
- assert.strictEqual(scoreMaterial.map.image,scoreCanvas,'High-scoreboard canvas must be reused');
- const text=canvasRecords.get(scoreCanvas).text;
+ assert.equal(historyRecords.filter(record=>visible.has(record.node)).length,1,'Only the selected history display remains visible');
+ const activeScores=scoreRecords.filter(record=>visible.has(record.node));
+ assert.equal(activeScores.length,1,'Only one era scoreboard is visible');
+ assert.strictEqual(activeScores[0],era.score,'The visible scoreboard follows the active room');
+ for(const [material,reference] of scoreReferences){
+  assert.strictEqual(material.map,reference.texture,'High-scoreboard texture must be reused');
+  assert.strictEqual(material.map.image,reference.canvas,'High-scoreboard canvas must be reused');
+ }
+ const text=canvasRecords.get(era.score.material.map.image).text;
  const expected=era.photo?['1990s HIGH SCORES','NBA JAM','METAL SLUG','MK II']:['1980s HIGH SCORES','PAC-MAN','JOUST','DEFENDER'];
  const wrong=era.photo?['1980s HIGH SCORES','PAC-MAN','JOUST','DEFENDER']:['1990s HIGH SCORES','NBA JAM','METAL SLUG','MK II'];
  for(const label of expected)assert(text.includes(label),'High-scoreboard missing '+label);

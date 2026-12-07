@@ -1,12 +1,13 @@
-import {SCALE,RISE} from './plan.mjs';
+import {SCALE,RISE,arcadeForEra} from './plan.mjs';
 import {castleArcadeBounds} from './castle-arcade-plan.mjs';
 
 const castleCenterX=(castleArcadeBounds[0]+castleArcadeBounds[2])/2;
 const castleCenterZ=(castleArcadeBounds[1]+castleArcadeBounds[3])/2;
-export function arcadeVolume(x,z,y,outdoors,castle=false){
+export function arcadeVolume(x,z,y,outdoors,castle=false,finish='photo'){
  if(outdoors&&!castle)return 0;
+ const center=castle?null:arcadeForEra(finish).soundCenter;
  const range=castle?Math.hypot((x-castleCenterX)*SCALE,(z-castleCenterZ)*SCALE,y*3.5):
-  Math.hypot((x-251)*SCALE,(z-212)*SCALE,(y-2*RISE)*3.5);
+  Math.hypot((x-center[0])*SCALE,(z-center[1])*SCALE,(y-2*RISE)*3.5);
  const near=Math.max(0,1-range/(castle?26:21));
  return near*near;
 }
@@ -74,11 +75,11 @@ export function createMallSound(player){
   pulse(osc,filter,time,(sweep?.065:.032)*volume,sweep?.31:.115);
   note++;nextCall=time+[.21,.39,.17,1.45,.62,.25,1.9][(note-1)%7];
  }
- return {start,toggle,get enabled(){return enabled},update(x,z,y,outdoors,castle=false){
+ return {start,toggle,get enabled(){return enabled},update(x,z,y,outdoors,castle=false,finish='photo'){
   if(!enabled||context?.state!=='running')return;
   const t=context.currentTime;
   if(t>=nextCall){
-   const volume=arcadeVolume(x,z,y,outdoors,castle);
+   const volume=arcadeVolume(x,z,y,outdoors,castle,finish);
    if(volume>.012)call(t,volume);else nextCall=t+.18;
   }
  }};
