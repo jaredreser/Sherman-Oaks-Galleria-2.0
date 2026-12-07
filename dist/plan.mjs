@@ -151,6 +151,8 @@ const suites = {
  "259": "Great Earth Vitamins",
  "237": "Great Expectations",
  "157": "Hoffman Barber & Beauty Supply",
+ "391": "Sunglass Hut",
+ "392": "Things Remembered",
  "399": "Rest Rooms"
 };
 // Documented early tenants and later recollections have separate identities.
@@ -200,13 +202,18 @@ export const blocks=[
  block([[201,241],[201,252],[192,263],[192,280],[192,294],[192,308],[192,322],[192,330],[202,342],[216,355],[216,369]],[[265,369],[265,350],[271,350],[271,241]],[329,329,325,321,317,313,313,306,305,301])
  ]
 ];
+// Interpretive compact shops occupy the former blind pocket south of the
+// Vince's / Chipyard alcove. These IDs are implementation identities, not
+// recovered directory suite numbers. The north alcove and its phone remain open.
+export const westAlcoveShops=block([[71,200],[81,200],[91,200]],[[91,217],[71,217]],[391,392]);
+blocks[2].push(westAlcoveShops);
 export const arcade = blocks[2][7];
 const renovatedArcade={...arcade,id:'renovated-time-out',level:2,finish:'photo',renovatedArcade:true,
  front:arcade.front.map(renovatedArcadePlacement.point),poly:arcade.poly.map(renovatedArcadePlacement.point)};
 export const isArcadeBlock=b=>b===arcade||b===renovatedArcade;
 // The renovated north arcade and perimeter food banks release the old arcade
 // and stall islands to one broad central dining room beside the atrium.
-const renovatedBlocks=[blocks[0],blocks[1],[...blocks[2].slice(0,3),renovatedNorthRetail,...renovatedFoodBlocks,renovatedArcade,blocks[2][8]]];
+const renovatedBlocks=[blocks[0],blocks[1],[...blocks[2].slice(0,3),renovatedNorthRetail,...renovatedFoodBlocks,renovatedArcade,blocks[2][8],westAlcoveShops]];
 export const blocksForEra=(finish='photo')=>finish==='brick'?blocks:renovatedBlocks;
 const arcadeViewIds=new Set(['arcade','arcade-floor','arcade-favorites','arcade-fighters','canyon-flight']);
 export function placeForEra(place,finish='photo'){
@@ -296,7 +303,9 @@ const retailBays=[
  [375,'sam-goody',2.48,-2.48,2.48,4.65,4.65,'photo'],
  [380,'radio-shack',2.31,-2.31,2.31,4.65,4.65],
  [125,'licorice-pizza',2.55,-2.55,2.55,4.65,4.65,'brick'],
- [121,'b-dalton',2.55,-2.55,2.55,4.65,4.65,'brick']
+ [121,'b-dalton',2.55,-2.55,2.55,4.65,4.65,'brick'],
+ [391,'sunglass-hut',1.35,-1.35,1.35,4.60,4.60],
+ [392,'things-remembered',1.35,-1.35,1.35,4.60,4.60]
 ];
 export const retailRoomActive=(room,finish='photo')=>!room.finish||room.finish===finish;
 function shelfEdge(a,b){
@@ -602,6 +611,7 @@ export const places=[
   return {id:room.slug,suite,name:suiteName(suite),level:room.level,p:room.front.point(.5,3.6),target:room.front.point(.5,offset),pitch};
  }),
  ...retailRooms.filter(r=>[121,125].includes(r.id)).map(r=>({id:r.slug,suite:r.id,name:suiteName(r.id,'brick'),level:r.level,p:r.front.point(.5,1.8),target:r.front.point(.5,-1),pitch:.18})),
+ ...retailRooms.filter(r=>[391,392].includes(r.id)).map(r=>({id:r.slug,suite:r.id,name:suiteName(r.id),level:r.level,p:r.front.point(.5,2.4),target:r.front.point(.5,-.3),pitch:.30})),
  {id:"slavicks-plaza",name:"Slavick’s · Lower Plaza entrance",level:0,p:[173,263],target:[149,254.5],pitch:.07},
  pacificAuditorium.view,
  ...lowerPlaces,

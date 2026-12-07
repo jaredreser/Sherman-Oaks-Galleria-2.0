@@ -2,6 +2,7 @@
 // The period trademark paths and the reference-specific color treatments are
 // kept separate so a reconstructed panel is not mistaken for an archival sign.
 import {orangeJuliusTrace,kabobyTrace,mexicanDansTrace} from './food-signs-1980s-a-traces.mjs';
+import {paintHotDogPeriodSign} from './hot-dog-period-sign.mjs';
 
 const block='"Court Block", "Arial Narrow", Arial, sans-serif';
 const script='"Court Script", Georgia, serif';
@@ -90,18 +91,8 @@ function neonText(g,s,cx,cy,maxW,maxH,color,{font=block,weight='normal',inner='#
  g.strokeStyle=inner;g.lineWidth=width*.52/Math.min(sx,sy);g.strokeText(s,x,y);g.restore();
 }
 function hotDog(g,w){
- panel(g,w,'#1b2343','#070e20');g.strokeStyle='#53669b';g.lineWidth=2;g.strokeRect(4,5,w-8,118);
- // Cross-branch neon colors are an explicitly interpretive 1980s-style choice.
- const pad=20,avail=w-pad*2,top='HOT DOG',colors=['#ff3e48','#ffd834','#347aff','#ff3e48','#ffd834','#347aff'];
- g.font='bold 100px '+block;const widths=[...top].map(c=>g.measureText(c).width),total=widths.reduce((a,b)=>a+b,0);
- const sx=avail/total,sy=.69;let at=pad;let n=0;
- for(let i=0;i<top.length;i++){
-  const c=top[i],cw=widths[i]*sx;
-  if(c!==' ')neonText(g,c,at+cw/2,43,cw-5,53,colors[n++%colors.length],{weight:'bold',width:1.15});
-  at+=cw;
- }
- neonText(g,'ON A STICK',w/2,96,w-58,27,'#ff4745',{font:plain,weight:'bold',width:.85});
- line(g,22,119,w-22,119,'#e7be38',1.5);
+ // The late-1980s identity also continues in the renovated food court.
+ paintHotDogPeriodSign(g,w);
 }
 function papas(g,w){
  panel(g,w,'#aa4535','#642d2c');bulbs(g,w,{spacing:17});

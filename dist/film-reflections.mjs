@@ -14,7 +14,7 @@ const mirrorOrigin=[87.9,167],mirrorYaw=Math.PI/2;
 const insideShop=(x,z)=>[mirrorOrigin[0]+z/.31,mirrorOrigin[1]-x/.31];
 
 export const reflectionStops=[
- {id:'liquid-metal',name:'Liquid metal on the roof',film:'Terminator 2',where:'Solid roof beside the skylight',roof:true,outdoor:true,finish:'photo',
+ {id:'liquid-metal',name:'T-1000 · Liquid metal on the roof',film:'Terminator 2',where:'Solid roof beside the skylight',roof:true,outdoor:true,finish:'photo',
   p:roofCamera,target:puddle,height:liquidMetalLocation.height,level:2,pitch:-.59,fov:42},
  {id:'missing-reflection',name:'The missing reflection',film:'Buffy the Vampire Slayer',where:'Cherokee · Level 2',finish:'photo',
   p:insideShop(-.67,3.61),target:insideShop(.02,.20),level:1,pitch:-.133,fov:53}

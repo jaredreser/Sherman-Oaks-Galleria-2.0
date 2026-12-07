@@ -1,6 +1,22 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## New shops, a straight food court and clearer signs (release 125)
+
+**Sunglass Hut and Things Remembered now fill the empty upper-floor pocket between Vince’s Pets and Donna’s Hallmark.** Both enclosed-mall eras have furnished, browsable interiors, with sunglasses, an engraved frame and a presentation clock. These two tenant placements are reconstruction choices. The main Hallmark front and the nearby phone alcove remain accessible.
+
+**The 1990s food court’s east storefront wall is now one straight line.** Paradise Bakery & Café is removed, and the seven remaining eastern restaurants each have about 4.81 metres of frontage. The restaurant backs absorb the irregular outer perimeter instead of exposing a zigzag public wall. All twenty-nine dining tables remain, along with the open arcade approach and the north and south food banks.
+
+Hot Dog on a Stick uses the older playful lettering, vertical ON/A oval and red, yellow and blue neon treatment in both classic eras. [The source notes](tools/reference/hot-dog-period-sign-125.md) distinguish the period brand drawing and later physical-sign references from the adapted model fascia. The suspended Time-Out sign faces the dining room, and both sides of Mulberry Street’s projecting sign read correctly. The broken telephone booth is now tucked into the alcove between the Chipyard and Vince’s Pets, clear of the Pacific Theatres walkway.
+
+[Preview the finished changes](tools/reference/shops-food-court-125-preview.jpg). [The verification receipt](tools/reference/shops-food-court-125-checks.json) records focused walking, storefront visibility, merchandise, sign orientation and native scene checks.
+
+### Finding the rooftop details
+
+The **rooftop mixtape** is an invented nostalgic keepsake. Its two label faces mention a 1986 date, Ventura, Camarillo and meeting at the glass after the last show. You can inspect it and flip the tape, which records a discovery. It does not play audio or unlock another object. The cabinet is on the west side of the skylight. [Open its rooftop view](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#roof-service-landing).
+
+The **T-1000** is a small silver liquid-metal puddle with a face partly emerging, only in the 1990s. It sits on the solid roof on the east side of the skylight. It is beyond its draw distance when standing at the cassette cabinet, so walk around to the opposite side and look down. [Open the T-1000 view directly](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#liquid-metal). To walk there, choose **Galleria roof** in the Directory and use the north parking stairs. **Bird’s-eye view** takes you to the separate Executive Tower rooftop.
+
 ## Original department-store signs at the corridor ends (release 124)
 
 **Robinson's and May Company now use their recognizable original-style brand lettering.** Six existing signs cover Robinson's on all three mall levels and May Company at the ground-floor entrance and the two upper corridor ends. Robinson's uses the compact title-case outline traced from a dated 1983 advertisement; May Company uses its geometric lowercase California logo with the smaller `company` beneath it. The signs appear in both enclosed-mall eras, with the existing parking directions kept separately readable.
@@ -57,7 +73,7 @@ The artwork favors the colorful 1980s experience Jared requested rather than an 
 
 ## Third-floor food court
 
-**The 1990s food court is a broad central dining room, with food storefronts along its north, east and south sides.** Jared's follow-up recollection and reference photographs correct the earlier narrow passage and the later missing east-side stores. Clearing the former stall islands and relocating Time-Out returns a substantial part of level three to open dining. Twenty-nine four-seat tables fill the middle and atrium terrace. Cream marble with green and terra-cotta insets, seasonal flowers, transparent balcony panels, dark framing and brass handrails complete the brighter remodeled space. The structural columns, atrium, elevator and principal escalators remain.
+**The 1990s food court is a broad central dining room, with food storefronts along its north, east and south sides.** The eastern restaurant frontage is one straight line, with seven enlarged bays and the retired Paradise Bakery & Café omitted. Jared's follow-up recollection and reference photographs correct the earlier narrow passage and the later missing east-side stores. Clearing the former stall islands and relocating Time-Out returns a substantial part of level three to open dining. Twenty-nine four-seat tables fill the middle and atrium terrace. Cream marble with green and terra-cotta insets, seasonal flowers, transparent balcony panels, dark framing and brass handrails complete the brighter remodeled space. The structural columns, atrium, elevator and principal escalators remain.
 
 **Time-Out occupies the north side, east of Sam Goody, with California Crisp and Orange Julius between them. Sbarro is immediately beside its right wing.** The inner return that previously screened the arcade is removed. Its complete room, cabinets, entrance artwork, featured game, scoreboards and sound retain their shared placement. The 1980s arcade keeps its original position. Switching decades inside either arcade carries the walker to the corresponding position and heading in the other room. The Galleria history display mounts on the west end of the south bank near the Gap, clear of restaurant fronts and public walking space.
 

@@ -37,6 +37,28 @@ assert(site.lot[1]>angelyneCorvetteSpec.p[1]+angelyneCorvetteSpec.body.halfWidth
 assert(site.lotOutline.every(([x,z])=>z>=venturaCenterZ(x)+40-1e-6),'Entire lot on south sidewalk');
 for(const {bounds:[w,n,e,s]} of backgroundBuildings)assert(site.lot[0]>e||site.lot[2]<w||site.lot[1]>s||site.lot[3]<n,'Moved storefront does not overlap a generic building');
 const ray=new T.Raycaster();
+// A projecting sign needs independent, outward-facing print on both sides.
+// DoubleSide alone hides a reversed normal by showing mirrored artwork.
+const signFaces=root.children.filter(m=>m.material.name==='Mulberry Street pizzeria logo');
+assert.equal(signFaces.length,3,'One wall face and two independently printed blade faces');
+let bladeFaces=0;
+for(const side of [-1,1]){
+ const mid=(site.blade.front+site.blade.back)/2,y=(site.blade.base+site.blade.top)/2;
+ const eye=at(site.point(site.blade.u+side*2,mid),y);
+ const target=at(site.point(site.blade.u+side*(site.blade.thickness/2+.006),mid),y);
+ const direction=target.clone().sub(eye),length=direction.length();
+ ray.set(eye,direction.normalize());ray.near=.01;ray.far=length+.02;
+ const hit=ray.intersectObjects(root.children,false)[0];
+ assert(hit&&signFaces.includes(hit.object),'Blade artwork is the nearest visible surface from either sidewalk direction');
+ const mesh=hit.object,normal=new T.Vector3().fromBufferAttribute(mesh.geometry.attributes.normal,0).transformDirection(mesh.matrixWorld);
+ assert(normal.dot(eye.clone().sub(target).normalize())>.999,'Printed face points outward; it cannot show its mirrored reverse');
+ const uv=mesh.geometry.attributes.uv,position=mesh.geometry.attributes.position;
+ const left=new T.Vector3().fromBufferAttribute(position,0).applyMatrix4(mesh.matrixWorld);
+ const right=new T.Vector3().fromBufferAttribute(position,1).applyMatrix4(mesh.matrixWorld);
+ const viewRight=direction.clone().cross(up).normalize();
+ assert(uv.getX(1)>uv.getX(0)&&right.sub(left).dot(viewRight)>0,'U increases from viewer left to right');
+ bladeFaces++;
+}
 let routeSamples=0;
 for(const route of [site.walkRoute,site.sidewalkRoute])for(let i=1;i<route.length;i++){
  const a=route[i-1],b=route[i],d=at(b,0).sub(at(a,0));
@@ -64,4 +86,4 @@ for(let u=-7;u<=7;u+=.55)for(let v=2.9;v<=18;v+=.73){
  const visible=ray.intersectObjects(root.children,false).find(hit=>hit.point.y>.12);
  if(visible){assert(floor!==undefined,'Flight collision covers visible geometry');assert(floor>=visible.point.y-.035,'Flight height covers top visible surface');samples++}
 }
-console.log('Mulberry: '+routeSamples+' route samples, '+samples+' rendered clearance probes, four tables and eight chairs verified.');
+console.log('Mulberry: '+bladeFaces+' outward, unmirrored blade faces, '+routeSamples+' route samples, '+samples+' rendered clearance probes, four tables and eight chairs verified.');

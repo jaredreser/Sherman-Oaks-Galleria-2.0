@@ -4,14 +4,16 @@ import {mallFloorRise} from './north-garage-stairs.mjs';
 import {footPassage} from './freeway-plan.mjs';
 
 const upstairs=2*mallFloorRise;
-const sully={p:[135.4,224.5],y:upstairs,yaw:-.86};
+// The booth sits against the west return of the Vince's Pets / Chipyard
+// alcove. Its open face points east into the clear shared forecourt.
+const sully={p:[63.5,190.5],y:upstairs,yaw:Math.PI/2};
 // The Ventura doors span x=193..207. Use the solid return wall east of the
 // glazed entrance, leaving the doorway and its view from the pavement clear.
 const entrancePhones=[[229,502.45],[233,502.45]];
 const tunnelCase=[-155,footPassage.north+.18];
 
 export const phoneStops=[
- {id:'commando-phone',film:'Commando',where:'Atrium railing beside Pacific Four',name:'Sully’s telephone booth',directoryName:'Commando · Telephone booth near Pacific Four',level:2,p:[125.5,226.5],target:sully.p,pitch:-.12,fov:59},
+ {id:'commando-phone',film:'Commando',where:'Level 3 alcove between Vince’s Pets and the Chipyard',name:'Sully’s telephone booth',directoryName:'Commando · Telephone booth by Vince’s Pets and the Chipyard',level:2,p:[74,190.5],target:sully.p,pitch:-.12,fov:59},
  {id:'public-phones',where:'Robinson’s entrance on Ventura',name:'Robinson’s entrance payphones',level:0,height:-.11,p:[228.8,513.35],target:[231,502.45],pitch:-.12,fov:56,outdoor:true},
  {id:'tunnel-prop-case',film:'Commando',where:'Camarillo pedestrian tunnel',name:'Camarillo tunnel · Prop case',level:0,p:[-158.3,-167.6],target:tunnelCase,pitch:-.10,fov:65,height:.025,outdoor:true,finish:'brick'}
 ];
@@ -67,7 +69,7 @@ function propLabel(g,w,h){
  g.font='20px monospace';g.fillText('PROP DEPT.   /   CAST RUBBER   /   1985',w/2,109);
 }
 
-// One asymmetric pane survives above the kick plate. The missing corner opens onto the atrium.
+// One asymmetric pane survives above the kick plate; its outer corner is missing.
 function brokenPane(local,material){
  const points=[[-.43,.60],[-.43,1.95],[.42,1.95],[.42,1.51],[.22,1.30],[.16,1.39],[-.09,1.08],[-.23,1.02],[-.36,.86],[-.36,.60]];
  const shape=new T.Shape(points.map(([z,y])=>new T.Vector2(z,y)));

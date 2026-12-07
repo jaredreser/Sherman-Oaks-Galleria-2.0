@@ -111,7 +111,9 @@ export function buildMulberryPizza({material,box,panel,beam,cylinder,shape,add,a
  // walking direction. It is kept small enough to belong to a storefront.
  block(blade.u,(blade.front+blade.back)/2,(blade.base+blade.top)/2,blade.thickness,blade.top-blade.base,blade.back-blade.front,iron);
  for(const sideSign of [-1,1]){
-  const u=blade.u+sideSign*(blade.thickness/2+.006),a=[u,sideSign<0?blade.back-.045:blade.front+.045],b=[u,sideSign<0?blade.front+.045:blade.back-.045];
+  // Each printed face has its own outward normal and left-to-right UVs.
+  // An inward-facing plane shows mirrored lettering through its reverse side.
+  const u=blade.u+sideSign*(blade.thickness/2+.006),a=[u,sideSign<0?blade.front+.045:blade.back-.045],b=[u,sideSign<0?blade.back-.045:blade.front+.045];
   face(a,b,(blade.base+blade.top)/2,blade.top-blade.base-.09,signMat);
  }
  for(const y of [4.04,5.28])rod(blade.u,blade.front+.1,y,blade.u,blade.back+.15,y,.031,iron);

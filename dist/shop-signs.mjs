@@ -48,14 +48,14 @@ const treatments={
 const signsByTreatment={
  pizza:[355],kaboby:[357],mexican:[359],deli:[367],creamery:[353],
  comics:[144],toys:[106],metro:[279],software:[238],goody:[375],cinema:[350],cookies:[352],sportswear:[114],
- brass:[126,233,322,360,150,267,368],italian:[205],
+ brass:[126,233,322,360,150,267,368,392],italian:[205],
  velvet:[101,137,201,202,230,295,310,372,354],
  enamel:[110,169,210,225,239,263,271,317,379],
  timber:[121,133,165,178,215,223,242,245,309,376],
  sport:[109,146,149,214,250,258,312,325],
  varsity:[162,170,246,275,363,331],
  records:[125],citrus:[343],stick:[369],modern:[127,145,218,264,329,364,384],
- electric:[117,259,287,313,380],
+ electric:[117,259,287,313,380,391],
  sun:[251,333,335],cherry:[141,153,356],
  garden:[104,154,206,211,219,229,254,365,371],
  ink:[118,130,138,207,222,226,234]
@@ -77,7 +77,8 @@ const custom={
  365:['Chinese Little','EATING PLACE'],368:['Eyeglasses','BY DR. MAST'],
  369:['HOT DOG','ON A STICK'],352:['The Chipyard','CHOCOLATE CHIP COOKIES','cookie'],
  238:['Software Etc.','VIDEO GAMES','diskette'],279:['METROPOLIS','CLOTHING','skyline'],
- 380:['Radio Shack','','signal']
+ 380:['Radio Shack','','signal'],
+ 391:['SUNGLASS','HUT'],392:['Things','Remembered']
 };
 
 // These select the tenant's visual language rather than inheriting the former

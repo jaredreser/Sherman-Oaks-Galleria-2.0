@@ -7,6 +7,7 @@ import {musicStock1980s,musicStock1990s} from './stock-music.mjs';
 import {shoeStock} from './stock-shoes.mjs';
 import {specialtyStock} from './stock-specialty.mjs';
 import {laurysStock} from './stock-apparel.mjs';
+import {sunglassStock,engravedGiftStock} from './gap-shop-stock.mjs';
 
 const indices=(items,predicate)=>items.flatMap((item,i)=>predicate(item)?[i]:[]);
 const partition=items=>[0,1,2].map(side=>items.flatMap((_,i)=>i%3===side?[i]:[]));
@@ -41,7 +42,11 @@ export const storeStock={
   headers:['WESTERN WEAR','MILLER’S OUTPOST','DENIM']},
  279:{kind:'apparel',items:specialtyStock[279],wall:'#575869',trim:'#238d8c',floor:'#737481',
   headers:['HIP-HOP LABELS','METROPOLIS','GRAPHIC T-SHIRTS'],
-  groups:[[0,1,2,3],[4,5,6,7],specialtyStock[279].slice(8).map((_,i)=>i+8)],period:'1990s hip-hop clothing'}
+  groups:[[0,1,2,3],[4,5,6,7],specialtyStock[279].slice(8).map((_,i)=>i+8)],period:'1990s hip-hop clothing'},
+ 391:{kind:'accessories',items:sunglassStock,wall:'#d3d6d1',trim:'#315f66',floor:'#8f9691',
+  headers:['AVIATOR FRAMES','SUNGLASS HUT','SPORT & EVERYDAY'],period:'Classic sunglasses · metal, acetate and sport frames'},
+ 392:{kind:'gifts',items:engravedGiftStock,wall:'#d8c7ab',trim:'#6d4140',floor:'#938579',
+  headers:['PERSONALIZED GIFTS','THINGS REMEMBERED','ENGRAVED KEEPSAKES'],period:'Personalized keepsakes · classic mall gift-shop displays'}
 };
 export const originalStock={
  electronics:{kind:'games',items:earlyGames,featured:0,period:'1980s games · cartridges and home computers'},
@@ -74,4 +79,9 @@ export const originalStock={
 export const hasStockEraChange=id=>Object.hasOwn(originalStock,id);
 export const stockFor=(id,finish='photo')=>finish==='brick'&&hasStockEraChange(id)?originalStock[id]:storeStock[id];
 // Both eras share one bounded texture atlas. Switching never regenerates stock.
-export const allStockItems=[...new Set([...Object.values(storeStock),...Object.values(originalStock)].filter(Boolean).flatMap(store=>store.items))];
+// Append the five small alcove-shop items after the existing catalogue so its
+// 164 tile positions and 13-column atlas dimensions remain unchanged.
+export const allStockItems=[...new Set([
+ ...Object.entries(storeStock).filter(([id])=>!['391','392'].includes(id)).map(([,store])=>store),
+ ...Object.values(originalStock)
+].filter(Boolean).flatMap(store=>store.items)),...sunglassStock,...engravedGiftStock];

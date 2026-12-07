@@ -1,0 +1,2577 @@
+{
+  "release": 125,
+  "scope": "West pocket shops, straight renovated food frontage, period Hot Dog artwork, sign facing and relocated Commando phone",
+  "sourceSha256": {
+    "dist/gap-shop-stock.mjs": "4a46a693626c66a33e4215768206f19fab725c9fc59451d6c8ba0f7571a6c590",
+    "dist/hot-dog-period-sign.mjs": "665e7e3397d81f68db425d94b7202cddc216afbb4b73c3cabe9b8c6ef36fb23d",
+    "dist/hot-dog-period-traces.mjs": "ac08eca25212ac0445ce7b0e1b1f68f9ae062c7e88c99f679f3777a779c716f3",
+    "dist/film-phones.mjs": "616eef7455895b7af5c6f370e72d0532cea9b3ac2f714c78a397c6b1ba406c07",
+    "dist/film-reflections.mjs": "9dd97b31c90266caf6584482601f11f451e7e003f7f46aa76169d86f8019bcfc",
+    "dist/food-court-tenants-1990s.mjs": "7681fa904dbacc94ca842ca2f20d3507bd2091d13b9c242494dfce4b7e94df4b",
+    "dist/food-signs-1980s-a.mjs": "09c7d9dec30ce89178c1fc3df41c4904a806550b023517d1d5103eea04a3e665",
+    "dist/food-signs-1990s-classic.mjs": "e225ac8054eae5eceaca2ae448a081923addebd865a736d6eea45a63371b6374",
+    "dist/mulberry-pizza.mjs": "2f3e7b70a49fa3847bf1038728b376af43c4acf2c0537374dd00fea50dbbe5ff",
+    "dist/plan.mjs": "1b59e9cf66b6dd09ac23afba8c109d692ae8f9a9ed875d3a3f07dd9e3adc11f9",
+    "dist/renovated-food-court-plan.mjs": "560c965b90c00ee968b87ec05e8c1c3ea2f65c1a8e8ca1fa3b6247eb8625de5c",
+    "dist/shop-signs.mjs": "e51781270fe91995d928757180e7f1fff0fa34adae3dc15362ada212bfa67238",
+    "dist/store-stock.mjs": "0b1c557461c4c1cb43efe866be2def77e587235380e84c58b45c5c209e09e8a2",
+    "dist/time-out-room.mjs": "ce0ab608a930eca3249e6bbccd66dd5657603e3ee09dd1d9fc604014563da316"
+  },
+  "checks": {
+    "syntaxModules": 18,
+    "diffWhitespace": "PASS",
+    "finalRuntimeSnapshotExact": true,
+    "foodCourt": {
+      "originalSamples": 27825,
+      "walkSamples": 9228,
+      "arcadeApronSamples": 621,
+      "destinations": 42,
+      "openBays": 12,
+      "closedCounters": 0,
+      "tables": 29,
+      "frontageMetres": {
+        "minimum": 4.03,
+        "maximum": 6.9233333333333364
+      },
+      "publicArea": {
+        "original": 773.2205999999999,
+        "renovated": 1032.5945,
+        "gain": 259.37390000000005,
+        "release117": 999.9205,
+        "release121": 1047.82635
+      }
+    },
+    "storefronts": {
+      "status": "PASS",
+      "foodCounts": {
+        "brick": 17,
+        "photo": 13
+      },
+      "allocations": 146,
+      "letteringSheets": 3,
+      "roomFootprintSamples": 1993,
+      "walkingSamples": 1244,
+      "rackSamples": 36,
+      "raySamples": 243
+    },
+    "newShops": {
+      "status": "PASS",
+      "shops": 2,
+      "eras": 2,
+      "walkingSamples": 1082,
+      "shelfProbes": 36,
+      "dialogs": 4,
+      "stockItems": 169,
+      "atlasColumns": 13,
+      "boothAlcoveRetained": true
+    },
+    "phone": {
+      "samples": 614,
+      "eras": [
+        {
+          "era": "brick",
+          "boothSupported": true,
+          "approachClear": true,
+          "solidMoved": true,
+          "viewClear": true,
+          "discoveryMoved": true,
+          "oldDiscoveryAbsent": true
+        },
+        {
+          "era": "photo",
+          "boothSupported": true,
+          "approachClear": true,
+          "solidMoved": true,
+          "viewClear": true,
+          "discoveryMoved": true,
+          "oldDiscoveryAbsent": true
+        }
+      ],
+      "newView": {
+        "id": "commando-phone",
+        "film": "Commando",
+        "where": "Level 3 alcove between Vince\u2019s Pets and the Chipyard",
+        "name": "Sully\u2019s telephone booth",
+        "directoryName": "Commando \u00b7 Telephone booth by Vince\u2019s Pets and the Chipyard",
+        "level": 2,
+        "p": [
+          74,
+          190.5
+        ],
+        "target": [
+          63.5,
+          190.5
+        ],
+        "pitch": -0.12,
+        "fov": 59
+      },
+      "footprint": {
+        "p": [
+          63.5,
+          190.5
+        ],
+        "y": 10.3,
+        "yaw": 1.5707963267948966,
+        "w": 1.12,
+        "d": 1.08
+      },
+      "unchangedOtherPhones": true,
+      "stableDiscoveryIds": true,
+      "t1000NameUpdated": true
+    },
+    "mulberry": {
+      "status": "PASS",
+      "command": "node tools/check-mulberry-pizza.mjs",
+      "outwardUnmirroredBladeFaces": 2,
+      "walkingSamples": 303,
+      "renderedClearanceSamples": 397
+    }
+  },
+  "nativeScenes": {
+    "brick": {
+      "diagnostics": {
+        "records": 1480,
+        "vertices": 5765310,
+        "triangles": 1921770,
+        "lineSegments": 0,
+        "validBounds": true,
+        "boundsMetres": [
+          [
+            -1267.9000244140625,
+            -5.360000133514404,
+            -1548.449951171875
+          ],
+          [
+            1398.0999755859375,
+            172.57164001464844,
+            1391.9000244140625
+          ]
+        ],
+        "geometrySha256": "e75e64355f7756e1de255b6fe6b33ecbbcfd033eac838019ab116d272e7a92e1",
+        "sceneJsonSha256": "c8be690b7f69b83ace02ae372f44bd63204856fbd5b8c0c8f262dd2a19381b1b",
+        "textures": 295
+      },
+      "sourceModuleDigest": "67735e22cb528dad39ea7476ab3b8f723c927c276ddfe3baacd8f32323a4f33b",
+      "sourceGuard": {
+        "verified": true,
+        "manifestSha256": "42ceffa9b3dbe890753247295fc34eef3a3ce53ba9fba043ce045b7f8752bf3b",
+        "files": {
+          "modules": 273,
+          "assets": 15,
+          "outputs": 298
+        }
+      }
+    },
+    "photo": {
+      "diagnostics": {
+        "records": 1526,
+        "vertices": 5968014,
+        "triangles": 1989338,
+        "lineSegments": 0,
+        "validBounds": true,
+        "boundsMetres": [
+          [
+            -1267.9000244140625,
+            -5.360000133514404,
+            -1548.449951171875
+          ],
+          [
+            1398.0999755859375,
+            172.57164001464844,
+            1391.9000244140625
+          ]
+        ],
+        "geometrySha256": "9a8e6ecb63e76d402e7385c6c54ed61e94408eb36da544b1a2d089af2f50a380",
+        "sceneJsonSha256": "cd8d87e128f1482066ffbde3a8525b1db5700d52e53bdf896f6dec561d7e0e54",
+        "textures": 301
+      },
+      "sourceModuleDigest": "67735e22cb528dad39ea7476ab3b8f723c927c276ddfe3baacd8f32323a4f33b",
+      "sourceGuard": {
+        "verified": true,
+        "manifestSha256": "5c4a536a6aca81c3c805a1e165aacb0e401331c777bdb0a221814b308a027769",
+        "files": {
+          "modules": 273,
+          "assets": 15,
+          "outputs": 304
+        }
+      }
+    }
+  },
+  "mountedFramesReviewed": [
+    {
+      "export": "final-photo",
+      "id": "food",
+      "file": "photo-food-day.png",
+      "sha256": "c32de041cb932e674de39fec540850e6132fade8f65600e197c3b0e51c284a4a",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          17.05,
+          11.940000000000001,
+          -3.7199999999999998
+        ],
+        "look": [
+          17.05,
+          13.868432397482362,
+          -22.94
+        ],
+        "fov": 90,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-photo",
+      "id": "food-court-signs",
+      "file": "photo-food-court-signs-day.png",
+      "sha256": "f416d8b9ae230e2c52aa0781d188f2261830d682eabc3b72f8cba5202ea375f8",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          16.43,
+          11.940000000000001,
+          -3.41
+        ],
+        "look": [
+          28.83,
+          13.0627965361039,
+          -9.92
+        ],
+        "fov": 100,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-photo",
+      "id": "straight-food-bank",
+      "file": "photo-straight-food-bank-day.png",
+      "sha256": "334a593cb716917cb846aa9b9416c0547659b6f2a308a701cc735da9908660c8",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          14.879999999999999,
+          11.940000000000001,
+          -3.7199999999999998
+        ],
+        "look": [
+          28.21,
+          12.950000000000001,
+          -7.13
+        ],
+        "fov": 93,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-photo",
+      "id": "hot-dog-sign",
+      "file": "photo-hot-dog-sign-day.png",
+      "sha256": "d209474bcfb567fe2ee37bb78899c72cbd1207d242a8eac834f31054de947f11",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          21.56494419758786,
+          11.940000000000001,
+          -7.222247504538307
+        ],
+        "look": [
+          25.291498139919593,
+          13.700000000000001,
+          -9.466193964436993
+        ],
+        "fov": 66,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-photo",
+      "id": "time-out-hanging",
+      "file": "photo-time-out-hanging-day.png",
+      "sha256": "855ad3c63ed55f4288e31a5e4a4f599cde5b361a4c79f61533b361216cfce248",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          16.43,
+          11.940000000000001,
+          -15.81
+        ],
+        "look": [
+          17.855999999999998,
+          13.8,
+          -22.8067
+        ],
+        "fov": 53,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-photo",
+      "id": "commando-phone",
+      "file": "photo-commando-phone-day.png",
+      "sha256": "60a0d1c657229a985ca303879671a7b70ace91ad9781cf4ced2670d2b8bfe30a",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          -23.56,
+          11.940000000000001,
+          -1.395
+        ],
+        "look": [
+          -26.815,
+          11.547514257377202,
+          -1.395
+        ],
+        "fov": 59,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-photo",
+      "id": "mulberry-west",
+      "file": "photo-mulberry-west-day.png",
+      "sha256": "464e5eae76dd266c8d7e570e787d8fd440c67eb14418c382364891e5d5b72b15",
+      "lighting": "outdoor-day",
+      "camera": {
+        "eye": [
+          210.5896507845399,
+          1.64,
+          136.49044774820766
+        ],
+        "look": [
+          216.36666150718855,
+          4.66,
+          139.05104281779649
+        ],
+        "fov": 37,
+        "near": 0.065,
+        "far": 2250,
+        "area": "outdoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-photo",
+      "id": "mulberry-east",
+      "file": "photo-mulberry-east-day.png",
+      "sha256": "781e4b033b49527f7b3973d53ed79517e1551a73730014385e45c6f2bfa057d6",
+      "lighting": "outdoor-day",
+      "camera": {
+        "eye": [
+          222.56810893012926,
+          1.64,
+          137.20915523694302
+        ],
+        "look": [
+          216.52637428246305,
+          4.66,
+          139.06062558431293
+        ],
+        "fov": 37,
+        "near": 0.065,
+        "far": 2250,
+        "area": "outdoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-photo",
+      "id": "liquid-metal",
+      "file": "photo-liquid-metal-day.png",
+      "sha256": "5beb2dfbe3c313caed30638f1f3939c540ea70371960a90e999b3a98019a4b2d",
+      "lighting": "outdoor-day",
+      "camera": {
+        "eye": [
+          27.59,
+          17.11,
+          5.58
+        ],
+        "look": [
+          25.419999999999998,
+          15.657064248884595,
+          5.58
+        ],
+        "fov": 42,
+        "near": 0.065,
+        "far": 2250,
+        "area": "outdoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-brick",
+      "id": "hot-dog-sign",
+      "file": "brick-hot-dog-sign-day.png",
+      "sha256": "adf55e9469d0e92f87da5aa26b192718f8675bb590af67cdc09a4b72c3e6edd4",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          5.115,
+          11.940000000000001,
+          -17.510000000000005
+        ],
+        "look": [
+          5.115,
+          13.700000000000001,
+          -21.86
+        ],
+        "fov": 66,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-brick",
+      "id": "commando-phone",
+      "file": "brick-commando-phone-day.png",
+      "sha256": "e5bcb076027d9d58a9366442790227424a52bb4ba3ee973f5f0d7fb27bdd2b02",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          -23.56,
+          11.940000000000001,
+          -1.395
+        ],
+        "look": [
+          -26.815,
+          11.547514257377202,
+          -1.395
+        ],
+        "fov": 59,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-brick",
+      "id": "mulberry-west",
+      "file": "brick-mulberry-west-day.png",
+      "sha256": "464e5eae76dd266c8d7e570e787d8fd440c67eb14418c382364891e5d5b72b15",
+      "lighting": "outdoor-day",
+      "camera": {
+        "eye": [
+          210.5896507845399,
+          1.64,
+          136.49044774820766
+        ],
+        "look": [
+          216.36666150718855,
+          4.66,
+          139.05104281779649
+        ],
+        "fov": 37,
+        "near": 0.065,
+        "far": 2250,
+        "area": "outdoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "final-brick",
+      "id": "mulberry-east",
+      "file": "brick-mulberry-east-day.png",
+      "sha256": "c11763ca2dac7d2bfa338d87c283a0e573cd17919c0e28afeece401574ba7ab8",
+      "lighting": "outdoor-day",
+      "camera": {
+        "eye": [
+          222.56810893012926,
+          1.64,
+          137.20915523694302
+        ],
+        "look": [
+          216.52637428246305,
+          4.66,
+          139.06062558431293
+        ],
+        "fov": 37,
+        "near": 0.065,
+        "far": 2250,
+        "area": "outdoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    {
+      "export": "shop-photo-before-cove",
+      "id": "west-pocket-fronts",
+      "file": "photo-west-pocket-fronts-day.png",
+      "sha256": "b4d959d910bf5f1d9cbc200a92700fde28f4a19c08c010106e113e3a8cfc7484",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          -21.39,
+          11.940000000000001,
+          -4.185
+        ],
+        "look": [
+          -21.39,
+          13,
+          1.55
+        ],
+        "fov": 76,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day"
+      }
+    },
+    {
+      "export": "shop-photo-before-cove",
+      "id": "west-pocket-approach",
+      "file": "photo-west-pocket-approach-day.png",
+      "sha256": "e249811ef353b8df1541a30ff6480152ca7fba0803ca79b8fb139aa61b225b68",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          -15.5,
+          11.940000000000001,
+          -4.185
+        ],
+        "look": [
+          -21.39,
+          13,
+          1.55
+        ],
+        "fov": 76,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day"
+      }
+    },
+    {
+      "export": "shop-photo-before-cove",
+      "id": "sunglass-hut-shelves",
+      "file": "photo-sunglass-hut-shelves-day.png",
+      "sha256": "e7d3702284410ff44dfc49990201e5496782b2862d5c69d8abd18a679e157cb6",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          -22.94,
+          11.940000000000001,
+          2.249999999999998
+        ],
+        "look": [
+          -22.94,
+          11.85,
+          5.450000000000004
+        ],
+        "fov": 76,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day"
+      }
+    },
+    {
+      "export": "shop-photo-before-cove",
+      "id": "things-remembered-shelves",
+      "file": "photo-things-remembered-shelves-day.png",
+      "sha256": "acbc6c0ca983b5d3840f44a67f0a7961330505019f7a5c798daebeca2164100d",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          -19.84,
+          11.940000000000001,
+          2.249999999999998
+        ],
+        "look": [
+          -19.84,
+          11.85,
+          5.450000000000004
+        ],
+        "fov": 76,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day"
+      }
+    },
+    {
+      "export": "shop-brick-before-cove",
+      "id": "west-pocket-fronts",
+      "file": "brick-west-pocket-fronts-day.png",
+      "sha256": "d6569b07fc67993a15f603283d0d2ae84f72b77a6d58e2585770d40a96032d06",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          -21.39,
+          11.940000000000001,
+          -4.185
+        ],
+        "look": [
+          -21.39,
+          13,
+          1.55
+        ],
+        "fov": 76,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day"
+      }
+    },
+    {
+      "export": "shop-brick-before-cove",
+      "id": "west-pocket-approach",
+      "file": "brick-west-pocket-approach-day.png",
+      "sha256": "20b4d59c36ceea629f733c76af07c792c70714c64eb9349efdb329069fdb553d",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          -15.5,
+          11.940000000000001,
+          -4.185
+        ],
+        "look": [
+          -21.39,
+          13,
+          1.55
+        ],
+        "fov": 76,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day"
+      }
+    },
+    {
+      "export": "shop-brick-before-cove",
+      "id": "sunglass-hut-shelves",
+      "file": "brick-sunglass-hut-shelves-day.png",
+      "sha256": "d5b95b19df53af97f02de418028b4edb224b35724abeb5094fae3e2958c6fc81",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          -22.94,
+          11.940000000000001,
+          2.249999999999998
+        ],
+        "look": [
+          -22.94,
+          11.85,
+          5.450000000000004
+        ],
+        "fov": 76,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day"
+      }
+    },
+    {
+      "export": "shop-brick-before-cove",
+      "id": "things-remembered-shelves",
+      "file": "brick-things-remembered-shelves-day.png",
+      "sha256": "483216b3751532421a30ff40e60107e6e6a198e14a3679488313c674bfd891ea",
+      "lighting": "indoor-day",
+      "camera": {
+        "eye": [
+          -19.84,
+          11.940000000000001,
+          2.249999999999998
+        ],
+        "look": [
+          -19.84,
+          11.85,
+          5.450000000000004
+        ],
+        "fov": 76,
+        "near": 0.065,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day"
+      }
+    }
+  ],
+  "coveIsolation": {
+    "schema": 1,
+    "review": "release-125 cove isolation and retained west-gap frames",
+    "reviewDate": "2026-12-07",
+    "method": "Completed bytewise export comparison, float32 vertex-attribute comparison, and triangle/frustum exclusion. Persisted without rerunning tests.",
+    "sceneHashes": {
+      "current-brick": {
+        "geometrySha256": "e75e64355f7756e1de255b6fe6b33ecbbcfd033eac838019ab116d272e7a92e1",
+        "sceneJsonSha256": "677f40518db8ca69b5788660064884cffe4a20cd4b4c9b7e13c3811e195b6b70",
+        "sourceModuleDigest": "8ca95a251a7497c4fb1470fbde8fc2d070ed49f1d6a2981eab52d929acc17904"
+      },
+      "final-brick": {
+        "geometrySha256": "e75e64355f7756e1de255b6fe6b33ecbbcfd033eac838019ab116d272e7a92e1",
+        "sceneJsonSha256": "c8be690b7f69b83ace02ae372f44bd63204856fbd5b8c0c8f262dd2a19381b1b",
+        "sourceModuleDigest": "67735e22cb528dad39ea7476ab3b8f723c927c276ddfe3baacd8f32323a4f33b"
+      },
+      "current-photo": {
+        "geometrySha256": "2cdef9b638616630f3789073481e3902c67cfcc369322e3c7d8d48e0d6b7b084",
+        "sceneJsonSha256": "8ce0423ceb1d243853e5b56ad1dd3ee8e272cf8273c6eb298f067eac7269f648",
+        "sourceModuleDigest": "8ca95a251a7497c4fb1470fbde8fc2d070ed49f1d6a2981eab52d929acc17904"
+      },
+      "final-photo": {
+        "geometrySha256": "9a8e6ecb63e76d402e7385c6c54ed61e94408eb36da544b1a2d089af2f50a380",
+        "sceneJsonSha256": "cd8d87e128f1482066ffbde3a8525b1db5700d52e53bdf896f6dec561d7e0e54",
+        "sourceModuleDigest": "67735e22cb528dad39ea7476ab3b8f723c927c276ddfe3baacd8f32323a4f33b"
+      }
+    },
+    "sourceChange": {
+      "onlyChangedModule": "renovated-food-court-plan.mjs",
+      "otherManifestDifferences": [
+        "snapshot and font paths",
+        "source digest",
+        "affected scene output hashes"
+      ]
+    },
+    "brick": {
+      "exportFiles": 299,
+      "byteIdenticalFiles": 297,
+      "geometryByteIdentical": true,
+      "textureFiles": 295,
+      "allTextureFilesByteIdentical": true,
+      "lightingByteIdentical": true,
+      "sceneJsonOnlyChangedField": "sourceModuleDigest"
+    },
+    "photo": {
+      "exportFiles": 305,
+      "byteIdenticalFiles": 302,
+      "changedVertices": 108,
+      "changedTriangles": 36,
+      "changedVertexStrideComponents": [
+        0,
+        2
+      ],
+      "unchangedVertexStrideComponents": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "strideFloats": 12,
+      "shiftMetres": {
+        "intendedPublicNormalDistance": 0.17,
+        "xyzApprox": [
+          -0.145636,
+          0,
+          0.087694
+        ]
+      },
+      "changedParts": [
+        {
+          "recordIndex": 6,
+          "materialName": "incandescent",
+          "part": "east cove glow strip",
+          "vertices": 36,
+          "triangles": 12,
+          "meanDeltaXYZ": [
+            -0.14563560485839844,
+            0,
+            0.08769440650939941
+          ]
+        },
+        {
+          "recordIndex": 224,
+          "materialName": "renovated court cream stone",
+          "part": "east cove upper trim",
+          "vertices": 36,
+          "triangles": 12,
+          "meanDeltaXYZ": [
+            -0.14563560485839844,
+            0,
+            0.08769440650939941
+          ]
+        },
+        {
+          "recordIndex": 250,
+          "materialName": "renovated east skylight wash",
+          "part": "east cove wash",
+          "vertices": 36,
+          "triangles": 12,
+          "meanDeltaXYZ": [
+            -0.14563512802124023,
+            0,
+            0.08769440650939941
+          ]
+        }
+      ],
+      "preserved": {
+        "allOtherVertexValuesExact": true,
+        "allNormalsExact": true,
+        "allUVsExact": true,
+        "allVertexColorsExact": true,
+        "allSceneRecordsExact": true,
+        "allMaterialRecordsExact": true,
+        "textureFiles": 301,
+        "allTexturePathsAndBytesExact": true,
+        "allArtworkAndMerchandiseTexturesExact": true,
+        "lightingByteIdentical": true,
+        "sceneJsonOnlyChangedField": "sourceModuleDigest"
+      }
+    },
+    "westGapFrames": {
+      "cameraFile": "/workspace/scratch/dee60c802898/retail-gap-126/current-qa-cameras.json",
+      "imageSize": [
+        960,
+        576
+      ],
+      "aspectRatio": 1.6666666666666667,
+      "verticalFovDegrees": 76,
+      "nearMetres": 0.065,
+      "farMetres": 2250,
+      "method": "For each old and final changed triangle, all three vertices lie outside at least one camera frustum plane. No depth raster or rerender was necessary.",
+      "excludedCameraIds": [
+        "west-pocket-fronts",
+        "west-pocket-approach",
+        "sunglass-hut-shelves",
+        "things-remembered-shelves"
+      ],
+      "changedTrianglesPerVersion": 36,
+      "versions": [
+        "current-photo",
+        "final-photo"
+      ],
+      "excludedTrianglesPerCameraPerVersion": 36,
+      "possiblyIntersectingTriangles": 0,
+      "retainPreviouslyApprovedFrames": 8,
+      "reason": "All changed photo geometry is outside all four views; brick scene geometry, textures, lighting and records are unchanged."
+    },
+    "nativeVisualReview": {
+      "receipt": "/workspace/scratch/dee60c802898/release-125/qa-photo-receipt.json",
+      "receiptBoundToFinalScene": true,
+      "allNineRecordedFrameHashesMatched": true,
+      "inspectedFrameIds": [
+        "food",
+        "food-court-signs",
+        "straight-food-bank",
+        "hot-dog-sign",
+        "time-out-hanging",
+        "mulberry-west",
+        "mulberry-east"
+      ],
+      "result": "pass; straight restaurant bank, open arcade approach, readable period Hot Dog and Time-Out signs, visible cove, and normally oriented Mulberry faces",
+      "limitations": "Native software GLES with approximate lighting and no local shadows; not browser GPU validation."
+    },
+    "result": "pass",
+    "repositoryEdited": false
+  },
+  "rooftop": {
+    "mixtape": "Fictional nostalgic discovery, two label faces; no audio playback or T-1000 unlock.",
+    "mixtapeCabinet": [
+      92,
+      239
+    ],
+    "t1000": [
+      232,
+      213
+    ],
+    "t1000Era": "photo",
+    "t1000View": [
+      239,
+      213
+    ],
+    "t1000GeometryUnchanged": true,
+    "viewLabelExplicitlyNamesT1000": true
+  },
+  "fallbacks": {
+    "visibilityAudit": {
+      "release": 125,
+      "status": "PASS",
+      "scope": "Active fallback imagery for the relocated phone, new upper-floor west shops, straight 1990s food frontage and arcade wordmark, period Hot Dog on a Stick artwork, and both Mulberry blade faces.",
+      "method": "Pair actual frozen scene records and physical primitive attributes; compare decoded texture patches after UV atlas relocation; depth-test selected changed primitives with all other scene geometry retained as occluders.",
+      "maskResolution": [
+        640,
+        360
+      ],
+      "ordinaryRenderResolution": [
+        1920,
+        1152
+      ],
+      "ordinaryOutputResolution": [
+        960,
+        576
+      ],
+      "classicCameraEraCandidates": 51,
+      "classicBeforeAfterMaskFrames": 102,
+      "selectedPublicCameras": 21,
+      "selectedSheets": 22,
+      "changedEraTimeCells": 44,
+      "selectedCells": {
+        "photo": [
+          {
+            "id": "mulberry-pizza",
+            "mode": "day"
+          },
+          {
+            "id": "commando-phone",
+            "mode": "day"
+          },
+          {
+            "id": "perrys-shift",
+            "mode": "day"
+          },
+          {
+            "id": "protective-ice",
+            "mode": "day"
+          },
+          {
+            "id": "galleria-history",
+            "mode": "day"
+          },
+          {
+            "id": "escalator-landing",
+            "mode": "day"
+          },
+          {
+            "id": "slavicks-plaza",
+            "mode": "day"
+          },
+          {
+            "id": "glass-lift",
+            "mode": "day"
+          },
+          {
+            "id": "ritz-camera",
+            "mode": "day"
+          },
+          {
+            "id": "court-overlook",
+            "mode": "day"
+          },
+          {
+            "id": "food",
+            "mode": "day"
+          },
+          {
+            "id": "food-court-signs",
+            "mode": "day"
+          },
+          {
+            "id": "food-court-seating",
+            "mode": "day"
+          },
+          {
+            "id": "orange-julius",
+            "mode": "day"
+          },
+          {
+            "id": "atrium",
+            "mode": "day"
+          },
+          {
+            "id": "theatre",
+            "mode": "day"
+          },
+          {
+            "id": "elevator-court",
+            "mode": "day"
+          },
+          {
+            "id": "elevator-court",
+            "mode": "night"
+          },
+          {
+            "id": "elevator-court",
+            "mode": "cloudy"
+          },
+          {
+            "id": "elevator-court",
+            "mode": "sunset"
+          },
+          {
+            "id": "elevator-court",
+            "mode": "retrowave"
+          },
+          {
+            "id": "photo-elevator-court",
+            "mode": "day"
+          },
+          {
+            "id": "valley-executive-tower",
+            "mode": "day"
+          }
+        ],
+        "brick": [
+          {
+            "id": "commando-phone",
+            "mode": "day"
+          },
+          {
+            "id": "protective-ice",
+            "mode": "day"
+          },
+          {
+            "id": "julies-prom-dress",
+            "mode": "day"
+          },
+          {
+            "id": "escalator-landing",
+            "mode": "day"
+          },
+          {
+            "id": "slavicks-plaza",
+            "mode": "day"
+          },
+          {
+            "id": "glass-lift",
+            "mode": "day"
+          },
+          {
+            "id": "ritz-camera",
+            "mode": "day"
+          },
+          {
+            "id": "court-overlook",
+            "mode": "day"
+          },
+          {
+            "id": "food",
+            "mode": "day"
+          },
+          {
+            "id": "food-court-signs",
+            "mode": "day"
+          },
+          {
+            "id": "food-court-seating",
+            "mode": "day"
+          },
+          {
+            "id": "atrium",
+            "mode": "day"
+          },
+          {
+            "id": "theatre",
+            "mode": "day"
+          },
+          {
+            "id": "elevator-court",
+            "mode": "day"
+          },
+          {
+            "id": "elevator-court",
+            "mode": "night"
+          },
+          {
+            "id": "elevator-court",
+            "mode": "cloudy"
+          },
+          {
+            "id": "elevator-court",
+            "mode": "sunset"
+          },
+          {
+            "id": "elevator-court",
+            "mode": "retrowave"
+          },
+          {
+            "id": "photo-north-stairs",
+            "mode": "day"
+          },
+          {
+            "id": "valley-executive-tower",
+            "mode": "day"
+          }
+        ],
+        "modern": [
+          {
+            "id": "valley-executive-tower",
+            "mode": "day"
+          }
+        ]
+      },
+      "visibleMaskPixels": {
+        "baseline-photo": {
+          "photo-north-stairs": 359,
+          "photo-elevator-court": 149,
+          "mulberry-pizza": 510,
+          "commando-phone": 0,
+          "damones-tickets": 0,
+          "perrys-shift": 86822,
+          "phantom-window": 0,
+          "protective-ice": 1865,
+          "galleria-history": 2301,
+          "escalator-landing": 285,
+          "slavicks-plaza": 189,
+          "glass-lift": 85,
+          "ritz-camera": 3262,
+          "court-overlook": 10316,
+          "window-booth": 0,
+          "food": 33594,
+          "food-court-signs": 30248,
+          "food-court-seating": 6570,
+          "perrys-pizza": 70732,
+          "orange-julius": 1791,
+          "atrium": 639,
+          "theatre": 4029,
+          "elevator-court": 356,
+          "commando-phone-old": 37216
+        },
+        "final-photo": {
+          "photo-north-stairs": 334,
+          "photo-elevator-court": 156,
+          "mulberry-pizza": 510,
+          "commando-phone": 27483,
+          "damones-tickets": 0,
+          "perrys-shift": 95450,
+          "phantom-window": 0,
+          "protective-ice": 5437,
+          "galleria-history": 2513,
+          "escalator-landing": 262,
+          "slavicks-plaza": 207,
+          "glass-lift": 102,
+          "ritz-camera": 4722,
+          "court-overlook": 7132,
+          "window-booth": 0,
+          "food": 37797,
+          "food-court-signs": 39089,
+          "food-court-seating": 12672,
+          "perrys-pizza": 76673,
+          "orange-julius": 1791,
+          "atrium": 643,
+          "theatre": 232,
+          "elevator-court": 344,
+          "commando-phone-old": 11334
+        },
+        "baseline-brick": {
+          "photo-north-stairs": 36441,
+          "photo-elevator-court": 3101,
+          "mulberry-pizza": 510,
+          "commando-phone": 0,
+          "damones-tickets": 0,
+          "perrys-shift": 0,
+          "spicolis-vans": 0,
+          "plimsouls-single": 11,
+          "julies-prom-dress": 8086,
+          "phantom-window": 0,
+          "protective-ice": 1741,
+          "galleria-history": 0,
+          "escalator-landing": 1766,
+          "slavicks-plaza": 281,
+          "glass-lift": 3497,
+          "ritz-camera": 3262,
+          "court-overlook": 6275,
+          "window-booth": 0,
+          "food": 78,
+          "food-court-signs": 31,
+          "food-court-seating": 694,
+          "perrys-pizza": 14,
+          "orange-julius": 11,
+          "atrium": 2525,
+          "theatre": 4047,
+          "elevator-court": 3882,
+          "commando-phone-old": 31553
+        },
+        "final-brick": {
+          "photo-north-stairs": 37332,
+          "photo-elevator-court": 3239,
+          "mulberry-pizza": 510,
+          "commando-phone": 27483,
+          "damones-tickets": 0,
+          "perrys-shift": 0,
+          "spicolis-vans": 0,
+          "plimsouls-single": 0,
+          "julies-prom-dress": 8086,
+          "phantom-window": 0,
+          "protective-ice": 1741,
+          "galleria-history": 0,
+          "escalator-landing": 1812,
+          "slavicks-plaza": 291,
+          "glass-lift": 2880,
+          "ritz-camera": 4722,
+          "court-overlook": 2796,
+          "window-booth": 0,
+          "food": 89,
+          "food-court-signs": 32,
+          "food-court-seating": 723,
+          "perrys-pizza": 14,
+          "orange-julius": 11,
+          "atrium": 3125,
+          "theatre": 250,
+          "elevator-court": 3834,
+          "commando-phone-old": 333
+        }
+      },
+      "smallIncidentalChangesPreserved": [
+        {
+          "era": "brick",
+          "id": "plimsouls-single",
+          "maxPixels": 11
+        },
+        {
+          "era": "brick",
+          "id": "perrys-pizza",
+          "maxPixels": 14
+        },
+        {
+          "era": "brick",
+          "id": "orange-julius",
+          "maxPixels": 11
+        }
+      ],
+      "ineligibleEraRowsPreserved": [
+        "photo-north-stairs in photo mode; navigation selects brick",
+        "photo-elevator-court in brick mode; navigation selects photo",
+        "perrys-pizza in photo mode; navigation selects brick"
+      ],
+      "inactiveImagesPreserved": [
+        "Classic Christmas assets, including xmas-commando-phone",
+        "Arcade walkthrough stills",
+        "Updated merchandise-room stills",
+        "Mall rooftop stills"
+      ],
+      "modernMulberry": {
+        "canonicalSharedView": "mulberry-pizza uses one photo image across the three developed eras",
+        "distinctModernCamerasExamined": 31,
+        "frustumCandidates": 8,
+        "depthMask": [
+          {
+            "id": "modern-pf-changs",
+            "pixels": 0
+          },
+          {
+            "id": "ventura-restaurants",
+            "pixels": 0
+          },
+          {
+            "id": "encino-mcdonalds",
+            "pixels": 0
+          },
+          {
+            "id": "gelsons-market",
+            "pixels": 0
+          },
+          {
+            "id": "sepulveda-dam",
+            "pixels": 0
+          },
+          {
+            "id": "executive-parking",
+            "pixels": 0
+          },
+          {
+            "id": "executive-parking-roof",
+            "pixels": 0
+          },
+          {
+            "id": "valley-executive-tower",
+            "pixels": 10
+          }
+        ],
+        "additionalSheet": "valley-executive-tower, all three era columns refreshed because a changed blade face is visible"
+      },
+      "archiveProjection": {
+        "photo-north-stairs": {
+          "era": "brick",
+          "size": [
+            505,
+            600
+          ],
+          "lensShift": 0.56
+        },
+        "photo-elevator-court": {
+          "era": "photo",
+          "size": [
+            640,
+            361
+          ]
+        }
+      },
+      "sourceGuards": {
+        "photo": {
+          "manifestSha256": "5c4a536a6aca81c3c805a1e165aacb0e401331c777bdb0a221814b308a027769",
+          "moduleDigest": "67735e22cb528dad39ea7476ab3b8f723c927c276ddfe3baacd8f32323a4f33b",
+          "geometrySha256": "9a8e6ecb63e76d402e7385c6c54ed61e94408eb36da544b1a2d089af2f50a380",
+          "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57"
+        },
+        "brick": {
+          "manifestSha256": "42ceffa9b3dbe890753247295fc34eef3a3ce53ba9fba043ce045b7f8752bf3b",
+          "moduleDigest": "67735e22cb528dad39ea7476ab3b8f723c927c276ddfe3baacd8f32323a4f33b",
+          "geometrySha256": "e75e64355f7756e1de255b6fe6b33ecbbcfd033eac838019ab116d272e7a92e1",
+          "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af"
+        },
+        "modern": {
+          "manifestSha256": "39aa50dbd50c48ee154ae76621e672e1964d2c49ee93e6133c6057a635e30391",
+          "moduleDigest": "67735e22cb528dad39ea7476ab3b8f723c927c276ddfe3baacd8f32323a4f33b",
+          "geometrySha256": "0cc44852589ad4e7cab0b497b8fd666598278a69b3d7b1393b443494a016dcf3",
+          "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57"
+        }
+      },
+      "limits": [
+        "Native rendering approximates material lighting and omits local shadows; this audit does not measure browser GPU performance.",
+        "Mask frustum uses a conservative 16:9 view; final renders preserve each shipped sheet aspect and the north-stairs lens shift."
+      ]
+    },
+    "pack": {
+      "sheets": 22,
+      "changedFiles": 44,
+      "unchangedFallbackFiles": 226,
+      "totalFallbackFiles": 270,
+      "changedCells": 44,
+      "retainedCellsCopiedExactlyBeforeEncoding": 8,
+      "maxEncodingRms": 6.709878444671631,
+      "maxRetainedCellRms": 2.2888405323028564,
+      "totalChangedBytes": 4479689,
+      "dimensionsPreserved": true,
+      "eraAndTimeOrderPreserved": true,
+      "disabledChristmasAssetPreserved": true,
+      "files": [
+        {
+          "file": "photo-views/atrium-eras.webp",
+          "size": [
+            960,
+            1152
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.804311513900757,
+          "bytes": 246492,
+          "beforeSha256": "a08529973b4ca0330da0390abf40253a7d01bbac354cd589095fe9b1c88e060f",
+          "afterSha256": "854b8603a2c9678922eb189c2aa63b7a80b0206d978cad1a3cf1ef88c18fbafd"
+        },
+        {
+          "file": "photo-views/atrium-eras.avif",
+          "size": [
+            320,
+            384
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 5.068787097930908,
+          "bytes": 39081,
+          "beforeSha256": "4c7a2bd403c6998791aead9723948bbca79fd386e2bdb7f6f6169a9ae4e565b1",
+          "afterSha256": "33139d00fe481a8d6a99d381ad44c474b75bc52ca3e75f4bb1a332403a7852b2"
+        },
+        {
+          "file": "photo-views/commando-phone.webp",
+          "size": [
+            832,
+            998
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 1.8795170783996582,
+          "bytes": 39338,
+          "beforeSha256": "7e57d166ad1e1a998dc8e8b047ff68faee0c8e0fd13149392a7c3160ca4a9113",
+          "afterSha256": "8f57e35da3fb91b8b2ede657279c50c604b7cf8e16c09b7af738d08e309e567c"
+        },
+        {
+          "file": "photo-views/commando-phone.avif",
+          "size": [
+            288,
+            346
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 2.4911491870880127,
+          "bytes": 8052,
+          "beforeSha256": "a880aecf691ac8ae1ec71e47ada7c9700ddec1b8fb88cb34343f03d9ad062f06",
+          "afterSha256": "86c36a769f3c07bb7f1ab4068bc5d3073d4b97133cc0b11e52d53efce7e19178"
+        },
+        {
+          "file": "photo-views/court-overlook.webp",
+          "size": [
+            800,
+            960
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 5.493580341339111,
+          "bytes": 212704,
+          "beforeSha256": "a41b68d57fd3b46b391caa28c44ef05fdfa5d0cbad24a4b8d00c1678745d36c9",
+          "afterSha256": "9c964fa72f676880587aaed301f870950bc3aa829d4d7577818893a0448f5aee"
+        },
+        {
+          "file": "photo-views/court-overlook.avif",
+          "size": [
+            250,
+            300
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 6.709878444671631,
+          "bytes": 29753,
+          "beforeSha256": "252dec4c5d281e609727fac400f4a8d6848b145fef80acaa5e5150734565eaf0",
+          "afterSha256": "bf474b8799b6962a79841d4bbe629ef4ecb96a1c759322e7b4939a1354419a7c"
+        },
+        {
+          "file": "photo-views/escalator-landing.webp",
+          "size": [
+            800,
+            960
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.08353853225708,
+          "bytes": 163026,
+          "beforeSha256": "d39ffc64a3772e88e1cf9c235fe1c7ad68507d3a055190550e9b3c1751203ec9",
+          "afterSha256": "f348da7010fc1d869c37c3defa13d31f41c89602e630c54d401d58b034c4fd20"
+        },
+        {
+          "file": "photo-views/escalator-landing.avif",
+          "size": [
+            250,
+            300
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 5.433485984802246,
+          "bytes": 22421,
+          "beforeSha256": "957ad6fe5afcc31e61f5ece04f77cd29604edfaa22ea03374cd87b9c0d48b961",
+          "afterSha256": "623524e8d64fb0396a54dfbc28fc3559c5ba8c0999651d9019047e91fed56f9a"
+        },
+        {
+          "file": "photo-views/food.webp",
+          "size": [
+            960,
+            1152
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.6433513164520264,
+          "bytes": 151758,
+          "beforeSha256": "4e50003c045788d6b03eb7e9a54b6efc11adbb4d173968853ceff1198318aab4",
+          "afterSha256": "669abd66ba89cad392d4b2355e78a6601d344ec8eb64121d50c7917acf07e76c"
+        },
+        {
+          "file": "photo-views/food.avif",
+          "size": [
+            480,
+            576
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.606616973876953,
+          "bytes": 46170,
+          "beforeSha256": "33ddd2f526b9deb1c081ed4a78e7bade9c6596ad0aed22ad2bd73b3784ec7081",
+          "afterSha256": "456a7fc6c52a9eafbf81cf0521d930d9b8410dbfbbcf962aed4da75f6e290784"
+        },
+        {
+          "file": "photo-views/food-court-seating.webp",
+          "size": [
+            960,
+            1152
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.17721700668335,
+          "bytes": 207962,
+          "beforeSha256": "ae847cb21590244f83acc944f52aa69924669db6c39c26e8397d1506c6f20aac",
+          "afterSha256": "7789cc9aaaab2203d10717e193016ff3d09db1eab8889072fc22e9b17f900aaf"
+        },
+        {
+          "file": "photo-views/food-court-seating.avif",
+          "size": [
+            480,
+            576
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 5.140804767608643,
+          "bytes": 61993,
+          "beforeSha256": "5d794aea29ed1effb5df5f5af449066a7ae3a6db981aad83058481f614150c17",
+          "afterSha256": "0224d3d185a77496c5dc81ea1c3a5d864adfe764b0380fdef8844dee254a5fc8"
+        },
+        {
+          "file": "photo-views/food-court-signs.webp",
+          "size": [
+            960,
+            1152
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.632319688796997,
+          "bytes": 126042,
+          "beforeSha256": "f4f238cd6895923061a80c3f17d4489d528f676e14e3aadc3b697c2c49ec5d40",
+          "afterSha256": "d9fe28f469af33b423b8ac1204e0c06f8399f377da0b84681f923e846d3532a5"
+        },
+        {
+          "file": "photo-views/food-court-signs.avif",
+          "size": [
+            480,
+            576
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.491571426391602,
+          "bytes": 40856,
+          "beforeSha256": "c8219f9f36f8534a0c477bd929d07d5615888f97c5f5aab8141353ef143a06ae",
+          "afterSha256": "3980a9fe68a39be34ebd195b713f66eae69ce8739c57cc78774bef7f7c8339d9"
+        },
+        {
+          "file": "photo-views/galleria-history.webp",
+          "size": [
+            850,
+            1020
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day",
+              "rms": 1.4143753051757812
+            }
+          ],
+          "encodingRms": 2.2945988178253174,
+          "bytes": 63904,
+          "beforeSha256": "2e9acc363ffa8c915d79a9dc51f677c123111f9dd923a756527811567862d659",
+          "afterSha256": "dea5d95bff1dc96013d9ee702897dfd3c78cd6c71f0f1510ec4292593d730400"
+        },
+        {
+          "file": "photo-views/galleria-history.avif",
+          "size": [
+            360,
+            432
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day",
+              "rms": 2.1371383666992188
+            }
+          ],
+          "encodingRms": 3.355937957763672,
+          "bytes": 16302,
+          "beforeSha256": "311730fa8658438a58d808619500b1d107a66265bfb26f33dad6988cb092b075",
+          "afterSha256": "0441053eb34dcb0b184d64467b0c1811000deafb8620382a4c68295a0954a862"
+        },
+        {
+          "file": "photo-views/glass-lift.webp",
+          "size": [
+            800,
+            960
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 2.9431190490722656,
+          "bytes": 81132,
+          "beforeSha256": "fb90bb5d6e46665d89638b556f32d4381bfec2907aaac74c1c15ec93a88baec8",
+          "afterSha256": "a5b36db0eb19f4de6f97bacbd3ff7e93f6d97e75a5a29ef45df3e989d29c7c13"
+        },
+        {
+          "file": "photo-views/glass-lift.avif",
+          "size": [
+            250,
+            300
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.67269229888916,
+          "bytes": 15956,
+          "beforeSha256": "eca57e1e4e5fb5e153492d2be25e2de30066dd8a13c225fcb579564712a6b9f3",
+          "afterSha256": "2350f40e50831e4705bcc7bed34ee7f255b694ee72f68f292c9080f375dcf841"
+        },
+        {
+          "file": "photo-views/julies-prom-dress.webp",
+          "size": [
+            832,
+            998
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day",
+              "rms": 0.9009655117988586
+            }
+          ],
+          "encodingRms": 1.5921694040298462,
+          "bytes": 39624,
+          "beforeSha256": "2b3b3175ec77f02fe6f1d5c8e1f5317b4ce5ad6e15fcaceffe0298857fe58932",
+          "afterSha256": "f9cdab4060de2b1eb616cf381c01190313860d74089d92b53ac4dd3c87ff3947"
+        },
+        {
+          "file": "photo-views/julies-prom-dress.avif",
+          "size": [
+            288,
+            346
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day",
+              "rms": 1.5752549171447754
+            }
+          ],
+          "encodingRms": 2.450108289718628,
+          "bytes": 12102,
+          "beforeSha256": "e3e2fec83bdd78578245e91fd2378c296b100d789143eaf179b7c86f422c534d",
+          "afterSha256": "512da17627c86f021d1a85bbed02979a6dde4af9b0fd6a99bcffcfbd3223bc46"
+        },
+        {
+          "file": "photo-views/mulberry-pizza.webp",
+          "size": [
+            960,
+            576
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 2.4433045387268066,
+          "bytes": 82610,
+          "beforeSha256": "89885f1b29ed446783af035fc8db9320563175b985e74b4e731bd9c5f20d203c",
+          "afterSha256": "bfb1de96e632bb1d37b7e00d5e7904aeccdf909aa76ea59774dc25c93e386c5d"
+        },
+        {
+          "file": "photo-views/mulberry-pizza.avif",
+          "size": [
+            480,
+            288
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 2.7583320140838623,
+          "bytes": 28558,
+          "beforeSha256": "f56f76f780276d445530cbe79f48545c225a79be5552d1571ba3ef121732162d",
+          "afterSha256": "0dccc80990c78b4434f41829de225bc397e0441422298b993ec2519814ef66d6"
+        },
+        {
+          "file": "photo-views/orange-julius.webp",
+          "size": [
+            780,
+            940
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day",
+              "rms": 1.682403802871704
+            }
+          ],
+          "encodingRms": 3.2270305156707764,
+          "bytes": 75274,
+          "beforeSha256": "df50859624f0dfac70a049672f30600dc825f267826ca95a9f52810560bc8d15",
+          "afterSha256": "04f7a9fdc433c332e3fb8961ad81d6ff35e14f18f08a9c2cce665416d827e7d8"
+        },
+        {
+          "file": "photo-views/orange-julius.avif",
+          "size": [
+            272,
+            328
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day",
+              "rms": 2.2888405323028564
+            }
+          ],
+          "encodingRms": 4.766509056091309,
+          "bytes": 16532,
+          "beforeSha256": "e738ecb42a4d10553d5f5425a4bdf172e078baa312cc61b78d6ec80815a65b8c",
+          "afterSha256": "e114a32794a82423ffd1aeb819f21e956fc083e214dc205b464f295d141ceb7f"
+        },
+        {
+          "file": "photo-views/perrys-shift.webp",
+          "size": [
+            832,
+            998
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day",
+              "rms": 0.9438403248786926
+            }
+          ],
+          "encodingRms": 2.588682174682617,
+          "bytes": 85822,
+          "beforeSha256": "8f324c8ab318b483f1e8a1fd1a4b0cb1a33b51a5194743d5487ce8e6aabc9e3f",
+          "afterSha256": "b84efe23d7e24e25edc23ac496b718495b0bcd8c52ead4b629479eff67b6f3b1"
+        },
+        {
+          "file": "photo-views/perrys-shift.avif",
+          "size": [
+            288,
+            346
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day",
+              "rms": 1.2683701515197754
+            }
+          ],
+          "encodingRms": 3.6052589416503906,
+          "bytes": 17504,
+          "beforeSha256": "f632c1cca2cbf7e9b959c1c8b666dca8e0a2e13fd4de25fcf17cb460db5d18db",
+          "afterSha256": "c407f7ab020c1605be74867231ebb53db9ab36ad025773b1182a7c8bfb2fae32"
+        },
+        {
+          "file": "photo-views/elevator-court-model.webp",
+          "size": [
+            640,
+            361
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.8934457302093506,
+          "bytes": 49784,
+          "beforeSha256": "c7724741465aac933443e0ea38a5b9310fc5e22e4f1b149d877d433383e3fe84",
+          "afterSha256": "9571797883e9e608c060647b8161d62b436575a58b2758ed8b5fe5b27f37e363"
+        },
+        {
+          "file": "photo-views/elevator-court-model.avif",
+          "size": [
+            240,
+            135
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.87016487121582,
+          "bytes": 9732,
+          "beforeSha256": "8563c5a43c1da56e3dbc2bcf12abe40d244ff1863bf099721d4f1c29c223e184",
+          "afterSha256": "e2fd4904ca5539b1ee011bc83bb00e291ba7d228f3caa988c863227b18df6943"
+        },
+        {
+          "file": "photo-views/north-stairs-model.webp",
+          "size": [
+            505,
+            600
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.493442058563232,
+          "bytes": 94228,
+          "beforeSha256": "7c924b691305604d7d0376694ac95048b6b04627495dee8da8ee0105548b5e2f",
+          "afterSha256": "f57934968595d139512efba3ba2a415d1975de178869b14bf02cf7eeb942262d"
+        },
+        {
+          "file": "photo-views/north-stairs-model.avif",
+          "size": [
+            210,
+            250
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 5.353784084320068,
+          "bytes": 20859,
+          "beforeSha256": "c25b8cdb3580b4095a10f0063db5325b8f5051b4916d1dd71bb3f48c4a745133",
+          "afterSha256": "96b4aa24a05d02211e7798aa1e161996091919f0c928222bc020ee745b9bd0af"
+        },
+        {
+          "file": "photo-views/protective-ice.webp",
+          "size": [
+            832,
+            998
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 1.8447200059890747,
+          "bytes": 53602,
+          "beforeSha256": "1e48d437a13d756ac19592eba24752715a42ff6bacc36ce802b3786cfbe1db5f",
+          "afterSha256": "58565f34b2b68a29983a4e327a6688f439063e72b32fcf0c688c5e1977d460f3"
+        },
+        {
+          "file": "photo-views/protective-ice.avif",
+          "size": [
+            288,
+            346
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 2.965106725692749,
+          "bytes": 12648,
+          "beforeSha256": "03392d94a3e9ec954761a4385fd313cd8170f985d36d2e4a28f792302e0e5043",
+          "afterSha256": "2451bb807c527be39f5939bcc263e798b713c69f3526d41ca1cfa3f2b4df2923"
+        },
+        {
+          "file": "photo-views/ritz-camera.webp",
+          "size": [
+            800,
+            960
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 2.212892770767212,
+          "bytes": 57528,
+          "beforeSha256": "d08129ceb65e77d174ddb45853c5420638aad686667e21ecfe5862f0333cb1ef",
+          "afterSha256": "626bbedf2e7ac1b0f94f1af63890ec5f71db33c5e9a2edbb89721df6fa9f9bd2"
+        },
+        {
+          "file": "photo-views/ritz-camera.avif",
+          "size": [
+            250,
+            300
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.6667473316192627,
+          "bytes": 12286,
+          "beforeSha256": "cc7475d9d559593780c852ab0f0936a7b6eee41da322174f66ee2bebcdb45faf",
+          "afterSha256": "07b4756ee8478e37d5d5d2a3f58bf514273d2e167ec5d4559770a33da7e4f3b5"
+        },
+        {
+          "file": "photo-views/slavicks-plaza.webp",
+          "size": [
+            800,
+            960
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.1978707313537598,
+          "bytes": 126192,
+          "beforeSha256": "3cc38b114832daf9bb9f5fa023d699eaf921ef8c13ac8b2ec0d47d2d6907d5b0",
+          "afterSha256": "decf72e6948512c0b332d8bb69af731e850d02db8ee7a6bf7123bc7856543fc2"
+        },
+        {
+          "file": "photo-views/slavicks-plaza.avif",
+          "size": [
+            250,
+            300
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.30765962600708,
+          "bytes": 18821,
+          "beforeSha256": "efca380b6af3660a6b1159224072403e39fde13f3c69bf7a76779763fcdad3b7",
+          "afterSha256": "8fb320c268babda321b2e43ec1f38f80f1f32ca4649c24d576f2ec7eb52f5637"
+        },
+        {
+          "file": "photo-views/theatre-eras.webp",
+          "size": [
+            960,
+            1152
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.203347682952881,
+          "bytes": 203608,
+          "beforeSha256": "1311057b72ee61ad3b03e4d984403a3ef99afdf55a038fbe5023156c1cceb0a5",
+          "afterSha256": "1faa2d2844455f27d4071ce4c7c5f03acb2a5ac40f28baa1b799bd3b0bd25e67"
+        },
+        {
+          "file": "photo-views/theatre-eras.avif",
+          "size": [
+            320,
+            384
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 6.094332218170166,
+          "bytes": 35514,
+          "beforeSha256": "c75bb67ab726136734f3b63d06280d089274a0b59f5eb4e70fd6b46af815ccfd",
+          "afterSha256": "4d5a8904a749ad80a785e18898d7aacfa41f366a05e3c769f4a216974693458b"
+        },
+        {
+          "file": "photo-views/sky-elevator-court.webp",
+          "size": [
+            3840,
+            1152
+          ],
+          "columns": 4,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "brick",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "night"
+            },
+            {
+              "index": 2,
+              "era": "brick",
+              "mode": "cloudy"
+            },
+            {
+              "index": 3,
+              "era": "brick",
+              "mode": "sunset"
+            },
+            {
+              "index": 4,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 5,
+              "era": "photo",
+              "mode": "night"
+            },
+            {
+              "index": 6,
+              "era": "photo",
+              "mode": "cloudy"
+            },
+            {
+              "index": 7,
+              "era": "photo",
+              "mode": "sunset"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 2.9118332862854004,
+          "bytes": 804118,
+          "beforeSha256": "7dc1de5648ae6ec6daa3d2d58b4c4a6f3169fe9ec7ce5b250df430800891cc4a",
+          "afterSha256": "7fac2c0d8c3b7aa65d92c360c14dc312fca64c146e484081f653de9cbff016e6"
+        },
+        {
+          "file": "photo-views/sky-elevator-court.avif",
+          "size": [
+            1920,
+            576
+          ],
+          "columns": 4,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "brick",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "brick",
+              "mode": "night"
+            },
+            {
+              "index": 2,
+              "era": "brick",
+              "mode": "cloudy"
+            },
+            {
+              "index": 3,
+              "era": "brick",
+              "mode": "sunset"
+            },
+            {
+              "index": 4,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 5,
+              "era": "photo",
+              "mode": "night"
+            },
+            {
+              "index": 6,
+              "era": "photo",
+              "mode": "cloudy"
+            },
+            {
+              "index": 7,
+              "era": "photo",
+              "mode": "sunset"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.3989453315734863,
+          "bytes": 252015,
+          "beforeSha256": "7cc463864e9b655a82f98df122893b95e166dcb7e9f564f833a84c91cdf05efd",
+          "afterSha256": "2c9ff56a62475459b83e2d5940641dc3f4091e1147bfa10ad3fc42ce39273e85"
+        },
+        {
+          "file": "photo-views/retrowave-elevator-court.webp",
+          "size": [
+            960,
+            1152
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "brick",
+              "mode": "retrowave"
+            },
+            {
+              "index": 1,
+              "era": "photo",
+              "mode": "retrowave"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.574573516845703,
+          "bytes": 221592,
+          "beforeSha256": "81f70fb8c70d88c211e1187a3cf99f05f07b7246e116aecaae3f93f6788b582e",
+          "afterSha256": "6d8e58e090faf725625d88b2b4d0b8aa2ee7ffeb644329d14463c6b00b497a6e"
+        },
+        {
+          "file": "photo-views/retrowave-elevator-court.avif",
+          "size": [
+            480,
+            576
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "brick",
+              "mode": "retrowave"
+            },
+            {
+              "index": 1,
+              "era": "photo",
+              "mode": "retrowave"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.262274265289307,
+          "bytes": 68609,
+          "beforeSha256": "2ff9774973aa1db75a1e0f078d0d42a04493e2da49d1c28ef8f71d99ef267308",
+          "afterSha256": "3111a8d7f5b9bebc1ad27a1d5ca608a1cfca5d60ae5bfe5c7db615cdb5203871"
+        },
+        {
+          "file": "photo-views/valley-executive-tower.webp",
+          "size": [
+            2880,
+            576
+          ],
+          "columns": 3,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "brick",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 2,
+              "era": "modern",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.482799530029297,
+          "bytes": 384602,
+          "beforeSha256": "0588eb1ec6dae27ccadc8a4ee27e413788f642405ed8cbdcdbbc9fc5358d761f",
+          "afterSha256": "8fc17632e296a690934efe2ba100e3aa4b4ae21a5ae479badf8ec9b1162dfa6f",
+          "stagedRoot": "/workspace/scratch/dee60c802898/release-125/fallback-extra-staged-dist"
+        },
+        {
+          "file": "photo-views/valley-executive-tower.avif",
+          "size": [
+            1440,
+            288
+          ],
+          "columns": 3,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "era": "brick",
+              "mode": "day"
+            },
+            {
+              "index": 1,
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "index": 2,
+              "era": "modern",
+              "mode": "day"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.32551908493042,
+          "bytes": 122983,
+          "beforeSha256": "a71ac9fd9f046ae41e0dfecfd2e23c175092ebb422a15dc4b03fb3f02b806a48",
+          "afterSha256": "ceb188a7e1ebca40a199d77ed25f2f9dda6e1dbd3a94c7075bfb7560a86940d4",
+          "stagedRoot": "/workspace/scratch/dee60c802898/release-125/fallback-extra-staged-dist"
+        }
+      ],
+      "additionalStagedRoot": "/workspace/scratch/dee60c802898/release-125/fallback-extra-staged-dist",
+      "catalog": "/workspace/scratch/dee60c802898/release-125/fallback-catalog.json",
+      "catalogScope": "Immediate .webp and .avif image files under dist/photo-views and dist/shop-views; excludes other imagery and subdirectories."
+    },
+    "installation": {
+      "installedFiles": 44,
+      "byteIdenticalFiles": 226,
+      "allDimensionsAndHashesVerified": true,
+      "skyFallbackCheck": "PASS",
+      "regularCrops": 36,
+      "retrowaveCrops": 12,
+      "neighborhoodCrops": 51,
+      "suppressedStaleOutdoorViews": 19
+    }
+  },
+  "limitations": [
+    "Sunglass Hut and Things Remembered occupancy is an interpretive modeling choice, not a recovered lease record.",
+    "The Hot Dog mark reports first use in 1987; the reviewed trademark drawing and physical sign photographs are later documents. An exact dated Sherman Oaks fascia photograph was not recovered.",
+    "Native GLES scene exports use approximate lighting and omit local shadows. These checks do not benchmark browser GPU performance.",
+    "Previously disabled rooftop, arcade, retail and seasonal fallback behavior is retained."
+  ],
+  "status": "PASS"
+}

@@ -17,7 +17,6 @@ export const foodCourtTenants90=Object.freeze({
  361:tenant('yanagi-sushi','Yanagi Sushi','#16363c','#fff2d5','#dc564e'),
  363:tenant('amirs-falafel',"Amir's Falafel",'#70482c','#ffe249','#cda16e','wood'),
  365:tenant('china-inn','China Inn','#831e2b','#ffe4a3','#c89841'),
- 367:tenant('paradise-bakery','Paradise Bakery','#fff6e2','#182322','#f0b43b'),
  369:tenant('hot-dog-on-a-stick','Hot Dog on a Stick','#19284b','#ffec9c','#b84a52'),
  371:tenant('cinnabon','Cinnabon','#fff9ee','#264790','#e68fb1')
 });

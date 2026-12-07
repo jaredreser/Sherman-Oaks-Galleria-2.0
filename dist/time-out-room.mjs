@@ -96,10 +96,20 @@ export function buildTimeOutRoom(ctx,{finish='brick'}={}){
  for(const u of [.012,.988])panel(point(u,.02),point(u,arcadePortal.recess),floor+4.13,.24,.18,enamel);
  const logo=graphic('entrance clock',824,152,entranceClock);
  picture(point(.245,.255),point(.755,.255),3.82,.72,logo);
- // The return sign faces visitors approaching from the food court along the shorter frontage.
- panel([230,203.9],[230,211.1],floor+3.50,.67,.25,enamel);
- picture([229.54,204],[229.54,211],3.50,.57,logo);
- for(const z of [204.3,205.6,206.9,208.2,209.5,210.8])box([229.56,z],floor+3.12,.08,.045,.08,lamplight);
+ // The relocated arcade's hanging return sign faces due south into the
+ // dining room, clear of the eastern restaurants. The early mount remains.
+ if(finish==='photo'){
+  const p=(x,z)=>placement.toLocal([x,z]);
+  panel(p(204,121),p(211.2,121),floor+3.50,.67,.25,enamel);
+  picture(p(204.1,121.43),p(211.1,121.43),3.50,.57,logo);
+  for(const x of [204.3,205.6,206.9,208.2,209.5,210.8])box(p(x,121.45),floor+3.12,.08,.045,.08,lamplight);
+  const top=RISE-.22,bottom=3.84;
+  for(const x of [204.4,210.8])box(p(x,121),floor+(top+bottom)/2,.026,top-bottom,.026,black);
+ }else{
+  panel([230,203.9],[230,211.1],floor+3.50,.67,.25,enamel);
+  picture([229.54,204],[229.54,211],3.50,.57,logo);
+  for(const z of [204.3,205.6,206.9,208.2,209.5,210.8])box([229.56,z],floor+3.12,.08,.045,.08,lamplight);
+ }
 
  picture([269.70,196.7],[269.70,239.6],3.16,2.02,graphic('horizon mural',1536,260,horizonMural));
  const scores=graphic('scores '+finish,560,242,(g,w,h)=>scoreBoard(g,w,h,finish==='photo'));

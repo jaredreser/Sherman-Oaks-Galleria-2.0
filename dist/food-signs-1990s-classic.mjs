@@ -1,6 +1,7 @@
 import {orangeJuliusTrace} from './food-signs-1980s-a-traces.mjs';
 import {swensensTrace} from './food-signs-1980s-b-traces.mjs';
 import {paintFoodCourt80} from './food-signs-1980s.mjs';
+import {paintHotDogPeriodSign} from './hot-dog-period-sign.mjs';
 
 // Continuing brands retain their period identity. The lightbox treatments
 // below are adapted to the renovated court; no exact 1990s lease or sign
@@ -48,8 +49,9 @@ function chipyard(g,w){
  text(g,'THE CHIPYARD',c,47,right-left,52,BLOCK,'#d0f3f7');
  text(g,'Chocolate Chip Cookies',c,93,right-left,24,SCRIPT,'#f7d373');
 }
-const inherited={'perrys-pizza':355,'hot-dog-on-a-stick':369,'amirs-falafel':363,'yanagi-sushi':361};
+const inherited={'perrys-pizza':355,'amirs-falafel':363,'yanagi-sushi':361};
 export function paintFoodSigns90Classic(g,w,name){
+ if(name==='hot-dog-on-a-stick'){paintHotDogPeriodSign(g,w);return true;}
  if(Object.hasOwn(inherited,name))return paintFoodCourt80(g,w,inherited[name]);
  const painter={swensens,julius,'orange-julius':julius,chipyard}[name];if(!painter)return false;
  g.save();g.beginPath();g.rect(0,0,w,128);g.clip();painter(g,w);g.restore();return true;

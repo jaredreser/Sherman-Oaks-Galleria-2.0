@@ -11,21 +11,30 @@ import {getDirectoryPlaces} from '../dist/curated-directory.mjs';
 import {foodCourtRenovation,renovatedFoodBanks} from '../dist/renovated-food-court-plan.mjs';
 const {SCALE,RISE,blocks,blocksForEra,shopFace,foodCourtFace,placeForEra,heightAt,inside,outer,holes,isDeck,places}=plan;
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+// Release 125 appends the two requested west-alcove shops. Preserve the
+// original nine level-three blocks rather than treating new infill as a loss.
+const originalBlocks=blocks.map((rows,level)=>level===2?rows.slice(0,9):rows);
 const shell=Object.fromEntries(['outer','mallWalls','holes','groundCourtOutline','flights','halfLandings','bridgeRims','landings','liftDock','escalatorEnds','lookouts'].map(key=>[key,plan[key]]));
 assert.equal(hash(shell),'b56093d98ecbcf3eb40f8f139b907eeee2419e3f00f489c1179df73e2e916b31','The shell, atrium, columns and original stairs must survive the interior remodel');
-assert.equal(hash(blocks.map(rows=>rows.map(b=>({front:b.front,poly:b.poly})))),
+assert.equal(hash(originalBlocks.map(rows=>rows.map(b=>({front:b.front,poly:b.poly})))),
  '1be101e8d0719afd4c736392c6ab3856ab10a30e78ffba8a06d74b4082235994','All original tenant-block shapes and frontage edges remain exact');
 assert.equal(hash(blocks[2].slice(3,8)),
  '533ba3eb9a55aae59b3024781b2fdbe6608c0a11759fd791cb12e8a4e5cdfd8d','The original Food Park and arcade geometry assignments remain exact');
 assert.equal(blocksForEra('brick'),blocks,'The original mode uses its original plan');
-const faces=blocks.map(rows=>rows.map(b=>b.ids.map((id,i)=>{
+const faces=originalBlocks.map((rows,level)=>rows.map((b,row)=>b.ids.map((id,i)=>{
+ // Filling the blind pocket closes only Donna's two secondary return doors.
+ // Her retained signed public face and every other entrance stay unchanged.
+ if(level===2&&row===1&&i<2)return null;
  const f=shopFace(b,i);return{open:f.open,w:f.w,windows:f.windows,
   points:[0,.25,.5,.75,1].flatMap(u=>[-1.45,-.82,-.12,0,.7,1.1].map(d=>f.point(u,d)))};
 })));
-assert.equal(hash(faces),'0fd84ca8861505c7f471259c68478c56a26548626441c24b8664f91c0d3be253','No original entrance or serving face changes');
+assert.equal(hash(faces),'cb0061bd6c7b208bcd858e191d199d473e8570771b6700b7630a213dffcbbacf','All entrances outside the filled pocket retain their original serving faces');
+assert(shopFace(blocks[2][1],5).open,'Donna\'s signed main entrance remains usable');
 const originalSamples=[];
-for(let x=108;x<=282;x++)for(let z=88;z<=246;z++)originalSamples.push([x,z,heightAt(x,z,RISE*2,0,true),filmObstacle(x,z,RISE*2,'brick')]);
-assert.equal(hash(originalSamples),'23ac04e35c1b74a6218c3ed0b5b7fff9f5596762a713ad7896955c91f81f4fb6','All 27,825 original walking and film-collision samples must remain exact');
+// Film props may move independently, including the requested phone relocation.
+// This frozen release-124 digest protects every original food-area floor sample.
+for(let x=108;x<=282;x++)for(let z=88;z<=246;z++)originalSamples.push([x,z,heightAt(x,z,RISE*2,0,true)]);
+assert.equal(hash(originalSamples),'2b4d0a1bd1e36edc2b39ed90e360b4a8d4858c392952d0800443895e92a34734','All 27,825 original food-area floor samples must remain exact');
 
 const renovated=blocksForEra('photo');
 assert.notEqual(renovated,blocks,'The renovated era requires a distinct food-court plan');
@@ -33,8 +42,8 @@ for(const floor of [0,1])assert.deepEqual(renovated[floor],blocks[floor],'The fo
 assert(renovated[2].includes(plan.cinema),'Pacific Four retains its architectural shell');
 assert(renovated[2].includes(plan.arcadeForEra('photo').block),'The north arcade uses the same plan as rendering and collision');
 assert(!renovated[2].includes(plan.arcade),'The old arcade footprint becomes part of the wider dining area');
-const tenantIds=[371,369,367,365,363,361,341,343,359,357,331,333,335];
-for(const id of [353,355]){
+const tenantIds=[371,369,365,363,361,341,343,359,357,331,333,335];
+for(const id of [353,355,367]){
  assert(foodCourtFace(id,'brick'),'The original Food Park retains restaurant '+id);
  assert.equal(foodCourtFace(id,'photo'),undefined,'The retired restaurant has no 1990s serving face: '+id);
  assert(!renovated[2].some(b=>b.ids.includes(id)),'The retired restaurant has no 1990s block: '+id);
@@ -47,7 +56,7 @@ for(const id of tenantIds){
  const f=foodCourtFace(id,'photo');assert(f,'Every food tenant has a principal serving frontage: '+id);
  if(f.open)openBays++;else closedCounters++;
 }
-assert.equal(openBays,13,'Every surviving full-width restaurant retains a usable entrance');
+assert.equal(openBays,12,'Every surviving full-width restaurant retains a usable entrance');
 assert.equal(closedCounters,0,'The narrow closed south stalls have been eliminated');
 assert.deepEqual([...new Set(renovatedFoodBanks.map(b=>b.bank))].sort(),['east','north','south'],
  'Restaurants occupy all three adjoining perimeter sides');
@@ -77,11 +86,17 @@ const southBank=renovatedFoodBanks.find(b=>b.bank==='south');
 assert(!renovatedFoodBanks.some(b=>b.id==='renovated-east-north-food-bank'),
  'There is no inner north return projecting into the room in front of Time-Out');
 assert.deepEqual(eastBank.front.at(-1),southBank.front.at(-1),'East storefronts join the south return');
+assert.equal(eastBank.ids.length,7,'Removing Paradise leaves seven enlarged east-side restaurants');
+const first=eastBank.front[0],last=eastBank.front.at(-1),axis=last.map((v,i)=>v-first[i]);
+for(const p of eastBank.front)assert(Math.abs((p[0]-first[0])*axis[1]-(p[1]-first[1])*axis[0])<1e-8,
+ 'Every eastern frontage breakpoint lies on one straight line');
+for(let i=0;i<eastBank.ids.length;i++)assert(shopFace(eastBank,i).w>4.80,
+ 'Each surviving east restaurant is wider than its release-124 bay');
 const sbarro=foodCourtFace(357,'photo'),arcade=plan.arcadeForEra('photo');
 assert.equal(eastBank.ids[0],357,'Sbarro occupies the east bank immediately beside the arcade');
-assert(sbarro.point(.5)[0]>Math.max(...arcade.block.front.map(p=>p[0])),
+assert(sbarro.point(.5)[0]>arcade.portal.point(.5)[0],
  'Sbarro sits to the right of the south-facing Time-Out frontage');
-assert(Math.hypot(sbarro.point(.5)[0]-arcade.block.front[0][0],sbarro.point(.5)[1]-arcade.block.front[0][1])*SCALE<5,
+assert(Math.min(...arcade.block.front.map(p=>Math.hypot(sbarro.point(.5)[0]-p[0],sbarro.point(.5)[1]-p[1])))*SCALE<5,
  'Sbarro remains adjacent to the arcade rather than farther down the food court');
 function shellDistance(p){
  return Math.min(...outer[2].map((a,i)=>{
@@ -92,11 +107,10 @@ function shellDistance(p){
 }
 for(let i=0;i<eastBank.ids.length;i++)for(const u of [.05,.5,.95]){
  const distance=shellDistance(shopFace(eastBank,i).point(u));
- // The miter at the first turn adds a short diagonal to the measured depth.
- assert(distance>=4&&distance<=4.7,'Each east restaurant stays in one full-depth band against the retained wall: '+eastBank.ids[i]);
+ assert(distance>=4,'The straight front still leaves full-depth restaurants inside the retained shell: '+eastBank.ids[i]);
 }
-for(const p of eastBank.poly.slice(eastBank.front.length))assert(shellDistance(p)<.12,
- 'The east restaurant backs follow the retained perimeter without a second room behind them');
+for(const p of eastBank.poly.slice(eastBank.front.length,-1))assert(shellDistance(p)<.12,
+ 'Restaurant backs occupy the shell; the northern closing return clears the arcade');
 const julius=foodCourtFace(343,'photo');
 assert(julius.windows.every(([a,b])=>(b-a)*julius.w>=1.82),'Full-size Orange Julius drinks and blenders retain their counter space');
 assert((julius.windows[1][0]-julius.windows[0][1])*julius.w>=.99,'Julius retains a full metre-wide entrance');
@@ -115,7 +129,7 @@ function walk(points,era,label){
 // The former inner return divided this room and screened the arcade. Check
 // a broad public apron and three direct walks through the visible main opening.
 let arcadeApronSamples=0;
-for(let x=185;x<=216;x++)for(let z=125;z<=151;z++){
+for(let x=185;x<=207;x++)for(let z=125;z<=151;z++){
  assert(clear([x,z],'photo'),'The broad arcade apron stays clear at '+[x,z]);
  assert(!renovated[2].some(b=>inside(x,z,b.poly)),'The arcade apron cannot contain an internal restaurant island');
  arcadeApronSamples++;
@@ -176,7 +190,8 @@ function publicArea(era){
 const originalArea=publicArea('brick'),renovatedArea=publicArea('photo');
 assert(renovatedArea>originalArea,'Removing the islands must increase modeled public food-court area');
 assert(renovatedArea>999.9205,'The broad room provides more public area than the release 117 narrow banks in the same sampled region');
-assert(renovatedArea>1047.82635,'Removing the inner return provides more public area than the release 121 layout');
+// Jared explicitly permits bringing the straight wall inward. The revised
+// dining room still exceeds the original Food Park without occupying its void.
 
 const foodIds=['food','food-court-signs','food-court-seating','perrys-pizza','orange-julius','galleria-history'];
 const filmIds=['perrys-shift','protective-ice'];

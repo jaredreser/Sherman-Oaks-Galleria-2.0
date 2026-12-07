@@ -32,26 +32,26 @@ export const renovatedSamGoody=row('renovated-sam-goody',
 export const renovatedRestrooms=row('renovated-restrooms',
  [[175,87],[191,87]],[[191,65],[175,65]],[399]);
 
-// Follow the retained east shell with a constant-depth band. The former
-// z=145 north return projected into the dining room in front of Time-Out.
-// Removing that return leaves a continuous public apron along the arcade.
-// Sbarro is the first west-facing bay immediately beside its right wing;
-// a south-facing bay here would be hidden behind the next shop's end wall.
-const wallSetback=.35,shopDepth=4.2/.31,inset=wallSetback+shopDepth;
+// One straight frontage cuts across the stepped eastern shell. The deeper
+// triangular areas belong to the restaurants, rather than an empty public
+// passage. Its northern end clears Time-Out and retains full-depth counters.
+// Removing Paradise lets seven restaurants share the complete straight run.
+const wallSetback=.35;
 const cornerSlope=(Math.hypot(43,44)-44)/43;
-const eastUpperX=239-inset,eastLowerX=282-inset;
-const upperCornerZ=148+cornerSlope*inset,lowerCornerZ=192+cornerSlope*inset;
-const eastDiagonal=Array.from({length:5},(_,i)=>[eastUpperX+43*i/4,upperCornerZ+44*i/4]);
-const eastFront=[[eastUpperX,124],[eastUpperX,(124+upperCornerZ)/2],...eastDiagonal,
- [eastLowerX,(lowerCornerZ+224)/2],[eastLowerX,224]];
+const eastStart=[212,131],eastEnd=[268,224],eastLowerX=eastEnd[0];
+const eastRun=Math.hypot(eastEnd[0]-eastStart[0],eastEnd[1]-eastStart[1]);
+// Put the light cove just in front of the existing opaque fascia surface.
+const covePoint=p=>[p[0]-(eastEnd[1]-eastStart[1])/eastRun*.17/.31,
+ p[1]+(eastEnd[0]-eastStart[0])/eastRun*.17/.31];
+const eastFront=Array.from({length:8},(_,i)=>eastStart.map((n,j)=>n+(eastEnd[j]-n)*i/7));
 const eastBack=[[282-wallSetback,224],[282-wallSetback,192+cornerSlope*wallSetback],
- [239-wallSetback,148+cornerSlope*wallSetback],[239-wallSetback,124]];
+ [239-wallSetback,148+cornerSlope*wallSetback],[239-wallSetback,123.77],[224,123.77]];
 const southXs=Array.from({length:4},(_,i)=>201+(eastLowerX-201)*i/3);
 export const renovatedFoodBanks=freeze([
  row('renovated-north-food-bank',[[153,115],[166,115],[181,115]],[[181,97],[153,97]],
   [341,343],{renovatedFoodBank:true,doorWidth:1.2,doorWidths:freeze({343:1}),bank:'north'}),
  row('renovated-east-food-bank',eastFront,eastBack,
-  [357,371,369,367,359,365,363,361],{renovatedFoodBank:true,doorWidth:1.2,bank:'east'}),
+  [357,371,369,359,365,363,361],{renovatedFoodBank:true,doorWidth:1.2,bank:'east'}),
  // Perry's and Swensen's belong to the original Food Park. The later south
  // bank has three wider surviving restaurants backed onto the Gap partition.
  row('renovated-south-food-bank',southXs.map(x=>[x,224]),[[eastLowerX,241],[201,241]],
@@ -68,8 +68,8 @@ export const foodCourtRenovation=freeze({
  // east screen would conceal the newly restored perimeter storefronts.
  // 'glazed' is a high internal transom, not a new hole in the exterior shell.
  eastTerminus:freeze({mode:'open-bright',modes:freeze(['opaque','glazed','open-bright']),
-  a:freeze([238.75,148.6]),b:freeze([281.7,192.55]),axisEnd:freeze([232,168])}),
- evidence:freeze({geometry:'one open dining room with full-depth shops against the perimeter, a clear north-side arcade and Sbarro immediately to its right, following Jared\'s correction',
+  a:freeze(covePoint(eastStart)),b:freeze(covePoint(eastEnd)),axisEnd:freeze([230,168])}),
+ evidence:freeze({geometry:'one open dining room with a single straight east restaurant frontage inside the stepped shell, seven enlarged east bays after Paradise is removed, and a clear north-side arcade, following Jared\'s correction',
   tenants:'decade-wide 1990s options; exact lease dates and bay assignments remain unverified',
   eastWindow:'unresolved',stairs:'retain until an individual removal is established'})
 });
@@ -97,5 +97,5 @@ export const renovatedFoodCourtTables=points([
 ]);
 export const renovatedFoodCourtPlanting=freeze([
  freeze({id:'renovated-west-atrium-flowers',a:freeze([156,178]),b:freeze([160,185]),seasonal:true}),
- freeze({id:'renovated-east-edge-flowers',a:freeze([256,203]),b:freeze([256,214]),seasonal:true})
+ freeze({id:'renovated-east-edge-flowers',a:freeze([249,203]),b:freeze([249,214]),seasonal:true})
 ]);
