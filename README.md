@@ -1,6 +1,14 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Colorful 1980s Food Park signs
+
+**All sixteen original-era food businesses now have individually reconstructed sign artwork.** The supplied eighteen-page logo reference guides the colors, lettering and framing: gold Perry’s marquee letters, the rounded orange Julius wordmark, Kaboby’s blue sword logo, multicolored Mexican Dan’s lettering, Swensen’s ornamental orange-and-yellow name, and the original Chipyard cookie mascot. The remaining fronts have their own illuminated, timber, deli or bakery treatments. Open [the 1980s food-court signs](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#food-court-signs) to see the collection in place.
+
+The artwork favors the colorful 1980s experience Jared requested rather than an exact opening-day snapshot. [The source and design notes](tools/reference/food-signs-1980s.md) distinguish period trademark traces, partial Galleria film references, undated branch references, and interpretive designs where no clear historical logo has been identified. Belgian Waffle, Smooth Moves Frozen Yogurt and Fast & Natural are prepared as three additional artwork options without replacing the current tenants. The original layout keeps one primary sign per business. The 1990s signs, suspended menus, storefront frames and walking layout are unchanged by this artwork pass.
+
+[View the complete nineteen-design artwork gallery](tools/reference/food-signs-1980s-gallery.png).
+
 ## Third-floor food court
 
 **The 1990s food court is a broad central dining room, with food storefronts along its north and south sides.** Jared's follow-up recollection and reference photographs correct the previous narrow passage. Clearing the former stall islands and relocating Time-Out returns a substantial part of level three to open dining. Thirty-one four-seat tables fill the middle and atrium terrace, with sixteen table centers directly beneath the retained skylight. Cream marble with green and terra-cotta insets, seasonal flowers, transparent balcony panels, dark framing and brass handrails complete the brighter remodeled space. The structural columns, atrium, elevator and principal escalators remain.
@@ -9,7 +17,7 @@ A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, 
 
 Open `?finish=1990s#food` for the central dining room, `?finish=1990s#food-court-seating` for the atrium terrace, or `?finish=1990s#arcade` for the relocated Time-Out entrance. Restaurant displays, film props, discovery targets, the directory map and walking boundaries follow the selected era. Public links and Directory arrivals resolve the same coordinates, including already-resolved and cross-era bookmarks.
 
-**The 1980s Food Park retains its irregular original layout.** Its restaurant assignments follow Jared's supplied drawing, with each business carrying one principal storefront sign. Perry's Pizza, Kaboby, Mexican Dan's, New York Deli and Swensen's use photo-based lettering, colors and surrounds. The red carpet, white pipe rails, reddish chair backs, tiled planters and small indoor tree remain in the original mode. Open `?finish=1980s#food-court-signs` to compare the earlier arrangement.
+**The 1980s Food Park retains its irregular original layout.** Its restaurant assignments follow Jared's supplied drawing, with each business carrying one principal storefront sign and the colorful reference-based artwork described above. The red carpet, white pipe rails, reddish chair backs, tiled planters and small indoor tree remain in the original mode. Open `?finish=1980s#food-court-signs` to compare the earlier arrangement.
 
 The reconstruction follows [the supplied research brief and subsequent layout correction](tools/reference/food-court-renovation-1992.md). The reported main corridor is treated as circulation through an open dining room. The later recollection establishes the requested north/south frontage and arcade adjacency; exact bay widths, table counts and lease assignments remain modeling choices. The supplied full and cropped reference photographs are preserved beside the brief. The eastern terminus remains a bright, pale interior surface with an open sightline. `foodCourtRenovation.eastTerminus` supports `open-bright`, `opaque` and a provisional internal `glazed` screen without asserting a newly cut exterior window. No stair is deleted without evidence identifying the flight.
 

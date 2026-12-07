@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {retailTenantName} from './retail-tenants.mjs';
 import {paintSimplyItalian} from './simply-italian-sign.mjs';
+import {paintFoodCourt80} from './food-signs-1980s.mjs';
 
 // Lettering is drawn in physical proportions before being packed into texture sheets.
 const blockFace='"Court Block", "Arial Narrow", sans-serif';
@@ -283,6 +284,7 @@ function paintStore(g,width,id,name,style,era='photo'){
  const h=128,w=width,{finish,ground,edge,ink}=style;
  g.fillStyle=ground;g.fillRect(0,0,w,h);
  if(!name)return;
+ if(era==='brick'&&paintFoodCourt80(g,w,id))return;
  if(id===205){paintSimplyItalian(g,w);return}
  if(id===350){pacificMarquee(g,w,style);return}
  if(id===144){
