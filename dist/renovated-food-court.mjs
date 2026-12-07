@@ -62,23 +62,22 @@ export function buildRenovatedFoodCourt(ctx,{eastTerminus=foodCourtRenovation.ea
   }
  }
 
- // The documentary evidence supports the long sightline, but does not settle
- // whether the terminal wall had exterior glazing. The default is a pale,
- // skylit end wall with a high light cove, not an invented outdoor view.
+ // Keep the light cove above the eastern stores. The old full-height blank
+ // panel is removed so their counters, signs and depth remain visible.
+ // This high interior transom does not assert a new exterior window.
  const {a,b}=foodCourtRenovation.eastTerminus;
  if(eastTerminus!=='opaque'){
   const wash=material('renovated east skylight wash',0xf5f3e6,{emissive:0xdce5d9,emissiveIntensity:.16,roughness:.80});
-  panel(a,b,base+2.23,4.34,.035,wash);
-  panel(a,b,base+4.40,.15,.24,cream);
-  panel(a,b,base+4.31,.022,.28,glow);
-  panel(a,b,base+.11,.18,.045,green);
+  panel(a,b,base+4.77,.50,.035,wash);
+  panel(a,b,base+5.02,.08,.24,cream);
+  panel(a,b,base+4.52,.022,.28,glow);
   if(eastTerminus==='glazed'){
    // A provisional internal screen can be selected without altering the
    // historic outer-wall polygon or giving access through that wall.
    const shift=p=>[p[0]-.12/M,p[1]+.12/M],ga=shift(a),gb=shift(b);
-   quad([at(ga,base+.24),at(gb,base+.24),at(gb,base+4.22),at(ga,base+4.22)],glass);
+   quad([at(ga,base+4.55),at(gb,base+4.55),at(gb,base+4.99),at(ga,base+4.99)],glass);
    for(const t of [0,1/3,2/3,1]){
-    const p=mix(ga,gb,t);beam(p,base+.22,p,base+4.24,.045,metal,true);
+    const p=mix(ga,gb,t);beam(p,base+4.53,p,base+5.01,.045,metal,true);
    }
   }
  }

@@ -82,9 +82,11 @@ for(const prop of props){
 }
 for(const era of ['brick','photo']){
  const {progress,observer}=fresh(),prop=placeForEra(props.find(p=>p.id==='perrys-shift'),era);
- // Both footprints have a supported point just inside the doorway where the
- // counter jamb blocks a direct path to the nearby film-display viewpoint.
- const front=foodCourtFace(355,era),point=era==='brick'?[prop.p[0]+5.1,prop.p[1]-2.65]:front.point(.5+.28/front.w,-.155);
+ // Both footprints have supported floor on the opposite side of a solid.
+ // The later fixture follows the last serving window, so widening Perry's
+ // bay cannot silently move the test outside the discovery radius.
+ const front=foodCourtFace(355,era),lastWindow=front.windows.at(-1);
+ const point=era==='brick'?[prop.p[0]+5.1,prop.p[1]-2.65]:front.point((lastWindow[0]+lastWindow[1])/2,-.36);
  const state=stateAt(prop,era,{gx:point[0],gz:point[1]});
  state.yaw=Math.atan2(prop.target[0]-state.gx,state.gz-prop.target[1]);
  assert.ok(Math.hypot(state.gx-prop.p[0],state.gz-prop.p[1])*SCALE<1.8,'Nearby point is inside discovery radius');

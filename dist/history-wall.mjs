@@ -3,13 +3,13 @@ import {galleriaBrandColors,paintGalleriaHeritageMark} from './galleria-branding
 
 // The west end of the pretzel shop's block spans z=215–240 at x=201.
 // The Gap begins at z=241. The sign faces the public gallery on level three.
-// In the remodeled court that block is gone; mount the same board on the
-// east perimeter wall, with its visitor position south of the flower planter.
-const renovatedOffset=[80.92,-20];
+// In the remodeled court the east edge carries full-size food stores. Mount
+// a proportionally smaller copy on the west end of the south restaurant bank.
+// Its footprint follows that real wall instead of floating across the room.
 export const historyWallStop={
  id:'galleria-history',name:'Sherman Oaks Galleria history wall',level:2,
  p:[193.9,227.5],target:[201,227.5],pitch:.14,fov:95,
- eraOverrides:{photo:{p:[268,216.5],target:[281.92,207.5],fov:80}}
+ eraOverrides:{photo:{p:[176,138],target:[186.75,138],fov:78}}
 };
 export const historyEvents=[
  {date:'October 1980',lines:['The Galleria opened at Ventura and','Sepulveda. Charles Kober & Associates','designed its three-level, skylit atrium.']},
@@ -38,12 +38,12 @@ export function buildHistoryWall({base,panel,add,at,trim,variant}){
  });
  const texture=new T.CanvasTexture(board);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8;
  texture.name='Galleria history wall lettering';
- const face=new T.PlaneGeometry(6.45,2.15),y=base+1.99;
+ const face=new T.PlaneGeometry(6.45,2.15),photoFace=new T.PlaneGeometry(4.20,1.40),y=base+1.99;
  const mat=new T.MeshBasicMaterial({map:texture,toneMapped:false});
- for(const [era,offset] of [['brick',[0,0]],['photo',renovatedOffset]])variant(era,()=>{
-  const point=([x,z])=>[x+offset[0],z+offset[1]];
-  panel(point([200.68,216.97]),point([200.68,238.03]),y,2.20,.07,trim);
-  add(face,mat,at(point([200.54,227.5]),y),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-Math.PI/2));
+ for(const era of ['brick','photo'])variant(era,()=>{
+  const original=era==='brick';
+  panel(original?[200.68,216.97]:[186.43,131.23],original?[200.68,238.03]:[186.43,144.77],y,original?2.20:1.45,.07,trim);
+  add(original?face:photoFace,mat,at(original?[200.54,227.5]:[186.29,138],y),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-Math.PI/2));
  });
- face.dispose();
+ face.dispose();photoFace.dispose();
 }

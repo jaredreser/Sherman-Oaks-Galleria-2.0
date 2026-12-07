@@ -400,7 +400,7 @@ export function buildMall(worldScene) {
      const width=Math.min(2.7,w*.75),half=width/(2*w),lo=.5-half,hi=.5+half;
      const y=base+2.72;
      panel(point(lo,-1.75),point(hi,-1.75),y,.59,.19,wood);
-     mountedLettering(point(lo,-1.64),point(hi,-1.64),y,.54,id,name,'counter-menu');
+     mountedLettering(point(lo,-1.64),point(hi,-1.64),y,.54,id,name,'counter-menu',era||'photo');
      for(const t of [lo+.04,hi-.04]){
       const p=point(t,-1.75);beam(p,y+.28,p,base+RISE-.20,.018,black);
      }

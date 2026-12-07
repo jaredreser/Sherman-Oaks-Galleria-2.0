@@ -281,7 +281,7 @@ export function shopFace(b,i){
  const open=!isArcadeBlock(b) && w>=3 && inside(...point(.5,-1.45),b.poly) && inside(...approach,outer[f])
   && !layout[f].some(other=>other!==b&&inside(...approach,other.poly));
  // Perry's compact frontage retains a one-metre entry between its serving counters.
- const half=Math.min(.31,(b.ids[i]===355?.50:(b.doorWidth??2.1)/2)/w);
+ const half=Math.min(.31,(b.ids[i]===355?.50:(b.doorWidths?.[b.ids[i]]??b.doorWidth??2.1)/2)/w);
  const windows=open?[[0,.5-half],[.5+half,1]]:[[0,1]];
  return {point,open,w,windows};
 }

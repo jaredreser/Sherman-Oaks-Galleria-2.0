@@ -2,6 +2,8 @@ import * as T from './vendor/three.module.min.js';
 import {retailTenantName} from './retail-tenants.mjs';
 import {paintSimplyItalian} from './simply-italian-sign.mjs';
 import {paintFoodCourt80} from './food-signs-1980s.mjs';
+import {paintFoodCourt90,paintFoodMenu90} from './food-signs-1990s.mjs';
+import {foodCourtTenants90} from './food-court-tenants-1990s.mjs';
 
 // Lettering is drawn in physical proportions before being packed into texture sheets.
 const blockFace='"Court Block", "Arial Narrow", sans-serif';
@@ -105,6 +107,7 @@ const eraCustom={
 export function storefrontTreatment(id,era='photo'){
  id=Number(id);
  const variant=era==='brick'?'brick':'photo';
+ if(variant==='photo'&&foodCourtTenants90[id])return {...foodCourtTenants90[id].style,font:blockFace};
  return treatments[eraTreatments[variant][id]||(id===399?'wayfinding':bySuite.get(id)||'enamel')];
 }
 
@@ -285,6 +288,7 @@ function paintStore(g,width,id,name,style,era='photo'){
  g.fillStyle=ground;g.fillRect(0,0,w,h);
  if(!name)return;
  if(era==='brick'&&paintFoodCourt80(g,w,id))return;
+ if(era==='photo'&&paintFoodCourt90(g,w,id))return;
  if(id===205){paintSimplyItalian(g,w);return}
  if(id===350){pacificMarquee(g,w,style);return}
  if(id===144){
@@ -448,7 +452,9 @@ export function createShopSigns(){
  function paint(entry){
   const {sheet,px,py,id,name,width,style,face,era}=entry,{ctx}=sheet;
   ctx.save();ctx.beginPath();ctx.rect(px,py,cellW,cellH);ctx.clip();ctx.translate(px,py);ctx.scale(cellW/width,1);
-  if(face==='counter-menu')paintMenu(ctx,width,id,style);
+  if(face==='counter-menu'){
+   if(!(era==='photo'&&paintFoodMenu90(ctx,width,id)))paintMenu(ctx,width,id,style);
+  }
   else if(face==='comic-masthead'&&name){
    ctx.fillStyle=style.ground;ctx.fillRect(0,0,width,128);comicCitySign(ctx,width,style);
   }else paintStore(ctx,width,id,name,style,era);

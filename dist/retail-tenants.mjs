@@ -5,6 +5,8 @@
 // them for the later scene does not claim they opened in the 1990s.
 // Source: https://www.observedimpulse.com/2025/05/lets-digitally-recreate-original.html
 // Early directory: https://dbase1.lapl.org/webpics/calindex/documents/08/518842.pdf
+import {foodCourtTenantNames90} from './food-court-tenants-1990s.mjs';
+
 const earlyTenants=Object.freeze({
  144:'',
  106:'Kay-Bee Toys',
@@ -23,8 +25,7 @@ const laterTenants=Object.freeze({
  242:'Essex',
  233:'Hudson Goodman Jewelry',
  141:'Swiss Jewelers',
- 371:'Belgian Waffle',
- 363:'Fast and Natural'
+ ...foodCourtTenantNames90
 });
 
 // Empty names intentionally preserve unidentified bays without inventing a

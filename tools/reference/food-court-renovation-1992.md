@@ -22,6 +22,12 @@ metallic top rails, and light public floors. The filenames identify their
 role as the supplied early-1990s references; the exact date and photographer
 have not been independently established here.
 
+For release 120 Jared identified the missing east-side restaurant row and
+requested full-size stores along all three adjoining sides. This correction
+supersedes release 118's north/south-only frontage. The model now follows the
+retained diagonal eastern shell and its straight return, distributing the
+same fifteen serving fronts around the north, east and south perimeter.
+
 ## Documentary findings supplied by Jared
 
 - June 8, 1992 Los Angeles Times reporting described the food court under
@@ -44,7 +50,7 @@ have not been independently established here.
 | Element | Implemented treatment | Evidence status in the supplied synthesis |
 | --- | --- | --- |
 | Circulation | Broad central dining with a clear cross-court walking route | Reported main corridor interpreted with the later photographic and recollection correction |
-| Tenant banks | Food-service fronts on the north and south perimeter | Restaurants on both sides documented; cardinal placement requested by Jared; bay divisions estimated |
+| Tenant banks | Food-service fronts on the north, east and south perimeter | Three-sided placement follows Jared's subsequent photograph-based correction; bay divisions estimated |
 | Public area | Former stall footprints become circulation and dining space | Expansion documented; exact historical area unknown |
 | Atrium seating | Central tables extending onto the open atrium terrace | Supported by the supplied photographs and Jared's recollection |
 | Time-Out | North side, east of Sam Goody, with two intervening food storefronts | Jared's explicit correction; exact dimensions reconstructed |
@@ -52,8 +58,8 @@ have not been independently established here.
 | Railings | Transparent panels, dark framing, brass-toned top rails | Based on the supplied photograph interpretation |
 | Structural shell | Retained skylight, trusses, columns, void, lift and main escalators | Supported by before/after interpretation |
 | Stairs | No speculative deletions | Four removals reported, but individual flights not identified |
-| East terminus | Open sightline toward a pale, bright interior wall | Exterior window and any new wall opening unresolved |
-| Tenants | Existing game identities retained in configurable arrays | Exact 1992, 1993 and later lease assignments unresolved |
+| East terminus | High light cove above the eastern restaurant fronts | Exterior window and any new wall opening unresolved |
+| Tenants | Decade-wide sign options from the supplied logo PDF plus continuing model businesses | Exact 1992, 1993 and later lease assignments unresolved; see food-signs-1990s.md |
 
 ## Shared geometry contract
 
@@ -63,18 +69,21 @@ are estimates in the game's normalized tracing grid, not surveyed dimensions.
 North is decreasing z, east is increasing x, and the existing scale is retained.
 
 The western north bank runs along z115 from x153 to x181, with a divider at
-x163.5. Sandwiches Unlimited and Orange Julius occupy its two storefronts
-between Sam Goody and Time-Out. A second north bank runs along z145 from x208
-to x238. The south food bank runs along z224 from x198 to x278. All fifteen
-food-service fronts face north or south. Their existing later-era identities
-remain separate from the geometric divisions. The later Chipyard elsewhere
-in suite 352 remains in place.
+x166. California Crisp and Orange Julius occupy its two storefronts between
+Sam Goody and Time-Out. A second north bank runs along z145 from x186.75
+to x216. Seven eastern fronts run diagonally from `[216,145]` to `[267,197]`
+and then south to `[267,224]`. The south bank has four fronts along z224 from
+x198 to x267. All fifteen serving fronts are 4.03 to 5.3475 metres wide, with
+unscaled counter fittings. Generic restaurants retain at least 3.6 metres of
+working depth behind their serving face. These are reconstructed dimensions.
+The later Chipyard elsewhere in suite 352 remains in place.
 
-Thirty-one four-seat tables occupy the central dining area and atrium terrace;
-sixteen centers lie directly under the retained skylight. Full 1.05-metre
+Twenty-nine four-seat tables occupy the central dining area and atrium terrace.
+Full 1.05-metre
 chair footprints clear the structural shell, void, shops, columns and stair
 landings, with at least 0.65 metres between neighboring occupied footprints.
-The cross-court route between z164 and z172 remains clear without parallel
+The cross-court route between z164 and z172 remains clear up to the public
+approach to the eastern fronts, without parallel
 floor stripes or close restaurant walls. These counts and spacings are model
 choices, not recovered historical measurements. The shell and atrium are
 not enlarged or filled in.
@@ -98,13 +107,22 @@ north retail strip ends at x173, and relocated restrooms occupy x175 to x191,
 z65 to z87 with a south-facing entrance.
 
 The east-end setting accepts `open-bright` (default), `opaque`, or `glazed`.
-The optional glass is an internal screen within the unchanged exterior shell.
+Its light cove is above the eastern stores; the former full-height blank
+screen no longer hides their signs. Optional glass is a high internal transom
+within the unchanged exterior shell.
 Finding definitive evidence of an exterior window would require a later,
 explicit revision of the wall itself.
 
-Tenant names remain separate from geometric breakpoints. No invented rosters
-are assigned to 1992 or 1993 simply to populate a preset. New archival leasing
-evidence can update the identities without rebuilding the dining room.
+The history display mounts on the west end of the northeast food bank,
+centered at `[186.29,138]`, with its public reading position at `[176,138]`.
+Its original-era location and artwork remain unchanged.
+
+Tenant names remain separate from geometric breakpoints in
+`food-court-tenants-1990s.mjs`. The selected artwork draws from across the
+decade, including later 1990s references, rather than asserting one exact
+1992 or 1993 roster. New archival leasing evidence can update the identities
+without rebuilding the dining room. Less certain logos and installation
+dates are documented in `food-signs-1990s.md`.
 
 ## Verification boundaries
 
