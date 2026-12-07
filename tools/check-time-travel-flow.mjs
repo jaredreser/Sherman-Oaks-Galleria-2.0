@@ -49,6 +49,7 @@ import {imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveS
 import {insideCornerOffice} from '../dist/corner-office-plan.mjs';
 import {createTapSpeed} from '../dist/tap-speed.mjs';
 import {createCarMixtape} from '../dist/car-mixtape.mjs';
+import {createRoofMixtapePlayer} from '../dist/roof-mixtape-player.mjs';
 import {createGymRopeClimb} from '../dist/gymnastics-rope.mjs';
 import {insideGymnasticsBuilding} from '../dist/gymnastics-plan.mjs';
 import * as castleArcade from '../dist/castle-arcade-plan.mjs';
@@ -188,7 +189,9 @@ function harness(){
   camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
-  timeTravel:travel.createTimeTravelState(),modernReturn:null,noticeTimer:null,
+  // Legacy flow scenarios explicitly begin in the renovated mall. The actual
+  // production startup block is exercised separately below for new visits.
+  timeTravel:travel.createTimeTravelState('photo'),modernReturn:null,noticeTimer:null,
   deloreanSlot:driving.fleetHomes.findIndex(car=>car.profile==='DeLorean'),
   x:0,z:0,y:0,eyeY:0,yaw:0,pitch:0,viewId:null,driving:-1,carNearby:-1,
   walkFov:69,lensShift:0,leavingPhoto:false,boothReturn:null,dirty:false,ready:false,
@@ -213,6 +216,16 @@ function harness(){
   renderCastleArcadeLineup(container,handlers){calls.castleArcadeReader=handlers},document:{createElement:()=>element()},
   showTradeCounter(value){calls.tradeCounter=value},stockFor,showItem(index){calls.itemIndex=index},console};
  ctx.sound={trackIndex:0,trackCount:3,enabled:true,musicPlaying:true,playTrack(index){this.trackIndex=index;return true}};
+ const keepsake=get('keepsake-content'),actions=get('tape-actions'),art=get('tape-art');
+ keepsake.querySelector=selector=>selector==='.visit-actions'?actions:get(selector.slice(1));
+ keepsake.insertBefore=keepsake.append=actions.prepend=()=>{};
+ art.width=720;art.height=440;art.getContext=()=>new Proxy({},{get:()=>()=>{},set:()=>true});
+ const previousDocument=globalThis.document;
+ try{
+  globalThis.document={createElement:()=>element()};
+  ctx.roofMixtape=createRoofMixtapePlayer({container:keepsake,sound:ctx.sound,progress,
+   discover:(group,id)=>ctx.flow.recordDiscovery(group,id)});
+ }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument}
  ctx.carMixtape=createCarMixtape({button:get('car-song-next'),counter:get('car-song-index'),status:get('car-song-status'),sound:ctx.sound,progress,isDriving:()=>ctx.driving>=0});
  ctx.pressed=(...codes)=>codes.some(code=>ctx.keys.has(code));
  ctx.inWilderness=()=>ctx.timeTravel.era==='wilderness';
@@ -224,6 +237,51 @@ function harness(){
  vm.createContext(ctx);vm.runInContext(controllerSource,ctx,{filename:'walk-controller-flow.mjs'});
  return {ctx,get,calls,flow:ctx.flow};
 }
+// Exercise the actual URL/embedded-start bootstrap, including the real go()
+// routing and time-travel guard. Bare visits now begin in the original mall;
+// explicit links and era-specific destinations still retain their own era.
+const startupSource=source.slice(source.indexOf('const settings=new URLSearchParams('),source.indexOf("window.addEventListener('hashchange'"));
+assert(startupSource.includes('const initialPlace=linkedPlace('),'Production startup must be captured');
+const startupCases=[
+ {url:'/',era:'brick',view:'elevator-court'},
+ {url:'/?finish=1980s',era:'brick',view:'elevator-court'},
+ {url:'/?finish=1981',era:'brick',view:'elevator-court'},
+ {url:'/?finish=brick',era:'brick',view:'elevator-court'},
+ {url:'/?finish=1990s',era:'photo',view:'elevator-court'},
+ {url:'/?finish=photo',era:'photo',view:'elevator-court'},
+ {url:'/?finish=2000s',era:'modern',view:modern.modernPlaces[0].id},
+ {url:'/?finish=modern',era:'modern',view:modern.modernPlaces[0].id},
+ {url:'/?finish=unrecognized',era:'brick',view:'elevator-court'},
+ {url:'/?time=night#gymnastics-interior',era:'brick',view:'gymnastics-interior',time:'night'},
+ {url:'/?finish=1990s&time=sunset#theatre',era:'photo',view:'theatre',time:'sunset'},
+ {url:'/#bike-trip',era:'photo',view:'bike-trip'},
+ {url:'/?finish=1800s',era:'brick',view:'time-machine',past:true},
+ {url:'/#1800s',era:'brick',view:'time-machine',past:true},
+ {url:'/',embedded:'photo',era:'photo',view:'elevator-court'},
+ {url:'/?finish=1980s',embedded:'photo',era:'brick',view:'elevator-court'}
+];
+for(const spec of startupCases){
+ const test=harness(),e=test.ctx;
+ e.location.href=new URL(spec.url,'https://example.test/').href;e.window.location=e.location;
+ e.URLSearchParams=URLSearchParams;e.root.dataset.start='elevator-court';
+ if(spec.embedded)e.root.dataset.initialFinish=spec.embedded;
+ e.timeTravel=travel.createTimeTravelState();
+ vm.runInContext(startupSource,e,{filename:'production-startup.mjs'});
+ assert.equal(e.timeTravel.era,spec.era,spec.url+' startup era');
+ assert.equal(e.finishChoice.value,spec.era,spec.url+' selected control');
+ assert.equal(e.root.dataset.era,spec.era,spec.url+' scene identity');
+ assert.equal(e.eraButtons.find(b=>b.dataset.finish===spec.era).getAttribute('aria-pressed'),'true');
+ assert.equal(e.viewId,spec.view,spec.url+' destination');
+ assert.equal(e.timeChoice.value,spec.time||'day');
+ assert.equal(e.timeTravel.switches,0,'Initial loading must not consume an era change');
+ assert.equal(e.timeTravel.unlocked,false,'Initial links do not grant the DeLorean unlock');
+ if(spec.past)assert.equal(test.get('time-travel-message').textContent,'Enter the DeLorean to unlock the 1880s.');
+ test.flow.updateBookmark();
+ assert.equal(e.location.searchParams.get('finish'),{brick:'1980s',photo:'1990s',modern:'2000s'}[spec.era],'Copied bookmarks carry an explicit era');
+}
+console.log('Startup passed: '+startupCases.length+' actual bootstrap cases, 1980s default, explicit-era and embedded links, preserved lighting, safe 1880s gate and era-complete bookmarks.');
+if(process.argv.includes('--startup-only'))process.exit(0);
+
 const {ctx,get,calls,flow}=harness();
 function place(p,y=0){[ctx.x,ctx.z]=plan.world(p);ctx.eyeY=ctx.y=y}
 function pose(){return {x:ctx.x,z:ctx.z,y:ctx.y,eyeY:ctx.eyeY,yaw:ctx.yaw,pitch:ctx.pitch,viewId:ctx.viewId,driver:ctx.driving}}
@@ -607,7 +665,7 @@ const bikeStop=plan.places.find(p=>p.id==='bike-trip');assert(bikeStop);
 assert.equal(bikeStop.finish,'photo','The bike shortcut must select its actual era');
 assert(bf.changeFinish('brick'));
 assert(bf.go(bikeStop,true));assert.equal(b.timeTravel.era,'photo');
-assert.equal(b.location.searchParams.get('finish'),null,'The 1990s bike bookmark uses the default photo era');
+assert.equal(b.location.searchParams.get('finish'),'1990s','The 1990s bike bookmark preserves its era when the game defaults to the 1980s');
 assert.equal(b.location.hash,'#bike-trip');
 assert.equal(plan.heightAt(b.bike.s.x,b.bike.s.z,b.bike.s.h,0,false),b.bike.s.h,'The 1990s bike start needs a real, open floor');
 bf.bikePrompt(...plan.grid([b.x,b.z]));
@@ -1522,7 +1580,7 @@ function powerSlot(id){
  ef.driveMode(slot);powerPose(e,car);ef.updateVehiclePowerControls();
  assert.equal(eg('vehicle-power-controls').hidden,false);
  assert.equal(eg('vehicle-power-action').hidden,true,'An always-on ghost ability has no toggle');
- assert.match(eg('vehicle-power-status').textContent,/Always on/);
+ assert.equal(eg('vehicle-power-status').textContent,'Ghost mode');
  assert.doesNotMatch(eg('drive-hint').textContent,/\bF\b/,'Ecto-1 must not advertise an activation key');
  assert.equal(eg('flight-controls').hidden,true);
  const before={power:car.power,flightMode:car.flightMode,raceMode:car.raceMode};
@@ -1550,7 +1608,7 @@ console.log('Ghost ability controller passed: automatic behavior, no F toggle, r
  assert.equal(button.getAttribute('aria-pressed'),'false');assert.equal(button.textContent,'Racing on · F');
  button.onclick();
  assert.equal(car.raceMode,true);assert.equal(button.getAttribute('aria-pressed'),'true');
- assert.equal(button.textContent,'Racing off · F');assert.match(eg('vehicle-power-status').textContent,/Racing mode on/);
+ assert.equal(button.textContent,'Racing off · F');assert.equal(eg('vehicle-power-status').textContent,'Racing');
  assert.match(eg('drive-hint').textContent,/F racing/);
  e.panel.open=true;ef.activateCurrentVehiclePower();assert.equal(car.raceMode,true,'A modal must suspend racing toggles');e.panel.open=false;
  button.onclick();assert.equal(car.raceMode,false);assert.equal(button.getAttribute('aria-pressed'),'false');
@@ -1582,13 +1640,14 @@ console.log('Ferrari controller passed: actual action button, racing toggle, acc
  assert(landed,'Turbo Boost must land using production gravity and collision');
  powerPose(e,car);ef.updateVehiclePowerControls();
  assert(car.powerCooldown>0,'This landing must leave a measurable recharge interval');
- assert.equal(button.disabled,true);assert.match(eg('vehicle-power-status').textContent,/recharging/);
+ assert.equal(button.disabled,true);assert.equal(eg('vehicle-power-status').textContent,'Recharging');
  const recharge=car.powerCooldown;ef.activateCurrentVehiclePower();
  assert(!car.airborne);assert.equal(car.powerCooldown,recharge);assert.match(eg('time-travel-message').textContent,/recharging/);
  for(let frame=0;frame<180;frame++)driving.advanceCar(car,{brake:true},1/60,true,ef.otherObstacle);
  powerPose(e,car);ef.updateCarPrompt(car.x,car.z);
  assert.equal(car.speed,0);assert.equal(button.disabled,false);assert.equal(button.textContent,'Turbo Boost · F');
- assert.equal(eg('car-action').disabled,false);assert.match(eg('car-action').textContent,/^Exit KITT/);
+ assert.equal(eg('car-action').disabled,false);assert.equal(eg('car-action').textContent,'Exit · E');
+ assert.equal(eg('car-action').title,'Exit Knight Rider KITT','The compact exit control retains its vehicle identity in the title');
  ef.toggleCar();assert.equal(e.driving,-1);assert(Math.abs(e.y)<.15);
  assert(!driving.carContains(car,...plan.grid([e.x,e.z]),e.y),'Grounded exit must place the visitor beside KITT');
  assert.equal(eg('vehicle-power-controls').hidden,true);

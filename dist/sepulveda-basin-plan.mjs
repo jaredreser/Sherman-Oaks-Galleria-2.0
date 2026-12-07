@@ -1,3 +1,4 @@
+import {roundStreetPath,onStreetSurface} from './street-geometry.mjs';
 // Compact recreation grounds south of US 101. Hayvenhurst separates Lake
 // Balboa on the west from the wildlife grounds and drivable dam on the east.
 const freeze=Object.freeze,M=.31,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -43,13 +44,15 @@ export const basinLakes=freeze([
 export const basinCreek=freeze({id:'haskell-creek',name:'Haskell Creek',halfWidth:6,height:.018,points:freeze([
  [-1000,-1030],[-1018,-895],[-1018,-780],[-1000,-700],[-1018,-600],[-1018,-560],[-975,-510],[-930,-510]
  ].map(point))});
-const road=(id,name,points,halfWidth=20)=>freeze({id,name,points:freeze(points.map(p=>point(p.length===2?[...p,0]:p))),halfWidth,height:0});
+const road=(id,name,points,halfWidth=20,route=points)=>freeze({id,name,controlPoints:freeze(points.map(point)),points:freeze(roundStreetPath(route,halfWidth).map(p=>point(p.length===2?[...p,0]:p))),halfWidth,height:0});
 export const basinRoads=freeze([
  // Preserve the established northern Burbank connection to Castle Park and
  // the airport approach. Recreation entrances themselves now lie south of101.
  road('burbank','Burbank Boulevard',[[501,-1480],[-270,-1480],[-350,-1560],[-390,-1760],[-520,-1840],[-520,-2070],[-1530,-2070]],22),
- road('basin-west-access','Basin access road',[[-1060,-300],[-1515,-300]],21),
- road('balboa','Balboa Boulevard',[[-1515,-300],[-1515,-1025],[-1060,-1025]],19),
+ // Let the connecting Balboa route own the entire bend. Two independent
+ // flat-ended roads at this corner would leave a square notch in the turn.
+ road('basin-west-access','Basin access road',[[-1060,-300],[-1515,-300]],21,[[-1060,-300],[-1430,-300]]),
+ road('balboa','Balboa Boulevard',[[-1515,-300],[-1515,-1025],[-1060,-1025]],19,[[-1430,-300],[-1515,-300],[-1515,-1025],[-1060,-1025]]),
  road('woodley','Woodley Avenue',[[-1060,-600],[-1030,-600]],12),
  road('dam-approach','Sepulveda Dam approach',[[-1060,-210],[-1020,-210]],19),
  road('lake-balboa-access','Lake Balboa picnic access',[[-1515,-520],[-1150,-520]],13),
@@ -182,7 +185,7 @@ export function basinDamFootprintHeight(centerX,centerZ,x,z){
  if(beyond<=0||beyond>42||Math.abs(p.side)>L.halfWidth)return undefined;
  return L.height+beyond*(L.height-L.startHeight)/p.length;
 }
-export function basinRoadAt(x,z,margin=0){return basinRoads.find(r=>basinPathDistance(x,z,r.points)<=r.halfWidth+margin)}
+export function basinRoadAt(x,z,margin=0){return basinRoads.find(r=>onStreetSurface(r,x,z,margin)||margin>0&&basinPathDistance(x,z,r.controlPoints)<=r.halfWidth+margin)}
 export function basinReservedAt(x,z,margin=0){
  const launchReserved=basinDam.launches.some(L=>basinInsideRect(x,z,L.axis==='x'?[L.startX,L.centerZ-L.halfWidth,L.lipX,L.centerZ+L.halfWidth]:[L.centerX-L.halfWidth,L.lipZ,L.centerX+L.halfWidth,L.startZ],margin+4));
  return launchReserved||basinLawnPlots.some(p=>basinInsidePolygon(x,z,p)||basinPathDistance(x,z,[...p,p[0]])<margin)||basinInsideRect(x,z,futureAirportParcel,margin)||!!basinRoadAt(x,z,margin+5)||basinLandingClearances.some(b=>basinInsideRect(x,z,b,margin));

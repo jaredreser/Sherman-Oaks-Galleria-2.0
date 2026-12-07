@@ -1,4 +1,6 @@
 import * as T from './vendor/three.module.min.js';
+import {prepareLocalStreets,buildLocalStreets,buildJoinedWalks} from './local-street-paving.mjs';
+import {clipStreetLine} from './street-geometry.mjs';
 import {valleyCollege as site,valleyCollegeAthleticsPoint as athleticPoint,valleyCollegeAthleticsNormal as athleticNormal,valleyCollegeAthleticsYaw as athleticYaw} from './valley-college-plan.mjs';
 import {buildGymnastics} from './gymnastics.mjs';
 
@@ -41,13 +43,8 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
  const physical=(s,m)=>block(s.bounds,s.bottom,s.top,m);
  const stroke=(a,b,y,width,m)=>panel(a,b,y,.009,width,m);
  const lineLoop=(points,y,width,m)=>{for(let i=0;i<points.length;i++)stroke(points[i],points[(i+1)%points.length],y,width,m)};
- const flatPath=(points,width,y,m)=>{
-  for(let i=1;i<points.length;i++){
-   const a=points[i-1],b=points[i],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),nx=-dz/length*width/2,nz=dx/length*width/2;
-   shape([[a[0]+nx,a[1]+nz],[a[0]-nx,a[1]-nz],[b[0]-nx,b[1]-nz],[b[0]+nx,b[1]+nz]],[],y,m);
-  }
-  for(const p of points){const r=width/2;shape(Array.from({length:16},(_,i)=>[p[0]+Math.cos(i*Math.PI/8)*r,p[1]+Math.sin(i*Math.PI/8)*r]),[],y,m)}
- };
+ const roads=prepareLocalStreets(site.drives);
+ const parkingStroke=(a,b,y,width,m)=>{for(const [p,q] of clipStreetLine(a,b,roads.map(r=>r.clearance)))stroke(p,q,y,width,m)};
  function plane(p,y,width,height,normal,m,atlasRow){
   const g=new T.PlaneGeometry(width,height);
   if(atlasRow!==undefined){const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,1-(atlasRow+1)/labels.length+uv.getY(i)/labels.length)}
@@ -93,23 +90,21 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
   flat(p.bounds,.018,asphalt);
   if(p.axis==='z')for(const x of p.rows){
    const edge=x+p.side*17;
-   for(let z=p.z0;z<=p.z1;z+=9)stroke([x,z],[edge,z],.033,.075,paint);
-   stroke([x,p.z0],[x,p.z1],.033,.075,paint);
+   for(let z=p.z0;z<=p.z1;z+=9)parkingStroke([x,z],[edge,z],.033,.075,paint);
+   parkingStroke([x,p.z0],[x,p.z1],.033,.075,paint);
   }
   else for(const z of p.rows){
    const toward=z<-940?1:-1,edge=z+toward*17;
-   for(let x=p.x0;x<=p.x1;x+=9)stroke([x,z],[x,edge],.033,.075,paint);
-   stroke([p.x0,z],[p.x1,z],.033,.075,paint);
+   for(let x=p.x0;x<=p.x1;x+=9)parkingStroke([x,z],[x,edge],.033,.075,paint);
+   parkingStroke([p.x0,z],[p.x1,z],.033,.075,paint);
   }
  }
- for(const drive of site.drives){
-  flatPath(drive.points,drive.width+5,.020,paving);flatPath(drive.points,drive.width,.025,asphalt);
-  for(let i=1;i<drive.points.length;i++){
-   const a=drive.points[i-1],b=drive.points[i],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
-   for(let k=12;k<length-12;k+=25){const t=k/length,u=Math.min(k+10,length)/length;stroke(a.map((v,j)=>v+(b[j]-v)*t),a.map((v,j)=>v+(b[j]-v)*u),.039,.09,paint)}
-  }
- }
- for(const path of site.paths)flatPath(path.points,path.width,.027,paving);
+ buildLocalStreets({roads,shape,panel,asphalt,paving,paint,parking:site.parking.map(p=>[rectangle(p.bounds)])});
+ // These two doors previously depended on a circular endpoint pad. Extend
+ // the existing path straight to the actual doorway with a flat threshold.
+ const doorPaths={'student-patio-walk':'student-union','athletic-center-walk':'athletic-center'};
+ const walks=site.paths.map(path=>doorPaths[path.id]?{...path,points:[...path.points,site.buildings.find(b=>b.id===doorPaths[path.id]).door.p]}:path);
+ buildJoinedWalks(walks,shape,.027,paving);
  flat([1026,-1338,1362,-1107],.024,paving);
  for(const lawn of site.quad.lawns)shape(lawn,[],.030,grass);
  flat([1217,-1181,1427,-1114],.027,paving);

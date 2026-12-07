@@ -15,6 +15,7 @@ import * as T from './vendor/three.module.min.js';
 import {cabinetArtFor} from './arcade-art.mjs';
 import {castleArcadeBounds,castleArcadeFloor,castleArcadeCabinets,castleArcadeFeatures} from './castle-arcade-plan.mjs';
 import {polishedStone,courtReflection,rustCarpet,benchTimber} from './atrium-finishes.mjs';
+import {joinedFloorTrim,unionFloorTrim,originalFloorTrim} from './storefront-floor-trim.mjs';
 import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
 import {paintAnchorStoreSign} from './anchor-store-signs.mjs';
 import {resolveStorefrontPresentation} from './storefront-sign-placement.mjs';
@@ -296,7 +297,9 @@ export function buildMall(worldScene) {
   beam(a.slice(0,2),a[2],b.slice(0,2),b[2],size,kind==='rib'?cream:rail,true);
  }
  // The same direction is used for displays and collision geometry.
+ const floorTrimPolygons=[[],[],[]];
  function shopRow(b,level,base,era){
+  const floorTrimEdges=[];
   const lengths=b.front.slice(1).map((z,i)=>Math.hypot(z[0]-b.front[i][0],z[1]-b.front[i][1]));
   const longest=new Map();b.ids.forEach((id,i)=>{if(!longest.has(id)||lengths[i]>lengths[longest.get(id)])longest.set(id,i)});
   if(!isArcadeBlock(b))shape(b.poly,[],base+RISE-.20,underside);
@@ -425,8 +428,15 @@ export function buildMall(worldScene) {
      const p=point(t,-1.75);beam(p,y+.28,p,base+RISE-.20,.018,black);
     }
    }
-   panel(point(0,.62),point(1,.62),base+.014,.023,1.22,paving);
+   // Preserve the later tile scene's exact strips. The original carpet gets
+   // one joined surface, with no square ends or coplanar seams at each shop.
+   if(era!=='brick')variant(renovated,()=>panel(point(0,.62),point(1,.62),base+.014,.023,1.22,paving));
+   if(era!=='photo'){
+    const p=point(.5),n=point(.5,1);
+    floorTrimEdges.push({a:b.front[i],b:b.front[i+1],normal:[n[0]-p[0],n[1]-p[1]]});
+   }
   }
+  if(floorTrimEdges.length)floorTrimPolygons[level].push(...joinedFloorTrim(floorTrimEdges,SCALE));
  }
  for(let f=0;f<3;f++){
   const y=f*RISE,cut=f?[holes[f]]:[];
@@ -472,6 +482,13 @@ export function buildMall(worldScene) {
    // Include their soffits and service walls, and the trimmed north retail row.
    if(f===2&&index>=3&&index<=7)variant(original,()=>draw('brick'));
    else draw();
+  });
+  variant(original,()=>{
+   const top=y+originalFloorTrim.top,bottom=y+originalFloorTrim.bottom;
+   for(const {poly,holes} of unionFloorTrim(floorTrimPolygons[f])){
+    shape(poly,holes,top,paving);
+    for(const ring of [poly,...holes])for(const [a,b] of edges(ring))quad([at(a,bottom),at(a,top),at(b,top),at(b,bottom)],paving);
+   }
   });
   for(const room of retailRooms.filter(r=>r.level===f)){
    if(hasStockEraChange(room.id)){

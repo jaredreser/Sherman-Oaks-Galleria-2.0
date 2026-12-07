@@ -1,7 +1,33 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Gymnastics, car music and three films at La Reina (release 127)
+## Atrium storefronts, smoother edges and a 1980s welcome (release 128)
+
+**New visits begin in the 1980s.** The era buttons, Directory selector and initial scene agree on the original mall, with rust carpet, a brick court and white rails. Explicit links to the 1990s and 2000s still open their requested era. Copied 1990s bookmarks now include `finish=1990s`, so they keep working when opened from the new default. Lighting choices and the existing time-travel rules remain.
+
+**KB Toys now faces the central atrium from Foot Locker's former diagonal storefront.** Foot Locker moves one bay along into the neighboring Limited storefront, and that Limited moves into KB's former bay. Both the 1980s and 1990s use this three-way rotation.
+
+| Store | New location |
+| --- | --- |
+| Kay-Bee / KB Toys | Foot Locker's former diagonal bay, visible from the central atrium |
+| Foot Locker | The adjacent Limited bay toward the central court |
+| Limited | KB's former east-facing bay |
+
+The complete toy and shoe rooms move with their entrances, shelves, period merchandise and existing visits. Their familiar period signs remain attached to the same stores. Spicoli's checkerboard Vans display and its film discovery move with Foot Locker. The rooms retain their floor areas and full shelf-wall lengths; KB's tapered room is mirrored to fit its new frontage.
+
+**The original mall's pale carpet edging follows each storefront run continuously.** Joined corners replace the separate strip ends that produced triangular gaps and overlapping wedges. The existing arcade and cinema openings stay open, and the 1990s tile treatment retains its established strips.
+
+**Street joins and road ends now follow coherent pavement boundaries.** Artificial endpoint disks are removed from the public access roads, Hayvenhurst, Fashion Square and Valley College. Bends are rounded, pavement joins meet continuously, and lane and parking paint stops at the junction openings. Southern Hayvenhurst has a compact squared apron connected to the existing driveway and steps; its north end continues into the street. The college's Union and athletic-center walks reach their existing doors. The original palms, basin trees, buildings, gym entrance and intentionally round features such as the fountain, running track and helipads remain.
+
+The former Valley Tailors storefront on Sepulveda now reads **Cea-Lo L.A. Soul Food**. Its restaurant identity uses the existing west-facing building, doorway and sidewalk. This is Jared's requested placement in the reconstruction; the building retains its existing closed scenery interior.
+
+The [release preview](tools/reference/storefront-roads-startup-128-preview.jpg) and [combined verification receipt](tools/reference/storefront-roads-startup-128-checks.json) collect the startup, storefront, merchandise, carpet, road and native-scene review evidence. The focused retail check uses the actual central-atrium standing point and production geometry to verify both new signs, entrances, shelf contents and the moved film discovery.
+
+Verification includes **thirty approved final scene views** and **fourteen additional startup/seasonal fallback samples**, all bound to the same frozen source. The focused startup run passes sixteen actual bootstrap cases, and the time-travel/portal check passes separately. The still-image refresh replaces 166 files and adds two AVIF companions across 84 sheets and 167 visible cells; the other 110 catalog files remain byte-identical. All 289 runtime files match the frozen manifest.
+
+**Known verification limitation:** the wider controller suite stops after twenty-nine completed sections at an inherited Perry’s Pizza fixture that expects the restaurant in both classic eras. Perry’s existing bookmark is 1980s-only, and the unchanged controller sends visitors to the current food court when changing decades there. The retained release-127 source has the same bookmark and routing functions. The focused startup, time-travel and requested-change checks pass; a complete-suite pass is not claimed. Native scene lighting is approximate, and these checks do not measure browser GPU performance.
+
+## Previous update: Gymnastics, car music and three films at La Reina (release 127)
 
 **The college's former Arts & Humanities block becomes a larger, enterable Gymnastics building.** Jared's two interior photographs guide the open training hall: blue landing mats and spring floor, red runways, a foam pit, black roof trusses, yellow overhead ducts, balance beams, uneven bars, a high bar and a vault station. The model adapts those features to the game's campus and leaves a continuous route from the west entrance through the equipment. The training hall appears in all three developed eras.
 

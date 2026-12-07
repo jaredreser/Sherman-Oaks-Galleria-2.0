@@ -32,7 +32,20 @@ python tools/native-review/render.py /tmp/galleria-photo \
 ```
 
 Use `brick` and `modern` for the other developed eras. Both Node tools accept
-an optional final argument pointing to another frozen `dist` directory.
+an optional argument pointing to another frozen `dist` directory. The exporter
+also accepts an environment after that directory: `ordinary` (the default),
+`retrowave`, or `xmas`. For example:
+
+```sh
+node tools/native-review/export.mjs /tmp/galleria-retrowave brick /tmp/frozen-dist retrowave
+node tools/native-review/export.mjs /tmp/galleria-christmas modern /tmp/frozen-dist xmas
+```
+
+Capture these environments separately before refreshing their fallback cells.
+Retrowave captures the production ground-grid shader, classified materials,
+mountains and hidden distant scenery. Christmas captures the production holiday
+and snow geometry. Select the matching lighting mode when rendering each one.
+An ordinary capture cannot stand in for either environment.
 The export contains `scene.bin`, `scene.json`, `lighting.json`, the complete
 set of used texture PNGs and `manifest.json`. The lighting export records both
 production indoor and outdoor configurations; select the indoor configuration
@@ -44,6 +57,7 @@ verification. Freeze production source before capturing all required eras.
 Frames use names such as `photo-airwolf-day.png`. The default render size is
 1920 by 1152, downsampled to 960 by 576. View and projection matrices stay
 separate to preserve the production depth behavior of thin sign artwork.
+An optional `lensShift` uses the production projection offset.
 Transparent textures, alpha cutouts, vertex and instance colors, material
 sides and primitive types come from the scene. `--mask-regex` provides a
 depth-tested white-on-black material-name mask and a visible-pixel count.

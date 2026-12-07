@@ -71,7 +71,8 @@ uniform sampler2D atlas;
 uniform vec2 rep,off;
 uniform vec3 base,emit,keyDirection,fillDirection,hemiSky,hemiGround,keyColor,fillColor,fogColor;
 uniform float alpha,cut,hasMap,mapSrgb,basic,emitTex,exposure,fogNear,fogFar,fogDensity,hasFog;
-uniform float maskMode,selected;
+uniform float maskMode,selected,retroGround,retroMaxHeight;
+// RETROWAVE_SHADER
 vec3 srgb(vec3 v){
  return mix(v*12.92,1.055*pow(max(v,vec3(.00001)),vec3(1./2.4))-.055,step(vec3(.0031308),v));
 }
@@ -102,11 +103,16 @@ void main(){
  vec3 sampled=mapSrgb>.5?linearColor(t.rgb):t.rgb;
  vec3 albedo=base*vertexColor.rgb*(hasMap>.5?sampled:vec3(1.));
  vec3 color;
- if(basic>.5)color=srgb(albedo);
+ if(basic>.5){
+  if(retroGround>.5)color=srgb(aces(mix(albedo,retrowaveGround(pos),retrowaveGroundMask(pos,retroMaxHeight))));
+  else color=srgb(albedo);
+ }
  else{
   vec3 ambient=mix(hemiGround,hemiSky,clamp(n.y*.5+.5,0.,1.));
   vec3 diffuse=ambient+keyColor*max(dot(n,keyDirection),0.)+fillColor*max(dot(n,fillDirection),0.);
-  color=srgb(aces(albedo*diffuse+emit*(emitTex>.5?sampled:vec3(1.))));
+  vec3 radiance=albedo*diffuse+emit*(emitTex>.5?sampled:vec3(1.));
+  if(retroGround>.5)radiance=mix(radiance,retrowaveGround(pos),retrowaveGroundMask(pos,retroMaxHeight));
+  color=srgb(aces(radiance));
  }
  float fogAmount=fogDensity>0.?1.-exp(-fogDensity*fogDensity*cameraDepth*cameraDepth):smoothstep(fogNear,fogFar,cameraDepth);
  color=mix(color,srgb(fogColor),fogAmount*hasFog);
@@ -282,7 +288,10 @@ class SceneRenderer:
         for index, size, offset in [(0, 3, 0), (1, 3, 12), (2, 2, 24), (3, 4, 32)]:
             glEnableVertexAttribArray(index)
             glVertexAttribPointer(index, size, 0x1406, 0, 48, offset)
-        self.program = prog(VERTEX, FRAGMENT)
+        grid_shader = self.scene.get('retrowaveShader') or 'vec3 retrowaveGround(vec3 p){return vec3(0.);}\nfloat retrowaveGroundMask(vec3 p,float h){return 0.;}'
+        if any(r.get('retrowaveGround') for r in self.records) and not self.scene.get('retrowaveShader'):
+            raise ValueError('Retrowave ground requires its captured production shader')
+        self.program = prog(VERTEX, FRAGMENT.replace('// RETROWAVE_SHADER', grid_shader))
         self.uniforms = Uniforms(self.program)
         self.skies, self.textures, self.texture_wrap = {}, {}, {}
         glPixelStorei(0x0CF5, 1)  # GL_UNPACK_ALIGNMENT
@@ -340,6 +349,7 @@ class SceneRenderer:
             raise ValueError('Each camera needs eye/look world-space vectors')
         view = look_at(cam['eye'], cam['look'])
         projection = perspective(cam['fov'], self.width / self.height, cam.get('near', .065), cam.get('far', 2250.))
+        projection[1, 2] += float(cam.get('lensShift', 0))
         config = self.lighting[lighting_key]
         glBindVertexArray(self.vao)
         glViewport(0, 0, self.width, self.height)
@@ -416,6 +426,8 @@ class SceneRenderer:
                     'emitTex': int(record.get('emissiveMap', record.get('emmapped', False))),
                     'hasFog': int(bool(fog) and record.get('fog', True)),
                     'selected': int(self.selected[index]),
+                    'retroGround': int(record.get('retrowaveGround', False)),
+                    'retroMaxHeight': record.get('retrowaveGroundMaxHeight', 0),
                 }.items():
                     uniform.value(name, value)
                 glDrawArrays(0x0001 if record.get('primitive') == 'lines' else 0x0004, record['first'], record['count'])

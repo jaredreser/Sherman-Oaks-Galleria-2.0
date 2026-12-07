@@ -1,4 +1,4 @@
-import {venturaCenterZ,sepulvedaCenterX,hayvenhurstRoad,hayvenhurstAsphalt,hayvenhurstNorthAsphalt} from './road-grid.mjs';
+import {venturaCenterZ,sepulvedaCenterX,hayvenhurstRoad,hayvenhurstPlantingEnvelope} from './road-grid.mjs';
 import {regionalRoads,pointNearRiver} from './regional-roads-plan.mjs';
 import {freewayDeck,freewayRamps,rampSection,westShift,camarillo,serviceStreet} from './freeway-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
@@ -82,7 +82,7 @@ function clearRoad(x,z){
  if(fashionSquareReservedAt(x,z,7))return false;
  if(basinReservedAt(x,z,5))return false;
  if(Math.abs(z-venturaCenterZ(x))<48||Math.abs(x-sepulvedaCenterX(z))<47)return false;
- if(near(x,z,hayvenhurstAsphalt,7)||near(x,z,hayvenhurstNorthAsphalt,7))return false;
+ if(hayvenhurstPlantingEnvelope.some(poly=>near(x,z,poly,7)))return false;
  const localX=x-westShift(z);
  if(z>=freewayDeck.north-15&&z<=freewayDeck.south+15&&localX>freewayDeck.west-9&&localX<freewayDeck.east+9)return false;
  if(z<serviceStreet.south+10&&z>-1420&&localX>serviceStreet.west-8&&localX<serviceStreet.east+8)return false;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Export the actual production scene, Canvas artwork, and sky/light state for
 // offline GLES review. This does not modify the game or imitate its geometry.
-// Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern] [DIST]
+// Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern] [DIST] [ordinary|retrowave|xmas]
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {readdirSync,readFileSync,writeFileSync,mkdirSync,existsSync,openSync,writeSync,closeSync} from 'node:fs';
@@ -9,9 +9,9 @@ import {resolve,relative,dirname,isAbsolute,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {endianness} from 'node:os';
 
-const [outputArg,era='photo',distArg]=process.argv.slice(2);
-if(!outputArg||!['photo','brick','modern'].includes(era)){
- console.error('Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern] [DIST]');
+const [outputArg,era='photo',distArg,environment='ordinary']=process.argv.slice(2);
+if(!outputArg||!['photo','brick','modern'].includes(era)||!['ordinary','retrowave','xmas'].includes(environment)){
+ console.error('Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern] [DIST] [ordinary|retrowave|xmas]');
  process.exit(2);
 }
 const output=resolve(outputArg),dist=resolve(distArg||fileURLToPath(new URL('../../dist',import.meta.url)));
@@ -126,8 +126,13 @@ const [{buildMall},{createMotorcars},{createMallLighting}]=await Promise.all([mo
 const root=new T.Scene();root.name='Production Galleria world';
 const model=buildMall(root);
 model.setFinish(era!=='brick');model.setModern(era==='modern');
-model.setChristmas(false);model.setSnow(false);model.setFreewayVisible(true);
+model.setChristmas(environment==='xmas');model.setSnow(environment==='xmas');model.setFreewayVisible(true);
 const motors=createMotorcars(root);motors.setEra(era);
+let retrowaveShader=null;
+if(environment==='retrowave'){
+ const {createRetrowaveEnvironment,retrowaveGroundGLSL}=await mod('retrowave-environment.mjs');
+ createRetrowaveEnvironment(root).setEnabled(true);retrowaveShader=retrowaveGroundGLSL;
+}
 await settleImages();root.updateMatrixWorld(true);
 log('artwork-ready',{loads:pendingLoads.length,assets:Object.keys(assets).length});
 mkdirSync(output,{recursive:true});mkdirSync(resolve(output,'textures'),{recursive:true});
@@ -214,7 +219,7 @@ function materialRecord(batch,first){
  const emissive=(m.emissive?.toArray()||[0,0,0]).map(value=>value*(m.emissiveIntensity??1));
  const tex=textureDescription(m.map);
  const emissiveTex=textureDescription(m.emissiveMap);
- return {name:[...batch.names].join(' | '),materialName:m.name||m.type,first,count:batch.count,color,emissive,alpha:m.opacity??1,cut:m.alphaTest||0,side:m.side??T.FrontSide,basic:!!(m.isMeshBasicMaterial||m.isLineBasicMaterial),transparent:!!m.transparent,fog:m.fog!==false,primitive:batch.primitive,tex,emissiveMap:!!m.emissiveMap,emmapped:!!m.emissiveMap,emissiveTex,depthWrite:m.depthWrite!==false,depthTest:m.depthTest!==false,toneMapped:m.toneMapped!==false,polygonOffset:!!m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor||0,polygonOffsetUnits:m.polygonOffsetUnits||0};
+ return {name:[...batch.names].join(' | '),materialName:m.name||m.type,first,count:batch.count,color,emissive,alpha:m.opacity??1,cut:m.alphaTest||0,side:m.side??T.FrontSide,basic:!!(m.isMeshBasicMaterial||m.isLineBasicMaterial),transparent:!!m.transparent,fog:m.fog!==false,primitive:batch.primitive,tex,emissiveMap:!!m.emissiveMap,emmapped:!!m.emissiveMap,emissiveTex,depthWrite:m.depthWrite!==false,depthTest:m.depthTest!==false,toneMapped:m.toneMapped!==false,polygonOffset:!!m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor||0,polygonOffsetUnits:m.polygonOffsetUnits||0,...(m.userData?.retrowaveGround?{retrowaveGround:true,retrowaveGroundMaxHeight:m.userData.retrowaveGroundMaxHeight}:{})};
 }
 
 const STRIDE=12,CHUNK_VERTICES=8190;
@@ -284,7 +289,7 @@ outputs['scene.bin']=geometryHash.digest('hex');
 const triangles=records.filter(r=>r.primitive==='triangles').reduce((n,r)=>n+r.count/3,0);
 const lineSegments=records.filter(r=>r.primitive==='lines').reduce((n,r)=>n+r.count/2,0);
 function saveJson(file,value){const data=JSON.stringify(value,null,2)+'\n';writeFileSync(resolve(output,file),data);outputs[file]=hash(data)}
-saveJson('scene.json',{stride:STRIDE,era,units:'metres',records,bounds:[minimum,maximum],vertices:total,triangles,lineSegments,sourceModuleDigest:moduleDigest});
+saveJson('scene.json',{stride:STRIDE,era,environment,retrowaveShader,units:'metres',records,bounds:[minimum,maximum],vertices:total,triangles,lineSegments,sourceModuleDigest:moduleDigest});
 log('geometry-ready',{records:records.length,vertices:total,triangles,lineSegments,textures:pngFiles.size,...counts});
 
 const lightScene=new T.Scene(),renderer={shadowMap:{needsUpdate:false},toneMappingExposure:1};
@@ -314,6 +319,6 @@ saveJson('lighting.json',lighting);
 const after=sourceSnapshot();
 if(JSON.stringify(after)!==JSON.stringify(modules))throw new Error('Production modules changed during native export; discard this capture and export again');
 for(const [name,digest] of Object.entries(assets))if(hash(readFileSync(resolve(dist,name)))!==digest)throw new Error('Production artwork changed during native export: '+name);
-const manifest={version:1,distRoot:dist,era,modules,assets,outputs,sourceModuleDigest:moduleDigest,exporterSha256:hash(readFileSync(fileURLToPath(import.meta.url))),fonts,statistics:{...counts,records:records.length,vertices:total,triangles,lineSegments,textures:pngFiles.size,artworkLoads:pendingLoads.length},limitations:['Native Canvas font rasterization uses Liberation Sans and Liberation Serif aliases.','The companion GLES renderer approximates material lighting and does not render local shadows.','This export is a frozen developed world with holiday and snow geometry disabled; lighting.json also records the production holiday and retrowave skies.']};
+const manifest={version:1,distRoot:dist,era,environment,modules,assets,outputs,sourceModuleDigest:moduleDigest,exporterSha256:hash(readFileSync(fileURLToPath(import.meta.url))),fonts,statistics:{...counts,records:records.length,vertices:total,triangles,lineSegments,textures:pngFiles.size,artworkLoads:pendingLoads.length},limitations:['Native Canvas font rasterization uses Liberation Sans and Liberation Serif aliases.','The companion GLES renderer approximates material lighting and does not render local shadows.',environment==='ordinary'?'Holiday and snow geometry are disabled in the ordinary capture.':environment==='xmas'?'The capture includes the actual production holiday and snow geometry.':'The capture includes the actual production grid shader, ground materials and mountain geometry.']};
 writeFileSync(resolve(output,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 log('complete',{output,sourceModules:Object.keys(modules).length,assets:Object.keys(assets).length,outputFiles:Object.keys(outputs).length,sourceModuleDigest:moduleDigest});

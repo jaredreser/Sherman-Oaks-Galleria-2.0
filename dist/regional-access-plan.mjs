@@ -3,12 +3,13 @@ import {riverCenterZ,riverHalfWidth,pointNearRiver} from './regional-roads-plan.
 import {sepulvedaCenterX} from './road-grid.mjs';
 import {basinBridges} from './sepulveda-basin-plan.mjs';
 import {vanNuysAirport,airportPoint} from './van-nuys-airport-plan.mjs';
+import {roundStreetPath,onStreetSurface} from './street-geometry.mjs';
 
 // Extra roads join existing streets on both ends. These are gameplay links in
 // the compressed district, not claims about historical street alignments.
 const freeze=Object.freeze,M=.31,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const point=p=>freeze([...p]);
-const road=(id,name,points,halfWidth=18)=>freeze({id,name,halfWidth,points:freeze(points.map(point)),height:0});
+const road=(id,name,points,halfWidth=18)=>freeze({id,name,halfWidth,controlPoints:freeze(points.map(point)),points:freeze(roundStreetPath(points,halfWidth).map(point)),height:0});
 // Cross the retained west river bridge before bending toward the airport.
 // The short approach sits north of the river and south of the entrance sign.
 const airportGate=airportPoint(501,-1030),airportApproachZ=airportGate[1]+35;
@@ -42,8 +43,8 @@ export const regionalRiverBridges=freeze([
  freeze({id:'east-valley-river-bridge',name:'East Valley bridge',road:'east-valley-link',axis:'z',bounds:rect(verticalRiverSpan(1490,18)),height:0})
 ]);
 const inside=(x,z,[w,n,e,s],margin=0)=>x>=w-margin&&x<=e+margin&&z>=n-margin&&z<=s+margin;
-const roadData=regionalAccessRoads.map(r=>({road:r,segments:r.points.slice(1).map((b,i)=>{
- const a=r.points[i],dx=b[0]-a[0],dz=b[1]-a[1];return {a,b,dx,dz,d2:dx*dx+dz*dz};
+const roadData=regionalAccessRoads.map(r=>({road:r,segments:r.controlPoints.slice(1).map((b,i)=>{
+ const a=r.controlPoints[i],dx=b[0]-a[0],dz=b[1]-a[1];return {a,b,dx,dz,d2:dx*dx+dz*dz};
 })}));
 function nearest(x,z,{segments}){
  let distance=Infinity;
@@ -54,10 +55,12 @@ function nearest(x,z,{segments}){
  return distance;
 }
 export function regionalAccessRoadAt(x,z,margin=0){
- for(const data of roadData)if(nearest(x,z,data)<=data.road.halfWidth+margin)return data.road;
+ for(const road of regionalAccessRoads)if(onStreetSurface(road,x,z,margin))return road;
  return null;
 }
-export const regionalAccessReservedAt=(x,z,margin=0)=>!!regionalAccessRoadAt(x,z,margin)||regionalRiverBridges.some(b=>inside(x,z,b.bounds,margin));
+// Keep the established broad planting reservation while actual support uses
+// the same flat-ended, curved outline as the pavement.
+export const regionalAccessReservedAt=(x,z,margin=0)=>roadData.some(data=>nearest(x,z,data)<=data.road.halfWidth+margin)||!!regionalAccessRoadAt(x,z,margin)||regionalRiverBridges.some(b=>inside(x,z,b.bounds,margin));
 const railHalf=.16/M;
 export const regionalAccessSolids=freeze(regionalRiverBridges.flatMap(b=>{
  const [w,n,e,s]=b.bounds,rails=b.axis==='x'?[[w,n+.6-railHalf,e,n+.6+railHalf],[w,s-.6-railHalf,e,s-.6+railHalf]]:

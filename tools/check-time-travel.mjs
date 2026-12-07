@@ -6,10 +6,10 @@ import {makeAuditoriumPlan} from '../dist/auditorium.mjs';
 import {pacificAuditorium,heightAt,RISE} from '../dist/plan.mjs';
 
 let state=createTimeTravelState();
-const loaded=requestEraChange(state,'brick',{count:false});
+const loaded=requestEraChange(state,'photo',{count:false});
 assert(loaded.allowed&&loaded.changed);
 assert.equal(loaded.state.switches,0,'Loading a bookmarked era must not consume a trip');
-assert.deepEqual(state,{era:'photo',switches:0,unlocked:false},'Decisions must not mutate their input');
+assert.deepEqual(state,{era:'brick',switches:0,unlocked:false},'New visits start in the 1980s and decisions must not mutate their input');
 assert.strictEqual(requestEraChange(state,state.era).state,state);
 assert.equal(requestEraChange(state,state.era).changed,false);
 assert.equal(requestEraChange(state,'wilderness',{count:false}).allowed,false,'A bookmark cannot bypass the 1800s unlock');

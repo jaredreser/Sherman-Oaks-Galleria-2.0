@@ -684,7 +684,7 @@ function updateBookmark(){
  if(inWilderness())url.searchParams.set('finish','1800s');
  else if(finishChoice.value==='brick')url.searchParams.set('finish','1980s');
  else if(in2000s())url.searchParams.set('finish','2000s');
- else url.searchParams.delete('finish');
+ else url.searchParams.set('finish','1990s');
  if(timeChoice.value==='day')url.searchParams.delete('time');else url.searchParams.set('time',timeChoice.value);
  if(url.href!==location.href)history.replaceState(history.state,'',url);
 }
@@ -1887,8 +1887,8 @@ function tick(time){
 }
 const settings=new URLSearchParams(window.location.search);
 changeTime(settings.get('time')||root.dataset.initialTime);
-const initialFinish=settings.get('finish')||root.dataset.initialFinish;
-changeFinish(['1980s','1981'].includes(initialFinish)?'brick':['2000s','modern'].includes(initialFinish)?'modern':'photo');
+const initialFinish=settings.get('finish')||root.dataset.initialFinish||'1980s';
+changeFinish(['1990s','photo'].includes(initialFinish)?'photo':['2000s','modern'].includes(initialFinish)?'modern':'brick');
 function linkedPlace(id){
  if(id===retrowaveHorizon.id)return retrowaveHorizon;
  if(id===modernChristmasCourt.id&&timeChoice.value==='xmas')return modernChristmasCourt;

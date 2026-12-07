@@ -9,7 +9,7 @@ function checkEra(era){
  if(!Object.hasOwn(years,era))throw new RangeError('Unknown time travel era: '+era);
 }
 
-export function createTimeTravelState(initialEra='photo'){
+export function createTimeTravelState(initialEra='brick'){
  checkEra(initialEra);
  if(initialEra==='wilderness')throw new RangeError('The 1880s must be unlocked by entering the DeLorean.');
  return {era:initialEra,switches:0,unlocked:false};

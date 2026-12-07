@@ -77,18 +77,8 @@ export function buildSepulvedaBasin({material,box,panel,beam,cylinder,shape,quad
  ribbon(basinCreek.points,basinCreek.halfWidth+2.2,-.01,bank);
  ribbon(basinCreek.points,basinCreek.halfWidth,basinCreek.height,reserveWater);
 
- // Road joins and the three short bridges use the shared plan elevations.
- for(const road of basinRoads){
-  ribbon(road.points,road.halfWidth+2,.006,bank);ribbon(road.points,road.halfWidth,.035,asphalt);
-  if(!['lake-balboa-access','wildlife-access','dam-approach'].includes(road.id)){
-   dashLine(road.points,.11,yellow,{spacing:23,length:13,offset:-.6});
-   dashLine(road.points,.11,yellow,{spacing:23,length:13,offset:.6});
-  }
-  const ss=stations(road.points,road.halfWidth-1.4);
-  for(let i=1;i<ss.length;i++)for(const side of [-1,1]){
-   const a=ss[i-1],b=ss[i];panel([a.p[0]+a.side[0]*side,a.p[1]+a.side[1]*side],[b.p[0]+b.side[0]*side,b.p[1]+b.side[1]*side],.052,.009,.09,paint);
-  }
- }
+ // The shared street network draws continuous basin pavement and paint.
+ // Retain the authored bridge decks, trails and recreation paving here.
  for(const bridge of basinBridges){
   const b=bridge.bounds,foot=bridge.id.endsWith('footbridge');slab(b,bridge.height+.035,foot?.16:.28,foot?wood:concrete);
   if(bridge.id==='river-access-bridge'){

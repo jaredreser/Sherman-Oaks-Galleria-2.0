@@ -1,26 +1,31 @@
 import {hayvenhurstRoad as road,hayvenhurstAsphalt as inner,hayvenhurstSidewalk as outer,hayvenhurstNorthAsphalt,hayvenhurstNorthSidewalk,venturaCenterZ} from './road-grid.mjs';
+import {hayvenhurstHouse} from './hayvenhurst-house-plan.mjs';
+import {combineStreetRegions,streetShapes} from './street-geometry.mjs';
+import {clipPrincipalStreetPaint} from './surface-streets-plan.mjs';
 
 // A short, shared residential street. It uses the existing street materials
 // and adds neither traffic simulation nor runtime geometry updates.
 export function buildHayvenhurstRoad({shape,panel,box,beam,asphalt,curb,paint,gold,metal,iron,glow}){
- const {centerX:x,halfWidth:r,endZ,northEndZ,turnRadius}=road;
- // A continuous road outline avoids overlapping asphalt at the turning bulb.
- // Sidewalk strips surround it, with the Ventura mouth left completely open.
- for(const [paving,sidewalk] of [[inner,outer],[hayvenhurstNorthAsphalt,hayvenhurstNorthSidewalk]]){
-  shape(paving,[],-.111,asphalt);
+ const {centerX:x,halfWidth:r,northEndZ}=road;
+ const openings=[hayvenhurstHouse.driveway.bounds,hayvenhurstHouse.approach.bounds].map(([w,n,e,s])=>[[[w-1,n],[e,n],[e,s],[w-1,s]]]);
+ // The common street builder draws pavement. Sidewalks leave Ventura, the
+ // north continuation and the existing house arrivals genuinely open.
+ for(const [paving,sidewalk,north] of [[inner,outer,false],[hayvenhurstNorthAsphalt,hayvenhurstNorthSidewalk,true]]){
   for(let i=1;i<paving.length;i++){
+   if(north&&i===2)continue;
    const j=(i+1)%paving.length;
-   shape([sidewalk[i],sidewalk[j],paving[j],paving[i]],[],-.006,curb);
+   for(const {outline,holes} of streetShapes(combineStreetRegions([[[sidewalk[i],sidewalk[j],paving[j],paving[i]]]],openings)))shape(outline,holes,-.006,curb);
   }
  }
  const junction=venturaCenterZ(x);
- for(const [start,end] of [[northEndZ+turnRadius,junction-64],[junction+74,endZ-turnRadius]]){
-  for(let z=start;z+17<=end;z+=36)panel([x,z],[x,z+17],-.099,.012,.09,gold);
+ const roadPaint=(a,b,width,mat)=>{for(const [p,q] of clipPrincipalStreetPaint(a,b))panel(p,q,-.099,.012,width,mat)};
+ for(const [start,end] of [[northEndZ,junction-64],[junction+74,1288]]){
+  for(let z=start;z+17<=end;z+=36)roadPaint([x,z],[x,z+17],.09,gold);
  }
  for(const side of [-1,1]){
   const sx=x+side*(r-1.1),middle=venturaCenterZ(sx);
-  panel([sx,northEndZ+turnRadius],[sx,middle-55],-.099,.012,.08,paint);
-  panel([sx,middle+55],[sx,endZ-turnRadius],-.099,.012,.08,paint);
+  roadPaint([sx,northEndZ],[sx,middle-55],.08,paint);
+  roadPaint([sx,middle+55],[sx,1288],.08,paint);
  }
  // Each crossing follows its own curb. Leave the center open to turning cars.
  const stripe=(a,b,w)=>panel(a,b,-.096,.011,w,paint);

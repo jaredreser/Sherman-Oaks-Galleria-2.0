@@ -176,7 +176,10 @@ const kayCorner=[138,239],kayRear=[137,370];
 export const blocks=[
  [
  block([[56,64],[93,64],[105,81],[105,101],[105,121],[105,142],[105,166],[114,177],[128,195],[128,213]],[[73,213],[73,196],[48,196],[17,83],[56,83]],[182,178,170,162,154,162,150,146,142]),
- block([[128,216],[128,228],[149,253],[149,262],[164,279],[180,299],[192,310],[192,326],[192,341],[192,355],[185,364],[185,371]],[[122,371],[91,258],[65,258],[50,204],[72,204],[72,219]],[138,130,126,122,118,114,106,110,104,102,102]),
+ // Jared's southwest rotation keeps stable tenant identities and every shell edge:
+ // Foot Locker takes Limited's diagonal bay, KB takes Foot Locker's atrium-facing
+ // bay, and Limited keeps a storefront in KB's former east-facing bay.
+ block([[128,216],[128,228],[149,253],[149,262],[164,279],[180,299],[192,310],[192,326],[192,341],[192,355],[185,364],[185,371]],[[122,371],[91,258],[65,258],[50,204],[72,204],[72,219]],[138,130,126,122,114,106,118,110,104,102,102]),
  block([[129,65],[129,83],[129,102],[129,121],[129,141],[138,154],[151,169],[166,187],[178,200],[187,197],[221,156]],[[229,152],[229,83],[217,68]],[169,165,157,153,149,145,144,141,141,141],{141:7}),
  block([[236,155],[213,181],[194,203],[208,219],[208,238],[208,258],[208,280],[208,297],[215,305],[215,326],[215,350],[221,361],[221,369]],[[293,369],[293,155]],[129,129,133,127,125,121,117,113,109,105,105,101],{129:0,133:2})
  ],[
@@ -295,7 +298,9 @@ export function shopFace(b,i){
 // Clearances are in metres. The tapered bays follow the angled directory frontage.
 const retailBays=[
  [144,'comic-city',3.05,-3.05,3.05,5.10,5.10],
- [106,'kb-toys',2.18,-2.85,.62,3.95,3.95],
+ // The toy room's taper is mirrored to fit its new diagonal frontage; its
+ // width, depth, area, stock and three complete shelf walls are retained.
+ [106,'kb-toys',2.18,-.62,2.85,3.95,3.95],
  [114,'foot-locker',2.18,-.58,2.80,3.95,3.95],
  [133,'millers-outpost',3.12,-3.12,3.12,5.20,5.20],
  [238,'software-etc',2.36,-2.36,2.36,5.10,3.30],
@@ -599,14 +604,12 @@ export const places=[
  // Eye-level approaches to the remembered shops keep each name in the floor directory.
  ...[
   ['comic-city',144,0,[147,188],[159,178],.31],
-  ['foot-locker',114,0,[197,294],[186,305],.27],
-  ['kb-toys',106,0,[205,318],[192,318],.29],
   ['metropolis-clothing',279,1,[122,158],[134.5,148.5],.27],
   ['software-etc',238,1,[119,187],[108,196.5],.28],
   ['sam-goody',375,2,[143,130],[143,115],.27],
   ['chipyard',352,2,[122,205],[109,204.5],.30]
  ].map(([id,suite,level,p,target,pitch])=>({id,suite,name:suiteName(suite),level,p,target,pitch})),
- ...[[133,.38,0],[380,.20,-.7]].map(([suite,pitch,offset])=>{
+ ...[[114,.27,0],[106,.29,0],[133,.38,0],[380,.20,-.7]].map(([suite,pitch,offset])=>{
   const room=retailRooms.find(r=>r.id===suite);
   return {id:room.slug,suite,name:suiteName(suite),level:room.level,p:room.front.point(.5,3.6),target:room.front.point(.5,offset),pitch};
  }),

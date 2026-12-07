@@ -5,7 +5,7 @@ import {sepulvedaCenterX,venturaCenterZ,venturaYaw} from './road-grid.mjs';
 // their locations are game placements, not claims about historical leases.
 const scale=.31;
 const types=['brick-shop','deco-office','spanish-office','walkup','midcentury','workshop'];
-const names=['VALLEY TAILORS','PACIFIC TRAVEL','OAKS DENTAL','PALM COURT','CAMERA REPAIR','VALLEY SERVICE',
+const names=['Cea-Lo L.A. Soul Food','PACIFIC TRAVEL','OAKS DENTAL','PALM COURT','CAMERA REPAIR','VALLEY SERVICE',
  'THE FLOWER BOX','VENTURA OPTICAL','MISSION INSURANCE','SUNSET APARTMENTS','PRINT & COPY','RADIO REPAIR',
  'VALLEY BOOKS','CRESCENT OFFICE','OAK TERRACE','THE COURTYARD','PALM DENTAL','MAPLE APARTMENTS',
  'SILVER SCREEN PHOTO','VALLEY CYCLE','CITRUS COURT','LAUREL COURT','CAMARILLO COTTAGE','OAKS COTTAGE',
@@ -13,6 +13,9 @@ const names=['VALLEY TAILORS','PACIFIC TRAVEL','OAKS DENTAL','PALM COURT','CAMER
  'OAKS DESIGN','VALLEY WORKSHOP'];
 const seeds=[];
 [-310,-235,-160,-85,-10,65,140,215,290].forEach((z,i)=>seeds.push({p:[585+(i%3)*5,z],yaw:Math.PI/2,style:types[i%6],sector:'Sepulveda north',frontage:'sepulveda'}));
+// Requested restaurant identity at the existing Sepulveda storefront. This
+// is an interpretive game placement, retaining the same closed scenery shell.
+seeds[0].category='restaurant';
 [[720,-260],[720,-95],[730,80],[735,240]].forEach((p,i)=>seeds.push({p,yaw:Math.PI/2,style:types[(i+2)%6],sector:'Northeast back streets'}));
 [1145,1240,1335,1430].forEach((z,i)=>seeds.push({p:[sepulvedaCenterX(z)+95,z],yaw:Math.PI/2,style:types[(i+1)%6],sector:'Sepulveda southeast',frontage:'sepulveda'}));
 [1030,1150,1270].forEach((z,i)=>seeds.push({p:[sepulvedaCenterX(z)-95,z],yaw:-Math.PI/2,style:types[(i+3)%6],sector:'Sepulveda southwest',frontage:'sepulveda'}));

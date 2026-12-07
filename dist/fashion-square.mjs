@@ -1,4 +1,6 @@
 import * as T from './vendor/three.module.min.js';
+import {prepareLocalStreets,buildLocalStreets,buildJoinedWalks} from './local-street-paving.mjs';
+import {clipStreetLine} from './street-geometry.mjs';
 import {fashionSquare as site,fashionSquareX as X,fashionSquareZ as Z,fashionSquarePoint as A,fashionSquareBounds as R,fashionSquareScaleX as sx} from './fashion-square-plan.mjs';
 
 // Shared static mall geometry. Only the anchor lettering changes with the
@@ -37,13 +39,8 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
   const g=new T.ExtrudeGeometry(new T.Shape(ring),{depth:s.top-s.bottom,bevelEnabled:false});g.rotateX(-Math.PI/2);
   add(g,m,at(p,s.bottom));g.dispose();
  }
- const floorPath=(points,width,y,m)=>{
-  for(let i=1;i<points.length;i++){
-   const a=points[i-1],b=points[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz),nx=-dz/l*width/2,nz=dx/l*width/2;
-   shape([[a[0]+nx,a[1]+nz],[a[0]-nx,a[1]-nz],[b[0]-nx,b[1]-nz],[b[0]+nx,b[1]+nz]],[],y,m);
-  }
-  for(const p of points)shape(Array.from({length:16},(_,i)=>[p[0]+Math.cos(i*Math.PI/8)*width/2,p[1]+Math.sin(i*Math.PI/8)*width/2]),[],y,m);
- };
+ const roads=prepareLocalStreets(site.drives);
+ const parkingStroke=(a,b,y,width,m)=>{for(const [p,q] of clipStreetLine(a,b,roads.map(r=>r.clearance)))stroke(p,q,y,width,m)};
  const labels=[
   {text:'SHERMAN OAKS   FASHION SQUARE',paper:'#655447',ink:'#fffdf0',font:'500 65px Arial',aspect:19.5*sx/2.1},
   {text:'The Broadway',paper:'#d9d8cb',ink:'#343b36',font:'600 90px Georgia',aspect:24*sx/2.1},
@@ -79,18 +76,12 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
  if(snowCaps)shape(site.outline,[site.ferrariParking.apronOutline],.011,snowCaps);
  for(const b of site.parking)flat(b,.017,asphalt,b[1]>0?[site.ferrariParking.apronOutline]:[]);
  flat(site.southApproach,.012,asphalt);flat(site.northApproach,.012,asphalt);
- for(const drive of site.drives){
-  floorPath(drive.points,drive.width+5,.019,paving);floorPath(drive.points,drive.width,.025,asphalt);
-  for(let i=1;i<drive.points.length;i++){
-   const a=drive.points[i-1],b=drive.points[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);
-   for(let k=14;k<l-14;k+=29){const t=k/l,u=Math.min(l-14,k+12)/l;stroke(a.map((v,j)=>v+(b[j]-v)*t),a.map((v,j)=>v+(b[j]-v)*u),.039,.085,paint)}
-  }
- }
+ buildLocalStreets({roads,shape,panel,asphalt,paving,paint,parking:site.parking.map(b=>[rectangle(b)])});
  for(const {z,end,ferrari} of site.parkingRows)for(let x=X(1220);x<X(2230);x+=9.5){
   if(ferrari&&x>site.ferrariParking.apron[0]-7&&x<site.ferrariParking.apron[2]+7)continue;
-  stroke([x,z],[x,end],.031,.075,paint);
+  parkingStroke([x,z],[x,end],.031,.075,paint);
  }
- for(const path of site.paths)floorPath(path.points,path.width,.027,paving);
+ buildJoinedWalks(site.paths,shape,.027,paving);
  flat(R([1660,260,1780,327]),.029,paving);
  for(const b of site.concourse)flat(b,.035,paving);
  // Large tile modules make the concourse read as indoor paving without

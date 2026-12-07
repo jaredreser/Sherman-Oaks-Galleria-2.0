@@ -1,0 +1,3059 @@
+{
+  "schemaVersion": 1,
+  "release": 128,
+  "status": "PASS_FOR_REQUESTED_SCOPE_WITH_INHERITED_SUITE_LIMITATION",
+  "scope": "Requested release128 changes verified; the retained full controller fixture limitation is recorded separately.",
+  "limitations": [
+    "The full check-time-travel-flow.mjs run exited 1 at its inherited Perry's Pizza cross-era fixture after 29 passed sections. The Perry's finish:brick bookmark and both entire go/changeFinish bodies match the release127 baseline exactly. No whole-suite PASS is claimed.",
+    "The separate 16-case startup-only run and time-travel/portal unit check both exit 0. Scope-specific retail, carpet, road and fallback checks pass.",
+    "Native material lighting is approximate and local shadows are omitted. Node controller and native scene checks do not measure browser GPU performance."
+  ],
+  "title": "Atrium storefronts, carpet and street edges, 1980s startup",
+  "date": "2026-12-07",
+  "provenance": {
+    "paths": "dist/ and tools/ are repository paths. verification/release-* identifies immutable run evidence; its essential results, exact hashes and camera parameters are embedded here.",
+    "builderSha256": "b81288b925e5e52b1ccf9fdba76befa7dfa8e3f8db341068bf21ef3f67b6e0f1",
+    "configurationSha256": "f8e627385daafa01aee6942d177b5aa68fa9fa9aba7b9a30a5c2a688e13d868c",
+    "inputs": [
+      {
+        "file": "verification/release-128/final-production-source-hashes.json",
+        "sha256": "cd32e93188cb9f3ef83c3a66a9cad44250f72654c65e5b74e4984a279c9e294c"
+      },
+      {
+        "file": "verification/release-128/retail/final/retail-rotation-checks.json",
+        "sha256": "a5a9c0a1067790b66de028f61f27cd9f60574d9b0816f4337270cc115ff0850e"
+      },
+      {
+        "file": "verification/release-128/carpet-borders/carpet-borders-checks.json",
+        "sha256": "b0a2e62364a045ef34ddbe5fb8e6647d1a51b8328ee8240c04e499893015817d"
+      },
+      {
+        "file": "verification/release-128/retail/restaurant-raster-checks.json",
+        "sha256": "04c8f60ce7dfcd6792bc39ee000f14d36b4d55f0ab86a67f99b53b8ac646c154"
+      },
+      {
+        "file": "verification/release-128/renderer-environments-checks.json",
+        "sha256": "e2536e75c89ff8739d9ec44742c14adc83036ff84611b77cce646759e5e53987"
+      },
+      {
+        "file": "verification/release-128/retail/campus-component-checks.json",
+        "sha256": "6ac95f941750fe09604b827a1a4c58d17cb816a1dc9c3b669a0b0c91ddfadeb3"
+      },
+      {
+        "file": "verification/release-128/final-carpet-topology-checks.json",
+        "sha256": "454c1145d4934a93aa20ca863f4218e4eb6f06174c5dea7cc861c75694899071"
+      },
+      {
+        "file": "verification/release-128/final-source-syntax-checks.json",
+        "sha256": "4cc2c7e13da01e0c89beab3f0e11143f8c2cdb27353da4bb1ce47bc775e55550"
+      },
+      {
+        "file": "verification/release-128/final-scene-capture-checks.json",
+        "sha256": "37c1bb58e9cc4311bf4ff3844ef8737d669f072e54a46c1f4073163bb33f1e51"
+      },
+      {
+        "file": "verification/release-128/retail/mounted-review.json",
+        "sha256": "d971c338e93cc203f7e72753d11bc2982a1d54fcbc4f017cde310c770916835f"
+      },
+      {
+        "file": "verification/release-128/final-carpet-road-visual-checks.json",
+        "sha256": "7a15c50963cb5db694087fc4f991cc5a54aa751c904408e19c38b00ba018e8a0"
+      },
+      {
+        "file": "verification/release-128/final-fallback-sample-visual-checks.json",
+        "sha256": "19184ab3669731a55e45cb1a7b5a9be2c3de8665ef648541df25b26668a7b0b9"
+      },
+      {
+        "file": "verification/release-128/startup-checks.json",
+        "sha256": "441b0167478270ea17d1350c3b114d072996ef73388619cef1503421ab7e4e13"
+      },
+      {
+        "file": "verification/release-128/time-travel-flow-checks.json",
+        "sha256": "be2ffd6470744ecf6db45526d62331c3ccd7bcdc0dfd1f2125d2c4e0a5afa116"
+      },
+      {
+        "file": "verification/release-128/fallback-resume-checks.json",
+        "sha256": "8078016960941baebd44b445abc6fdc0394a1950cb5b0994939d65f5e801f269"
+      },
+      {
+        "file": "verification/release-128/fallback-selection.json",
+        "sha256": "fac2f1312eb86ff871a3e76b43c844cfe8b474f0e9d0d736af28e64b59a296dd"
+      },
+      {
+        "file": "verification/release-128/fallback-pack-report.json",
+        "sha256": "cbe7416d17fe8814257386092dee21d3b6efb76558c811c5bc9d06b4d5b9d783"
+      },
+      {
+        "file": "verification/release-128/fallback-installation-checks.json",
+        "sha256": "aa5c850b6eb0306459df4e693aab48d32660232a5aad01af1a4e990963eb2225"
+      }
+    ]
+  },
+  "source": {
+    "productionFilesSha256": {
+      "airwolf-plan.mjs": "011264173e330a622e4cde3890103010b46b20fe9aa3e1692ca812e6cf5f3375",
+      "airwolf.mjs": "6065f15a023c9fbe583deaac68d9efdc9a8aeb74b079c16ae2f056bb171bedb8",
+      "anchor-store-sign-traces.mjs": "09c692f800cdeca03c1acb9b5f10fd864e34dd9b435ddd42c58599247ed0db29",
+      "anchor-store-signs.mjs": "8cf3df198d38cac56bab7d261ad8e52e78e69d87f307bbae6b84b7d9bd074188",
+      "angelyne-corvette-plan.mjs": "10b1546dd25d97e8d499fafe1c02176dfbeded3c35eaa0a496a03e0c5a296090",
+      "angelyne-corvette.mjs": "e56488aff2256df3a10866c12bc9072799b0fb7c510dbfbbb8571fe01c7d7c96",
+      "animation-studio-art.mjs": "4949c64a223aeccea7d204fb30c171ffc6435f02183427b058c1680be19bea8a",
+      "animation-studio-plan.mjs": "5285a386f9924f45afced2f76ee25f9d304d42d2329b9ac191502e1c053424fe",
+      "animation-studio.mjs": "ddf6596b0e30dc96f3148ec72969aa9d826becf6ade52a1d880cea4f72952962",
+      "apartment-lettering-traces.mjs": "248600262fe8ce5d29e61d550aa5b55128cceeab1406f7d4fd89bc57744d6b4c",
+      "apartment-lettering.mjs": "bd3a98ecf14e04eebbb9b91d1bdca39fa6a1137da74c991494681e752b2d5b63",
+      "arcade-art.mjs": "ce92cc8f670fb4a333f2552284eba0f1a36255d9f6095dee5c4a8350534a725e",
+      "arcade-era-art.mjs": "658fec94c3bde48b8e7796e9b23143d73cf1dfe7cda0f47b5d0957912d690d9e",
+      "arcade-lineup.mjs": "14c1ccc148053abe407852ff8f2cbe8265b87a75a2d4f2e01a508a4e4f546f75",
+      "architecture.mjs": "d6f06c8a5fc323c36ef52f4a0c8e483bd580dc6263cb7d188f2ec1f6ef888cbc",
+      "atmosphere-sky.mjs": "9886f393d1ec6c7832ff613a9e365b7392d05f501c7693004d3d14fe18c29135",
+      "atrium-finishes.mjs": "4cf3f2a4b68a44e54cceeb8d86ac0f3cab31ac1928f97dd34e674568838db666",
+      "auditorium.mjs": "0e7888507fffa09478eab33944c887bfef5a20476dc33a7975e249e71cc27c27",
+      "bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+      "billboards.mjs": "878ee844c345b00c01fa5a0d423c1619b258ca468e1e7692a08965d912979ba0",
+      "blockbuster-video-plan.mjs": "60728f45ca5e87b8e19fe84867e1ab65c15816257b09ea334da328dbc3f18ce9",
+      "blockbuster-video.mjs": "680cccff04f3fb2d4e98e0dc076254c89cd1a992866cb2f659f49dfdac30e68d",
+      "bus-stops.mjs": "66dc021b19048e09619cf9d5cd0f4fc1a7c6a2296c1a3e21280d8fa4bd831d48",
+      "cadillac-display-cars.mjs": "396bc3c80a665e9fd9d79249f9fda01bf90b2a2ccd51ee984e86b0b96799f1c3",
+      "camera-window.mjs": "b4428b9204e6bbecf96fb8d58b65fcea4b1ee90839b66bebb91e54b6e48b3a29",
+      "canyon-cabinet.mjs": "4736c0ceaf9bec7e1343f878146a69f3885fdb1bd46c2b44a245fe479733da13",
+      "canyon-flight.mjs": "4c4633eb9caa99b18b0dd3dbaeff61934ab49fbcee0752ef0394d5af14f92358",
+      "car-camera-clearance.mjs": "5bb4313bbad500bb0175982f389972787a647d0015eb26630d405f50aee15219",
+      "car-mixtape.mjs": "96e33fffc1c4b83b842fb2fa969c7ca536182421e8d2d38abed9b45223c48b66",
+      "casa-de-cadillac-plan.mjs": "be9d70c46dcfc0b63ef7ea4d2ef106684476c605acd8708e90cbf483ee863dc1",
+      "casa-de-cadillac.mjs": "0d5bada136901016333a2be00a0a97fb371c37b1587057ebe59ec9bc96693d1f",
+      "castle-arcade-plan.mjs": "02cf78daa2bbdf50556e328cb8e42ae9170fc3eb26aca2b00eba00d82f5f382e",
+      "castle-park-plan.mjs": "d1b2043e2d9faba76dd284735e7c680239592c408e817216836ebc8146379e32",
+      "castle-park-prop-specs.mjs": "94490d15d61e691c6b4798eba169372b254060634e02055106c3ee33b948ea12",
+      "castle-park-props.mjs": "1954bf32db2d62ed57020bd9fd998186c1b23f3c542024209e70cfe90cb1a075",
+      "castle-park.mjs": "0c673557655137fb9ab014f9d483151c7bf0e11e48eb18f75ca3e0a8a9048d6f",
+      "cinema-programs.mjs": "71862abe01475746770acefe5e395bcdf4f6bd0a683abf8aabe34f251322e578",
+      "classic-retail-sign-traces.mjs": "88944319b75a07d3d63e75b9948caf036b66a051b8960e8ce62f6549151cc28e",
+      "classic-retail-signs.mjs": "1419b8fc81fb69e9e8fc08a295b2948a3a01cfcda68cc64217ed8a73c2d0897d",
+      "controls-guide.mjs": "0c7dcb1963feb0195052c57401cb3239546821c85aa368df08bcdf7284a8c725",
+      "corner-office-plan.mjs": "54cd8251494905d6813b17c6418e21a846e813a068fa9f1659f298e8f3ab53b7",
+      "corner-office.mjs": "6e7eb3f32209172e0f802240e5eeeb8bb88add9cc1a323704bd9899d52894b20",
+      "courtyard-apartments-plan.mjs": "1374a45ee06d6d5ef1b04682862c08a5019317234895525d313d9581e80fd735",
+      "courtyard-apartments.mjs": "c1e29033e0259670ce3e6e51452e34ed25f61fe502f005dba45778ce140025fe",
+      "courtyard-marriott-plan.mjs": "880b67c6ebf4bab3ca016351109f1b810e495c890e9d86af460a5ca202736674",
+      "courtyard-marriott.mjs": "c4377367fd143ab6c275d4059b1fe7e0a940d4ab337af49ce04e5f17f9902225",
+      "curated-directory.mjs": "c1144c4e899f869b348819f1de969addd3ee528ff14973a62cd75a7f7040a742",
+      "delorean-flight.mjs": "7e3a9c359d5c4efb8630b7a39561b6b61ede1337162dd8d9ba308cf06b30f2ed",
+      "delorean.mjs": "4202d84b9181ce4aba3c6ed6622b3d460ea0a0121afecc73d86c40833c00214f",
+      "discovery-reward.mjs": "58b25a3134198e29568140bcb5feb6c6208f9c228a5168294ed8af42ac001f02",
+      "distant-landmarks.mjs": "56009d04a2b610b6f30c4a531cbf2d5978711d87481a017f56e4c7a7b81cc11b",
+      "distant-neighborhood.mjs": "f6b10623e8758b4b9aaf64052a8a79749f369821d39faefb7947d612c19c3545",
+      "distant-ridge-plan.mjs": "21532b9e2d7ec335f8d36a22499ff15cd36cc05d89ae60f357f174d410d3abae",
+      "district-palms-plan.mjs": "5af8f372bae0a3493ee4f4a4774932fc973ad236fc0aad1c7e18b3224acd010e",
+      "district-palms.mjs": "6bb6456b384dd630683a58e4b1d44359fb4b9d7fa87e300024a3395f635e3448",
+      "district-plan.mjs": "9b00b6c0d71090dff1cbfc5534bb0e5376597dd9fff9901f39a2f202a165380f",
+      "district-scenery.mjs": "fd20e841ff1df82042be20ee0e775b2088d8cf2f063605beca7aae35a791b4cb",
+      "driving.mjs": "c0b51118c880bd855ef72cba51ce2fc231b1e16cfa81e44f400d353d53bf128d",
+      "eastern-house-plan.mjs": "3318e095e5441a1b54ea8a165c4cb9c408d3e192b7109ff0f22f14887bfa101d",
+      "eastern-house.mjs": "62d84c0a623d0d1d74a6e0d99d723279745f572648a5376ed92cbf3f7116e0b3",
+      "encino-car-wash-plan.mjs": "e2f29d36c57aa1b78f2181090b4e111c95e96d41d3e0176a8288f0a7f074b0be",
+      "encino-car-wash.mjs": "460c608d5d16b8de5b73237917d39f1085d7c2c6d208e5d0b301fd90bf7ef35e",
+      "encino-ihop-plan.mjs": "3399c515dd2e8212003250037750bd9965db9d32ad009c45dab1429de2c85454",
+      "encino-ihop.mjs": "34f41457374a58955ba8cf219cf5292bae02b3c0019a92640222b702f01eeaca",
+      "encino-mcdonalds-plan.mjs": "68fb982fb9b28d22dfa0cc38a0e8e50765adef2b07579b4a191efc919b264a08",
+      "encino-mcdonalds.mjs": "7974380037c571cd764d7997911c6d4ee937d23e13ee3dd6ad80875008f185d2",
+      "executive-parking-plan.mjs": "e5061d9ed02e689e87fa6c814c04dd0fe362d326ff5324e3546283c8c3ab11e5",
+      "executive-parking.mjs": "6a87d9e520404a11ce83ab47b28aa3a79ae92f73800ff075d415bfcd2f7bed87",
+      "executive-tower-plan.mjs": "e60c1322b33d7bcefcf873134e85d89e6d458f9aa6b8f2c5ddd82d7d5b961ddb",
+      "exploration-activity.mjs": "3dd9377ac9dba2cff04d715d1e48342260c5bd885f8a3a0400f58a1c664c42e1",
+      "exploration-catalog.mjs": "c7f27cb18628f5c30beb8e085f51f672c3c7fe3eba9b6d65b558ba2f2af4335b",
+      "exploration-progress.mjs": "7b7303b045a16ba9f606fa765a24f93e60596e500f93ae216408e67a3a0bd4e1",
+      "exterior-tree-growth.mjs": "053ebac30d2ef00cc7bd13bdd78f76a9b2adbd6890246a5e3290b2af846ab570",
+      "exterior.mjs": "85863b8b32649bdf29bb13d7d0df5bd2247792c260e53fa36a49e2d542fd61db",
+      "fashion-square-plan.mjs": "8c2f9b02cf02ec4dcfa90f9bbc490a16c0e2da15f4e10ec2510d1149e01eec14",
+      "fashion-square.mjs": "1c4b483160822adc4a4cdec467635e3a0e4d0853ffd729e95e6ab9c0dcc0c08e",
+      "felix-pinball-art.mjs": "13ebf768680bd9be5ab418c126b19ec54a5de101ca019bfaf8d955d95c054670",
+      "felix-pinball-cabinet.mjs": "e4d8dce407108ac503d28d3531caca0429ac9b4242eb42661476f09a57a1c19e",
+      "felix-pinball-plan.mjs": "633a29c9bcb6a85edac22ce87f3d1faa6aacd0260568274f292c969e1f422613",
+      "felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241",
+      "film-curios.mjs": "eb33232e823c5340e91122ee61fe96674620f03f29082040efc5e178f5897e41",
+      "film-kit.mjs": "227c4c7b8181cf3bea69b3b542878c55cbf0264528f54c86646d82ab55628424",
+      "film-phones.mjs": "616eef7455895b7af5c6f370e72d0532cea9b3ac2f714c78a397c6b1ba406c07",
+      "film-reflections.mjs": "d146e9a7d6fa2cad14cc45a77f7828445628eef93422d67551e8cbb61737d40d",
+      "film-shopping.mjs": "7436c9025eca9510c8b01537d6634feb97019c8c6fc7164ac2e209803dbb072a",
+      "film-tempest.mjs": "cac75d511dc0f59d84683f3bdac24983e3ee8b9a4978345e286691c777416cef",
+      "fire-station-plan.mjs": "7c8d76a413576dd02b8956dedb0085428d85538a5969e03347a829c2f1d5a2ca",
+      "fire-station.mjs": "838b65c95a226667fb24125d4ac367f92bea4da253ff612cd45be59bc2c8b008",
+      "fire-truck-camera.mjs": "66797c958d6d6889acc4374e172ec1a12a8119a5d21e984751edd368a8cb8aa3",
+      "fire-truck-plan.mjs": "874ee7e69bc36ec9b0382fc9c505e87f116e026423cf0c0b9a6c1128f95d4585",
+      "fire-truck.mjs": "5af5d924d740358eea7f525b67e2a510ef9bb23c2911c610f061dbb6427c7967",
+      "food-counter-details.mjs": "cc6df07712724527ff4d85061f6442b6d2d17d6b37979297e2c097b15190d9d1",
+      "food-court-plan.mjs": "74311c5bdf3ead22640abb4ec95fd6b9dc2b53884c80ce08e39517c1621be44d",
+      "food-court-tenants-1990s.mjs": "7681fa904dbacc94ca842ca2f20d3507bd2091d13b9c242494dfce4b7e94df4b",
+      "food-signs-1980s-a-traces.mjs": "2df1f8d463bd1cc5ece1710ecb0789eaedcf9ce739fc54427b89dd149d46b8f0",
+      "food-signs-1980s-a.mjs": "09c7d9dec30ce89178c1fc3df41c4904a806550b023517d1d5103eea04a3e665",
+      "food-signs-1980s-b-traces.mjs": "f6fdad81e8e97e55ba31e4eb112f1c2f579da426d59a5c057a2731e3b474c74d",
+      "food-signs-1980s-b.mjs": "b58d76f9afc2954f53e525ccc730245ef53b7ab240eca0be5acdc40e1f4ad9ab",
+      "food-signs-1980s.mjs": "98a961e25bd675a5e1f1a10d51c30ab2aa9cd0ab0acbdfd56b3ebae4edafae22",
+      "food-signs-1990s-a-traces.mjs": "27552a9465ba88b6669d437a78226efa7f2edd85ae78b9c5453cbc03d47abf3d",
+      "food-signs-1990s-a.mjs": "ea62ee5c056bf8004f1228023ae5f850cb921b2c4b6439ff0a7fbefcd46d781c",
+      "food-signs-1990s-b-traces.mjs": "8656f974fc0d8f902a8bb3ebe524c9829365a76d5e1f355eb76876a6005f9111",
+      "food-signs-1990s-b.mjs": "45005558e12ec2d11d307de5f02e3f820500e19e0d703df2fde1378e664b9236",
+      "food-signs-1990s-classic.mjs": "e225ac8054eae5eceaca2ae448a081923addebd865a736d6eea45a63371b6374",
+      "food-signs-1990s.mjs": "5eba6ff5306fb409eee7bd8a3603546e767d0a0a62e1e773c2f16ed59b4c1bea",
+      "freeway-passages-plan.mjs": "2fe737931e5478c3f27649ed2cf261dc52804ceca27208f8b8efc3d94e0a1193",
+      "freeway-plan.mjs": "322124ee66c52a16cf218014466a1d0d63fe96766eedfe565d5851e78508c2fe",
+      "freeway.mjs": "cdb26ac4f5f536e49bac4bb9deef5455d55e3624ccda514b723478763e577550",
+      "galleria-branding.mjs": "bf8695ea9404d3a0213a050a1cd362381a66a9fcd016380f3c10b43761adc1aa",
+      "galleria-history.mjs": "dce6bde9c022669ac5d89787e70382d56360820a5b17346f829007df236c1cd1",
+      "gap-shop-stock.mjs": "4a46a693626c66a33e4215768206f19fab725c9fc59451d6c8ba0f7571a6c590",
+      "gelsons-groceries.mjs": "ff443a0ef0c764af2be5ccb4f3bb1b494c06d011aed823093842b42bac9076e5",
+      "gelsons-market-plan.mjs": "2fa9384cff4971a1b0bb58af3ca34b8ef046ecdc6ab35432d400440481deb8be",
+      "gelsons-market.mjs": "255ae02df47f8295227cc8551bc1f3e9850b7b8e2986500ed302458c25611fe1",
+      "genesta-park-plan.mjs": "1330b93b995c41e4436fe87e21db84053b6e7021700386d04309ecfd723b236a",
+      "genesta-park.mjs": "2c0b16d7308b320e16db1e8dff5dbf7b4989cb0f0d49c67be8aacf9acefb997c",
+      "gymnastics-plan.mjs": "37525ea627b3b82175d0c030fd13a3343b7b2cc64c87f028b4cc2bc83f43b9b8",
+      "gymnastics-rope.mjs": "37c3d7aec8052c5aa446e5124a2eef34dd81aa45c65039f81feab0cd9e426a6d",
+      "gymnastics.mjs": "59b1e71dffbfbf5192b59d9540121f70b8f173fdecbb32dc949ae25a4c021c65",
+      "hayvenhurst-corners-plan.mjs": "604bf1a3830e24e3033bf350331b72e4052cf7ae432f32d04747159d5130252c",
+      "hayvenhurst-corners.mjs": "5d2fce008c3f61934b63440e5c748693c56e91b712cd7a35d458ee0248afcb58",
+      "hayvenhurst-estate-plan.mjs": "af70aa2757042ec3830a60c0096efe207a3a679b941cd9821d59950d52c1d0e7",
+      "hayvenhurst-estate.mjs": "6f1a11915e4b79bd6b72ad49f8ca68eeba4072176b246a1e381a6f8a4a188a74",
+      "hayvenhurst-house-plan.mjs": "124da03adb826440a8b57dc46d14a7d020eafe8ac3c0e24d7b0651587362dfc6",
+      "hayvenhurst-house.mjs": "e876d9f95f13865e555c5f9c7a2cdde42380a1cde2d85d8198687bd9c7a4bb04",
+      "hayvenhurst-memorabilia.mjs": "6311970a65cfd1184d8c144cb9e375531b29dd38c7e403147768ba64871514bd",
+      "hayvenhurst-road.mjs": "494b83424b65245781e6b35ae69a787750d73dcf225a9d1333ee1b1a162cb6ec",
+      "hidden-film-vehicles.mjs": "ed516166c2e01251c86840bd4667c89c91d130572b30c2a24a0a8dd8a7e07efd",
+      "hidden-tv-vehicles.mjs": "a928a4916daca4e0c73b95cc17342fdc4f248887f6645f59551d3979dbfecf7f",
+      "hidden-vehicles-plan.mjs": "de9aed3d7a2180fab189b07403fdf5123fd1d2e248f13d5c9d6a298f461f9ddf",
+      "history-reader.mjs": "4eed75ffa898d40506b3223ebd151eff6b82f4c8e15b1cda394b7d820bb7e5fc",
+      "history-wall.mjs": "42b4c6471e88acfea5bc867eb1260e02a2d565407e4c8edf43dd96fb6bbfce5f",
+      "holiday-court.mjs": "a852d3aa77eac58097a54137aa638190d08b007b161f1daf48d1f600d1e149b2",
+      "holiday-santa.mjs": "b1825040826f4aaee598b1379a3988958a83ce2eec38315447edd9eb8448aef2",
+      "holiday-tree.mjs": "65017bd5210cdb3fff2a4e9057cd5bd62ba0630d61b21878fd70be8e88bdef38",
+      "holiday-trim.mjs": "e9bad44e9954bf9945470403e8e12a8f15791dca5a7c45d0f8ef68dd196a6c22",
+      "hot-dog-period-sign.mjs": "665e7e3397d81f68db425d94b7202cddc216afbb4b73c3cabe9b8c6ef36fb23d",
+      "hot-dog-period-traces.mjs": "ac08eca25212ac0445ce7b0e1b1f68f9ae062c7e88c99f679f3777a779c716f3",
+      "house-of-billiards-plan.mjs": "925d45d282f59e552d6d2ff4597cce7dd2ad3f97c6d6d4493ce1013e8d92b1b7",
+      "house-of-billiards.mjs": "7620ab1c494cc1b18a4d245d2399680b6508d256c311ca403b834853c2224154",
+      "imperial-rooftop-plan.mjs": "8a4f1bbc82defcd493a9ccea286b15fc53ba50977843bf2da66c167f41385ecc",
+      "imperial-rooftop.mjs": "5cd1fd62084c88eb958c907de44ca4e8b3d9fb9a2ad4e17f8ea601da853bbb8f",
+      "index.html": "a06e5aaeaf305d33c068b5d77d4686d0713d7293e07638f41318c776c5552116",
+      "intersection-furniture-plan.mjs": "b9fd6025e9adaa55562efff6e5e12266c183ed77c1feb38dc8a99b8e746fc5cf",
+      "intersection-furniture.mjs": "822553d1e6b5a38733414549bbf540d2c2eb16d07298e2b1c6f4b38212f85532",
+      "la-reina-plan.mjs": "b917bf82790ee013e705f41e7cd7639865d03331c397f8e44ee7e7bc6573cb1e",
+      "la-reina-program-art.mjs": "1a048350af99eabae25515ab4cf95878f9fd7a6bf42b40e544269a8652372335",
+      "la-reina.mjs": "68156068f7e6adeef2030efefe1fdff82fa5ce2428eb44fa3a6dd35e7d2fe4ea",
+      "liberace-house-plan.mjs": "6b07d8d28929d8f8ff52b035b0beecdb63a15335c01dfffab6aac2cddad83763",
+      "liberace-house.mjs": "8e37b8b34f8fc93cf0af1ac1c590309e0c4ad536afc0b97af0eff09bb0470fbb",
+      "local-street-paving.mjs": "9bcee2e36660c31094c263895177de6c7d940d1b34473b05146ad0f34322c426",
+      "lower-plaza-plan.mjs": "4f122d62c01a6ae5e12c509625d7377fa88340a78a57490c5b16431f4ccb5209",
+      "lower-plaza.mjs": "1588bb2e614c6ee770b682dd96bb5b3bcb63549fd823e8687454b92b049f0be5",
+      "mall-lighting.mjs": "bc3592e2258dd02fac3c62be14e7c8f7dd115c9eb84bf07eae33db8dcdaded08",
+      "mall-sound.mjs": "e85dbc62754b493f2f97c3ec62a8a2714981ea77ab608c14f99346e4cb3b6e43",
+      "marriott-logo.mjs": "f029c04116163a4784704043bdab703488fd962d78e23d458b10e1e6be22070a",
+      "mcgees-storage-plan.mjs": "807287099b6ddffc375e0760e3dd7a15793e5bd477ac350cc83fe1556199b3f3",
+      "mcgees-storage.mjs": "8beb7f99cb3f1e0cc57c591c9eee82bbe669e5a8b0cf3a1ad93e55082d2e3569",
+      "mobil-station-plan.mjs": "fb154da90ff30769775d0e9535d30e10c11ca33d53388d3f452e76dd51d665a2",
+      "mobil-station.mjs": "e29283f326e42e6d65475d12ca4aaf963696cd16b48ce74eeae1314aee7327f3",
+      "modern-circulation.mjs": "0facce0e07d900f99de6bc665fc1e42dd583f4fde33bcd92b366b8f2955f26d5",
+      "modern-footprints.mjs": "8233966b48a269233ada4e850c484b9f19e1f8af69e2aa4a0dd8b11562f0e16c",
+      "modern-galleria-entrance.mjs": "90c36d762433696ca3695e04c6ea432e4ffdf22f905ca36d302d2cb39cf5e359",
+      "modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111",
+      "modern-galleria.mjs": "61d926fa45494d1317672400f61abdceb34a41bb03b260364c1467737b45c3c8",
+      "modern-holiday-court-plan.mjs": "d5f7e79ed21f690b9d04d03e1f59dbe943c17d3117f876b9424f9a9d94d5370e",
+      "modern-holiday-court.mjs": "3ca2b8d568c9a817f6dc9f18e4e979e92637fea6c4b3f42f4a8a89161de68782",
+      "modern-plaza-outline.mjs": "dba4424deb43d8db378c36eedb40ae3d436a9341bbf440c5fd02e5827fe862b3",
+      "modern-store-sign-traces.mjs": "c517e42dca0af959dd3f6e2fa5fce3bce970c31da3a329ff0453d6eb9c378876",
+      "modern-store-signs.mjs": "4022a8899daf8e814592751742e6d37df2aae22ee0268494d1e1c95422ea6f9e",
+      "montana-bank-plan.mjs": "d8f40ec760ba8456c5fdc05bb828371637436f236b7e49d0e27a561a5ed60939",
+      "montana-bank.mjs": "77470300772edc4ab3b091113bbf82d6965abae77fdf7d82a8bc9c973921c4aa",
+      "montana-realty-van.mjs": "1caff68e9b83b5e2afdbd2aef63b87dafc91122af465951fc315e8c68c2c20f8",
+      "motor-inn.mjs": "b3e8cbd067c53df201562d3cfafb7b27abfaf46acda8ab43b87f1571f56cb44e",
+      "motorcars.mjs": "29b39b5434c1be7c85ffbd27bace86822c90d68ec99da674a82381ae98045444",
+      "movie-locations.mjs": "50a47a76e18b9f0150796970de75b8f200bbffbbd7e7b67680401d5c4ce417ee",
+      "movie-vehicles-plan.mjs": "a5fb7c889d66e4b6339084b38d6c5e47622c557bae1e715f1e98882a83d076ce",
+      "movie-vehicles.mjs": "cdd8dc0c3457d42a86d31879d892a95fefb1595a616dd9af7f1d53ed0ae0e27e",
+      "mulberry-pizza-plan.mjs": "9f4afd60305c570eb9e232c594510cdb177a09091d12465feb6fe2d5828a1bfd",
+      "mulberry-pizza.mjs": "2f3e7b70a49fa3847bf1038728b376af43c4acf2c0537374dd00fea50dbbe5ff",
+      "neighborhood-infill-plan.mjs": "d701c4bd0526a6c2b9227b4f1161cd3c84d13baea1260c8c79ae1809a4465e12",
+      "neighborhood-infill.mjs": "0f8848e0a861e2ff43b0294494c14e574c715f2365f9fc7160e9ad48a88cd0ea",
+      "newcastle-towers-plan.mjs": "51f44934d8100651c814fb8bdd0e1e6612f57df0da562c7187df5f36653b14b2",
+      "newcastle-towers.mjs": "02e0b2fcb277eaa74cf7cff301ad3604a1ca19673ca334436613484e475d564f",
+      "north-garage-stairs.mjs": "f32227eb74f4b948060b4af3c3e627a78f9ef8d42a8a92e49b21b392fccf11cb",
+      "north-parking.mjs": "cbdc01f841028e78d62ef0a2671d2d8d6bc5f29f864fb62bff03958000901ab0",
+      "north-retail-plan.mjs": "56521af8149bff74e5864e94d0fd88d9a8ec1b7c8c009e0e9840ffba13038042",
+      "north-retail.mjs": "52651bdee466203a15539e6eeca9146ed45a59e4d7412dceaf82869ba054f8c3",
+      "optimus-prime.mjs": "cd46608daf4f92f1df4e15bd87553c261e990312ce8e5f60abbcc8c9d4119c17",
+      "outdoor-payphone.mjs": "35b26bcb70cdfca1c05fc7fabd85479c39038492c792aaf3fdd3278df43f387e",
+      "pacific-theater.mjs": "f32a876984eceac1ca92f7d3f605898a6105dfb7acc097cb1f66f2fa13ae8549",
+      "parking-mural-art.mjs": "508215fcdafdf4277cd35a66ee287947774d5c94f07c536d5095df4d51f97670",
+      "pioneer-chicken-plan.mjs": "4d54e03412038b543d6e945ba169db988b81f28b55b65ceb888bdc7d072e7684",
+      "pioneer-chicken.mjs": "fdf75e07333ba6e55b760612ace2aacf4a3c721524a801f1e80c5ea3022ffdcc",
+      "plan.mjs": "a7392d2e1607d3c8f6ebd68f438a4485a88f69f7e3f4472579c1fcfcf0467f37",
+      "progress-ui.mjs": "19771291207728eaca3077e2c8c7095f18fa2ffb8198182485800d152c67c403",
+      "progress.css": "1f5342ccf22f6a7c4d58aafe76520c1e30dd135f2d4f770c1a3525b03b8334e3",
+      "protector-display.mjs": "b3fcd8003ffccf3c5a3d2ec3a0a492d2c966eeb59bb6e5a00e0290c581e941e9",
+      "regional-access-plan.mjs": "ce137b6d8bb8afe6c8d3ac6bf3ee9071e9ee9a06f90dabb0fb5eb4c17130614d",
+      "regional-access.mjs": "e2c67463f6ba5685585d1e41050e1e1fa923e1edebbe27bc0af5d8cedc81db02",
+      "regional-roads-plan.mjs": "81efd0ab348e2abf7e3e88386e00d762343916b7fcb7d7be03b93e4e4281e6e0",
+      "regional-roads.mjs": "b1fc47fd04bb6dcd9082490b8bc9b329d9338b5b03d7b40c5890235af421edba",
+      "remembered-games.mjs": "6ee28f73c84cbb925cc7dc7704b903b62446e0dcd714c06b35ef39b0300e373b",
+      "renovated-food-court-plan.mjs": "560c965b90c00ee968b87ec05e8c1c3ea2f65c1a8e8ca1fa3b6247eb8625de5c",
+      "renovated-food-court.mjs": "8ed3be049832491913e66439ece78c457c28b799b50a98b2f21d9ff23cfc787c",
+      "retail-branding-data.mjs": "f27add44453d8258771235ee088f5e9a06991c69c09c0f410b676f02e33f57d3",
+      "retail-branding.mjs": "72ca23bf54a599ef56d80697ba2ae49657416cf2543effe75ad90cdbfd511417",
+      "retail-tenants.mjs": "f306ba9e7c468bf40c73054cb480bc7c111ea4820b59cf2ba401a17898513c26",
+      "retrowave-environment.mjs": "68ec91397510d6b82e2daeb306faeaa12e5c6fb776652dc337011c2862393be6",
+      "retrowave-sky.mjs": "f8cba4bce22fff726d8cb6c29718fe4d7fbbd8496fc27759865ccb81131557d3",
+      "road-grid.mjs": "01ff208e4216cd9245465c91a33ae619e824be6cb360fb99a5f61c6dc16b3022",
+      "robinsons-front.mjs": "a535a15277add6f81e439b1c7ce4ac4b1438d3a958fb46f60736e66fd07a5765",
+      "roof-keepsake.mjs": "29dcae0a5c6f29933ad529e1de65d3c760c9456e5ec7f17afa56c3f54bb6de18",
+      "roof-mixtape-player.mjs": "4578e06d0145fd80f800aa78d6640872bdf6dcd6c3ca68a59ea9f86ccc679e1c",
+      "roof-walk.mjs": "9aa7bcc37c0900c39e123585d37da08b164ce7ef5c6cde10016431e18f6ee08b",
+      "scattered-houses-plan.mjs": "e9176792227779b073d9bdb47cc89d520c03d5dcae88fbdd17b8dc88400ce167",
+      "scattered-houses.mjs": "359abf884412d76b84fa27255c9d89b7fb779ffd7f1e2ed1c738f5058e748572",
+      "security-bot.mjs": "272cd465c7e1f914d86e1527023bf13a3627a6791fb9a5511b1a64e30285066b",
+      "security-showroom.mjs": "6e7f8f209e10fbc891049120cfacd5469e2f4fed2747ea3a8df911cfe5b3a42f",
+      "sepulveda-apartments-plan.mjs": "03ddd84b6eee2169e013dbc7cca6e4bd3a9fb238bd7983d3f79f5b986d29418d",
+      "sepulveda-apartments.mjs": "afe93424dc930a058187d26d58bb1cc045fe4b35e46bae9c1f6a4040c2ac7e6c",
+      "sepulveda-basin-plan.mjs": "950c8e7295ff421dcbe089d34b4c4a27db8edf3a80c76a06974ef80c1209acc0",
+      "sepulveda-basin.mjs": "93bc179e21a450b8e737b041455727166bda6bf5fcbd1aae35afa06c831042da",
+      "sepulveda-parking-plan.mjs": "98d759299f5e2be6b6bfa8e82cc2891b2b82cb3e2f446a4c483b9ca7b90a5497",
+      "seven-eleven-plan.mjs": "2d0677aa8a47d93aa2ce4a91fe26d4d8aba758e2db7ae6235710d81e162b0a7d",
+      "seven-eleven.mjs": "7f8c39bd1af4b1b4a4aee4154365ecb6b829c5b703eaf98541566ab05f7011fc",
+      "shop-signs.mjs": "e51781270fe91995d928757180e7f1fff0fa34adae3dc15362ada212bfa67238",
+      "simply-italian-sign.mjs": "4741ee246d068a759d4362a5d3953a90e19cf951d6dc918e2ad92f1bab5c5017",
+      "sky-celestial.mjs": "52afb9b17b57d1b033f3e7a6d2732598b5b44a80d3e2e1e46f4eac38906a8294",
+      "skylight-plan.mjs": "c8cd8564ed6ae6feb3df73fd6832560cf99d7093cd6894cbd9f990f5cf16347d",
+      "st-cyril-plan.mjs": "1ff485dccaea07e07d393592fff6ac66dde39922938f3c58feefca6066533f92",
+      "st-cyril.mjs": "1f783abdca4a1658f759e90fc26d79906e7c5886a03ccaa940295b33b1d09370",
+      "stock-apparel.mjs": "55b55be92ab78d3b5e3179c144acdc976551afc289a36a3f8c12a08688166d02",
+      "stock-books.mjs": "2b64b2013ce031c0335d9e9552db6a2caf2b2c1873cab760d6553b835ccccc4f",
+      "stock-comics.mjs": "81e5350866f416e4690e3a7a8247f85061dcbe52af8765feadcc5b1115200195",
+      "stock-games.mjs": "edf31208ab89d8bba85681e8b2abed2489d39e3c27fbc6e7c258b07126baf1ef",
+      "stock-music.mjs": "4c82e8b39fbdde7ae8984142e4d48507d8c5220cdafb70454b0b300c99f0691d",
+      "stock-shoes.mjs": "074c7e6c51f6b0eabc68fefa0bf19df96dc00fbe90d8b16ae3aa26fadedf9d89",
+      "stock-specialty.mjs": "34bce4d332325d4f0b54a4ced920c65dba7f4a7a29a19e94deb5c019317505b1",
+      "stock-toys.mjs": "2f69a26d1a713a9209b8382b6679ca73882b2afd5c8f8d7644271a1c6d2543d4",
+      "store-stock.mjs": "0b1c557461c4c1cb43efe866be2def77e587235380e84c58b45c5c209e09e8a2",
+      "store-windows.mjs": "99ce6fcbe4c6b7da4ba2376a8e611712470b48520f326c9f541b8b3bd896e4a7",
+      "storefront-floor-trim.mjs": "77b5fd11659801a8313609ffd1282371642a045d8734504290f5049b4ccc0fcb",
+      "storefront-sign-placement.mjs": "731f34a6b15feba634ba01130bfdea93a6fb13761c661f965d4d73c720786edf",
+      "street-geometry.mjs": "333e8eaa50855a40971bc1c9b18cb9fd6cdeaa4dbe9926a66ab66206f3ce0226",
+      "style.css": "da25027537eaa74066f1ade5ca43be5dab6b8a9b4f81ce84b122c6af63072ad1",
+      "surface-streets-plan.mjs": "2e814fa71921f8e2ba19ad74deb1f575e6ae19927e320425c7ed513b1bee087b",
+      "surface-streets.mjs": "52f791baea0c53c2d4cb4014205e959beb66f0b093778b4a89b7bccbe8f7901c",
+      "tap-speed.mjs": "f20060e739607390e2bd476946c8f9e7518297543c05e6064cf5e02562f13e25",
+      "time-out-room.mjs": "ce0ab608a930eca3249e6bbccd66dd5657603e3ee09dd1d9fc604014563da316",
+      "time-travel.mjs": "b45a7d60df22b49a66f91aac2b660075c067f01468600898ce9012c734060510",
+      "tower-records-plan.mjs": "48d95016b9d3dc7283b85f85a71c5518bd529a3630ed75d36ce3df7e23126a6d",
+      "tower-records.mjs": "9930a644b424e0a94152450336e12489abd28fc5dc67bca19a745b54cb734555",
+      "trade-counter.mjs": "2b194849b2774545fa66914eb2b5410507875ddf76e1bdce3ce3751cb224f8ea",
+      "tribute-antiques-and-ballfields.mjs": "0f91f13b28b80ea7f452a51a4b76437bd8a2c87e3738bab9a0b9d2323c01be42",
+      "tribute-history.mjs": "fd4cdba3a5e4a3aca74d7b10dc7b451967fc8b5d5ecddc07d14bf0673651ae22",
+      "tribute-kit.mjs": "785a970627b8a2cb5e08352c41cae06f0e104194f0c2e94a1f8f79e5dbd7c940",
+      "tribute-mall-and-service.mjs": "18af44a85c84748ebc3951046a77962b04ef5e38c93ff497a3f779abbcbbccb5",
+      "tribute-plaza-rooftop-and-ranch.mjs": "f8c5c94167b815e36290b0a9edf00411ae51127e7eee6ee17d11dc9b1df76f45",
+      "tribute-reader.mjs": "18b4c0f2c1c2faf40dc46eef6811ebbfc8b803b7a54d61cca77c7fff4f3562c1",
+      "tribute-residential-and-roadside.mjs": "7d2b7209a7cc77f182d30965eb3346303349217fe13adf48aad6a6ed1fef5b2f",
+      "valley-college-plan.mjs": "12aaae12ca1d72ec2c02c56e25a8e781a80adfdc6b1bb6ab875d5f6ecaed6c62",
+      "valley-college.mjs": "410db4c01e063685a5b3a1caf03e7c80d8f3203a0164b0d8dac82720ee77e5ed",
+      "valley-executive.mjs": "7216f74cfa9ddd1de9b6db64e508b030053a8a7b022d235b23c1fe644aa749dd",
+      "valley-tributes.mjs": "991021bdaee21adc3da9815905950405dca1187abdf76e9a277c214860bbd3fb",
+      "van-nuys-airport-plan.mjs": "ddc6d4cf9a5f07489f6596336689db793043a71b6691857f425c53a757147ad5",
+      "van-nuys-airport.mjs": "cd594c8a70c6495e9fb2b7ecc56fb3c9b89936956faf5a91ed8a5a430adf80d3",
+      "vehicle-powers.mjs": "d01b7ab5638314065cd21e31082d83473b95bbeb838c8429254178eef5faa595",
+      "vehicle-ramp-plan.mjs": "35efdf731744e59683d15a19ff1d1afc982fcecd67feed3db28dd98a6118ba98",
+      "vehicle-ramp.mjs": "6c85b48ecd2dbadfcd1e63e05103574a102137737b49f0f4c350c6a845b761b3",
+      "vendor/three.module.min.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+      "ventura-76-plan.mjs": "6e3c5238f026019aa557d15edac0076f3c12dbd058f3e93f6cc6b4ba8002ddd0",
+      "ventura-76.mjs": "f2725f0f9fa67f2c5e481b9914ffc7d3ab790e18f21cfabd04193546fa778a92",
+      "ventura-dining-plan.mjs": "9df78668a9ed830e7eaa3faac36805e6e8747e8f4334a76eb27fe330f3748d75",
+      "ventura-frontage.mjs": "a25047d0ce8d348be16895aefad340ed79a5f608ad19e29c0f87f264535aa468",
+      "ventura-junction-plan.mjs": "c2a3973a0ca41a1bd0159e686f441e426c5526d30c8f3e3844ab1c1ba2c6d351",
+      "ventura-junction.mjs": "0131beaee26fc72981339429443f3f2fe645ceefa43c3799e751a0570783ce8b",
+      "ventura-office-corners-plan.mjs": "184b3dd5750cbbdbc3c4c985068ee94c2f9772c3040892702fa4f3cbb514fd90",
+      "ventura-office-corners.mjs": "b7e23cb2f20efc4ca4914f03c589f47ea3ebf9fb7463faaf9a3de011dfaf0534",
+      "ventura-trail.mjs": "e71193aa626f15d444eafc2922c8d759e615e70e5cccb9a44bd45efa25875a17",
+      "visits.mjs": "986c16d1ed1bc1d63370b33ee60cb7b18950b7d6465f9f6d99a4f18faff38d6f",
+      "walk.mjs": "1603d0b8cc69c44c2aed7d619a508f86dc41d42492535f63e016185fdd4f979b",
+      "wheel-walk.mjs": "3e5c49151f855905965f599419ab39aabd4aa17e7d0d3f9c04086424a6618c38",
+      "wilderness-plan.mjs": "053a6ca3f1e1049f1b5172b86d46b62b3de6c83d0dc9525e59ed92963d8d08ba",
+      "wilderness-settlement.mjs": "63ee9f835f2de19ede2366aeed3b93fe6672fc464eca046d0e7207499bdf0ae5",
+      "wilderness.mjs": "88504cb1af71930377cc9e7132d9e8dd27dd686f0328056d18ac234c1989ad1e",
+      "window-booth.mjs": "0fb1a2ca239efee8de2d77eeb6bd8f0046a4bc5d3622d8e599c3cfc3f6342712",
+      "window-merchandise.mjs": "1bc7f2a25e845d18405c519996bd327d9a7e2ffe264a593f412166875c639c54",
+      "world-damage.mjs": "b9505c0b747eece09d745cfedde2a772b33e029b52c41f2c81170595eca0e467"
+    },
+    "additionalLoadedModulesSha256": {},
+    "loadedArtworkSha256": {
+      "vendor/shop-type/court-block.woff": "3f8b11595264675e28bfd0b3ecefb3f3b51e4d4fc6ab4f8f098bf02945b1c4f5",
+      "vendor/shop-type/court-script.woff": "882d7382d924b851aea4be70e088078f0899130c2802820154f294cae9c3ad18",
+      "vendor/shop-type/court-geometric.woff": "a456244cab98f95aa504d5539fa478c7a2e0aede4b4f664115feffe1789f43db",
+      "billboard-images/karate.webp": "b2a44a27a83747f8c30caf40897f2013fa32f442b5bba438c3176f2598d05ceb",
+      "billboard-images/angelyne.webp": "2f60992c1357833b0ca52524bec57d2bdb426db2966847575dc085beb986dbb9",
+      "billboard-images/power-106.webp": "5f1e8cb4418ff863314a719be46fe3b2d879072dce89938031fb2a12a9a314b1",
+      "billboard-images/universal.webp": "6ee0644df0d32d76d8bab9718352f3fce703bbc143202208cdce42436f3943cb",
+      "billboard-images/cadillac.webp": "b6c7e03192c6065ddd6df4119e68e9c0a1f0894d2acea3daf92ffc8f0bba0df0",
+      "billboard-images/secession.webp": "dbbf925ba9d1a766389d04bd542ed3229f548ef7071fd6f73eacc9a48792ad8d",
+      "billboard-images/gta-sherman-oaks.webp": "cfbdcbaee119f866b4f1422449ae9ef931adf4dc0297de411d8b1aa012503413",
+      "artwork/pioneer-chicken-sign.webp": "63542b10f265c56d050bc80f1db0fabc3f309c87d1055d7cbb8d0f1f2cdd61e0",
+      "valley-college-art/institutional.png": "4277974989d5c7160d68bda35404a6a1d6d556e6a57d864183222306eee5ef15",
+      "valley-college-art/athletics.jpeg": "8d7d2febb01210d160086cb087f6afeb752ab649047fad70e2c88c356297579c",
+      "artwork/st-cyril-ornament.webp": "3e3d35ac294b64f2e0e673ff58092c88592d30683ff4c7d905701dc48e8875a2",
+      "vehicle-art/montana-realty.jpeg": "9c103fa1ff5fa998ad6c51de1ae6914259499f8ef3e6763e43858cf45ce48185"
+    },
+    "moduleCount": 286,
+    "moduleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2"
+  },
+  "scenes": {
+    "brick": {
+      "folder": "verification/release-128/final-brick",
+      "era": "brick",
+      "manifestSha256": "db972f8c6d9b4d9e101f831fc6f25147f882263ff0ac982320603af703d9aee3",
+      "sceneJsonSha256": "f0af2a69d7c9f6b870cc0efd939e061323c9b21ad2233a23a530e822ff1c5b39",
+      "sceneBinarySha256": "e2b2292dbf54e976151db27efb44468906b90445af0b1bbfa423e5214b7bd943",
+      "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af",
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "sourceModuleCount": 286,
+      "loadedAssetCount": 15,
+      "triangles": 1961820,
+      "materialRecords": 1512,
+      "textureFiles": 296,
+      "textureOutputMapSha256": "be13e22f9a84bd466808b518eb065b72e6255a7c0f6a3d7a365cd8a6696928eb",
+      "exporterSha256": "7607027ccc25daba702f160921c5a33b3bcb7e08955d04d97b9bee9deb54e52e"
+    },
+    "photo": {
+      "folder": "verification/release-128/final-photo",
+      "era": "photo",
+      "manifestSha256": "d2a2d4c5403c0ab9a61bf2745ce15c148dde81ddd32ddd04a16c8118291db4bd",
+      "sceneJsonSha256": "c14eb9102ce2987990292e8e671b10fc40688593ce48612007c8bab924d21e2c",
+      "sceneBinarySha256": "7873b0d38f9ceb4187209a7b6a5da193ecede19596ddf76807f7ad5b65ac3c91",
+      "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "sourceModuleCount": 286,
+      "loadedAssetCount": 15,
+      "triangles": 2020033,
+      "materialRecords": 1556,
+      "textureFiles": 302,
+      "textureOutputMapSha256": "d129c52f6d955dc2c62c7d827941123eccd584989bba77fb890bce6cdcd6c2cd",
+      "exporterSha256": "7607027ccc25daba702f160921c5a33b3bcb7e08955d04d97b9bee9deb54e52e"
+    },
+    "modern": {
+      "folder": "verification/release-128/final-modern",
+      "era": "modern",
+      "manifestSha256": "9ed07c6039501e8e58f64c805eebf40e790ba73fbb579c9ee3efdef8cb2f5af2",
+      "sceneJsonSha256": "a2c291a4dc5a01bd4ffbaa37d9f3957a303f383d94f06029450baad08f5b2996",
+      "sceneBinarySha256": "9d900d88cad6801c80fb18dca6e7a7e3a4e40d1e6ca70cfe463d2c678ac0c219",
+      "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "sourceModuleCount": 286,
+      "loadedAssetCount": 15,
+      "triangles": 1469680,
+      "materialRecords": 1198,
+      "textureFiles": 238,
+      "textureOutputMapSha256": "cec8ee355a3a67eb4cfb5de6659536187ea7b0e747ae58601aa9b9c430de2725",
+      "exporterSha256": "7607027ccc25daba702f160921c5a33b3bcb7e08955d04d97b9bee9deb54e52e"
+    },
+    "brick-retrowave": {
+      "folder": "verification/release-128/final-brick-retrowave",
+      "era": "brick",
+      "manifestSha256": "add3a0ac7f5d2762b210daa478e38942a0606cbdda67efda3ccf787af09d4d59",
+      "sceneJsonSha256": "8148d7628b54cf0187f41738c936e7736a61ac4d60aef98c5642da8c2371ca91",
+      "sceneBinarySha256": "4eeaaa7dabd3c33417778969b05e21fdc60a10c2b31ada615667a5d200b32a7d",
+      "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af",
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "sourceModuleCount": 286,
+      "loadedAssetCount": 15,
+      "triangles": 1962252,
+      "materialRecords": 1521,
+      "textureFiles": 296,
+      "textureOutputMapSha256": "be13e22f9a84bd466808b518eb065b72e6255a7c0f6a3d7a365cd8a6696928eb",
+      "exporterSha256": "7607027ccc25daba702f160921c5a33b3bcb7e08955d04d97b9bee9deb54e52e"
+    },
+    "photo-retrowave": {
+      "folder": "verification/release-128/final-photo-retrowave",
+      "era": "photo",
+      "manifestSha256": "b4a591c0b503c626990d6a987ae185ba133376ae3cd68e92b83523bc6d2dcd02",
+      "sceneJsonSha256": "28851f77409f57b9bd3edd9e3e83be41f08182b8ab9991ff4309eee8e2ac5120",
+      "sceneBinarySha256": "60b31954035aa40965c2b15916183042abd51c8b6cea1be38568df52fe96458e",
+      "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "sourceModuleCount": 286,
+      "loadedAssetCount": 15,
+      "triangles": 2020465,
+      "materialRecords": 1566,
+      "textureFiles": 302,
+      "textureOutputMapSha256": "d129c52f6d955dc2c62c7d827941123eccd584989bba77fb890bce6cdcd6c2cd",
+      "exporterSha256": "7607027ccc25daba702f160921c5a33b3bcb7e08955d04d97b9bee9deb54e52e"
+    },
+    "modern-retrowave": {
+      "folder": "verification/release-128/final-modern-retrowave",
+      "era": "modern",
+      "manifestSha256": "e2bef03473ef6fdc49f1574697698961dd548923f07c1bd288625af8fba585e9",
+      "sceneJsonSha256": "b3cc835f8200979d705e00bbd15ba85811e07a1022aea45f257b70b0bc0acd44",
+      "sceneBinarySha256": "17cf79bd88b790d4b788ba8cf8994e113250503650e70ca2a3f379c209be821e",
+      "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "sourceModuleCount": 286,
+      "loadedAssetCount": 15,
+      "triangles": 1470112,
+      "materialRecords": 1201,
+      "textureFiles": 238,
+      "textureOutputMapSha256": "cec8ee355a3a67eb4cfb5de6659536187ea7b0e747ae58601aa9b9c430de2725",
+      "exporterSha256": "7607027ccc25daba702f160921c5a33b3bcb7e08955d04d97b9bee9deb54e52e"
+    },
+    "modern-xmas": {
+      "folder": "verification/release-128/final-modern-xmas",
+      "era": "modern",
+      "manifestSha256": "76879ed06af3459c16c64617e88b91737830f6d3d411f3fbc9ab922e3912d1ae",
+      "sceneJsonSha256": "a6e6befe38856d546772b677bdc150043e4d11c2c6c193887f5adace73ebb74a",
+      "sceneBinarySha256": "1b5b9e1dc6ab193e7d0cf045f95ef19d781ee67fded284e9444751e415f45312",
+      "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "sourceModuleCount": 286,
+      "loadedAssetCount": 15,
+      "triangles": 1509780,
+      "materialRecords": 1205,
+      "textureFiles": 238,
+      "textureOutputMapSha256": "cec8ee355a3a67eb4cfb5de6659536187ea7b0e747ae58601aa9b9c430de2725",
+      "exporterSha256": "7607027ccc25daba702f160921c5a33b3bcb7e08955d04d97b9bee9deb54e52e"
+    }
+  },
+  "checks": {
+    "retail": {
+      "status": "PASS",
+      "mapping": [
+        {
+          "id": 114,
+          "index": 4,
+          "previousId": 118,
+          "start": [
+            164,
+            279
+          ],
+          "end": [
+            180,
+            299
+          ]
+        },
+        {
+          "id": 106,
+          "index": 5,
+          "previousId": 114,
+          "start": [
+            180,
+            299
+          ],
+          "end": [
+            192,
+            310
+          ]
+        },
+        {
+          "id": 118,
+          "index": 6,
+          "previousId": 106,
+          "start": [
+            192,
+            310
+          ],
+          "end": [
+            192,
+            326
+          ]
+        }
+      ],
+      "baselineChecks": {
+        "allMallFrontagesAndBlockPolygonsPreserved": true,
+        "onlyThreeSuiteAssignmentsChanged": true,
+        "otherRetailRoomsPreserved": true,
+        "fullRoomAreasAndShelfLengthsPreserved": true,
+        "stockAndPeriodArtModulesPreserved": 8,
+        "neighborhoodGeometryAndOtherIdentitiesPreserved": true
+      },
+      "rooms": [
+        {
+          "id": 106,
+          "slug": "kb-toys",
+          "frontage": 5.046434384790909,
+          "doorway": 2.0999999999999996,
+          "area": 11.784150000000015,
+          "rackLengths": [
+            3.3902359799872284,
+            3.4700000000000077,
+            3.08366664865059
+          ],
+          "poly": [
+            [
+              189.13488669300423,
+              311.48711155469846
+            ],
+            [
+              178.8642686589708,
+              315.2442197531409
+            ],
+            [
+              170.61289812188505,
+              307.68046342747897
+            ],
+            [
+              178.76717039856797,
+              301.98337161813186
+            ]
+          ],
+          "exterior": {
+            "id": "kb-toys",
+            "p": [
+              193.84712471826595,
+              295.93950030734624
+            ],
+            "target": [
+              186,
+              304.5
+            ]
+          },
+          "interior": {
+            "id": "inside-kb-toys",
+            "p": [
+              183.64586258452022,
+              307.0681499077961
+            ],
+            "target": [
+              174.73858339042792,
+              311.46234159030996
+            ]
+          }
+        },
+        {
+          "id": 114,
+          "slug": "foot-locker",
+          "frontage": 7.939874054416732,
+          "doorway": 2.1,
+          "area": 11.648700000000055,
+          "rackLengths": [
+            3.4088267776465258,
+            3.3799999999999946,
+            3.073190524520079
+          ],
+          "poly": [
+            [
+              174.02522104126516,
+              296.385507578345
+            ],
+            [
+              163.21900429123096,
+              298.4208043461836
+            ],
+            [
+              156.40781312757304,
+              289.90681539161125
+            ],
+            [
+              165.23918746920938,
+              285.40296561327534
+            ]
+          ],
+          "exterior": {
+            "id": "foot-locker",
+            "p": [
+              181.0681539161126,
+              281.7454768671099
+            ],
+            "target": [
+              172,
+              289
+            ]
+          },
+          "interior": {
+            "id": "inside-foot-locker",
+            "p": [
+              169.2795538251662,
+              291.17635693986705
+            ],
+            "target": [
+              159.81340870940198,
+              294.16380986889743
+            ]
+          }
+        }
+      ],
+      "walkingSamples": 972,
+      "rackSamples": 36,
+      "roomSamples": 981,
+      "visibility": [
+        {
+          "era": "brick",
+          "id": 106,
+          "view": "central-atrium",
+          "p": [
+            155,
+            232
+          ],
+          "name": "Kay-Bee Toys",
+          "facingCosine": 0.40317240808374255,
+          "clearSamples": 9
+        },
+        {
+          "era": "brick",
+          "id": 114,
+          "view": "central-atrium",
+          "p": [
+            155,
+            232
+          ],
+          "name": "Foot Locker",
+          "facingCosine": 0.3631581573639276,
+          "clearSamples": 9
+        },
+        {
+          "era": "photo",
+          "id": 106,
+          "view": "central-atrium",
+          "p": [
+            155,
+            232
+          ],
+          "name": "KB Toys",
+          "facingCosine": 0.40317240808374255,
+          "clearSamples": 9
+        },
+        {
+          "era": "photo",
+          "id": 114,
+          "view": "central-atrium",
+          "p": [
+            155,
+            232
+          ],
+          "name": "Foot Locker",
+          "facingCosine": 0.3631581573639276,
+          "clearSamples": 9
+        }
+      ],
+      "raySamples": 36,
+      "stock": [
+        {
+          "era": "brick",
+          "id": 106,
+          "items": [
+            "Bumblebee",
+            "Cobra Commander",
+            "Cotton Candy",
+            "Duke",
+            "Egon Spengler",
+            "He-Man",
+            "Leonardo",
+            "Lion-O",
+            "Luke Skywalker",
+            "Optimus Prime",
+            "She-Ra",
+            "Skeletor",
+            "Snake Eyes",
+            "Starscream"
+          ]
+        },
+        {
+          "era": "brick",
+          "id": 114,
+          "items": [
+            "Air Jordan 1",
+            "Converse Weapon",
+            "Nike Air Max 1",
+            "adidas Forum High"
+          ]
+        },
+        {
+          "era": "photo",
+          "id": 106,
+          "items": [
+            "Batman Returns Batman",
+            "Buzz Lightyear",
+            "Cyclops",
+            "Dino Megazord",
+            "Goliath",
+            "Iron Man",
+            "Muckman & Joe Eyeball",
+            "Optimus Primal",
+            "Red Ranger",
+            "Spawn",
+            "Spider-Man",
+            "Storage Shell Donatello",
+            "Tyrannosaurus Rex",
+            "Wolverine",
+            "Woody"
+          ]
+        },
+        {
+          "era": "photo",
+          "id": 114,
+          "items": [
+            "Air Jordan 1",
+            "Converse Weapon",
+            "Nike Air Max 1",
+            "Nike Air Max 95",
+            "Reebok Pump Omni Zone II",
+            "adidas Forum High"
+          ]
+        }
+      ],
+      "discovery": {
+        "id": "spicolis-vans",
+        "p": [
+          166.71414777212377,
+          292.0180951082714
+        ],
+        "footprint": {
+          "p": [
+            167.93371551023924,
+            295.53047265793754
+          ],
+          "y": 0,
+          "w": 0.81,
+          "d": 0.33,
+          "yaw": -2.9554285380655405
+        },
+        "stableMovieDirectory": true
+      },
+      "restaurant": {
+        "id": "infill-1",
+        "name": "Cea-Lo L.A. Soul Food",
+        "category": "restaurant",
+        "p": [
+          585,
+          -310
+        ],
+        "yaw": 1.5707963267948966,
+        "outline": [
+          [
+            568.2258064516129,
+            -294.83870967741933
+          ],
+          [
+            568.2258064516129,
+            -325.16129032258067
+          ],
+          [
+            601.7741935483871,
+            -325.16129032258067
+          ],
+          [
+            601.7741935483871,
+            -294.83870967741933
+          ]
+        ],
+        "actualAtlasText": true,
+        "closedShellRetained": true
+      },
+      "resourceStableEraFlips": 4,
+      "method": "Production Three.js triangles, primary-lettering allocations, shelf UV identities, floor/shelf/film-prop collision, stable era resources and actual Canvas text calls. Native mounted views are a separate visual review; this does not measure browser GPU performance."
+    },
+    "carpetIsolatedBeforeConcurrentWork": {
+      "scope": "Original 1980s storefront carpet borders only; other concurrent release edits excluded from isolated scene preservation.",
+      "diagnosis": [
+        "Separate 1.22 m square-ended boxes left triangular carpet gaps at angled joins and overlapped on inside turns.",
+        "Existing independently drawn strips also overlapped at the cinema/infill T-junction and in the narrow upper Food Park passage.",
+        "The rust carpet texture and the ground court inset ring were already clean and remain unchanged."
+      ],
+      "design": [
+        "Continuous mitered original-era strip footprints at the existing width and top/bottom elevation.",
+        "Per-floor polygon union removes interior overlap before triangulation; thin vertical sides occur only at the perimeter.",
+        "The later tile-era strips retain exactly the same visible triangles, material properties and textures.",
+        "All existing face exclusions, support plans, opening boundaries, stairs, landings and ground inset ring are retained."
+      ],
+      "geometryCheck": {
+        "ok": true,
+        "segments": 160,
+        "runs": 19,
+        "joins": 141,
+        "mergedSurfaces": 17,
+        "topTriangles": 233,
+        "cornerRays": 1410,
+        "filledGapSamples": 614,
+        "removedOverlapSamples": 296,
+        "overlapAreaRemoved": 6.811243398445939,
+        "preservedPlans": 13,
+        "preservedSupport": 1410,
+        "width": 1.22,
+        "top": 0.0255,
+        "bottom": 0.0025
+      },
+      "isolatedScenePreservation": {
+        "photo": {
+          "baseline": "verification/release-127/final-photo",
+          "candidate": "verification/release-128/carpet-borders/after-photo",
+          "baselineRecords": 1552,
+          "candidateRecords": 1552,
+          "baselineTriangles": 2017282,
+          "candidateTriangles": 2017282,
+          "allVisibleMaterialVertexRecordsIdenticalIgnoringPavingTriangleOrder": true,
+          "unchangedRecords": 1552,
+          "changedMaterialNames": [],
+          "removedRecordCount": 0,
+          "addedRecordCount": 0,
+          "retainedPavingTriangles": 1764,
+          "removedPavingTriangles": 0,
+          "addedPavingTriangles": 0,
+          "unchangedTextureCount": 302,
+          "lightingIdentical": true,
+          "baselineSceneSha256": "28d396f98d3d09c25298f3e7ab99d74cfc8e98de3c594aee479141bc06d994d6",
+          "candidateSceneSha256": "b64544881c79e1b3cea1594b2f968f749521a18e33d9d3a6024c4b3071ce1112",
+          "candidateSourceModuleDigest": "c5026c910a4fe47ab57c113eecd6f08416e1b73a8e081bb45730a297ff706b8c"
+        },
+        "brick": {
+          "baseline": "verification/release-127/final-brick",
+          "candidate": "verification/release-128/carpet-borders/after-brick",
+          "baselineRecords": 1508,
+          "candidateRecords": 1508,
+          "baselineTriangles": 1962598,
+          "candidateTriangles": 1961445,
+          "allVisibleMaterialVertexRecordsIdenticalIgnoringPavingTriangleOrder": false,
+          "unchangedRecords": 1507,
+          "changedMaterialNames": [
+            "terrazzo edging"
+          ],
+          "removedRecordCount": 1,
+          "addedRecordCount": 1,
+          "retainedPavingTriangles": 22,
+          "removedPavingTriangles": 1920,
+          "addedPavingTriangles": 767,
+          "unchangedTextureCount": 296,
+          "lightingIdentical": true,
+          "baselineSceneSha256": "5ed57831ac990a5c3885e58c9f3feb6f9ef4ce8102e85bc5e63b800394314556",
+          "candidateSceneSha256": "3f08d6d9a4f5efbe98f3523143fa428064280e45f77a9c307767c5a355fb4626",
+          "candidateSourceModuleDigest": "c5026c910a4fe47ab57c113eecd6f08416e1b73a8e081bb45730a297ff706b8c"
+        }
+      },
+      "sharedHelperParity": {
+        "ok": true,
+        "note": "The shared helper numerical road fix retains identical actual carpet contour coordinates to the isolated native export.",
+        "floors": [
+          {
+            "floor": 0,
+            "surfaces": 4,
+            "identicalBoundaryCoordinates": true
+          },
+          {
+            "floor": 1,
+            "surfaces": 6,
+            "identicalBoundaryCoordinates": true
+          },
+          {
+            "floor": 2,
+            "surfaces": 7,
+            "identicalBoundaryCoordinates": true
+          }
+        ]
+      }
+    },
+    "restaurantArtwork": {
+      "status": "PASS",
+      "actualProductionPainter": true,
+      "name": "Cea-Lo L.A. Soul Food",
+      "atlasSize": [
+        2048,
+        512
+      ],
+      "changedCell": 0,
+      "preservedOtherCells": 31,
+      "changedChannels": 14336,
+      "signImage": {
+        "path": "cea-lo-sign.png",
+        "sha256": "91f345c3588133d8da0e1a1688b38305138de6891f61059d46b285301ecd807b"
+      },
+      "method": "Actual native Canvas execution of the production neighborhood atlas painter; before/after RGBA comparison. Geometry drawing is omitted in this artwork-only pass."
+    },
+    "rendererEnvironments": {
+      "ok": true,
+      "ordinaryPreservation": {
+        "ok": true,
+        "sameOrdinaryPixels": true,
+        "maxDifference": 0,
+        "beforeSha256": "c6b91b4e3a74549ee8f4b3ae9d28cb12c31dbbe164823925d66113d5e66ac75c",
+        "afterSha256": "c6b91b4e3a74549ee8f4b3ae9d28cb12c31dbbe164823925d66113d5e66ac75c"
+      },
+      "environmentCaptures": {
+        "brick-retrowave": {
+          "environment": "retrowave",
+          "sourceModuleDigest": "4803d403c872086b1fbc67d66666257f5435e0492ab7af5346be3a9e4da33057",
+          "manifestSha256": "1fc6197d46b458a1b23e079ec9ff48c44c5aeeb303e2bfbb2058784ac2d1ed47",
+          "triangles": 1963030,
+          "gridMaterials": 156,
+          "lineSegments": 2016
+        },
+        "photo-retrowave": {
+          "environment": "retrowave",
+          "sourceModuleDigest": "4803d403c872086b1fbc67d66666257f5435e0492ab7af5346be3a9e4da33057",
+          "manifestSha256": "5e68682f40c108f4c92ff182587917ac8c281aca873d24cf92139818836e832d",
+          "triangles": 2017714,
+          "gridMaterials": 155,
+          "lineSegments": 2016
+        },
+        "modern-retrowave": {
+          "environment": "retrowave",
+          "sourceModuleDigest": "4803d403c872086b1fbc67d66666257f5435e0492ab7af5346be3a9e4da33057",
+          "manifestSha256": "259c5d5c67d2a3ebe13e0e05182d21f2f3d526fd95aec287df1a656edd9e1798",
+          "triangles": 1470243,
+          "gridMaterials": 144,
+          "lineSegments": 2016
+        },
+        "modern-xmas": {
+          "environment": "xmas",
+          "sourceModuleDigest": "4803d403c872086b1fbc67d66666257f5435e0492ab7af5346be3a9e4da33057",
+          "manifestSha256": "009317f39b95d11f4d2c53a9b303fb01372b088e82a1a52c826c7c9cdda3489a",
+          "triangles": 1509911,
+          "gridMaterials": 0,
+          "lineSegments": 0
+        }
+      },
+      "review": "Actual production Retrowave ground shader/mountains and Christmas snow/decor captured; native frames visually reviewed. Ordinary renderer pixels match the prior renderer exactly for the same baseline view.",
+      "limitations": "Native material lighting approximated; no local shadows or browser GPU benchmark."
+    },
+    "campusConnections": {
+      "status": "PASS",
+      "scope": "Independent component-only verification of the final Fashion Square/Valley College road/path builders; no full world scene or GPU render.",
+      "protectedPlansAndGymSourcesIdentical": 4,
+      "retainedGeometry": {
+        "fashion": {
+          "nonPavementPrimitiveCalls": 1847,
+          "exactGeometryPreserved": true
+        },
+        "college": {
+          "nonPavementPrimitiveCalls": 3904,
+          "exactGeometryPreserved": true
+        }
+      },
+      "doorways": [
+        {
+          "building": "student-union",
+          "pathId": "student-patio-walk",
+          "start": [
+            1360,
+            -1067
+          ],
+          "door": [
+            1365,
+            -1067
+          ],
+          "doorWidthMetres": 4.2,
+          "walkWidthMetres": 7.13,
+          "connected": true
+        },
+        {
+          "building": "athletic-center",
+          "pathId": "athletic-center-walk",
+          "start": [
+            1408,
+            -1775
+          ],
+          "door": [
+            1415,
+            -1775
+          ],
+          "doorWidthMetres": 6.3,
+          "walkWidthMetres": 7.4399999999999995,
+          "connected": true
+        },
+        {
+          "building": "arts",
+          "pathId": "gymnastics-entrance-walk",
+          "start": [
+            1348,
+            -1310
+          ],
+          "door": [
+            1375,
+            -1310
+          ],
+          "doorWidthMetres": 4.2,
+          "walkWidthMetres": 4.34,
+          "connected": true
+        }
+      ],
+      "walkwayTriangleRays": 126,
+      "threeEraFloorSamples": 351,
+      "fashionSquare": {
+        "closedPerimeterDrive": true,
+        "centralLoopHole": true,
+        "ferrariApronHole": true,
+        "fountainAndCurvedCanopiesPreserved": true
+      },
+      "valleyCollege": {
+        "trackLanesFieldMarksAndGymGeometryPreserved": true,
+        "oldRadiusCapDoorDependenciesReplacedByFlatConnections": 2
+      },
+      "limitations": "The main road-agent receipt owns global road seams, round-road driving and full-scene appearance; this check isolates local geometry and door access."
+    },
+    "carpetFinalGeometry": {
+      "ok": true,
+      "segments": 160,
+      "runs": 19,
+      "joins": 141,
+      "mergedSurfaces": 17,
+      "topTriangles": 233,
+      "cornerRays": 1410,
+      "filledGapSamples": 614,
+      "removedOverlapSamples": 296,
+      "overlapAreaRemoved": 6.811243398445939,
+      "preservedPlans": 13,
+      "preservedSupport": 1410,
+      "width": 1.22,
+      "top": 0.0255,
+      "bottom": 0.0025
+    },
+    "finalSourceAndSyntax": {
+      "ok": true,
+      "syntaxFileCount": 28,
+      "productionSourceMatchesFreeze": 289,
+      "diffWhitespaceClean": true
+    },
+    "finalCapture": {
+      "ok": true,
+      "runtimeSourceFiles": 289
+    },
+    "retailNativeReview": {
+      "status": "PASS",
+      "finalFrames": 14,
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "reviewMethod": "Actual final native frame inspection in three contact sheets, with source, scene, receipt and frame SHA-256 checks.",
+      "visualReview": {
+        "approvedFrameCount": 14,
+        "approvedIdsPerEra": [
+          "atrium-relocated-shops",
+          "kb-toys-front",
+          "kb-toys-stock",
+          "foot-locker-front",
+          "foot-locker-stock",
+          "spicolis-vans",
+          "cea-lo-front"
+        ],
+        "eras": [
+          "brick",
+          "photo"
+        ],
+        "findings": [
+          "Both relocated primary storefront signs are exposed from the actual central-atrium standing camera in both classic eras.",
+          "1980s Kay-Bee and 1990s KB signs retain their distinct existing period artwork; Foot Locker and both entrances are correctly aligned.",
+          "Full toy and footwear shelf arrangements remain inside the moved rooms with era-appropriate visible stock and clear browsing floors.",
+          "The checkerboard Vans display moves with Foot Locker and remains visible from its stable discovery camera.",
+          "Cea-Lo L.A. Soul Food is exact and readable on the retained Sepulveda building."
+        ],
+        "contacts": [
+          {
+            "file": "retail/retail-final-fronts-contact.jpg",
+            "sha256": "ffd36e07e27acc7e0f1ebf8d440f0f32c340b61c44f2c656ca9e83caf27010bf"
+          },
+          {
+            "file": "retail/retail-final-stock-contact.jpg",
+            "sha256": "b71cf6d825b91af103820d6dcc36b2586e623de21b3d12445f45387647211b22"
+          },
+          {
+            "file": "retail/retail-final-extras-contact.jpg",
+            "sha256": "c799c3df457bd68119e0975dc760fbb698dd28ca2dadc065eb256dbd41922892"
+          },
+          {
+            "file": "retail/retail-final-all-contact.jpg",
+            "sha256": "6ed744d0803230fab60408fc8161a6daf07fb72bcad1aa5676438d4f23261225"
+          }
+        ],
+        "limitations": [
+          "Native GLES rendering uses approximate local lighting and is not a browser GPU interaction test. Physical reachability and collision are covered separately by the production geometry/controller checks."
+        ]
+      }
+    },
+    "carpetAndRoadNativeReview": {
+      "ok": true,
+      "scope": "Combined frozen release128 original carpet and shared road geometry",
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "reviewFindings": [
+        "Continuous original carpet strips on ground, middle and upper floors, including cinema T and narrow Food Park passage.",
+        "Clean airport and basin bends, joined intersections, removed artificial Hayvenhurst endpoint circles and uninterrupted Fashion Square entrance."
+      ]
+    },
+    "additionalFallbackNativeReview": {
+      "ok": true,
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "approvedFrames": [
+        {
+          "sceneKey": "brick-retrowave",
+          "id": "elevator-court",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/brick-retrowave-elevator-court-retrowave.png",
+          "sha256": "63d8155bcca85ba1eea7000598305032ce93aa52d2fd8c11ac924d88d5f4649d",
+          "sourceManifestSha256": "add3a0ac7f5d2762b210daa478e38942a0606cbdda67efda3ccf787af09d4d59"
+        },
+        {
+          "sceneKey": "brick-retrowave",
+          "id": "ventura-view",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/brick-retrowave-ventura-view-retrowave.png",
+          "sha256": "7e2913dd6184662dc4bd749de88dca9890e20ea36b37c4225bd927190e337e9b",
+          "sourceManifestSha256": "add3a0ac7f5d2762b210daa478e38942a0606cbdda67efda3ccf787af09d4d59"
+        },
+        {
+          "sceneKey": "brick-retrowave",
+          "id": "intersection",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/brick-retrowave-intersection-retrowave.png",
+          "sha256": "e1865b92af06cdab36e9d70f3c776965b4bd57043a5a650bfadb55623460fe91",
+          "sourceManifestSha256": "add3a0ac7f5d2762b210daa478e38942a0606cbdda67efda3ccf787af09d4d59"
+        },
+        {
+          "sceneKey": "brick-retrowave",
+          "id": "retrowave-horizon",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/brick-retrowave-retrowave-horizon-retrowave.png",
+          "sha256": "30825f48e4d013309d4cc43085247ae2b91d994e1d2fc9d15cc26c843ccac42f",
+          "sourceManifestSha256": "add3a0ac7f5d2762b210daa478e38942a0606cbdda67efda3ccf787af09d4d59"
+        },
+        {
+          "sceneKey": "brick",
+          "id": "elevator-court",
+          "mode": "day",
+          "file": "verification/release-128/fallback-frames/brick-elevator-court-day.png",
+          "sha256": "c3976c1fdef1316b49f9bd144c8c79c71700f5598a94cb94b2faa7a50b6ee98c",
+          "sourceManifestSha256": "db972f8c6d9b4d9e101f831fc6f25147f882263ff0ac982320603af703d9aee3"
+        },
+        {
+          "sceneKey": "modern-retrowave",
+          "id": "ventura-view",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/modern-retrowave-ventura-view-retrowave.png",
+          "sha256": "d966f3222102b47c7e192ce499f3e5c016557a19816e482c0230f2d387333f58",
+          "sourceManifestSha256": "e2bef03473ef6fdc49f1574697698961dd548923f07c1bd288625af8fba585e9"
+        },
+        {
+          "sceneKey": "modern-retrowave",
+          "id": "intersection",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/modern-retrowave-intersection-retrowave.png",
+          "sha256": "6de8a2f829ebc56ec41f41f318f1382d539449734400b528fe871c13aa7ee939",
+          "sourceManifestSha256": "e2bef03473ef6fdc49f1574697698961dd548923f07c1bd288625af8fba585e9"
+        },
+        {
+          "sceneKey": "modern-retrowave",
+          "id": "modern-corner",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/modern-retrowave-modern-corner-retrowave.png",
+          "sha256": "47884a5f0ec0e788a4ffa6504f9d5b383aa7827832b67b7b3eade8cb581bafc0",
+          "sourceManifestSha256": "e2bef03473ef6fdc49f1574697698961dd548923f07c1bd288625af8fba585e9"
+        },
+        {
+          "sceneKey": "modern-retrowave",
+          "id": "retrowave-horizon",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/modern-retrowave-retrowave-horizon-retrowave.png",
+          "sha256": "233fcacd45ea73a30614a2db4d5d5c8cd3a8c0029728048f1487be51ce0a8f03",
+          "sourceManifestSha256": "e2bef03473ef6fdc49f1574697698961dd548923f07c1bd288625af8fba585e9"
+        },
+        {
+          "sceneKey": "modern-xmas",
+          "id": "modern-pf-changs",
+          "mode": "xmas",
+          "file": "verification/release-128/fallback-frames/modern-xmas-modern-pf-changs-xmas.png",
+          "sha256": "89c16dc009b3061cf51316b9e1f5c4095fbc8adeb0d22e7db106208db09615ed",
+          "sourceManifestSha256": "76879ed06af3459c16c64617e88b91737830f6d3d411f3fbc9ab922e3912d1ae"
+        },
+        {
+          "sceneKey": "photo-retrowave",
+          "id": "elevator-court",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/photo-retrowave-elevator-court-retrowave.png",
+          "sha256": "49ab4f5ef574dc2aa65462142b7565eb6da48da7063a80d0a0889bb370aec47e",
+          "sourceManifestSha256": "b4a591c0b503c626990d6a987ae185ba133376ae3cd68e92b83523bc6d2dcd02"
+        },
+        {
+          "sceneKey": "photo-retrowave",
+          "id": "ventura-view",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/photo-retrowave-ventura-view-retrowave.png",
+          "sha256": "f6aef96da52bb4eaed27746c87df638eb0c5de40d8e67d1f568bed7755d6682c",
+          "sourceManifestSha256": "b4a591c0b503c626990d6a987ae185ba133376ae3cd68e92b83523bc6d2dcd02"
+        },
+        {
+          "sceneKey": "photo-retrowave",
+          "id": "intersection",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/photo-retrowave-intersection-retrowave.png",
+          "sha256": "05f23f22566456bca8fd647b4c3f9d93b2c6776c8e9e99d3347f5f8c915bf38b",
+          "sourceManifestSha256": "b4a591c0b503c626990d6a987ae185ba133376ae3cd68e92b83523bc6d2dcd02"
+        },
+        {
+          "sceneKey": "photo-retrowave",
+          "id": "retrowave-horizon",
+          "mode": "retrowave",
+          "file": "verification/release-128/fallback-frames/photo-retrowave-retrowave-horizon-retrowave.png",
+          "sha256": "a715cdaa5516e81660fb4f3cb2fd7a8eb3576ddb13abb2315acfbb33d93034f0",
+          "sourceManifestSha256": "b4a591c0b503c626990d6a987ae185ba133376ae3cd68e92b83523bc6d2dcd02"
+        }
+      ],
+      "selectionReview": {
+        "cells": 167,
+        "sheets": 84,
+        "newOrMovedCameras": 2,
+        "bothClassicVansCamerasIncluded": true
+      },
+      "findings": [
+        "Default1980s fallback shows rust carpet and continuous pale borders.",
+        "All12 selected Retrowave frames retain their production grid and mountain environment.",
+        "Selected modern P.F. Changs Christmas frame retains the snow/holiday environment; unselected Christmas court remains untouched."
+      ]
+    },
+    "startupAndTimeTravel": {
+      "status": "PASS",
+      "startupCases": 16,
+      "runs": [
+        {
+          "command": "node tools/check-time-travel-flow.mjs --startup-only",
+          "exitCode": 0,
+          "seconds": 0.985,
+          "tool": {
+            "file": "tools/check-time-travel-flow.mjs",
+            "sha256": "edc58429780771c6f9a62c82674e2a5a388fd064b0eb9878c3b13cf329d6baee"
+          },
+          "log": {
+            "file": "startup-only.log",
+            "sha256": "de9f053fb1bf88b5633df4015b19d922f241eae722988e8fe776b314debdcd70"
+          },
+          "output": "Startup passed: 16 actual bootstrap cases, 1980s default, explicit-era and embedded links, preserved lighting, safe 1880s gate and era-complete bookmarks.",
+          "stderr": ""
+        },
+        {
+          "command": "node tools/check-time-travel.mjs",
+          "exitCode": 0,
+          "seconds": 0.349,
+          "tool": {
+            "file": "tools/check-time-travel.mjs",
+            "sha256": "004d9db8edeb04a93a86c9cd69c3e06db7675c8489ac1ac31c1daeb15520b995"
+          },
+          "log": {
+            "file": "time-travel-unit.log",
+            "sha256": "50329d17c80b1919c45b25777c9c381b1318f92a10efc19ae7404432c515a13f"
+          },
+          "output": "Time travel passed: five trips, fresh allowances, forward restriction, immutable decisions, permanent run unlock and 1800s gating.\nCinema portal passed: reachable aisle, rotated coordinates, swept entry, no side-wall or reverse triggers, preserved collision.",
+          "stderr": ""
+        }
+      ],
+      "sourceManifest": {
+        "file": "final-production-source-hashes.json",
+        "sha256": "cd32e93188cb9f3ef83c3a66a9cad44250f72654c65e5b74e4984a279c9e294c",
+        "filesChecked": 289,
+        "allCheckoutAndFrozenHashesEqualBeforeAndAfter": true,
+        "sceneModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2"
+      },
+      "scope": [
+        "Actual production bootstrap with 1980s default, explicit and embedded era links, lighting, locked 1880s gate and era-complete bookmarks.",
+        "Production time-travel decisions and cinema portal geometry, entry direction and collision."
+      ],
+      "limitations": [
+        "The separate complete controller run stops at an inherited Perry's Pizza cross-era fixture assertion; these are passing focused startup and time-travel checks.",
+        "Node integration does not validate browser rendering or browser event dispatch."
+      ]
+    },
+    "inheritedFullControllerLimitation": {
+      "status": "FAILED_LEGACY_FOOD_COURT_ASSERTION",
+      "command": "node tools/check-time-travel-flow.mjs",
+      "exitCode": 1,
+      "exitObserved": true,
+      "tool": {
+        "file": "tools/check-time-travel-flow.mjs",
+        "sha256": "edc58429780771c6f9a62c82674e2a5a388fd064b0eb9878c3b13cf329d6baee"
+      },
+      "sourceManifest": {
+        "file": "final-production-source-hashes.json",
+        "sha256": "cd32e93188cb9f3ef83c3a66a9cad44250f72654c65e5b74e4984a279c9e294c",
+        "filesChecked": 289,
+        "allCheckoutAndFrozenHashesEqual": true,
+        "sceneModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2"
+      },
+      "log": {
+        "file": "time-travel-flow.log",
+        "sha256": "6c37ebfae83500272a564d707bd28dc1e5bf4549d9221ed9e7fbc62d7f6eea92",
+        "bytes": 6044
+      },
+      "startupCasesPassed": 16,
+      "completedSections": 29,
+      "completedSectionMessages": [
+        "Startup passed: 16 actual bootstrap cases, 1980s default, explicit-era and embedded links, preserved lighting, safe 1880s gate and era-complete bookmarks.",
+        "Snow controller passed: era-specific Christmas displays, modern northern court bookmarks and tree collision, Day/Cloudy clearing, and saved snow restored after the 1800s.",
+        "Retrowave controller passed: sixth-menu option, era-preserving bookmarks and pose, optional northern-horizon camera in three eras, safe material/snow ordering, lazy modern refresh, natural-landscape selection, and saved atmosphere restoration.",
+        "Neighborhood controller passed: Newcastle Towers and its courtyard, the eastern neighborhood house, southern Hayvenhurst house, Fashion Square and its center court, Valley College and Monarch Stadium, six branded retail stores, Genesta Park, three bridges, bank lobby, parking roof, infill street and animation studio bookmarks retain all three developed eras.",
+        "Imperial rooftop controller passed: two hidden bookmarks, outdoor labels, 49.60 m walking, three-era pose continuity and exact wilderness return.",
+        "Lighting refills passed: actual dropdown binding, all six settings, repeat refills, five-switch limits, quiet same-value/automatic changes, unchanged position/progress, cleared lockout notices, and preserved DeLorean/1800s rules.",
+        "Bicycle controller passed: 1990s-only visibility and prompts, hidden directory shortcuts, working old bookmarks, safe parking across eras, and locked-bookmark protection without location hints.",
+        "Explicit 2000s controls passed: 15 safe front-corner arrivals, actual button/dropdown bindings, stopped vehicles and lifts, repeated rescue without extra trips, occupied-anchor avoidance, and unchanged denied-travel poses.",
+        "Arcade controller passed: ten raw/resolved bookmark pairs, moved map marker, six rigid free-walk poses, safe wider-cabinet rescue in both directions, and no old-room prompts.",
+        "Playable arcade routing passed: Felix in the 1980s, Thunder Blade in the 1990s, blocked in later/earlier scenes, and cleanup on dialog/panel/era transitions.",
+        "Castle Park controller passed: five era-preserving bookmarks, both walk-through doors, location prompts, both playable games and shared discoveries in all three eras, mixed lineup links, stale-callback guards, safe era cleanup and hidden 1880s behavior.",
+        "Retail controller passed: correct era tenant catalogs and shelf dialogs, compact public directory, 1990s-only trade counter, safe doorway placement and closed stale dialogs when tenants change.",
+        "Film vehicle controllers passed: vehicles hidden from all three directories, old bookmarks preserved, E pickup/stop/exit/reentry, moved-car destinations, and safe 1800s hiding/restoration.",
+        "Curated directory controller passed: ten public links per built era, stable floor-marker numbering, supported arrivals, and no vehicle or movie-prop destinations.",
+        "Discovery controller passed: real cinema portal, DeLorean dashboard and rooftop keepsake hooks, ready gating, wrong-floor protection, duplicate prevention, and live progress-panel rendering.",
+        "DeLorean flight controller passed: contextual controls, no airborne exit, landing cancellation, time circuits, classic-era continuity, safe wilderness/2000s transitions and reset.",
+        "Airwolf controller passed: three-era airport bookmarks, reachable cabin, pilot prompt, 15-metre chase camera, shared flight buttons, accurate airborne label, landing and exit, separate time-circuit identity, and wilderness restoration.",
+        "Corvette controller passed: real drift status, recovery hint, parking reset and ordinary controls.",
+        "Tap-speed lifecycle passed: menus, car/bike changes, hover toggle, directory/theater travel, era changes, tower lift and trail return clear held movement and tap history.",
+        "Ladder-truck controller passed: three-era entry/exit, model-anchored high view on headings and ramps, primary/touch drag gating, steering-relative look, ground-level travel restore, station bookmarks and ten-link directories.",
+        "Executive tower controller passed: three quick views, physical express ascent/descent, cabin containment, safe interruption, shared-era bookmarks and exact wilderness return.",
+        "2000s controller passed: initial access, chronology, directory, safe cross-era placement, shared street/car continuity, bookmarks, disabled old portal and DeLorean round-trip.",
+        "Controller flow passed: initial load, five-trip limit, blocked photo dialog, floor-gated cinema portal and entry-only unlock.",
+        "Controller flow passed: trail-side 1800s arrival, usable DeLorean driving and flight, hidden ordinary vehicles, return-to-trail car reset, exact modern car restoration, Xmas and walking return poses, calibrated camera restoration.",
+        "Ghost ability controller passed: automatic behavior, no F toggle, real-building passage, fixed chase camera and on-foot HUD hiding.",
+        "Ferrari controller passed: actual action button, racing toggle, accessible pressed state, contextual labels and modal gating.",
+        "KITT controller passed: real button jump, airborne exit protection, impulse/cooldown gating, recharge labels and safe grounded exit.",
+        "A-Team controller passed: real placement button/callbacks, slow-speed gate, occupied-ramp refusal, replacement and shared-era visibility.",
+        "Damage lifecycle controller passed: safe driver/walker era transitions, retained era-specific holes, safe scenery restore, ghost exception, and preserved other-era damage/discovery progress."
+      ],
+      "failure": {
+        "location": "tools/check-time-travel-flow.mjs:1766",
+        "assertion": "perrys-pizza follows its restaurant across eras",
+        "actual": [
+          17.05,
+          -3.7199999999999998
+        ],
+        "expected": [
+          14.600999999999997,
+          -6.975
+        ],
+        "interpretation": "Inherited fixture limitation, verified against the retained release127 source: Perry's is an original-era-only destination, and the unchanged controller deliberately redirects a visitor at the retired counter to the current dining room when changing eras."
+      },
+      "inheritedBehaviorEvidence": {
+        "baseline": "release-128/baseline-dist (retained release127 production source)",
+        "baselineSourcesSha256": {
+          "walk.mjs": "880f1ed50a6e60c52782dde97434adbd247ff0681681ecc028cfc45ab069414a",
+          "plan.mjs": "1b59e9cf66b6dd09ac23afba8c109d692ae8f9a9ed875d3a3f07dd9e3adc11f9"
+        },
+        "finalSourcesSha256": {
+          "walk.mjs": "1603d0b8cc69c44c2aed7d619a508f86dc41d42492535f63e016185fdd4f979b",
+          "plan.mjs": "a7392d2e1607d3c8f6ebd68f438a4485a88f69f7e3f4472579c1fcfcf0467f37"
+        },
+        "unchangedFunctionBodies": {
+          "go": {
+            "byteIdentical": true,
+            "sha256": "c10bbda4e38236489c57374e0b2f3a7a098d6cdcd0bd902630a8fd741ed69519",
+            "bytes": 1712,
+            "beginMarker": "const go=(p,bookmark=true)=>{",
+            "endBeforeMarker": "function returnToTrail"
+          },
+          "changeFinish": {
+            "byteIdentical": true,
+            "sha256": "269bbfd184c14807a78adaf51c095930da3ad6a52e5bd5d62639138f830cec3e",
+            "bytes": 8068,
+            "beginMarker": "function changeFinish(finish,bookmark=false){",
+            "endBeforeMarker": "function chooseEra"
+          },
+          "changeFinishFoodRouting": {
+            "byteIdentical": true,
+            "sha256": "f960b021aa8e1dbb74ae51556871aea23bec39dc4453df9706807ef886c3266a",
+            "bytes": 1530,
+            "beginMarker": "// Counter bookmarks follow the reconstructed restaurant banks.",
+            "endBeforeMarker": "if(!inWilderness()&&finish!==previous"
+          }
+        },
+        "perrysEntry": {
+          "byteIdentical": true,
+          "sourceLine": "{id:\"perrys-pizza\",name:\"Perry\u2019s Pizza counter\",finish:'brick',level:2,p:[197.1,172.5],target:[201,172.5],pitch:-.10},",
+          "sha256": "833a29c8abe7d44b46b04f80f7ad3f211fcf194f05e53f6f55cf903ba20e85b0"
+        },
+        "conclusion": "Both entire go() and changeFinish() function bodies, including the retired-restaurant redirect, and the Perry's finish:brick bookmark are byte-identical to the release127 baseline. The legacy assertion contradicts that retained routing behavior."
+      },
+      "disposition": "No broad rerun or unrelated runtime/test change. Passing focused startup/time-travel checks are separately recorded in startup-checks.json; complete-suite PASS is not claimed.",
+      "limitations": [
+        "This is not a passing full-suite result. Later food-court/history/tribute route assertions were not executed after the failure.",
+        "This Node integration check does not validate browser rendering or browser event dispatch."
+      ]
+    },
+    "fallbackRecoveryAndMovedCameras": {
+      "ok": true,
+      "selectedRendersReused": true,
+      "exportsMasksRendersRerun": false,
+      "approvedFrameHashesVerified": 14,
+      "sourceModuleDigest": "063796245b9a1e650c956200a6661b6ef5801772af7a53483b9894f96a99b7f2",
+      "packReportSha256": "cbe7416d17fe8814257386092dee21d3b6efb76558c811c5bc9d06b4d5b9d783",
+      "installationReportSha256": "aa5c850b6eb0306459df4e693aab48d32660232a5aad01af1a4e990963eb2225",
+      "catalogSha256": "42b4d0c2f1c5111f189ee58527ce238f502ed7e2030b40ce1fb55d35d4b2b1be",
+      "runtimeFilesRetainedAgainstFreeze": 289,
+      "changedFiles": 168,
+      "replacedFiles": 166,
+      "newFiles": 2,
+      "retainedFilesByteIdentical": 110,
+      "existingDimensionsPreserved": true,
+      "selectedCells": 167,
+      "selectedSheets": 84,
+      "selectedViewIds": 79,
+      "movedVans": [
+        {
+          "canonical": {
+            "id": "spicolis-vans",
+            "era": "brick",
+            "mode": "day"
+          },
+          "sceneKey": "brick",
+          "crop": [
+            0,
+            499,
+            832,
+            499
+          ],
+          "selectionReasons": [
+            "visible scene change",
+            "new or moved canonical camera"
+          ]
+        },
+        {
+          "canonical": {
+            "id": "spicolis-vans",
+            "era": "photo",
+            "mode": "day"
+          },
+          "sceneKey": "photo",
+          "crop": [
+            0,
+            0,
+            832,
+            499
+          ],
+          "selectionReasons": [
+            "visible scene change",
+            "new or moved canonical camera"
+          ]
+        }
+      ],
+      "skyFallbackCheckExitCode": 0
+    }
+  },
+  "nativeReview": {
+    "approvedFinalFrames": 30,
+    "baselineComparisonFrames": 2,
+    "receipts": [
+      {
+        "file": "verification/release-128/retail/qa-brick-receipt.json",
+        "sha256": "9fc0ba1412c67e8ef8e07eada09e17118f772e69955b3976c8be7bcbfd9e75eb",
+        "key": "retail-brick",
+        "scene": "brick",
+        "baseline": false,
+        "approvedFrames": 7,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "rendererSha256": "8927dec948dfe9affbaea92c43b277066605032000381426dd0b8acfde091111",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac"
+      },
+      {
+        "file": "verification/release-128/retail/qa-photo-receipt.json",
+        "sha256": "27a0bd4a25b760b20c02ef62668b70d7d5466ea2bc97f0ac40cf882966611f1a",
+        "key": "retail-photo",
+        "scene": "photo",
+        "baseline": false,
+        "approvedFrames": 7,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "rendererSha256": "8927dec948dfe9affbaea92c43b277066605032000381426dd0b8acfde091111",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac"
+      },
+      {
+        "file": "verification/release-128/final-carpet-render-receipt.json",
+        "sha256": "e7a88df0c29c21e7ec53b832f0f7758bb70889ce080c24399db0cbfb87e24b1b",
+        "key": "carpet",
+        "scene": "brick",
+        "baseline": false,
+        "approvedFrames": 6,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "rendererSha256": "8927dec948dfe9affbaea92c43b277066605032000381426dd0b8acfde091111",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac"
+      },
+      {
+        "file": "verification/release-128/final-road-render-receipt.json",
+        "sha256": "7077cf970794919ac813ecb9f91beb900c151ae3f21e04eca95e7875f5fe14cb",
+        "key": "roads",
+        "scene": "photo",
+        "baseline": false,
+        "approvedFrames": 10,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "rendererSha256": "8927dec948dfe9affbaea92c43b277066605032000381426dd0b8acfde091111",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac"
+      },
+      {
+        "file": "verification/release-128/carpet-borders/before/baseline-render-receipt.json",
+        "sha256": "478b465c497a5fad10cfd34cd6ab60c5738186e1ad13cc2d8e4287cd7d00fbbe",
+        "key": "before-carpet",
+        "scene": null,
+        "baseline": true,
+        "approvedFrames": 1,
+        "renderSize": [
+          1440,
+          864
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "rendererSha256": "c311164773d1d877660194698add6c075fa5740723c0a75aa84e2c991abdee07",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac"
+      },
+      {
+        "file": "verification/release-128/roads/baseline-render-receipt.json",
+        "sha256": "6d06c36f04d1cd6c186c8f8c1c0c60dfb9b445b81121e8f570d074b326fc82fc",
+        "key": "before-roads",
+        "scene": null,
+        "baseline": true,
+        "approvedFrames": 1,
+        "renderSize": [
+          1440,
+          864
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "rendererSha256": "c311164773d1d877660194698add6c075fa5740723c0a75aa84e2c991abdee07",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac"
+      }
+    ],
+    "frames": [
+      {
+        "key": "retail-brick/atrium-relocated-shops",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "atrium-relocated-shops",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-brick-atrium-relocated-shops-day.png",
+          "sha256": "27b79fed4d6a3f597f37b282f3e85862e00d856c3a969986b239c8b72714daf6"
+        },
+        "camera": {
+          "eye": [
+            1.55,
+            1.64,
+            11.47
+          ],
+          "look": [
+            9.145,
+            2.7,
+            31.526999999999997
+          ],
+          "fov": 52,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-brick/kb-toys-front",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "kb-toys-front",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-brick-kb-toys-front-day.png",
+          "sha256": "c71d4b5f11eb439e7e33d74f31cdd6caaeb6c3f152bcc90b53af98caadf9e138"
+        },
+        "camera": {
+          "eye": [
+            13.592608662662442,
+            1.64,
+            31.291245095277333
+          ],
+          "look": [
+            11.16,
+            2.3,
+            33.945
+          ],
+          "fov": 70,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-brick/kb-toys-stock",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "kb-toys-stock",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-brick-kb-toys-stock-day.png",
+          "sha256": "d98bc20a97e90d95437f15a6d9e1b20324378d5ee40b838a890e677784d2a236"
+        },
+        "camera": {
+          "eye": [
+            10.430217401201267,
+            1.64,
+            34.74112647141679
+          ],
+          "look": [
+            7.668960851032655,
+            1.7,
+            36.10332589299609
+          ],
+          "fov": 84,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-brick/foot-locker-front",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "foot-locker-front",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-brick-foot-locker-front-day.png",
+          "sha256": "4281914748643380a8672d836219ea0c312bd3f4616705eb5dcad334356ed7c9"
+        },
+        "camera": {
+          "eye": [
+            9.631127713994909,
+            1.64,
+            26.891097828804075
+          ],
+          "look": [
+            6.82,
+            2.3,
+            29.14
+          ],
+          "fov": 82,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-brick/foot-locker-stock",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "foot-locker-stock",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-brick-foot-locker-stock-day.png",
+          "sha256": "1277ba63f39a50d8978fef131988520316577066c75fa90079a27a85c45d9482"
+        },
+        "camera": {
+          "eye": [
+            5.976661685801523,
+            1.64,
+            29.814670651358785
+          ],
+          "look": [
+            3.042156699914615,
+            1.7,
+            30.740781059358202
+          ],
+          "fov": 84,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-brick/spicolis-vans",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "spicolis-vans",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-brick-spicolis-vans-day.png",
+          "sha256": "9b98db75fe1849c0d9ea128a3167b04552db4ef75b36ec5c58328cc38e66adc4"
+        },
+        "camera": {
+          "eye": [
+            5.181385809358368,
+            1.64,
+            30.07560948356413
+          ],
+          "look": [
+            5.555749994974575,
+            1.36,
+            31.144792094967762
+          ],
+          "fov": 36,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-brick/cea-lo-front",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "cea-lo-front",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-brick-cea-lo-front-day.png",
+          "sha256": "1a34c6444b4e42732469e8637e3f267332dd623e1d6ff6b4685047fbaa226588"
+        },
+        "camera": {
+          "eye": [
+            119.65,
+            1.64,
+            -156.55
+          ],
+          "look": [
+            129.65,
+            2.25,
+            -156.55
+          ],
+          "fov": 66,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-photo/atrium-relocated-shops",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "atrium-relocated-shops",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-photo-atrium-relocated-shops-day.png",
+          "sha256": "fc798b50dc4b34082103743edcf6eba4f4d6f935e7cc1e847314758812ac912a"
+        },
+        "camera": {
+          "eye": [
+            1.55,
+            1.64,
+            11.47
+          ],
+          "look": [
+            9.145,
+            2.7,
+            31.526999999999997
+          ],
+          "fov": 52,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-photo/kb-toys-front",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "kb-toys-front",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-photo-kb-toys-front-day.png",
+          "sha256": "51da4992ccac7f888ba5d4942b113bced9057326d1c2ae225ce4394cc8c5f468"
+        },
+        "camera": {
+          "eye": [
+            13.592608662662442,
+            1.64,
+            31.291245095277333
+          ],
+          "look": [
+            11.16,
+            2.3,
+            33.945
+          ],
+          "fov": 70,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-photo/kb-toys-stock",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "kb-toys-stock",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-photo-kb-toys-stock-day.png",
+          "sha256": "135703fbcbf45bb5fa49a4f0fc9ddb69fa4dca57c43a69a16901259e7ff3012d"
+        },
+        "camera": {
+          "eye": [
+            10.430217401201267,
+            1.64,
+            34.74112647141679
+          ],
+          "look": [
+            7.668960851032655,
+            1.7,
+            36.10332589299609
+          ],
+          "fov": 84,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-photo/foot-locker-front",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "foot-locker-front",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-photo-foot-locker-front-day.png",
+          "sha256": "51a941cf6cdd4795169701a2fdcf76ab743920e2b699569b39712c2b72f2483e"
+        },
+        "camera": {
+          "eye": [
+            9.631127713994909,
+            1.64,
+            26.891097828804075
+          ],
+          "look": [
+            6.82,
+            2.3,
+            29.14
+          ],
+          "fov": 82,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-photo/foot-locker-stock",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "foot-locker-stock",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-photo-foot-locker-stock-day.png",
+          "sha256": "dac133ee773f9b2a2d5a83814663e012655500cc77dbf107d498bb8f722d778f"
+        },
+        "camera": {
+          "eye": [
+            5.976661685801523,
+            1.64,
+            29.814670651358785
+          ],
+          "look": [
+            3.042156699914615,
+            1.7,
+            30.740781059358202
+          ],
+          "fov": 84,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-photo/spicolis-vans",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "spicolis-vans",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-photo-spicolis-vans-day.png",
+          "sha256": "edbcb66c28c2665883d6a1c935e272a29421f42c213e2171de2bd9757987ef09"
+        },
+        "camera": {
+          "eye": [
+            5.181385809358368,
+            1.64,
+            30.07560948356413
+          ],
+          "look": [
+            5.555749994974575,
+            1.36,
+            31.144792094967762
+          ],
+          "fov": 36,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "retail-photo/cea-lo-front",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "cea-lo-front",
+        "image": {
+          "file": "verification/release-128/final-retail-frames/retail-photo-cea-lo-front-day.png",
+          "sha256": "1a34c6444b4e42732469e8637e3f267332dd623e1d6ff6b4685047fbaa226588"
+        },
+        "camera": {
+          "eye": [
+            119.65,
+            1.64,
+            -156.55
+          ],
+          "look": [
+            129.65,
+            2.25,
+            -156.55
+          ],
+          "fov": 66,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "carpet/ground-court-edge",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "ground-court-edge",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/brick-carpet-ground-court-edge-day.png",
+          "sha256": "62b85a28c0879c52da4d8d48e1c11c91423295485a24212f2f7a5d9b8e77a072"
+        },
+        "camera": {
+          "eye": [
+            7.13,
+            1.64,
+            21.08
+          ],
+          "look": [
+            -0.31,
+            -2.3204162917479847,
+            13.64
+          ],
+          "fov": 77,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "carpet/ground-north-edge",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "ground-north-edge",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/brick-carpet-ground-north-edge-day.png",
+          "sha256": "b3e9c94e02de02339575a1a0abba592693ec23e12764dac7d62a21fbfcf4d0c5"
+        },
+        "camera": {
+          "eye": [
+            -5.997322000000003,
+            1.64,
+            -13.100693
+          ],
+          "look": [
+            -4.34,
+            0.5736813776417184,
+            -11.47
+          ],
+          "fov": 72,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "carpet/upper-shop-edge",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "upper-shop-edge",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/brick-carpet-upper-shop-edge-day.png",
+          "sha256": "2c00e8ad162e9bc7e68e21dd22a232011e4375ba701937f39db7e928407c2b7b"
+        },
+        "camera": {
+          "eye": [
+            12.4,
+            11.940000000000001,
+            -5.27
+          ],
+          "look": [
+            16.74,
+            9.273829212332029,
+            -8.68
+          ],
+          "fov": 76,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "carpet/middle-corridor",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "middle-corridor",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/brick-carpet-middle-corridor-day.png",
+          "sha256": "70417e7060bd477b40900d3bdc6f4fd16cf6f71a4d4e4d87dd05a33084e9ccfc"
+        },
+        "camera": {
+          "eye": [
+            -9.92,
+            6.79,
+            -25.73
+          ],
+          "look": [
+            -6.51,
+            4.145438309326362,
+            -21.08
+          ],
+          "fov": 76,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "carpet/upper-cinema-trim-junction",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "upper-cinema-trim-junction",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/brick-carpet-upper-cinema-trim-junction-day.png",
+          "sha256": "7b058b5963832c0424b49e63937b3ebcf91ded2579c075b3761bd098e3eda796"
+        },
+        "camera": {
+          "eye": [
+            -21.7,
+            11.940000000000001,
+            -1.24
+          ],
+          "look": [
+            -18.91,
+            10.099878159180337,
+            0.9299999999999999
+          ],
+          "fov": 76,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "carpet/upper-food-passage",
+        "scene": "brick",
+        "baseline": false,
+        "era": "brick",
+        "cameraId": "upper-food-passage",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/brick-carpet-upper-food-passage-day.png",
+          "sha256": "630fddfa7dd0b55d3ac2f9c266a3e824f477dc5660dc444bf963b169c875fa25"
+        },
+        "camera": {
+          "eye": [
+            26.35,
+            11.940000000000001,
+            -24.18
+          ],
+          "look": [
+            20.77,
+            9.83967208783749,
+            -24.18
+          ],
+          "fov": 76,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "roads/access-east-bend",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "access-east-bend",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/photo-road-access-east-bend-day.png",
+          "sha256": "85f7e0bee73df2153ed387d57997682cc27fc735b08d854ae1934a025f1a88c4"
+        },
+        "camera": {
+          "eye": [
+            421.6,
+            45,
+            -150.35
+          ],
+          "look": [
+            399.9,
+            0,
+            -184.45
+          ],
+          "fov": 72,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "roads/access-west-junction",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "access-west-junction",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/photo-road-access-west-junction-day.png",
+          "sha256": "11db8e1700a3eb4cfc06c765ca6473dc8286ad734b46c3e182679c4dbffc2192"
+        },
+        "camera": {
+          "eye": [
+            -430.9,
+            65,
+            -103.85
+          ],
+          "look": [
+            -375.1,
+            0,
+            -168.95
+          ],
+          "fov": 65,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "roads/airport-elbow",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "airport-elbow",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/photo-road-airport-elbow-day.png",
+          "sha256": "29961417090982dd39839c4df88080d7cb42d67c0fe0a1a9d6288a3f69dd6ce0"
+        },
+        "camera": {
+          "eye": [
+            -418.5,
+            43,
+            -423.15
+          ],
+          "look": [
+            -448.88,
+            0,
+            -468.1
+          ],
+          "fov": 67,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "roads/balboa-corner",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "balboa-corner",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/photo-road-balboa-corner-day.png",
+          "sha256": "611753965d8dd5590d93011ecb3de5f78a48a09151eb8da6dace0b0a62f3f71b"
+        },
+        "camera": {
+          "eye": [
+            -548.7,
+            46,
+            -125.55
+          ],
+          "look": [
+            -509.95,
+            0,
+            -168.95
+          ],
+          "fov": 65,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "roads/hayvenhurst-south-end",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "hayvenhurst-south-end",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/photo-road-hayvenhurst-south-end-day.png",
+          "sha256": "dfd59099b6de19b45d42f27ed767963fa331aac85196bdca5cbb8bb17ea35a43"
+        },
+        "camera": {
+          "eye": [
+            -412.3,
+            45,
+            389.05
+          ],
+          "look": [
+            -375.1,
+            0,
+            348.75
+          ],
+          "fov": 65,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "roads/hayvenhurst-north-join",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "hayvenhurst-north-join",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/photo-road-hayvenhurst-north-join-day.png",
+          "sha256": "b8d52143d4e5a63962a4756b289b3be9d633b6fbf4e7ece5afa704bff484c1b0"
+        },
+        "camera": {
+          "eye": [
+            -375.1,
+            20,
+            15.5
+          ],
+          "look": [
+            -375.1,
+            0,
+            -17.05
+          ],
+          "fov": 67,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "roads/principal-intersection",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "principal-intersection",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/photo-road-principal-intersection-day.png",
+          "sha256": "d91f4934cc15af5428b090c2f005b8f31400e0778c453e8a9ac6da5655442e5b"
+        },
+        "camera": {
+          "eye": [
+            108.81,
+            75,
+            116.25
+          ],
+          "look": [
+            108.81,
+            0,
+            116.095
+          ],
+          "fov": 70,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "roads/access-street-view",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "access-street-view",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/photo-road-access-street-view-day.png",
+          "sha256": "b3c2af8e3768572a2c97c65d7dacafbd8a8be8eb982f67e3a47811e5ae57c627"
+        },
+        "camera": {
+          "eye": [
+            -375.1,
+            1.7,
+            -130.2
+          ],
+          "look": [
+            -375.1,
+            1.1,
+            -203.05
+          ],
+          "fov": 72,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "roads/balboa-street-view",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "balboa-street-view",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/photo-road-balboa-street-view-day.png",
+          "sha256": "6075defac7368a9d0922c5575a4ad6096317e3acbef6dd358906430bd32c5656"
+        },
+        "camera": {
+          "eye": [
+            -516.15,
+            1.7,
+            -195.3
+          ],
+          "look": [
+            -516.15,
+            1.1,
+            -137.95
+          ],
+          "fov": 72,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "roads/airport-street-view",
+        "scene": "photo",
+        "baseline": false,
+        "era": "photo",
+        "cameraId": "airport-street-view",
+        "image": {
+          "file": "verification/release-128/final-qa-frames/photo-road-airport-street-view-day.png",
+          "sha256": "a2318b7d9eca6c5cacab8c2d6660b01dcb307e66d89f302c43461a2219da7cc1"
+        },
+        "camera": {
+          "eye": [
+            -375.1,
+            1.7,
+            -435.55
+          ],
+          "look": [
+            -406.1,
+            1.1,
+            -454.15
+          ],
+          "fov": 72,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "before-carpet/middle-corridor",
+        "scene": "release127-baseline",
+        "baseline": true,
+        "era": "brick",
+        "cameraId": "middle-corridor",
+        "image": {
+          "file": "verification/release-128/carpet-borders/before/baseline-middle-corridor-day.png",
+          "sha256": "6cb942b6a3e95d6dae7c1857f9a980fe9c4dd902a286f03f6ff03564ea25e11a"
+        },
+        "camera": {
+          "eye": [
+            -9.92,
+            6.79,
+            -25.73
+          ],
+          "look": [
+            -6.51,
+            4.145438309326362,
+            -21.08
+          ],
+          "fov": 76,
+          "near": 0.065,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day"
+        },
+        "lighting": "indoor-day",
+        "visualReview": "approved"
+      },
+      {
+        "key": "before-roads/hayvenhurst-south-end",
+        "scene": "release127-baseline",
+        "baseline": true,
+        "era": "photo",
+        "cameraId": "hayvenhurst-south-end",
+        "image": {
+          "file": "verification/release-128/roads/baseline-frames/baseline-hayvenhurst-south-end-day.png",
+          "sha256": "fca43302713cca4807ef694d99f7edd3680e5f2c6e298525e0046a5ca8babdc0"
+        },
+        "camera": {
+          "eye": [
+            -412.3,
+            45,
+            389.05
+          ],
+          "look": [
+            -375.1,
+            0,
+            348.75
+          ],
+          "fov": 65,
+          "near": 0.065,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day"
+        },
+        "lighting": "outdoor-day",
+        "visualReview": "approved"
+      }
+    ],
+    "limitations": [
+      "Native material lighting is approximate and local shadows are omitted.",
+      "Scene and controller checks do not measure browser GPU performance."
+    ]
+  },
+  "fallback": {
+    "selection": {
+      "method": "Exact frozen primitive/artwork deltas, conservative frustum cull, then before/after depth-tested 640\u00d7360 masks. Every nonzero visible pixel is included. New or moved canonical cameras are always refreshed, independently of visibility masks. Canonical reusable cells are identified by the production still controller. Retrowave and modern Christmas canonical cells are audited against their own production environment exports, never ordinary geometry.",
+      "activeCells": 241,
+      "activeSheets": 116,
+      "selectedCellCount": 167,
+      "selectedSheetCount": 84,
+      "selectedViewIds": [
+        "airport-runway",
+        "airwolf",
+        "atrium",
+        "basin-connector-bridge",
+        "blockbuster-video",
+        "casa-de-cadillac",
+        "castle-river-bridge",
+        "commando-phone",
+        "costco",
+        "court-overlook",
+        "courtyard-apartments",
+        "cvs",
+        "east-valley-river-bridge",
+        "eastern-house",
+        "elevator-court",
+        "encino-car-wash",
+        "encino-ihop",
+        "encino-mcdonalds",
+        "escalator-landing",
+        "executive-parking",
+        "fashion-square",
+        "fashion-square-court",
+        "food",
+        "food-court-seating",
+        "food-court-signs",
+        "freeway-ramps",
+        "galleria-history",
+        "gelsons-market",
+        "genesta-park",
+        "glass-lift",
+        "gymnastics-building",
+        "hayvenhurst-corners",
+        "hayvenhurst-house",
+        "house-of-billiards",
+        "imperial-rooftop-glove",
+        "imperial-tower",
+        "intersection",
+        "la-reina-theatre",
+        "lake-balboa",
+        "marshalls",
+        "mcgees-storage",
+        "mobil-station",
+        "modern-corner",
+        "modern-pf-changs",
+        "monarch-stadium",
+        "motor-inn-777",
+        "mulberry-pizza",
+        "neighborhood-street",
+        "newcastle-towers",
+        "north-coupe",
+        "north-garage-landing",
+        "north-garage-stairs",
+        "north-parking",
+        "orange-julius",
+        "perrys-pizza",
+        "photo-elevator-court",
+        "photo-north-stairs",
+        "protective-ice",
+        "retrowave-horizon",
+        "rubins-red-hot",
+        "sepulveda-apartments",
+        "sepulveda-dam",
+        "slavicks-plaza",
+        "spicolis-vans",
+        "st-cyril",
+        "target",
+        "theatre",
+        "time-machine",
+        "valley-center",
+        "valley-college",
+        "valley-executive-tower",
+        "valley-office-plaza",
+        "van-nuys-airport",
+        "ventura-76",
+        "ventura-bank",
+        "ventura-restaurants",
+        "ventura-view",
+        "wendys",
+        "wildlife-lake"
+      ],
+      "sceneKeys": [
+        "brick",
+        "photo",
+        "modern",
+        "brick-retrowave",
+        "photo-retrowave",
+        "modern-retrowave",
+        "modern-xmas"
+      ],
+      "selectedCellsByScene": {
+        "brick": 48,
+        "photo": 71,
+        "modern": 35,
+        "brick-retrowave": 4,
+        "photo-retrowave": 4,
+        "modern-retrowave": 4,
+        "modern-xmas": 1
+      },
+      "cameraChangedCells": 2,
+      "canonicalChangedCells": 0
+    },
+    "packing": {
+      "sheets": 84,
+      "changedFiles": 168,
+      "newFiles": 2,
+      "unchangedFallbackFiles": 110,
+      "totalFallbackFilesBefore": 276,
+      "totalFallbackFilesAfter": 278,
+      "changedCells": 167,
+      "retainedCellsCopiedExactlyBeforeEncoding": 40,
+      "maxEncodingRms": 7.861784934997559,
+      "maxRetainedCellRms": 2.3307790756225586,
+      "totalChangedBytes": 16755517,
+      "existingDimensionsPreserved": true,
+      "eraAndTimeOrderPreserved": true,
+      "specialEnvironmentRoutingPreserved": true,
+      "changedCellsByScene": {
+        "brick": 48,
+        "photo": 71,
+        "modern": 35,
+        "brick-retrowave": 4,
+        "photo-retrowave": 4,
+        "modern-retrowave": 4,
+        "modern-xmas": 1
+      }
+    },
+    "installedFilesSha256": {
+      "photo-views/airport-runway.webp": "6008b5a5d86d82069645fb1779d474395eb853163d678339563f0616baca461a",
+      "photo-views/airport-runway.avif": "9ff9d0067ab4fc4465569b00b2455a9596beddf3a1f14c0fec9febf39bb7fb31",
+      "photo-views/airwolf.webp": "1fe4f02b188aaa7a35e7e476dd64685f4f10f78f1420b7b63da0bcc8bcce4b27",
+      "photo-views/airwolf.avif": "e0144debe1b9e6bafb8515cf5fdfd51048350b0671de1bd71947292e1458d87a",
+      "photo-views/atrium-eras.webp": "461e3331e3be4bb5095d87b9135a5a05a11a9a4dd3dbe2dbc64596bc7fce8d74",
+      "photo-views/atrium-eras.avif": "a5fca29ea86b7ebfc5592d0d97f70ffae93ed4466377ff801c0eaa9a9b34a19d",
+      "photo-views/basin-connector-bridge.webp": "539cbe991356515611d761dcac16a90e5968de41a137c49f65889f0b410c3eec",
+      "photo-views/basin-connector-bridge.avif": "4bd7369ac2be7f3f436a495fb724f347d3ff15378e35be43fc507ea26b05dcd0",
+      "photo-views/blockbuster-video.webp": "07505d67e3735c0cc686db4466a4f9ca559aa86fd624315c9bb17861eac6ba68",
+      "photo-views/blockbuster-video.avif": "36b03df7865c09c4b5b95b017aa8c373086a8d40191d558c75338b462b7069ef",
+      "photo-views/casa-de-cadillac.webp": "d397501e2dcba6e75eb2510e9a394373eb0fe6243ddcb379433603af366b2f18",
+      "photo-views/casa-de-cadillac.avif": "0cbe6ac245fad34e7b84e2c3db35ca135aeb4d4864d089dbf419122d76cbfcfa",
+      "photo-views/castle-river-bridge.webp": "89ca35464163139e1b03466c3899593c3bcacb5585698066fab75834380c9907",
+      "photo-views/castle-river-bridge.avif": "3ca061e3e830184720beca7fad874d5512561395b289f4f6e6f8ce1087e909eb",
+      "photo-views/commando-phone.webp": "688ce523a76ff67f5a7d812ce0ad3e33993688e3c1199cb66f3e116e696c9187",
+      "photo-views/commando-phone.avif": "59345d096e968b32cef07d28bc4f0547cb55f1445f43f92010328d7a83c3f301",
+      "photo-views/costco.webp": "72ee05146ac5e4fe233aaaedc3a2dd0e81e0135189a83fa551cc6634d6ea3416",
+      "photo-views/costco.avif": "02ee9df6243a55b05dc019c453d2ec4f465183a197f72a1879b8f5f8f8243a53",
+      "photo-views/court-overlook.webp": "2849555498d30eae04a7ca9e728e64d65470f3f3aa89ae2ed9c32cc493a99011",
+      "photo-views/court-overlook.avif": "924f720477e9fd9c998363768ec029a23ada3da64d349c4c8c01025d4803c5ab",
+      "photo-views/courtyard-apartments.webp": "06f19f031adc95b0f981069719c84005c65ea2b28184678977ce68de058df3bd",
+      "photo-views/courtyard-apartments.avif": "cbd44234edc00d145726fd74dfb65fb62b1501407e5e675a18c99eb498b982e3",
+      "photo-views/cvs.webp": "57156866dc428ff19aa1fc6093957f78c50810a7f8de8d01d28b6e3d373e5ac5",
+      "photo-views/cvs.avif": "759e071d874815275e0e5c7ab8b8e877ca054d2d0405c07700c65e7c2e258a35",
+      "photo-views/east-valley-river-bridge.webp": "5268d1b6ac39e49b7ad9941d85b90d9d5214f7279790b2026b1c4ee6e67046c2",
+      "photo-views/east-valley-river-bridge.avif": "f9c49809d22a02cd132072dd6c716dc161f82719337db788dcfb8496f35b6f88",
+      "photo-views/eastern-house.webp": "d6764b80f7194c20d8cf94aa9d04201760b2a0c7fc92129735edc250b395f5b4",
+      "photo-views/eastern-house.avif": "ee7b82439c0ee512c23ef8969ab9ffb1f371e0411ef89edd3a80b78e09216e67",
+      "photo-views/elevator-court-model.webp": "6040fb6f321b211679d845ee513077c71d103e7b6e57c9c8b58973e027a67efa",
+      "photo-views/elevator-court-model.avif": "392bb569145585925451b8346b2a8defcb8c262d429db5aed53b90f4af192232",
+      "photo-views/encino-car-wash.webp": "6d8a5effe81e8762c5c9f32ea19750ba843b66cba0103df6ad5e55aba9b2cde4",
+      "photo-views/encino-car-wash.avif": "741a30594796941dfcc4a9b12a87226049371ad93ccc466fa2b7271d2076a26b",
+      "photo-views/encino-ihop.webp": "3ca26fa482d65e8fb65b7d1e263caa25985f39f405c59233604c60732b6b9c42",
+      "photo-views/encino-ihop.avif": "4704b197fa68ffeb2a57f0e6d61e02486c64bb3bf6399e1eb41597d48e3cc362",
+      "photo-views/encino-mcdonalds.webp": "2118c4de57b2207bebc8dedbfaf558b37559a226f21e942c92fceb89b7cad440",
+      "photo-views/encino-mcdonalds.avif": "4b582b896ab49219b7965b1e544810298a41617e3081ca2e99c3ab7241e85444",
+      "photo-views/escalator-landing.webp": "698aa48dfbbf1eebeedb443597ca6998bd3d38d54aae00aa56e1cf246baaa1cd",
+      "photo-views/escalator-landing.avif": "93478d75149e608861ca3385d8ae797a753daa18742cdc715ace7cd113e4ca0a",
+      "photo-views/executive-parking.webp": "5f6d3cd50500ffcc2e4e51a7ce0c63097341800e42d11f59c024fdee247e2a35",
+      "photo-views/executive-parking.avif": "f9164c0db2e0df5b89aaf36e2f0044ba18921a5e166ea41fae2f62ab87eb1922",
+      "photo-views/fashion-square-court.webp": "9479f1c5c9c18bd5e1418097bc0a14c627e03d592320a6a3e5d15aba693ec5e5",
+      "photo-views/fashion-square-court.avif": "18f127fa8a4e987b6b7f1a442f5a897c767b36decc81974ad07322c370974513",
+      "photo-views/fashion-square.webp": "314167f6469feb928bb5b9ee57eabf1aec6203ce194c859b801ed1473fcc9fca",
+      "photo-views/fashion-square.avif": "82359dd5ac40cee11ea5c8ac879b2e6eb14ba2d9462c97fd6ba1344d34384232",
+      "photo-views/food-court-seating.webp": "7562d6e38a769f8c1ea063a1a4cee1100f036c75762f67d3084a5bf34ff95df7",
+      "photo-views/food-court-seating.avif": "62a393d79fd8e14d6e0a676261b98129bf81ed8822403c40ef967504afd93f69",
+      "photo-views/food-court-signs.webp": "96e31ba0106f9c4616e60ec5bb97e3e26e7919c765f9a8abc52088d957812614",
+      "photo-views/food-court-signs.avif": "1eab5ab18707a2adcd42405e5430564d1cd5b5ef3e3b128b393110f074ed85e4",
+      "photo-views/food.webp": "eca50d0017db8140b4d830cd8e77b1fe81177c8c369ee694581cf45bcaa71a07",
+      "photo-views/food.avif": "5643f4424af0ddd0138770326962fce73ed99e59b2f2528fa00cb993e470c88c",
+      "photo-views/freeway-ramps.webp": "3ce37787443a949ab3597c42f92a0a65aa7cc5b77c97a5188151627d570200c3",
+      "photo-views/freeway-ramps.avif": "d13e3adea4119195c793aa6ddf936243412186bd0d94cb780af638a52916512b",
+      "photo-views/galleria-history.webp": "973095bed64821c371aeb0574ef0084c5c54fb740299a0575c92301afba4ebf0",
+      "photo-views/galleria-history.avif": "ef6e5fbb9fd44809fe903951cf32689263d82519ef0abe59bcea9b46bcee8e15",
+      "photo-views/gelsons-market.webp": "7dcc8d803941260f0c4ea124ea22c8ccd816d659004edc89b74a3ee111ab4c85",
+      "photo-views/gelsons-market.avif": "3379e53585c3a8b41a0a203da32b9b56a1c04ec3f2e7c10bfad3961998bd6ea0",
+      "photo-views/genesta-park.webp": "5d43ec81ad85b631f50d6ef93a6925d1a061cb81f5ae91d7cc9ef55c7b17aa39",
+      "photo-views/genesta-park.avif": "f56ca9e86b107f3159bfe02bcb6aa4f297e416e382b93653d93a70e27c9ae8d6",
+      "photo-views/glass-lift.webp": "c7bf048626646454a33586fe087cdef48808587451fd7db92a46d248d5b6e17f",
+      "photo-views/glass-lift.avif": "2af3fae5d7f91c4f1fa51284b802c1bb48ca00e368fa02a4e2b499bccee58d79",
+      "photo-views/gymnastics-building.webp": "adcaaaab3dde37992d59668a41c5ff2c5d595ffcd759e2e337cce655acfdb184",
+      "photo-views/gymnastics-building.avif": "c32048d9d9397171a30ec0e981b90ea527a6e1993b0c86856dee716e7dc92abd",
+      "photo-views/hayvenhurst-corners.webp": "9fc51ab9df0889c35182576806db74f50e186aa6f7c9c34bb706b2e955ee9fd0",
+      "photo-views/hayvenhurst-corners.avif": "2d8a13229c2ee3af96a476c70b962282b191bad465adb5be1865b04135a17f0f",
+      "photo-views/hayvenhurst-house.webp": "1d7923ea15a65c571d636babc49717f94041760aaff1babfa6bf40e639b80990",
+      "photo-views/hayvenhurst-house.avif": "d4912919844bcd865a1f712dbf17b2ff28cc60ccf61852159ab0af4bc27a0637",
+      "photo-views/house-of-billiards.webp": "7c294138277428de0a4a6a003829fc959003f353158f58b0d04f6abb2ff43402",
+      "photo-views/house-of-billiards.avif": "975a3ea2847e0e5955571474c3969e0dffcce5cee97296a1d636dde5c10b70a8",
+      "photo-views/imperial-rooftop-glove.webp": "232555ffc5e4c0adc4fd916ab4c5f03f2e5c45863c2aa3927e0363a71607e821",
+      "photo-views/imperial-rooftop-glove.avif": "5ca1a30c51b8b89c4aabf79451f36ff0c512619ed8876c7ed5e070528b31cb78",
+      "photo-views/imperial-tower.webp": "256df81456f39200d3f52711de5d87a1055a91c61b495adcc9270a7acffd3513",
+      "photo-views/imperial-tower.avif": "e05e2a9bc63114cf039256bf2ee59cf1a7385ec0ab440700261f6c38be04790a",
+      "photo-views/la-reina-theatre.webp": "2ee71b1966d235dba9afcf17c29b7b0c9449f7857176f815686ebef5afd68fe3",
+      "photo-views/la-reina-theatre.avif": "e0d0e9c96240dc930a97611054b1c802e9471da83d0058b6d9ff1cd4554740d6",
+      "photo-views/lake-balboa.webp": "24748cf94f8c6372d9c74810661d6339dd76999fc31d63b074b963b797fa6b63",
+      "photo-views/lake-balboa.avif": "943258a9cbdd2d3b0297a1184cf3e18d8cb9f3fc237a94fd21ef2e57340f03e0",
+      "photo-views/marshalls.webp": "9f76258e972acdb3fae08649e3345eb5bd92fb4e676de2b33f528d6557f4e29e",
+      "photo-views/marshalls.avif": "4d42e6068a11c17300905eec12dbf5110ff2edb8f047bdfaeea3c61953ced62c",
+      "photo-views/mcgees-storage.webp": "f0f63be73d0a8d3aad1a7f9949c4e6554c48ce23afba9163ada4be5de97aa877",
+      "photo-views/mcgees-storage.avif": "fd299cdd5d96f875b658ba3b14ffefe8a16614148f1e2d1e1a2cf23658e9948a",
+      "photo-views/mobil-station.webp": "43a489f14ddf4fba8d7e68d7a3951b66327cd6994982495cee195f974b49b442",
+      "photo-views/mobil-station.avif": "425a177d7d562084e81ceb0df92d29504a03edc8f2d4de1e2250b9a5ac9459d5",
+      "photo-views/modern-pf-changs.webp": "31be7b1fe1f6d2b2dab2c5d30045af4654ee7f438fde9e66dfbb09988df84940",
+      "photo-views/modern-pf-changs.avif": "b603d007ede4a60c1692cbb16cff5c438fc608f3e805eda46b1757a518a8593a",
+      "photo-views/monarch-stadium.webp": "5b079a786576d3160b3738f5bb86cd4bf3914dcd040b6c2ed1a0bd5a85b3d0d2",
+      "photo-views/monarch-stadium.avif": "306fa92868e0babb2ec67b24f45060247fe4f4e32a5a3862bd910f056be5e6e7",
+      "photo-views/motor-inn-777.webp": "29d9071771e6e4aa63df0bdbabe56abdf5bfe72969c8a2f5aaad50f4cd42816b",
+      "photo-views/motor-inn-777.avif": "ae8a1a15391d347177f6014297af1bde4f96d8df8f58301eb1cdbce97953e869",
+      "photo-views/mulberry-pizza.webp": "42279ecfe505728d5b8532b4c29c43d8a286114b6a4709a804c60c05c6683e3b",
+      "photo-views/mulberry-pizza.avif": "5f08e9861313b1ed36fdc4732f74b10d0411b8d8c52192aed9565b1fcc4d6a15",
+      "photo-views/neighborhood-street.webp": "81d0c78de493de57e34e38b12dee1f93796c0135859752f93c82a0148a8a8499",
+      "photo-views/neighborhood-street.avif": "76570128c86e8a1789436795429d929ba63b2df9e46b866908ad2b8240478273",
+      "photo-views/newcastle-towers.webp": "7063bfb7e53e928143756d6d6a08e4bb191f9415d78dcdcbc84d25f43337f367",
+      "photo-views/newcastle-towers.avif": "c29085ca8227d90e9994fe856ec399aa7542527ce0d7598976838c10b49194f6",
+      "photo-views/north-coupe.webp": "06aefb6bae47ec4ac40116fa4d9e0d73e9fcdfbb25e90fcd93fad4dbe3c5a398",
+      "photo-views/north-coupe.avif": "fae99fd9cbaef6b80f77067f9915bdd627c07e9fd1edfbc42bce663bc5e378de",
+      "photo-views/north-garage-landing.webp": "708480e09f3e6a81c334fa868aed36820686488ad6cfc52a52cdd40df8ac5658",
+      "photo-views/north-garage-landing.avif": "7acf6df845bd80c09ff3376aef2cb6285d4b9d69ae8c26ce69c0c1eeb258082b",
+      "photo-views/north-garage-stairs.webp": "b9029823f26f78cb9e44708b48e09d14b25e65949a20ff27a933eed98086322d",
+      "photo-views/north-garage-stairs.avif": "6865b997bd5470de544d813257558de809c15defbcf2c351551d1f4ea199865b",
+      "photo-views/north-stairs-model.webp": "e9efb81b1243eb48317010305b12637d32602ab515e6f5b99bce516f1b6b9df5",
+      "photo-views/north-stairs-model.avif": "abfc48d1ce1351d3f55cda5f3e0b671f20a5e46f35f59b251fadcf4243ca0641",
+      "photo-views/orange-julius.webp": "bbe03eb4c085e0c603717ceea6c20ef318a0805fc287dced8cd5baf5be0840f3",
+      "photo-views/orange-julius.avif": "29261259e493e70b27e1b45d2ade00a05b1700c30e2ddca3fa39524e8f6fa682",
+      "photo-views/perrys-pizza.webp": "1612cd9bc28e863c2269fff593e03ff18e40f9a0f93eead1e2a1f0fb0a73055f",
+      "photo-views/perrys-pizza.avif": "de8823844c29d14e88be9ee5914b5d83e26e64854e68cde48fcef1b9e1bdf690",
+      "photo-views/plaza-landmarks.webp": "ace7bd4bff3b6de842746ec246890738d7b4c28860127c8dea41313c0d0877d4",
+      "photo-views/plaza-landmarks.avif": "a0a2e0a8245487191e0be9357d392ad1ffc67b999438b78152d71faa071de569",
+      "photo-views/protective-ice.webp": "e0670ce92da992f60c4a6d1e5013fc7358fef0a7bdf73ad29d4fdb87c47ec497",
+      "photo-views/protective-ice.avif": "968430fa0343503e37c6ee730293553ed76e8d1d20111525ec820b9709518fb0",
+      "photo-views/retrowave-elevator-court.webp": "7de9a030eedee816487b7f667857417287363cb50c017636a774ebe9d3e94f3b",
+      "photo-views/retrowave-elevator-court.avif": "dedad874fee9467e18a732ef783573725428585ff250fea04bb5977aeef73cde",
+      "photo-views/retrowave-intersection.webp": "eb25499c3d3caf65e572b875a08838646d2f688cd7ba699b22c0f328b460d31f",
+      "photo-views/retrowave-intersection.avif": "4d1715e317da1699179dabed543424d80a5fd353a7c9c22bfd52c8784600a320",
+      "photo-views/retrowave-modern-corner.webp": "e154a12d8b3dd8acd2a9790a5616d0b5aaf188cf5ed3843638ae819318fa3a78",
+      "photo-views/retrowave-modern-corner.avif": "1f6b750c3b4c988a9a19d9fe625e93dcc8a1aa4bcdbf17a430c32f3b0cc69a4b",
+      "photo-views/retrowave-retrowave-horizon.webp": "702fb152d3cf7ac96b3cb404584cf9c28aac5c4ebc147d4bbd036911aa9fff0c",
+      "photo-views/retrowave-retrowave-horizon.avif": "b25c13d231052a0081cae02e6fcd029b2571099d9f1e607e89a725e04036d451",
+      "photo-views/retrowave-ventura-view.webp": "2cb7e3af6bef1aab15a31807eb17118064986fcdbf054de49946112c9ffdf246",
+      "photo-views/retrowave-ventura-view.avif": "a78bcf556575abd7a4c5a82e6505073f1dacaca4514dc102cc3140ee45067ba8",
+      "photo-views/rubins-red-hot.webp": "9e660ed912595f19dcdf6e03f7c427be51ff78c32043bc18827bcec409f63c6c",
+      "photo-views/rubins-red-hot.avif": "a05a74ddf4131ac8dd014faf0fe4119dfb18617bd6dda0b539607118ed8e76f9",
+      "photo-views/sepulveda-apartments.webp": "b86a71f2dd7cd1b0a1322be0fca4444fe5b782a33c13769b663b996752a5382c",
+      "photo-views/sepulveda-apartments.avif": "3aedfda4d653c8670d2dafabc2262be381369409c8b059456fbdd78f68ece432",
+      "photo-views/sepulveda-dam.webp": "fb2feef723aa0835d54dbc0d005b59c1bfa5e1261541f4710151c39e32860500",
+      "photo-views/sepulveda-dam.avif": "7213d11ddf49f61d718e01cd88016db0a73739428de396b97ad77a7c245e8395",
+      "photo-views/sky-elevator-court.webp": "04e0f57573cb857c411ed85a66f611f924ebe15139bd31dc0ec4fbc3261896b7",
+      "photo-views/sky-elevator-court.avif": "e200b186aaaa357a23d7813037f46c77abbc3f5759860e1cd175332f5982c079",
+      "photo-views/sky-intersection.webp": "72c29472741589c962f7c3f854aac075cd11a0733bc0248ed7d1a62f5de22df2",
+      "photo-views/sky-intersection.avif": "bc07da4701f174aaa0d010fb523d3106e5c6eb10dda1b66aec7a4c8ae8cfca1a",
+      "photo-views/sky-modern-corner.webp": "313ec10984076f653c8fdfbaaa4da4a51948ba2c1fb6d70fe5a010a635b94c7b",
+      "photo-views/sky-modern-corner.avif": "ed322fb99fa0ac06a54de7afa973c0ebcc0b36e530f0ece6fb1045037b664506",
+      "photo-views/sky-ventura-view.webp": "5f412e2fc63c4b1ebf526ca699c0ed14e2bad64d7ebfcc3f5b79841b95835c01",
+      "photo-views/sky-ventura-view.avif": "19c807ee9396f9c0754411259deed203bf180ab47fb3dd5054badc4d603b02db",
+      "photo-views/slavicks-plaza.webp": "bda9001a9bbb1b1b5cce986a6050f3ca3a61e6eba47c0f2cbb15ba958263314a",
+      "photo-views/slavicks-plaza.avif": "253818960b9ec5b1186c2db51d4791b42a8c7cfdd4eaf87e2d6b1fbe93c1d19f",
+      "photo-views/spicolis-vans.webp": "bb6601c849fcc203911eaa3094bbda554e5f39038accdd15b0e116a084e5056e",
+      "photo-views/spicolis-vans.avif": "b91f774ca0aba043ca62a691af7491ec6f9d9096b93c3e998e0fef2cb74e4c2f",
+      "photo-views/st-cyril.webp": "7bfda9647e07bb7f9eca9493551b4983c032aabe6ab3f7972b235faecb09be3a",
+      "photo-views/st-cyril.avif": "09a168b80b8ab427ec2e591e30ed5f67704bff3d9fe370cac55c2665bf67b78d",
+      "photo-views/target.webp": "a26c6af8dd39397e07bf5016485f21a1c22945941a9f7d6e92bc1fa152b83346",
+      "photo-views/target.avif": "e5c1add710d9ac3562aec10488dc88ca3885a151b7ded3107c8ccf85b7e1d2fd",
+      "photo-views/theatre-eras.webp": "99a60d1c4d1f0e8a42d527b3d480641aaef82a581c81e1df231a9de37572f03a",
+      "photo-views/theatre-eras.avif": "e29e6e24209bcc2082164d58d804a39dbf8b5b966444933f38233759d373ac4a",
+      "photo-views/time-machine.webp": "f9ef0b7138485f1bef867f042954323609f703d64f83d77737715ea413e8226a",
+      "photo-views/time-machine.avif": "53cbb58fcfd824a83a6b6ff4e382f812485abcab6fd5a5352e0095b1b53bb038",
+      "photo-views/valley-center.webp": "09fe27d57f8f8baab27870fd667e3bb74b6d3893717c0fa1635b417acb6569fa",
+      "photo-views/valley-center.avif": "8a346efac2402e11eed1e0a69ea32dc4209ed7a76e4970957d76c7d148cf85db",
+      "photo-views/valley-college.webp": "9acdb81254713edefe2a36c873866f42eeda179ae11494f98feb9c44368dfd4d",
+      "photo-views/valley-college.avif": "bcb55cd1e612756b2ec47ec9179c6ac2df895d4a15b11e9feca9218bcdd3c082",
+      "photo-views/valley-executive-tower.webp": "e101c543eda80007d6c25ac6136a6eb00ef96fe07593a394dda931f58c3b9903",
+      "photo-views/valley-executive-tower.avif": "83b95dc0aafc0ad53a216f213eccedd8cc84f47d8824c08f691fd460e220d329",
+      "photo-views/valley-office-plaza.webp": "544ded8123c26d77d165aa795705eafa35449181eb03670eeb6ee41336727b13",
+      "photo-views/valley-office-plaza.avif": "405e9a1904b15b36b94d4cf29f96ac5da34442335c6f2ad4b46148f3b0e978c1",
+      "photo-views/van-nuys-airport.webp": "e7de3d2fedcea873859be07a19b5058ad8386fb1e7500800edf03d47834c9d7b",
+      "photo-views/van-nuys-airport.avif": "afa8d0a579f8ab047b988f19187cfc1f4db41ba45316d6e82a2a0fabf056ab38",
+      "photo-views/ventura-76.webp": "0c6b341f7a4bccec214bddc784b2d5eb60e6ffeae108b83fb5bd2dccc0f97fc6",
+      "photo-views/ventura-76.avif": "a405fda0f617b0af0729f496e0fa0fcb5c77fde258d3c03276196c8b4279ef13",
+      "photo-views/ventura-bank.webp": "1b08231b19c7e0fd335e016f27be9d704917aa3ef60b82995052ac4d3fc21f63",
+      "photo-views/ventura-bank.avif": "c54a0762b16df1c3809cabf55eb5a77c7f208923d6a11c7570638f14b83a6b57",
+      "photo-views/ventura-restaurants.webp": "644efe0858e1320ded18305c6af24314ba1b940762cac28dc973abbf816e0f55",
+      "photo-views/ventura-restaurants.avif": "9e7a1064ada8b357f21a0953075b4fb8af2867692c482aae173d29d60739e329",
+      "photo-views/wendys.webp": "c108ccfd0dec76ed4e31c91862d9994e4b8af371f4174bd21903fe12d2970e65",
+      "photo-views/wendys.avif": "cae229a6f7301531401d9cd13b34d7efa823f585a1ef939cb9158f2b9e954b73",
+      "photo-views/wildlife-lake.webp": "d514ac99da2c7c99d83a060953e15d4c575f62315c729632527920dbb599ec5c",
+      "photo-views/wildlife-lake.avif": "d5d695204e6fcd38df79c32c8fa047c0de13083dba9621796a68d98c2bfdeb33",
+      "photo-views/xmas-modern-pf-changs.webp": "420b67d16d72b8a8fe708288cbd9176b540de6860ad8abd36da6714b0324eced",
+      "photo-views/xmas-modern-pf-changs.avif": "8948d5bdbcf735230d5e9a362e47f77d476c52090217014b57109adaad318795"
+    },
+    "createdFiles": [
+      "photo-views/airport-runway.avif",
+      "photo-views/airwolf.avif"
+    ],
+    "installation": {
+      "catalogScope": "Immediate .webp and .avif children of final-dist/photo-views and final-dist/shop-views. Other textures and archive source files are excluded.",
+      "catalogFilesBefore": 276,
+      "catalogFilesAfter": 278,
+      "changedFiles": 168,
+      "newFiles": 2,
+      "retainedFilesByteIdentical": 110,
+      "beforeAndAfterCatalogShaGuardsPassed": true,
+      "existingDimensionsPreserved": true,
+      "sourceFilesPreservedDuringInstall": 288,
+      "loadedAssetHashCounts": {
+        "brick": 15,
+        "photo": 15,
+        "modern": 15,
+        "brick-retrowave": 15,
+        "photo-retrowave": 15,
+        "modern-retrowave": 15,
+        "modern-xmas": 15
+      },
+      "check": {
+        "command": "node tools/check-sky-fallback.mjs",
+        "exitCode": 0,
+        "seconds": 0.439,
+        "output": "Neighborhood fallback passed: 51 current era crops for shared neighborhood, basin, airport and rooftop views.\nSky fallback passed: 36 exact regular era/time crops, 12 Retrowave crops, 19 stale outdoor views suppressed, both indoor shops retained in 3 eras, and current Christmas views unchanged.\n",
+        "stderr": ""
+      }
+    },
+    "renderReceipts": [
+      {
+        "file": "verification/release-128/fallback-frames/brick-selected-receipt.json",
+        "sha256": "c919ff252843a66d73c9404826b95ffd6e5c5f2e49b3a894c39b3b7b66a6b9d7",
+        "frames": 48,
+        "sourceManifestSha256": "db972f8c6d9b4d9e101f831fc6f25147f882263ff0ac982320603af703d9aee3"
+      },
+      {
+        "file": "verification/release-128/fallback-frames/photo-selected-receipt.json",
+        "sha256": "c5ddbc635ae7eec59905e3c8a1ecda462a4de5b4c4272210564adffad4e25ef1",
+        "frames": 71,
+        "sourceManifestSha256": "d2a2d4c5403c0ab9a61bf2745ce15c148dde81ddd32ddd04a16c8118291db4bd"
+      },
+      {
+        "file": "verification/release-128/fallback-frames/modern-selected-receipt.json",
+        "sha256": "ebced7d5a824e0f95279ed4c080de6e8939a8e310e46d34c489529b8c311fd8f",
+        "frames": 35,
+        "sourceManifestSha256": "9ed07c6039501e8e58f64c805eebf40e790ba73fbb579c9ee3efdef8cb2f5af2"
+      },
+      {
+        "file": "verification/release-128/fallback-frames/brick-retrowave-selected-receipt.json",
+        "sha256": "d78eca29c68896f7a5da49ec7df761d39648b3f94f2c6167ad84a134580bf194",
+        "frames": 4,
+        "sourceManifestSha256": "add3a0ac7f5d2762b210daa478e38942a0606cbdda67efda3ccf787af09d4d59"
+      },
+      {
+        "file": "verification/release-128/fallback-frames/photo-retrowave-selected-receipt.json",
+        "sha256": "494e78452d13cdab7b4095eed8a5dff981caad7b85d0332445f42d57289904ed",
+        "frames": 4,
+        "sourceManifestSha256": "b4a591c0b503c626990d6a987ae185ba133376ae3cd68e92b83523bc6d2dcd02"
+      },
+      {
+        "file": "verification/release-128/fallback-frames/modern-retrowave-selected-receipt.json",
+        "sha256": "d7305b1dcdd83e8206729c0791d640babcb6ce880bca0ca37a1362a644363f8e",
+        "frames": 4,
+        "sourceManifestSha256": "e2bef03473ef6fdc49f1574697698961dd548923f07c1bd288625af8fba585e9"
+      },
+      {
+        "file": "verification/release-128/fallback-frames/modern-xmas-selected-receipt.json",
+        "sha256": "6c13d7fb3af1a34790fc119f2689372d9108b44fccbbc7c403f896616d71fbd2",
+        "frames": 1,
+        "sourceManifestSha256": "76879ed06af3459c16c64617e88b91737830f6d3d411f3fbc9ab922e3912d1ae"
+      }
+    ]
+  },
+  "preview": {
+    "file": "tools/reference/storefront-roads-startup-128-preview.jpg",
+    "sha256": "449585a2ccb23548296f7c7d46fc540929f181885abf814673b59f228a339361",
+    "size": [
+      1440,
+      1920
+    ],
+    "panels": [
+      {
+        "frame": "retail-brick/atrium-relocated-shops",
+        "file": "verification/release-128/final-retail-frames/retail-brick-atrium-relocated-shops-day.png",
+        "sha256": "27b79fed4d6a3f597f37b282f3e85862e00d856c3a969986b239c8b72714daf6",
+        "label": "1980s | Both shops from the central atrium",
+        "crop": null
+      },
+      {
+        "frame": "retail-photo/kb-toys-front",
+        "file": "verification/release-128/final-retail-frames/retail-photo-kb-toys-front-day.png",
+        "sha256": "51da4992ccac7f888ba5d4942b113bced9057326d1c2ae225ce4394cc8c5f468",
+        "label": "1990s | KB's new diagonal storefront",
+        "crop": null
+      },
+      {
+        "frame": "before-carpet/middle-corridor",
+        "file": "verification/release-128/carpet-borders/before/baseline-middle-corridor-day.png",
+        "sha256": "6cb942b6a3e95d6dae7c1857f9a980fe9c4dd902a286f03f6ff03564ea25e11a",
+        "label": "Carpet corners | Release 127 baseline",
+        "crop": null
+      },
+      {
+        "frame": "carpet/middle-corridor",
+        "file": "verification/release-128/final-qa-frames/brick-carpet-middle-corridor-day.png",
+        "sha256": "70417e7060bd477b40900d3bdc6f4fd16cf6f71a4d4e4d87dd05a33084e9ccfc",
+        "label": "Carpet corners | Joined in release 128",
+        "crop": null
+      },
+      {
+        "frame": "before-roads/hayvenhurst-south-end",
+        "file": "verification/release-128/roads/baseline-frames/baseline-hayvenhurst-south-end-day.png",
+        "sha256": "fca43302713cca4807ef694d99f7edd3680e5f2c6e298525e0046a5ca8babdc0",
+        "label": "Hayvenhurst apron | Release 127 baseline",
+        "crop": null
+      },
+      {
+        "frame": "roads/hayvenhurst-south-end",
+        "file": "verification/release-128/final-qa-frames/photo-road-hayvenhurst-south-end-day.png",
+        "sha256": "dfd59099b6de19b45d42f27ed767963fa331aac85196bdca5cbb8bb17ea35a43",
+        "label": "Hayvenhurst apron | Connected in release 128",
+        "crop": null
+      },
+      {
+        "frame": "roads/airport-elbow",
+        "file": "verification/release-128/final-qa-frames/photo-road-airport-elbow-day.png",
+        "sha256": "29961417090982dd39839c4df88080d7cb42d67c0fe0a1a9d6288a3f69dd6ce0",
+        "label": "Airport access | Rounded, joined pavement",
+        "crop": null
+      },
+      {
+        "frame": "retail-photo/cea-lo-front",
+        "file": "verification/release-128/final-retail-frames/retail-photo-cea-lo-front-day.png",
+        "sha256": "1a34c6444b4e42732469e8637e3f267332dd623e1d6ff6b4685047fbaa226588",
+        "label": "Sepulveda | Cea-Lo L.A. Soul Food",
+        "crop": null
+      }
+    ]
+  },
+  "reproduction": [
+    "node tools/check-atrium-retail-rotation.mjs --baseline <release127-dist> --output <review-output>",
+    "node tools/check-retail-eras.mjs",
+    "node tools/check-classic-retail-controller.mjs",
+    "node tools/check-storefront-floor-trim.mjs",
+    "node tools/check-time-travel-flow.mjs --startup-only",
+    "node tools/check-time-travel.mjs",
+    "node tools/check-time-travel-flow.mjs",
+    "node tools/check-surface-streets.mjs",
+    "node tools/check-sky-fallback.mjs",
+    "Re-export the recorded source hashes with tools/native-review/export.mjs and render the embedded camera parameters using the recorded native renderer and bindings."
+  ]
+}

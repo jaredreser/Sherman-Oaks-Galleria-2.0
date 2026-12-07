@@ -1,26 +1,11 @@
-import {regionalAccessRoads,regionalRiverBridges,regionalAccessSolids} from './regional-access-plan.mjs';
+import {regionalRiverBridges,regionalAccessSolids} from './regional-access-plan.mjs';
 
 // Low roads and true river spans share the collision plan. Everything joins
 // the existing static scene batches, without lights, textures or animation.
 export function buildRegionalAccess({shape,box,panel,beam,sign,asphalt,curb,buff,paint,gold,metal}){
  const M=.31;
- const circle=(p,r)=>Array.from({length:20},(_,i)=>[p[0]+Math.cos(i*Math.PI/10)*r,p[1]+Math.sin(i*Math.PI/10)*r]);
- for(const road of regionalAccessRoads){
-  const half=road.halfWidth;
-  for(let i=1;i<road.points.length;i++){
-   const a=road.points[i-1],b=road.points[i],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
-   const normal=[-dz/length,dx/length],p=(t,offset)=>[a[0]+dx*t+normal[0]*offset,a[1]+dz*t+normal[1]*offset];
-   const strip=(width,y,mat)=>shape([p(0,-width),p(0,width),p(1,width),p(1,-width)],[],y,mat);
-   strip(half+2,.004,buff);strip(half,.012,asphalt);
-   for(let k=12;k<length-12;k+=30){
-    const start=k/length,end=Math.min(length-12,k+12)/length;
-    panel(p(start,0),p(end,0),.026,.012,.11,gold);
-   }
-   for(const side of [-1,1])panel(p(0,side*(half-1.4)),p(1,side*(half-1.4)),.024,.012,.085,paint);
-  }
-  // Small round junction pads keep the two bends and street connections smooth.
-  for(const p of road.points){shape(circle(p,half+2),[],.004,buff);shape(circle(p,half),[],.012,asphalt)}
- }
+ // The shared surface-streets builder owns pavement, shoulders and paint.
+ // Only the retained bridge structures and exact railing solids live here.
  for(const bridge of regionalRiverBridges){
   const [w,n,e,s]=bridge.bounds,p=[(w+e)/2,(n+s)/2];
   // The continuous asphalt is above a visible concrete span. Its soffit and

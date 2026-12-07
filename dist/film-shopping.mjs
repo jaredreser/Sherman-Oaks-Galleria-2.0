@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {gridMetres} from './district-plan.mjs';
 import {mallFloorRise} from './north-garage-stairs.mjs';
-import {blocks,shopFace} from './plan.mjs';
+import {blocks,shopFace,retailRooms} from './plan.mjs';
 
 // The anchors sit on existing shop fittings. X runs along each counter, +Z faces the customer.
 const fast='Fast Times at Ridgemont High',valley='Valley Girl';
@@ -9,10 +9,13 @@ const foodBlock=blocks[2][5],perryFace=shopFace(foodBlock,foodBlock.ids.indexOf(
 const perryWindow=perryFace.windows.at(-1),perryStart=perryFace.point(0),perryEnd=perryFace.point(1);
 const perryAnchor=perryFace.point((perryWindow[0]+perryWindow[1])/2,-.67);
 const perryYaw=-Math.atan2(perryEnd[1]-perryStart[1],perryEnd[0]-perryStart[0]);
+// Keep the remembered Vans fixture, its collision and its visit on Foot
+// Locker's left shelf when the complete shop moves to another frontage.
+const vansRack=retailRooms.find(room=>room.id===114).racks[0];
 const scenes=[
  {id:'damones-tickets',name:'Damone’s concert tickets',film:fast,where:'Pacific Four',level:2,anchor:[119.6525,228.5846],yaw:2.872425,eye:[.16,1.86],look:[0,.63],lookY:1.32,fov:39},
  {id:'perrys-shift',name:'Stacy and Linda’s shift',film:fast,where:'Perry’s Pizza',finish:'brick',level:2,anchor:perryAnchor,yaw:perryYaw,eye:[.06,1.94],look:[0,.14],lookY:1.87,fov:53},
- {id:'spicolis-vans',name:'Spicoli’s checkerboard Vans',film:fast,where:'Foot Locker',level:0,anchor:[183.5334,313.1281],yaw:-2.801320,eye:[.17,1.65],look:[0,.53],lookY:1.36,fov:36},
+ {id:'spicolis-vans',name:'Spicoli’s checkerboard Vans',film:fast,where:'Foot Locker',level:0,anchor:vansRack.point(.53,.10),yaw:vansRack.yaw,eye:[.17,1.65],look:[0,.53],lookY:1.36,fov:36},
  {id:'valley-shopping',name:'Julie’s shopping counter',film:valley,where:'Laury’s',finish:'brick',level:1,anchor:[148.9395,143.9169],yaw:-2.316216,eye:[-.12,2.08],look:[0,.49],lookY:1.53,fov:52},
  {id:'plimsouls-single',name:'The Plimsouls at Sam Goody',film:valley,where:'Sam Goody Records',level:2,anchor:[135.2903,105.5052],yaw:Math.PI/2,eye:[-.18,1.61],look:[0,.22],lookY:2.08,fov:47},
  {id:'julies-prom-dress',name:'Julie’s prom dress',film:valley,where:'Windsor Fashion',level:0,anchor:[142.9127,247.7092],yaw:2.269456,eye:[.16,2.70],look:[.12,0],lookY:1.54,fov:47}

@@ -19,6 +19,8 @@ import {buildCourtyardMarriott} from './courtyard-marriott.mjs';
 import {buildPioneerChicken} from './pioneer-chicken.mjs';
 import {buildLiberaceHouse} from './liberace-house.mjs';
 import {buildHayvenhurstRoad} from './hayvenhurst-road.mjs';
+import {buildSurfaceStreets} from './surface-streets.mjs';
+import {clipPrincipalStreetPaint} from './surface-streets-plan.mjs';
 import {buildHayvenhurstEstate} from './hayvenhurst-estate.mjs';
 import {buildHayvenhurstMemorabilia} from './hayvenhurst-memorabilia.mjs';
 import {buildSevenEleven} from './seven-eleven.mjs';
@@ -131,8 +133,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  // boundary the channel meets gray, undrivable scenery with no green bypass.
  shape(rectOutline([groundW,riverBankNorth[0][1],-1600,riverBankSouth[0][1]]),[],-.19,green);
  const [vn,vs]=boulevard.ventura,[sw,se]=boulevard.sepulveda;
- shape(venturaOutline,[],-.111,asphalt);
- shape(sepulvedaOutline,[],-.111,asphalt);
+ buildSurfaceStreets({add,at,shape,material,asphalt,buff,paint,gold});
  buildHayvenhurstRoad({shape,panel,box,beam,asphalt,curb,paint,gold,metal,iron,glow});
  // Keep the four pedestrian corners separate so the intersection remains fully open.
  const urbanLots=[[-132,-165,sw,vn],[se,-165,850,vn],[-132,vs,sw,798],[se,vs,850,798]];
@@ -175,7 +176,10 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   for(let z=n+8;z<s;z+=10)if(!(x===sw&&z>=d.north&&z<=d.south)&&Math.min(Math.abs(z-vn),Math.abs(z-vs))>cornerRadius+3)
    spanel([x+dir,z],[x+dir*10,z],.001,.006,.021,joint);
  }
- const stripe=(a,b,width,m)=>(Math.abs(b[0]-a[0])>=Math.abs(b[1]-a[1])?vpanel:spanel)(a,b,-.102,.012,width,m);
+ const stripe=(a,b,width,m)=>{
+  const points=Math.abs(b[0]-a[0])>=Math.abs(b[1]-a[1])?[venturaPoint(a),venturaPoint(b)]:sepulvedaLine(a,b);
+  for(let i=1;i<points.length;i++)for(const [p,q] of clipPrincipalStreetPaint(points[i-1],points[i]))panel(p,q,-.102,.012,width,m);
+ };
  for(const z of [566.8,570]){
   const hx=hayvenhurstRoad.centerX;
   stripe([-1598,z],[hx-40,z],.10,gold);stripe([hx+40,z],[425,z],.10,gold);stripe([576,z],[1598,z],.10,gold);
