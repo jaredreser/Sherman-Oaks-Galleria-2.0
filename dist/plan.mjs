@@ -287,11 +287,11 @@ export function shopFace(b,i){
 }
 // Clearances are in metres. The tapered bays follow the angled directory frontage.
 const retailBays=[
- [144,'comic-city',3.05,-3.05,3.05,5.10,5.10,'photo'],
+ [144,'comic-city',3.05,-3.05,3.05,5.10,5.10],
  [106,'kb-toys',2.18,-2.85,.62,3.95,3.95],
  [114,'foot-locker',2.18,-.58,2.80,3.95,3.95],
  [133,'millers-outpost',3.12,-3.12,3.12,5.20,5.20],
- [238,'software-etc',2.36,-2.36,2.36,5.10,3.30,'photo'],
+ [238,'software-etc',2.36,-2.36,2.36,5.10,3.30],
  [279,'metropolis-clothing',2.04,-2.04,2.04,4.70,4.70],
  [375,'sam-goody',2.48,-2.48,2.48,4.65,4.65,'photo'],
  [380,'radio-shack',2.31,-2.31,2.31,4.65,4.65],

@@ -199,7 +199,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
       card(item,'art',point(u,.14),base+shelf+h/2,yaw,w-.01,h-.01);
      }
      card(item,'tag',point(u,.497),base+shelf-.062,yaw,tagWidth,.115);
-     if(!item.model && ['comics','games','music'].includes(kind)){
+     if(!item.model && ['comics','games','music','books'].includes(kind)){
       // A second facing and copies behind the featured cover fill out each bay.
       const [w,h,d]=item.size,additional=u+(w+.035)/length;
       if((w*2+.08)<step*length){

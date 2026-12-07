@@ -8,10 +8,10 @@
 import {foodCourtTenantNames90} from './food-court-tenants-1990s.mjs';
 
 const earlyTenants=Object.freeze({
- 144:'',
+ 144:'Comic City',
  106:'Kay-Bee Toys',
  279:'Laury’s',
- 238:'Orofino Fine Jewelers',
+ 238:'Software Etc.',
  375:'The Chipyard',
  // Presentation-only identity on the original face vacated by Amir's.
  390:'Belgian Waffle',
@@ -31,9 +31,11 @@ const laterTenants=Object.freeze({
  ...foodCourtTenantNames90
 });
 
-// Empty names intentionally preserve unidentified bays without inventing a
-// historical tenant. Laury's exact early suite is an interpretive placement;
-// Comic City, Sam Goody and Software Etc. retain the approved later model bays.
+// Jared's release 123 reconstruction fills the unnamed stair-side early bay
+// with Comic City and extends Software Etc. into its same later-era room.
+// These two early placements are creative choices, not recovered lease dates.
+// Other empty names preserve unidentified bays. Laury's early suite is also
+// interpretive; Sam Goody retains its approved later model bay.
 // Kay-Bee's presence by December 1989 is independently documented, so it stays
 // in both decade scenes with the early spelling used on its earlier sign.
 const changedIds=new Set([...Object.keys(earlyTenants),...Object.keys(laterTenants)].map(Number));

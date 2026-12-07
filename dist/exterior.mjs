@@ -3,7 +3,7 @@ import {cornerRadius,roundedCorner} from './ventura-junction-plan.mjs';
 import {buildVenturaOfficeCorner} from './ventura-office-corners.mjs';
 import {buildRubins,buildVenturaNeighbor} from './ventura-frontage.mjs';
 import {buildMotorInn} from './motor-inn.mjs';
-import {westLine,westPoint,westStrip,westShift,serviceStreet} from './freeway-plan.mjs';
+import {westLine,westPoint,westStrip,westShift,serviceStreet,freewayDeck} from './freeway-plan.mjs';
 import {buildFreeway} from './freeway.mjs';
 import {buildRegionalRoads} from './regional-roads.mjs';
 import {riverBankNorth,riverBankSouth,riverCenterZ,riverHalfWidth,regionalTerrainBounds} from './regional-roads-plan.mjs';
@@ -207,10 +207,12 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   }
   panel(westPoint([-64.4,-151]),westPoint([-53,-151]),.022,.012,.30,paint);
   panel(westPoint([-77,laneEnd-4]),westPoint([-65.6,laneEnd-4]),.022,.012,.30,paint);
-  for(const z of [-148,laneEnd-18]){
-   box(westPoint([-83,z]),1.42,.075,2.84,.075,metal);
-   signboard(westPoint([-92,z]),westPoint([-74,z]),2.58,.45,'GALLERIA LANE');
-  }
+  box(westPoint([-83,-148]),1.42,.075,2.84,.075,metal);
+  signboard(westPoint([-92,-148]),westPoint([-74,-148]),2.58,.45,'GALLERIA LANE');
+  // The southern blade formerly stood in the Ventura on-ramp. Mount it
+  // along the retaining wall, clear of both the ramp and Galleria Lane.
+  const laneSignX=freewayDeck.east+.55,laneSignZ=laneEnd-18;
+  signboard(westPoint([laneSignX,laneSignZ+9]),westPoint([laneSignX,laneSignZ-9]),2.58,.45,'GALLERIA LANE');
   slab([-52,-128,-48,-106],.021,.020,curb);
   panel([-49,-128],[-49,-106],3.23,.57,.17,iron);
   sign([-49.35,-128],[-49.35,-106],3.23,.49,'NORTH PARKING',7);

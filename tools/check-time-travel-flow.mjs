@@ -1110,9 +1110,10 @@ for(const finish of ['brick','photo']){
  const names=activePlaces.filter(p=>!p.shopInterior||plan.retailRoomActive(plan.retailRooms.find(room=>room.view===p),finish))
   .map(p=>plan.placeName(p,finish)).join('\n');
  if(finish==='brick'){
-  assert(!/Metropolis|Comic City|Software Etc\.|Sam Goody/.test(names));
+  assert(!/Metropolis|Sam Goody/.test(names));
   assert(/Inside Licorice Pizza/.test(names));assert(/Inside B\. Dalton/.test(names));
-  assert(/Orofino Fine Jewelers/.test(names));assert(/The Chipyard/.test(names));
+  assert(/Comic City/.test(names));assert(/Software Etc\./.test(names));assert(/The Chipyard/.test(names));
+  assert(!/Orofino Fine Jewelers/.test(names));
  }else{
   for(const name of ['Metropolis','Comic City','Software Etc.','Sam Goody'])assert(names.includes(name));
   assert(!names.includes('Licorice Pizza'));

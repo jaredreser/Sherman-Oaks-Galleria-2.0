@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {pfChangsCourt as court,pfChangsSignCurve,modernChristmasDisplay as christmas,modernChristmasLayers} from './modern-holiday-court-plan.mjs';
+import {paintPfChangsSign} from './modern-store-signs.mjs';
 
 // The court is assembled into a small number of material batches. The tree,
 // gifts, sleigh and horse wreath have their own group for the Xmas selector.
@@ -113,15 +114,7 @@ export function buildModernHolidayCourt(parent,makeCanvas=()=>document.createEle
  hs([0,1.73,.928],[.10,.12,.032],carving);
  // Photo-style bowed tubular sign: red title above a dark China Bistro band.
  const cv=makeCanvas();cv.width=2048;cv.height=512;const ctx=cv.getContext('2d');
- ctx.clearRect(0,0,2048,512);ctx.fillStyle='#363840';ctx.fillRect(0,257,2048,235);
- ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.font='160px Arial';
- ctx.strokeStyle='#1d2929';ctx.lineWidth=15;ctx.strokeText("P.F. CHANG'S",1028,154,1960);
- ctx.strokeStyle='#d7a6a2';ctx.lineWidth=8;ctx.strokeText("P.F. CHANG'S",1024,148,1960);
- ctx.strokeStyle='#a62e36';ctx.lineWidth=3;ctx.strokeText("P.F. CHANG'S",1024,148,1960);
- ctx.fillStyle='#913037';ctx.fillText("P.F. CHANG'S",1024,148,1960);
- ctx.strokeStyle='#c85559';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(60,248);ctx.quadraticCurveTo(1024,213,1988,248);ctx.stroke();
- ctx.fillStyle='#f1e9d6';ctx.font='91px Arial';const name='CHINA BISTRO';
- [...name].forEach((letter,i)=>ctx.fillText(letter,130+i*162.5,374));
+ paintPfChangsSign(ctx,2048,512);
  const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
  const signMat=new T.MeshBasicMaterial({map,transparent:true,alphaTest:.12,side:T.DoubleSide,toneMapped:false});signMat.name='P.F. Chang’s curved red title and China Bistro';
  const parts=32;

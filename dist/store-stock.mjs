@@ -1,5 +1,6 @@
 import {ramboBox} from './remembered-games.mjs';
 import {comicStock80,comicStock90} from './stock-comics.mjs';
+import {bookStock1980s} from './stock-books.mjs';
 import {gameStock1980s,gameStock1990s} from './stock-games.mjs';
 import {toyStock80,toyStock90} from './stock-toys.mjs';
 import {musicStock1980s,musicStock1990s} from './stock-music.mjs';
@@ -14,8 +15,8 @@ const earlyGames=[ramboBox,...gameStock1980s.filter(item=>item.name!=='Rambo')];
 const lateGames=[...gameStock1990s,ramboBox];
 const earlyShoes=shoeStock.filter(item=>item.year<1990);
 
-// The 1990s favorites retain the already modeled destinations. Early music and
-// comics use their documented directory bays instead of invented predecessors.
+// The 1990s favorites retain their modeled destinations. The original-era
+// Comic City and Software Etc. counterparts are Jared's requested additions.
 export const storeStock={
  electronics:{kind:'games',items:lateGames,featured:0,period:'1990s games · consoles and PC'},
  144:{kind:'comics',featured:0,items:comicStock90,wall:'#463f46',trim:'#bb4937',floor:'#827969',
@@ -44,14 +45,24 @@ export const storeStock={
 };
 export const originalStock={
  electronics:{kind:'games',items:earlyGames,featured:0,period:'1980s games · cartridges and home computers'},
- // Null explicitly removes a later collection from the early bay.
- 144:null,238:null,375:null,
- 121:{kind:'comics',featured:0,items:comicStock80,wall:'#695140',trim:'#754433',floor:'#9a8266',
-  headers:['MARVEL COMICS','B. DALTON  /  COMICS','MORE 1980s COMICS'],
+ // Sam Goody's later collection does not occupy the early Chipyard bay.
+ 375:null,
+ 144:{kind:'comics',featured:0,items:comicStock80,wall:'#463f46',trim:'#bb4937',floor:'#827969',
+  headers:['MARVEL COMICS','COMIC CITY','MORE 1980s COMICS'],
   groups:[indices(comicStock80,item=>/X-Men|Spider|Secret Wars|G.I.|Transformers/.test(item.name)),
    indices(comicStock80,item=>/Watchmen|Dark Knight|Turtles|TMNT/.test(item.name)),
    indices(comicStock80,item=>!/X-Men|Spider|Secret Wars|G.I.|Transformers|Watchmen|Dark Knight|Turtles|TMNT/.test(item.name))],
-  period:'1980s comics · a period selection in the original bookseller'},
+  period:'1980s comics · Comic City by the first-floor stairs'},
+ 121:{kind:'books',featured:0,items:bookStock1980s,wall:'#695140',trim:'#754433',floor:'#9a8266',
+  headers:['BESTSELLERS','FICTION  /  CLASSICS','SCIENCE  /  IDEAS'],
+  groups:['Bestsellers','Fiction & classics','Science & ideas'].map(genre=>indices(bookStock1980s,item=>item.genre===genre)),
+  period:'1980s bookseller · novels, classics and nonfiction'},
+ 238:{kind:'games',featured:0,items:earlyGames,wall:'#d7c9ad',trim:'#b43b30',floor:'#766b60',
+  headers:['NINTENDO GAMES','CONSOLES  /  HARDWARE','SEGA  /  ATARI  /  PC'],
+  groups:[indices(earlyGames,item=>/Nintendo/.test(item.platform)&&!item.model),
+   indices(earlyGames,item=>Boolean(item.model)),
+   indices(earlyGames,item=>!/Nintendo/.test(item.platform)&&!item.model)],
+  period:'1980s games · Nintendo, Sega, Atari and home computers'},
  125:{kind:'music',featured:0,items:musicStock1980s,wall:'#73513b',trim:'#a15527',floor:'#9d8060',
   headers:['R&B  /  SOUL','POP  /  ROCK','HIP-HOP'],groups:musicGroups(musicStock1980s),period:'1980s music · vinyl records'},
  106:{kind:'toys',featured:0,items:toyStock80,wall:'#e7c489',trim:'#a83b33',floor:'#9c8879',

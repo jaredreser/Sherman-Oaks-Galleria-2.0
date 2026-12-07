@@ -288,6 +288,14 @@ const rotundaStop=(id,name,signId,height,extra={})=>{
  const distance=Math.hypot(p[0]-middle[0],p[1]-middle[1])*MODERN_SCALE;
  return stop(id,name,p,middle,{height,level:height>9?2:height>5?1:0,pitch:Math.atan2(board.y-height-1.64,distance),...extra});
 };
+const promenadeSignStop=(id,name,signId,extra={})=>{
+ const board=modernShopSigns.find(s=>s.id===signId),a=board.a,b=board.b,distance=5;
+ const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),target=mix(a,b,.5);
+ // A real walking position five metres outside the facade keeps the direct
+ // store link out of its glass and points at the installed sign's height.
+ const p=[target[0]-dz/length*distance/MODERN_SCALE,target[1]+dx/length*distance/MODERN_SCALE];
+ return stop(id,name,p,target,{pitch:Math.atan2(board.y-1.2-1.64,distance),...extra});
+};
 export const modernPlaces=[
  stop('modern-corner','2000s · Fountain plaza',P([61,961]),P([211,890]),{height:0,pitch:.247,fov:60}),
  stop('modern-promenade','Glass-covered promenade',P([282,859]),P([574,859]),{pitch:.08,fov:73}),
@@ -297,13 +305,13 @@ export const modernPlaces=[
  towerRecordsInterior.bookmark,
  pfChangsCourt.visitorStop,
  modernNorthernCourt,
- stop('modern-starbucks','Starbucks',P([721,761]),P([718,724]),{pitch:.06}),
+ promenadeSignStop('modern-starbucks','Starbucks','starbucks'),
  stop('modern-ben-jerrys','Ben & Jerry’s',P([421,860]),P([421,834]),{pitch:.05}),
  stop('modern-robeks','Robeks',P([835,752]),P([827,728]),{pitch:.05}),
  stop('modern-garden-court','Sepulveda court',P([643,919]),P([646,864]),{pitch:.08,fov:72}),
  stop('modern-north-court','Office courts · North approach',P([990,710]),P([955,674]),{pitch:.15,fov:70}),
  rotundaStop('modern-fitness','24 Hour Fitness · North rotunda','fitness',1.2),
- stop('modern-burke-williams','Burke Williams · Upper rotunda',shift(center,-1,10.2),shift(center,-1,13.5),{height:5.7,level:1,pitch:.06}),
+ promenadeSignStop('modern-burke-williams','Burke Williams · Promenade view','burke-williams',{fov:75}),
  rotundaStop('modern-dsw','DSW · South rotunda','dsw',5.7),
  // Retain the existing bookmark while showing the requested cinema identity.
  rotundaStop('modern-pacific-16','ArcLight Cinemas','arclight',10.2,{fov:70}),

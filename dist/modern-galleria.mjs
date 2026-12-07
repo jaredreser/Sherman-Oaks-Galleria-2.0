@@ -6,6 +6,7 @@ import {buildTowerRecords} from './tower-records.mjs';
 import {modernTreadRun} from './modern-circulation.mjs';
 import {buildModernEntrance} from './modern-galleria-entrance.mjs';
 import {buildModernHolidayCourt} from './modern-holiday-court.mjs';
+import {modernBrandForLabel,paintModernStoreSign} from './modern-store-signs.mjs';
 
 const parkingPlanes=[[0,sepulvedaParking.cover,true],[0,sepulvedaParking.start,false],
  [1,sepulvedaParking.north,true],[1,sepulvedaParking.south,false]];
@@ -119,35 +120,47 @@ export function buildModernGalleria(parent,makeCanvas=()=>document.createElement
  }
  const tileMap=new T.CanvasTexture(tileCanvas);tileMap.colorSpace=T.SRGBColorSpace;tileMap.wrapS=tileMap.wrapT=T.RepeatWrapping;tileMap.repeat.set(.55,.55);tileMap.rotation=Math.PI/4;tileMap.anisotropy=4;
  const paving=mat('2000s checkerboard stone',0xffffff,{map:tileMap,roughness:.7});
- const atlas=makeCanvas();atlas.width=2048;atlas.height=512;const ink=atlas.getContext('2d'),labels=new Map();let slot=0;
+ const atlas=makeCanvas();atlas.width=2048;atlas.height=1024;const ink=atlas.getContext('2d'),labels=new Map(),signTiles=[];let slot=0;
  const atlasMap=new T.CanvasTexture(atlas);atlasMap.colorSpace=T.SRGBColorSpace;atlasMap.anisotropy=4;
+ atlasMap.userData.signTiles=signTiles;
  const signMat=new T.MeshBasicMaterial({map:atlasMap,toneMapped:false,alphaTest:.4});signMat.name='2000s shared sign atlas';materials.push(signMat);
- function sign(a,b,y,h,label,style='white',{u0=0,u1=1,offset=.30}={}){
-  const key=style+'|'+label;
+ function sign(a,b,y,h,label,style='white',{u0=0,u1=1,offset=.30,aspect}={}){
+  const brand=modernBrandForLabel(label),faceAspect=aspect??Math.hypot(b[0]-a[0],b[1]-a[1])*metre/h/(u1-u0);
+  const key=style+'|'+label+(brand?'|'+faceAspect.toFixed(6):'');
   if(!labels.has(key)){
-   const x=(slot%4)*512,z=Math.floor(slot/4)*64;slot++;
+   if(slot>=32)throw new Error('2000s sign atlas capacity exceeded');
+   const x=(slot%4)*512,z=Math.floor(slot/4)*128;slot++;
+   ink.save();ink.translate(x,z);
+   if(brand)paintModernStoreSign(ink,label,512,128,faceAspect);
+   else{
+   // Retain the earlier generic lettering layout at twice its vertical
+   // raster resolution. Galleria's raised identity and wayfinding stay put.
+   ink.scale(1,2);
    const colors={white:['#344640','#f0e9d8'],red:['#d5c7a9','#8a302e'],green:['#245243','#faf1db'],gold:['#244d45','#e7c66e'],tower:['#e2c34d','#b6352d'],stone:['#d5c7a9','#526260'],brand:['#d5c7a9','#657975'],arclight:['#293b40','#f4d383']};
    const [bg,fg]=colors[style]||colors.white;
    const cast=style==='brand'||style==='raised';
-   if(!cast){ink.fillStyle=bg;ink.fillRect(x,z,512,64);}
+   if(!cast){ink.fillStyle=bg;ink.fillRect(0,0,512,64);}
    ink.fillStyle=fg;ink.textAlign='center';ink.textBaseline='middle';
    ink.font=style==='brand'?'56px Georgia':'bold 36px Arial';
    if(cast){
     // Raised lettering on the actual limestone, with open stone between the
     // characters. A compressed font atlas can span the full sign at this size.
-    ink.save();ink.translate(x+256,z+32);
+    ink.save();ink.translate(256,32);
     const width=ink.measureText(label).width||170;
     ink.scale((style==='brand'?380:448)/width,1);
     ink.fillStyle='#786e5c';ink.fillText(label,2.4,3.2);
     ink.fillStyle=style==='brand'?'#e0dacc':'#504e47';ink.fillText(label,0,0);ink.restore();
    }else if(style==='red'){
-    ink.font='bold italic 42px Georgia';ink.fillStyle='#742a29';ink.fillText(label,x+257,z+35,496);
-    ink.fillStyle='#b93436';ink.fillText(label,x+255,z+33,496);
-   }else ink.fillText(label,x+256,z+34,492);
+    ink.font='bold italic 42px Georgia';ink.fillStyle='#742a29';ink.fillText(label,257,35,496);
+    ink.fillStyle='#b93436';ink.fillText(label,255,33,496);
+   }else ink.fillText(label,256,34,492);
+   }
+   ink.restore();
    labels.set(key,[x,z]);
+   signTiles.push({key,label,style,brand,aspect:faceAspect,x,y:z,width:512,height:128});
   }
   const [x,z]=labels.get(key),a3=at(a,y),b3=at(b,y),g=new T.PlaneGeometry(a3.distanceTo(b3),h),uv=g.attributes.uv;
-  for(let i=0;i<uv.count;i++)uv.setXY(i,(x+1+(u0+uv.getX(i)*(u1-u0))*510)/2048,1-(z+1+(1-uv.getY(i))*62)/512);
+  for(let i=0;i<uv.count;i++)uv.setXY(i,(x+1+(u0+uv.getX(i)*(u1-u0))*510)/2048,1-(z+2+(1-uv.getY(i))*124)/1024);
   const angle=-Math.atan2(b[1]-a[1],b[0]-a[0]);
   const center=a3.add(b3).multiplyScalar(.5).add(new T.Vector3(Math.sin(angle)*offset,0,Math.cos(angle)*offset));
   add(g,signMat,center,qYaw(angle));g.dispose();
@@ -178,7 +191,7 @@ export function buildModernGalleria(parent,makeCanvas=()=>document.createElement
    quad([at(a,high),at(b,high),at(d,high),at(c,high)],backing);
    quad([at(c,low),at(d,low),at(b,low),at(a,low)],backing);
    sign(lettering[i-1],lettering[i],store.y,store.h,store.name,store.style,
-    {offset:0,u0:distance/total,u1:(distance+lengths[i-1])/total});
+    {offset:0,u0:distance/total,u1:(distance+lengths[i-1])/total,aspect:total/store.h});
    distance+=lengths[i-1];
   }
   for(const i of [0,path.length-1]){

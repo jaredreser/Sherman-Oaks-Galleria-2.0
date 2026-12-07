@@ -1,0 +1,689 @@
+{
+  "schema": 1,
+  "release": 123,
+  "status": "PASS",
+  "assembledFromExistingEvidence": true,
+  "scope": [
+    "1980s Comic City and Software Etc. placement, ordinary B. Dalton books, period classic retailer signs",
+    "2000s Galleria brand signs and two corrected public arrivals",
+    "Fashion Square blind corridor removal and meaningful display fronts",
+    "405 on-ramp street sign clearance in all developed eras",
+    "Native review, guarded fallback audit, strict frame reuse and final image packing"
+  ],
+  "source": {
+    "sourceModuleDigest": "258f9b5d63f253393238f020524e5b56caa76fe502523e8877685e61ad794c91",
+    "transitiveRuntimeModules": 268,
+    "sourceAssets": 15,
+    "runtimeSha256Scope": "All 18 new or modified runtime modules relative to immutable release 122. The complete 268-module export is bound by sourceModuleDigest.",
+    "runtimeSha256": {
+      "dist/classic-retail-sign-traces.mjs": "88944319b75a07d3d63e75b9948caf036b66a051b8960e8ce62f6549151cc28e",
+      "dist/classic-retail-signs.mjs": "1419b8fc81fb69e9e8fc08a295b2948a3a01cfcda68cc64217ed8a73c2d0897d",
+      "dist/exterior.mjs": "1a14706dcb7c72f4b9ce8d2bd5e03010f47c06fce94281f51b48556d7cc1ffa8",
+      "dist/fashion-square-plan.mjs": "8c2f9b02cf02ec4dcfa90f9bbc490a16c0e2da15f4e10ec2510d1149e01eec14",
+      "dist/fashion-square.mjs": "e076723190bd777123c1412199932f04d0ffbd4eaf16d114f62a61e370517bf1",
+      "dist/modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111",
+      "dist/modern-galleria.mjs": "61d926fa45494d1317672400f61abdceb34a41bb03b260364c1467737b45c3c8",
+      "dist/modern-holiday-court.mjs": "3ca2b8d568c9a817f6dc9f18e4e979e92637fea6c4b3f42f4a8a89161de68782",
+      "dist/modern-store-sign-traces.mjs": "c517e42dca0af959dd3f6e2fa5fce3bce970c31da3a329ff0453d6eb9c378876",
+      "dist/modern-store-signs.mjs": "4022a8899daf8e814592751742e6d37df2aae22ee0268494d1e1c95422ea6f9e",
+      "dist/plan.mjs": "94fdbc3e5fa42299d15cd9f2b387cd63b7400e5b4bd42313ae54e75ce43c4910",
+      "dist/retail-tenants.mjs": "f306ba9e7c468bf40c73054cb480bc7c111ea4820b59cf2ba401a17898513c26",
+      "dist/shop-signs.mjs": "f5787f282c3803b163ec1b9f78b2ca39633a38efee584b7787fafe935acf60b4",
+      "dist/stock-books.mjs": "2b64b2013ce031c0335d9e9552db6a2caf2b2c1873cab760d6553b835ccccc4f",
+      "dist/store-stock.mjs": "da9d295571649f7116ac49e7d018a674e2e490186147f33485d44e34d01752d3",
+      "dist/store-windows.mjs": "99ce6fcbe4c6b7da4ba2376a8e611712470b48520f326c9f541b8b3bd896e4a7",
+      "dist/walk.mjs": "d158817f38038431f2e6d9cb4fbf54e55f24616a314c76d4abb178d5c3d41d4e",
+      "dist/window-merchandise.mjs": "1bc7f2a25e845d18405c519996bd327d9a7e2ffe264a593f412166875c639c54"
+    }
+  },
+  "classic": {
+    "evidence": "tools/reference/classic-retail-signs-123-checks.json",
+    "tenantMapping": {
+      "144": {
+        "brick": "Comic City",
+        "photo": "Comic City"
+      },
+      "121": {
+        "brick": "B. Dalton Bookseller",
+        "photo": null
+      },
+      "238": {
+        "brick": "Software Etc.",
+        "photo": "Software Etc."
+      }
+    },
+    "checks": {
+      "check-retail-eras.mjs": "passed",
+      "check-classic-retail-controller.mjs": "passed",
+      "node --check changed runtime modules": "passed",
+      "git diff --check": "passed"
+    },
+    "retail": {
+      "catalogueItems": 164,
+      "visible1980s": 83,
+      "visible1990s": 94,
+      "atlasSize": [
+        2041,
+        2041
+      ],
+      "merchandiseTriangles": 2264,
+      "shelfSamples": 180,
+      "floorSamples": 2636,
+      "eraFlips": 20
+    },
+    "controller": {
+      "shopDialogs": 8,
+      "sharedRoomEraTransitions": 8,
+      "bookTitles": 12,
+      "earlyRambo": true
+    }
+  },
+  "productionLetteringCapture": {
+    "allocations": 145,
+    "sheets": 3,
+    "sheetDimensions": [
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "architectureSha256": "eb96ef649bcad542a5d34b8a752221da2917b32d60a9822e4a2d99855dcfa484",
+    "shopSignsSha256": "f5787f282c3803b163ec1b9f78b2ca39633a38efee584b7787fafe935acf60b4"
+  },
+  "modern": {
+    "evidence": "tools/reference/modern-store-signs-123-checks.json",
+    "activeBrandIdentities": 11,
+    "atlasSize": [
+      2048,
+      1024
+    ],
+    "tileSize": [
+      512,
+      128
+    ],
+    "atlasLabels": 27,
+    "brandedAtlasTiles": 13,
+    "separatePfChangsTextureSize": [
+      2048,
+      512
+    ],
+    "dormantBrandIdentity": {
+      "brand": "Comerica Bank",
+      "allocated": false,
+      "reason": "The existing plan excludes the traced bank mass."
+    },
+    "checks": [
+      {
+        "command": "node tools/check-modern-store-signs.mjs --canvas",
+        "status": "passed",
+        "brandedPixelComparisons": 13,
+        "outsideTileGuards": 13,
+        "visibilityToggles": 40,
+        "arrivalSamples": 98,
+        "arrivalVisibilityRays": 18
+      },
+      {
+        "command": "node tools/check-modern-galleria.mjs",
+        "status": "passed",
+        "actualTriangleChecks": 234,
+        "entranceCanopyFlightChecks": 6,
+        "stairs": 9,
+        "entranceLanesBothWays": 204
+      },
+      {
+        "command": "node tools/check-modern-holiday-court.mjs",
+        "status": "passed",
+        "routeSamples": 938,
+        "meshProbes": 13,
+        "seasonalFlightSamples": 32655
+      },
+      {
+        "command": "node tools/check-curated-directory.mjs",
+        "status": "passed"
+      }
+    ],
+    "baseline122SignGeometrySha256": {
+      "2000s shared sign atlas": "fa9545479cbe24befb2f3141205a047baa630bb07a0f496a8367a3f0d2bc78dc",
+      "P.F. Chang’s curved red title and China Bistro": "7970544a31b03d27da2dfad259068e7ffe96783570b8cc2eb7284c665a13365f"
+    },
+    "baselineGeometryComparison": "Positions, normals and index bytes match release 122 exactly for both sign meshes. UV rectangles change with atlas layout.",
+    "arrivalFixes": [
+      {
+        "id": "modern-starbucks",
+        "sourceSign": "starbucks",
+        "distanceMetres": 5,
+        "height": 1.2,
+        "level": 0
+      },
+      {
+        "id": "modern-burke-williams",
+        "sourceSign": "burke-williams",
+        "distanceMetres": 5,
+        "height": 1.2,
+        "level": 0
+      }
+    ],
+    "arrivalFixesAffectFallbackCameras": false
+  },
+  "fashionSquare": {
+    "change": "Absorbed both blind east/west corridor arms into occupied retail wings with ten glazed display fronts on the court and ten along the retained north/south route.",
+    "displayType": "Closed merchandise windows with matching collision footprints.",
+    "retained": "North/south entrances and route, fountain, four palms, eight benches, anchor buildings, parking, drives and retained Ventura frontage.",
+    "checks": {
+      "ok": true,
+      "coverage": "scene-and-walking",
+      "anchors": 2,
+      "storefronts": 20,
+      "courtDisplayFronts": 10,
+      "palms": 4,
+      "signTextures": 1,
+      "walkingSamples": 5868,
+      "drives": 0,
+      "closedStops": 0,
+      "canopyStops": 0,
+      "bollardStops": 0,
+      "landings": 0,
+      "retainedStorageStops": 3,
+      "geometryRays": 784,
+      "snowRays": 8,
+      "triangles": 35637,
+      "materials": 36,
+      "textures": 1
+    },
+    "command": "node tools/check-fashion-square.mjs --scene-walk-only"
+  },
+  "onrampSign": {
+    "status": "PASS",
+    "actualBladeSamples": 162,
+    "minimumRampClearanceMetres": 0.6870522229928248,
+    "oldPoleRemoved": true,
+    "northBladeAndOtherStreetSignsUnchanged": true,
+    "sharedAllDevelopedEras": true,
+    "scope": "Production exterior street-builder arguments with actual curved ramp cross-sections. Road and driving surfaces are unchanged."
+  },
+  "nativeReview": {
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "glesVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "depthBits": 24,
+    "rendererSha256": "c311164773d1d877660194698add6c075fa5740723c0a75aa84e2c991abdee07",
+    "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+    "scenes": {
+      "brick": {
+        "manifestSha256": "5290ab4cae8b925ac1c289325fca9a2994d8a4cfbe0a08565f67ddaa0872c517",
+        "sourceGuards": {
+          "beforePacking": true,
+          "beforeApply": true,
+          "afterApply": true
+        },
+        "guardedFiles": {
+          "modules": 268,
+          "assets": 15,
+          "outputs": 298
+        },
+        "sceneBinSha256": "69bf5fdd36f16ab4f688dee95cf9f9b661c2eef6543ae6e477b5cc3fe37fe7ab",
+        "sceneJsonSha256": "d3724249dc0210299592c33be1624645ea9fc4f4b376a9318612cf1e467a65a6",
+        "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af",
+        "statistics": {
+          "meshes": 1892,
+          "instances": 7200,
+          "lineObjects": 0,
+          "draws": 9049,
+          "records": 1455,
+          "vertices": 5697825,
+          "triangles": 1899275,
+          "lineSegments": 0,
+          "textures": 295,
+          "artworkLoads": 12
+        }
+      },
+      "photo": {
+        "manifestSha256": "0e5647908859791576a637d31a82ca484e1c51818fbef87d321f0ccd3144f148",
+        "sourceGuards": {
+          "beforePacking": true,
+          "beforeApply": true,
+          "afterApply": true
+        },
+        "guardedFiles": {
+          "modules": 268,
+          "assets": 15,
+          "outputs": 304
+        },
+        "sceneBinSha256": "0fcd163ed48ee18525efbf68a0b743318eda90b391e6491769f190dcf03f7de5",
+        "sceneJsonSha256": "4360a4efd9f4e66182ad44a5adb5c78121e136febe7fae98485a533369acc25d",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+        "statistics": {
+          "meshes": 1933,
+          "instances": 6956,
+          "lineObjects": 0,
+          "draws": 8845,
+          "records": 1502,
+          "vertices": 5905167,
+          "triangles": 1968389,
+          "lineSegments": 0,
+          "textures": 301,
+          "artworkLoads": 12
+        }
+      },
+      "modern": {
+        "manifestSha256": "6c25cbd32cf557685d076229da2bd4b6d8350506881191a00e4eb3f511f7eca3",
+        "sourceGuards": {
+          "beforePacking": true,
+          "beforeApply": true,
+          "afterApply": true
+        },
+        "guardedFiles": {
+          "modules": 268,
+          "assets": 15,
+          "outputs": 240
+        },
+        "sceneBinSha256": "d4c478e3305471bec5fc205e9a86aeb99c947e6f7933d3bacf060903952f880f",
+        "sceneJsonSha256": "10a3f0ae3dad5075783ddf694639cd4cde405c0b9f43e6401138fe18a333e433",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+        "statistics": {
+          "meshes": 1289,
+          "instances": 3233,
+          "lineObjects": 0,
+          "draws": 4508,
+          "records": 1168,
+          "vertices": 4325601,
+          "triangles": 1441867,
+          "lineSegments": 0,
+          "textures": 237,
+          "artworkLoads": 12
+        }
+      },
+      "modern-xmas": {
+        "manifestSha256": "b0585ced43e8287fdcb5db938c82129508e0006c8426d5e76867848b8e4d0ebf",
+        "sourceGuards": {
+          "beforePacking": true,
+          "beforeApply": true,
+          "afterApply": true
+        },
+        "guardedFiles": {
+          "modules": 268,
+          "assets": 15,
+          "outputs": 240
+        },
+        "sceneBinSha256": "7698d81e270bf7b398f03812c61edde775b31f514e152ffc378e7313023a5757",
+        "sceneJsonSha256": "1480a166e5f5f8772bca61e983b69b189a8a41c2d76974afb8c6b00b19de1488",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+        "statistics": {
+          "meshes": 1297,
+          "instances": 3233,
+          "lineObjects": 0,
+          "draws": 4516,
+          "records": 1175,
+          "vertices": 4445895,
+          "triangles": 1481965,
+          "lineSegments": 0,
+          "textures": 237,
+          "artworkLoads": 12
+        }
+      }
+    },
+    "qaReceipts": {
+      "classic-brick-qa.receipt.json": {
+        "frameCount": 8,
+        "receiptSha256": "73a08d863badcf7cbaf7a8b110d0c5928c55cfc23fc527cbd19a2eaefa87224b",
+        "renderSize": [
+          1280,
+          768
+        ],
+        "outputSize": [
+          1280,
+          768
+        ]
+      },
+      "classic-photo-qa.receipt.json": {
+        "frameCount": 6,
+        "receiptSha256": "5686d98337a739757e2ac6a3aa87a49bd4188f1f6603e241f5482a815729a38b",
+        "renderSize": [
+          1280,
+          768
+        ],
+        "outputSize": [
+          1280,
+          768
+        ]
+      },
+      "modern-qa.receipt.json": {
+        "frameCount": 11,
+        "receiptSha256": "544ede01579f0e752e366a17a130491c86065d604f77450996be808fc306f69c",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "supersededArrivals": [
+          "modern-starbucks",
+          "modern-burke-williams"
+        ]
+      },
+      "modern-corrected-arrivals-qa.receipt.json": {
+        "frameCount": 2,
+        "receiptSha256": "32e7a8c4885f02a4d9498c18bb208bf824cdfb080a42f2f8ef81a8c1425710f3",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "replaces": "The two old public arrivals in modern-qa.receipt.json."
+      },
+      "modern-el-torito-qa.receipt.json": {
+        "frameCount": 1,
+        "receiptSha256": "b9b5f0d7d9f4f939ecec63fc904670f2ec5d921321af29581cb138301acebe20",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "purpose": "Collision-clear sign review pose; the public El Torito bookmark is unchanged."
+      },
+      "modern-xmas-qa.receipt.json": {
+        "frameCount": 2,
+        "receiptSha256": "a7a7f6e81a615d42113981c2264a2f9ab7921cf184b3bb1a6f5df324fd97c4cb",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ]
+      },
+      "final-fashion-qa.receipt.json": {
+        "frameCount": 3,
+        "receiptSha256": "28b579c2c1cb1556f06aa4b2312e31e6188ac9b9510727874b9cb51ac79a7b8e",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ]
+      },
+      "site-qa.receipt.json": {
+        "frameCount": 3,
+        "receiptSha256": "16362c957f4d5f56207cc2d1707fd68b6750c5f694c0feb15353ebc1192a2922",
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ]
+      }
+    },
+    "cameraOnlyRevision": {
+      "status": "PASS",
+      "changedRuntimeModule": "dist/modern-galleria-plan.mjs",
+      "renderInputsEquivalentInAllFourScenes": true,
+      "sceneJsonDifference": "Only sourceModuleDigest changed; exact previous scene.json hashes were reconstructed in memory.",
+      "oldReceiptsPreserved": true
+    }
+  },
+  "fallbackAudit": {
+    "status": "PASS",
+    "schemaVersion": 2,
+    "method": "Bidirectional depth-tested semantic triangle difference plus captured logical sign faces, with exact geometry/pixel/material matching independent of atlas placement. Shared wayfinding, counter, Fashion Square and modern sign atlas quads are normalized by cropped tile pixels and local UVs. Two known current holiday logo views are explicit refreshes from a separate Christmas/snow export.",
+    "regionsMetres": [
+      {
+        "name": "Galleria and west freeway ramp",
+        "min": [
+          -80.6,
+          -0.5,
+          -130.2
+        ],
+        "max": [
+          108.5,
+          35.0,
+          110.05
+        ]
+      },
+      {
+        "name": "Fashion Square",
+        "min": [
+          217.0,
+          -0.5,
+          -182.9
+        ],
+        "max": [
+          449.5,
+          20.0,
+          88.35
+        ]
+      }
+    ],
+    "maskRaster": [
+      960,
+      576
+    ],
+    "wholeSceneRetainedAsOccluder": true,
+    "beforeAfterCameraEvaluations": 540,
+    "depthRasters": 294,
+    "frustumExclusions": 246,
+    "perEra": {
+      "brick": {
+        "affectedLayouts": 27,
+        "affectedEraCells": 33,
+        "publicCameras": 106,
+        "exposedOrdinaryAndSkyLayouts": 109,
+        "capturedClassicSignFaces": 114,
+        "beforeChangedRegionalTriangles": 11154,
+        "afterChangedRegionalTriangles": 38664
+      },
+      "photo": {
+        "affectedLayouts": 24,
+        "affectedEraCells": 30,
+        "publicCameras": 103,
+        "exposedOrdinaryAndSkyLayouts": 106,
+        "capturedClassicSignFaces": 110,
+        "beforeChangedRegionalTriangles": 6492,
+        "afterChangedRegionalTriangles": 21824
+      },
+      "modern": {
+        "affectedLayouts": 19,
+        "affectedEraCells": 28,
+        "publicCameras": 61,
+        "exposedOrdinaryAndSkyLayouts": 64,
+        "capturedClassicSignFaces": 0,
+        "beforeChangedRegionalTriangles": 5536,
+        "afterChangedRegionalTriangles": 20868
+      }
+    },
+    "affectedLayouts": 70,
+    "affectedEraCells": 91,
+    "physicalCells": 88,
+    "sheets": 39,
+    "encodedFiles": 78,
+    "retiredLayouts": 0,
+    "sharedCanonicalEra": "photo",
+    "knownHolidayRefreshes": [
+      {
+        "id": "xmas-modern-pf-changs",
+        "scene": "final-modern-xmas",
+        "mode": "xmas"
+      },
+      {
+        "id": "xmas-modern-christmas-court",
+        "scene": "final-modern-xmas",
+        "mode": "xmas"
+      }
+    ],
+    "inventorySha256": "8a7aea8fdb9e912b9d51f73b0cd41c6fbb3c9b59cec00d5d1609bd47066b1216"
+  },
+  "frameReuse": {
+    "status": "PASS",
+    "jobs": 88,
+    "verifiedFrames": 88,
+    "retainedFrames": 84,
+    "freshFrames": 4,
+    "missingJobs": [],
+    "inventorySha256": "8a7aea8fdb9e912b9d51f73b0cd41c6fbb3c9b59cec00d5d1609bd47066b1216",
+    "priorPlanSha256": "363b67db36ab7813ee4c48ccc24a2cc4a5c6b91ba44d3b67dbb96d0d5d6da777",
+    "method": "Every job has identical camera, mode, size and scene identity. Current source/output guards pass. Geometry, textures and lighting are byte-identical. Scene metadata differs only in the source digest, verified by reconstructing the prior scene.json hash in memory. Original receipts and frame pixels remain unchanged."
+  },
+  "fallbackPacking": {
+    "status": "PASS",
+    "physicalCells": 88,
+    "changedFiles": 78,
+    "unrelatedDistFilesUnchanged": 489,
+    "unrelatedFallbackFilesUnchanged": 192,
+    "previousBytes": 8309383,
+    "bytes": 10201198,
+    "maxRms": 6.6873,
+    "maxRetainedCellRms": 3.0833,
+    "retainedCellsCopiedExactlyBeforeEncoding": true,
+    "fileHashPathBase": "Repository root",
+    "affectedFileSha256": {
+      "dist/photo-views/atrium-eras.avif": "4c7a2bd403c6998791aead9723948bbca79fd386e2bdb7f6f6169a9ae4e565b1",
+      "dist/photo-views/atrium-eras.webp": "a08529973b4ca0330da0390abf40253a7d01bbac354cd589095fe9b1c88e060f",
+      "dist/photo-views/commando-phone.avif": "a880aecf691ac8ae1ec71e47ada7c9700ddec1b8fb88cb34343f03d9ad062f06",
+      "dist/photo-views/commando-phone.webp": "7e57d166ad1e1a998dc8e8b047ff68faee0c8e0fd13149392a7c3160ca4a9113",
+      "dist/photo-views/court-overlook.avif": "b5d2d728ff0804922ff267de993680dceb4d6f002c79555f73129c4439c1189f",
+      "dist/photo-views/court-overlook.webp": "dfda2910885625c70bbdd3e8d635c814226ca3a1063a27707ae0a5cb52226208",
+      "dist/photo-views/elevator-court-model.avif": "d98e29b0accd2a3465b76b0e595883ff4b747384c395702974ddc9f26939acf7",
+      "dist/photo-views/elevator-court-model.webp": "7fe3ba554634618c81ddcf798d1bb1621a58e98de80621f6da5fe0511ea9b2ae",
+      "dist/photo-views/escalator-landing.avif": "7bde0ac778314e92700e77c8ea546523635b56ff4e992db92818b851e640fc93",
+      "dist/photo-views/escalator-landing.webp": "ddd8f74684666e2039ef258aecf63c95f0c9994f51bdcb7de7d1ac1cf45cadd6",
+      "dist/photo-views/executive-parking-roof.avif": "cf624399e30a73dc0eca3cb1328f51a5698ec8a191a8ec1d0b8f13f6d0e45417",
+      "dist/photo-views/executive-parking-roof.webp": "886ec306c0de94a9614216bbf2077cdfed657ee9e5114dfaaf8d013eec3b6985",
+      "dist/photo-views/fashion-square-court.avif": "331e2a0cbdc665909cfa2222f3382c6e7e59947b31602241af655816ebac30e9",
+      "dist/photo-views/fashion-square-court.webp": "5030269726d64067bd945eba8dca619ce1bb19b981813a2779d8e60e89ab13a1",
+      "dist/photo-views/fashion-square.avif": "eb4467328c3fefc858d656ca94844a613cb2186606827389c381d0fdf031754a",
+      "dist/photo-views/fashion-square.webp": "bd8fe3f91af7b3c1225c0583f5c87bdaa058ef0a549dd042fbdefc3b3edde0f9",
+      "dist/photo-views/food-court-seating.avif": "5d794aea29ed1effb5df5f5af449066a7ae3a6db981aad83058481f614150c17",
+      "dist/photo-views/food-court-seating.webp": "ae847cb21590244f83acc944f52aa69924669db6c39c26e8397d1506c6f20aac",
+      "dist/photo-views/food-court-signs.avif": "c8219f9f36f8534a0c477bd929d07d5615888f97c5f5aab8141353ef143a06ae",
+      "dist/photo-views/food-court-signs.webp": "f4f238cd6895923061a80c3f17d4489d528f676e14e3aadc3b697c2c49ec5d40",
+      "dist/photo-views/food.avif": "33ddd2f526b9deb1c081ed4a78e7bade9c6596ad0aed22ad2bd73b3784ec7081",
+      "dist/photo-views/food.webp": "4e50003c045788d6b03eb7e9a54b6efc11adbb4d173968853ceff1198318aab4",
+      "dist/photo-views/freeway-ramps.avif": "892aa057fada12b6384a8e7bc41df3ad36d558517a92f320e929d2f73d787f48",
+      "dist/photo-views/freeway-ramps.webp": "70879c6f7ac27372c03960253b2ea9680f7e5d662de98427a023f4353446b555",
+      "dist/photo-views/galleria-history.avif": "311730fa8658438a58d808619500b1d107a66265bfb26f33dad6988cb092b075",
+      "dist/photo-views/galleria-history.webp": "2e9acc363ffa8c915d79a9dc51f677c123111f9dd923a756527811567862d659",
+      "dist/photo-views/glass-lift.avif": "eca57e1e4e5fb5e153492d2be25e2de30066dd8a13c225fcb579564712a6b9f3",
+      "dist/photo-views/glass-lift.webp": "fb90bb5d6e46665d89638b556f32d4381bfec2907aaac74c1c15ec93a88baec8",
+      "dist/photo-views/imperial-tower.avif": "5bc9a98c8d1494fc43fdc701c020e9f5c21e06aad0acad3f41fdff4e8336ae74",
+      "dist/photo-views/imperial-tower.webp": "10e6b9117551402a96ddde9987789ae621a1c762068551f02d74591f0742da09",
+      "dist/photo-views/mcgees-storage.avif": "b9867cabcee493f0c9b8425fb7301c6f7dba8674ce1bc378edd5f4227e2c5b19",
+      "dist/photo-views/mcgees-storage.webp": "1e67a2ea42cd577dec99c8e039a9be4a7a6117c68557d8564ba92c98cabbe624",
+      "dist/photo-views/modern-northern-court.avif": "74fb438eaaa94db8d3f6687da514a83cb6d26808450dae3e454d8e0b7fbc6250",
+      "dist/photo-views/modern-northern-court.webp": "05b1ff15343703cc567e7aa71b2e77d49c00c5571f9bc73c7fd3a8e549837eb0",
+      "dist/photo-views/modern-pf-changs.avif": "9120dd26fcf510a39f8167f08694e1e90b9be97a0ab169b91243547ae9798140",
+      "dist/photo-views/modern-pf-changs.webp": "2396e81d648421afe3afc8f86a81fe50ebade84d54f977b9f1f8d7c05b17405b",
+      "dist/photo-views/north-stairs-model.avif": "486ab983495d5ba4342d2e956d03b2b87b9b82e24c71bca2c4236948e907ab36",
+      "dist/photo-views/north-stairs-model.webp": "51e954501e7454c56a9a584edc1c09d68152f08ede3ab654c47198be8204af91",
+      "dist/photo-views/orange-julius.avif": "e738ecb42a4d10553d5f5425a4bdf172e078baa312cc61b78d6ec80815a65b8c",
+      "dist/photo-views/orange-julius.webp": "df50859624f0dfac70a049672f30600dc825f267826ca95a9f52810560bc8d15",
+      "dist/photo-views/plaza-landmarks.avif": "ce34729e6c4aec0e0057c03a2def8fdd7c67202e70c5fc46a505ab62547f7368",
+      "dist/photo-views/plaza-landmarks.webp": "ba1abae2f8da5a977d2279bff1b40e124099718efc5fe29550c74dbd0296efd1",
+      "dist/photo-views/plimsouls-single.avif": "ac1aabe93e68cdf7463dfe8f05d2400b9689490cdeb30f542544e46236aa3ad8",
+      "dist/photo-views/plimsouls-single.webp": "c467f37c25b83fcab104e258d8563738b15b98cfc7f136abd2612d0a3807855f",
+      "dist/photo-views/retrowave-elevator-court.avif": "2ff9774973aa1db75a1e0f078d0d42a04493e2da49d1c28ef8f71d99ef267308",
+      "dist/photo-views/retrowave-elevator-court.webp": "81f70fb8c70d88c211e1187a3cf99f05f07b7246e116aecaae3f93f6788b582e",
+      "dist/photo-views/retrowave-intersection.avif": "797a6358ee20049703f053516e0a0d301c42647e7dba26579a02ae21eb1dc14d",
+      "dist/photo-views/retrowave-intersection.webp": "62ae6cda337764e2693ffe586f4b1e7f2a900d8328a9edba74f6e0f7a796b5c7",
+      "dist/photo-views/retrowave-modern-corner.avif": "992f7bc7413866f2ec66f6d7604dc80031cf9e50ae4a9ffd35621a689a8bc5b2",
+      "dist/photo-views/retrowave-modern-corner.webp": "d3654b6981aaa5a2b7cb9fe4f567c249602baf0cee2280163be8efae8fbd8151",
+      "dist/photo-views/retrowave-retrowave-horizon.avif": "82678a060c5afcca1ba674dfd420e55b8d3f016e33a707d3a5588132f1827a31",
+      "dist/photo-views/retrowave-retrowave-horizon.webp": "b254d50ac4687829f54315999b09596906475aafc0c591dd7bbd8940b504888e",
+      "dist/photo-views/retrowave-ventura-view.avif": "01aab3dbea0253b7507c8e2feb5782cb189ab4054ea8b04501058ca886ffa264",
+      "dist/photo-views/retrowave-ventura-view.webp": "dc992cfb49bc7e89a1b5b0b27de1e1d0e1b30746087361eed91332a671c6791f",
+      "dist/photo-views/ritz-camera.avif": "cc7475d9d559593780c852ab0f0936a7b6eee41da322174f66ee2bebcdb45faf",
+      "dist/photo-views/ritz-camera.webp": "d08129ceb65e77d174ddb45853c5420638aad686667e21ecfe5862f0333cb1ef",
+      "dist/photo-views/sky-elevator-court.avif": "7cc463864e9b655a82f98df122893b95e166dcb7e9f564f833a84c91cdf05efd",
+      "dist/photo-views/sky-elevator-court.webp": "7dc1de5648ae6ec6daa3d2d58b4c4a6f3169fe9ec7ce5b250df430800891cc4a",
+      "dist/photo-views/sky-intersection.avif": "a39f3139ecca83571325d977355b53c9e17baf10f651c225a1303f5ec8b8031e",
+      "dist/photo-views/sky-intersection.webp": "276a3fd5f36000443bfc534b6ff903b76cc2ec566f3baf27baa5da1a806fbecb",
+      "dist/photo-views/sky-modern-corner.avif": "84e2707662b084130e3e43b908c741f92cfea43d6f991d8281723fb53cf95652",
+      "dist/photo-views/sky-modern-corner.webp": "ec0c04aa7ecbe9b5f55b61d2161e1ee76c88a999f02f3b6fe9808c66bf7720af",
+      "dist/photo-views/sky-ventura-view.avif": "bfc71dcd1e5127add7756666ce981c208c1921ce1d7783ef01a855d35ba565ee",
+      "dist/photo-views/sky-ventura-view.webp": "e46759f4f2193b2063f761ea67cde17d022e9a01c8ac0cde159032a2b81cc501",
+      "dist/photo-views/spicolis-vans.avif": "59b33b856556deff9d8ba32abb6c1d1c532b655d828ce71af3870e61517bfbf1",
+      "dist/photo-views/spicolis-vans.webp": "7e0ea2353be4a82ff3e61fdb80d3f25729787266ceabd690ef0d0b8452c9050b",
+      "dist/photo-views/theatre-eras.avif": "c75bb67ab726136734f3b63d06280d089274a0b59f5eb4e70fd6b46af815ccfd",
+      "dist/photo-views/theatre-eras.webp": "1311057b72ee61ad3b03e4d984403a3ef99afdf55a038fbe5023156c1cceb0a5",
+      "dist/photo-views/valley-office-plaza.avif": "2ed47d61a18a8e67b913bdf123f18bec80b7919bd08a2b7e939f872d96e7361a",
+      "dist/photo-views/valley-office-plaza.webp": "8d0dcecb54c5a3456e99af290563bdc7f1fdc7c6cb4afb91fa858ae4b24e9292",
+      "dist/photo-views/ventura-restaurants.avif": "e9cf7900c57987cff8092a4c8c9714fd156300d5b45bd5ebefe73d4eb19e4ed9",
+      "dist/photo-views/ventura-restaurants.webp": "5f4cfc87db018635faecb3101a774495c27921a87cf5e69c552c1bb3a404c398",
+      "dist/photo-views/wendys.avif": "262a70abd493df61596f11ae2445af7079c2803a673429c6edbb1f8579aae2ea",
+      "dist/photo-views/wendys.webp": "eb15fb4a9d52e2599362a157c37b80fd82ef88c8426c6e82b9825bee8c923298",
+      "dist/photo-views/xmas-modern-christmas-court.avif": "b5895796416fa7710d426e7f96b0623e59d0128de56217091ca47d7cb11d0262",
+      "dist/photo-views/xmas-modern-christmas-court.webp": "6eda95f2d1e0bbb89535317ea1d2645af2a9acf13ebed76f10a2091405f7b949",
+      "dist/photo-views/xmas-modern-pf-changs.avif": "0dd9bc5ab97d75421d8a4bcbfd9e5566de9d1b03d0dc106f07dc9872a09b52d5",
+      "dist/photo-views/xmas-modern-pf-changs.webp": "650da354212d208b711832b8d3c60620547ed145d635dc4582010ad0bfe17767"
+    }
+  },
+  "packedImageController": {
+    "command": "node tools/check-sky-fallback.mjs",
+    "status": "PASS",
+    "exitCode": 0,
+    "verificationSource": "Root-reported completed check after final packing.",
+    "currentNeighborhoodEraCrops": 51,
+    "exactRegularEraTimeCrops": 36,
+    "retrowaveCrops": 12,
+    "staleOutdoorViewsSuppressed": 19,
+    "indoorShopsRetained": 2,
+    "retainedIndoorShopEras": 3,
+    "currentChristmasViewsUnchanged": true,
+    "checkModuleSha256": "aad7b8c7acf55a682753610f53e934eadc8b1997a146931ab9432ed975e99c45"
+  },
+  "evidence": {
+    "repositoryFiles": {
+      "tools/reference/classic-retail-signs-123-checks.json": "a18ceb5dccff2cf9d35bea7d99e0a851d01b2ff08faf7106421d53effb7bb6b7",
+      "tools/reference/modern-store-signs-123-checks.json": "678902ff30ed0142e39a24a710b51f307343de7e3ee158200b5e00a434a59da0",
+      "tools/reference/classic-retail-signs-123.md": "6b06ea04a64f63d7dd8e86ff3cf3a07ce0af2cf35be73741a1f102be4e02164f",
+      "tools/reference/modern-store-signs-123-sources.md": "53f99eb57290c7df3b225efbb224e7e717c2dda409bcdb14bc7e721b87f97f2b"
+    },
+    "reviewArtifactsByName": {
+      "fashion-square-checks.json": "61a1fa722eb97c37fa950753de0e3d2570d05e1c36bf6b4421bc479abee4f350",
+      "onramp-sign-checks.json": "f013ec94be5305b072ec08a0a5b41c8c6689ef7d3a281f66f30fef55821089cd",
+      "final-capture/manifest.json": "66614c43c54aeefaae5a3fde0ccec88a84bb6a8bf092d824f361eaf1805c252b",
+      "camera-revision/fallback-visibility.receipt.json": "80c9650a777d070d4be28974657ac85ab72df8cc98ea15bf34b4772c1ebb7d8c",
+      "camera-revision/fallback-refresh-inventory.json": "8a7aea8fdb9e912b9d51f73b0cd41c6fbb3c9b59cec00d5d1609bd47066b1216",
+      "camera-revision/frame-reuse.receipt.json": "6eb3b3fe859b8fe6f84e33d9c2adcdaebad75d6e3c532188e41b0b7697927125",
+      "camera-only-scene-equivalence.json": "6271cb0b94c1d7b33a4d0331db1f19786bab7a30e4262a4c0299b9f383fb2ad0",
+      "final-fallback-receipt.json": "6ca9980558a0a08fc682254d6c42a99f4d711c36dbdae60c8847f3718abe721b"
+    },
+    "portablePreviews": {
+      "tools/reference/retail-signs-123-preview.jpg": "aa7b1c000a43c8bd13badc6a517c4ff02737e4de9cb25cfe2ec3772777c6d8c7",
+      "tools/reference/classic-retail-signs-123-mounted-preview.jpg": "d8388721a70d507740b1a5122efca98141350840e2c5eed23fad0244a3cf5c1a",
+      "tools/reference/modern-store-signs-123-mounted-preview.jpg": "ee6f6ad46fbe73ee6077aec574ef36a00afa82490e0ee681bae599ed8a9f1f8e"
+    },
+    "note": "Review artifact names and hashes identify the preserved detailed receipts. This summary omits full frame inventories and machine-specific paths."
+  },
+  "limitations": [
+    "Period brand artwork adapted to modeled fascia; not a recovered Galleria branch elevation.",
+    "Early Comic City and Software Etc. occupancy requested by Jared, not claimed as an archival tenant list.",
+    "Books have newly illustrated display jackets, not publisher-jacket facsimiles.",
+    "Node and Canvas checks do not measure browser GPU rendering.",
+    "Selected decade composition rather than one exact tenant date.",
+    "Several identity references are later photos; see the source document.",
+    "Native font aliases and approximate scene lighting are not browser GPU performance measurements.",
+    "Fashion Square merchandise fronts are closed displays, not newly enterable shops.",
+    "Native software GLES uses approximate Lambert/ACES lighting and no local shadows; it does not measure browser GPU rendering or performance.",
+    "Exact artwork comparison conservatively includes tiny Canvas raster rounding differences after atlas repacking.",
+    "Retained sheet cells are copied exactly before image encoding; the final lossy encoding can introduce the measured retained-cell RMS differences."
+  ]
+}

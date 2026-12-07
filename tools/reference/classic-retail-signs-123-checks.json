@@ -1,0 +1,61 @@
+{
+  "scope": "Classic retailer identities, original Comic City and Software Etc., B. Dalton books",
+  "runtimeFreeze": "2026-12-07",
+  "mapping": {
+    "144": {
+      "brick": "Comic City",
+      "photo": "Comic City"
+    },
+    "121": {
+      "brick": "B. Dalton Bookseller",
+      "photo": null
+    },
+    "238": {
+      "brick": "Software Etc.",
+      "photo": "Software Etc."
+    }
+  },
+  "checks": {
+    "check-retail-eras.mjs": "passed",
+    "check-classic-retail-controller.mjs": "passed",
+    "node --check changed runtime modules": "passed",
+    "git diff --check": "passed"
+  },
+  "retail": {
+    "catalogueItems": 164,
+    "visible1980s": 83,
+    "visible1990s": 94,
+    "atlasSize": [
+      2041,
+      2041
+    ],
+    "merchandiseTriangles": 2264,
+    "shelfSamples": 180,
+    "floorSamples": 2636,
+    "eraFlips": 20
+  },
+  "controller": {
+    "shopDialogs": 8,
+    "sharedRoomEraTransitions": 8,
+    "bookTitles": 12,
+    "earlyRambo": true
+  },
+  "runtimeSha256": {
+    "dist/classic-retail-signs.mjs": "1419b8fc81fb69e9e8fc08a295b2948a3a01cfcda68cc64217ed8a73c2d0897d",
+    "dist/classic-retail-sign-traces.mjs": "88944319b75a07d3d63e75b9948caf036b66a051b8960e8ce62f6549151cc28e",
+    "dist/stock-books.mjs": "2b64b2013ce031c0335d9e9552db6a2caf2b2c1873cab760d6553b835ccccc4f",
+    "dist/store-stock.mjs": "da9d295571649f7116ac49e7d018a674e2e490186147f33485d44e34d01752d3",
+    "dist/retail-tenants.mjs": "f306ba9e7c468bf40c73054cb480bc7c111ea4820b59cf2ba401a17898513c26",
+    "dist/plan.mjs": "94fdbc3e5fa42299d15cd9f2b387cd63b7400e5b4bd42313ae54e75ce43c4910",
+    "dist/window-merchandise.mjs": "1bc7f2a25e845d18405c519996bd327d9a7e2ffe264a593f412166875c639c54",
+    "dist/store-windows.mjs": "99ce6fcbe4c6b7da4ba2376a8e611712470b48520f326c9f541b8b3bd896e4a7",
+    "dist/shop-signs.mjs": "f5787f282c3803b163ec1b9f78b2ca39633a38efee584b7787fafe935acf60b4",
+    "dist/walk.mjs": "d158817f38038431f2e6d9cb4fbf54e55f24616a314c76d4abb178d5c3d41d4e"
+  },
+  "limitations": [
+    "Period brand artwork adapted to modeled fascia; not a recovered Galleria branch elevation.",
+    "Early Comic City and Software Etc. occupancy requested by Jared, not claimed as an archival tenant list.",
+    "Books have newly illustrated display jackets, not publisher-jacket facsimiles.",
+    "Node and Canvas checks do not measure browser GPU rendering."
+  ]
+}

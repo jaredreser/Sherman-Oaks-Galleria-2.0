@@ -21,6 +21,10 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
  const hedge=mat('clipped planting',0x526c45,{roughness:1,flatShading:true});
  const water=mat('court fountain water',0x548f96,{roughness:.20,metalness:.24}),bronze=mat('fountain bronze',0x887652,{roughness:.42,metalness:.43});
  const glow=mat('fixture diffuser',0xe9eadb,{emissive:0xd8d6af,emissiveIntensity:.17,roughness:.62});
+ const displayGlass=mat('display window glazing',0xb5d5d9,{roughness:.14,metalness:.10,transparent:true,opacity:.13,depthWrite:false});
+ const displayBack=mat('warm display interiors',0xe5d8bd,{roughness:.84});
+ const stock=[0x9c3948,0x315e7f,0xd2a44c,0x506c4e,0xd1c6b2,0x634e79].map((c,i)=>mat('display merchandise '+i,c,{roughness:.71}));
+ const gold=mat('jewelry and display trim',0xc49b53,{roughness:.36,metalness:.63});
  for(const m of [paving,pavingDark,grass,asphalt,paint,water])m.userData.worldDamageSupportSurface=true;
  const rectangle=b=>[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]];
  const flat=(b,y,m,holes=[])=>shape(rectangle(b),holes,y,m);
@@ -47,7 +51,7 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
   {text:"bloomingdale’s",paper:'#d9d8cb',ink:'#111715',font:'400 85px Arial',aspect:24*sx/2.1},
   {text:"macy’s",paper:'#d9d8cb',ink:'#111715',font:'500 94px Arial',star:true,aspect:22*sx/2.5},
   {text:'FASHION SQUARE',paper:'#eeeadd',ink:'#3a4c43',font:'500 80px Arial',aspect:4.8},
-  ...['FASHION','JEWELRY','BOOKS & MUSIC','FOOTWEAR','ACCESSORIES','OPTICAL','HOME & GIFTS','SPORTS','BEAUTY','TRAVEL'].map(text=>({text,paper:'#303a3e',ink:'#f2ecda',font:'500 70px Arial',aspect:8.4*sx/.62})),
+  ...site.shopCategories.map(text=>({text,paper:'#303a3e',ink:'#f2ecda',font:'500 70px Arial',aspect:6.6*.94/.62})),
   {text:'COURT DIRECTORY',paper:'#eeeadd',ink:'#3a4c43',font:'500 74px Arial'}
  ];
  const atlas=canvasMap(2048,labels.length*128,(g,w,h)=>{
@@ -168,22 +172,84 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
  for(const y of [3.6,6.0,8.4,10.8]){
   const half=y<=5?8.35:Math.sqrt(Math.max(0,8.35**2-(y-5)**2));box([X(2085),Z(260)+.075/M],y,half*2,.075,.065,metal);
  }
- for(const [x,z,normal] of [[1355,260,[0,1]],[1470,40,[1,0]],[1970,40,[-1,0]]]){
+ for(const [x,z,normal] of [[1355,260,[0,1]]]){
   facade([X(x)+normal[0]*.045/M,Z(z)+normal[1]*.045/M],2.1,8.4,4.2,.055,normal,glass);
   for(const d of [-1,0,1])facade([X(x)+normal[1]*d*4.2/M+normal[0]*.07/M,Z(z)-normal[0]*d*4.2/M+normal[1]*.07/M],2.1,.09,4.25,.075,normal,dark);
  }
- const storefronts=[];
- for(const z of [10,70])for(const [a,b] of [[1480,1640],[1800,1960]])for(let x=a;x<=b;x+=32)storefronts.push({p:A([x,z]),normal:[0,z===10?1:-1],span:sx});
- for(const x of [1685,1755])for(const z of [-150,-95,-40,142,195])storefronts.push({p:A([x,z]),normal:[x===1685?1:-1,0],span:1});
- for(const [i,shop] of storefronts.entries()){
-  const n=shop.normal,span=shop.span,p=[shop.p[0]+n[0]*.03/M,shop.p[1]+n[1]*.03/M],along=[n[1],-n[0]];
-  facade(p,2.05,8.5*span,3.9,.035,n,glass);facade(p,4.57,8.9*span,.77,.055,n,dark);
-  for(const d of [-1,-.35,.35,1])facade([p[0]+along[0]*d*4.25*span/M,p[1]+along[1]*d*4.25*span/M],2.0,.075,4.02,.065,n,dark);
-  title(6+i%10,[p[0]+n[0]*.05/M,p[1]+n[1]*.05/M],4.57,8.4*span,.62,n);
+ const storefronts=site.storefronts;
+ for(const shop of storefronts){
+  const n=shop.normal,w=shop.width,along=[n[1],-n[0]],local=(u,depth)=>[shop.p[0]+(along[0]*u+n[0]*depth)/M,shop.p[1]+(along[1]*u+n[1]*depth)/M];
+  const item=(u,y,width,height,depth,m,inset=.28)=>facade(local(u,inset),y,width,height,depth,n,m);
+  // These occupied window displays replace the former blind corridors. Their
+  // glass, top, base and sides use the plan's exact shallow collision volume.
+  item(0,.11,w,.22,shop.depth,dark,shop.depth/2);
+  item(0,3.825,w,.15,shop.depth,dark,shop.depth/2);
+  for(const u of [-(w-.09)/2,(w-.09)/2])item(u,1.95,.09,3.9,shop.depth,dark,shop.depth/2);
+  item(0,1.96,w-.18,3.42,.015,displayBack,.018);
+  item(0,1.96,w-.18,3.42,.012,displayGlass,shop.depth-.006);
+  item(0,3.58,w-.36,.055,.035,glow,shop.depth-.05);
+  const style=shop.categoryIndex;
+  for(const y of (style===0||style===7?[.65]:[.65,1.55,2.45]))item(0,y,w-.42,.065,.42,wood,.275);
+  if(style===0||style===7){
+   // Full outfit silhouettes read as clothing or sportswear from the court.
+   for(const [i,u] of [-w*.24,w*.24].entries()){
+    item(u,2.05,.63,.82,.20,stock[(style+i)%stock.length]);
+    item(u,2.52,.30,.25,.18,stock[4]);
+    for(const side of [-1,1]){
+     item(u+side*.18,1.25,.24,.82,.19,stock[(i+1)%stock.length]);
+     item(u+side*.44,2.13,.20,.58,.18,stock[(style+i)%stock.length]);
+     item(u+side*.18,.79,.27,.15,.25,dark);
+    }
+   }
+  }else if(style===1||style===4||style===5){
+   for(let shelf=0;shelf<3;shelf++)for(let k=0;k<5;k++){
+    const u=(k-2)*w*.16,y=.70+shelf*.9;
+    item(u,y+.08,.48,.16,.29,stock[4]);
+    if(style===5){
+     for(const dx of [-.11,.11]){
+      const ring=new T.RingGeometry(.08,.11,12);add(ring,dark,at(local(u+dx,.35),y+.22),q(Math.atan2(n[0],n[1])));ring.dispose();
+     }
+     item(u,y+.22,.09,.02,.02,dark,.35);
+    }else if(style===1){
+     const ring=new T.RingGeometry(.096,.144,14);add(ring,gold,at(local(u,.35),y+.27),q(Math.atan2(n[0],n[1])));ring.dispose();
+    }else{
+     item(u,y+.27,.37,.30,.22,stock[(shelf+k)%stock.length]);
+     const ring=new T.RingGeometry(.082,.118,12);add(ring,gold,at(local(u,.29),y+.47),q(Math.atan2(n[0],n[1])));ring.dispose();
+    }
+   }
+  }else if(style===2){
+   for(let shelf=0;shelf<3;shelf++)for(let k=0;k<18;k++){
+    const u=(k-8.5)*w*.046,h=.43+(k%4)*.06;
+    item(u,.69+shelf*.9+h/2,w*.035,h,.21,stock[(k+shelf)%stock.length]);
+    item(u,.75+shelf*.9+h*.65,w*.025,.023,.012,gold,.40);
+   }
+  }else if(style===3){
+   for(let shelf=0;shelf<3;shelf++)for(let k=0;k<6;k++){
+    const u=(k-2.5)*w*.14,y=.77+shelf*.9;
+    item(u,y,.55,.15,.27,stock[(k+shelf)%stock.length]);item(u-.13,y+.10,.28,.20,.25,stock[(k+shelf)%stock.length]);
+    item(u,y-.07,.59,.045,.29,white);
+   }
+  }else if(style===8){
+   for(let shelf=0;shelf<3;shelf++)for(let k=0;k<11;k++){
+    const u=(k-5)*w*.075,y=.68+shelf*.9,h=.24+(k%3)*.09;
+    cylinder(local(u,.28),y+h/2,.09,h,stock[(k+shelf)%stock.length]);
+    cylinder(local(u,.28),y+h+.035,.055,.07,gold);
+   }
+  }else{
+   for(let shelf=0;shelf<3;shelf++)for(let k=0;k<5;k++){
+    const u=(k-2)*w*.165,y=.70+shelf*.9,h=style===9?.55:.32;
+    item(u,y+h/2,style===9?.65:.45,h,.28,stock[(k+shelf)%stock.length]);
+    if(style===9){item(u,y+h+.05,.22,.055,.08,dark);item(u,y+h/2,.025,h,.013,gold,.43)}
+    else{item(u,y+h/2,.045,h+.02,.29,gold);item(u,y+h/2,.47,.035,.29,gold)}
+   }
+  }
+  const p=local(0,.03);
+  facade(p,4.57,w+.25,.77,.055,n,dark);
+  title(6+shop.categoryIndex,local(0,.08),4.57,w*.94,.62,n);
   // Tall clerestory bands recall the second-storey galleries without opening
   // unsupported upper floors or adding a second gameplay circulation system.
-  facade(p,6.65,8.5*span,1.35,.035,n,glass);
-  for(const y of [5.92,7.36])facade(p,y,9.0*span,.10,.07,n,white);
+  facade(p,6.65,w,1.35,.035,n,glass);
+  for(const y of [5.92,7.36])facade(p,y,w+.25,.10,.07,n,white);
  }
  for(const sign of site.signs){
   const p=[sign.p[0]+sign.normal[0]*(sign.depth/2+.007)/M,sign.p[1]+sign.normal[1]*(sign.depth/2+.007)/M],y=sign.bottom+sign.height/2;
@@ -217,5 +283,5 @@ export function buildFashionSquare({material,box,panel,beam,cylinder,shape,add,a
  const shrub=new T.IcosahedronGeometry(1,1);
  for(const p of site.planters)for(const d of [-1.4,0,1.4])add(shrub,hedge,at([p.p[0]+(p.axis==='x'?d/M:0),p.p[1]+(p.axis==='z'?d/M:0)],.63),new T.Quaternion(),new T.Vector3(.64,.03,.62));
  shrub.dispose();
- return {anchors:2,storefronts:storefronts.length,palms:site.palms.length,signTextures:1};
+ return {anchors:2,storefronts:storefronts.length,courtDisplayFronts:storefronts.filter(s=>s.court).length,palms:site.palms.length,signTextures:1};
 }

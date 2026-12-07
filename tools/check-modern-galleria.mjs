@@ -237,7 +237,9 @@ const cornerSamples=[-.91,-.63,-.38,0,.38,.63,.91].map(side=>{
  const h=modernStairHeight(cornerFlight,...p);samples.push({p,h,label:'bowed plaza nosing '+side});return h;
 });
 assert(cornerSamples[3]>cornerSamples[0],'The rounded center of the run must project toward Ventura');
-assert(paintedLabels.includes('ArcLight CINEMAS'),'The actual sign atlas must render ArcLight');
+const modernSignAtlas=rendered.group.children.find(m=>m.material?.name==='2000s shared sign atlas')?.material.map;
+assert(modernSignAtlas?.userData.signTiles.some(t=>t.label==='ArcLight CINEMAS'&&t.brand==='arclight'),
+ 'The actual sign atlas must allocate the outlined ArcLight wordmark');
 for(const old of ['PACIFIC GALLERIA 16','NORTH PARKING','SHOPS · FOUNTAIN PLAZA','CINEMA · ROTUNDA'])assert(!paintedLabels.includes(old),'Stale floating/front label: '+old);
 // Probe the rendered text and its immediate solid backing on every curved
 // segment. This catches wrong-facing text, interrupted UV faces and detached

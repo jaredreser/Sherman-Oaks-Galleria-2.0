@@ -1389,7 +1389,7 @@ function showItem(index){
  $('stock-detail').textContent=item.detail;
  $('stock-count').textContent=(i+1)+' of '+list.length;
  const art=$('stock-art');
- const ratio=stock.kind==='comics'?.72:stock.kind==='games'&&!item.model?item.size[0]/item.size[1]:1;
+ const ratio=stock.kind==='comics'?.72:['games','books'].includes(stock.kind)&&!item.model?item.size[0]/item.size[1]:1;
  art.width=Math.round(560*ratio);art.height=560;
  art.setAttribute('aria-label',item.name+' illustrated display card');
  const ctx=art.getContext('2d');ctx.fillStyle='#f5ecd7';ctx.fillRect(0,0,art.width,art.height);

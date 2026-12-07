@@ -51,17 +51,17 @@ const westOutline=F([[1240,-210],[1470,-210],[1470,260],[1266,260],
 const westAnchor=mass('west-anchor',[1240,-210,1470,260],15.2,westOutline);
 const eastAnchor=mass('east-anchor',[1970,-210,2200,260],15.6);
 const galleryDefinitions=[
- ['northwest',[1470,-180,1650,10]],['north-court-west',[1650,-180,1685,-20]],
- ['northeast',[1790,-180,1970,10]],['north-court-east',[1755,-180,1790,-20]],
- ['southwest',[1470,70,1650,230]],['south-court-west',[1650,110,1685,230]],
- ['southeast',[1790,70,1970,230]],['south-court-east',[1755,110,1790,230]]
+ // The former east/west arms ended at closed anchor walls. Their floor area
+ // now belongs to continuous retail wings, whose display fronts face the
+ // central court. The real north/south entrance route remains open.
+ ['west-retail',[1470,-180,1650,230]],['north-court-west',[1650,-180,1685,-20]],
+ ['east-retail',[1790,-180,1970,230]],['north-court-east',[1755,-180,1790,-20]],
+ ['south-court-west',[1650,110,1685,230]],['south-court-east',[1755,110,1790,230]]
 ];
 const wings=galleryDefinitions.map(([id,b])=>mass(id,b,8.3));
-const court=R([1650,-20,1790,110]),spine=R([1685,-210,1755,260]),gallery=R([1470,10,1970,70]);
-const concourse=F([court,spine,gallery]);
+const court=R([1650,-20,1790,110]),spine=R([1685,-210,1755,260]),gallery=R([1650,10,1790,70]);
+const concourse=F([court,R([1685,-210,1755,-20]),R([1685,110,1755,260])]);
 const galleryCovers=F([
- cover('west-gallery-skylight',[1470,10,1650,70],8.14,8.34,'glazing'),
- cover('east-gallery-skylight',[1790,10,1970,70],8.14,8.34,'glazing'),
  cover('north-entry-skylight',[1685,-210,1755,-20],9.0,9.2,'glazing'),
  cover('south-entry-skylight',[1685,110,1755,260],9.0,9.2,'glazing')
 ]);
@@ -78,15 +78,12 @@ const eastCanopy=cover('east-anchor-canopy',[2045,260,2125,276],3.55,3.85,'canop
 const westCanopy=cover('west-anchor-canopy',[1312,260,1398,275],3.55,3.85);
 for(const [id,xs,z,top] of [['main',[1679,1761],278,3.65],['east',[2064,2106],270,3.55],['west',[1317,1393],272,3.55]])
  for(const [i,x] of xs.entries())solid(id+'-canopy-column-'+i,[X(x)-.18/M,Z(z)-.18/M,X(x)+.18/M,Z(z)+.18/M],0,top,'column');
-// Real beams/posts frame the glazed concourse without filling its open space.
-for(const z of [12,68])for(const x of [1490,1550,1610,1830,1890,1950])
- solid('gallery-column-'+x+'-'+z,[X(x)-.14/M,Z(z)-.14/M,X(x)+.14/M,Z(z)+.14/M],0,8.14,'column');
+// Real beams/posts frame the retained entrance spine and central court.
 for(const x of [1687,1753])for(const z of [-190,-120,-50,140,210])
  solid('entry-column-'+x+'-'+z,[X(x)-.14/M,Z(z)-.14/M,X(x)+.14/M,Z(z)+.14/M],0,9.0,'column');
 for(const [i,p] of [[1652,-18],[1788,-18],[1652,108],[1788,108]].entries())
  solid('court-column-'+i,[X(p[0])-.21/M,Z(p[1])-.21/M,X(p[0])+.21/M,Z(p[1])+.21/M],0,10.1,'column');
 const beams=[];
-for(const x of [1490,1550,1610,1830,1890,1950])beams.push(solid('gallery-crossbeam-'+x,[X(x)-.10/M,Z(10),X(x)+.10/M,Z(70)],7.93,8.14,'beam'));
 for(const z of [-190,-120,-50,140,210])beams.push(solid('entry-crossbeam-'+z,[X(1685),Z(z)-.10/M,X(1755),Z(z)+.10/M],8.79,9.0,'beam'));
 for(const [i,bottom,b] of [[0,15.2,[1270,-170,1295,-145]],[1,15.2,[1405,-100,1430,-75]],
  [2,15.6,[2010,-160,2035,-135]],[3,15.6,[2140,-100,2165,-75]],
@@ -101,7 +98,7 @@ const fountain=F({p:A([1720,45]),radius:5.2,innerRadius:4.7,rim:.62,water:.42});
 roundSolids.push(F({id:'court-fountain-ring',p:fountain.p,radius:5.2,innerRadius:4.7,bottom:0,top:.62,kind:'fountain-ring'}),
  F({id:'court-fountain-basin',p:fountain.p,radius:4.7,bottom:0,top:.42,kind:'fountain-water'}),
  F({id:'court-fountain-sculpture',p:fountain.p,radius:.48,bottom:.42,top:2.4,kind:'fountain'}));
-const benches=F([[1530,23],[1585,57],[1850,23],[1900,57],[1662,45],[1778,45],[1630,315],[1810,315]].map(A).map((p,i)=>{
+const benches=F([[1696,-160],[1744,-110],[1696,-60],[1744,140],[1696,185],[1744,230],[1630,315],[1810,315]].map(A).map((p,i)=>{
  const seat=solid('bench-seat-'+i,[p[0]-1.15/M,p[1]-.33/M,p[0]+1.15/M,p[1]+.33/M],0,.49,'bench');
  const back=solid('bench-back-'+i,[p[0]-1.15/M,p[1]+.27/M,p[0]+1.15/M,p[1]+.35/M],.54,.96,'bench');
  return F({p:P(p),seat,back});
@@ -147,6 +144,18 @@ const signs=F([
  const [x,z]=s.p,half=s.width/(2*M),thin=.045/M,b=s.normal[0]?[x-thin,z-half,x+thin,z+half]:[x-half,z-thin,x+half,z+thin];
  const occupied=solid(s.id,b,s.bottom,s.bottom+s.height,'sign');return F({...s,...occupied,depth:.09});
 }));
+// Shallow glazed cases turn the reclaimed wings into visible occupied shops.
+// Their true projection is shared by rendering, walking, flight and support.
+const shopCategories=F(['FASHION','JEWELRY','BOOKS & MUSIC','FOOTWEAR','ACCESSORIES','OPTICAL','HOME & GIFTS','SPORTS','BEAUTY','TRAVEL']);
+const shopfrontDefinitions=[];
+for(const x of [1650,1790])for(const z of [-5,20,45,70,95])shopfrontDefinitions.push({p:A([x,z]),normal:P([x===1650?1:-1,0]),width:6.6,court:true});
+for(const x of [1685,1755])for(const z of [-165,-95,-35,170,240])shopfrontDefinitions.push({p:A([x,z]),normal:P([x===1685?1:-1,0]),width:8.5,court:false});
+const storefronts=F(shopfrontDefinitions.map((s,i)=>{
+ const id='display-shop-'+i,depth=.55,n=s.normal,p=s.p,half=s.width/(2*M);
+ const front=p[0]+n[0]*depth/M,b=[Math.min(p[0],front),p[1]-half,Math.max(p[0],front),p[1]+half];
+ const volume=supported(solid(id,b,0,3.9,'shopfront'));
+ return F({...s,id,category:shopCategories[i%shopCategories.length],categoryIndex:i%shopCategories.length,depth,volume});
+}));
 const pylon=solid('fashion-square-pylon',[X(1810)-8,Z(421),X(1810)+8,Z(429)],0,10.2,'pylon');
 const buildings=F([F({id:'west-anchor',name:'West department store',bounds:westAnchor.bounds,outline:westAnchor.outline,volume:westAnchor}),
  F({id:'east-anchor',name:'East department store',bounds:eastAnchor.bounds,outline:eastAnchor.outline,volume:eastAnchor}),
@@ -164,13 +173,12 @@ const driveRoutes=F([
 ]);
 const paths=F([
  path('south-front-walk',[[1270,305],[2190,305]].map(A),24),path('mall-arrival-walk',[[1720,450],[1720,285],[1720,110]].map(A),26),
- path('concourse-west',[[1475,40],[1650,40]].map(A),24),path('concourse-east',[[1790,40],[1965,40]].map(A),24),
  path('north-entry-walk',[[X(1720),rearAisle],A([1720,-20])],25)
 ]);
 const walkRoutes=F([
  F([...[[1720,440],[1720,130],[1770,95],[1770,0],[1720,-20]].map(A),P([X(1720),rearAisle])]),
- F([[1475,40],[1650,40],[1675,0],[1765,0],[1790,40],[1965,40]].map(A)),
  F([[1675,0],[1765,0],[1765,95],[1675,95],[1675,0]].map(A)),
+ F([[1660,-5],[1660,20],[1660,45],[1660,70],[1660,95],[1675,95],[1765,95],[1780,95],[1780,70],[1780,45],[1780,20],[1780,-5]].map(A)),
  F([[1270,305],[2190,305]].map(A))
 ]);
 const parking=F([B([X(1175),bounds[1],X(2265),-345]),R([1175,290,2265,465])]);
@@ -186,7 +194,7 @@ const mapSurfaces=F([
 ]);
 export const fashionSquare=F({id:'fashion-square',name:'Sherman Oaks Fashion Square',bounds,outline,southEntry,northEntry,southApproach,northApproach,
  buildings,concourse,court,spine,gallery,galleryCovers,centralRoof,diningCanopy,eastCanopy,westCanopy,portalHeaders,beams:F(beams),
- solids:F(solids),roundSolids:F(roundSolids),roofs:F(roofs),slopedRoofs:F(slopedRoofs),fountain,benches,bollards,lights,planters,palms,signs,pylon,
+ solids:F(solids),roundSolids:F(roundSolids),roofs:F(roofs),slopedRoofs:F(slopedRoofs),fountain,benches,bollards,lights,planters,palms,signs,storefronts,shopCategories,pylon,
  drives,driveRoutes,paths,walkRoutes,parking,parkingRows,mapSurfaces,visitorStop,courtStop,ferrariParking:fashionSquareFerrariParking});
 export const fashionSquareStops=F([visitorStop,courtStop]);
 export const fashionSquareContains=(x,z,margin=0)=>!polygonHas(retainedStorageLot,x,z)&&

@@ -39,6 +39,9 @@ globalThis.document={
 };
 
 const {storeStock,originalStock,stockFor,allStockItems}=await import('../dist/store-stock.mjs');
+const {comicStock80,comicStock90}=await import('../dist/stock-comics.mjs');
+const {gameStock1980s}=await import('../dist/stock-games.mjs');
+const {bookStock1980s}=await import('../dist/stock-books.mjs');
 const {retailRooms,retailRoomActive,RISE,SCALE,grid,inside}=await import('../dist/plan.mjs');
 const {heightAt}=await import('../dist/plan.mjs');
 const {electronicsStop}=await import('../dist/district-plan.mjs');
@@ -48,7 +51,7 @@ const eras=[
  {finish:'photo',label:'1990s',photo:true,cutoff:2000,groupName:'1990s interiors and storefronts'}
 ];
 const ids=new Set([...Object.keys(storeStock),...Object.keys(originalStock)]);
-const datedKinds=new Set(['games','comics','toys','music','shoes']);
+const datedKinds=new Set(['games','comics','books','toys','music','shoes']);
 const names=items=>[...items].map(item=>item.name).sort().join(', ');
 function sameMembers(actual,expected,message){
  const missing=[...expected].filter(value=>!actual.has(value));
@@ -87,15 +90,25 @@ for(const era of eras){
   }
  }
 }
-for(const [id,finish] of [[125,'brick'],[121,'brick'],[144,'photo'],[238,'photo'],[375,'photo']]){
+for(const [id,finish] of [[125,'brick'],[121,'brick'],[375,'photo']]){
  const room=retailRooms.find(room=>room.id===id);assert(room,'Missing era-specific retail room '+id);
  for(const era of eras){
   assert.equal(retailRoomActive(room,era.finish),era.finish===finish,id+' room uses the wrong period');
   assert.equal(Boolean(stockFor(id,era.finish)),era.finish===finish,id+' stock uses the wrong period');
  }
 }
-const toys=retailRooms.find(room=>room.id===106);assert(toys,'KB Toys room must remain');
-for(const era of eras)assert(retailRoomActive(toys,era.finish)&&stockFor(106,era.finish),'KB Toys must exist in both eras');
+for(const id of [106,144,238]){
+ const room=retailRooms.find(room=>room.id===id);assert(room,'Shared retail room must remain: '+id);
+ for(const era of eras)assert(retailRoomActive(room,era.finish)&&stockFor(id,era.finish),id+' must exist in both classic eras');
+}
+assert.strictEqual(stockFor(144,'brick').items,comicStock80,'Original Comic City must retain the existing early comic artwork');
+assert.strictEqual(stockFor(144,'photo').items,comicStock90,'Later Comic City must retain the existing later comic artwork');
+assert.equal(stockFor(121,'brick').kind,'books','B. Dalton must sell ordinary books');
+assert.strictEqual(stockFor(121,'brick').items,bookStock1980s,'B. Dalton must use the period bookseller collection');
+assert(bookStock1980s.length>=12&&bookStock1980s.every(item=>item.author&&item.year<1990),'Period books need authors and valid publication dates');
+assert(bookStock1980s.every(item=>!comicStock80.includes(item)),'Comics must not remain in B. Dalton');
+for(const item of gameStock1980s)assert(stockFor(238,'brick').items.includes(item),'Early Software Etc. must include existing game artwork: '+item.name);
+assert(stockFor(238,'brick').items.some(item=>item.name==='Rambo'),'Early Software Etc. must include the existing Rambo box');
 for(const item of stockFor(279,'photo').items)assert(!eras[0].items.has(item),'Metropolis clothing must not appear in the 1980s');
 const ninetiesOnly=new Set([...eras[1].items].filter(item=>!eras[0].items.has(item)));
 
@@ -246,7 +259,7 @@ for(let i=0;i<20;i++){
 }
 assert.equal(geometryFingerprint(),fingerprint,'Switching periods modified merchandise positions or UVs in place');
 console.log('Production buildMall passed: visible merchandise UVs match the selected era and every shop’s shelf labels.');
-console.log('Original Licorice Pizza and B. Dalton, later Comic City/Software Etc./Sam Goody, and shared KB Toys passed.');
+console.log('Shared Comic City/Software Etc./KB Toys, original B. Dalton books/Licorice Pizza, and later Sam Goody passed.');
 console.log('Future-release cutoffs, complete shelf groups, Robinson’s endcap and era-specific shelf collisions passed.');
 console.log('Twenty era flips preserved scene, geometry, buffer, material, texture and canvas identities.');
 console.log(JSON.stringify({catalogueItems:allStockItems.length,visible1980s:earlyCount,visible1990s:lateCount,

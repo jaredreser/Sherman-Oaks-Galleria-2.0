@@ -32,7 +32,7 @@ for(const [pieces,ids] of Object.values(assortments))for(const id of ids)bySuite
 // a later clothing store never inherits Baldwin's piano display.
 const eraAssortments={
  brick:{
-  106:['train','teddy'],144:[],238:['bust','watch','earrings'],
+  106:['train','teddy'],144:['books','cards'],238:['gamebox','cassette'],
   279:['dress','handbag','blouse'],352:[],375:['cookie','cup'],
   125:['record','album','cassette'],380:['television','cassette','gamebox']
  },

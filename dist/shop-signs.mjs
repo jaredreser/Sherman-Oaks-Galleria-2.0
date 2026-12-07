@@ -4,6 +4,7 @@ import {paintSimplyItalian} from './simply-italian-sign.mjs';
 import {paintFoodCourt80} from './food-signs-1980s.mjs';
 import {paintFoodCourt90,paintFoodMenu90} from './food-signs-1990s.mjs';
 import {foodCourtTenants90} from './food-court-tenants-1990s.mjs';
+import {classicRetailStyle,paintClassicRetail} from './classic-retail-signs.mjs';
 
 // Lettering is drawn in physical proportions before being packed into texture sheets.
 const blockFace='"Court Block", "Arial Narrow", sans-serif';
@@ -82,12 +83,11 @@ const custom={
 // These select the tenant's visual language rather than inheriting the former
 // occupant's piano, nutrition or candy sign merely because the bay is shared.
 const eraTreatments={
- brick:{238:'brass',279:'velvet',375:'cookies'},
+ brick:{279:'velvet',375:'cookies'},
  photo:{259:'comics',154:'velvet',142:'enamel',113:'ink',242:'ink',233:'brass',141:'brass',371:'cookies',363:'garden'}
 };
 const eraCustom={
  brick:{
-  238:['Orofino','FINE JEWELERS','gem'],
   279:['Laury’s','BOUTIQUE'],
   375:['The Chipyard','CHOCOLATE CHIP COOKIES','cookie']
  },
@@ -107,6 +107,7 @@ const eraCustom={
 export function storefrontTreatment(id,era='photo'){
  id=Number(id);
  const variant=era==='brick'?'brick':'photo';
+ const classic=classicRetailStyle(id,variant);if(classic)return {...classic,font:plainFace};
  if(variant==='photo'&&foodCourtTenants90[id])return {...foodCourtTenants90[id].style,font:blockFace};
  return treatments[eraTreatments[variant][id]||(id===399?'wayfinding':bySuite.get(id)||'enamel')];
 }
@@ -254,25 +255,6 @@ function comicCitySign(g,w,style){
  g.fillStyle=style.ink;g.fillText(label,0,0);g.restore();
 }
 
-function toyTrainSign(g,w,style,era='photo'){
- // Yellow locomotive and red dimensional toy lettering share the blue awning.
- for(const [y,h,c] of [[0,12,'#18498c'],[12,5,'#e35141'],[111,5,'#e35141'],[116,12,'#18498c']]){
-  g.fillStyle=c;g.fillRect(0,y,w,h);
- }
- const inner=w-30,height=81;g.font='95px '+blockFace;
- const wordW=Math.min(inner*.6,g.measureText('TOYS').width),trainW=104;
- const left=(w-wordW-trainW-14)/2;
- g.save();g.translate(left,17);
- g.fillStyle='#1d4486';g.fillRect(24,24,65,44);g.fillRect(8,6,28,63);g.fillRect(69,9,10,22);g.fillRect(63,6,22,7);
- g.fillStyle='#d43934';g.fillRect(4,4,36,7);g.fillRect(8,64,87,8);
- for(const x of [23,51,76]){g.fillStyle='#273958';g.beginPath();g.arc(x,73,9,0,Math.PI*2);g.fill();g.fillStyle='#f2bd45';g.beginPath();g.arc(x,73,4,0,Math.PI*2);g.fill()}
- lettering(g,'KB',48,45,60,36,style,{font:blockFace,ink:'#fff2ba'});g.restore();
- if(era==='brick'){
-  lettering(g,'KAY-BEE',left+trainW+14+wordW/2,48,wordW,47,style);
-  lettering(g,'TOYS',left+trainW+14+wordW/2,94,wordW,25,style);
- }else lettering(g,'TOYS',left+trainW+14+wordW/2,64,wordW,height,style);
-}
-
 function samGoodySign(g,w,style){
  const ground=g.createLinearGradient(0,0,0,128);ground.addColorStop(0,'#263e64');ground.addColorStop(.7,style.ground);ground.addColorStop(1,'#101b34');
  g.fillStyle=ground;g.fillRect(0,0,w,128);
@@ -289,13 +271,13 @@ function paintStore(g,width,id,name,style,era='photo'){
  if(!name)return;
  if(era==='brick'&&paintFoodCourt80(g,w,id))return;
  if(era==='photo'&&paintFoodCourt90(g,w,id))return;
+ if(paintClassicRetail(g,w,id,era))return;
  if(id===205){paintSimplyItalian(g,w);return}
  if(id===350){pacificMarquee(g,w,style);return}
  if(id===144){
   g.fillStyle='#ffffff';g.font='80px '+blockFace;g.textAlign='center';g.textBaseline='middle';
   g.fillText('COMIC CITY',w/2,65,w*.80);return;
  }
- if(id===106){toyTrainSign(g,w,style,era);return}
  if(id===375&&era!=='brick'){samGoodySign(g,w,style);return}
  if(id===353){
   g.fillStyle=edge;g.fillRect(0,0,w,h);

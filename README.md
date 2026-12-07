@@ -1,7 +1,23 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Open 1990s food court (release 122)
+## Period stores, modern logos and a fuller Fashion Square (release 123)
+
+**Comic City fills the unsigned 1980s storefront beside the first-floor stairs.** It occupies the same room as the 1990s comic shop and carries the existing 1980s comic collection. B. Dalton has twelve ordinary books published by 1989, with novels, classics and science titles, readable covers and author details. Software Etc. now occupies its existing second-floor room in both decades, with the complete early game and hardware collection available in the 1980s.
+
+**Software Etc., Radio Shack and Kay-Bee / K·B use researched period logo forms.** The early Software Etc. sign includes its B. Dalton association, while the later sign uses the circular ETC mark. Both Radio Shack signs use its classic cut-counter lettering. Early Kay-Bee has the soldier identity; later K·B has the red and yellow wordmark documented in 1997. [The reference notes](tools/reference/classic-retail-signs-123.md) distinguish dated evidence, color interpretation and the requested early tenant placements. [The period sign gallery](tools/reference/classic-retail-signs-123-gallery.png) and [B. Dalton book gallery](tools/reference/b-dalton-books-123-gallery.png) show the actual production artwork.
+
+**The OpenAir Galleria's active store signs now have individual brand artwork.** The collection includes Starbucks' green and white ring badge, the earlier red and blue 24 Hour Fitness oval, Tower Records, The Cheesecake Factory, DSW, ArcLight, El Torito, Ben & Jerry's, Robeks, Burke Williams and P.F. Chang's. Existing tenant placements and storefront dimensions remain. Reference dates span the modeled period and later appearance records; this is a recognizable reconstruction, not a newly verified opening-day tenant list.
+
+**Fashion Square's two blind shopping arms become occupied retail wings.** Ten new glazed merchandise displays face the central court, bringing the total to twenty fronts. Books, shoes, clothing, jewelry, gifts and other displays give the former corridor ends a purpose. Both entrances, the continuous north-south walking route and the fountain remain. Six benches move onto that useful through route.
+
+**The Galleria Lane sign no longer stands in the 405 on-ramp.** Its southern blade is mounted along the retaining wall, and the post is removed from the traffic lane. The correction applies to all three developed eras and leaves the driving surfaces unchanged.
+
+Open [1980s Comic City](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#comic-city), [1980s Software Etc.](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#software-etc), or [the 2000s Starbucks storefront](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=2000s#modern-starbucks).
+
+The [combined scene preview](tools/reference/retail-signs-123-preview.jpg), [mounted classic signs](tools/reference/classic-retail-signs-123-mounted-preview.jpg) and [mounted modern signs](tools/reference/modern-store-signs-123-mounted-preview.jpg) show the completed installation. The [modern source notes](tools/reference/modern-store-signs-123-sources.md) and [portable release receipt](tools/reference/retail-signs-123-checks.json) record the evidence, focused checks and image refresh. Starbucks and Burke Williams now have clear direct arrival views from the promenade. Relevant checks include `check-retail-eras.mjs`, `check-classic-retail-controller.mjs`, `check-modern-store-signs.mjs --canvas`, `check-fashion-square.mjs --scene-walk-only`, and `check-sky-fallback.mjs` in `tools/`.
+
+## Previous update: Open 1990s food court (release 122)
 
 **The renovated food court is one open dining room with its restaurants against the perimeter.** The projecting inner return in front of Time-Out is removed. Sbarro occupies the first east-wall bay immediately beside the arcade's right wing, followed by Cinnabon. Hot Dog on a Stick and Paradise Bakery continue along the diagonal exterior wall. The complete arcade room and Sam Goody retain their existing geometry, and several public approaches lead directly to the arcade across the open dining floor.
 

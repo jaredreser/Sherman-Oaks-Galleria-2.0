@@ -1,0 +1,570 @@
+{
+  "width": 2048,
+  "height": 1024,
+  "stats": {
+    "meshes": 40,
+    "triangles": 125382,
+    "geometryBytes": 6811364,
+    "textures": 4,
+    "atlasLabels": 27
+  },
+  "tiles": [
+    {
+      "key": "tower|TOWER RECORDS|7.831579",
+      "label": "TOWER RECORDS",
+      "style": "tower",
+      "brand": "tower-records",
+      "aspect": 7.8315789473684205,
+      "x": 0,
+      "y": 0,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|CDs / VINYL / DVDs",
+      "label": "CDs / VINYL / DVDs",
+      "style": "tower",
+      "brand": null,
+      "aspect": 10.333333333333334,
+      "x": 512,
+      "y": 0,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|COME INSIDE",
+      "label": "COME INSIDE",
+      "style": "tower",
+      "brand": null,
+      "aspect": 7.542857142857129,
+      "x": 1024,
+      "y": 0,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|FOUNTAIN PLAZA / EXIT",
+      "label": "FOUNTAIN PLAZA / EXIT",
+      "style": "tower",
+      "brand": null,
+      "aspect": 7.542857142857129,
+      "x": 1536,
+      "y": 0,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|ZAPPA / TOM PETTY  \u00b7  VINYL",
+      "label": "ZAPPA / TOM PETTY  \u00b7  VINYL",
+      "style": "tower",
+      "brand": null,
+      "aspect": 9.664705882352857,
+      "x": 0,
+      "y": 128,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|ROCK / POP",
+      "label": "ROCK / POP",
+      "style": "tower",
+      "brand": null,
+      "aspect": 6.2,
+      "x": 512,
+      "y": 128,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|HIP-HOP / R&B",
+      "label": "HIP-HOP / R&B",
+      "style": "tower",
+      "brand": null,
+      "aspect": 6.2,
+      "x": 1024,
+      "y": 128,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|NEW RELEASES",
+      "label": "NEW RELEASES",
+      "style": "tower",
+      "brand": null,
+      "aspect": 6.2,
+      "x": 1536,
+      "y": 128,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|STAFF PICKS",
+      "label": "STAFF PICKS",
+      "style": "tower",
+      "brand": null,
+      "aspect": 6.2,
+      "x": 0,
+      "y": 256,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|CHECKOUT",
+      "label": "CHECKOUT",
+      "style": "tower",
+      "brand": null,
+      "aspect": 7.515151515151515,
+      "x": 512,
+      "y": 256,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|MOVIES / BOOKS",
+      "label": "MOVIES / BOOKS",
+      "style": "tower",
+      "brand": null,
+      "aspect": 15.500000000000002,
+      "x": 1024,
+      "y": 256,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|TOWER RECORDS|4.000000",
+      "label": "TOWER RECORDS",
+      "style": "tower",
+      "brand": "tower-records",
+      "aspect": 4.000000000000002,
+      "x": 1536,
+      "y": 256,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "tower|TOWER RECORDS|13.840588",
+      "label": "TOWER RECORDS",
+      "style": "tower",
+      "brand": "tower-records",
+      "aspect": 13.840588235294135,
+      "x": 0,
+      "y": 384,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "red|The Cheesecake Factory|20.673391",
+      "label": "The Cheesecake Factory",
+      "style": "red",
+      "brand": "cheesecake-factory",
+      "aspect": 20.673390564718822,
+      "x": 512,
+      "y": 384,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "red|The Cheesecake Factory|17.980000",
+      "label": "The Cheesecake Factory",
+      "style": "red",
+      "brand": "cheesecake-factory",
+      "aspect": 17.980000000000036,
+      "x": 1024,
+      "y": 384,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "brand|galleria",
+      "label": "galleria",
+      "style": "brand",
+      "brand": null,
+      "aspect": 8.584615384615372,
+      "x": 1536,
+      "y": 384,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "raised|SHERMAN OAKS",
+      "label": "SHERMAN OAKS",
+      "style": "raised",
+      "brand": null,
+      "aspect": 26.03999999999999,
+      "x": 0,
+      "y": 512,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "white|DSW SHOE WAREHOUSE|9.342105",
+      "label": "DSW SHOE WAREHOUSE",
+      "style": "white",
+      "brand": "dsw",
+      "aspect": 9.342105263157883,
+      "x": 512,
+      "y": 512,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "arclight|ArcLight CINEMAS|8.421053",
+      "label": "ArcLight CINEMAS",
+      "style": "arclight",
+      "brand": "arclight",
+      "aspect": 8.421052631578943,
+      "x": 1024,
+      "y": 512,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "red|24 HOUR FITNESS|7.100000",
+      "label": "24 HOUR FITNESS",
+      "style": "red",
+      "brand": "fitness",
+      "aspect": 7.100000000000001,
+      "x": 1536,
+      "y": 512,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "white|EL TORITO|12.702874",
+      "label": "EL TORITO",
+      "style": "white",
+      "brand": "el-torito",
+      "aspect": 12.702873563218384,
+      "x": 0,
+      "y": 640,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "green|STARBUCKS COFFEE|5.616096",
+      "label": "STARBUCKS COFFEE",
+      "style": "green",
+      "brand": "starbucks",
+      "aspect": 5.6160958904109695,
+      "x": 512,
+      "y": 640,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "white|BEN & JERRY\u2019S|5.602143",
+      "label": "BEN & JERRY\u2019S",
+      "style": "white",
+      "brand": "ben-jerrys",
+      "aspect": 5.602142857142847,
+      "x": 1024,
+      "y": 640,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "gold|ROBEKS|2.832924",
+      "label": "ROBEKS",
+      "style": "gold",
+      "brand": "robeks",
+      "aspect": 2.8329236166508025,
+      "x": 1536,
+      "y": 640,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "white|BURKE WILLIAMS|12.153409",
+      "label": "BURKE WILLIAMS",
+      "style": "white",
+      "brand": "burke-williams",
+      "aspect": 12.153409090909092,
+      "x": 0,
+      "y": 768,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "green|g",
+      "label": "g",
+      "style": "green",
+      "brand": null,
+      "aspect": 1.426000000000007,
+      "x": 512,
+      "y": 768,
+      "width": 512,
+      "height": 128
+    },
+    {
+      "key": "green|galleria",
+      "label": "galleria",
+      "style": "green",
+      "brand": null,
+      "aspect": 5.281481481481507,
+      "x": 1024,
+      "y": 768,
+      "width": 512,
+      "height": 128
+    }
+  ],
+  "samples": [
+    {
+      "id": "tower-records",
+      "label": "TOWER RECORDS",
+      "width": 4.800000000000002,
+      "height": 1.2,
+      "aspect": 4.000000000000002,
+      "tile": "tower|TOWER RECORDS|4.000000"
+    },
+    {
+      "id": "tower-records-promenade",
+      "label": "TOWER RECORDS",
+      "width": 11.764500000000014,
+      "height": 0.85,
+      "aspect": 13.840588235294135,
+      "tile": "tower|TOWER RECORDS|13.840588"
+    },
+    {
+      "id": "cheesecake-factory",
+      "label": "The Cheesecake Factory",
+      "width": 16.53871245177506,
+      "height": 0.8,
+      "aspect": 20.673390564718822,
+      "tile": "red|The Cheesecake Factory|20.673391"
+    },
+    {
+      "id": "cheesecake-ventura",
+      "label": "The Cheesecake Factory",
+      "width": 10.788000000000022,
+      "height": 0.6,
+      "aspect": 17.980000000000036,
+      "tile": "red|The Cheesecake Factory|17.980000"
+    },
+    {
+      "id": "galleria",
+      "label": "galleria",
+      "width": 17.855999999999973,
+      "height": 2.08,
+      "aspect": 8.584615384615372,
+      "tile": "brand|galleria"
+    },
+    {
+      "id": "sherman-oaks",
+      "label": "SHERMAN OAKS",
+      "width": 15.623999999999993,
+      "height": 0.6,
+      "aspect": 26.03999999999999,
+      "tile": "raised|SHERMAN OAKS"
+    },
+    {
+      "id": "dsw",
+      "label": "DSW SHOE WAREHOUSE",
+      "width": 7.099999999999992,
+      "height": 0.76,
+      "aspect": 9.342105263157883,
+      "tile": "white|DSW SHOE WAREHOUSE|9.342105"
+    },
+    {
+      "id": "arclight",
+      "label": "ArcLight CINEMAS",
+      "width": 7.9999999999999964,
+      "height": 0.95,
+      "aspect": 8.421052631578943,
+      "tile": "arclight|ArcLight CINEMAS|8.421053"
+    },
+    {
+      "id": "fitness",
+      "label": "24 HOUR FITNESS",
+      "width": 7.100000000000001,
+      "height": 1,
+      "aspect": 7.100000000000001,
+      "tile": "red|24 HOUR FITNESS|7.100000"
+    },
+    {
+      "id": "el-torito",
+      "label": "EL TORITO",
+      "width": 11.051499999999994,
+      "height": 0.87,
+      "aspect": 12.702873563218384,
+      "tile": "white|EL TORITO|12.702874"
+    },
+    {
+      "id": "starbucks",
+      "label": "STARBUCKS COFFEE",
+      "width": 4.099750000000007,
+      "height": 0.73,
+      "aspect": 5.6160958904109695,
+      "tile": "green|STARBUCKS COFFEE|5.616096"
+    },
+    {
+      "id": "ben-jerrys",
+      "label": "BEN & JERRY\u2019S",
+      "width": 3.921499999999993,
+      "height": 0.7,
+      "aspect": 5.602142857142847,
+      "tile": "white|BEN & JERRY\u2019S|5.602143"
+    },
+    {
+      "id": "robeks",
+      "label": "ROBEKS",
+      "width": 2.124692712488102,
+      "height": 0.75,
+      "aspect": 2.8329236166508025,
+      "tile": "gold|ROBEKS|2.832924"
+    },
+    {
+      "id": "burke-williams",
+      "label": "BURKE WILLIAMS",
+      "width": 10.695,
+      "height": 0.88,
+      "aspect": 12.153409090909092,
+      "tile": "white|BURKE WILLIAMS|12.153409"
+    },
+    {
+      "id": "additional-brand-face",
+      "label": "TOWER RECORDS",
+      "aspect": 7.8315789473684205,
+      "tile": "tower|TOWER RECORDS|7.831579"
+    },
+    {
+      "id": "pf-changs",
+      "label": "P.F. Chang\u2019s China Bistro",
+      "aspect": 5.1
+    }
+  ],
+  "schema": 1,
+  "release": 123,
+  "activeBrandIdentities": 11,
+  "dormantBrandIdentity": {
+    "brand": "Comerica Bank",
+    "allocated": false,
+    "reason": "The existing plan excludes the traced bank mass."
+  },
+  "checks": [
+    {
+      "command": "node tools/check-modern-store-signs.mjs --canvas",
+      "status": "passed",
+      "brandedPixelComparisons": 13,
+      "outsideTileGuards": 13,
+      "visibilityToggles": 40,
+      "arrivalSamples": 98,
+      "arrivalVisibilityRays": 18
+    },
+    {
+      "command": "node tools/check-modern-galleria.mjs",
+      "status": "passed",
+      "actualTriangleChecks": 234,
+      "entranceCanopyFlightChecks": 6,
+      "stairs": 9,
+      "entranceLanesBothWays": 204
+    },
+    {
+      "command": "node tools/check-modern-holiday-court.mjs",
+      "status": "passed",
+      "routeSamples": 938,
+      "meshProbes": 13,
+      "seasonalFlightSamples": 32655
+    },
+    {
+      "command": "node tools/check-curated-directory.mjs",
+      "status": "passed"
+    }
+  ],
+  "baseline122SignGeometrySha256": {
+    "2000s shared sign atlas": "fa9545479cbe24befb2f3141205a047baa630bb07a0f496a8367a3f0d2bc78dc",
+    "P.F. Chang\u2019s curved red title and China Bistro": "7970544a31b03d27da2dfad259068e7ffe96783570b8cc2eb7284c665a13365f"
+  },
+  "baselineGeometryComparison": "Positions, normals and index bytes match release 122 exactly for both sign meshes. UV rectangles change with atlas layout.",
+  "sources": {
+    "dist/modern-store-signs.mjs": "4022a8899daf8e814592751742e6d37df2aae22ee0268494d1e1c95422ea6f9e",
+    "dist/modern-store-sign-traces.mjs": "c517e42dca0af959dd3f6e2fa5fce3bce970c31da3a329ff0453d6eb9c378876",
+    "dist/modern-galleria.mjs": "61d926fa45494d1317672400f61abdceb34a41bb03b260364c1467737b45c3c8",
+    "dist/modern-holiday-court.mjs": "3ca2b8d568c9a817f6dc9f18e4e979e92637fea6c4b3f42f4a8a89161de68782",
+    "tools/check-modern-store-signs.mjs": "c2f3cf8a6a3d543703c34053c04872ab7d4090e5d802090e678a5c078665c224",
+    "tools/check-modern-galleria.mjs": "1a782985e7c25f3af9721146615140b998d5970981a85608c0a690f9cb3b529d",
+    "dist/modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111"
+  },
+  "limitations": [
+    "Selected decade composition rather than one exact tenant date.",
+    "Several identity references are later photos; see the source document.",
+    "Native font aliases and approximate scene lighting are not browser GPU performance measurements."
+  ],
+  "arrivalFixes": [
+    {
+      "id": "modern-starbucks",
+      "sourceSign": "starbucks",
+      "distanceMetres": 5,
+      "height": 1.2,
+      "level": 0
+    },
+    {
+      "id": "modern-burke-williams",
+      "sourceSign": "burke-williams",
+      "distanceMetres": 5,
+      "height": 1.2,
+      "level": 0
+    }
+  ],
+  "mountedReview": {
+    "activeIdentities": 11,
+    "ordinaryPublicFrames": 11,
+    "holidayFrames": 2,
+    "correctedPublicFrames": 2,
+    "extraCollisionClearReview": "El Torito",
+    "finalSourceModuleDigest": "258f9b5d63f253393238f020524e5b56caa76fe502523e8877685e61ad794c91",
+    "cameraOnlyRevision": "Geometry, texture and lighting equivalence verified in camera-only-scene-equivalence.json.",
+    "preview": "tools/reference/modern-store-signs-123-mounted-preview.jpg",
+    "frames": [
+      {
+        "label": "Starbucks: corrected public arrival",
+        "file": "modern-arrival-modern-starbucks-day.png",
+        "sha256": "bb9ad5f0c9e2cbce167d648275b3a8d7a47b3088987c5e4d15aff4be8a872b19"
+      },
+      {
+        "label": "ArcLight and 24 Hour Fitness",
+        "file": "modern-modern-pacific-16-day.png",
+        "sha256": "636eff42d1c5af6d2bcff026fff98740ad216519d4606d6605042c489236f945"
+      },
+      {
+        "label": "DSW on the lower rotunda",
+        "file": "modern-modern-dsw-day.png",
+        "sha256": "d4f09f6c0664100b2ef2f020f7f826f259165d6053645d36197a55ea5ad5b286"
+      },
+      {
+        "label": "The Cheesecake Factory",
+        "file": "modern-modern-cheesecake-day.png",
+        "sha256": "a6f4d749e5c868aaafa00a56d8e13c8b3bdbe1ad421628bd78ddc106a0df8a5a"
+      },
+      {
+        "label": "Tower Records: curved corner",
+        "file": "modern-modern-tower-records-day.png",
+        "sha256": "3c42b4047f76564889899c9618d1bb7c8637469a66bb2b6d8a4f2880233dcf57"
+      },
+      {
+        "label": "Ben & Jerry\u2019s",
+        "file": "modern-modern-ben-jerrys-day.png",
+        "sha256": "30ac5514ba0b01ce2dc6807a91035b1269d22c07415c52a8ba922f9ff5495236"
+      },
+      {
+        "label": "Robeks",
+        "file": "modern-modern-robeks-day.png",
+        "sha256": "edec692028096799d521fd13a46128d72bcec4d4003cd56e8e1e230a89f6f458"
+      },
+      {
+        "label": "Burke Williams: corrected public arrival",
+        "file": "modern-arrival-modern-burke-williams-day.png",
+        "sha256": "d3fb1f30589d55495db3f807af397087ff45a1e19670830a43604af9459f853a"
+      },
+      {
+        "label": "El Torito: clear promenade review pose",
+        "file": "modern-clear-qa-modern-el-torito-day.png",
+        "sha256": "7b76dd95346c6789e39fc8e2a728c3f6f18949c5af57db33dba5dba8736ec86d"
+      },
+      {
+        "label": "P.F. Chang\u2019s: permanent court sign",
+        "file": "modern-modern-pf-changs-day.png",
+        "sha256": "d20586db33909d17ca5c0b166f289db429e99dd11acb66843371fdd61474bbdd"
+      }
+    ]
+  }
+}

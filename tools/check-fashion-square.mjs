@@ -24,6 +24,14 @@ assert.deepEqual(site.northEntry,[1490,-360],'The retained East Valley road conn
 assert.equal(site.southEntry[0],1360,'The Ventura connection continues to clear named frontage');
 assert.deepEqual(site.drives.map(d=>d.width),[28,36,36],'Lane widths stay full-size');
 assert.equal(site.fountain.radius,5.2,'The fountain stays round and full-size');
+assert.equal(site.storefronts.length,20,'The occupied retail fronts belong to the shared plan');
+assert.equal(site.storefronts.filter(s=>s.court).length,10,'Ten display fronts face the fountain court');
+assert.deepEqual(new Set(site.storefronts.filter(s=>s.court).map(s=>s.category)),new Set(site.shopCategories),'Every court frontage has a distinct useful display category');
+assert(!site.paths.some(p=>p.id==='concourse-west'||p.id==='concourse-east'),'No path still directs visitors into a former blind arm');
+for(const p of [[1520,40],[1610,40],[1830,40],[1920,40]].map(A)){
+ assert(fashionSquareGroundBlocked(...p),'The old blind hallway is occupied by its retail wing');
+ assert(!fashionSquareInside(...p),'The old blind hallway is no longer public circulation');
+}
 for(const side of [-230,284].map(Z)){
  const posts=site.bollards.filter(b=>b.p[1]===side);assert.equal(posts.length,8,'A narrower entrance uses fewer full-size posts');
  near((posts[1].p[0]-posts[0].p[0])*SCALE,1.86,'Original bollard spacing stays accessible',1e-9);
@@ -82,7 +90,7 @@ for(const s of [...site.solids,...site.roundSolids]){
  const p=s.p||center(s.bounds),top=fashionSquareFlightHeight(...p),hit=cast(p,top+2,down,top+3)[0];
  assert(hit,'Missing actual solid '+s.id);near(hit.point.y,top,'Shared and rendered top '+s.id,.065);geometryRays++;
 }
-for(const p of [[1720,160],[1520,40],[1720,0],[1670,0],[1770,90],[1720,270],[2085,268],[2050,263]].map(A)){
+for(const p of [[1720,160],[1720,-140],[1720,0],[1670,0],[1770,90],[1720,270],[2085,268],[2050,263]].map(A)){
  const expected=fashionSquareCeiling(...p,0),hit=cast(p,1.64,up,16)[0];assert(hit,'Missing real overhead surface');near(hit.point.y,expected,'Exact roof/canopy underside');geometryRays++;
 }
 for(const p of [[2047,274],[2123,274]].map(A)){
@@ -111,6 +119,16 @@ scene.traverse(o=>{if(!o.isMesh||o.material.name!=='Fashion Square opaque legibl
  assert(o.material.isMeshBasicMaterial&&!o.material.toneMapped&&!o.material.transparent,'Sign materials remain legible');
 });
 assert(texts.includes('The Broadway')&&texts.includes('Bullock’s')&&texts.includes('bloomingdale’s')&&texts.includes('macy’s'));
+for(const shop of site.storefronts){
+ const n=shop.normal,front=shop.p.map((v,i)=>v+n[i]*(shop.depth+.25)/SCALE),dir=new T.Vector3(-n[0],0,-n[1]);
+ const window=cast(front,1.3,dir,.6)[0];
+ assert(window&&window.object.material.name==='Fashion Square display window glazing','An actual glazed merchandise case faces the public space: '+shop.id);
+ near(window.distance,.25,'Glazing follows the real case projection',.015);geometryRays++;
+ assert(fashionSquareGroundBlocked(...shop.p.map((v,i)=>v+n[i]*(shop.depth-.03)/SCALE)), 'Visible case stops walking: '+shop.id);
+ const signEye=shop.p.map((v,i)=>v+n[i]*1.4/SCALE),sign=cast(signEye,4.57,dir,1.6)[0];
+ assert(sign&&sign.object.material===letteringMaterial(),'Every occupied front has its visible category sign: '+shop.id);geometryRays++;
+}
+function letteringMaterial(){let result;scene.traverse(o=>{if(o.isMesh&&o.material.name==='Fashion Square opaque legible signs')result=o.material});return result}
 for(const light of site.lights){
  assert(fashionSquareCameraFixture(...light.p));assert(fashionSquareGroundBlocked(...light.p));
  assert(fashionSquareFlightHeight(...light.p)>7);
@@ -147,7 +165,7 @@ assert(storageRoofHit&&storageRoofHit.object.parent===storageGroup,'The retained
 near(storageRoofHit.point.y,mcgeesStorage.roof,'The original storage roof remains at its real height',.05);geometryRays++;
 scene.remove(storageGroup);
 let triangles=0;const materials=new Set();scene.traverse(o=>{assert(!o.isLight);if(o.isMesh){triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;materials.add(o.material)}});
-assert(triangles<40000,'Mall static geometry exceeds its budget');assert.equal(maps.length,1);
+assert(triangles<40000,'Mall static geometry exceeds its budget: '+triangles);assert.equal(maps.length,1);
 
 const coupe=fleetHomes[0],baseTruck=fleetHomes.find(h=>h.id==='optimus-prime');
 const truck={...baseTruck,id:'fashion-square-truck-probe',profile:'fashion-square-truck-probe',power:null};
@@ -177,6 +195,7 @@ for(const era of ['brick','photo','modern']){
   }
  }
  for(const stop of fashionSquareStops)near(heightAt(...stop.p,0,0,era==='brick',modern),0,'Bookmark is on real open support');
+ for(const p of [[1520,40],[1610,40],[1830,40],[1920,40]].map(A))assert.equal(heightAt(...p,0,0,era==='brick',modern),null,'All developed eras fill the former blind arms with visible retail wings');
  for(const original of frontage)assert.equal(heightAt(...center(original.bounds),0,0,era==='brick',modern),null,'Restored Ventura buildings stop walking through their real walls');
  for(const p of [[1035,365.5],[875,385],[1140,450]])near(heightAt(...p,0,0,era==='brick',modern),0,'Vacated mall grass and frontage gaps remain open');
  assert(fashionSquareInside(...site.courtStop.p));assert(!fashionSquareInside(...site.visitorStop.p));
