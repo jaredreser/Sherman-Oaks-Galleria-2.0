@@ -168,10 +168,10 @@ for(const modern of [false,true])for(const bridge of regionalRiverBridges){
 const hoop=genestaPark.court.hoops[1],rim=genestaPark.court.hoops[0].rim;
 const lamp=genestaPark.court.lights[0],table=genestaPark.tables[0];
 const fixtureCases=[
- {name:'hoop post',start:[hoop.post[0],hoop.post[1]+8.5],target:hoop.post,pad:.11,y:0},
- {name:'court light',start:[lamp[0],lamp[1]+6.5],target:lamp,pad:.12,y:0},
+ {name:'hoop post',start:[hoop.post[0]-8.5,hoop.post[1]],target:hoop.post,pad:.11,y:0},
+ {name:'court light',start:[lamp[0]-6.5,lamp[1]],target:lamp,pad:.12,y:0},
  {name:'picnic table',start:[table.u,table.v-6],target:[table.u,table.v],pad:.93,y:0},
- {name:'hoop in flight',start:[rim[0]+7.18,rim[1]],target:rim,pad:.25,y:2.4}
+ {name:'hoop in flight',start:[rim[0],rim[1]+7.18],target:rim,pad:.25,y:2.4}
 ];
 for(const modern of [false,true])for(const fixture of fixtureCases){
  const p=genestaParkPoint(...fixture.start),target=genestaParkPoint(...fixture.target);

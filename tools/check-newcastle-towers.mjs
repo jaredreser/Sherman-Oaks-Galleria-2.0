@@ -165,7 +165,7 @@ for(const era of ['brick','photo','modern']){
   for(const stop of [site.visitorStop,site.courtyardStop])near(heightAt(...stop.p,stop.height,0,open,modern),stop.height,'Bookmark has real support '+stop.id);
   for(const r of [site.entryPath,site.walkRoute,gardenRoute]){const end=walk(r,0,era,'ground court and park route');walk([...r].reverse(),end,era,'reverse ground court and park route');}
   const poolWalk=route([[-1543,124.5],[-1550,124.5],[-1578,124.5]]);walk(poolWalk,.02,era,'open pool gate and basin',-.14);walk([...poolWalk].reverse(),-.14,era,'pool basin return',.02);
-  const parkRoute=[genestaParkPoint(15.8,2.2),genestaParkPoint(15.8,33.8),...site.entryPath];walk(parkRoute,0,era,'translated park path',.02);
+  const parkRoute=[genestaParkPoint(-13,2.2),genestaParkPoint(-13,33.8),...site.entryPath];walk(parkRoute,0,era,'west park promenade',.02);
   for(const level of [0,3.2]){
    walk(stairRoute,level,era,'ascending switchback stair',level+3.2);walk(galleryLoop,level+3.2,era,'upper gallery loop',level+3.2);walk([...stairRoute].reverse(),level+3.2,era,'descending switchback stair',level+.16);
   }
