@@ -37,6 +37,7 @@ function build(builder){
 const built=build(buildValleyCollege),ray=new T.Raycaster();
 const cast=(p,y,dir,max=20)=>{ray.set(built.at(p,y),dir);ray.near=.0001;ray.far=max;return ray.intersectObject(built.scene,true).filter(h=>!h.object.material.transparent)};
 let walkingSamples=0,geometryRays=0,entranceRays=0,ropeFrames=0,baselineMeshesRetained=0,baselineTriangles=null;
+let layoutSamples=0,layoutRays=0,retainedGymPlans=0;
 assert.deepEqual(gym.bounds,[1375,-1470,1454,-1245]);
 assert(gym.width*gym.length>1.6*(1430-1375)*(1460-1265)*SCALE*SCALE);
 assert(gym.bounds[2]<site.street[0]&&gym.bounds[3]<-1239.5,'Street and quad cross-walk keep their clearance');
@@ -45,6 +46,30 @@ assert.equal(gymGameScores[0].name,'Major William Kim Goodwin');assert.equal(gym
 assert(Object.isFrozen(gymGameScores)&&gymGameScores.every(Object.isFrozen),'Authored game records remain permanent');
 assert.deepEqual(valleyCollegeStops.slice(-3).map(p=>p.id),gymnasticsStops.map(p=>p.id));
 assert(gym.ropes.every(r=>r.p[0]<gym.bounds[0]+(gym.bounds[2]-gym.bounds[0])*.45&&r.p[1]<gym.bounds[1]+(gym.bounds[3]-gym.bounds[1])*.20),'Ropes are in the northwest corner');
+const spring=gym.mats.find(m=>m.id==='spring-floor'),ropeLanding=gym.mats.find(m=>m.id==='rope-landing'),pit=gym.pit;
+const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+assert(spring.bounds[3]<gym.length*.25&&pit.bounds[1]>gym.length*.75,'The spring floor is north and the foam pit is south');
+near(spring.bounds[2]-spring.bounds[0],14.6,'Full spring-floor width',1e-8);
+near(spring.bounds[3]-spring.bounds[1],14.6,'Full spring-floor length',1e-8);
+near(pit.bounds[2]-pit.bounds[0],8.5,'Retained foam-pit width',1e-8);
+near(pit.bounds[3]-pit.bounds[1],12.55,'Retained foam-pit length',1e-8);
+assert(!overlaps(spring.bounds,ropeLanding.bounds),'North floor does not overlap the rope landing');
+for(const mat of gym.mats)assert(!overlaps(mat.bounds,[pit.bounds[0]-.16,pit.bounds[1]-.16,pit.bounds[2]+.16,pit.bounds[3]+.16]),'Foam pit and its visible rim clear '+mat.id);
+for(const era of ['brick','photo','modern']){
+ for(let u=spring.bounds[0]+.5;u<spring.bounds[2]-.49;u+=1.35)for(let v=spring.bounds[1]+.5;v<spring.bounds[3]-.49;v+=1.35){
+  const p=gp(u,v),h=heightAt(...p,0,0,era==='brick',era==='modern');
+  near(h,spring.height,'Entire north mat is supported and clear',1e-8);assert(!valleyCollegeGroundBlocked(...p,h));layoutSamples++;
+  if(era==='photo'){
+   const hit=cast(p,2,down,2)[0];assert(hit,'Visible north mat');near(hit.point.y,spring.height,'Visible north mat matches walking support',.003);
+   assert.equal(hit.object.material.name,'Gymnastics bright blue training mats');layoutRays++;
+  }
+ }
+ const formerPit=gp(18,9.475),formerFloor=gp(10,59.5);
+ near(heightAt(...formerPit,0,0,era==='brick',era==='modern'),spring.height,'The former northern pit is now walkable mat',1e-8);
+ assert.equal(heightAt(...formerFloor,0,0,era==='brick',era==='modern'),null,'The southern pit is a visible blocked apparatus, not an invisible floor');
+}
+const pitCenter=gp((pit.bounds[0]+pit.bounds[2])/2,(pit.bounds[1]+pit.bounds[3])/2),pitHit=cast(pitCenter,2,down,3)[0];
+assert(pitHit?.object.material.name.startsWith('Gymnastics blue foam cubes'),'Foam geometry moves with its southern collision volume');layoutRays++;
 for(const era of ['brick','photo','modern']){
  for(const route of gym.routes)for(const direction of [route,[...route].reverse()])for(const side of [-.35,0,.35]){
   let previous=0;
@@ -104,21 +129,30 @@ for(const r of gymRopePlan){
 let retainedTitleRows=0;
 if(baseline){
  const oldPlan=await import(pathToFileURL(resolve(baseline,'valley-college-plan.mjs')).href),oldBuilder=await import(pathToFileURL(resolve(baseline,'valley-college.mjs')).href);
+ const baselineHasGym=oldPlan.valleyCollegeStops.some(stop=>stop.id==='gymnastics-building');
  for(const key of ['bounds','grounds','approach','approaches','street','athleticsBounds','publicConnector','canopies','unionRails','quad','walkRoutes','driveRoutes','drives','parking','track','field','bleachers','signs','goals','lights','campusLamps','tables','benches','trees','visitorStop','stadiumStop']){
   const clean=v=>JSON.parse(JSON.stringify(v));assert.deepEqual(clean(site[key]),clean(oldPlan.valleyCollege[key]),'Retained campus plan '+key);
  }
  assert.deepEqual(site.buildings.filter(b=>b.id!=='arts'),oldPlan.valleyCollege.buildings.filter(b=>b.id!=='arts'));
- assert.deepEqual(site.paths.slice(0,-1),oldPlan.valleyCollege.paths);
+ assert.deepEqual(baselineHasGym?site.paths:site.paths.slice(0,-1),oldPlan.valleyCollege.paths);
  const removed=new Set(['arts','arts-parapet-0','arts-parapet-1','arts-parapet-2','arts-parapet-3','roof-plant-4']);
- assert.deepEqual(site.solids.filter(s=>!s.id.startsWith('gym-')),oldPlan.valleyCollege.solids.filter(s=>!removed.has(s.id)));
- assert.deepEqual(site.roundSolids.filter(s=>!s.id.startsWith('gym-')),oldPlan.valleyCollege.roundSolids);
- assert.deepEqual(site.roofs.filter(s=>!s.id.startsWith('gym-')),oldPlan.valleyCollege.roofs.filter(s=>s.id!=='arts'));
+ assert.deepEqual(site.solids.filter(s=>!s.id.startsWith('gym-')),oldPlan.valleyCollege.solids.filter(s=>!removed.has(s.id)&&!s.id.startsWith('gym-')));
+ assert.deepEqual(site.roundSolids.filter(s=>!s.id.startsWith('gym-')),oldPlan.valleyCollege.roundSolids.filter(s=>!s.id.startsWith('gym-')));
+ assert.deepEqual(site.roofs.filter(s=>!s.id.startsWith('gym-')),oldPlan.valleyCollege.roofs.filter(s=>s.id!=='arts'&&!s.id.startsWith('gym-')));
+ if(baselineHasGym){
+  const {gymnasticsBuilding:oldGym}=await import(pathToFileURL(resolve(baseline,'gymnastics-plan.mjs')).href);
+  for(const key of ['bounds','width','length','wall','wallTop','windowBottom','windowTop','door','envelope','shell','roof','trusses','ducts','beams','bars','vault','stacks','scoreboard','entranceSign','ropes','ropeAnchor','ropeHangers']){
+   assert.deepEqual(gym[key],oldGym[key],'Retained gym plan '+key);retainedGymPlans++;
+  }
+  const otherMats=mats=>mats.filter(m=>!['spring-floor','rope-landing'].includes(m.id));
+  assert.deepEqual(otherMats(gym.mats),otherMats(oldGym.mats),'Other apparatus mats retain their exact positions');
+ }
  const old=build(oldBuilder.buildValleyCollege),title=maps=>maps.find(m=>m.name==='Valley College shared complete campus titles').image;
  baselineTriangles=old.scene.children.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
  const a=title(old.maps),b=title(built.maps);assert.equal(a.width,b.width);assert.equal(a.height,b.height);
  for(let row=0;row<12;row++){
   const left=a.getContext('2d').getImageData(0,row*128,a.width,128).data,right=b.getContext('2d').getImageData(0,row*128,b.width,128).data;
-  if(row!==4){assert.deepEqual(left,right,'Unrelated title pixels retained');retainedTitleRows++}else assert.notEqual(hash(left),hash(right),'Gym title replaces former arts title');
+  if(row!==4||baselineHasGym){assert.deepEqual(left,right,'Unrelated title pixels retained');retainedTitleRows++}else assert.notEqual(hash(left),hash(right),'Gym title replaces former arts title');
  }
  const meshKey=mesh=>{
   const h=createHash('sha256');h.update(mesh.material.name);h.update(JSON.stringify(mesh.matrixWorld.toArray()));
@@ -133,6 +167,6 @@ if(baseline){
 }
 const scoreboardMap=built.maps.find(m=>m.name==='Gymnastics authored game scoreboard with permanent first place');assert(scoreboardMap);
 const triangles=built.scene.children.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
-const report={release:127,scope:'Gymnasium replacement only, all three developed eras',footprintGrid:gym.bounds,footprintMetres:[gym.width,gym.length],floorAreaIncreasePercent:100*(gym.width*gym.length/((1430-1375)*(1460-1265)*SCALE*SCALE)-1),walkingSamples,geometryRays,entranceRays,ropeFrames,baselineMeshesRetained,retainedTitleRows,baselineTriangles,triangles,triangleDelta:baselineTriangles===null?null:triangles-baselineTriangles,scoreboardFirst: gymGameScores[0],publicStops:gymnasticsStops.map(s=>({id:s.id,p:s.p,height:s.height,outdoor:s.outdoor})),builderStats:built.stats,sourceHashes:Object.fromEntries(['gymnastics-plan.mjs','gymnastics.mjs','gymnastics-rope.mjs','valley-college-plan.mjs','valley-college.mjs'].map(name=>[name,hash(readFileSync(new URL('../dist/'+name,import.meta.url)))]))};
+const report={release:129,scope:'North spring floor, south foam pit, retained gym access and ropes in all three developed eras',footprintGrid:gym.bounds,footprintMetres:[gym.width,gym.length],springFloorBounds:spring.bounds,foamPitBounds:pit.bounds,ropeLandingBounds:ropeLanding.bounds,layoutSamples,layoutRays,retainedGymPlans,walkingSamples,geometryRays,entranceRays,ropeFrames,baselineMeshesRetained,retainedTitleRows,baselineTriangles,triangles,triangleDelta:baselineTriangles===null?null:triangles-baselineTriangles,scoreboardFirst: gymGameScores[0],publicStops:gymnasticsStops.map(s=>({id:s.id,p:s.p,height:s.height,outdoor:s.outdoor})),builderStats:built.stats,sourceHashes:Object.fromEntries(['gymnastics-plan.mjs','gymnastics.mjs','gymnastics-rope.mjs','valley-college-plan.mjs','valley-college.mjs'].map(name=>[name,hash(readFileSync(new URL('../dist/'+name,import.meta.url)))]))};
 if(outputArg)writeFileSync(resolve(outputArg),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));

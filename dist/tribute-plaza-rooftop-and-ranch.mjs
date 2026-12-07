@@ -4,7 +4,7 @@ import {skylightOutline} from './skylight-plan.mjs';
 
 export const plazaDisplays=[
  {id:'dwayne',p:[254,330],y:1.2,yaw:1.28,aim:[.36,.74,.31],eras:['modern'],clue:'Someone has left a very particular outfit on a bench below the fitness sign in the open-air rotunda.'},
- {id:'cube',p:[228,200],y:roofPlan.levels.main,yaw:Math.PI/2,aim:[.56,.979,.263],eras:['brick','photo'],clue:'Follow the roof access stairs to a little field office beside the glass atrium.'},
+ {id:'cube',p:[0,-32],y:roofPlan.levels.may,yaw:Math.PI/2,aim:[.56,.979,.263],eras:['brick','photo'],clue:'From the north roof access stairs, head west across the May Co. roof to the little field office, well away from the skylight.'},
  {id:'jordan',p:[530.7,1040],y:0,yaw:-Math.PI/2,aim:[.02,1.36,.69],eras:['modern'],clue:'Look for the screen that is still glowing in the TV repair window south of the tower on Sepulveda.'},
  {id:'gable',p:[hayvenhurstX(-37),1220],y:0,yaw:Math.PI/2,aim:[.05,1.222,.176],eras:['brick','photo','modern'],clue:'Follow Hayvenhurst past the estate and look for riding boots on an old ranch gate.'}
 ];
@@ -84,8 +84,8 @@ function blueprint(g,w,h){
 function drawingTrailer(k){
  const {box,cylinder,ellipsoid,torus,rod,art,label}=k;
  const sage='#b1b4a1',trim='#607566',iron='#374953';
- // Park the body to one side of the board. The view west through the awning
- // stays open across the current roof toward the real glazing.
+ // Keep the body and drawing board together on the northwest May Co. roof.
+ // The wide roof buffer hides the whole office from the atrium below.
  box(-2.60,.48,-.14,2.10,.18,4.03,iron);
  box(-2.60,1.53,-.14,2.00,1.99,3.88,sage);
  box(-2.60,2.56,-.14,2.15,.15,4.02,'#cfcaad');

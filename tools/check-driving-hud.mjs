@@ -15,7 +15,7 @@ for(const home of homes)for(const scale of [1,3]){
  if(home.id==='ferris-ferrari')backward.raceMode=space.raceMode=true;
  advanceCar(backward,{reverse:true,reverseSpeedScale:scale},.25,true);
  advanceCar(space,{brake:true},.25,true);
- for(const key of ['speed','x','z'])close(backward[key],space[key],home.profile+' matching Space '+key);
+ for(const key of ['speed','x','z'])close(backward[key],space[key],home.profile+' matching explicit brake '+key);
  run(backward,{reverse:true,reverseSpeedScale:scale});
  assert.equal(backward.speed,0,'Holding the backward pedal finishes and holds the stop');
  const atStop=[backward.x,backward.z];run(backward,{reverse:true},2);
@@ -25,7 +25,7 @@ for(const home of homes)for(const scale of [1,3]){
  run(backward,{reverse:true,reverseSpeedScale:scale},3);
  assert(backward.speed<0,'A new backward press reverses');
  assert(Math.abs(backward.speed)<=(home.handling?.reverseSpeed??4.6)*scale+1e-8);
- run(backward,{brake:true});assert.equal(backward.speed,0,'Space still stops reverse motion');
+ run(backward,{brake:true});assert.equal(backward.speed,0,'Explicit brake still stops reverse motion');
  brakeCases++;
 }
 const both=ground(fleetHomes[0]);both.speed=4;
@@ -93,7 +93,7 @@ for(const [id,profile,flight] of [['ferrari','Ferris Ferrari',false],['airwolf',
  const c=e.cars[index];Object.assign(c,{x:500,z:1100,y:flight?45:0,speed:0,flightMode:flight?'hover':'drive',flightStatus:flight?'Hovering':'',airborne:false});
  e.ready=true;f.updateCarPrompt(c.x,c.z);
  assert.match(get('car-status').textContent,/\b0 mph\b/);
- assert.equal(get('car-action').textContent,flight?'Land to exit':'Exit · E');
+ assert.equal(get('car-action').textContent,flight?'Land to exit':'Exit · Space');
  if(profile==='Ferris Ferrari')assert.equal(get('vehicle-power-action').hidden,false);
  if(flight)assert.equal(get('flight-rise').hidden,false);
  assert.equal(get('car-song-next').hidden,false,'A found cassette enables the same selector in each vehicle');

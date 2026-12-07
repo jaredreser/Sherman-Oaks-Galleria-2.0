@@ -397,7 +397,7 @@ place(trailDoor.p,trailDoor.height);
 assert.equal(flow.nearbyCar(...trailDoor.p),ctx.deloreanSlot);
 flow.updateCarPrompt(...trailDoor.p);
 assert.equal(get('car-controls').hidden,false);
-assert.equal(get('car-action').textContent,'Drive DeLorean · E');
+assert.equal(get('car-action').textContent,'Drive DeLorean · Space');
 assert(flow.otherObstacle(car.x,car.z,0,.3),'The parked time machine has visible collision');
 flow.toggleCar();assert.equal(ctx.driving,ctx.deloreanSlot);
 assert.equal(get('flight-controls').hidden,false,'Flight stays available in the natural landscape');
@@ -1216,7 +1216,7 @@ for(const era of ['brick','photo','modern'])for(const home of movieVehicleHomes)
  assert(vf.go(stop));assert.equal(v.timeTravel.era,era);assert.equal(v.location.hash,'#'+stop.id);
  assert.equal(vf.walkHeight(...plan.grid([v.x,v.z]),v.y),v.y,'Initial vehicle destination must be walkable');
  vf.updateCarPrompt(...plan.grid([v.x,v.z]));
- assert.equal(v.carNearby,slot);assert.equal(test.get('car-action').textContent,'Drive '+home.profile+' · E');
+ assert.equal(v.carNearby,slot);assert.equal(test.get('car-action').textContent,'Drive '+home.profile+' · Space');
  vf.toggleCar();assert.equal(v.driving,slot);assert(v.root.classList.contains('driving'));
  assert.equal(v.timeTravel.unlocked,false,'Entering a film car must not unlock the DeLorean time circuits');
  const departure={...car};
@@ -1384,7 +1384,7 @@ for(const era of ['brick','photo','modern']){
  assert(door,era+' Airwolf cabin must be reachable');
  [e.x,e.z]=plan.world(door.p);e.y=e.eyeY=door.height;
  ef.updateCarPrompt(...door.p);
- assert.equal(ag('car-action').textContent,'Pilot Airwolf · E');
+ assert.equal(ag('car-action').textContent,'Pilot Airwolf · Space');
  ef.toggleCar();assert.equal(e.driving,slot);
  assert.equal(e.timeTravel.unlocked,false,'Airwolf does not unlock time circuits');
  assert.equal(e.timeTravel.switches,initialTrips);
@@ -1646,7 +1646,7 @@ console.log('Ferrari controller passed: actual action button, racing toggle, acc
  for(let frame=0;frame<180;frame++)driving.advanceCar(car,{brake:true},1/60,true,ef.otherObstacle);
  powerPose(e,car);ef.updateCarPrompt(car.x,car.z);
  assert.equal(car.speed,0);assert.equal(button.disabled,false);assert.equal(button.textContent,'Turbo Boost · F');
- assert.equal(eg('car-action').disabled,false);assert.equal(eg('car-action').textContent,'Exit · E');
+ assert.equal(eg('car-action').disabled,false);assert.equal(eg('car-action').textContent,'Exit · Space');
  assert.equal(eg('car-action').title,'Exit Knight Rider KITT','The compact exit control retains its vehicle identity in the title');
  ef.toggleCar();assert.equal(e.driving,-1);assert(Math.abs(e.y)<.15);
  assert(!driving.carContains(car,...plan.grid([e.x,e.z]),e.y),'Grounded exit must place the visitor beside KITT');

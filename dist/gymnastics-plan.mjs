@@ -43,11 +43,12 @@ const ducts=F([15.1,32.5,49.9,65.8].map((v,i)=>{
 }));
 const mat=(id,b,top=.12)=>F({id,bounds:rect(b),solid:volume(id,b,0,top,'gym-mat',true),height:top});
 const mats=F([
- mat('rope-landing',[1.8,3.1,10.15,12.5]),
+ // Keep both ropes in their northwest bay, with room beside the north floor.
+ mat('rope-landing',[1.8,3.1,8.9,12.5]),
  mat('beam-landing-a',[2.0,19.2,9.25,27.0]),mat('beam-landing-b',[2.0,29.2,9.25,37.0]),mat('beam-landing-c',[2.0,39.2,9.25,47.0]),
  mat('bars-landing-a',[15.0,20.0,22.15,29.0]),mat('bars-landing-b',[15.0,32.0,22.15,41.0]),
  mat('vault-landing',[17.5,44.5,22.15,51.3],.22),
- mat('spring-floor',[2.7,52.2,17.3,66.8],.075),
+ mat('spring-floor',[9.1,1.0,23.7,15.6],.075),
  mat('vault-runway',[19.0,53.5,21.7,66.8],.055)
 ]);
 const beams=F([23.1,33.1,43.1].map((v,i)=>{
@@ -68,8 +69,8 @@ const bars=F([
  }
  return F({...bar,posts:F(posts),rails:F(rails)});
 }));
-const pit=F({bounds:rect([13.75,3.2,22.25,15.75]),depth:.9,rimHeight:.62,
- solid:volume('foam-pit',[13.75,3.2,22.25,15.75],-.9,.92,'gym-pit'),blockSize:.36});
+const pit=F({bounds:rect([5.75,53.225,14.25,65.775]),depth:.9,rimHeight:.62,
+ solid:volume('foam-pit',[5.75,53.225,14.25,65.775],-.9,.92,'gym-pit'),blockSize:.36});
 const vault=F({u:19.85,v:48.0,height:1.34,
  pedestal:volume('vault-pedestal',[19.4,47.65,20.3,48.35],.22,1.15,'gym-vault'),
  table:volume('vault-table',[19.1,47.5,20.6,48.5],1.15,1.34,'gym-vault')});
@@ -89,7 +90,7 @@ const entranceSign=F({p:gymnasticsPoint(-4.775,49.6),y:3.8,width:10.8,height:.86
 export const gymnasticsStops=F([
  F({id:'gymnastics-building',name:'Gymnastics building',directoryName:'Gymnastics building · West entrance',p:point([1338,-1310]),target:point([1385,-1310]),height:0,level:0,pitch:.16,fov:72,outdoor:true,regional:true,shared:true}),
  F({id:'gymnastics-interior',name:'Gymnastics building · Training floor',directoryName:'Gymnastics building · Training floor',p:gymnasticsPoint(11.9,50.2),target:gymnasticsPoint(13.0,18.0),height:0,level:0,pitch:.12,fov:74,outdoor:false,regional:true,shared:true}),
- F({id:'gymnastics-ropes',name:'Gymnastics building · Northwest ropes',directoryName:'Gymnastics building · Ropes and game scores',p:gymnasticsPoint(8.8,7.1),target:gymnasticsPoint(5.4,.5),height:.12,level:0,pitch:.23,fov:72,outdoor:false,regional:true,shared:true})
+ F({id:'gymnastics-ropes',name:'Gymnastics building · Northwest ropes',directoryName:'Gymnastics building · Ropes and game scores',p:gymnasticsPoint(8.4,7.1),target:gymnasticsPoint(5.4,.5),height:.12,level:0,pitch:.23,fov:72,outdoor:false,regional:true,shared:true})
 ]);
 export const insideGymnasticsBuilding=(x,z,height=0)=>inside(x,z,localRect([wall,wall,width-wall,length-wall]))&&height>=-.1&&height<wallTop-.4;
 export const gymnasticsBuilding=F({id:'arts',name:'Gymnastics building',bounds,width,length,wall,wallTop,windowBottom,windowTop,
@@ -97,7 +98,9 @@ export const gymnasticsBuilding=F({id:'arts',name:'Gymnastics building',bounds,w
  envelope:F({id:'gym-envelope',bounds,bottom:0,top:11.86}),shell:F(shell),roof,trusses,ducts,mats,beams,bars,pit,vault,stacks,scoreboard,entranceSign,ropes:gymRopePlan,ropeAnchor,ropeHangers,
  solids:F(solids),roundSolids:F(roundSolids),roofs:F(roofs),stops:gymnasticsStops,
  routes:F([
- F([[1348,-1310],[1375,-1310],gymnasticsPoint(11.9,49.6),gymnasticsPoint(11.9,17.8),gymnasticsPoint(10.9,13.8),gymnasticsPoint(8.8,7.1)].map(point)),
+ F([[1348,-1310],[1375,-1310],gymnasticsPoint(11.9,49.6),gymnasticsPoint(11.9,17.8),gymnasticsPoint(10.9,13.8),gymnasticsPoint(8.4,7.1)].map(point)),
  F([gymnasticsPoint(11.9,49.6),gymnasticsPoint(11.9,51.5),gymnasticsPoint(1.1,51.5),gymnasticsPoint(1.1,18.7),gymnasticsPoint(11.9,18.7)].map(point)),
- F([gymnasticsPoint(11.9,49.6),gymnasticsPoint(14,49.6),gymnasticsPoint(14,18.3),gymnasticsPoint(11.9,18.3)].map(point))
+ F([gymnasticsPoint(11.9,49.6),gymnasticsPoint(14,49.6),gymnasticsPoint(14,18.3),gymnasticsPoint(11.9,18.3)].map(point)),
+ F([[11.9,49.6],[11.9,51.8],[4.5,51.8],[4.5,66.6],[15.5,66.6],[15.5,51.8],[11.9,51.8]].map(p=>gymnasticsPoint(...p))),
+ F([[11.9,17.8],[11.9,15.1],[22.9,15.1],[22.9,1.9],[10.0,1.9],[10.0,13.8],[8.4,7.1]].map(p=>gymnasticsPoint(...p)))
  ])});

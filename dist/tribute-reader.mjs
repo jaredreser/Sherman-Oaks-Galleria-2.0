@@ -8,9 +8,9 @@ export function createTributeReader($,progress,open){
  function updatePrompt(t,inVehicle){
   near=t;button.hidden=!t;
   if(!t)return;
-  const key=inVehicle?'I':'E',label='Read about '+t.title+' · '+key;
+  const key=inVehicle?'I':'Space',label='Read about '+t.title+' · '+key;
   if(button.textContent!==label){
-   button.textContent=label;button.setAttribute('aria-keyshortcuts',inVehicle?'I':'E I');
+   button.textContent=label;button.setAttribute('aria-keyshortcuts',inVehicle?'I':'Space I');
   }
  }
  function openNearby(){if(near)show(near)}

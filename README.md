@@ -1,7 +1,27 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Atrium storefronts, smoother edges and a 1980s welcome (release 128)
+## Space controls, separated rooftop discoveries and the gym layout (release 129)
+
+**Space is now the primary Interact key**, including getting into and out of cars, riding or leaving a bicycle, using elevators, browsing shelves, inspecting objects and climbing or lowering from the gym ropes. The on-screen prompts, visitor guide and accessibility shortcuts use the same key. A held key does not repeatedly activate an action. The former E shortcut remains available as a compatibility alias.
+
+| Action | Keyboard control |
+| --- | --- |
+| Interact, enter a vehicle or exit after stopping | **Space** |
+| Accelerate | **W / Up** |
+| Brake a ground car moving forward and hold it stopped | **S / Down** |
+| Reverse after stopping | Release **S / Down**, then press it again |
+| Brake in either direction, on a bicycle or in flight | **B** |
+
+The on-screen Brake button remains available. Native buttons and menus retain their own Space behavior, and Space still launches the pinball when its panel is open. Car exits continue to require a stop, a safe landing when airborne, and room beside the vehicle.
+
+**The gymnastics spring floor is on the north side, and the foam pit is on the south side.** The light-blue floor with red trim keeps its full 14.6 m square size, and the pit keeps its 8.5 by 12.55 m footprint. Both climbing ropes and the scoreboard remain in the northwest corner. The rope landing's unused eastern edge is shortened slightly to fit the floor; supported walking routes lead around the pit and across the northern mat.
+
+**The T-1000 and the Ice Cube Field Office discovery occupy separate roof areas.** The complete office and drafting display move well away from the skylight, with the solid roof hiding the office from the atrium. The T-1000 remains on the east-side solid roof, matching the rooftop cassette's clue. Their existing identities and classic-era availability remain.
+
+The [release preview](tools/reference/roof-gym-space-129-preview.jpg) and [verification receipt](tools/reference/roof-gym-space-129-checks.json) record the new layout, roof sightlines and controls checks. The input checks execute the production handlers and vehicle frame code. The browser review checks seven HUD states at six viewport sizes. Native scene lighting is approximate; these checks do not measure browser GPU performance.
+
+## Previous update: Atrium storefronts, smoother edges and a 1980s welcome (release 128)
 
 **New visits begin in the 1980s.** The era buttons, Directory selector and initial scene agree on the original mall, with rust carpet, a brick court and white rails. Explicit links to the 1990s and 2000s still open their requested era. Copied 1990s bookmarks now include `finish=1990s`, so they keep working when opened from the new default. Lighting choices and the existing time-travel rules remain.
 

@@ -56,7 +56,7 @@ export const tributeHistories = {
   cube: {
     title: 'Ice Cube',
     connection: 'Encino · Later family home',
-    body: 'In 1987, Ice Cube studied architectural drafting in Phoenix around the time he was recording early demos with N.W.A. He later lived in Encino with his family. The cassette holding down this blueprint brings the rapper’s two interests together. Look past the board to see the atrium roof drawn on it.',
+    body: 'In 1987, Ice Cube studied architectural drafting in Phoenix around the time he was recording early demos with N.W.A. He later lived in Encino with his family. The cassette holding down this blueprint brings the rapper’s two interests together. The drawing shows the Galleria roof and its stepped atrium skylight.',
     source: {label: 'Pacific Standard Time · Ice Cube on architecture', url: 'https://archive.pacificstandardtime.org/past/artinla/presscenter/19_ice_cube_eames_alert_12_7_2011.pdf'}
   },
   jordan: {

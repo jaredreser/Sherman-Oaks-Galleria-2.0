@@ -4,7 +4,7 @@ import {mallFloorRise} from './north-garage-stairs.mjs';
 
 // Keep the complete prop well beyond the glazing and its beveled sill.
 // The opaque roof beneath it hides the raised face from the atrium balconies.
-const puddle=Object.freeze([232,213]),roofCamera=Object.freeze([239,213]);
+const puddle=Object.freeze([250,253]),roofCamera=Object.freeze([257,253]);
 const fluidYaw=Math.atan2(roofCamera[0]-puddle[0],roofCamera[1]-puddle[1]);
 export const liquidMetalLocation=Object.freeze({
  p:puddle,height:roofSurfaceHeight(...puddle),eras:Object.freeze(['brick','photo']),radius:1.05,
@@ -14,7 +14,7 @@ const mirrorOrigin=[87.9,167],mirrorYaw=Math.PI/2;
 const insideShop=(x,z)=>[mirrorOrigin[0]+z/.31,mirrorOrigin[1]-x/.31];
 
 export const reflectionStops=[
- {id:'liquid-metal',name:'T-1000 · Liquid metal on the roof',film:'Terminator 2',where:'Solid roof beside the skylight',roof:true,outdoor:true,
+ {id:'liquid-metal',name:'T-1000 · Liquid metal on the roof',film:'Terminator 2',where:'Solid roof east of the skylight',roof:true,outdoor:true,
   p:roofCamera,target:puddle,height:liquidMetalLocation.height,level:2,pitch:-.59,fov:42},
  {id:'missing-reflection',name:'The missing reflection',film:'Buffy the Vampire Slayer',where:'Cherokee · Level 2',finish:'photo',
   p:insideShop(-.67,3.61),target:insideShop(.02,.20),level:1,pitch:-.133,fov:53}

@@ -68,6 +68,7 @@ function harness(){
   walkFov:69,leavingPhoto:false,lensShift:0,finishChoice:{value:'photo'},
   cars:[{x:0,z:0,y:0,yaw:0,pitch:0,roll:0,speed:0,canFly:true,flightMode:'drive',flightBlend:0}],
   bike:{on:false,active(){return this.on},advance(...args){calls.bike.push(args);return false}},
+  gymRope:{active:()=>false},
   pressed:(...codes)=>codes.some(code=>ctx.keys.has(code)),
   isFlying:car=>!!car?.canFly&&car.flightMode!=='drive',
   atLiftElevation:()=>false,liftMoving:()=>false,inCabin:()=>false,grid:p=>p,world:p=>p,

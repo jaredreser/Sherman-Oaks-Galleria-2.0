@@ -1,0 +1,3312 @@
+{
+  "schema": 1,
+  "release": 129,
+  "status": "PASS_WITH_DOCUMENTED_RENDERER_LIMITATIONS",
+  "createdAtUtc": "2026-12-07T23:43:57.641040+00:00",
+  "scope": [
+    "Separate T-1000 from the Field Office and Ice Cube display",
+    "Hide the complete Field Office from atrium sightlines",
+    "Move the full gymnastics mat north and foam pit south",
+    "Use Space as primary interaction, including vehicle entry and exit"
+  ],
+  "sourceBinding": {
+    "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+    "runtimeFiles": 289,
+    "runtimeSha256": {
+      "airwolf-plan.mjs": "011264173e330a622e4cde3890103010b46b20fe9aa3e1692ca812e6cf5f3375",
+      "airwolf.mjs": "6065f15a023c9fbe583deaac68d9efdc9a8aeb74b079c16ae2f056bb171bedb8",
+      "anchor-store-sign-traces.mjs": "09c692f800cdeca03c1acb9b5f10fd864e34dd9b435ddd42c58599247ed0db29",
+      "anchor-store-signs.mjs": "8cf3df198d38cac56bab7d261ad8e52e78e69d87f307bbae6b84b7d9bd074188",
+      "angelyne-corvette-plan.mjs": "10b1546dd25d97e8d499fafe1c02176dfbeded3c35eaa0a496a03e0c5a296090",
+      "angelyne-corvette.mjs": "e56488aff2256df3a10866c12bc9072799b0fb7c510dbfbbb8571fe01c7d7c96",
+      "animation-studio-art.mjs": "4949c64a223aeccea7d204fb30c171ffc6435f02183427b058c1680be19bea8a",
+      "animation-studio-plan.mjs": "5285a386f9924f45afced2f76ee25f9d304d42d2329b9ac191502e1c053424fe",
+      "animation-studio.mjs": "ddf6596b0e30dc96f3148ec72969aa9d826becf6ade52a1d880cea4f72952962",
+      "apartment-lettering-traces.mjs": "248600262fe8ce5d29e61d550aa5b55128cceeab1406f7d4fd89bc57744d6b4c",
+      "apartment-lettering.mjs": "bd3a98ecf14e04eebbb9b91d1bdca39fa6a1137da74c991494681e752b2d5b63",
+      "arcade-art.mjs": "ce92cc8f670fb4a333f2552284eba0f1a36255d9f6095dee5c4a8350534a725e",
+      "arcade-era-art.mjs": "658fec94c3bde48b8e7796e9b23143d73cf1dfe7cda0f47b5d0957912d690d9e",
+      "arcade-lineup.mjs": "14c1ccc148053abe407852ff8f2cbe8265b87a75a2d4f2e01a508a4e4f546f75",
+      "architecture.mjs": "d6f06c8a5fc323c36ef52f4a0c8e483bd580dc6263cb7d188f2ec1f6ef888cbc",
+      "atmosphere-sky.mjs": "9886f393d1ec6c7832ff613a9e365b7392d05f501c7693004d3d14fe18c29135",
+      "atrium-finishes.mjs": "4cf3f2a4b68a44e54cceeb8d86ac0f3cab31ac1928f97dd34e674568838db666",
+      "auditorium.mjs": "0e7888507fffa09478eab33944c887bfef5a20476dc33a7975e249e71cc27c27",
+      "bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+      "billboards.mjs": "878ee844c345b00c01fa5a0d423c1619b258ca468e1e7692a08965d912979ba0",
+      "blockbuster-video-plan.mjs": "60728f45ca5e87b8e19fe84867e1ab65c15816257b09ea334da328dbc3f18ce9",
+      "blockbuster-video.mjs": "680cccff04f3fb2d4e98e0dc076254c89cd1a992866cb2f659f49dfdac30e68d",
+      "bus-stops.mjs": "66dc021b19048e09619cf9d5cd0f4fc1a7c6a2296c1a3e21280d8fa4bd831d48",
+      "cadillac-display-cars.mjs": "396bc3c80a665e9fd9d79249f9fda01bf90b2a2ccd51ee984e86b0b96799f1c3",
+      "camera-window.mjs": "b4428b9204e6bbecf96fb8d58b65fcea4b1ee90839b66bebb91e54b6e48b3a29",
+      "canyon-cabinet.mjs": "4736c0ceaf9bec7e1343f878146a69f3885fdb1bd46c2b44a245fe479733da13",
+      "canyon-flight.mjs": "4c4633eb9caa99b18b0dd3dbaeff61934ab49fbcee0752ef0394d5af14f92358",
+      "car-camera-clearance.mjs": "5bb4313bbad500bb0175982f389972787a647d0015eb26630d405f50aee15219",
+      "car-mixtape.mjs": "96e33fffc1c4b83b842fb2fa969c7ca536182421e8d2d38abed9b45223c48b66",
+      "casa-de-cadillac-plan.mjs": "be9d70c46dcfc0b63ef7ea4d2ef106684476c605acd8708e90cbf483ee863dc1",
+      "casa-de-cadillac.mjs": "0d5bada136901016333a2be00a0a97fb371c37b1587057ebe59ec9bc96693d1f",
+      "castle-arcade-plan.mjs": "02cf78daa2bbdf50556e328cb8e42ae9170fc3eb26aca2b00eba00d82f5f382e",
+      "castle-park-plan.mjs": "d1b2043e2d9faba76dd284735e7c680239592c408e817216836ebc8146379e32",
+      "castle-park-prop-specs.mjs": "94490d15d61e691c6b4798eba169372b254060634e02055106c3ee33b948ea12",
+      "castle-park-props.mjs": "1954bf32db2d62ed57020bd9fd998186c1b23f3c542024209e70cfe90cb1a075",
+      "castle-park.mjs": "0c673557655137fb9ab014f9d483151c7bf0e11e48eb18f75ca3e0a8a9048d6f",
+      "cinema-programs.mjs": "71862abe01475746770acefe5e395bcdf4f6bd0a683abf8aabe34f251322e578",
+      "classic-retail-sign-traces.mjs": "88944319b75a07d3d63e75b9948caf036b66a051b8960e8ce62f6549151cc28e",
+      "classic-retail-signs.mjs": "1419b8fc81fb69e9e8fc08a295b2948a3a01cfcda68cc64217ed8a73c2d0897d",
+      "controls-guide.mjs": "aff6cf0667aa71e632cfb73b089d6afba8fabd5cd8a623c96dceb0de92764214",
+      "corner-office-plan.mjs": "54cd8251494905d6813b17c6418e21a846e813a068fa9f1659f298e8f3ab53b7",
+      "corner-office.mjs": "6e7eb3f32209172e0f802240e5eeeb8bb88add9cc1a323704bd9899d52894b20",
+      "courtyard-apartments-plan.mjs": "1374a45ee06d6d5ef1b04682862c08a5019317234895525d313d9581e80fd735",
+      "courtyard-apartments.mjs": "c1e29033e0259670ce3e6e51452e34ed25f61fe502f005dba45778ce140025fe",
+      "courtyard-marriott-plan.mjs": "880b67c6ebf4bab3ca016351109f1b810e495c890e9d86af460a5ca202736674",
+      "courtyard-marriott.mjs": "c4377367fd143ab6c275d4059b1fe7e0a940d4ab337af49ce04e5f17f9902225",
+      "curated-directory.mjs": "c1144c4e899f869b348819f1de969addd3ee528ff14973a62cd75a7f7040a742",
+      "delorean-flight.mjs": "7e3a9c359d5c4efb8630b7a39561b6b61ede1337162dd8d9ba308cf06b30f2ed",
+      "delorean.mjs": "4202d84b9181ce4aba3c6ed6622b3d460ea0a0121afecc73d86c40833c00214f",
+      "discovery-reward.mjs": "58b25a3134198e29568140bcb5feb6c6208f9c228a5168294ed8af42ac001f02",
+      "distant-landmarks.mjs": "56009d04a2b610b6f30c4a531cbf2d5978711d87481a017f56e4c7a7b81cc11b",
+      "distant-neighborhood.mjs": "f6b10623e8758b4b9aaf64052a8a79749f369821d39faefb7947d612c19c3545",
+      "distant-ridge-plan.mjs": "21532b9e2d7ec335f8d36a22499ff15cd36cc05d89ae60f357f174d410d3abae",
+      "district-palms-plan.mjs": "5af8f372bae0a3493ee4f4a4774932fc973ad236fc0aad1c7e18b3224acd010e",
+      "district-palms.mjs": "6bb6456b384dd630683a58e4b1d44359fb4b9d7fa87e300024a3395f635e3448",
+      "district-plan.mjs": "9b00b6c0d71090dff1cbfc5534bb0e5376597dd9fff9901f39a2f202a165380f",
+      "district-scenery.mjs": "fd20e841ff1df82042be20ee0e775b2088d8cf2f063605beca7aae35a791b4cb",
+      "driving.mjs": "c0b51118c880bd855ef72cba51ce2fc231b1e16cfa81e44f400d353d53bf128d",
+      "eastern-house-plan.mjs": "3318e095e5441a1b54ea8a165c4cb9c408d3e192b7109ff0f22f14887bfa101d",
+      "eastern-house.mjs": "62d84c0a623d0d1d74a6e0d99d723279745f572648a5376ed92cbf3f7116e0b3",
+      "encino-car-wash-plan.mjs": "e2f29d36c57aa1b78f2181090b4e111c95e96d41d3e0176a8288f0a7f074b0be",
+      "encino-car-wash.mjs": "460c608d5d16b8de5b73237917d39f1085d7c2c6d208e5d0b301fd90bf7ef35e",
+      "encino-ihop-plan.mjs": "3399c515dd2e8212003250037750bd9965db9d32ad009c45dab1429de2c85454",
+      "encino-ihop.mjs": "34f41457374a58955ba8cf219cf5292bae02b3c0019a92640222b702f01eeaca",
+      "encino-mcdonalds-plan.mjs": "68fb982fb9b28d22dfa0cc38a0e8e50765adef2b07579b4a191efc919b264a08",
+      "encino-mcdonalds.mjs": "7974380037c571cd764d7997911c6d4ee937d23e13ee3dd6ad80875008f185d2",
+      "executive-parking-plan.mjs": "e5061d9ed02e689e87fa6c814c04dd0fe362d326ff5324e3546283c8c3ab11e5",
+      "executive-parking.mjs": "6a87d9e520404a11ce83ab47b28aa3a79ae92f73800ff075d415bfcd2f7bed87",
+      "executive-tower-plan.mjs": "e60c1322b33d7bcefcf873134e85d89e6d458f9aa6b8f2c5ddd82d7d5b961ddb",
+      "exploration-activity.mjs": "3dd9377ac9dba2cff04d715d1e48342260c5bd885f8a3a0400f58a1c664c42e1",
+      "exploration-catalog.mjs": "c7f27cb18628f5c30beb8e085f51f672c3c7fe3eba9b6d65b558ba2f2af4335b",
+      "exploration-progress.mjs": "7b7303b045a16ba9f606fa765a24f93e60596e500f93ae216408e67a3a0bd4e1",
+      "exterior-tree-growth.mjs": "053ebac30d2ef00cc7bd13bdd78f76a9b2adbd6890246a5e3290b2af846ab570",
+      "exterior.mjs": "85863b8b32649bdf29bb13d7d0df5bd2247792c260e53fa36a49e2d542fd61db",
+      "fashion-square-plan.mjs": "8c2f9b02cf02ec4dcfa90f9bbc490a16c0e2da15f4e10ec2510d1149e01eec14",
+      "fashion-square.mjs": "1c4b483160822adc4a4cdec467635e3a0e4d0853ffd729e95e6ab9c0dcc0c08e",
+      "felix-pinball-art.mjs": "13ebf768680bd9be5ab418c126b19ec54a5de101ca019bfaf8d955d95c054670",
+      "felix-pinball-cabinet.mjs": "e4d8dce407108ac503d28d3531caca0429ac9b4242eb42661476f09a57a1c19e",
+      "felix-pinball-plan.mjs": "633a29c9bcb6a85edac22ce87f3d1faa6aacd0260568274f292c969e1f422613",
+      "felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241",
+      "film-curios.mjs": "eb33232e823c5340e91122ee61fe96674620f03f29082040efc5e178f5897e41",
+      "film-kit.mjs": "227c4c7b8181cf3bea69b3b542878c55cbf0264528f54c86646d82ab55628424",
+      "film-phones.mjs": "616eef7455895b7af5c6f370e72d0532cea9b3ac2f714c78a397c6b1ba406c07",
+      "film-reflections.mjs": "0654b5effa992bbee1102493c8dcea82737afae048dd5ca288e8ddf4441d8cc8",
+      "film-shopping.mjs": "7436c9025eca9510c8b01537d6634feb97019c8c6fc7164ac2e209803dbb072a",
+      "film-tempest.mjs": "cac75d511dc0f59d84683f3bdac24983e3ee8b9a4978345e286691c777416cef",
+      "fire-station-plan.mjs": "7c8d76a413576dd02b8956dedb0085428d85538a5969e03347a829c2f1d5a2ca",
+      "fire-station.mjs": "838b65c95a226667fb24125d4ac367f92bea4da253ff612cd45be59bc2c8b008",
+      "fire-truck-camera.mjs": "66797c958d6d6889acc4374e172ec1a12a8119a5d21e984751edd368a8cb8aa3",
+      "fire-truck-plan.mjs": "874ee7e69bc36ec9b0382fc9c505e87f116e026423cf0c0b9a6c1128f95d4585",
+      "fire-truck.mjs": "5af5d924d740358eea7f525b67e2a510ef9bb23c2911c610f061dbb6427c7967",
+      "food-counter-details.mjs": "cc6df07712724527ff4d85061f6442b6d2d17d6b37979297e2c097b15190d9d1",
+      "food-court-plan.mjs": "74311c5bdf3ead22640abb4ec95fd6b9dc2b53884c80ce08e39517c1621be44d",
+      "food-court-tenants-1990s.mjs": "7681fa904dbacc94ca842ca2f20d3507bd2091d13b9c242494dfce4b7e94df4b",
+      "food-signs-1980s-a-traces.mjs": "2df1f8d463bd1cc5ece1710ecb0789eaedcf9ce739fc54427b89dd149d46b8f0",
+      "food-signs-1980s-a.mjs": "09c7d9dec30ce89178c1fc3df41c4904a806550b023517d1d5103eea04a3e665",
+      "food-signs-1980s-b-traces.mjs": "f6fdad81e8e97e55ba31e4eb112f1c2f579da426d59a5c057a2731e3b474c74d",
+      "food-signs-1980s-b.mjs": "b58d76f9afc2954f53e525ccc730245ef53b7ab240eca0be5acdc40e1f4ad9ab",
+      "food-signs-1980s.mjs": "98a961e25bd675a5e1f1a10d51c30ab2aa9cd0ab0acbdfd56b3ebae4edafae22",
+      "food-signs-1990s-a-traces.mjs": "27552a9465ba88b6669d437a78226efa7f2edd85ae78b9c5453cbc03d47abf3d",
+      "food-signs-1990s-a.mjs": "ea62ee5c056bf8004f1228023ae5f850cb921b2c4b6439ff0a7fbefcd46d781c",
+      "food-signs-1990s-b-traces.mjs": "8656f974fc0d8f902a8bb3ebe524c9829365a76d5e1f355eb76876a6005f9111",
+      "food-signs-1990s-b.mjs": "45005558e12ec2d11d307de5f02e3f820500e19e0d703df2fde1378e664b9236",
+      "food-signs-1990s-classic.mjs": "e225ac8054eae5eceaca2ae448a081923addebd865a736d6eea45a63371b6374",
+      "food-signs-1990s.mjs": "5eba6ff5306fb409eee7bd8a3603546e767d0a0a62e1e773c2f16ed59b4c1bea",
+      "freeway-passages-plan.mjs": "2fe737931e5478c3f27649ed2cf261dc52804ceca27208f8b8efc3d94e0a1193",
+      "freeway-plan.mjs": "322124ee66c52a16cf218014466a1d0d63fe96766eedfe565d5851e78508c2fe",
+      "freeway.mjs": "cdb26ac4f5f536e49bac4bb9deef5455d55e3624ccda514b723478763e577550",
+      "galleria-branding.mjs": "bf8695ea9404d3a0213a050a1cd362381a66a9fcd016380f3c10b43761adc1aa",
+      "galleria-history.mjs": "dce6bde9c022669ac5d89787e70382d56360820a5b17346f829007df236c1cd1",
+      "gap-shop-stock.mjs": "4a46a693626c66a33e4215768206f19fab725c9fc59451d6c8ba0f7571a6c590",
+      "gelsons-groceries.mjs": "ff443a0ef0c764af2be5ccb4f3bb1b494c06d011aed823093842b42bac9076e5",
+      "gelsons-market-plan.mjs": "2fa9384cff4971a1b0bb58af3ca34b8ef046ecdc6ab35432d400440481deb8be",
+      "gelsons-market.mjs": "255ae02df47f8295227cc8551bc1f3e9850b7b8e2986500ed302458c25611fe1",
+      "genesta-park-plan.mjs": "1330b93b995c41e4436fe87e21db84053b6e7021700386d04309ecfd723b236a",
+      "genesta-park.mjs": "2c0b16d7308b320e16db1e8dff5dbf7b4989cb0f0d49c67be8aacf9acefb997c",
+      "gymnastics-plan.mjs": "26b50adbbd3c76cdf746d9aa41832b10aeb3222da128a32d680dfd03e032ad9e",
+      "gymnastics-rope.mjs": "37c3d7aec8052c5aa446e5124a2eef34dd81aa45c65039f81feab0cd9e426a6d",
+      "gymnastics.mjs": "59b1e71dffbfbf5192b59d9540121f70b8f173fdecbb32dc949ae25a4c021c65",
+      "hayvenhurst-corners-plan.mjs": "604bf1a3830e24e3033bf350331b72e4052cf7ae432f32d04747159d5130252c",
+      "hayvenhurst-corners.mjs": "5d2fce008c3f61934b63440e5c748693c56e91b712cd7a35d458ee0248afcb58",
+      "hayvenhurst-estate-plan.mjs": "af70aa2757042ec3830a60c0096efe207a3a679b941cd9821d59950d52c1d0e7",
+      "hayvenhurst-estate.mjs": "6f1a11915e4b79bd6b72ad49f8ca68eeba4072176b246a1e381a6f8a4a188a74",
+      "hayvenhurst-house-plan.mjs": "124da03adb826440a8b57dc46d14a7d020eafe8ac3c0e24d7b0651587362dfc6",
+      "hayvenhurst-house.mjs": "e876d9f95f13865e555c5f9c7a2cdde42380a1cde2d85d8198687bd9c7a4bb04",
+      "hayvenhurst-memorabilia.mjs": "6311970a65cfd1184d8c144cb9e375531b29dd38c7e403147768ba64871514bd",
+      "hayvenhurst-road.mjs": "494b83424b65245781e6b35ae69a787750d73dcf225a9d1333ee1b1a162cb6ec",
+      "hidden-film-vehicles.mjs": "ed516166c2e01251c86840bd4667c89c91d130572b30c2a24a0a8dd8a7e07efd",
+      "hidden-tv-vehicles.mjs": "a928a4916daca4e0c73b95cc17342fdc4f248887f6645f59551d3979dbfecf7f",
+      "hidden-vehicles-plan.mjs": "de9aed3d7a2180fab189b07403fdf5123fd1d2e248f13d5c9d6a298f461f9ddf",
+      "history-reader.mjs": "4eed75ffa898d40506b3223ebd151eff6b82f4c8e15b1cda394b7d820bb7e5fc",
+      "history-wall.mjs": "42b4c6471e88acfea5bc867eb1260e02a2d565407e4c8edf43dd96fb6bbfce5f",
+      "holiday-court.mjs": "a852d3aa77eac58097a54137aa638190d08b007b161f1daf48d1f600d1e149b2",
+      "holiday-santa.mjs": "b1825040826f4aaee598b1379a3988958a83ce2eec38315447edd9eb8448aef2",
+      "holiday-tree.mjs": "65017bd5210cdb3fff2a4e9057cd5bd62ba0630d61b21878fd70be8e88bdef38",
+      "holiday-trim.mjs": "e9bad44e9954bf9945470403e8e12a8f15791dca5a7c45d0f8ef68dd196a6c22",
+      "hot-dog-period-sign.mjs": "665e7e3397d81f68db425d94b7202cddc216afbb4b73c3cabe9b8c6ef36fb23d",
+      "hot-dog-period-traces.mjs": "ac08eca25212ac0445ce7b0e1b1f68f9ae062c7e88c99f679f3777a779c716f3",
+      "house-of-billiards-plan.mjs": "925d45d282f59e552d6d2ff4597cce7dd2ad3f97c6d6d4493ce1013e8d92b1b7",
+      "house-of-billiards.mjs": "7620ab1c494cc1b18a4d245d2399680b6508d256c311ca403b834853c2224154",
+      "imperial-rooftop-plan.mjs": "8a4f1bbc82defcd493a9ccea286b15fc53ba50977843bf2da66c167f41385ecc",
+      "imperial-rooftop.mjs": "5cd1fd62084c88eb958c907de44ca4e8b3d9fb9a2ad4e17f8ea601da853bbb8f",
+      "index.html": "1b16d078bb983a470f221fea9489e07cf2b81ee86e3aaf5c093f55a2ab10afe3",
+      "intersection-furniture-plan.mjs": "b9fd6025e9adaa55562efff6e5e12266c183ed77c1feb38dc8a99b8e746fc5cf",
+      "intersection-furniture.mjs": "822553d1e6b5a38733414549bbf540d2c2eb16d07298e2b1c6f4b38212f85532",
+      "la-reina-plan.mjs": "b917bf82790ee013e705f41e7cd7639865d03331c397f8e44ee7e7bc6573cb1e",
+      "la-reina-program-art.mjs": "1a048350af99eabae25515ab4cf95878f9fd7a6bf42b40e544269a8652372335",
+      "la-reina.mjs": "68156068f7e6adeef2030efefe1fdff82fa5ce2428eb44fa3a6dd35e7d2fe4ea",
+      "liberace-house-plan.mjs": "6b07d8d28929d8f8ff52b035b0beecdb63a15335c01dfffab6aac2cddad83763",
+      "liberace-house.mjs": "8e37b8b34f8fc93cf0af1ac1c590309e0c4ad536afc0b97af0eff09bb0470fbb",
+      "local-street-paving.mjs": "9bcee2e36660c31094c263895177de6c7d940d1b34473b05146ad0f34322c426",
+      "lower-plaza-plan.mjs": "4f122d62c01a6ae5e12c509625d7377fa88340a78a57490c5b16431f4ccb5209",
+      "lower-plaza.mjs": "1588bb2e614c6ee770b682dd96bb5b3bcb63549fd823e8687454b92b049f0be5",
+      "mall-lighting.mjs": "bc3592e2258dd02fac3c62be14e7c8f7dd115c9eb84bf07eae33db8dcdaded08",
+      "mall-sound.mjs": "e85dbc62754b493f2f97c3ec62a8a2714981ea77ab608c14f99346e4cb3b6e43",
+      "marriott-logo.mjs": "f029c04116163a4784704043bdab703488fd962d78e23d458b10e1e6be22070a",
+      "mcgees-storage-plan.mjs": "807287099b6ddffc375e0760e3dd7a15793e5bd477ac350cc83fe1556199b3f3",
+      "mcgees-storage.mjs": "8beb7f99cb3f1e0cc57c591c9eee82bbe669e5a8b0cf3a1ad93e55082d2e3569",
+      "mobil-station-plan.mjs": "fb154da90ff30769775d0e9535d30e10c11ca33d53388d3f452e76dd51d665a2",
+      "mobil-station.mjs": "e29283f326e42e6d65475d12ca4aaf963696cd16b48ce74eeae1314aee7327f3",
+      "modern-circulation.mjs": "0facce0e07d900f99de6bc665fc1e42dd583f4fde33bcd92b366b8f2955f26d5",
+      "modern-footprints.mjs": "8233966b48a269233ada4e850c484b9f19e1f8af69e2aa4a0dd8b11562f0e16c",
+      "modern-galleria-entrance.mjs": "90c36d762433696ca3695e04c6ea432e4ffdf22f905ca36d302d2cb39cf5e359",
+      "modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111",
+      "modern-galleria.mjs": "61d926fa45494d1317672400f61abdceb34a41bb03b260364c1467737b45c3c8",
+      "modern-holiday-court-plan.mjs": "d5f7e79ed21f690b9d04d03e1f59dbe943c17d3117f876b9424f9a9d94d5370e",
+      "modern-holiday-court.mjs": "3ca2b8d568c9a817f6dc9f18e4e979e92637fea6c4b3f42f4a8a89161de68782",
+      "modern-plaza-outline.mjs": "dba4424deb43d8db378c36eedb40ae3d436a9341bbf440c5fd02e5827fe862b3",
+      "modern-store-sign-traces.mjs": "c517e42dca0af959dd3f6e2fa5fce3bce970c31da3a329ff0453d6eb9c378876",
+      "modern-store-signs.mjs": "4022a8899daf8e814592751742e6d37df2aae22ee0268494d1e1c95422ea6f9e",
+      "montana-bank-plan.mjs": "d8f40ec760ba8456c5fdc05bb828371637436f236b7e49d0e27a561a5ed60939",
+      "montana-bank.mjs": "77470300772edc4ab3b091113bbf82d6965abae77fdf7d82a8bc9c973921c4aa",
+      "montana-realty-van.mjs": "1caff68e9b83b5e2afdbd2aef63b87dafc91122af465951fc315e8c68c2c20f8",
+      "motor-inn.mjs": "b3e8cbd067c53df201562d3cfafb7b27abfaf46acda8ab43b87f1571f56cb44e",
+      "motorcars.mjs": "29b39b5434c1be7c85ffbd27bace86822c90d68ec99da674a82381ae98045444",
+      "movie-locations.mjs": "50a47a76e18b9f0150796970de75b8f200bbffbbd7e7b67680401d5c4ce417ee",
+      "movie-vehicles-plan.mjs": "a5fb7c889d66e4b6339084b38d6c5e47622c557bae1e715f1e98882a83d076ce",
+      "movie-vehicles.mjs": "cdd8dc0c3457d42a86d31879d892a95fefb1595a616dd9af7f1d53ed0ae0e27e",
+      "mulberry-pizza-plan.mjs": "9f4afd60305c570eb9e232c594510cdb177a09091d12465feb6fe2d5828a1bfd",
+      "mulberry-pizza.mjs": "2f3e7b70a49fa3847bf1038728b376af43c4acf2c0537374dd00fea50dbbe5ff",
+      "neighborhood-infill-plan.mjs": "d701c4bd0526a6c2b9227b4f1161cd3c84d13baea1260c8c79ae1809a4465e12",
+      "neighborhood-infill.mjs": "0f8848e0a861e2ff43b0294494c14e574c715f2365f9fc7160e9ad48a88cd0ea",
+      "newcastle-towers-plan.mjs": "51f44934d8100651c814fb8bdd0e1e6612f57df0da562c7187df5f36653b14b2",
+      "newcastle-towers.mjs": "02e0b2fcb277eaa74cf7cff301ad3604a1ca19673ca334436613484e475d564f",
+      "north-garage-stairs.mjs": "f32227eb74f4b948060b4af3c3e627a78f9ef8d42a8a92e49b21b392fccf11cb",
+      "north-parking.mjs": "cbdc01f841028e78d62ef0a2671d2d8d6bc5f29f864fb62bff03958000901ab0",
+      "north-retail-plan.mjs": "56521af8149bff74e5864e94d0fd88d9a8ec1b7c8c009e0e9840ffba13038042",
+      "north-retail.mjs": "52651bdee466203a15539e6eeca9146ed45a59e4d7412dceaf82869ba054f8c3",
+      "optimus-prime.mjs": "cd46608daf4f92f1df4e15bd87553c261e990312ce8e5f60abbcc8c9d4119c17",
+      "outdoor-payphone.mjs": "35b26bcb70cdfca1c05fc7fabd85479c39038492c792aaf3fdd3278df43f387e",
+      "pacific-theater.mjs": "f32a876984eceac1ca92f7d3f605898a6105dfb7acc097cb1f66f2fa13ae8549",
+      "parking-mural-art.mjs": "508215fcdafdf4277cd35a66ee287947774d5c94f07c536d5095df4d51f97670",
+      "pioneer-chicken-plan.mjs": "4d54e03412038b543d6e945ba169db988b81f28b55b65ceb888bdc7d072e7684",
+      "pioneer-chicken.mjs": "fdf75e07333ba6e55b760612ace2aacf4a3c721524a801f1e80c5ea3022ffdcc",
+      "plan.mjs": "a7392d2e1607d3c8f6ebd68f438a4485a88f69f7e3f4472579c1fcfcf0467f37",
+      "progress-ui.mjs": "19771291207728eaca3077e2c8c7095f18fa2ffb8198182485800d152c67c403",
+      "progress.css": "1f5342ccf22f6a7c4d58aafe76520c1e30dd135f2d4f770c1a3525b03b8334e3",
+      "protector-display.mjs": "b3fcd8003ffccf3c5a3d2ec3a0a492d2c966eeb59bb6e5a00e0290c581e941e9",
+      "regional-access-plan.mjs": "ce137b6d8bb8afe6c8d3ac6bf3ee9071e9ee9a06f90dabb0fb5eb4c17130614d",
+      "regional-access.mjs": "e2c67463f6ba5685585d1e41050e1e1fa923e1edebbe27bc0af5d8cedc81db02",
+      "regional-roads-plan.mjs": "81efd0ab348e2abf7e3e88386e00d762343916b7fcb7d7be03b93e4e4281e6e0",
+      "regional-roads.mjs": "b1fc47fd04bb6dcd9082490b8bc9b329d9338b5b03d7b40c5890235af421edba",
+      "remembered-games.mjs": "6ee28f73c84cbb925cc7dc7704b903b62446e0dcd714c06b35ef39b0300e373b",
+      "renovated-food-court-plan.mjs": "560c965b90c00ee968b87ec05e8c1c3ea2f65c1a8e8ca1fa3b6247eb8625de5c",
+      "renovated-food-court.mjs": "8ed3be049832491913e66439ece78c457c28b799b50a98b2f21d9ff23cfc787c",
+      "retail-branding-data.mjs": "f27add44453d8258771235ee088f5e9a06991c69c09c0f410b676f02e33f57d3",
+      "retail-branding.mjs": "72ca23bf54a599ef56d80697ba2ae49657416cf2543effe75ad90cdbfd511417",
+      "retail-tenants.mjs": "f306ba9e7c468bf40c73054cb480bc7c111ea4820b59cf2ba401a17898513c26",
+      "retrowave-environment.mjs": "68ec91397510d6b82e2daeb306faeaa12e5c6fb776652dc337011c2862393be6",
+      "retrowave-sky.mjs": "f8cba4bce22fff726d8cb6c29718fe4d7fbbd8496fc27759865ccb81131557d3",
+      "road-grid.mjs": "01ff208e4216cd9245465c91a33ae619e824be6cb360fb99a5f61c6dc16b3022",
+      "robinsons-front.mjs": "a535a15277add6f81e439b1c7ce4ac4b1438d3a958fb46f60736e66fd07a5765",
+      "roof-keepsake.mjs": "29dcae0a5c6f29933ad529e1de65d3c760c9456e5ec7f17afa56c3f54bb6de18",
+      "roof-mixtape-player.mjs": "4578e06d0145fd80f800aa78d6640872bdf6dcd6c3ca68a59ea9f86ccc679e1c",
+      "roof-walk.mjs": "9aa7bcc37c0900c39e123585d37da08b164ce7ef5c6cde10016431e18f6ee08b",
+      "scattered-houses-plan.mjs": "e9176792227779b073d9bdb47cc89d520c03d5dcae88fbdd17b8dc88400ce167",
+      "scattered-houses.mjs": "359abf884412d76b84fa27255c9d89b7fb779ffd7f1e2ed1c738f5058e748572",
+      "security-bot.mjs": "272cd465c7e1f914d86e1527023bf13a3627a6791fb9a5511b1a64e30285066b",
+      "security-showroom.mjs": "6e7f8f209e10fbc891049120cfacd5469e2f4fed2747ea3a8df911cfe5b3a42f",
+      "sepulveda-apartments-plan.mjs": "03ddd84b6eee2169e013dbc7cca6e4bd3a9fb238bd7983d3f79f5b986d29418d",
+      "sepulveda-apartments.mjs": "afe93424dc930a058187d26d58bb1cc045fe4b35e46bae9c1f6a4040c2ac7e6c",
+      "sepulveda-basin-plan.mjs": "950c8e7295ff421dcbe089d34b4c4a27db8edf3a80c76a06974ef80c1209acc0",
+      "sepulveda-basin.mjs": "93bc179e21a450b8e737b041455727166bda6bf5fcbd1aae35afa06c831042da",
+      "sepulveda-parking-plan.mjs": "98d759299f5e2be6b6bfa8e82cc2891b2b82cb3e2f446a4c483b9ca7b90a5497",
+      "seven-eleven-plan.mjs": "2d0677aa8a47d93aa2ce4a91fe26d4d8aba758e2db7ae6235710d81e162b0a7d",
+      "seven-eleven.mjs": "7f8c39bd1af4b1b4a4aee4154365ecb6b829c5b703eaf98541566ab05f7011fc",
+      "shop-signs.mjs": "e51781270fe91995d928757180e7f1fff0fa34adae3dc15362ada212bfa67238",
+      "simply-italian-sign.mjs": "4741ee246d068a759d4362a5d3953a90e19cf951d6dc918e2ad92f1bab5c5017",
+      "sky-celestial.mjs": "52afb9b17b57d1b033f3e7a6d2732598b5b44a80d3e2e1e46f4eac38906a8294",
+      "skylight-plan.mjs": "c8cd8564ed6ae6feb3df73fd6832560cf99d7093cd6894cbd9f990f5cf16347d",
+      "st-cyril-plan.mjs": "1ff485dccaea07e07d393592fff6ac66dde39922938f3c58feefca6066533f92",
+      "st-cyril.mjs": "1f783abdca4a1658f759e90fc26d79906e7c5886a03ccaa940295b33b1d09370",
+      "stock-apparel.mjs": "55b55be92ab78d3b5e3179c144acdc976551afc289a36a3f8c12a08688166d02",
+      "stock-books.mjs": "2b64b2013ce031c0335d9e9552db6a2caf2b2c1873cab760d6553b835ccccc4f",
+      "stock-comics.mjs": "81e5350866f416e4690e3a7a8247f85061dcbe52af8765feadcc5b1115200195",
+      "stock-games.mjs": "edf31208ab89d8bba85681e8b2abed2489d39e3c27fbc6e7c258b07126baf1ef",
+      "stock-music.mjs": "4c82e8b39fbdde7ae8984142e4d48507d8c5220cdafb70454b0b300c99f0691d",
+      "stock-shoes.mjs": "074c7e6c51f6b0eabc68fefa0bf19df96dc00fbe90d8b16ae3aa26fadedf9d89",
+      "stock-specialty.mjs": "34bce4d332325d4f0b54a4ced920c65dba7f4a7a29a19e94deb5c019317505b1",
+      "stock-toys.mjs": "2f69a26d1a713a9209b8382b6679ca73882b2afd5c8f8d7644271a1c6d2543d4",
+      "store-stock.mjs": "0b1c557461c4c1cb43efe866be2def77e587235380e84c58b45c5c209e09e8a2",
+      "store-windows.mjs": "99ce6fcbe4c6b7da4ba2376a8e611712470b48520f326c9f541b8b3bd896e4a7",
+      "storefront-floor-trim.mjs": "77b5fd11659801a8313609ffd1282371642a045d8734504290f5049b4ccc0fcb",
+      "storefront-sign-placement.mjs": "731f34a6b15feba634ba01130bfdea93a6fb13761c661f965d4d73c720786edf",
+      "street-geometry.mjs": "333e8eaa50855a40971bc1c9b18cb9fd6cdeaa4dbe9926a66ab66206f3ce0226",
+      "style.css": "da25027537eaa74066f1ade5ca43be5dab6b8a9b4f81ce84b122c6af63072ad1",
+      "surface-streets-plan.mjs": "2e814fa71921f8e2ba19ad74deb1f575e6ae19927e320425c7ed513b1bee087b",
+      "surface-streets.mjs": "52f791baea0c53c2d4cb4014205e959beb66f0b093778b4a89b7bccbe8f7901c",
+      "tap-speed.mjs": "f20060e739607390e2bd476946c8f9e7518297543c05e6064cf5e02562f13e25",
+      "time-out-room.mjs": "ce0ab608a930eca3249e6bbccd66dd5657603e3ee09dd1d9fc604014563da316",
+      "time-travel.mjs": "b45a7d60df22b49a66f91aac2b660075c067f01468600898ce9012c734060510",
+      "tower-records-plan.mjs": "48d95016b9d3dc7283b85f85a71c5518bd529a3630ed75d36ce3df7e23126a6d",
+      "tower-records.mjs": "9930a644b424e0a94152450336e12489abd28fc5dc67bca19a745b54cb734555",
+      "trade-counter.mjs": "2b194849b2774545fa66914eb2b5410507875ddf76e1bdce3ce3751cb224f8ea",
+      "tribute-antiques-and-ballfields.mjs": "0f91f13b28b80ea7f452a51a4b76437bd8a2c87e3738bab9a0b9d2323c01be42",
+      "tribute-history.mjs": "63acf8c068906aba08b724decc71066b7c6865c6bb22dbf3c132e45c4b67f6c6",
+      "tribute-kit.mjs": "785a970627b8a2cb5e08352c41cae06f0e104194f0c2e94a1f8f79e5dbd7c940",
+      "tribute-mall-and-service.mjs": "18af44a85c84748ebc3951046a77962b04ef5e38c93ff497a3f779abbcbbccb5",
+      "tribute-plaza-rooftop-and-ranch.mjs": "caae2453b1c0d0cca6271f530c6c7ed51636ade4c1c0e50763144b4f882252f2",
+      "tribute-reader.mjs": "48c53a6590c9f1916e141c2f82580fe88a6ee5d3ea7265198eddc6f81fa7b856",
+      "tribute-residential-and-roadside.mjs": "7d2b7209a7cc77f182d30965eb3346303349217fe13adf48aad6a6ed1fef5b2f",
+      "valley-college-plan.mjs": "12aaae12ca1d72ec2c02c56e25a8e781a80adfdc6b1bb6ab875d5f6ecaed6c62",
+      "valley-college.mjs": "410db4c01e063685a5b3a1caf03e7c80d8f3203a0164b0d8dac82720ee77e5ed",
+      "valley-executive.mjs": "7216f74cfa9ddd1de9b6db64e508b030053a8a7b022d235b23c1fe644aa749dd",
+      "valley-tributes.mjs": "991021bdaee21adc3da9815905950405dca1187abdf76e9a277c214860bbd3fb",
+      "van-nuys-airport-plan.mjs": "ddc6d4cf9a5f07489f6596336689db793043a71b6691857f425c53a757147ad5",
+      "van-nuys-airport.mjs": "cd594c8a70c6495e9fb2b7ecc56fb3c9b89936956faf5a91ed8a5a430adf80d3",
+      "vehicle-powers.mjs": "d01b7ab5638314065cd21e31082d83473b95bbeb838c8429254178eef5faa595",
+      "vehicle-ramp-plan.mjs": "35efdf731744e59683d15a19ff1d1afc982fcecd67feed3db28dd98a6118ba98",
+      "vehicle-ramp.mjs": "6c85b48ecd2dbadfcd1e63e05103574a102137737b49f0f4c350c6a845b761b3",
+      "vendor/three.module.min.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+      "ventura-76-plan.mjs": "6e3c5238f026019aa557d15edac0076f3c12dbd058f3e93f6cc6b4ba8002ddd0",
+      "ventura-76.mjs": "f2725f0f9fa67f2c5e481b9914ffc7d3ab790e18f21cfabd04193546fa778a92",
+      "ventura-dining-plan.mjs": "9df78668a9ed830e7eaa3faac36805e6e8747e8f4334a76eb27fe330f3748d75",
+      "ventura-frontage.mjs": "a25047d0ce8d348be16895aefad340ed79a5f608ad19e29c0f87f264535aa468",
+      "ventura-junction-plan.mjs": "c2a3973a0ca41a1bd0159e686f441e426c5526d30c8f3e3844ab1c1ba2c6d351",
+      "ventura-junction.mjs": "0131beaee26fc72981339429443f3f2fe645ceefa43c3799e751a0570783ce8b",
+      "ventura-office-corners-plan.mjs": "184b3dd5750cbbdbc3c4c985068ee94c2f9772c3040892702fa4f3cbb514fd90",
+      "ventura-office-corners.mjs": "b7e23cb2f20efc4ca4914f03c589f47ea3ebf9fb7463faaf9a3de011dfaf0534",
+      "ventura-trail.mjs": "e71193aa626f15d444eafc2922c8d759e615e70e5cccb9a44bd45efa25875a17",
+      "visits.mjs": "986c16d1ed1bc1d63370b33ee60cb7b18950b7d6465f9f6d99a4f18faff38d6f",
+      "walk.mjs": "0bd2ecc453a35412aa118793bbd8b7cc1868cc34f1a2a13e98b6a0c0f1e3cf7a",
+      "wheel-walk.mjs": "3e5c49151f855905965f599419ab39aabd4aa17e7d0d3f9c04086424a6618c38",
+      "wilderness-plan.mjs": "053a6ca3f1e1049f1b5172b86d46b62b3de6c83d0dc9525e59ed92963d8d08ba",
+      "wilderness-settlement.mjs": "63ee9f835f2de19ede2366aeed3b93fe6672fc464eca046d0e7207499bdf0ae5",
+      "wilderness.mjs": "88504cb1af71930377cc9e7132d9e8dd27dd686f0328056d18ac234c1989ad1e",
+      "window-booth.mjs": "0fb1a2ca239efee8de2d77eeb6bd8f0046a4bc5d3622d8e599c3cfc3f6342712",
+      "window-merchandise.mjs": "1bc7f2a25e845d18405c519996bd327d9a7e2ffe264a593f412166875c639c54",
+      "world-damage.mjs": "b9505c0b747eece09d745cfedde2a772b33e029b52c41f2c81170595eca0e467"
+    },
+    "changedCheckSha256": {
+      "tools/check-driving-hud.mjs": "dce091bf57757d525c5787925545448d4e03298fcdc06441aa07e0142c4c9b4d",
+      "tools/check-gym-rope-controls.mjs": "5a4e002fcfdaa2f6fdeeaf41f163cc8e666d9ef37ede0307effbf652a88e68ea",
+      "tools/check-gymnastics.mjs": "b01b7257c14ad22f7feb0b24cf1e01708347049c57962955d2da417da74f21bc",
+      "tools/check-roof-liquid-metal.mjs": "a569aa1f343f5996e3936d2d84ea7598a90e4a099de82cfd83ce3778abd00d37",
+      "tools/check-space-interaction.mjs": "6633c320dc8449e1bde707009ec724962854ab384a851074a89300ac1d241bb8",
+      "tools/check-tap-speed-integration.mjs": "3831da70a8d38f31544ee586a5cd77b6693152047ae41da1d65e0f28f014fdc8",
+      "tools/check-time-travel-flow.mjs": "65f96bc64d4d0125726ca82c7fe0468fc8a66280ae12affdbe08721fd8f3199c"
+    },
+    "allProductionHashesVerifiedAfterImageInstall": true,
+    "sceneCaptures": {
+      "ok": true,
+      "runtimeSourceFiles": 289,
+      "exports": [
+        {
+          "key": "brick",
+          "era": "brick",
+          "environment": "ordinary",
+          "manifestSha256": "7eae2364d3e481d6b9cc057500f14836115f0a1f2c1825732007e9b62bae87d0",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "statistics": {
+            "meshes": 1948,
+            "instances": 7230,
+            "lineObjects": 0,
+            "draws": 9135,
+            "records": 1512,
+            "vertices": 5885460,
+            "triangles": 1961820,
+            "lineSegments": 0,
+            "textures": 296,
+            "artworkLoads": 12
+          }
+        },
+        {
+          "key": "photo",
+          "era": "photo",
+          "environment": "ordinary",
+          "manifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "statistics": {
+            "meshes": 1986,
+            "instances": 6986,
+            "lineObjects": 0,
+            "draws": 8928,
+            "records": 1556,
+            "vertices": 6060099,
+            "triangles": 2020033,
+            "lineSegments": 0,
+            "textures": 302,
+            "artworkLoads": 12
+          }
+        },
+        {
+          "key": "modern",
+          "era": "modern",
+          "environment": "ordinary",
+          "manifestSha256": "e37698ed4388c98d33f3c453b5c9b4981fe436b604667c8cbcb26bb1b755e78d",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "statistics": {
+            "meshes": 1319,
+            "instances": 3233,
+            "lineObjects": 0,
+            "draws": 4538,
+            "records": 1198,
+            "vertices": 4409040,
+            "triangles": 1469680,
+            "lineSegments": 0,
+            "textures": 238,
+            "artworkLoads": 12
+          }
+        },
+        {
+          "key": "brick-retrowave",
+          "era": "brick",
+          "environment": "retrowave",
+          "manifestSha256": "8f11f10c65da11c06ac71b89a2831ca81ad2fa1b4a3580996f2def881e82b346",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "statistics": {
+            "meshes": 1948,
+            "instances": 7230,
+            "lineObjects": 3,
+            "draws": 9138,
+            "records": 1521,
+            "vertices": 5890788,
+            "triangles": 1962252,
+            "lineSegments": 2016,
+            "textures": 296,
+            "artworkLoads": 12
+          }
+        },
+        {
+          "key": "photo-retrowave",
+          "era": "photo",
+          "environment": "retrowave",
+          "manifestSha256": "93405390ef44da5bef0fe13245766dfa82c142ba8acd5c5cf0cb5ab3d3982ce0",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "statistics": {
+            "meshes": 1986,
+            "instances": 6986,
+            "lineObjects": 3,
+            "draws": 8931,
+            "records": 1566,
+            "vertices": 6065427,
+            "triangles": 2020465,
+            "lineSegments": 2016,
+            "textures": 302,
+            "artworkLoads": 12
+          }
+        },
+        {
+          "key": "modern-retrowave",
+          "era": "modern",
+          "environment": "retrowave",
+          "manifestSha256": "7caafc1cbf64bddda9119617737207caa9a09168449defd051b2b0ebbe403dbe",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "statistics": {
+            "meshes": 1319,
+            "instances": 3233,
+            "lineObjects": 3,
+            "draws": 4541,
+            "records": 1201,
+            "vertices": 4414368,
+            "triangles": 1470112,
+            "lineSegments": 2016,
+            "textures": 238,
+            "artworkLoads": 12
+          }
+        },
+        {
+          "key": "modern-xmas",
+          "era": "modern",
+          "environment": "xmas",
+          "manifestSha256": "5e88dec840b8a3ee6367041c4d87de4f1eafc65a04e8dee8bc2e4368a2a0836f",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "statistics": {
+            "meshes": 1327,
+            "instances": 3233,
+            "lineObjects": 0,
+            "draws": 4546,
+            "records": 1205,
+            "vertices": 4529340,
+            "triangles": 1509780,
+            "lineSegments": 0,
+            "textures": 238,
+            "artworkLoads": 12
+          }
+        }
+      ]
+    }
+  },
+  "focusedChecks": {
+    "gymnastics": {
+      "release": 129,
+      "scope": "North spring floor, south foam pit, retained gym access and ropes in all three developed eras",
+      "footprintGrid": [
+        1375,
+        -1470,
+        1454,
+        -1245
+      ],
+      "footprintMetres": [
+        24.49,
+        69.75
+      ],
+      "springFloorBounds": [
+        9.1,
+        1,
+        23.7,
+        15.6
+      ],
+      "foamPitBounds": [
+        5.75,
+        53.225,
+        14.25,
+        65.775
+      ],
+      "ropeLandingBounds": [
+        1.8,
+        3.1,
+        8.9,
+        12.5
+      ],
+      "layoutSamples": 363,
+      "layoutRays": 122,
+      "retainedGymPlans": 22,
+      "walkingSamples": 22572,
+      "geometryRays": 343,
+      "entranceRays": 148,
+      "ropeFrames": 572,
+      "baselineMeshesRetained": 2968,
+      "retainedTitleRows": 12,
+      "baselineTriangles": 77810,
+      "triangles": 77810,
+      "triangleDelta": 0,
+      "scoreboardFirst": {
+        "rank": 1,
+        "name": "Major William Kim Goodwin",
+        "score": 10000
+      },
+      "publicStops": [
+        {
+          "id": "gymnastics-building",
+          "p": [
+            1338,
+            -1310
+          ],
+          "height": 0,
+          "outdoor": true
+        },
+        {
+          "id": "gymnastics-interior",
+          "p": [
+            1413.3870967741937,
+            -1308.0645161290322
+          ],
+          "height": 0,
+          "outdoor": false
+        },
+        {
+          "id": "gymnastics-ropes",
+          "p": [
+            1402.0967741935483,
+            -1447.0967741935483
+          ],
+          "height": 0.12,
+          "outdoor": false
+        }
+      ],
+      "builderStats": {
+        "buildings": 7,
+        "trees": 29,
+        "trackLanes": 10,
+        "artworkMaps": 2,
+        "gymnastics": {
+          "foamBlocks": 726,
+          "ropes": 2,
+          "scoreRows": 5,
+          "footprintMetres": [
+            24.49,
+            69.75
+          ]
+        }
+      },
+      "sourceHashes": {
+        "gymnastics-plan.mjs": "26b50adbbd3c76cdf746d9aa41832b10aeb3222da128a32d680dfd03e032ad9e",
+        "gymnastics.mjs": "59b1e71dffbfbf5192b59d9540121f70b8f173fdecbb32dc949ae25a4c021c65",
+        "gymnastics-rope.mjs": "37c3d7aec8052c5aa446e5124a2eef34dd81aa45c65039f81feab0cd9e426a6d",
+        "valley-college-plan.mjs": "12aaae12ca1d72ec2c02c56e25a8e781a80adfdc6b1bb6ab875d5f6ecaed6c62",
+        "valley-college.mjs": "410db4c01e063685a5b3a1caf03e7c80d8f3203a0164b0d8dac82720ee77e5ed"
+      }
+    },
+    "roof": {
+      "status": "PASS",
+      "officeVertices": 6036,
+      "officeSupport": 66,
+      "officeHidden": 13824,
+      "officeHiddenByRoof": 13626,
+      "interiorEyes": 1536,
+      "officeWalks": 2,
+      "officeAnchor": [
+        0,
+        -32
+      ],
+      "liquidMetalAnchor": [
+        250,
+        253
+      ],
+      "officeGlassGapMetres": 47.773581908134986,
+      "officeLiquidGapMetres": 113.44838329101378,
+      "retainedDiscovery": "tribute-cube",
+      "readableClassicEras": 2,
+      "release": 129,
+      "scope": "Move the complete Field Office/Ice Cube tribute out of atrium sightlines and separate the T-1000 on the east roof.",
+      "liquidMetal": {
+        "vertices": 38652,
+        "supportRays": 400,
+        "blockedInteriorSightlines": 13824,
+        "interiorEyes": 1536,
+        "walkingRoutes": 2,
+        "classicEras": 2
+      },
+      "method": "Actual production mesh vertices and roof triangles. Office visibility includes existing opaque scene geometry for 198 sightlines blocked by walls or gallery slabs; all other office rays are blocked by roof triangles. Office geometry is excluded from occluders.",
+      "sourceHashes": {
+        "dist/film-reflections.mjs": "0654b5effa992bbee1102493c8dcea82737afae048dd5ca288e8ddf4441d8cc8",
+        "dist/tribute-plaza-rooftop-and-ranch.mjs": "caae2453b1c0d0cca6271f530c6c7ed51636ade4c1c0e50763144b4f882252f2",
+        "dist/tribute-history.mjs": "63acf8c068906aba08b724decc71066b7c6865c6bb22dbf3c132e45c4b67f6c6",
+        "tools/check-roof-liquid-metal.mjs": "a569aa1f343f5996e3936d2d84ea7598a90e4a099de82cfd83ce3778abd00d37"
+      },
+      "qaCameras": "qa-cameras.json"
+    },
+    "controls": {
+      "release": 129,
+      "status": "PASS",
+      "productionFrozen": true,
+      "primaryInteract": "Space",
+      "compatibilityAlias": "E",
+      "explicitKeyboardBrake": "B",
+      "forwardGroundBrake": "S / Down holds the stop until release; a new press reverses",
+      "sourceHashes": {
+        "walk.mjs": "0bd2ecc453a35412aa118793bbd8b7cc1868cc34f1a2a13e98b6a0c0f1e3cf7a",
+        "index.html": "1b16d078bb983a470f221fea9489e07cf2b81ee86e3aaf5c093f55a2ab10afe3",
+        "controls-guide.mjs": "aff6cf0667aa71e632cfb73b089d6afba8fabd5cd8a623c96dceb0de92764214",
+        "tribute-reader.mjs": "48c53a6590c9f1916e141c2f82580fe88a6ee5d3ea7265198eddc6f81fa7b856",
+        "driving.mjs": "c0b51118c880bd855ef72cba51ce2fc231b1e16cfa81e44f400d353d53bf128d",
+        "bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+        "felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241"
+      },
+      "preservedProductionPhysicsAndPinball": {
+        "driving.mjs": true,
+        "bike-trip.mjs": true,
+        "felix-pinball.mjs": true
+      },
+      "checks": {
+        "spaceInteraction": {
+          "status": "PASS",
+          "cases": 28,
+          "receipt": "space-interaction-checks.json"
+        },
+        "drivingHud": {
+          "status": "PASS",
+          "brakeCases": 14,
+          "vehicleProfiles": 7,
+          "reverseTiers": 3,
+          "flightProfiles": 2,
+          "airbornePower": true,
+          "realKeyboardAndTouchRelease": true,
+          "hudStates": 4
+        },
+        "gymRopeControls": {
+          "status": "PASS",
+          "cases": 11,
+          "primaryKey": "Space",
+          "actualFrameAndInputHandlers": true,
+          "ropes": 2,
+          "interiorEras": 3
+        },
+        "tapSpeedIntegration": {
+          "status": "PASS",
+          "scope": "Actual keyboard and touch dispatch, walking/vehicle speed wiring, input guards and focus resets",
+          "adapterRepair": "Added the inert gymRope adapter missing since the gym controller was introduced; production unchanged."
+        }
+      },
+      "hudFixtureStates": 7,
+      "productionFiles": [
+        "dist/walk.mjs",
+        "dist/index.html",
+        "dist/controls-guide.mjs",
+        "dist/tribute-reader.mjs"
+      ],
+      "testFiles": [
+        "tools/check-space-interaction.mjs",
+        "tools/check-driving-hud.mjs",
+        "tools/check-gym-rope-controls.mjs",
+        "tools/check-time-travel-flow.mjs",
+        "tools/check-tap-speed-integration.mjs"
+      ],
+      "limitations": [
+        "The focused integration tests execute production input/frame handlers in Node with DOM/render adapters, not a browser GPU.",
+        "No full time-travel or unrelated world-geometry suite was run."
+      ]
+    },
+    "spaceInteraction": {
+      "release": 129,
+      "status": "PASS",
+      "checks": 28,
+      "details": [
+        "Space entry, exit, repeat guard and E compatibility",
+        "Space separated from braking and retained moving/airborne/blocked exits",
+        "ArrowDown brakes, holds, releases and reverses through real frames",
+        "KeyS brakes, holds, releases and reverses through real frames",
+        "Airwolf flight exit guard and B brake",
+        "DeLorean flight exit guard and B brake",
+        "Bike action and B brake use separate input paths",
+        "Space routes tribute once",
+        "Space routes elevator once",
+        "Space routes seat once",
+        "Space routes shop once",
+        "Space routes visit once",
+        "I retains vehicle trivia while Space exits",
+        "button Space isolation",
+        "a Space isolation",
+        "summary Space isolation",
+        "select Space isolation",
+        "input Space isolation",
+        "textarea Space isolation",
+        "editable Space isolation",
+        "panel Space isolation",
+        "ctrlKey Space isolation",
+        "altKey Space isolation",
+        "metaKey Space isolation",
+        "Empty-scene Space does not scroll",
+        "Focused touch Brake button uses Space without world interaction",
+        "Actual pinball Space launch and native launch button remain isolated",
+        "Visible controls, accessible shortcuts and tribute prompts agree"
+      ],
+      "actualInputAndFrameHandlers": true,
+      "primaryInteract": "Space",
+      "compatibilityInteract": "E",
+      "keyboardBrake": "B",
+      "groundForwardBrake": [
+        "ArrowDown",
+        "KeyS"
+      ],
+      "sourceHashes": {
+        "walk.mjs": "0bd2ecc453a35412aa118793bbd8b7cc1868cc34f1a2a13e98b6a0c0f1e3cf7a",
+        "index.html": "1b16d078bb983a470f221fea9489e07cf2b81ee86e3aaf5c093f55a2ab10afe3",
+        "controls-guide.mjs": "aff6cf0667aa71e632cfb73b089d6afba8fabd5cd8a623c96dceb0de92764214",
+        "tribute-reader.mjs": "48c53a6590c9f1916e141c2f82580fe88a6ee5d3ea7265198eddc6f81fa7b856",
+        "driving.mjs": "c0b51118c880bd855ef72cba51ce2fc231b1e16cfa81e44f400d353d53bf128d",
+        "bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+        "felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241"
+      }
+    },
+    "responsiveBrowserHud": {
+      "status": "PASS",
+      "cases": 42,
+      "method": "Production HTML/CSS and actual-controller HUD fixtures inspected in supported cloud browser; seven states across six viewports.",
+      "viewports": [
+        [
+          1366,
+          768
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          844,
+          390
+        ]
+      ],
+      "errors": [],
+      "productionHashes": {
+        "index.html": "1b16d078bb983a470f221fea9489e07cf2b81ee86e3aaf5c093f55a2ab10afe3",
+        "style.css": "da25027537eaa74066f1ade5ca43be5dab6b8a9b4f81ce84b122c6af63072ad1",
+        "progress.css": "1f5342ccf22f6a7c4d58aafe76520c1e30dd135f2d4f770c1a3525b03b8334e3"
+      },
+      "temporaryPageRemoved": true,
+      "limitations": "Fine pointer; narrow viewport assertions verify 44px targets. Browser has no WebGL, so gameplay checked through production controller tests."
+    },
+    "changedJavaScriptSyntax": {
+      "status": "PASS",
+      "files": 14
+    }
+  },
+  "visualReview": {
+    "gym": {
+      "release": 129,
+      "status": "PASS",
+      "visualApproval": true,
+      "reviewMethod": "All three final production-scene renders inspected with view_image.",
+      "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+      "sceneManifest": {
+        "file": "verification/release-129/final-photo/manifest.json",
+        "sha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+        "verified": true,
+        "era": "photo",
+        "distRoot": "verification/release-129/final-dist"
+      },
+      "rendererReceipt": {
+        "file": "verification/release-129/gym/native-frames/photo-render-receipt.json",
+        "sha256": "ac6f54f005b22a525f396f5277b25b292ab6cf09369f6802d61c2558db1cb8e1"
+      },
+      "cameraFile": {
+        "file": "verification/release-129/gym/qa-cameras.json",
+        "sha256": "b945d25ec8c958dc9c57c079891f157518ae97267424902f82cb06e1db02f65d"
+      },
+      "approvedFrames": [
+        {
+          "id": "gym-north-floor",
+          "file": "verification/release-129/gym/native-frames/photo-gym-north-floor-day.png",
+          "lighting": "indoor-day",
+          "camera": {
+            "eye": [
+              388.15,
+              5.5,
+              -499.15000000000003
+            ],
+            "look": [
+              396.15000000000003,
+              0.2,
+              -507.85
+            ],
+            "fov": 76,
+            "near": 0.065,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sha256": "e15f3b152715fdfb9e0be17af4ec2032528e6d8e8b8e3a6a1fabdc0306c803ed",
+          "approved": true,
+          "finding": "The full light-blue spring floor and its red border occupy the northeast end. The floor is clear of the adjacent rope landing, walls and black columns; no overlap or misplaced foam remains."
+        },
+        {
+          "id": "gym-south-pit",
+          "file": "verification/release-129/gym/native-frames/photo-gym-south-pit-day.png",
+          "lighting": "indoor-day",
+          "camera": {
+            "eye": [
+              389.75,
+              5,
+              -467.15000000000003
+            ],
+            "look": [
+              389.75,
+              0.4,
+              -456.15000000000003
+            ],
+            "fov": 72,
+            "near": 0.065,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sha256": "1ffd885ebd6f93d87d2d4baf20462b62d9b0782bb4fd2cc4beec3c11ed9894ee",
+          "approved": true,
+          "finding": "The blue foam pit occupies the southern former mat area, with clear surrounding floor and the existing vault runway beside it. Foam cubes and rim are complete and aligned."
+        },
+        {
+          "id": "gym-rope-and-north-floor",
+          "file": "verification/release-129/gym/native-frames/photo-gym-rope-and-north-floor-day.png",
+          "lighting": "indoor-day",
+          "camera": {
+            "eye": [
+              391.54999999999995,
+              2.9,
+              -498.95
+            ],
+            "look": [
+              388.45,
+              2.5,
+              -510.34999999999997
+            ],
+            "fov": 80,
+            "near": 0.065,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sha256": "984f67cae79076c3e016c97166e667b4b30e4a8a544bec50830c4ae752bc0fb7",
+          "approved": true,
+          "finding": "Both northwest ropes remain above the blue landing beside the new northern spring floor. The high-score board is visible and the mat edges are cleanly separated."
+        }
+      ],
+      "observedDefects": [],
+      "limitations": [
+        "Native software GLES material lighting is approximate and omits local shadows.",
+        "These scene images do not measure browser GPU performance."
+      ],
+      "sourceModifiedDuringReview": false
+    },
+    "roof": {
+      "schema": 1,
+      "release": 129,
+      "scope": "Final brick rooftop placement and atrium visibility review",
+      "status": "APPROVED_WITH_DOCUMENTED_CAMERA_LIMITATION",
+      "conclusion": "The final Field Office and T-1000 placements are visually approved together with the passing support, route and occlusion checks. No placement defect was observed in the five inspected frames. One upper-gallery camera is partially occluded by existing storefront geometry and is recorded as limited visual coverage.",
+      "sourceUnchangedDuringReview": true,
+      "scene": {
+        "path": "verification/release-129/final-brick",
+        "era": "brick",
+        "manifestPath": "verification/release-129/final-brick/manifest.json",
+        "manifestSha256": "7eae2364d3e481d6b9cc057500f14836115f0a1f2c1825732007e9b62bae87d0",
+        "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+        "distRoot": "verification/release-129/final-dist",
+        "geometrySha256": "5f7c52ba4f386b884040f7dd0328c14f5fd37ae37d712a3bb33899e107c17d10",
+        "sceneJsonSha256": "f94cf9587e4a99c9a68ade251d00bb2e09d4645b0d4b5708413d557d7052bfca",
+        "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af"
+      },
+      "renderReceipt": {
+        "path": "verification/release-129/roof/native-frames/brick-render-receipt.json",
+        "sha256": "0a1fa649b59f3b3255f8dc3ccad269c668242ad3e775f225d386714e0e93215b",
+        "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "glesVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+        "manifestVerified": true
+      },
+      "cameraFile": {
+        "path": "verification/release-129/roof/qa-cameras.json",
+        "sha256": "e8cfa6c1fc7e73df1ea9e0f28c8509caedd91b11eac8928c28783ab61101a2fb"
+      },
+      "geometricEvidence": {
+        "path": "verification/release-129/roof/roof-checks.json",
+        "sha256": "269dd2b87f0202f76a010395256e73640afb85b46fbd01f3a8f27ee781aa7549",
+        "officeSightlinesBlocked": 13824,
+        "interiorEyePoints": 1536,
+        "officeClosestVertexToSkylightMetres": 47.773581908134986,
+        "officeBoxSeparationFromT1000Metres": 113.44838329101378
+      },
+      "frames": [
+        {
+          "id": "office-front",
+          "file": "verification/release-129/roof/native-frames/brick-office-front-day.png",
+          "sha256": "dce3afedc384013010e008ac3c65d3487c3a36135256074c9134bc0c41ecb894",
+          "reviewStatus": "PASS",
+          "observation": "The complete Field Office, canopy, drawing board and feet appear supported by the broad solid May Co. roof. The front label and Ice Cube card are visible. No skylight is adjacent to the group and no object intersection is apparent.",
+          "camera": {
+            "eye": [
+              -40.5,
+              17.09,
+              -69.27000000000001
+            ],
+            "look": [
+              -46.6,
+              16.77,
+              -69.27000000000001
+            ],
+            "fov": 63,
+            "near": 0.065,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day"
+          }
+        },
+        {
+          "id": "liquid-metal-roof",
+          "file": "verification/release-129/roof/native-frames/brick-liquid-metal-roof-day.png",
+          "sha256": "f7b09fde442723cb0007a7b4a991a0d905870e97eea4eb31ce8c4a0fb087e676",
+          "reviewStatus": "PASS",
+          "observation": "The T-1000 head and full surrounding liquid-metal puddle are clearly visible and centered from the public bookmark pose, resting on solid roof with clear space around them.",
+          "camera": {
+            "eye": [
+              33.17,
+              17.11,
+              17.98
+            ],
+            "look": [
+              31,
+              15.657064248884593,
+              17.98
+            ],
+            "fov": 42,
+            "near": 0.065,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day"
+          }
+        },
+        {
+          "id": "roof-separation",
+          "file": "verification/release-129/roof/native-frames/brick-roof-separation-day.png",
+          "sha256": "dba22fd063f1cff7f3b1f60f28e360f001009d7a854d373b13e05e10aad5061c",
+          "reviewStatus": "PASS",
+          "observation": "The overview shows extensive solid roof between the distant office roof zone and the atrium skylight, with T-1000 in the separate east roof zone. No obvious unintended roof geometry change is visible. Small props are distant at this scale; support is assessed in the close view and geometric checks.",
+          "camera": {
+            "eye": [
+              66.65,
+              87,
+              63.55
+            ],
+            "look": [
+              -6.2,
+              15.47,
+              -10.85
+            ],
+            "fov": 66,
+            "near": 0.065,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day"
+          }
+        },
+        {
+          "id": "atrium-upward",
+          "file": "verification/release-129/roof/native-frames/brick-atrium-upward-day.png",
+          "sha256": "e9e8c02f9edd2bcc63b785050a5fc884a56fc4ef574421b1bf318e5930a78383",
+          "reviewStatus": "PASS",
+          "observation": "The atrium view shows the stepped skylight, roof framing and sky without the Field Office, its canopy, or the Ice Cube board intruding into the glass view.",
+          "camera": {
+            "eye": [
+              1.55,
+              1.64,
+              11.47
+            ],
+            "look": [
+              -2.17,
+              17,
+              -7.75
+            ],
+            "fov": 74,
+            "near": 0.065,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day"
+          }
+        },
+        {
+          "id": "upper-gallery-upward",
+          "file": "verification/release-129/roof/native-frames/brick-upper-gallery-upward-day.png",
+          "sha256": "8e515d70140e8b0ef30730cef890fe9d39ff6c5a270ae146ae09e088050aa587",
+          "reviewStatus": "LIMITED_CAMERA_FRAMING",
+          "observation": "Existing storefront piers near Orange Julius occupy much of this pose. The visible portion of the skylight is clear of the office, but this image alone does not provide a broad upper-gallery sightline check. Full gallery coverage is supplied by the existing 13,824 geometric sightline checks.",
+          "camera": {
+            "eye": [
+              20.46,
+              11.940000000000001,
+              9.3
+            ],
+            "look": [
+              -9.3,
+              17,
+              -20.15
+            ],
+            "fov": 72,
+            "near": 0.065,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day"
+          }
+        }
+      ],
+      "limitations": [
+        "Native software GLES material lighting is approximate and local shadows are omitted. This is not browser GPU validation.",
+        "Only the brick era was rendered for this visual review; both classic-era placement and discovery gates were covered by existing focused checks.",
+        "The upper-gallery camera is partly behind existing storefront piers, so that frame is limited visual evidence. Existing geometric sightline checks supply full atrium/gallery coverage."
+      ],
+      "reportedToParent": "Upper-gallery framing limitation reported before saving approval; no source defect or edit required."
+    },
+    "fallback": {
+      "schema": 1,
+      "release": 129,
+      "reviewedAtUtc": "2026-12-07T23:43:36.476690+00:00",
+      "status": "PASS",
+      "visualApproval": true,
+      "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+      "method": "Each of the 11 selected native PNG frames was personally inspected using view_image. Image hashes, exact canonical camera/crop selection, scene manifest hashes and staged encoded file hashes were then verified against the selection, render receipts and pack report.",
+      "selection": {
+        "file": "verification/release-129/fallback-selection.json",
+        "sha256": "d4a73f8cb9e24d1c25bb36ab847c96676707c9938d468dd76758139b23d909cc",
+        "selectedCells": 11,
+        "selectedSheets": 8,
+        "sceneKeysAudited": [
+          "brick",
+          "photo",
+          "modern",
+          "brick-retrowave",
+          "photo-retrowave",
+          "modern-retrowave",
+          "modern-xmas"
+        ]
+      },
+      "pack": {
+        "file": "verification/release-129/fallback-pack-report.json",
+        "sha256": "b7f46a44e091a95533b926b836c359544777c6a9e0e1e58fa0194481ddf9d349",
+        "stagedRoot": "verification/release-129/fallback-staged-dist",
+        "changedFileHashesVerified": 16,
+        "unchangedFallbackFiles": 262,
+        "dimensionsPreserved": true,
+        "eraAndTimeOrderPreserved": true,
+        "specialEnvironmentRoutingPreserved": true,
+        "maxEncodingRms": 6.722762584686279,
+        "maxRetainedCellRms": 1.54285728931427
+      },
+      "sceneBindings": {
+        "brick": {
+          "manifest": "verification/release-129/final-brick/manifest.json",
+          "manifestSha256": "7eae2364d3e481d6b9cc057500f14836115f0a1f2c1825732007e9b62bae87d0",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "receipt": "verification/release-129/fallback-frames/brick-selected-receipt.json",
+          "receiptSha256": "1f5ad3f185bb18ff7dac59334db8490a58a4fe48958525472657a60ea6a2b466",
+          "selectedFrames": 4,
+          "verified": true
+        },
+        "photo": {
+          "manifest": "verification/release-129/final-photo/manifest.json",
+          "manifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "receipt": "verification/release-129/fallback-frames/photo-selected-receipt.json",
+          "receiptSha256": "e93ee5aabccfa6312a88f52561bdf41274ea301d5c652333d68858f7ac051db7",
+          "selectedFrames": 7,
+          "verified": true
+        },
+        "modern": {
+          "manifest": "verification/release-129/final-modern/manifest.json",
+          "manifestSha256": "e37698ed4388c98d33f3c453b5c9b4981fe436b604667c8cbcb26bb1b755e78d",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "receipt": "verification/release-129/fallback-frames/modern-selected-receipt.json",
+          "receiptSha256": "7afa148f93d0a664ff293b0bde52c387e56933aeb82aef08b1a2f58b0f3b9783",
+          "selectedFrames": 0,
+          "verified": true
+        },
+        "brick-retrowave": {
+          "manifest": "verification/release-129/final-brick-retrowave/manifest.json",
+          "manifestSha256": "8f11f10c65da11c06ac71b89a2831ca81ad2fa1b4a3580996f2def881e82b346",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "receipt": "verification/release-129/fallback-frames/brick-retrowave-selected-receipt.json",
+          "receiptSha256": "ad92cd8527b5241a074fed9ada56c7710931062f59b59247084fe170f6ab8b82",
+          "selectedFrames": 0,
+          "verified": true
+        },
+        "photo-retrowave": {
+          "manifest": "verification/release-129/final-photo-retrowave/manifest.json",
+          "manifestSha256": "93405390ef44da5bef0fe13245766dfa82c142ba8acd5c5cf0cb5ab3d3982ce0",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "receipt": "verification/release-129/fallback-frames/photo-retrowave-selected-receipt.json",
+          "receiptSha256": "caf9f9132357b363b072afb16f2235cf47b469565d421ea11877e405a5dcf859",
+          "selectedFrames": 0,
+          "verified": true
+        },
+        "modern-retrowave": {
+          "manifest": "verification/release-129/final-modern-retrowave/manifest.json",
+          "manifestSha256": "7caafc1cbf64bddda9119617737207caa9a09168449defd051b2b0ebbe403dbe",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "receipt": "verification/release-129/fallback-frames/modern-retrowave-selected-receipt.json",
+          "receiptSha256": "bdd47acd1e723377abfe72a251a3cc008830c42cbc675c9716b6d903c980552d",
+          "selectedFrames": 0,
+          "verified": true
+        },
+        "modern-xmas": {
+          "manifest": "verification/release-129/final-modern-xmas/manifest.json",
+          "manifestSha256": "5e88dec840b8a3ee6367041c4d87de4f1eafc65a04e8dee8bc2e4368a2a0836f",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "receipt": "verification/release-129/fallback-frames/modern-xmas-selected-receipt.json",
+          "receiptSha256": "c3e33945b4ca01c2e53611ee04d55e4c92963be948552177070e227f1483f924",
+          "selectedFrames": 0,
+          "verified": true
+        }
+      },
+      "frames": [
+        {
+          "id": "court-overlook",
+          "sceneKey": "brick",
+          "era": "brick",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/brick-court-overlook-day.png",
+          "imageSha256": "e7a2fde47e4f91686ead77acf3968dde3f966f7b75ae00479d9432fdc953c393",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "7eae2364d3e481d6b9cc057500f14836115f0a1f2c1825732007e9b62bae87d0",
+          "fallbackFile": "photo-views/court-overlook.webp",
+          "crop": [
+            0,
+            480,
+            800,
+            480
+          ],
+          "approved": true,
+          "findings": [
+            "1980s atrium rails, red carpet, elevator, escalators and skylight remain intact; no roof office is visible through the skylight."
+          ],
+          "defects": []
+        },
+        {
+          "id": "executive-parking-roof",
+          "sceneKey": "brick",
+          "era": "brick",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/brick-executive-parking-roof-day.png",
+          "imageSha256": "12912e214c710da41e552e58a5e776805cf7129cb47989937b5338590cf2bd2e",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "7eae2364d3e481d6b9cc057500f14836115f0a1f2c1825732007e9b62bae87d0",
+          "fallbackFile": "photo-views/executive-parking-roof.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "approved": true,
+          "findings": [
+            "Parking deck, arrow markings, parapets and tower remain intact; no floating or intrusive relocated roof geometry is visible."
+          ],
+          "defects": []
+        },
+        {
+          "id": "food-court-signs",
+          "sceneKey": "brick",
+          "era": "brick",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/brick-food-court-signs-day.png",
+          "imageSha256": "cd68a0cfde360d856c15de7a7d23ab4641f9ef72077958cfea1a6c6b3feea15c",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "7eae2364d3e481d6b9cc057500f14836115f0a1f2c1825732007e9b62bae87d0",
+          "fallbackFile": "photo-views/food-court-signs.webp",
+          "crop": [
+            0,
+            576,
+            960,
+            576
+          ],
+          "approved": true,
+          "findings": [
+            "Storefront signs and red carpet borders remain continuous; the incidental skylight area is clear of the relocated roof office."
+          ],
+          "defects": []
+        },
+        {
+          "id": "sepulveda-dam",
+          "sceneKey": "brick",
+          "era": "brick",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/brick-sepulveda-dam-day.png",
+          "imageSha256": "fab164e45d4dfb39763d28544a7f2cc7e382d23bbf9096bee67f0ea9c6026271",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "7eae2364d3e481d6b9cc057500f14836115f0a1f2c1825732007e9b62bae87d0",
+          "fallbackFile": "photo-views/sepulveda-dam.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "approved": true,
+          "findings": [
+            "Dam face, sign, road and distant skyline remain intact with no visible stray geometry in the incidental roof sightline."
+          ],
+          "defects": []
+        },
+        {
+          "id": "court-overlook",
+          "sceneKey": "photo",
+          "era": "photo",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/photo-court-overlook-day.png",
+          "imageSha256": "9d870472446664ba51ef439536d9f30fde3ba03ebb59a0d87518f087ea50a84f",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "fallbackFile": "photo-views/court-overlook.webp",
+          "crop": [
+            0,
+            0,
+            800,
+            480
+          ],
+          "approved": true,
+          "findings": [
+            "Atrium rails, elevator, escalators and skylight remain intact; no roof office is visible through the skylight."
+          ],
+          "defects": []
+        },
+        {
+          "id": "executive-parking-roof",
+          "sceneKey": "photo",
+          "era": "photo",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/photo-executive-parking-roof-day.png",
+          "imageSha256": "3fff1dd570a6e62383aae862ecb840a5721e5cc7f63fbd79fad7424bec5fdc67",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "fallbackFile": "photo-views/executive-parking-roof.webp",
+          "crop": [
+            960,
+            0,
+            960,
+            576
+          ],
+          "approved": true,
+          "findings": [
+            "Parking deck, arrow markings, parapets and tower remain intact; no floating or intrusive relocated roof geometry is visible."
+          ],
+          "defects": []
+        },
+        {
+          "id": "gymnastics-building",
+          "sceneKey": "photo",
+          "era": "photo",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/photo-gymnastics-building-day.png",
+          "imageSha256": "e651062773d3386146d95d0968dd720935bfb78362e4881fb632c1563bf60e00",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "fallbackFile": "photo-views/gymnastics-building.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "approved": true,
+          "findings": [
+            "Gym entrance and building sign remain clear, with an unobstructed interior glimpse through the doorway."
+          ],
+          "defects": []
+        },
+        {
+          "id": "gymnastics-interior",
+          "sceneKey": "photo",
+          "era": "photo",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/photo-gymnastics-interior-day.png",
+          "imageSha256": "d7aacf2d5ec1339a2dc99c30463bbaf68220d13164f6dc6ba72474853203caa3",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "fallbackFile": "photo-views/gymnastics-interior.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "approved": true,
+          "findings": [
+            "The light blue floor with red trim is visible at the north end; the aisle, beams, bars, ropes, scoreboard and overhead structure remain clear and intact."
+          ],
+          "defects": []
+        },
+        {
+          "id": "gymnastics-ropes",
+          "sceneKey": "photo",
+          "era": "photo",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/photo-gymnastics-ropes-day.png",
+          "imageSha256": "d83f4da87dac04cdba7f73fc533f28515869b64d56637dea25c2c1c05f62ed97",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "fallbackFile": "photo-views/gymnastics-ropes.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "approved": true,
+          "findings": [
+            "Moved public camera cleanly frames the northwest rope area and readable scoreboard; the north floor red edge appears at right without a landing overlap."
+          ],
+          "defects": []
+        },
+        {
+          "id": "sepulveda-dam",
+          "sceneKey": "photo",
+          "era": "photo",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/photo-sepulveda-dam-day.png",
+          "imageSha256": "df108900b8874f4aa9d33cfc5a5b6e8e3482bca35a25d23475b2b0ab57ff520e",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "fallbackFile": "photo-views/sepulveda-dam.webp",
+          "crop": [
+            960,
+            0,
+            960,
+            576
+          ],
+          "approved": true,
+          "findings": [
+            "Dam face, sign, road and distant skyline remain intact with no visible stray geometry in the incidental roof sightline."
+          ],
+          "defects": []
+        },
+        {
+          "id": "target",
+          "sceneKey": "photo",
+          "era": "photo",
+          "mode": "day",
+          "image": "verification/release-129/fallback-frames/photo-target-day.png",
+          "imageSha256": "7abdb459a5cf68de98bd372b5576e4a1caf995b713e2f74abdea8e037460b88e",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec",
+          "sceneManifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "fallbackFile": "photo-views/target.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "approved": true,
+          "findings": [
+            "Storefront, parking bays and distant background remain intact; no misplaced or floating roof geometry is visible."
+          ],
+          "defects": []
+        }
+      ],
+      "defects": [],
+      "limitations": [
+        "Native software GLES rendering uses approximate lighting without local shadows. This review is not a browser GPU performance or interactive control test.",
+        "The 11 canonical cells cover the selected changes. Five additional environment variants had no selected cells; their scene manifests and zero-frame receipts were verified, not visually rerendered here.",
+        "Public gym fallback cameras do not show the entire southern foam pit. The separate approved gym/native-review.json and its three full-layout QA images cover the north floor, southern pit and northwest ropes.",
+        "This visual approval covers the native PNG frames. All 16 staged WebP/AVIF file hashes and dimensions were verified against the pack report; encoded sheets were not separately visually reviewed."
+      ],
+      "productionSourceModified": false,
+      "stagedFilesInstalled": false
+    },
+    "rootReview": {
+      "status": "PASS",
+      "method": "Root visually inspected the six-panel final-scene preview using view_image.",
+      "observations": [
+        "Complete Field Office and drawing display supported on the northwest roof",
+        "T-1000 complete and centered on its separate solid roof location",
+        "Atrium skylight view clear of the office",
+        "Roof overview consistent with the separated placement",
+        "Full north spring floor with clean red border",
+        "Complete south foam pit with surrounding circulation"
+      ],
+      "preview": "tools/reference/roof-gym-space-129-preview.jpg",
+      "previewSha256": "20aed8b7dca310ae2edd032194f4e3211d700f584f822bc7431c5ae96656eb09"
+    }
+  },
+  "fallbackImages": {
+    "selection": {
+      "method": "Exact frozen primitive/artwork deltas, conservative frustum cull, then before/after depth-tested 640\u00d7360 masks. Every nonzero visible pixel is included. New or moved canonical cameras are always refreshed, independently of visibility masks. Canonical reusable cells are identified by the production still controller. Retrowave and modern Christmas canonical cells are audited against their own production environment exports, never ordinary geometry.",
+      "sceneKeys": [
+        "brick",
+        "photo",
+        "modern",
+        "brick-retrowave",
+        "photo-retrowave",
+        "modern-retrowave",
+        "modern-xmas"
+      ],
+      "selectedCells": [
+        {
+          "file": "photo-views/food-court-signs.webp",
+          "crop": [
+            0,
+            576,
+            960,
+            576
+          ],
+          "requests": [
+            {
+              "id": "food-court-signs",
+              "era": "brick",
+              "mode": "day"
+            },
+            {
+              "id": "food-court-signs",
+              "era": "brick",
+              "mode": "night"
+            },
+            {
+              "id": "food-court-signs",
+              "era": "brick",
+              "mode": "cloudy"
+            },
+            {
+              "id": "food-court-signs",
+              "era": "brick",
+              "mode": "sunset"
+            }
+          ],
+          "canonical": {
+            "id": "food-court-signs",
+            "era": "brick",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              6.82,
+              11.940000000000001,
+              -15.81
+            ],
+            "look": [
+              14.879999999999999,
+              13.190970575422647,
+              -12.09
+            ],
+            "fov": 69,
+            "near": 0.065,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "brick",
+          "maskPixels": {
+            "baseline": 17,
+            "final": 0
+          },
+          "selectionReasons": [
+            "visible scene change"
+          ]
+        },
+        {
+          "file": "photo-views/court-overlook.webp",
+          "crop": [
+            0,
+            480,
+            800,
+            480
+          ],
+          "requests": [
+            {
+              "id": "court-overlook",
+              "era": "brick",
+              "mode": "day"
+            },
+            {
+              "id": "court-overlook",
+              "era": "brick",
+              "mode": "night"
+            },
+            {
+              "id": "court-overlook",
+              "era": "brick",
+              "mode": "cloudy"
+            },
+            {
+              "id": "court-overlook",
+              "era": "brick",
+              "mode": "sunset"
+            }
+          ],
+          "canonical": {
+            "id": "court-overlook",
+            "era": "brick",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              -2.48,
+              11.940000000000001,
+              -1.24
+            ],
+            "look": [
+              7.75,
+              10.138016208237033,
+              11.47
+            ],
+            "fov": 69,
+            "near": 0.065,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "brick",
+          "maskPixels": {
+            "baseline": 367,
+            "final": 0
+          },
+          "selectionReasons": [
+            "visible scene change"
+          ]
+        },
+        {
+          "file": "photo-views/court-overlook.webp",
+          "crop": [
+            0,
+            0,
+            800,
+            480
+          ],
+          "requests": [
+            {
+              "id": "court-overlook",
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "id": "court-overlook",
+              "era": "photo",
+              "mode": "night"
+            },
+            {
+              "id": "court-overlook",
+              "era": "photo",
+              "mode": "cloudy"
+            },
+            {
+              "id": "court-overlook",
+              "era": "photo",
+              "mode": "sunset"
+            }
+          ],
+          "canonical": {
+            "id": "court-overlook",
+            "era": "photo",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              -2.48,
+              11.940000000000001,
+              -1.24
+            ],
+            "look": [
+              7.75,
+              10.138016208237033,
+              11.47
+            ],
+            "fov": 69,
+            "near": 0.065,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "photo",
+          "maskPixels": {
+            "baseline": 367,
+            "final": 0
+          },
+          "selectionReasons": [
+            "visible scene change"
+          ]
+        },
+        {
+          "file": "photo-views/executive-parking-roof.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "requests": [
+            {
+              "id": "executive-parking-roof",
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "canonical": {
+            "id": "executive-parking-roof",
+            "era": "brick",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              169.81,
+              13.280000000000001,
+              229.59999999999997
+            ],
+            "look": [
+              156.81,
+              9.740437947681556,
+              180.82
+            ],
+            "fov": 74,
+            "near": 0.065,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "brick",
+          "maskPixels": {
+            "baseline": 3,
+            "final": 0
+          },
+          "selectionReasons": [
+            "visible scene change"
+          ]
+        },
+        {
+          "file": "photo-views/executive-parking-roof.webp",
+          "crop": [
+            960,
+            0,
+            960,
+            576
+          ],
+          "requests": [
+            {
+              "id": "executive-parking-roof",
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "canonical": {
+            "id": "executive-parking-roof",
+            "era": "photo",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              169.81,
+              13.280000000000001,
+              229.59999999999997
+            ],
+            "look": [
+              156.81,
+              9.740437947681556,
+              180.82
+            ],
+            "fov": 74,
+            "near": 0.065,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "photo",
+          "maskPixels": {
+            "baseline": 3,
+            "final": 0
+          },
+          "selectionReasons": [
+            "visible scene change"
+          ]
+        },
+        {
+          "file": "photo-views/target.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "requests": [
+            {
+              "id": "target",
+              "era": "brick",
+              "mode": "day"
+            },
+            {
+              "id": "target",
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "id": "target",
+              "era": "modern",
+              "mode": "day"
+            }
+          ],
+          "canonical": {
+            "id": "target",
+            "era": "photo",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              89.59,
+              1.64,
+              -500.65
+            ],
+            "look": [
+              58.28,
+              5.043262411642001,
+              -475.85
+            ],
+            "fov": 72,
+            "near": 0.065,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "photo",
+          "maskPixels": {
+            "baseline": 4,
+            "final": 0
+          },
+          "selectionReasons": [
+            "visible scene change"
+          ]
+        },
+        {
+          "file": "photo-views/gymnastics-building.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "requests": [
+            {
+              "id": "gymnastics-building",
+              "era": "brick",
+              "mode": "day"
+            },
+            {
+              "id": "gymnastics-building",
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "id": "gymnastics-building",
+              "era": "modern",
+              "mode": "day"
+            }
+          ],
+          "canonical": {
+            "id": "gymnastics-building",
+            "era": "photo",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              368.28,
+              1.64,
+              -466.55
+            ],
+            "look": [
+              382.85,
+              3.991298742912032,
+              -466.55
+            ],
+            "fov": 72,
+            "near": 0.065,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "photo",
+          "maskPixels": {
+            "baseline": 150,
+            "final": 89
+          },
+          "selectionReasons": [
+            "visible scene change"
+          ]
+        },
+        {
+          "file": "photo-views/gymnastics-interior.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "requests": [
+            {
+              "id": "gymnastics-interior",
+              "era": "brick",
+              "mode": "day"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "brick",
+              "mode": "night"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "brick",
+              "mode": "cloudy"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "brick",
+              "mode": "sunset"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "photo",
+              "mode": "night"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "photo",
+              "mode": "cloudy"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "photo",
+              "mode": "sunset"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "modern",
+              "mode": "day"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "modern",
+              "mode": "night"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "modern",
+              "mode": "cloudy"
+            },
+            {
+              "id": "gymnastics-interior",
+              "era": "modern",
+              "mode": "sunset"
+            }
+          ],
+          "canonical": {
+            "id": "gymnastics-interior",
+            "era": "photo",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              391.65000000000003,
+              1.64,
+              -465.95
+            ],
+            "look": [
+              392.75,
+              5.524919541060523,
+              -498.15000000000003
+            ],
+            "fov": 74,
+            "near": 0.065,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "photo",
+          "maskPixels": {
+            "baseline": 366,
+            "final": 344
+          },
+          "selectionReasons": [
+            "visible scene change"
+          ]
+        },
+        {
+          "file": "photo-views/gymnastics-ropes.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "requests": [
+            {
+              "id": "gymnastics-ropes",
+              "era": "brick",
+              "mode": "day"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "brick",
+              "mode": "night"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "brick",
+              "mode": "cloudy"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "brick",
+              "mode": "sunset"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "photo",
+              "mode": "day"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "photo",
+              "mode": "night"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "photo",
+              "mode": "cloudy"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "photo",
+              "mode": "sunset"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "modern",
+              "mode": "day"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "modern",
+              "mode": "night"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "modern",
+              "mode": "cloudy"
+            },
+            {
+              "id": "gymnastics-ropes",
+              "era": "modern",
+              "mode": "sunset"
+            }
+          ],
+          "canonical": {
+            "id": "gymnastics-ropes",
+            "era": "photo",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              388.15,
+              1.7599999999999998,
+              -509.04999999999995
+            ],
+            "look": [
+              385.15000000000003,
+              3.457499007022859,
+              -515.65
+            ],
+            "fov": 72,
+            "near": 0.065,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "photo",
+          "maskPixels": {
+            "baseline": 10353,
+            "final": 13690
+          },
+          "selectionReasons": [
+            "visible scene change",
+            "new or moved canonical camera"
+          ]
+        },
+        {
+          "file": "photo-views/sepulveda-dam.webp",
+          "crop": [
+            0,
+            0,
+            960,
+            576
+          ],
+          "requests": [
+            {
+              "id": "sepulveda-dam",
+              "era": "brick",
+              "mode": "day"
+            }
+          ],
+          "canonical": {
+            "id": "sepulveda-dam",
+            "era": "brick",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              -382.85,
+              1.64,
+              -97.65
+            ],
+            "look": [
+              -248,
+              13.400747076925143,
+              -127.1
+            ],
+            "fov": 68,
+            "near": 0.065,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "brick",
+          "maskPixels": {
+            "baseline": 0,
+            "final": 5
+          },
+          "selectionReasons": [
+            "visible scene change"
+          ]
+        },
+        {
+          "file": "photo-views/sepulveda-dam.webp",
+          "crop": [
+            960,
+            0,
+            960,
+            576
+          ],
+          "requests": [
+            {
+              "id": "sepulveda-dam",
+              "era": "photo",
+              "mode": "day"
+            }
+          ],
+          "canonical": {
+            "id": "sepulveda-dam",
+            "era": "photo",
+            "mode": "day"
+          },
+          "camera": {
+            "eye": [
+              -382.85,
+              1.64,
+              -97.65
+            ],
+            "look": [
+              -248,
+              13.400747076925143,
+              -127.1
+            ],
+            "fov": 68,
+            "near": 0.065,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sceneKey": "photo",
+          "maskPixels": {
+            "baseline": 0,
+            "final": 5
+          },
+          "selectionReasons": [
+            "visible scene change"
+          ]
+        }
+      ],
+      "selectedCellCount": 11,
+      "cameraChangedCells": 1,
+      "canonicalChangedCells": 0,
+      "selectedCellsByScene": {
+        "brick": 4,
+        "photo": 7,
+        "modern": 0,
+        "brick-retrowave": 0,
+        "photo-retrowave": 0,
+        "modern-retrowave": 0,
+        "modern-xmas": 0
+      },
+      "selectedViewIds": [
+        "court-overlook",
+        "executive-parking-roof",
+        "food-court-signs",
+        "gymnastics-building",
+        "gymnastics-interior",
+        "gymnastics-ropes",
+        "sepulveda-dam",
+        "target"
+      ],
+      "selectedSheetCount": 8,
+      "activeCells": 241,
+      "activeSheets": 116
+    },
+    "packing": {
+      "stagedRoot": "verification/release-129/fallback-staged-dist",
+      "catalog": "verification/release-129/fallback-catalog.json",
+      "sceneKeys": [
+        "brick",
+        "photo",
+        "modern",
+        "brick-retrowave",
+        "photo-retrowave",
+        "modern-retrowave",
+        "modern-xmas"
+      ],
+      "sourceSceneManifestGuards": {
+        "brick": {
+          "verified": true,
+          "manifestSha256": "7eae2364d3e481d6b9cc057500f14836115f0a1f2c1825732007e9b62bae87d0",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "brick",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 299
+          },
+          "sceneKey": "brick",
+          "environment": "ordinary",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        "photo": {
+          "verified": true,
+          "manifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "photo",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 305
+          },
+          "sceneKey": "photo",
+          "environment": "ordinary",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        "modern": {
+          "verified": true,
+          "manifestSha256": "e37698ed4388c98d33f3c453b5c9b4981fe436b604667c8cbcb26bb1b755e78d",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "modern",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 241
+          },
+          "sceneKey": "modern",
+          "environment": "ordinary",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        "brick-retrowave": {
+          "verified": true,
+          "manifestSha256": "8f11f10c65da11c06ac71b89a2831ca81ad2fa1b4a3580996f2def881e82b346",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "brick",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 299
+          },
+          "sceneKey": "brick-retrowave",
+          "environment": "retrowave",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        "photo-retrowave": {
+          "verified": true,
+          "manifestSha256": "93405390ef44da5bef0fe13245766dfa82c142ba8acd5c5cf0cb5ab3d3982ce0",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "photo",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 305
+          },
+          "sceneKey": "photo-retrowave",
+          "environment": "retrowave",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        "modern-retrowave": {
+          "verified": true,
+          "manifestSha256": "7caafc1cbf64bddda9119617737207caa9a09168449defd051b2b0ebbe403dbe",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "modern",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 241
+          },
+          "sceneKey": "modern-retrowave",
+          "environment": "retrowave",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        "modern-xmas": {
+          "verified": true,
+          "manifestSha256": "5e88dec840b8a3ee6367041c4d87de4f1eafc65a04e8dee8bc2e4368a2a0836f",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "modern",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 241
+          },
+          "sceneKey": "modern-xmas",
+          "environment": "xmas",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        }
+      },
+      "sheets": 8,
+      "changedFiles": 16,
+      "newFiles": 0,
+      "unchangedFallbackFiles": 262,
+      "totalFallbackFilesBefore": 278,
+      "totalFallbackFilesAfter": 278,
+      "changedCells": 11,
+      "changedCellsByScene": {
+        "brick": 4,
+        "photo": 7,
+        "modern": 0,
+        "brick-retrowave": 0,
+        "photo-retrowave": 0,
+        "modern-retrowave": 0,
+        "modern-xmas": 0
+      },
+      "retainedCellsCopiedExactlyBeforeEncoding": 6,
+      "maxEncodingRms": 6.722762584686279,
+      "maxRetainedCellRms": 1.54285728931427,
+      "totalChangedBytes": 1147273,
+      "existingDimensionsPreserved": true,
+      "eraAndTimeOrderPreserved": true,
+      "specialEnvironmentRoutingPreserved": true,
+      "files": [
+        {
+          "file": "photo-views/court-overlook.webp",
+          "action": "replace",
+          "beforeSize": [
+            800,
+            960
+          ],
+          "size": [
+            800,
+            960
+          ],
+          "cellSize": [
+            800,
+            480
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 1,
+              "id": "court-overlook",
+              "era": "brick",
+              "mode": "day",
+              "sceneKey": "brick"
+            },
+            {
+              "index": 0,
+              "id": "court-overlook",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 5.543472766876221,
+          "bytes": 214950,
+          "beforeSha256": "2849555498d30eae04a7ca9e728e64d65470f3f3aa89ae2ed9c32cc493a99011",
+          "afterSha256": "b1df5af8f89201cd89e8fa490fe3b1e1725000272fd44a568e3173a2dbe7940a"
+        },
+        {
+          "file": "photo-views/court-overlook.avif",
+          "action": "replace",
+          "beforeSize": [
+            250,
+            300
+          ],
+          "size": [
+            250,
+            300
+          ],
+          "cellSize": [
+            250,
+            150
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 1,
+              "id": "court-overlook",
+              "era": "brick",
+              "mode": "day",
+              "sceneKey": "brick"
+            },
+            {
+              "index": 0,
+              "id": "court-overlook",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 6.722762584686279,
+          "bytes": 29835,
+          "beforeSha256": "924f720477e9fd9c998363768ec029a23ada3da64d349c4c8c01025d4803c5ab",
+          "afterSha256": "2db3dbcc03fe0605e25da364b4b15d70a9aa3a296a2c7241c3eb0fe2045ff3ef"
+        },
+        {
+          "file": "photo-views/executive-parking-roof.webp",
+          "action": "replace",
+          "beforeSize": [
+            2880,
+            576
+          ],
+          "size": [
+            2880,
+            576
+          ],
+          "cellSize": [
+            960,
+            576
+          ],
+          "columns": 3,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "executive-parking-roof",
+              "era": "brick",
+              "mode": "day",
+              "sceneKey": "brick"
+            },
+            {
+              "index": 1,
+              "id": "executive-parking-roof",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 2,
+              "id": "executive-parking-roof",
+              "era": "modern",
+              "mode": "day",
+              "sceneKey": "modern",
+              "rms": 1.0848424434661865
+            }
+          ],
+          "encodingRms": 2.1443064212799072,
+          "bytes": 173076,
+          "beforeSha256": "886ec306c0de94a9614216bbf2077cdfed657ee9e5114dfaaf8d013eec3b6985",
+          "afterSha256": "e6e6a95a7c1e7a1143e9c4ce3e2919864e89bdd044e0d60ffdc668941f4b3778"
+        },
+        {
+          "file": "photo-views/executive-parking-roof.avif",
+          "action": "replace",
+          "beforeSize": [
+            1440,
+            288
+          ],
+          "size": [
+            1440,
+            288
+          ],
+          "cellSize": [
+            480,
+            288
+          ],
+          "columns": 3,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "executive-parking-roof",
+              "era": "brick",
+              "mode": "day",
+              "sceneKey": "brick"
+            },
+            {
+              "index": 1,
+              "id": "executive-parking-roof",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 2,
+              "id": "executive-parking-roof",
+              "era": "modern",
+              "mode": "day",
+              "sceneKey": "modern",
+              "rms": 1.54285728931427
+            }
+          ],
+          "encodingRms": 2.7826075553894043,
+          "bytes": 60742,
+          "beforeSha256": "cf624399e30a73dc0eca3cb1328f51a5698ec8a191a8ec1d0b8f13f6d0e45417",
+          "afterSha256": "5ece003e7824c095adab747d8579b000da8b2d68f976549215368102eb21243f"
+        },
+        {
+          "file": "photo-views/food-court-signs.webp",
+          "action": "replace",
+          "beforeSize": [
+            960,
+            1152
+          ],
+          "size": [
+            960,
+            1152
+          ],
+          "cellSize": [
+            960,
+            576
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 1,
+              "id": "food-court-signs",
+              "era": "brick",
+              "mode": "day",
+              "sceneKey": "brick"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 0,
+              "id": "food-court-signs",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo",
+              "rms": 0.931614100933075
+            }
+          ],
+          "encodingRms": 2.7935822010040283,
+          "bytes": 122318,
+          "beforeSha256": "96e31ba0106f9c4616e60ec5bb97e3e26e7919c765f9a8abc52088d957812614",
+          "afterSha256": "0d7bbb134b29bef8d01b43875e20d04e8448d300cb45963a95a3842241652505"
+        },
+        {
+          "file": "photo-views/food-court-signs.avif",
+          "action": "replace",
+          "beforeSize": [
+            480,
+            576
+          ],
+          "size": [
+            480,
+            576
+          ],
+          "cellSize": [
+            480,
+            288
+          ],
+          "columns": 1,
+          "rows": 2,
+          "changedCells": [
+            {
+              "index": 1,
+              "id": "food-court-signs",
+              "era": "brick",
+              "mode": "day",
+              "sceneKey": "brick"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 0,
+              "id": "food-court-signs",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo",
+              "rms": 1.1776536703109741
+            }
+          ],
+          "encodingRms": 3.5097086429595947,
+          "bytes": 39724,
+          "beforeSha256": "1eab5ab18707a2adcd42405e5430564d1cd5b5ef3e3b128b393110f074ed85e4",
+          "afterSha256": "da5606f23924607f3dd48f4ba20db926d0582172029df81712c0501d979f8c72"
+        },
+        {
+          "file": "photo-views/gymnastics-building.webp",
+          "action": "replace",
+          "beforeSize": [
+            960,
+            576
+          ],
+          "size": [
+            960,
+            576
+          ],
+          "cellSize": [
+            960,
+            576
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "gymnastics-building",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 1.997387170791626,
+          "bytes": 22534,
+          "beforeSha256": "adcaaaab3dde37992d59668a41c5ff2c5d595ffcd759e2e337cce655acfdb184",
+          "afterSha256": "22921d2be94d1f038bc8d347c3ed3fcca00e4439459227bc74097327d2d9c61c"
+        },
+        {
+          "file": "photo-views/gymnastics-building.avif",
+          "action": "replace",
+          "beforeSize": [
+            480,
+            288
+          ],
+          "size": [
+            480,
+            288
+          ],
+          "cellSize": [
+            480,
+            288
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "gymnastics-building",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 2.455437660217285,
+          "bytes": 8722,
+          "beforeSha256": "c32048d9d9397171a30ec0e981b90ea527a6e1993b0c86856dee716e7dc92abd",
+          "afterSha256": "17908fad663d573c504807427ba9e1d7dc9a499e5647813f80d6c00fedd5ffad"
+        },
+        {
+          "file": "photo-views/gymnastics-interior.webp",
+          "action": "replace",
+          "beforeSize": [
+            960,
+            576
+          ],
+          "size": [
+            960,
+            576
+          ],
+          "cellSize": [
+            960,
+            576
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "gymnastics-interior",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.619297981262207,
+          "bytes": 66646,
+          "beforeSha256": "261c789fe2f888c4f96ecc9428250d76035a8a6efe077a1f8385f648c1480e34",
+          "afterSha256": "f62f17ccfe9b8213a212646c56e2d17ced42e12debd5bb62c7b8d43a3fd80363"
+        },
+        {
+          "file": "photo-views/gymnastics-interior.avif",
+          "action": "replace",
+          "beforeSize": [
+            480,
+            288
+          ],
+          "size": [
+            480,
+            288
+          ],
+          "cellSize": [
+            480,
+            288
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "gymnastics-interior",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 4.860808849334717,
+          "bytes": 22807,
+          "beforeSha256": "bb726cbbe5637c39d7d881ff73b2c9a3c9dce139a95dcd75bc9175a3b47bc3d4",
+          "afterSha256": "5376202845ad0f794f21b593687b4dbdc0755c02d18ab1810e045480d9aad540"
+        },
+        {
+          "file": "photo-views/gymnastics-ropes.webp",
+          "action": "replace",
+          "beforeSize": [
+            960,
+            576
+          ],
+          "size": [
+            960,
+            576
+          ],
+          "cellSize": [
+            960,
+            576
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "gymnastics-ropes",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.6784708499908447,
+          "bytes": 56776,
+          "beforeSha256": "cd6997ae2b3daeae4d30186db788ff7389ca68d4e5062a32b16faa9c50392f1d",
+          "afterSha256": "53d637885334d2bde0af73d93ff8b3790d54e3712de5c1357826896530ddedfb"
+        },
+        {
+          "file": "photo-views/gymnastics-ropes.avif",
+          "action": "replace",
+          "beforeSize": [
+            480,
+            288
+          ],
+          "size": [
+            480,
+            288
+          ],
+          "cellSize": [
+            480,
+            288
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "gymnastics-ropes",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 5.151504993438721,
+          "bytes": 17827,
+          "beforeSha256": "30fdcb30d5a53f4bfd33cc609fb6afe59041142fda5e20596e592e7c15b77c7d",
+          "afterSha256": "9cd8515183180ed22b6bf866c832bb833311b0fc608fa0aa2db1be66fef25ab6"
+        },
+        {
+          "file": "photo-views/sepulveda-dam.webp",
+          "action": "replace",
+          "beforeSize": [
+            2880,
+            576
+          ],
+          "size": [
+            2880,
+            576
+          ],
+          "cellSize": [
+            960,
+            576
+          ],
+          "columns": 3,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "sepulveda-dam",
+              "era": "brick",
+              "mode": "day",
+              "sceneKey": "brick"
+            },
+            {
+              "index": 1,
+              "id": "sepulveda-dam",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 2,
+              "id": "sepulveda-dam",
+              "era": "modern",
+              "mode": "day",
+              "sceneKey": "modern",
+              "rms": 0.8334884643554688
+            }
+          ],
+          "encodingRms": 1.9093016386032104,
+          "bytes": 182350,
+          "beforeSha256": "fb2feef723aa0835d54dbc0d005b59c1bfa5e1261541f4710151c39e32860500",
+          "afterSha256": "238e32cfa997465133ca05eaeb8888bca9d9990b81d154281eca1daac5406ac5"
+        },
+        {
+          "file": "photo-views/sepulveda-dam.avif",
+          "action": "replace",
+          "beforeSize": [
+            1440,
+            288
+          ],
+          "size": [
+            1440,
+            288
+          ],
+          "cellSize": [
+            480,
+            288
+          ],
+          "columns": 3,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "sepulveda-dam",
+              "era": "brick",
+              "mode": "day",
+              "sceneKey": "brick"
+            },
+            {
+              "index": 1,
+              "id": "sepulveda-dam",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [
+            {
+              "index": 2,
+              "id": "sepulveda-dam",
+              "era": "modern",
+              "mode": "day",
+              "sceneKey": "modern",
+              "rms": 1.3788167238235474
+            }
+          ],
+          "encodingRms": 2.239438772201538,
+          "bytes": 65444,
+          "beforeSha256": "7213d11ddf49f61d718e01cd88016db0a73739428de396b97ad77a7c245e8395",
+          "afterSha256": "e32dc7a868acdf7506c768c2908813ab6b5fb84bec6b36f908598e5ee9dd6d2e"
+        },
+        {
+          "file": "photo-views/target.webp",
+          "action": "replace",
+          "beforeSize": [
+            960,
+            576
+          ],
+          "size": [
+            960,
+            576
+          ],
+          "cellSize": [
+            960,
+            576
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "target",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 2.867340087890625,
+          "bytes": 46934,
+          "beforeSha256": "a26c6af8dd39397e07bf5016485f21a1c22945941a9f7d6e92bc1fa152b83346",
+          "afterSha256": "fb8e17ec2f170e179d538804ab1ff39b7dcce994237963f7dc84794e6a41a374"
+        },
+        {
+          "file": "photo-views/target.avif",
+          "action": "replace",
+          "beforeSize": [
+            480,
+            288
+          ],
+          "size": [
+            480,
+            288
+          ],
+          "cellSize": [
+            480,
+            288
+          ],
+          "columns": 1,
+          "rows": 1,
+          "changedCells": [
+            {
+              "index": 0,
+              "id": "target",
+              "era": "photo",
+              "mode": "day",
+              "sceneKey": "photo"
+            }
+          ],
+          "retainedCells": [],
+          "encodingRms": 3.8195059299468994,
+          "bytes": 16588,
+          "beforeSha256": "e5c1add710d9ac3562aec10488dc88ca3885a151b7ded3107c8ccf85b7e1d2fd",
+          "afterSha256": "2dcb7be70a64efc9377c722d4beb3e62e3123d8e3cb7965110f6b56f1e9a27da"
+        }
+      ]
+    },
+    "installation": {
+      "release": 129,
+      "checkout": "/workspace/scratch/dee60c802898/galleria-house/.sites-checkout",
+      "catalog": "verification/release-129/fallback-catalog.json",
+      "packReport": "verification/release-129/fallback-pack-report.json",
+      "sceneKeys": [
+        "brick",
+        "photo",
+        "modern",
+        "brick-retrowave",
+        "photo-retrowave",
+        "modern-retrowave",
+        "modern-xmas"
+      ],
+      "specialEnvironmentRoutingPreserved": true,
+      "catalogScope": "Immediate .webp and .avif children of final-dist/photo-views and final-dist/shop-views. Other textures and archive source files are excluded.",
+      "catalogFilesBefore": 278,
+      "catalogFilesAfter": 278,
+      "changedFiles": 16,
+      "newFiles": 0,
+      "retainedFilesByteIdentical": 262,
+      "beforeAndAfterCatalogShaGuardsPassed": true,
+      "existingDimensionsPreserved": true,
+      "sourceFilesPreservedDuringInstall": 288,
+      "loadedAssetHashCounts": {
+        "brick": 15,
+        "photo": 15,
+        "modern": 15,
+        "brick-retrowave": 15,
+        "photo-retrowave": 15,
+        "modern-retrowave": 15,
+        "modern-xmas": 15
+      },
+      "sceneManifestGuardsBefore": [
+        {
+          "verified": true,
+          "manifestSha256": "7eae2364d3e481d6b9cc057500f14836115f0a1f2c1825732007e9b62bae87d0",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "brick",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 299
+          },
+          "sceneKey": "brick",
+          "environment": "ordinary",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "photo",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 305
+          },
+          "sceneKey": "photo",
+          "environment": "ordinary",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "e37698ed4388c98d33f3c453b5c9b4981fe436b604667c8cbcb26bb1b755e78d",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "modern",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 241
+          },
+          "sceneKey": "modern",
+          "environment": "ordinary",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "8f11f10c65da11c06ac71b89a2831ca81ad2fa1b4a3580996f2def881e82b346",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "brick",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 299
+          },
+          "sceneKey": "brick-retrowave",
+          "environment": "retrowave",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "93405390ef44da5bef0fe13245766dfa82c142ba8acd5c5cf0cb5ab3d3982ce0",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "photo",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 305
+          },
+          "sceneKey": "photo-retrowave",
+          "environment": "retrowave",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "7caafc1cbf64bddda9119617737207caa9a09168449defd051b2b0ebbe403dbe",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "modern",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 241
+          },
+          "sceneKey": "modern-retrowave",
+          "environment": "retrowave",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "5e88dec840b8a3ee6367041c4d87de4f1eafc65a04e8dee8bc2e4368a2a0836f",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "modern",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 241
+          },
+          "sceneKey": "modern-xmas",
+          "environment": "xmas",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        }
+      ],
+      "sceneManifestGuardsAfter": [
+        {
+          "verified": true,
+          "manifestSha256": "7eae2364d3e481d6b9cc057500f14836115f0a1f2c1825732007e9b62bae87d0",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "brick",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 299
+          },
+          "sceneKey": "brick",
+          "environment": "ordinary",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "8b1249218da62066d70051d12f7b63323fd9e0beafd18b8b721c9c683fbbb1f7",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "photo",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 305
+          },
+          "sceneKey": "photo",
+          "environment": "ordinary",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "e37698ed4388c98d33f3c453b5c9b4981fe436b604667c8cbcb26bb1b755e78d",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "modern",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 241
+          },
+          "sceneKey": "modern",
+          "environment": "ordinary",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "8f11f10c65da11c06ac71b89a2831ca81ad2fa1b4a3580996f2def881e82b346",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "brick",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 299
+          },
+          "sceneKey": "brick-retrowave",
+          "environment": "retrowave",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "93405390ef44da5bef0fe13245766dfa82c142ba8acd5c5cf0cb5ab3d3982ce0",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "photo",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 305
+          },
+          "sceneKey": "photo-retrowave",
+          "environment": "retrowave",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "7caafc1cbf64bddda9119617737207caa9a09168449defd051b2b0ebbe403dbe",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "modern",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 241
+          },
+          "sceneKey": "modern-retrowave",
+          "environment": "retrowave",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        },
+        {
+          "verified": true,
+          "manifestSha256": "5e88dec840b8a3ee6367041c4d87de4f1eafc65a04e8dee8bc2e4368a2a0836f",
+          "distRoot": "verification/release-129/final-dist",
+          "era": "modern",
+          "files": {
+            "modules": 286,
+            "assets": 15,
+            "outputs": 241
+          },
+          "sceneKey": "modern-xmas",
+          "environment": "xmas",
+          "sourceModuleDigest": "7369603998389082f6326d06dd78b36db8f5124bc02120880286d899e2e10aec"
+        }
+      ],
+      "check": {
+        "command": "node tools/check-sky-fallback.mjs",
+        "exitCode": 0,
+        "seconds": 0.379,
+        "output": "Neighborhood fallback passed: 51 current era crops for shared neighborhood, basin, airport and rooftop views.\nSky fallback passed: 36 exact regular era/time crops, 12 Retrowave crops, 19 stale outdoor views suppressed, both indoor shops retained in 3 eras, and current Christmas views unchanged.\n",
+        "stderr": ""
+      },
+      "installed": [
+        {
+          "file": "photo-views/court-overlook.webp",
+          "action": "replace",
+          "beforeSha256": "2849555498d30eae04a7ca9e728e64d65470f3f3aa89ae2ed9c32cc493a99011",
+          "afterSha256": "b1df5af8f89201cd89e8fa490fe3b1e1725000272fd44a568e3173a2dbe7940a",
+          "size": [
+            800,
+            960
+          ],
+          "bytes": 214950
+        },
+        {
+          "file": "photo-views/court-overlook.avif",
+          "action": "replace",
+          "beforeSha256": "924f720477e9fd9c998363768ec029a23ada3da64d349c4c8c01025d4803c5ab",
+          "afterSha256": "2db3dbcc03fe0605e25da364b4b15d70a9aa3a296a2c7241c3eb0fe2045ff3ef",
+          "size": [
+            250,
+            300
+          ],
+          "bytes": 29835
+        },
+        {
+          "file": "photo-views/executive-parking-roof.webp",
+          "action": "replace",
+          "beforeSha256": "886ec306c0de94a9614216bbf2077cdfed657ee9e5114dfaaf8d013eec3b6985",
+          "afterSha256": "e6e6a95a7c1e7a1143e9c4ce3e2919864e89bdd044e0d60ffdc668941f4b3778",
+          "size": [
+            2880,
+            576
+          ],
+          "bytes": 173076
+        },
+        {
+          "file": "photo-views/executive-parking-roof.avif",
+          "action": "replace",
+          "beforeSha256": "cf624399e30a73dc0eca3cb1328f51a5698ec8a191a8ec1d0b8f13f6d0e45417",
+          "afterSha256": "5ece003e7824c095adab747d8579b000da8b2d68f976549215368102eb21243f",
+          "size": [
+            1440,
+            288
+          ],
+          "bytes": 60742
+        },
+        {
+          "file": "photo-views/food-court-signs.webp",
+          "action": "replace",
+          "beforeSha256": "96e31ba0106f9c4616e60ec5bb97e3e26e7919c765f9a8abc52088d957812614",
+          "afterSha256": "0d7bbb134b29bef8d01b43875e20d04e8448d300cb45963a95a3842241652505",
+          "size": [
+            960,
+            1152
+          ],
+          "bytes": 122318
+        },
+        {
+          "file": "photo-views/food-court-signs.avif",
+          "action": "replace",
+          "beforeSha256": "1eab5ab18707a2adcd42405e5430564d1cd5b5ef3e3b128b393110f074ed85e4",
+          "afterSha256": "da5606f23924607f3dd48f4ba20db926d0582172029df81712c0501d979f8c72",
+          "size": [
+            480,
+            576
+          ],
+          "bytes": 39724
+        },
+        {
+          "file": "photo-views/gymnastics-building.webp",
+          "action": "replace",
+          "beforeSha256": "adcaaaab3dde37992d59668a41c5ff2c5d595ffcd759e2e337cce655acfdb184",
+          "afterSha256": "22921d2be94d1f038bc8d347c3ed3fcca00e4439459227bc74097327d2d9c61c",
+          "size": [
+            960,
+            576
+          ],
+          "bytes": 22534
+        },
+        {
+          "file": "photo-views/gymnastics-building.avif",
+          "action": "replace",
+          "beforeSha256": "c32048d9d9397171a30ec0e981b90ea527a6e1993b0c86856dee716e7dc92abd",
+          "afterSha256": "17908fad663d573c504807427ba9e1d7dc9a499e5647813f80d6c00fedd5ffad",
+          "size": [
+            480,
+            288
+          ],
+          "bytes": 8722
+        },
+        {
+          "file": "photo-views/gymnastics-interior.webp",
+          "action": "replace",
+          "beforeSha256": "261c789fe2f888c4f96ecc9428250d76035a8a6efe077a1f8385f648c1480e34",
+          "afterSha256": "f62f17ccfe9b8213a212646c56e2d17ced42e12debd5bb62c7b8d43a3fd80363",
+          "size": [
+            960,
+            576
+          ],
+          "bytes": 66646
+        },
+        {
+          "file": "photo-views/gymnastics-interior.avif",
+          "action": "replace",
+          "beforeSha256": "bb726cbbe5637c39d7d881ff73b2c9a3c9dce139a95dcd75bc9175a3b47bc3d4",
+          "afterSha256": "5376202845ad0f794f21b593687b4dbdc0755c02d18ab1810e045480d9aad540",
+          "size": [
+            480,
+            288
+          ],
+          "bytes": 22807
+        },
+        {
+          "file": "photo-views/gymnastics-ropes.webp",
+          "action": "replace",
+          "beforeSha256": "cd6997ae2b3daeae4d30186db788ff7389ca68d4e5062a32b16faa9c50392f1d",
+          "afterSha256": "53d637885334d2bde0af73d93ff8b3790d54e3712de5c1357826896530ddedfb",
+          "size": [
+            960,
+            576
+          ],
+          "bytes": 56776
+        },
+        {
+          "file": "photo-views/gymnastics-ropes.avif",
+          "action": "replace",
+          "beforeSha256": "30fdcb30d5a53f4bfd33cc609fb6afe59041142fda5e20596e592e7c15b77c7d",
+          "afterSha256": "9cd8515183180ed22b6bf866c832bb833311b0fc608fa0aa2db1be66fef25ab6",
+          "size": [
+            480,
+            288
+          ],
+          "bytes": 17827
+        },
+        {
+          "file": "photo-views/sepulveda-dam.webp",
+          "action": "replace",
+          "beforeSha256": "fb2feef723aa0835d54dbc0d005b59c1bfa5e1261541f4710151c39e32860500",
+          "afterSha256": "238e32cfa997465133ca05eaeb8888bca9d9990b81d154281eca1daac5406ac5",
+          "size": [
+            2880,
+            576
+          ],
+          "bytes": 182350
+        },
+        {
+          "file": "photo-views/sepulveda-dam.avif",
+          "action": "replace",
+          "beforeSha256": "7213d11ddf49f61d718e01cd88016db0a73739428de396b97ad77a7c245e8395",
+          "afterSha256": "e32dc7a868acdf7506c768c2908813ab6b5fb84bec6b36f908598e5ee9dd6d2e",
+          "size": [
+            1440,
+            288
+          ],
+          "bytes": 65444
+        },
+        {
+          "file": "photo-views/target.webp",
+          "action": "replace",
+          "beforeSha256": "a26c6af8dd39397e07bf5016485f21a1c22945941a9f7d6e92bc1fa152b83346",
+          "afterSha256": "fb8e17ec2f170e179d538804ab1ff39b7dcce994237963f7dc84794e6a41a374",
+          "size": [
+            960,
+            576
+          ],
+          "bytes": 46934
+        },
+        {
+          "file": "photo-views/target.avif",
+          "action": "replace",
+          "beforeSha256": "e5c1add710d9ac3562aec10488dc88ca3885a151b7ded3107c8ccf85b7e1d2fd",
+          "afterSha256": "2dcb7be70a64efc9377c722d4beb3e62e3123d8e3cb7965110f6b56f1e9a27da",
+          "size": [
+            480,
+            288
+          ],
+          "bytes": 16588
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Browser WebGL is unavailable in this environment. Input behavior is verified using actual production controllers with DOM/render adapters, while responsive HUD layout is checked in the browser.",
+    "Native software rendering uses approximate material lighting and omits local shadows. These checks do not measure browser GPU performance.",
+    "The upper-gallery native QA pose is partly obscured by existing storefront piers; 13,824 geometric office sightlines cover the broader atrium/gallery visibility requirement.",
+    "No complete unrelated controller suite is claimed. The inherited full time-travel Perry\u2019s Pizza fixture limitation remains documented under release 128."
+  ]
+}

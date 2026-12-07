@@ -5,6 +5,7 @@ import * as T from '../dist/vendor/three.module.min.js';
 import {world,grid,RISE,heightAt,inside,outer,places} from '../dist/plan.mjs';
 import {roofPlan,roofSurfaceHeight,roofWalkHeight} from '../dist/roof-walk.mjs';
 import {liquidMetalLocation,reflectionStops} from '../dist/film-reflections.mjs';
+import {valleyTributes} from '../dist/valley-tributes.mjs';
 
 function makeCanvas(){
  const canvas={width:0,height:0},noop=()=>{},gradient=()=>({addColorStop:noop});
@@ -114,3 +115,101 @@ model.setFinish(false);assert(visibleLiquid()>0,'The discovery must also be visi
 model.setFinish(true);model.setModern(true);assert.equal(visibleLiquid(),0,'The discovery must remain absent in the 2000s');
 model.setModern(false);assert(visibleLiquid()>0,'The discovery must return with the enclosed 1990s mall');
 console.log(`Roof T-1000 passed: ${vertices} actual vertices on solid roof, ${supportChecks} support rays, ${blockedViews} blocked interior sightlines from ${eyes.length} positions, ${routes} walking routes, a clear rooftop view, and both classic eras.`);
+
+// The complete Field Office and Ice Cube display must sit beyond the glass,
+// with a separate approach from the liquid-metal discovery. Check the actual
+// batched office geometry, not just its placement anchor.
+const cube=valleyTributes.find(t=>t.id==='cube');
+let office;
+parent.traverse(node=>{if(node.userData.tributeId==='cube')office=node});
+assert(office,'The Ice Cube Field Office group must exist');
+const officeBounds=new T.Box3(),officeMeshes=[],officeSamples=[];
+let officeVertices=0,officeGap=Infinity;
+const distanceToGlass=p=>Math.min(...roofPlan.glassOutline.map((a,i)=>{
+ const b=roofPlan.glassOutline[(i+1)%roofPlan.glassOutline.length],dx=b[0]-a[0],dz=b[1]-a[1];
+ const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/(dx*dx+dz*dz)));
+ return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz)*.31;
+}));
+office.traverse(node=>{if(node.isMesh)officeMeshes.push(node)});
+for(const mesh of officeMeshes){
+ const attribute=mesh.geometry.attributes.position;
+ for(let i=0;i<attribute.count;i++){
+  vertex.fromBufferAttribute(attribute,i).applyMatrix4(mesh.matrixWorld);officeBounds.expandByPoint(vertex);
+  const p=grid([vertex.x,vertex.z]);
+  assert(!inside(...p,roofPlan.glassOutline),'An office vertex hangs over the glazing');
+  assert.equal(roofSurfaceHeight(...p),cube.y,'The complete office must stand over solid roof');
+  officeGap=Math.min(officeGap,distanceToGlass(p));
+  if(i%97===0)officeSamples.push(vertex.clone());officeVertices++;
+ }
+}
+assert(officeGap>25,'Keep a broad solid-roof buffer between the office and skylight');
+const gap=officeBounds.distanceToPoint(bounds.getCenter(new T.Vector3()));
+assert(gap>25,'The office and liquid-metal discovery need separate rooftop locations');
+const interiorOpaque=[];
+parent.traverseVisible(node=>{
+ if(!node.isMesh)return;
+ for(let ancestor=node;ancestor;ancestor=ancestor.parent)if(ancestor===office)return;
+ if((Array.isArray(node.material)?node.material:[node.material]).some(m=>m&&!m.transparent&&m.visible!==false))interiorOpaque.push(node);
+});
+// May Co. uses its original enamel-clad slab rather than the main roof's
+// material. Extract its actual horizontal triangles for cheap exact rays.
+const anchorRoofVertices=[];
+for(const node of interiorOpaque){
+ if(!materialNames(node).includes('enamel cladding'))continue;
+ assert(!node.isInstancedMesh,'The anchor cladding is emitted as merged world geometry');
+ const attribute=node.geometry.attributes.position,index=node.geometry.index,count=index?index.count:attribute.count;
+ for(let i=0;i<count;i+=3){
+  const triangle=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(attribute,index?index.getX(i+k):i+k).applyMatrix4(node.matrixWorld));
+  if(triangle.every(p=>Math.abs(p.y-cube.y)<.001))anchorRoofVertices.push(...triangle.flatMap(p=>p.toArray()));
+ }
+}
+assert(anchorRoofVertices.length,'The actual May Co. roof triangles must exist');
+const anchorRoofGeometry=new T.BufferGeometry();anchorRoofGeometry.setAttribute('position',new T.Float32BufferAttribute(anchorRoofVertices,3));
+const anchorRoof=new T.Mesh(anchorRoofGeometry,new T.MeshBasicMaterial({side:T.DoubleSide}));anchorRoof.updateMatrixWorld(true);
+const officeRoof=[...roof,anchorRoof];
+let officeSupport=0,officeHidden=0,officeHiddenByRoof=0;
+for(const point of officeSamples){
+ ray.set(new T.Vector3(point.x,cube.y+1,point.z),new T.Vector3(0,-1,0));ray.far=1.2;
+ const support=ray.intersectObjects(officeRoof,false)[0];
+ assert(support&&Math.abs(support.point.y-cube.y)<.001,'Actual roof triangles must support the entire office');officeSupport++;
+}
+for(const fx of [0,.5,1])for(const fz of [0,.5,1]){
+ const target=new T.Vector3(officeBounds.min.x+(officeBounds.max.x-officeBounds.min.x)*fx,officeBounds.max.y,
+  officeBounds.min.z+(officeBounds.max.z-officeBounds.min.z)*fz);
+ for(const eye of eyes){
+  const direction=target.clone().sub(eye);ray.far=direction.length()-.001;ray.set(eye,direction.normalize());
+  const roofBlocked=ray.intersectObjects(officeRoof,false).length>0;
+  // From distant shops, real opaque walls and gallery slabs can close the
+  // sightline before it reaches the skylight. Never count the office itself.
+  const blocked=roofBlocked||ray.intersectObjects(interiorOpaque,false).some(hit=>{
+   const material=Array.isArray(hit.object.material)?hit.object.material[hit.face?.materialIndex??0]:hit.object.material;
+   return material&&!material.transparent&&material.visible!==false;
+  });
+  assert(blocked,`The Field Office is visible from interior ${JSON.stringify(grid([eye.x,eye.z]))} at ${eye.y}`);officeHidden++;if(roofBlocked)officeHiddenByRoof++;
+ }
+}
+const [ox,oz]=world(cube.p),up=new T.Vector3(0,1,0);
+const aim=new T.Vector3(...cube.aim).applyAxisAngle(up,cube.yaw).add(new T.Vector3(ox,cube.y,oz));
+const officeView=aim.clone().add(new T.Vector3(Math.sin(cube.yaw)*2.1,0,Math.cos(cube.yaw)*2.1));officeView.y=cube.y+1.64;
+const officeApproach=[stop.p,[270,210],[230,145],[220,90],[205,55],[70,20],grid([officeView.x,officeView.z])];
+let officeWalks=0;
+for(const reverse of [false,true]){
+ const path=reverse?officeApproach.slice().reverse():officeApproach;let previous=roofSurfaceHeight(...path[0]);
+ for(let s=1;s<path.length;s++){
+  const a=path[s-1],b=path[s],steps=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.18);
+  for(let i=1;i<=steps;i++){
+   const p=a.map((v,k)=>v+(b[k]-v)*i/steps),next=roofWalkHeight(...p,previous);
+   assert(Number.isFinite(next)&&Math.abs(next-previous)<.245,'The separate rooftop discoveries must remain reachable');previous=next;
+  }
+ }
+ officeWalks++;
+}
+const camera=new T.PerspectiveCamera(69,390/844,.065,2250);camera.position.copy(officeView);camera.lookAt(aim);camera.updateMatrixWorld();
+for(const era of ['brick','photo']){
+ model.setFinish(era==='photo');model.setModern(false);parent.updateMatrixWorld(true);
+ assert.equal(model.tributes.find(camera,era,new T.Vector3(officeView.x,cube.y,officeView.z),parent,null)?.id,'cube','The moved Ice Cube trivia remains readable');
+}
+model.setModern(true);assert.equal(office.visible,false,'The Field Office remains absent in the 2000s');
+console.log(JSON.stringify({status:'PASS',officeVertices,officeSupport,officeHidden,officeHiddenByRoof,interiorEyes:eyes.length,officeWalks,
+ officeAnchor:cube.p,liquidMetalAnchor:liquidMetalLocation.p,officeGlassGapMetres:officeGap,officeLiquidGapMetres:gap,
+ retainedDiscovery:cube.discovery,readableClassicEras:2}));

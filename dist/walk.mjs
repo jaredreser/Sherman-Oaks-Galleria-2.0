@@ -207,7 +207,7 @@ function bikePrompt(gx,gz){
  if(!show)return;
  $('bike-status').textContent=sampled?'Robinson’s · Cologne sample collected':bike.status(open);
  const b=$('bike-action');b.hidden=!bikeAction;
- if(bikeAction)b.textContent=bike.label(bikeAction)+' · E';
+ if(bikeAction)b.textContent=bike.label(bikeAction)+' · Space';
  $('bike-park').hidden=!active;
  if(bikeAction||active){carNearby=-1;$('car-controls').hidden=true}
 }
@@ -336,9 +336,9 @@ function updateFlightControls(){
  if(driving<0)return;
  const touch=window.matchMedia?.('(pointer: coarse)').matches;
  const power=abilityFor(car),action=power&&!power.automatic&&power.kind!=='flight'?(touch?' · Use the power button':' · F '+(power.kind==='race'?'racing':power.kind==='jump'?'jump':'build ramp')):'';
- const hint=car.damBoostActive?'Dam boost · Automatic jump over the 405':car.driftActive?'Drifting · Ease off or brake to regain grip':flying?(touch?'Arrows to fly · Rise / Lower · Brake · Land':'W/S fly · A/D turn · R/C height · Space brakes · F lands'):
-  car.camera?.type==='ladder'?(touch?'Arrows to drive · Drag to look · Down brakes':'W/↑ drive · S/↓ or Space brake · Drag to look'):
-  touch?'Arrows to drive · Down / Brake to stop'+action:available?'W/↑ drive · S/↓ or Space brake · F hover':'W/↑ drive · S/↓ or Space brake'+action;
+ const hint=car.damBoostActive?'Dam boost · Automatic jump over the 405':car.driftActive?'Drifting · Ease off or brake to regain grip':flying?(touch?'Arrows to fly · Rise / Lower · Brake · Land':'W/S fly · A/D turn · R/C height · B brakes · F lands'):
+  car.camera?.type==='ladder'?(touch?'Arrows to drive · Drag to look · Down brakes':'W/↑ drive · S/↓ brake · Drag to look'):
+  touch?'Arrows to drive · Down / Brake to stop'+action:available?'W/↑ drive · S/↓ brake · F hover':'W/↑ drive · S/↓ brake'+action;
  if($('drive-hint').textContent!==hint)$('drive-hint').textContent=hint;
 }
 function toggleFlightMode(){
@@ -421,7 +421,7 @@ function updateCarPrompt(gx,gz){
  const flying=on&&isFlying(car),stop=on&&(car.airborne||flying||Math.abs(car.speed)>.25);
  const noSpace=on&&!stop&&!carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s());
  const spec=fleetHomes[on?driving:carNearby];
- const text=on?(flying?'Land to exit':stop?'Stop to exit':noSpace?'Move to exit':'Exit · E'):(spec.id==='airwolf'?'Pilot ':'Drive ')+spec.profile+' · E';
+ const text=on?(flying?'Land to exit':stop?'Stop to exit':noSpace?'Move to exit':'Exit · Space'):(spec.id==='airwolf'?'Pilot ':'Drive ')+spec.profile+' · Space';
  button.title=on?'Exit '+spec.name:'Enter '+spec.name;
  if(button.textContent!==text)button.textContent=text;
  button.disabled=stop||noSpace;
@@ -478,7 +478,7 @@ function updateGymRopeControls(gx,gz){
  const status=active&&gymRopePose?'Rope · '+gymRopePose.height.toFixed(1)+' / '+gymRopePose.maxHeight.toFixed(1)+' m':'Northwest climbing ropes';
  if($('gym-rope-status').textContent!==status)$('gym-rope-status').textContent=status;
  const button=$('gym-rope-action'),lowering=active&&gymRopePose?.lowering;
- button.textContent=active?(lowering?'Lowering to mat…':'Lower to mat · E'):'Climb rope · E';
+ button.textContent=active?(lowering?'Lowering to mat…':'Lower to mat · Space'):'Climb rope · Space';
  button.disabled=!!lowering;
 }
 function stopGymRope(){
@@ -635,7 +635,7 @@ function updateTowerControls(gx,gz){
  if(!show)return;
  if(!towerRide&&Math.abs(towerLiftY-y)>.02)setTowerCabin(y);
  $('tower-action').disabled=!!towerRide;
- $('tower-action').textContent=towerRide?'Riding…':y>executiveTower.roofHeight/2?'Express to street · E':'Express to roof · E';
+ $('tower-action').textContent=towerRide?'Riding…':y>executiveTower.roofHeight/2?'Express to street · Space':'Express to roof · Space';
  $('tower-status').textContent=towerRide?(towerRide.to?'Going up':'Going down')+' · Floor '+Math.min(21,Math.max(1,1+Math.round(y/executiveTower.roofHeight*20))):'Valley Executive · Express elevator';
 }
 function syncViewChoice(){
@@ -940,7 +940,7 @@ function screenPortal(fromX,fromZ,toX,toZ){
  Object.assign(cars[deloreanSlot],createDriveState(deloreanHome));showCar(deloreanSlot);
  releaseMovement();go(deloreanStop);
  recordDiscovery('portals','cinema-screen');recordDiscovery('eggs','theater-portal');
- travelNotice('Back to the parking roof.','The DeLorean is right in front of you. Walk up and press E or tap Drive DeLorean to enter.');
+ travelNotice('Back to the parking roof.','The DeLorean is right in front of you. Walk up and press Space or tap Drive DeLorean to enter.');
  return true;
 }
 const mayFootprint=districtBuildings.find(b=>b.id==='may').bounds;
@@ -1046,7 +1046,7 @@ const electronicsShop={id:'electronics',view:{name:'Inside Robinson’s electron
 const showTradeCounter=wireTradeCounter($);
 const keepsakeStop={id:'roof-keepsake'};
 let botGreeted=false,scanStart=null;
-const visitActions={'chopping-mall-bot':'Greet the bot · E','roof-keepsake':'Inspect the mixtape · E','canyon-flight':'Play Thunder Blade · E',theatre:'Box office · showtimes','galleria-history':'Read the history · E'};
+const visitActions={'chopping-mall-bot':'Greet the bot · Space','roof-keepsake':'Inspect the mixtape · Space','canyon-flight':'Play Thunder Blade · Space',theatre:'Box office · showtimes','galleria-history':'Read the history · Space'};
 const visitStops=places.filter(p=>archiveViews[p.id]||p.id==='theatre'||p.id==='canyon-flight'||p.id==='galleria-history');
 let currentShop=null;
 let browsing=null;
@@ -1114,7 +1114,7 @@ function updateLabels(){
   $('location-name').textContent=feature?feature.name:arcadeHere?'Castle Park · 1980s & 1990s arcade':inRect(towerX,towerZ,castlePark.lot)?'Castle Park · Parking & entrance':'Castle Park · Miniature golf gardens';
   $('arcade-lineup').hidden=!arcadeHere;
   $('visit-action').hidden=!feature;
-  if(feature){nearVisit=feature.stop;$('visit-action').textContent=feature.game==='pinball'?'Play Felix pinball · E':'Play Thunder Blade · E'}
+  if(feature){nearVisit=feature.stop;$('visit-action').textContent=feature.game==='pinball'?'Play Felix pinball · Space':'Play Thunder Blade · Space'}
   updateCarPrompt(towerX,towerZ);bikePrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
  const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y),inBlockbuster=insideBlockbusterVideo(towerX,towerZ,y),inBank=montanaBankInside(towerX,towerZ,y),inExecutiveParking=inside(towerX,towerZ,executiveParking.outline)&&y>=-.34&&y<=executiveParking.roof+.34,inFashion=fashionSquareInside(towerX,towerZ,y),inGym=insideGymnasticsBuilding(towerX,towerZ,y);
@@ -1179,7 +1179,7 @@ function updateLabels(){
  $('bot-message').hidden=!botGreeted;
  const visitButton=$('visit-action');visitButton.hidden=!nearVisit;
  if(nearVisit){
-  visitButton.textContent=nearVisit.id==='canyon-flight'&&finishChoice.value==='brick'?'Play Felix pinball · E':visitActions[nearVisit.id]||'Compare photograph';
+  visitButton.textContent=nearVisit.id==='canyon-flight'&&finishChoice.value==='brick'?'Play Felix pinball · Space':visitActions[nearVisit.id]||'Compare photograph';
   if(nearVisit.id==='canyon-flight')name=placeName(nearVisit,finishChoice.value);
  }
  const film=placeForEra(movieById.get(viewId),finishChoice.value);
@@ -1188,7 +1188,7 @@ function updateLabels(){
  if(atFilm&&(!film.finish||film.finish===finishChoice.value)&&film.id!==protectorStop.id)name=film.name;
  $('level').textContent=onRoof?'MALL ROOF':f===-1?'LOWER PLAZA':outside?'STREET & PLAZA':'LEVEL '+(f+1);$('location-name').textContent=name;
  const seat=$('booth-seat');seat.hidden=!ready||(!boothReturn&&(Math.abs(y-RISE)>.05||!atWindowBooth(gx,gz)));
- seat.textContent=boothReturn?'Stand up · E':'Sit at window · E';
+ seat.textContent=boothReturn?'Stand up · Space':'Sit at window · Space';
  $('pop-fries').hidden=!boothReturn;
  $('screen-portal-hint').hidden=!ready||f!==2||driving>=0||Math.hypot(gx-pacificAuditorium.view.p[0],gz-pacificAuditorium.view.p[1])>38;
  updateLift(gx,gz);updateCarPrompt(gx,gz);bikePrompt(gx,gz);
@@ -1590,7 +1590,7 @@ $('map').onclick=e=>{const r=e.target.getBoundingClientRect();
 };
 function setFilming(on){
  root.classList.toggle('filming',on);
- canvas.setAttribute('aria-label',on?'Recording view. Press H or Escape to show controls.':'Interactive mall. Move with W A S D or arrow keys and drag to look. Tap forward or backward twice or three times, holding the last press, to move faster. Hold right mouse with left or right arrow to strafe.');
+ canvas.setAttribute('aria-label',on?'Recording view. Press H or Escape to show controls.':'Interactive mall. Move with W A S D or arrow keys and drag to look. Tap forward or backward twice or three times, holding the last press, to move faster. Hold right mouse with left or right arrow to strafe. Press Space to interact.');
  canvas.focus({preventScroll:true});dirty=true;
 }
 $('film-view').onclick=()=>setFilming(true);
@@ -1632,22 +1632,26 @@ const movementKeys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft
 root.addEventListener('keydown',e=>{if(panel.open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement||e.target.isContentEditable)return;
  if(e.code==='Space'&&e.target.closest?.('button,a,summary'))return;
+ const interact=e.code==='Space'||e.code==='KeyE';
+ // Space belongs to the displayed action, never the brake. Consume repeats
+ // without using an action twice when it changes focus or enters a vehicle.
+ if(interact){e.preventDefault();if(e.repeat)return}
  if(e.code==='KeyH'||(e.code==='Escape'&&root.classList.contains('filming'))){
   e.preventDefault();if(!e.repeat)setFilming(e.code==='KeyH'&&!root.classList.contains('filming'));return;
  }
  if(e.code==='KeyF'&&driving>=0&&abilityFor(cars[driving])){e.preventDefault();if(!e.repeat)activateCurrentVehiclePower();return}
  if(driving>=0&&isFlying(cars[driving])&&['KeyR','KeyC'].includes(e.code)){e.preventDefault();pressMovementKey(e.code,e.repeat);return}
- if(movementKeys.includes(e.code)||((driving>=0||bike.active())&&e.code==='Space')){e.preventDefault();pressMovementKey(e.code,e.repeat)}
- if(e.code==='KeyE'&&!e.repeat&&gymRopeAvailable(...grid([x,z]))){e.preventDefault();useGymRope();return}
- if(!e.repeat&&!$('tribute-action').hidden&&(e.code==='KeyI'||e.code==='KeyE'&&driving<0&&!bike.active())){
+ if(movementKeys.includes(e.code)||((driving>=0||bike.active())&&e.code==='KeyB')){e.preventDefault();pressMovementKey(e.code,e.repeat)}
+ if(interact&&gymRopeAvailable(...grid([x,z]))){useGymRope();return}
+ if(!e.repeat&&!$('tribute-action').hidden&&(e.code==='KeyI'||interact&&driving<0&&!bike.active())){
   e.preventDefault();activateNearbyTribute();return;
  }
- if(e.code==='KeyE'&&!$('tower-controls').hidden&&!e.repeat){e.preventDefault();useTowerLift();return}
- if(e.code==='KeyE'&&bikeAction&&!e.repeat){e.preventDefault();useBike(bikeAction);return}
- if(e.code==='KeyE'&&!$('booth-seat').hidden&&!e.repeat){e.preventDefault();changeBoothSeat();return}
+ if(interact&&!$('tower-controls').hidden){useTowerLift();return}
+ if(interact&&bikeAction){useBike(bikeAction);return}
+ if(interact&&!$('booth-seat').hidden){changeBoothSeat();return}
  if(e.code==='KeyF'&&boothReturn&&!e.repeat){e.preventDefault();$('pop-fries').onclick();return}
- if(e.code==='KeyE'&&(driving>=0||carNearby>=0)&&!e.repeat){e.preventDefault();toggleCar();return}
- if(e.code==='KeyE'&&(currentShop||nearVisit)&&!e.repeat){e.preventDefault();if(currentShop)openPanel('stock');else openVisit()}
+ if(interact&&(driving>=0||carNearby>=0)){toggleCar();return}
+ if(interact&&(currentShop||nearVisit)){if(currentShop)openPanel('stock');else openVisit()}
  if(e.code==='KeyM'){e.preventDefault();openPanel('directory')}
 });
 window.addEventListener('keyup',e=>{keys.delete(e.code);tapSpeeds.release(e.code);updateMovementPace()});
@@ -1805,7 +1809,7 @@ function tick(time){
  if(!panel.open&&driving>=0){
   const car=cars[driving];
   const controls={forward:pressed('KeyW','ArrowUp')||held.has('forward'),reverse:pressed('KeyS','ArrowDown')||held.has('back'),
-   left:pressed('KeyA','ArrowLeft')||held.has('left'),right:pressed('KeyD','ArrowRight')||held.has('right'),brake:keys.has('Space')||held.has('brake'),
+   left:pressed('KeyA','ArrowLeft')||held.has('left'),right:pressed('KeyD','ArrowRight')||held.has('right'),brake:keys.has('KeyB')||held.has('brake'),
    rise:pressed('KeyR','PageUp')||held.has('rise'),descend:pressed('KeyC','PageDown')||held.has('descend'),
    forwardSpeedScale:tapSpeeds.multiplier('forward'),reverseSpeedScale:tapSpeeds.multiplier('reverse'),
    riseSpeedScale:tapSpeeds.multiplier('rise'),descendSpeedScale:tapSpeeds.multiplier('descend')};
@@ -1823,7 +1827,7 @@ function tick(time){
  }else if(!panel.open&&bike.active()){
   const forward=forwardInput();
   const turn=Number(pressed('KeyD','ArrowRight')||held.has('right'))-Number(pressed('KeyA','ArrowLeft')||held.has('left'));
-  if(bike.advance(dt,forward,turn,keys.has('Space')||held.has('brake'),finishChoice.value==='brick',otherObstacle,
+  if(bike.advance(dt,forward,turn,keys.has('KeyB')||held.has('brake'),finishChoice.value==='brick',otherObstacle,
    forward?tapSpeeds.multiplier(forward>0?'forward':'reverse'):1)){
    bikePose();syncBike();dirty=true;
   }
@@ -1901,7 +1905,7 @@ function linkedPlace(id){
 const requestedPast=initialFinish==='1800s'||window.location.hash==='#1800s';
 const initialPlace=linkedPlace(window.location.hash.slice(1)||root.dataset.start);
 go(requestedPast?deloreanStop:in2000s()&&(!initialPlace||legacyPlace(initialPlace))?modernPlaces[0]:initialPlace||places[0],false);
-if(requestedPast)travelNotice('Enter the DeLorean to unlock the 1880s.','A new visit begins beside the time machine. Press E or tap Drive DeLorean to activate the time circuits.');
+if(requestedPast)travelNotice('Enter the DeLorean to unlock the 1880s.','A new visit begins beside the time machine. Press Space or tap Drive DeLorean to activate the time circuits.');
 window.addEventListener('hashchange',()=>{
  const destination=linkedPlace(window.location.hash.slice(1));
  if(destination&&!go(destination,false))updateBookmark();
