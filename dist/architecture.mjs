@@ -348,8 +348,11 @@ export function buildMall(worldScene) {
     panel(point(windows[0][1],-.15),point(windows[1][0],-.15),base+3.2,.09,.13,brass);
     box(point(.5,-1.35),base+RISE-.44,.68,.08,.44,glow);
    }
-   // Kaboby's sign faces the food-court seating at the south end of its angled frontage.
+   // Keep the primary sign and suspended menu on each counter's original face.
    const mainSign=id===357?i===b.ids.lastIndexOf(id):id===359?i===b.ids.indexOf(id):longest.get(id)===i;
+   // Their angled return fascias also carry the same tenant's lettering.
+   // Perry's already spans both collinear bays with one continuous sign below.
+   if(!mainSign && (id===357||id===359) && w>1.7)storefrontSign(point,w,base,id,name);
    if((name||suiteName(id,'brick')) && id!==350 && mainSign && w>1.7){
     if(id===355 && i>0 && b.ids[i-1]===id){
      // Both pizzeria bays lie on one straight wall and share one continuous sign.
