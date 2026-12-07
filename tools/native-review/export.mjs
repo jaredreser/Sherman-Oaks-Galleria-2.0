@@ -45,6 +45,13 @@ for(const [family,base] of [['Arial','LiberationSans'],['Georgia','LiberationSer
   fonts[path]=hash(readFileSync(path));
  }
 }
+// Use the same bundled display faces that the browser loads for storefronts.
+// Include their bytes in the source guard so changing a font invalidates a capture.
+for(const [family,file] of [['Court Block','court-block.woff'],['Court Script','court-script.woff'],['Court Geometric','court-geometric.woff']]){
+ const path=resolve(dist,'vendor/shop-type',file);
+ if(!GlobalFonts.registerFromPath(path,family))throw new Error('Could not register production font: '+path);
+ const digest=hash(readFileSync(path));fonts[path]=digest;assets[slash(relative(dist,path))]=digest;
+}
 
 const pendingLoads=[];
 function track(promise){pendingLoads.push(promise);promise.catch(()=>{});return promise;}
@@ -282,8 +289,8 @@ log('geometry-ready',{records:records.length,vertices:total,triangles,lineSegmen
 
 const lightScene=new T.Scene(),renderer={shadowMap:{needsUpdate:false},toneMappingExposure:1};
 const applyLighting=createMallLighting(lightScene,renderer),lighting={};
-for(const mode of ['day','night','cloudy','sunset','xmas','retrowave']){
- applyLighting(mode,'outdoor',era!=='brick',false);lightScene.updateMatrixWorld(true);
+for(const area of ['outdoor','indoor'])for(const mode of ['day','night','cloudy','sunset','xmas','retrowave']){
+ applyLighting(mode,area,era!=='brick',false);lightScene.updateMatrixWorld(true);
  const sky=lightScene.getObjectByName('Galleria sky').material;
  const uniforms=Object.fromEntries(Object.entries(sky.uniforms).map(([key,entry])=>{
   const value=entry.value;
@@ -299,7 +306,7 @@ for(const mode of ['day','night','cloudy','sunset','xmas','retrowave']){
   return result;
  });
  const fog=lightScene.fog;
- lighting['outdoor-'+mode]={fragment:sky.fragmentShader,vertex:sky.vertexShader,uniforms,exposure:renderer.toneMappingExposure,lights,fog:fog?{color:fog.color.toArray(),near:fog.near??0,far:fog.far??0,density:fog.density??0}:null,background:lightScene.background.toArray(),toneMapped:sky.toneMapped!==false};
+ lighting[area+'-'+mode]={fragment:sky.fragmentShader,vertex:sky.vertexShader,uniforms,exposure:renderer.toneMappingExposure,lights,fog:fog?{color:fog.color.toArray(),near:fog.near??0,far:fog.far??0,density:fog.density??0}:null,background:lightScene.background.toArray(),toneMapped:sky.toneMapped!==false};
 }
 saveJson('lighting.json',lighting);
 

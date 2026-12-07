@@ -17,6 +17,7 @@ import {castleArcadeBounds,castleArcadeFloor,castleArcadeCabinets,castleArcadeFe
 import {polishedStone,courtReflection,rustCarpet,benchTimber} from './atrium-finishes.mjs';
 import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
 import {createFoodCounterDetails} from './food-counter-details.mjs';
+import {foodCourtTables,foodCourtPlanters} from './food-court-plan.mjs';
 import {createFavoriteDisplays} from './store-windows.mjs';
 import {hasStockEraChange,stockFor} from './store-stock.mjs';
 import {hasTenantEraChange} from './retail-tenants.mjs';
@@ -92,6 +93,7 @@ export function buildMall(worldScene) {
  const cream=material('porcelain',0xf2e8d8), trim=material('anodized metal',0xc8bfa7,{metalness:.48,roughness:.33});
  const rail=material('white steel',0xfaf3e5,{metalness:.21,roughness:.40}), underside=material('soffit',0xcfbbaa);
  const wood=material('walnut',0x89442e), black=material('rubber',0x242d29), stairMat=material('treads',0x92857c);
+ const foodTimber=material('food court ribbed timber',0x8f6a50);
  const brass=material('brass',0xcb9e56,{metalness:.47,roughness:.39}), soil=material('soil',0x302923);
  const pot=material('pots',0x263f43,{roughness:.28,metalness:.16}),bark=material('bark',0x77604a);
  // One leaf texture and two folded blade profiles serve every court planter.
@@ -304,10 +306,10 @@ export function buildMall(worldScene) {
    if(foodRow){
     // The ribbed valance continues around each bend above the food counters.
     const n=Math.ceil(w/.14);
-    panel(point(0,.024),point(1,.024),base+3.89,1.08,.18,wood);
+    panel(point(0,.024),point(1,.024),base+3.89,1.08,.18,foodTimber);
     for(let k=0;k<n;k++){
      const t=(k+.5)/n,post=point(t,.135);
-     beam(post,base+3.39,post,base+4.41,.031,wood,true);
+     beam(post,base+3.39,post,base+4.41,.031,foodTimber,true);
     }
     panel(point(0,.14),point(1,.14),base+3.34,.055,.10,brass);
    }
@@ -787,10 +789,67 @@ export function buildMall(worldScene) {
   for(let j=0;j<3;j++)add(plank,seatWood,at(rot(0,.198+j*.024),.595+j*.125),back);
  }
  for(const {p,yaw} of courtBenches)bench(p,yaw);
- // Food court and the arcade fit-out are period-inspired interpretations.
- for(const p of [[146,154],[152,158],[171,175],[179,179],[185,187],[190,193],[197,199],[155,150]]){
-  cylinder(p,2*RISE+.78,.58,.08,cream,true);cylinder(p,2*RISE+.38,.06,.76,trim);
-  for(const az of [0,2.1,4.2]){const q=[p[0]+Math.cos(az)*2.45,p[1]+Math.sin(az)*2.45];cylinder(q,2*RISE+.44,.23,.10,wood);cylinder(q,2*RISE+.2,.046,.4,trim)}
+ // Photo-based food-court furniture keeps the original table and seat centers.
+ // Slim chair backs stay within the old stools' footprints.
+ const foodBase=2*RISE;
+ for(const p of foodCourtTables){
+  cylinder(p,foodBase+.779,.596,.077,wood,true);
+  cylinder(p,foodBase+.78,.58,.08,cream,true);
+  cylinder(p,foodBase+.38,.06,.76,trim);
+  cylinder(p,foodBase+.032,.18,.045,trim,true);
+  for(const az of [0,2.1,4.2]){
+   const radial=[Math.cos(az),Math.sin(az)],tangent=[-radial[1],radial[0]];
+   const q=[p[0]+radial[0]*2.45,p[1]+radial[1]*2.45];
+   const back=(side,out=.12)=>[q[0]+(radial[0]*out+tangent[0]*side*.16)/SCALE,q[1]+(radial[1]*out+tangent[1]*side*.16)/SCALE];
+   cylinder(q,foodBase+.44,.23,.10,wood);
+   cylinder(q,foodBase+.2,.046,.4,trim);
+   for(const side of [-1,1])beam(back(side),foodBase+.43,back(side,.14),foodBase+.88,.018,rail);
+   for(const h of [.65,.80])panel(back(-1,.13),back(1,.13),foodBase+h,.102,.038,wood);
+  }
+ }
+ // Low ceramic-tiled dividers and planting echo the film photographs. The
+ // visible outlines are shared with level-three collision in the floor plan.
+ const planterJoint=material('food court planter joints',0x8a7561);
+ const planterTiles=[material('food court warm ceramic',0xcbb493),material('food court light ceramic',0xd5c2a3)];
+ for(const bed of foodCourtPlanters){
+  const dx=bed.b[0]-bed.a[0],dz=bed.b[1]-bed.a[1],angle=-Math.atan2(dz,dx);
+  box(bed.center,foodBase+(bed.height-.06)/2,bed.length-.008,bed.height-.06,bed.width-.008,planterJoint,angle);
+  for(const [a,b] of edges(bed.outline)){
+   const length=at(a,0).distanceTo(at(b,0)),cols=Math.ceil(length/.17),rows=3;
+   for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+    const gap=.005/length;
+    panel(mix(a,b,col/cols+gap),mix(a,b,(col+1)/cols-gap),foodBase+.105+row*.185,.176,.006,planterTiles[(col+row*3)%5===0?1:0]);
+   }
+   panel(a,b,foodBase+bed.height-.0175,.035,.085,wood);
+  }
+  shape(bed.outline,[],foodBase+bed.height-.036,soil);
+  for(let clump=0;clump<6;clump++){
+   const p=mix(bed.a,bed.b,(clump+.5)/6),root=at(p,foodBase+bed.height-.025);
+   for(let j=0;j<11;j++){
+    const dir=j*2.4+clump*.73,reach=.18+.045*(j%3),rise=.24+.065*((j+1)%3);
+    add(lilyBlade,leaf[(j+clump)%leaf.length],root,qYaw(-dir),new T.Vector3(reach,rise,reach));
+   }
+  }
+  if(bed.tree){
+   const {p,height,crownRadius,stemRadius}=bed.tree,root=at(p,foodBase+bed.height-.03);
+   const top=at(p,foodBase+height-.40);top.x+=.035;
+   twig(root,top,stemRadius);
+   for(let i=0;i<10;i++){
+    const dir=i*2.4,reach=crownRadius*(.52+.20*Math.sin(i*1.3)**2);
+    const fork=root.clone().lerp(top,.43+.045*i),tip=at(p,foodBase+height-.75+.22*Math.sin(i*.9));
+    tip.x+=Math.cos(dir)*reach;tip.z+=Math.sin(dir)*reach;
+    twig(fork,tip,.013);
+    for(let j=0;j<5;j++)for(const side of [-1,1]){
+     const bearing=dir+side*(.70+j*.23),origin=fork.clone().lerp(tip,.35+j*.15);
+     const end=origin.clone().add(new T.Vector3(Math.cos(bearing)*.16,.06-Math.abs(j-2)*.018,Math.sin(bearing)*.16));
+     twig(origin,end,.005);
+     for(let k=1;k<=3;k++){
+      const sprout=origin.clone().lerp(end,k/3),length=.12+.015*((i+j+k)%3);
+      add(figBlade,leaf[(i+j+k)%leaf.length],sprout,qYaw(-bearing-side*.65),new T.Vector3(length,length,length));
+     }
+    }
+   }
+  }
  }
  const arcadeBase=RISE*2;
  const carpetCanvas=document.createElement('canvas');carpetCanvas.width=carpetCanvas.height=128;

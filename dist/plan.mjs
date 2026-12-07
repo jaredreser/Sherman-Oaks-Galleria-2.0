@@ -14,6 +14,7 @@ import {vehicleRamp} from './vehicle-ramp-plan.mjs';
 import {freewayHeight} from './freeway-plan.mjs';
 import {regionalRoadHeight} from './regional-roads-plan.mjs';
 import {basinHeightAt} from './sepulveda-basin-plan.mjs';
+import {foodCourtBlocked} from './food-court-plan.mjs';
 // Plan coordinates are a normalized tracing grid. North is decreasing z.
 // The retail directory is diagrammatic. Metres and elevations are estimates.
 export const SCALE = gridMetres;
@@ -124,7 +125,7 @@ const suites = {
  "333": "Potatoes, Potatoes",
  "331": "Pretzels with Cheese",
  "341": "Sandwiches Unlimited",
- "353": "Swenson's Ice Cream",
+ "353": "Swensen's Ice Cream",
  "371": "Thai Pavilion",
  "375": "Sam Goody Records",
  "361": "Yanagi Sushi",
@@ -489,6 +490,7 @@ export function baseHeightAt(x,z,previous,liftY=0,openTunnel=false,modern=false)
  if(f===1&&boothFurniture(x,z))return null;
  if(f===0 && protectorBlocks(x,z))return null;
  if(f===0 && courtBenches.some(b=>atBench(x,z,b)))return null;
+ if(foodCourtBlocked(x,z,f))return null;
  if(f===2&&pacificAuditorium.blocked(x,z))return null;
  if(retailRooms.some(r=>r.level===f && retailRoomActive(r,openTunnel?'brick':'photo') && inRect(x,z,r.bounds) && r.racks.some(s=>s.blocks(x,z))))return null;
  if(isDeck(x,z,f))return f*RISE;
@@ -518,6 +520,7 @@ export const places=[
  {id:"perrys-pizza",name:"Perry’s Pizza counter",level:2,p:[197.1,179],target:[201,180],pitch:-.10},
  {id:"orange-julius",name:"Orange Julius counter",level:2,p:[226,231.3],target:[226,240],pitch:-.12},
  {id:"food-court-signs",name:"Food court storefronts",level:2,p:[172,144],target:[198,156],pitch:.14},
+ {id:'food-court-seating',name:'Food court seating',level:2,p:[190,178],target:[150,146],pitch:-.04090980153962186,fov:75},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[243.1,191.7],target:[251.5,199.7],pitch:.11,fov:80},
  {id:"theatre",name:suiteName(350),directoryName:"Pacific Four Theaters · beside Kay Jewelers",level:2,p:[123,216.2],target:[123.5,235],pitch:.11},
  {id:"escalator-landing",name:"Escalator landing",level:1,p:[171,193.1],target:[182.7,229],pitch:-.38,fov:76},

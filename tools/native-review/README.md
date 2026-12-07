@@ -9,7 +9,9 @@ a browser GPU benchmark or a replacement for the production driving checks.
 ## Dependencies
 
 The exporter uses the installed `@napi-rs/canvas` package through
-`CODEX_PRIMARY_RUNTIME_NODE_MODULES`, plus Liberation Sans and Serif fonts.
+`CODEX_PRIMARY_RUNTIME_NODE_MODULES`, Liberation Sans and Serif fonts, and the
+three bundled Court display fonts. The bundled fonts are included in the source
+manifest so sign reviews use the same faces as the production application.
 The renderer uses Python, NumPy, Pillow and the system EGL/GLES libraries.
 It creates a surfaceless pbuffer with a verified 24-bit depth buffer. It does
 not launch or automate a browser. Keep generated scene exports and frames
@@ -32,7 +34,9 @@ python tools/native-review/render.py /tmp/galleria-photo \
 Use `brick` and `modern` for the other developed eras. Both Node tools accept
 an optional final argument pointing to another frozen `dist` directory.
 The export contains `scene.bin`, `scene.json`, `lighting.json`, the complete
-set of used texture PNGs and `manifest.json`. The manifest records production
+set of used texture PNGs and `manifest.json`. The lighting export records both
+production indoor and outdoor configurations; select the indoor configuration
+for mall-interior views. The manifest records production
 module and source-artwork hashes plus every exported output hash. A source
 change during export fails capture; a change before rendering fails its
 verification. Freeze production source before capturing all required eras.
