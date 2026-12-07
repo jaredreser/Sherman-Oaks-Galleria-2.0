@@ -1,6 +1,12 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Courtyard apartments east of Sepulveda
+
+**A photo-based two-story apartment complex faces south from the north side of the street leading toward Valley College, east of Sepulveda and south of Costco.** Its pale ivory walls, gray-green siding, dark-framed windows and stacked solid white balcony fronts follow the supplied street photograph. Stepped terracotta hip roofs cover the front bays and smaller courtyard sections; the broad side and rear roofs have the pale flat surfaces and small service units visible in the aerial reference.
+
+Front hedges and leafy trees frame a stepped entrance into the open central courtyard. The compact property fits between the existing neighboring homes and palms, with its entrance path connected to the street. Open `#courtyard-apartments` for the south-facing frontage or `#courtyard-apartments-court` for the inner courtyard. The shared exterior appears in all three developed eras.
+
 ## Newcastle Towers at the western edge
 
 **The photo-based Newcastle Towers apartment complex stands directly west of Genesta Park, with its back at the western border and its entrance facing east toward the park.** A broad lawn and walkway separate its frontage from the basketball court, which sits on the eastern side of the park with its baskets running north to south. Both places remain north of Ventura. The apartment's three-story frontage has warm beige stucco, olive-gray balcony bands, dark iron railings and ornamental curls, white-framed windows and tall palms. The portrait hanging sign follows the supplied close-up: a pale gray board, inset border, green 5415 oval, serif Newcastle Towers lettering, amenity lines and separate NO VACANCY insert, suspended from a slender black post with chains and ornamental curls.

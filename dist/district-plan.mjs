@@ -40,6 +40,7 @@ import {sepulvedaApartments,apartmentHeight} from './sepulveda-apartments-plan.m
 import {hayvenhurstHouse,southernHouseHeight} from './hayvenhurst-house-plan.mjs';
 import {easternHouse,easternHouseHeight} from './eastern-house-plan.mjs';
 import {newcastleTowers,newcastleHeight} from './newcastle-towers-plan.mjs';
+import {courtyardApartments,courtyardHeight} from './courtyard-apartments-plan.mjs';
 // Shared plan-grid measurements for the street scene and pedestrian collision.
 // The block arrangement comes from the 1981 site plan. Distances are estimated.
 import {busStopObstacle} from './bus-stops.mjs';
@@ -105,6 +106,7 @@ export const districtBuildings = [
  {id:hayvenhurstHouse.id,label:hayvenhurstHouse.name,bounds:hayvenhurstHouse.building,outline:hayvenhurstHouse.outline,floors:2},
  {id:easternHouse.id,label:easternHouse.name,bounds:easternHouse.building,outline:easternHouse.outline,floors:2},
  {id:newcastleTowers.id,label:newcastleTowers.name,bounds:newcastleTowers.building,outline:newcastleTowers.outline,floors:3},
+ {id:courtyardApartments.id,label:courtyardApartments.name,bounds:courtyardApartments.building,outline:courtyardApartments.outline,floors:2},
  officeFootprint('valley-executive','Valley Executive Tower',executiveOutline,21),
  officeFootprint('executive-garage','Tower parking',executiveGarage,5),
  {id:'corner',label:'Corner offices',bounds:[341,320,447,495],floors:3},
@@ -156,6 +158,7 @@ export const regionalPlaces=[
  hayvenhurstHouse.visitorStop,
  easternHouse.visitorStop,
  newcastleTowers.visitorStop,newcastleTowers.courtyardStop,
+ courtyardApartments.visitorStop,courtyardApartments.courtyardStop,
  {id:'interchange-overlook',name:'101 / 405 interchange',directoryName:'101 / 405 interchange · north view',level:0,p:[449,-387],target:[-230,-650],pitch:.075,fov:70,outdoor:true,regional:true},
  {id:'los-angeles-river',name:'Los Angeles River',directoryName:'Los Angeles River · Sepulveda bridge',level:0,height:-.11,p:[530,-785],target:[260,-840],pitch:-.13,fov:70,outdoor:true,regional:true}
 ];
@@ -235,6 +238,8 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(easternHome!==undefined)return easternHome;
  const newcastle=newcastleHeight(x,z,previous);
  if(newcastle!==undefined)return newcastle;
+ const courtyard=courtyardHeight(x,z,previous);
+ if(courtyard!==undefined)return courtyard;
  // The open roof shares this footprint with the ground-floor studio. Resolve
  // its elevation first so landing and exiting never snap down into the suite.
  const imperialRoof=imperialRooftopHeight(x,z,previous);

@@ -22,6 +22,7 @@ import {sepulvedaApartments} from './sepulveda-apartments-plan.mjs';
 import {hayvenhurstHouse} from './hayvenhurst-house-plan.mjs';
 import {easternHouse} from './eastern-house-plan.mjs';
 import {newcastleTowers} from './newcastle-towers-plan.mjs';
+import {courtyardApartments} from './courtyard-apartments-plan.mjs';
 import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
 import {basinStops} from './sepulveda-basin-plan.mjs';
 import {genestaPark,genestaParkContains} from './genesta-park-plan.mjs';
@@ -80,6 +81,7 @@ const areas=[
  area(hayvenhurstHouse.id,hayvenhurstHouse.name,hayvenhurstHouse.discovery,developed,7),
  area(easternHouse.id,easternHouse.name,easternHouse.discovery,developed,7),
  area(newcastleTowers.id,newcastleTowers.name,newcastleTowers.discovery,developed,5),
+ area(courtyardApartments.id,courtyardApartments.name,courtyardApartments.discovery,developed,5),
  {...area('van-nuys-airport','Van Nuys Airport',vanNuysAirport.discovery,developed,vanNuysAirport.discovery.radius),contains:(x,z)=>{const [w,n,e,s]=vanNuysAirport.bounds;return x>=w&&x<=e&&z>=n&&z<=s}},
  ...basinStops.map(stop=>area(stop.id,stop.name,stop,developed,16)),
  {...area(genestaPark.id,genestaPark.name,{p:genestaPark.discoveryPoint,height:0},developed,12),contains:(x,z)=>genestaParkContains(x,z)},

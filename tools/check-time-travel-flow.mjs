@@ -488,7 +488,7 @@ console.log('Retrowave controller passed: sixth-menu option, era-preserving book
 
 // Shared neighborhood interiors must retain the era on visits and bookmarks.
 const storefronts=harness(),store=storefronts.ctx,storeFlow=storefronts.flow;
-for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','sepulveda-dam','lake-balboa','wildlife-lake','genesta-park',...regionalAccessStops.map(s=>s.id),...northRetailStops.map(s=>s.id),...neighborhoodRetailStops.map(s=>s.id),...valleyCollegeStops.map(s=>s.id),...fashionSquareStops.map(s=>s.id),'hayvenhurst-house','eastern-house','newcastle-towers','newcastle-courtyard']){
+for(const era of ['brick','photo','modern'])for(const id of ['house-of-billiards','inside-house-of-billiards','mulberry-pizza','blockbuster-video','inside-blockbuster-video','ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','sepulveda-dam','lake-balboa','wildlife-lake','genesta-park',...regionalAccessStops.map(s=>s.id),...northRetailStops.map(s=>s.id),...neighborhoodRetailStops.map(s=>s.id),...valleyCollegeStops.map(s=>s.id),...fashionSquareStops.map(s=>s.id),'hayvenhurst-house','eastern-house','newcastle-towers','newcastle-courtyard','courtyard-apartments','courtyard-apartments-court']){
  assert(storeFlow.changeFinish(era));
  const stop=storeFlow.linkedPlace(id);
  assert(stop,'Missing shared storefront bookmark '+id);

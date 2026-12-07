@@ -28,6 +28,7 @@ import {sepulvedaApartments} from '../dist/sepulveda-apartments-plan.mjs';
 import {hayvenhurstHouse} from '../dist/hayvenhurst-house-plan.mjs';
 import {easternHouse} from '../dist/eastern-house-plan.mjs';
 import {newcastleTowers} from '../dist/newcastle-towers-plan.mjs';
+import {courtyardApartments} from '../dist/courtyard-apartments-plan.mjs';
 import {onBoulevard} from '../dist/road-grid.mjs';
 
 const fresh=()=>{
@@ -39,7 +40,7 @@ const stateAt=(place,era='photo',extra={})=>({era,gx:place.p[0],gz:place.p[1],he
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:56,props:16,cars:fleetHomes.length,
+ {areas:57,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
   eggs:31,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
@@ -134,6 +135,16 @@ areaObserver.sample(stateAt(sepulvedaApartments.discovery,'photo'));
 areaObserver.sample(stateAt(hayvenhurstHouse.discovery,'photo'));
 areaObserver.sample(stateAt(easternHouse.discovery,'photo'));
 areaObserver.sample(stateAt(newcastleTowers.discovery,'photo'));
+areaObserver.sample(stateAt(courtyardApartments.discovery,'photo'));
+for(const era of ['brick','photo','modern']){
+ const {progress,observer}=fresh(),visit=stateAt(courtyardApartments.discovery,era);
+ assert.equal(heightAt(visit.gx,visit.gz,visit.height,0,era==='brick',era==='modern'),visit.height,'Courtyard apartment discovery has real walking support');
+ observer.sample({...visit,era:'wilderness'});observer.sample({...visit,height:12});observer.sample(stateAt(courtyardApartments.visitorStop,era));
+ assert(!progress.has('areas',courtyardApartments.id),'The distant frontage view, flight and wilderness do not award a courtyard apartment visit');
+ observer.sample(visit);assert(progress.has('areas',courtyardApartments.id),'The shared entrance records the courtyard apartments');
+ const stop=courtyardApartments.courtyardStop;
+ assert.equal(heightAt(...stop.p,stop.height,0,era==='brick',era==='modern'),stop.height,'Apartment courtyard bookmark rests on its visible floor');
+}
 for(const era of ['brick','photo','modern']){
  const {progress,observer}=fresh(),visit=stateAt(newcastleTowers.discovery,era);
  assert.equal(heightAt(visit.gx,visit.gz,visit.height,0,era==='brick',era==='modern'),.02,'Newcastle discovery rests on its real shared courtyard path');
@@ -372,4 +383,4 @@ for(const era of ['brick','photo','modern']){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 56 reachable areas including Newcastle Towers, the eastern neighborhood house, southern Hayvenhurst house, Sepulveda apartments, Fashion Square and its center court, Valley College, Monarch Stadium, six branded stores, Genesta Park and the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');
+console.log('Exploration observer checks passed: 57 reachable areas including the courtyard apartments, Newcastle Towers, the eastern neighborhood house, southern Hayvenhurst house, Sepulveda apartments, Fashion Square and its center court, Valley College, Monarch Stadium, six branded stores, Genesta Park and the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');
