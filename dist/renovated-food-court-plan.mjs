@@ -1,6 +1,7 @@
 // Interpretive 1992-93 reconstruction from Jared's supplied research brief and
-// broad atrium dining photographs. Full-width north, east and south counters
-// frame one open central dining room. Exact tenant assignments remain estimates.
+// broad atrium dining photographs. Full-width perimeter counters surround
+// one open dining room, with no inner return hiding the north-side arcade.
+// Exact tenant assignments remain estimates.
 // Grid +x is east, +z is south, and one grid unit is 0.31 metres.
 const freeze=Object.freeze;
 const points=list=>freeze(list.map(p=>freeze([...p])));
@@ -31,22 +32,30 @@ export const renovatedSamGoody=row('renovated-sam-goody',
 export const renovatedRestrooms=row('renovated-restrooms',
  [[175,87],[191,87]],[[191,65],[175,65]],[399]);
 
-// The former ten-way south subdivision made most restaurants only 2.21 m
-// wide. Spread those tenants around the east perimeter instead. All fifteen
-// serving fronts are now 4.03–5.35 m wide, without shrinking any counter prop.
-// The east bank follows the existing diagonal shell then its vertical return.
-const eastDiagonal=Array.from({length:6},(_,i)=>[216+51*i/5,145+52*i/5]);
-const southXs=[198,215.25,232.5,249.75,267];
+// Follow the retained east shell with a constant-depth band. The former
+// z=145 north return projected into the dining room in front of Time-Out.
+// Removing that return leaves a continuous public apron along the arcade.
+// Sbarro is the first west-facing bay immediately beside its right wing;
+// a south-facing bay here would be hidden behind the next shop's end wall.
+const wallSetback=.35,shopDepth=4.2/.31,inset=wallSetback+shopDepth;
+const cornerSlope=(Math.hypot(43,44)-44)/43;
+const eastUpperX=239-inset,eastLowerX=282-inset;
+const upperCornerZ=148+cornerSlope*inset,lowerCornerZ=192+cornerSlope*inset;
+const eastDiagonal=Array.from({length:5},(_,i)=>[eastUpperX+43*i/4,upperCornerZ+44*i/4]);
+const eastFront=[[eastUpperX,124],[eastUpperX,(124+upperCornerZ)/2],...eastDiagonal,
+ [eastLowerX,(lowerCornerZ+224)/2],[eastLowerX,224]];
+const eastBack=[[282-wallSetback,224],[282-wallSetback,192+cornerSlope*wallSetback],
+ [239-wallSetback,148+cornerSlope*wallSetback],[239-wallSetback,124]];
+const southXs=Array.from({length:4},(_,i)=>201+(eastLowerX-201)*i/3);
 export const renovatedFoodBanks=freeze([
  row('renovated-north-food-bank',[[153,115],[166,115],[181,115]],[[181,97],[153,97]],
   [341,343],{renovatedFoodBank:true,doorWidth:1.2,doorWidths:freeze({343:1}),bank:'north'}),
- row('renovated-east-north-food-bank',[[186.75,145],[201.375,145],[216,145]],[[216,131],[186.75,131]],
-  [371,369],{renovatedFoodBank:true,doorWidth:1.2,bank:'north'}),
- row('renovated-east-food-bank',[...eastDiagonal,[267,210.5],[267,224]],
-  [[281,224],[281,192.4],[238,148.4],[238,131],[216,131]],
-  [367,359,357,365,363,361,333],{renovatedFoodBank:true,doorWidth:1.2,bank:'east'}),
- row('renovated-south-food-bank',southXs.map(x=>[x,224]),[[267,240],[198,240]],
-  [355,353,331,335],{renovatedFoodBank:true,doorWidth:1.2,bank:'south'})
+ row('renovated-east-food-bank',eastFront,eastBack,
+  [357,371,369,367,359,365,363,361],{renovatedFoodBank:true,doorWidth:1.2,bank:'east'}),
+ // Perry's and Swensen's belong to the original Food Park. The later south
+ // bank has three wider surviving restaurants backed onto the Gap partition.
+ row('renovated-south-food-bank',southXs.map(x=>[x,224]),[[eastLowerX,241],[201,241]],
+  [333,331,335],{renovatedFoodBank:true,doorWidth:1.2,bank:'south'})
 ]);
 export const renovatedFoodBlocks=freeze([renovatedSamGoody,renovatedRestrooms,...renovatedFoodBanks]);
 
@@ -60,18 +69,17 @@ export const foodCourtRenovation=freeze({
  // 'glazed' is a high internal transom, not a new hole in the exterior shell.
  eastTerminus:freeze({mode:'open-bright',modes:freeze(['opaque','glazed','open-bright']),
   a:freeze([238.75,148.6]),b:freeze([281.7,192.55]),axisEnd:freeze([232,168])}),
- evidence:freeze({geometry:'broad atrium dining enclosed by full-width north, east and south fronts, following Jared\'s photograph-based correction',
+ evidence:freeze({geometry:'one open dining room with full-depth shops against the perimeter, a clear north-side arcade and Sbarro immediately to its right, following Jared\'s correction',
   tenants:'decade-wide 1990s options; exact lease dates and bay assignments remain unverified',
   eastWindow:'unresolved',stairs:'retain until an individual removal is established'})
 });
 
-// The main view shows the newly occupied east return across the dining room;
-// the seating bookmark retains the skylight and north-bank arcade view.
+// The main view looks across the single dining room toward the uncovered
+// arcade and its neighboring Sbarro bay. The eastern view shows the wall bank.
 export const renovatedFoodCourtViews=freeze({
- food:freeze({p:freeze([207,202]),target:freeze([226,166]),pitch:.12,fov:90}),
- 'food-court-signs':freeze({p:freeze([203,184]),target:freeze([242,174]),pitch:.08,fov:100}),
+ food:freeze({p:freeze([205,183]),target:freeze([205,121]),pitch:.10,fov:90}),
+ 'food-court-signs':freeze({p:freeze([203,184]),target:freeze([243,163]),pitch:.08,fov:100}),
  'food-court-seating':freeze({p:freeze([196,205]),target:freeze([155,143]),pitch:.04,fov:86}),
- 'perrys-pizza':freeze({p:freeze([206.625,218]),target:freeze([206.625,225]),pitch:-.10,fov:66}),
  'orange-julius':freeze({p:freeze([173.5,122]),target:freeze([173.5,114]),pitch:-.12,fov:68}),
  'sam-goody':freeze({p:freeze([143,120]),target:freeze([143,110]),pitch:.24})
 });

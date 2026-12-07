@@ -19,8 +19,14 @@ export function unlockTimeTravel(state){
  return state.unlocked?state:{...state,unlocked:true};
 }
 
+// The header's hidden shortcut removes the visit's ordinary era-switch limit.
+// DeLorean discovery and the 1880s remain a separate, earned unlock.
+export function unlockEraSwitching(state){
+ return state.unlimitedSwitches?state:{...state,unlimitedSwitches:true};
+}
+
 export function refreshTimeTravelAllowance(state){
- return state.unlocked||state.switches===0?state:{...state,switches:0};
+ return state.unlocked||state.unlimitedSwitches||state.switches===0?state:{...state,switches:0};
 }
 
 // Evaluate before changing scenery, URL, vehicle placement, or the selected
@@ -31,7 +37,7 @@ export function requestEraChange(state,era,{count=true}={}){
  if(era===state.era)return {allowed:true,changed:false,message:null,state};
  if(!state.unlocked){
   const message=era==='wilderness'?WILDERNESS_LOCKED_MESSAGE:
-   state.switches>=TIME_TRAVEL_LIMIT&&years[era]>years[state.era]?DELOREAN_MESSAGE:null;
+   !state.unlimitedSwitches&&state.switches>=TIME_TRAVEL_LIMIT&&years[era]>years[state.era]?DELOREAN_MESSAGE:null;
   if(message)return {allowed:false,changed:false,message,state};
  }
  return {allowed:true,changed:true,message:null,

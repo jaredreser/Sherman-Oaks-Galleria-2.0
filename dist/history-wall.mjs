@@ -3,13 +3,12 @@ import {galleriaBrandColors,paintGalleriaHeritageMark} from './galleria-branding
 
 // The west end of the pretzel shop's block spans z=215–240 at x=201.
 // The Gap begins at z=241. The sign faces the public gallery on level three.
-// In the remodeled court the east edge carries full-size food stores. Mount
-// a proportionally smaller copy on the west end of the south restaurant bank.
-// Its footprint follows that real wall instead of floating across the room.
+// The remodeled copy uses the open west end of the south food bank, beside
+// the Gap approach. Its footprint follows that real wall, clear of Time-Out.
 export const historyWallStop={
  id:'galleria-history',name:'Sherman Oaks Galleria history wall',level:2,
  p:[193.9,227.5],target:[201,227.5],pitch:.14,fov:95,
- eraOverrides:{photo:{p:[176,138],target:[186.75,138],fov:78}}
+ eraOverrides:{photo:{p:[193.9,232.5],target:[201,232.5],fov:78}}
 };
 export const historyEvents=[
  {date:'October 1980',lines:['The Galleria opened at Ventura and','Sepulveda. Charles Kober & Associates','designed its three-level, skylit atrium.']},
@@ -42,8 +41,8 @@ export function buildHistoryWall({base,panel,add,at,trim,variant}){
  const mat=new T.MeshBasicMaterial({map:texture,toneMapped:false});
  for(const era of ['brick','photo'])variant(era,()=>{
   const original=era==='brick';
-  panel(original?[200.68,216.97]:[186.43,131.23],original?[200.68,238.03]:[186.43,144.77],y,original?2.20:1.45,.07,trim);
-  add(original?face:photoFace,mat,at(original?[200.54,227.5]:[186.29,138],y),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-Math.PI/2));
+  panel(original?[200.68,216.97]:[200.68,225.73],original?[200.68,238.03]:[200.68,239.27],y,original?2.20:1.45,.07,trim);
+  add(original?face:photoFace,mat,at(original?[200.54,227.5]:[200.54,232.5],y),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-Math.PI/2));
  });
  face.dispose();photoFace.dispose();
 }

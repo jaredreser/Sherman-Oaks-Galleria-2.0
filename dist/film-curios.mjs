@@ -1,7 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {gridMetres} from './district-plan.mjs';
 import {mallFloorRise} from './north-garage-stairs.mjs';
-import {blocks,shopFace,foodCourtFace} from './plan.mjs';
+import {blocks,shopFace} from './plan.mjs';
 
 const ritzYaw=-Math.atan2(13,9);
 function offset(p,x,z,yaw=0){
@@ -13,24 +13,17 @@ const foodBlock=blocks[2][5],swensenFace=shopFace(foodBlock,foodBlock.ids.indexO
 const swensenStart=swensenFace.point(0),swensenEnd=swensenFace.point(1);
 const swensenYaw=-Math.atan2(swensenEnd[1]-swensenStart[1],swensenEnd[0]-swensenStart[0]);
 const swensons=swensenFace.point(.5+.95/swensenFace.w,-2.66);
-const renovatedSwensenFace=foodCourtFace(353,'photo');
-const renovatedSwensenStart=renovatedSwensenFace.point(0),renovatedSwensenEnd=renovatedSwensenFace.point(1);
-const renovatedSwensenYaw=-Math.atan2(renovatedSwensenEnd[1]-renovatedSwensenStart[1],renovatedSwensenEnd[0]-renovatedSwensenStart[0]);
-// Keep this full-size freezer within the new bay and its visitor in the entry lane.
-const renovatedSwensons=renovatedSwensenFace.point(.5+.55/renovatedSwensenFace.w,-2.66);
 const windowCenter=[65.4,426.10],ventCenter=[56.03,427.92];
 export const curioStops=[
  {id:'phantom-window',name:'The broken mannequin',where:'Robinson’s window',film:'Phantom of the Mall: Eric’s Revenge',level:0,p:[64.05,430.65],target:windowCenter,pitch:-.105,fov:44},
  {id:'phantom-grille',name:'Behind the service grille',where:'Robinson’s service grille',film:'Phantom of the Mall: Eric’s Revenge',level:0,p:[60.24,429.67],target:ventCenter,pitch:-.108,fov:37},
  {id:'innerspace-pod',name:'The magnified pod',where:'Ritz Camera',film:'Innerspace',level:0,p:offset(ritz,.03,1.16,ritzYaw),target:ritz,pitch:-.19,fov:36},
- {id:'protective-ice',name:'The protective ice',where:'Swensen’s Ice Cream',film:'Mother',level:2,p:offset(swensons,-.17,1.09,swensenYaw),target:swensons,pitch:-.46,fov:38,
-  eraOverrides:{photo:{p:offset(renovatedSwensons,-.17,1.09,renovatedSwensenYaw),target:renovatedSwensons}}}
+ {id:'protective-ice',name:'The protective ice',where:'Swensen’s Ice Cream',film:'Mother',finish:'brick',level:2,p:offset(swensons,-.17,1.09,swensenYaw),target:swensons,pitch:-.46,fov:38}
 ];
 export const curioSolids=[
  {p:windowCenter,y:0,w:1.66,d:.60,yaw:0},
  {p:ritz,y:0,w:1.46,d:.72,yaw:ritzYaw},
- {p:swensons,y:2*mallFloorRise,w:1.56,d:.78,yaw:swensenYaw,finish:'brick'},
- {p:renovatedSwensons,y:2*mallFloorRise,w:1.56,d:.78,yaw:renovatedSwensenYaw,finish:'photo'}
+ {p:swensons,y:2*mallFloorRise,w:1.56,d:.78,yaw:swensenYaw,finish:'brick'}
 ];
 
 function text(ctx,words,x,y,font,color,align='left'){
@@ -311,5 +304,4 @@ export function buildFilmCurios(kit){
  };
  phantom(kit,m);podDisplay(kit,m);
  kit.mode('brick',()=>iceCream(kit,m));
- kit.mode('photo',()=>iceCream(kit,m,renovatedSwensons,renovatedSwensenYaw));
 }

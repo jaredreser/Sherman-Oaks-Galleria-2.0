@@ -18,7 +18,9 @@ globalThis.document={createElement(tag){
 }};
 
 const receipts=[];
-for(const era of ['brick','photo'])for(const id of [343,355]){
+for(const id of [353,355])assert.equal(foodCourtFace(id,'photo'),undefined,
+ 'Retired 1990s restaurants have no counter frontage: '+id);
+for(const era of ['brick','photo'])for(const id of era==='brick'?[343,355]:[343]){
  const f=foodCourtFace(id,era),start=world(f.point(0)),end=world(f.point(1));
  const dx=(end[0]-start[0])/f.w,dz=(end[1]-start[1])/f.w;
  const along=p=>(p.x-start[0])*dx+(p.z-start[1])*dz;

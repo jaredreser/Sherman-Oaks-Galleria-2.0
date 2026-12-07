@@ -1,4 +1,5 @@
-// Bounded production-geometry checks for the release 121 storefront moves.
+// Bounded production-geometry checks for the retained release 121 storefront
+// moves and the release 122 open 1990s food court.
 // Canvas records drawing commands only. Sign locations, shelves, visibility
 // groups, ray intersections and walking collision come from production code.
 import assert from 'node:assert/strict';
@@ -13,7 +14,7 @@ import {foodCourtTenants90} from '../dist/food-court-tenants-1990s.mjs';
 
 const {blocks,blocksForEra,retailRooms,retailRoomActive,places,heightAt,inside,world,SCALE,RISE}=plan;
 const eras=['brick','photo'];
-const sourceFiles=['architecture.mjs','plan.mjs','storefront-sign-placement.mjs','retail-tenants.mjs','shop-signs.mjs','food-signs-1980s.mjs'];
+const sourceFiles=['architecture.mjs','plan.mjs','storefront-sign-placement.mjs','retail-tenants.mjs','shop-signs.mjs','food-signs-1980s.mjs','renovated-food-court-plan.mjs','food-court-tenants-1990s.mjs','time-out-room.mjs'];
 const digest=value=>createHash('sha256').update(value).digest('hex');
 const sourceHashes=Object.fromEntries(sourceFiles.map(file=>[file,digest(readFileSync(new URL('../dist/'+file,import.meta.url)))]));
 const near=(a,b,label,epsilon=1e-7)=>assert(Math.abs(a-b)<=epsilon,`${label}: ${a} differs from ${b}`);
@@ -125,14 +126,16 @@ const primary=(id,era)=>{
 const foodCounts={};
 for(const era of eras){
  const ids=era==='brick'?[...foodSignSuites80]:Object.keys(foodCourtTenants90).map(Number);
- assert.equal(ids.length,era==='brick'?17:16,era+' food brand catalogue count');
+ assert.equal(ids.length,era==='brick'?17:14,era+' food brand catalogue count');
  assert.equal(new Set(ids).size,ids.length,'Food identities are unique');
  for(const id of ids)primary(id,era);foodCounts[era]=ids.length;
  for(const id of [354,364,141,133,380,230,129])primary(id,era);
- for(const id of [355,357,359])assert.equal(visibleSigns(era).filter(s=>s.id===id&&s.faceType==='counter-menu').length,1,
+ for(const id of era==='brick'?[355,357,359]:[357,359])assert.equal(visibleSigns(era).filter(s=>s.id===id&&s.faceType==='counter-menu').length,1,
   `${era} suite ${id} keeps one corresponding suspended menu`);
 }
 assert.equal(visibleSigns('photo').filter(s=>s.id===390).length,0,'The new Belgian Waffle cannot leak into the renovated era');
+for(const id of [353,355])assert.equal(visibleSigns('photo').filter(s=>s.id===id).length,0,
+ 'Removed 1990s restaurants cannot retain a primary sign or suspended menu: '+id);
 assert.equal(primary(141,'brick').name,'Helen Grace Chocolates');
 assert.equal(primary(141,'photo').name,'Swiss Jewelers');
 for(const id of [354,364,133,380,230,129])assert.strictEqual(primary(id,'brick'),primary(id,'photo'),id+' uses one shared physical sign');
@@ -156,7 +159,12 @@ const visibilityCases=[
  {id:363,level:2,p:[172,144],label:'central food-court sign view',eras:['brick']},
  {id:359,level:2,p:[183,166],label:'central food-court seating',eras:['brick']},
  {id:341,level:2,p:[214,205],label:'southern food-court passage',eras:['brick']},
- {id:390,level:2,p:[196,133],label:'northern food-court passage',eras:['brick']}
+ {id:390,level:2,p:[196,133],label:'northern food-court passage',eras:['brick']},
+ {id:357,level:2,p:[198,155],label:'open food court beside Time-Out',eras:['photo']},
+ {id:357,level:2,p:[205,183],label:'renovated food-court arrival',eras:['photo']},
+ {id:371,level:2,p:[198,155],label:'open food court beside Time-Out',eras:['photo']},
+ {id:369,level:2,p:[198,155],label:'open food court beside Time-Out',eras:['photo']},
+ {id:367,level:2,p:[205,183],label:'renovated food-court arrival',eras:['photo']}
 ];
 const opaque=material=>material&&material.visible!==false&&material.depthWrite!==false&&material.opacity>=.8&&!material.alphaTest;
 const materials=node=>Array.isArray(node.material)?node.material:[node.material];
@@ -193,6 +201,28 @@ for(const era of eras){
    clear++;
   }
   rayResults.push({era,id:item.id,view:item.label,position:item.p,facingCosine:facing,clearSamples:clear});
+ }
+ if(era==='photo'){
+  // Time-Out uses its own clock-sign graphic rather than the shop atlas.
+  // Trace the actual entrance artwork from two public dining-room views.
+  const {portal}=plan.arcadeForEra(era),signHeight=.72;
+  const a=at(portal.point(.245,.255),2*RISE+3.82),b=at(portal.point(.755,.255),2*RISE+3.82);
+  const logoMaps=new Set(meshes.flatMap(node=>materials(node).filter(mat=>mat.map?.image?.width===824&&mat.map?.image?.height===152).map(mat=>mat.map)));
+  assert.equal(logoMaps.size,1,'The production Time-Out entrance clock artwork is present');
+  for(const p of [[198,155],[205,183]]){
+   const eye=at(p,2*RISE+1.64);let clear=0;
+   for(const u of [.15,.5,.85])for(const v of [-.25,0,.25]){
+    const target=a.clone().lerp(b,u);target.y+=v*signHeight;
+    const direction=target.clone().sub(eye),length=direction.length();ray.set(eye,direction.normalize());ray.near=.01;ray.far=length+.03;
+    const candidates=meshes.filter(node=>ray.ray.intersectsBox(bounds(node)));
+    const hit=ray.intersectObjects(candidates,false).find(hit=>opaque(Array.isArray(hit.object.material)?hit.object.material[hit.face.materialIndex]:hit.object.material));
+    const mat=hit&&(Array.isArray(hit.object.material)?hit.object.material[hit.face.materialIndex]:hit.object.material);
+    assert(hit&&logoMaps.has(mat.map)&&Math.abs(hit.distance-length)<.025,
+     `Time-Out is hidden from the open dining room at ${p}, sample ${u},${v}; first surface ${mat?.name||mat?.map?.name||'none'}`);
+    clear++;
+   }
+   rayResults.push({era,id:337,view:'unobstructed Time-Out entrance',position:p,clearSamples:clear});
+  }
  }
  // Old labels disappearing is insufficient: test the real stock atlas UVs to
  // ensure the former room no longer contains a duplicated physical showroom.

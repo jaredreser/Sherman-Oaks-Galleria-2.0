@@ -571,7 +571,7 @@ export const places=[
  {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
  {id:'simply-italian',name:'Simply Italian · Pink neon sign',suite:205,level:1,p:[201.17741935483872,364.741935483871],target:[211.5,357],pitch:.50,fov:65},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
- {id:"perrys-pizza",name:"Perry’s Pizza counter",level:2,p:[197.1,172.5],target:[201,172.5],pitch:-.10},
+ {id:"perrys-pizza",name:"Perry’s Pizza counter",finish:'brick',level:2,p:[197.1,172.5],target:[201,172.5],pitch:-.10},
  {id:"orange-julius",name:"Orange Julius counter",level:2,p:[212.5,201],target:[212.5,193],pitch:-.12},
  {id:"food-court-signs",name:"Food court storefronts",level:2,p:[172,144],target:[198,156],pitch:.14},
  {id:'food-court-seating',name:'Food court seating',level:2,p:[190,178],target:[150,146],pitch:-.04090980153962186,fov:75},

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 import {explorationCatalog,vehicleProgressId,createExplorationObserver} from '../dist/exploration-catalog.mjs';
-import {SCALE,RISE,places,heightAt,placeForEra,foodCourtFace} from '../dist/plan.mjs';
+import {SCALE,RISE,places,heightAt,placeForEra} from '../dist/plan.mjs';
 import {movieStops,filmObstacle} from '../dist/movie-locations.mjs';
 import {fleetHomes,createDriveState} from '../dist/driving.mjs';
 import {modernPlaces} from '../dist/modern-galleria-plan.mjs';
@@ -80,13 +80,12 @@ for(const prop of props){
   assert.equal(progress.has('props',prop.id),false,`${prop.id} is era-specific`);
  }
 }
-for(const era of ['brick','photo']){
+{
+ const era='brick';
  const {progress,observer}=fresh(),prop=placeForEra(props.find(p=>p.id==='perrys-shift'),era);
- // Both footprints have supported floor on the opposite side of a solid.
- // The later fixture follows the last serving window, so widening Perry's
- // bay cannot silently move the test outside the discovery radius.
- const front=foodCourtFace(355,era),lastWindow=front.windows.at(-1);
- const point=era==='brick'?[prop.p[0]+5.1,prop.p[1]-2.65]:front.point((lastWindow[0]+lastWindow[1])/2,-.36);
+ // The surviving original counter has supported floor on the opposite side
+ // of a solid. The removed later restaurant has no discoverable film fixture.
+ const point=[prop.p[0]+5.1,prop.p[1]-2.65];
  const state=stateAt(prop,era,{gx:point[0],gz:point[1]});
  state.yaw=Math.atan2(prop.target[0]-state.gx,state.gz-prop.target[1]);
  assert.ok(Math.hypot(state.gx-prop.p[0],state.gz-prop.p[1])*SCALE<1.8,'Nearby point is inside discovery radius');

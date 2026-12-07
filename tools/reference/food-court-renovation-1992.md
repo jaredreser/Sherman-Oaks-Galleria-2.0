@@ -24,9 +24,17 @@ have not been independently established here.
 
 For release 120 Jared identified the missing east-side restaurant row and
 requested full-size stores along all three adjoining sides. This correction
-supersedes release 118's north/south-only frontage. The model now follows the
-retained diagonal eastern shell and its straight return, distributing the
-same fifteen serving fronts around the north, east and south perimeter.
+superseded release 118's north/south-only frontage. That revision distributed
+fifteen serving fronts around the north, east and south sides.
+
+For release 122 Jared identified the inner return and projecting restaurants
+as an obstruction in front of Time-Out. His correction calls for one open
+dining area, perimeter stores, Sbarro immediately to the right of the arcade,
+and removal of Perry's Pizza and Swensen's Ice Cream from the renovated era.
+The current model removes the inner return, puts Sbarro in the first east-wall
+bay beside the arcade's right wing, and fits thirteen full-size restaurants
+along the perimeter. The adjacent Chipyard remains a fourteenth food identity.
+The Galleria history display returns to an open end wall near the Gap.
 
 ## Documentary findings supplied by Jared
 
@@ -49,11 +57,14 @@ same fifteen serving fronts around the north, east and south perimeter.
 
 | Element | Implemented treatment | Evidence status in the supplied synthesis |
 | --- | --- | --- |
-| Circulation | Broad central dining with a clear cross-court walking route | Reported main corridor interpreted with the later photographic and recollection correction |
-| Tenant banks | Food-service fronts on the north, east and south perimeter | Three-sided placement follows Jared's subsequent photograph-based correction; bay divisions estimated |
+| Circulation | One open dining area, a clear cross-court route and multiple direct arcade approaches | Reported main corridor interpreted with the later photographs and Jared's release 122 obstruction correction |
+| Tenant banks | Thirteen food-service fronts against the north, east and south perimeter; adjacent Chipyard retained | Three-sided placement follows Jared's correction; the inner return is removed and bay divisions remain estimated |
 | Public area | Former stall footprints become circulation and dining space | Expansion documented; exact historical area unknown |
 | Atrium seating | Central tables extending onto the open atrium terrace | Supported by the supplied photographs and Jared's recollection |
 | Time-Out | North side, east of Sam Goody, with two intervening food storefronts | Jared's explicit correction; exact dimensions reconstructed |
+| Sbarro | First east-wall bay immediately beside Time-Out's right wing | Jared's recollection of adjacency; the west-facing opening fits the retained room and shell |
+| Perry's and Swensen's | Present in the 1980s, absent from the renovated selection | Jared's release 122 request; no exact historical closing dates asserted |
+| History sign | South-bank west end wall near the Gap | Jared's requested location; existing artwork retained |
 | Finishes | Cream marble, green and terra-cotta insets, flower boxes | Contemporary reporting summarized in the supplied document |
 | Railings | Transparent panels, dark framing, brass-toned top rails | Based on the supplied photograph interpretation |
 | Structural shell | Retained skylight, trusses, columns, void, lift and main escalators | Supported by before/after interpretation |
@@ -70,13 +81,25 @@ North is decreasing z, east is increasing x, and the existing scale is retained.
 
 The western north bank runs along z115 from x153 to x181, with a divider at
 x166. California Crisp and Orange Julius occupy its two storefronts between
-Sam Goody and Time-Out. A second north bank runs along z145 from x186.75
-to x216. Seven eastern fronts run diagonally from `[216,145]` to `[267,197]`
-and then south to `[267,224]`. The south bank has four fronts along z224 from
-x198 to x267. All fifteen serving fronts are 4.03 to 5.3475 metres wide, with
-unscaled counter fittings. Generic restaurants retain at least 3.6 metres of
-working depth behind their serving face. These are reconstructed dimensions.
-The later Chipyard elsewhere in suite 352 remains in place.
+Sam Goody and Time-Out. The former second north bank at z145 is removed,
+opening the space in front of the arcade.
+
+The eight eastern fronts follow the actual shell with a 0.35-grid-unit rear
+setback and 4.2 metres of interior depth. Their inner face runs vertically
+from approximately `[225.1016,124]` to `[225.1016,153.6635]`, diagonally to
+`[268.1016,197.6635]`, and then south to `[268.1016,224]`. Sbarro and Cinnabon
+occupy the upper vertical section; Hot Dog on a Stick, Paradise Bakery,
+El Pollo Loco and China Inn occupy the diagonal; Amir's and Yanagi occupy the
+lower return. Sbarro faces west so its complete frontage opens into dining;
+a south-facing corner bay would have been hidden behind the next shop's end.
+
+The south bank runs along z224 from x201 to approximately x268.1016 and backs
+onto the Gap's northern partition at z241. Panda Express, Mrs. Fields and
+Dairy Queen each have a frontage about 6.9338 metres wide. All thirteen
+restaurant fronts range from 4.03 to 6.9338 metres, with unscaled fittings and
+at least 3.65 metres of checked working depth behind their serving faces.
+The later Chipyard elsewhere in suite 352 remains in place. These are
+reconstructed model dimensions, not recovered historical measurements.
 
 Twenty-nine four-seat tables occupy the central dining area and atrium terrace.
 Full 1.05-metre
@@ -113,8 +136,9 @@ within the unchanged exterior shell.
 Finding definitive evidence of an exterior window would require a later,
 explicit revision of the wall itself.
 
-The history display mounts on the west end of the northeast food bank,
-centered at `[186.29,138]`, with its public reading position at `[176,138]`.
+The history display mounts on the west end of the south food bank near the
+Gap, centered at `[200.54,232.5]`, with its public reading position at
+`[193.9,232.5]`. The 4.2 by 1.4 metre board follows that real end wall.
 Its original-era location and artwork remain unchanged.
 
 Tenant names remain separate from geometric breakpoints in
@@ -123,6 +147,12 @@ decade, including later 1990s references, rather than asserting one exact
 1992 or 1993 roster. New archival leasing evidence can update the identities
 without rebuilding the dining room. Less certain logos and installation
 dates are documented in `food-signs-1990s.md`.
+
+Perry's and Swensen's have no renovated frontage, sign or film-display
+fixture. Their associated film stops and Perry's shop bookmark are original
+era destinations. Switching to the renovated era from one of those stops
+arrives in the open food court, and ordinary circulation through that space
+does not encounter a leftover display or counter collision.
 
 ## Verification boundaries
 

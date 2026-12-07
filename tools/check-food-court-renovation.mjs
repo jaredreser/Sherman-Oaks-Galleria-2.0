@@ -33,7 +33,12 @@ for(const floor of [0,1])assert.deepEqual(renovated[floor],blocks[floor],'The fo
 assert(renovated[2].includes(plan.cinema),'Pacific Four retains its architectural shell');
 assert(renovated[2].includes(plan.arcadeForEra('photo').block),'The north arcade uses the same plan as rendering and collision');
 assert(!renovated[2].includes(plan.arcade),'The old arcade footprint becomes part of the wider dining area');
-const tenantIds=[371,369,367,365,363,361,341,343,355,353,359,357,331,333,335];
+const tenantIds=[371,369,367,365,363,361,341,343,359,357,331,333,335];
+for(const id of [353,355]){
+ assert(foodCourtFace(id,'brick'),'The original Food Park retains restaurant '+id);
+ assert.equal(foodCourtFace(id,'photo'),undefined,'The retired restaurant has no 1990s serving face: '+id);
+ assert(!renovated[2].some(b=>b.ids.includes(id)),'The retired restaurant has no 1990s block: '+id);
+}
 let openBays=0,closedCounters=0;
 for(const id of tenantIds){
  const owners=renovated[2].filter(b=>b.ids.includes(id));
@@ -42,12 +47,12 @@ for(const id of tenantIds){
  const f=foodCourtFace(id,'photo');assert(f,'Every food tenant has a principal serving frontage: '+id);
  if(f.open)openBays++;else closedCounters++;
 }
-assert.equal(openBays,15,'Every full-width restaurant retains a usable entrance');
+assert.equal(openBays,13,'Every surviving full-width restaurant retains a usable entrance');
 assert.equal(closedCounters,0,'The narrow closed south stalls have been eliminated');
 assert.deepEqual([...new Set(renovatedFoodBanks.map(b=>b.bank))].sort(),['east','north','south'],
  'Restaurants occupy all three adjoining perimeter sides');
-assert.equal(renovatedFoodBanks.find(b=>b.bank==='south').ids.length,4,
- 'The south side contains four full-size restaurants rather than ten squeezed stalls');
+assert.equal(renovatedFoodBanks.find(b=>b.bank==='south').ids.length,3,
+ 'The south side redistributes the removed restaurants into three wider surviving shops');
 let minFrontage=Infinity,maxFrontage=0;
 for(const b of renovatedFoodBanks)for(let i=0;i<b.ids.length;i++){
  const f=shopFace(b,i),center=f.point(.5),publicPoint=f.point(.5,1);
@@ -56,6 +61,7 @@ for(const b of renovatedFoodBanks)for(let i=0;i<b.ids.length;i++){
  if(b.bank==='east')assert(publicPoint[0]<center[0],'Eastern restaurants face into the court');
  if(b.bank==='north')assert(publicPoint[1]>center[1],'Northern restaurants face south');
  if(b.bank==='south')assert(publicPoint[1]<center[1],'Southern restaurants face north');
+ if(b.bank==='south')assert(f.w>=6.5,'The surviving southern restaurants gain full-width frontages: '+b.ids[i]);
  // Fixed full-size counter fittings and their 3.6 m rear panels must stay in
  // the actual shop footprint and retained outer shell, including corner bays.
  for(const u of [.02,.25,.5,.75,.98])for(const depth of [1,2,3.65]){
@@ -66,13 +72,32 @@ for(const b of renovatedFoodBanks)for(let i=0;i<b.ids.length;i++){
    'A restaurant cannot occupy another tenant or the arcade: '+b.ids[i]);
  }
 }
-const northReturn=renovatedFoodBanks.find(b=>b.id==='renovated-east-north-food-bank');
 const eastBank=renovatedFoodBanks.find(b=>b.bank==='east');
 const southBank=renovatedFoodBanks.find(b=>b.bank==='south');
-assert.deepEqual(northReturn.front.at(-1),eastBank.front[0],'North storefronts join the east return');
+assert(!renovatedFoodBanks.some(b=>b.id==='renovated-east-north-food-bank'),
+ 'There is no inner north return projecting into the room in front of Time-Out');
 assert.deepEqual(eastBank.front.at(-1),southBank.front.at(-1),'East storefronts join the south return');
-const perry=foodCourtFace(355,'photo'),julius=foodCourtFace(343,'photo');
-assert(perry.windows.every(([a,b])=>(b-a)*perry.w>=1.19),'The unchanged 1.14 m Perry film display fits a serving bay with clearance');
+const sbarro=foodCourtFace(357,'photo'),arcade=plan.arcadeForEra('photo');
+assert.equal(eastBank.ids[0],357,'Sbarro occupies the east bank immediately beside the arcade');
+assert(sbarro.point(.5)[0]>Math.max(...arcade.block.front.map(p=>p[0])),
+ 'Sbarro sits to the right of the south-facing Time-Out frontage');
+assert(Math.hypot(sbarro.point(.5)[0]-arcade.block.front[0][0],sbarro.point(.5)[1]-arcade.block.front[0][1])*SCALE<5,
+ 'Sbarro remains adjacent to the arcade rather than farther down the food court');
+function shellDistance(p){
+ return Math.min(...outer[2].map((a,i)=>{
+  const b=outer[2][(i+1)%outer[2].length],dx=b[0]-a[0],dz=b[1]-a[1];
+  const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/(dx*dx+dz*dz)));
+  return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz)*SCALE;
+ }));
+}
+for(let i=0;i<eastBank.ids.length;i++)for(const u of [.05,.5,.95]){
+ const distance=shellDistance(shopFace(eastBank,i).point(u));
+ // The miter at the first turn adds a short diagonal to the measured depth.
+ assert(distance>=4&&distance<=4.7,'Each east restaurant stays in one full-depth band against the retained wall: '+eastBank.ids[i]);
+}
+for(const p of eastBank.poly.slice(eastBank.front.length))assert(shellDistance(p)<.12,
+ 'The east restaurant backs follow the retained perimeter without a second room behind them');
+const julius=foodCourtFace(343,'photo');
 assert(julius.windows.every(([a,b])=>(b-a)*julius.w>=1.82),'Full-size Orange Julius drinks and blenders retain their counter space');
 assert((julius.windows[1][0]-julius.windows[0][1])*julius.w>=.99,'Julius retains a full metre-wide entrance');
 
@@ -86,6 +111,18 @@ function walk(points,era,label){
    assert(clear(p,era),`${label}: ${era} blocked at ${p.map(n=>n.toFixed(3)).join(', ')}`);walkSamples++;
   }
  }
+}
+// The former inner return divided this room and screened the arcade. Check
+// a broad public apron and three direct walks through the visible main opening.
+let arcadeApronSamples=0;
+for(let x=185;x<=216;x++)for(let z=125;z<=151;z++){
+ assert(clear([x,z],'photo'),'The broad arcade apron stays clear at '+[x,z]);
+ assert(!renovated[2].some(b=>inside(x,z,b.poly)),'The arcade apron cannot contain an internal restaurant island');
+ arcadeApronSamples++;
+}
+for(const x of [190,198.2,206]){
+ walk([[x,151],[x,116]],'photo','Direct arcade approach');
+ walk([[x,116],[x,151]],'photo','Direct arcade return');
 }
 // Center and parallel lanes verify a real continuous passage, not disconnected
 // camera points. Traverse both ways through the former central island.
@@ -139,12 +176,13 @@ function publicArea(era){
 const originalArea=publicArea('brick'),renovatedArea=publicArea('photo');
 assert(renovatedArea>originalArea,'Removing the islands must increase modeled public food-court area');
 assert(renovatedArea>999.9205,'The broad room provides more public area than the release 117 narrow banks in the same sampled region');
+assert(renovatedArea>1047.82635,'Removing the inner return provides more public area than the release 121 layout');
 
 const foodIds=['food','food-court-signs','food-court-seating','perrys-pizza','orange-julius','galleria-history'];
 const filmIds=['perrys-shift','protective-ice'];
 const stops=[...places.filter(p=>foodIds.includes(p.id)),...movieStops.filter(p=>filmIds.includes(p.id))];
 for(const era of ['brick','photo']){
- for(const base of stops){
+ for(const base of stops.filter(p=>!p.finish||p.finish===era)){
   const p=placeForEra(base,era);assert(clear(p.p,era),p.id+' must have a clear '+era+' arrival');
   if(era==='photo')for(const table of food.foodCourtTablesForEra(era)){
    assert(Math.hypot(p.p[0]-table[0],p.p[1]-table[1])*SCALE>1.2,p.id+' must arrive beside the tables and chairs');
@@ -195,4 +233,4 @@ for(const era of ['brick','photo']){
  assert(connected(plan.stairPoint(24,0)),'The main stairs connect to the remodeled food court');
  if(era==='photo')for(const id of tenantIds){assert(connected(foodCourtFace(id,era).point(.5,1.6)),'Aisle access to food tenant '+id);destinations++;}
 }
-console.log(JSON.stringify({originalSamples:originalSamples.length,walkSamples,destinations,openBays,closedCounters,tables:tables.length,frontageMetres:{minimum:minFrontage,maximum:maxFrontage},publicArea:{original:originalArea,renovated:renovatedArea,gain:renovatedArea-originalArea,release117:999.9205}},null,2));
+console.log(JSON.stringify({originalSamples:originalSamples.length,walkSamples,arcadeApronSamples,destinations,openBays,closedCounters,tables:tables.length,frontageMetres:{minimum:minFrontage,maximum:maxFrontage},publicArea:{original:originalArea,renovated:renovatedArea,gain:renovatedArea-originalArea,release117:999.9205,release121:1047.82635}},null,2));

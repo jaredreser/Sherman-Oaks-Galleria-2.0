@@ -1,4 +1,4 @@
-# Renovated food-court sign artwork, release 120
+# Renovated food-court sign artwork, releases 120 and 122
 
 ## Scope and evidence
 
@@ -9,11 +9,13 @@ it is not a claim that these businesses and signs appeared together in an
 exact 1993 snapshot. Some selected artwork is documented in 1994, 1995 or
 1997. California Crisp uses a specifically identified later visual fallback.
 
-The renovated layout has **fifteen widened food-court fronts plus the adjacent
-Chipyard, for sixteen identities**. Nine brands are newly introduced to the
-later-era roster; seven continuing brands receive retained or adapted
-treatments. The numerical model IDs below preserve existing locations and
-navigation relationships. Their current brand assignments are reconstruction
+The current renovated layout has **thirteen full-size food-court fronts plus
+the adjacent Chipyard, for fourteen identities**. Release 120 introduced nine
+brands and adapted seven continuing identities. Jared's release 122 correction
+removes Perry's Pizza and Swensen's Ice Cream from the later selection, leaving
+nine introduced identities and five continuing ones. The numerical model IDs
+below preserve the surviving artwork and navigation relationships as frontages
+move. Their current brand assignments are reconstruction
 choices, not a recovered 1990s leasing plan or proof of historical suite
 numbers. Period brand evidence establishes the identity's age, not its exact
 Galleria tenure, physical sign, adoption date or bay placement.
@@ -42,21 +44,55 @@ The reference collection distinguishes four kinds of support:
 | Mrs. Fields Cookies | 331 | 16 | Traced red signature and complete sweeping underline, corroborated by the 1985 trademark. Red polka dots are supported by the **1992 Cookie Book**. The cream fascia, secondary Cookies lettering and arrangement are authored adaptations. |
 | El Pollo Loco | 359 | 17 | Traced stacked red name and yellow/black arched badge at its source proportions. The clear historical U.S. chain identity replaces the obstructed anniversary graphic and excludes modern flame lettering and the different Mexican-chain variant. Sources disagree on the precise rollout year. |
 
-## Seven continuing identities
+## Five active continuing identities
 
-Four designs reuse the established original-era painters. Three have new
+Three designs reuse the established original-era painters. Two have new
 later-era treatments that retain recognizable period identities. Reuse is
 not evidence that an unchanged physical sign survived the renovation.
 
 | Business | Model ID | Implementation | Reference and reconstruction choice |
 | --- | --- | --- | --- |
-| Perry's Pizza | 355 | Reused painter | Actual early Galleria yellow block-letter marquee and bulb edging. Retains that mall-specific appearance instead of the later red rolling-pin reference. |
 | Hot Dog on a Stick | 369 | Reused painter | Red/yellow/blue outlined luminous lettering from the complete other-branch reference. Its photograph date is unresolved; early Galleria footage supports multicolor illuminated lettering, not this exact finished composition. |
 | Amir's Falafel | 363 | Reused painter | Yellow block lettering, diagonal timber and bulbs from the official 1980s branch archive. The official history places the Galleria move in 1987; the photograph's exact year is inconsistent between caption and filename. |
 | Yanagi Sushi | 361 | Reused painter | **Interpretive.** The directory supplies the name, but no authenticated logo was recovered. The red sun, chopsticks and cream lettering remain authored game artwork. Modern namesakes are not used. |
 | Orange Julius | 343 | New later-era treatment | The traced rounded wordmark, associated with 1976 first use, appears in orange on a cream panel with orange/yellow rules. The period identity is retained in a new lightbox-style arrangement; an older devil emblem is not substituted. |
-| Swensen's Ice Cream | 353 | New later-era treatment | The ornamental period contours are white/cream on deep green, with a small ice-cream subtitle. White illuminated lettering follows the actual Galleria film alternative, while the original mode keeps its orange/yellow advertisement treatment. |
 | The Chipyard | 352 | New later-era treatment | Pale blue capitals, yellow cookie script and a teal panel take cues from the partial Galleria sign. The circular chocolate-chip-cookie medallion is an authored motif, not a trace of the original mascot. The later Boston branch's different chocolate-drop emblem is not asserted as a Galleria fixture. |
+
+## Release 120 designs no longer mounted in the renovated era
+
+Perry's Pizza (model ID 355) originally reused the early Galleria yellow
+block-letter marquee and bulb edging. Swensen's Ice Cream (353) had a
+white/cream ornamental wordmark on deep green, following the film-reference
+alternative to the original-era orange/yellow advertisement treatment.
+Release 122 removes both renovated storefronts at Jared's request. Their
+artwork remains in the source collection, and their original 1980s stores,
+signs and associated film displays remain available. The removal does not
+establish a newly verified historical closing date.
+
+## Current perimeter placement
+
+The inner north return is removed so Time-Out opens directly onto one dining
+room. Sbarro occupies the first east-wall bay beside the arcade's right wing.
+The remaining restaurants follow the perimeter, with no separate restaurant
+island screening the arcade.
+
+| Frontage | Active identities, in order |
+| --- | --- |
+| North, west to east | California Crisp, Orange Julius; then the retained Time-Out entrance |
+| East, north to south | Sbarro, Cinnabon, Hot Dog on a Stick, Paradise Bakery, El Pollo Loco, China Inn, Amir's Falafel, Yanagi Sushi |
+| South, west to east | Panda Express, Mrs. Fields Cookies, Dairy Queen |
+| Adjacent retained shop | The Chipyard, model ID 352 |
+
+The thirteen restaurant fronts range from 4.03 to 6.93 metres wide. The east
+bank has 4.2 metres of interior depth; the south bank has three fronts about
+6.93 metres wide. Twenty-nine four-seat tables remain in the dining area and
+atrium terrace. The history display is on the south bank's west end near the
+Gap. These dimensions and assignments implement Jared's corrections and
+remain reconstruction choices.
+
+`food-signs-1990s-gallery.png` now shows the fourteen active signs, sampled
+from the production atlas at their current mounted proportions. It excludes
+the two removed renovated identities.
 
 ## Source links
 
@@ -105,8 +141,8 @@ There are no runtime remote-image requests or new font dependencies.
 
 The `shop-signs.mjs` integration selects this artwork only for the `photo`
 era. The original `brick` artwork and its separate roster remain intact.
-Four classic treatments call the existing original painters without editing
-them. The new Sbarro and El Pollo Loco suspended menus describe their active
+Three active classic treatments call the existing original painters without
+editing them. The Sbarro and El Pollo Loco suspended menus describe their active
 tenants; their food illustrations are authored game artwork, not recovered
 historical menus. Physical frontages and counter placement are governed by
 the renovated plan, separately from these sign painters.
@@ -115,4 +151,4 @@ The unnamed sushi restaurant reported in 1993 remains unidentified. It is
 not silently equated with Yanagi. The Chill Factory also remains an unresolved
 location/date lead and is not added as a known Galleria tenant. Thai Pavilion's
 documented 1991 operation remains relevant research evidence even though it
-is not selected for this particular sixteen-identity lineup.
+is not selected for this particular fourteen-identity lineup.

@@ -15,7 +15,7 @@ import {christmasCourt,holidayObstacle} from './holiday-court.mjs';
 import {modernChristmasCourt,modernNorthernCourt,modernHolidayObstacle} from './modern-holiday-court-plan.mjs';
 import {createMallLighting} from './mall-lighting.mjs';
 import {createRetrowaveEnvironment} from './retrowave-environment.mjs';
-import {createTimeTravelState,requestEraChange,unlockTimeTravel,refreshTimeTravelAllowance} from './time-travel.mjs';
+import {createTimeTravelState,requestEraChange,unlockTimeTravel,unlockEraSwitching,refreshTimeTravelAllowance} from './time-travel.mjs';
 import {createWilderness,wildernessHeightAt,wildernessObstacle,wildernessArrival,wildernessCarHome} from './wilderness.mjs';
 import {deloreanHome,deloreanStop} from './delorean.mjs';
 import * as T from './vendor/three.module.min.js';
@@ -153,6 +153,14 @@ function travelNotice(message,detail=''){
  noticeTimer=setTimeout(()=>{$('time-travel-notice').hidden=true},14000);
 }
 $('time-travel-dismiss').onclick=()=>{$('time-travel-notice').hidden=true;clearTimeout(noticeTimer);canvas.focus({preventScroll:true})};
+function unlockLogoTimeTravel(){
+ timeTravel=unlockEraSwitching(timeTravel);
+ clearTimeout(noticeTimer);noticeTimer=null;
+ $('time-travel-notice').hidden=true;
+ $('time-travel-message').textContent='';$('time-travel-detail').textContent='';
+ canvas.focus({preventScroll:true});
+}
+$('galleria-logo').onclick=unlockLogoTimeTravel;
 const soundButton=$('sound-switch');
 function renderSoundSwitch(){
  const on=sound.enabled;
@@ -728,7 +736,11 @@ function changeFinish(finish,bookmark=false){
    const before=source&&placeForEra(source,previous),after=source&&placeForEra(source,finish);
    const atBookmark=before&&Math.hypot(gx-before.p[0],gz-before.p[1])<.35;
    const clear=p=>Number.isFinite(heightAt(p[0],p[1],2*RISE,liftY,finish==='brick'))&&!filmObstacle(p[0],p[1],2*RISE,finish);
-   let arrival=atBookmark&&after&&clear(after.p)?after:null;
+   // A retired restaurant remains an original-era destination. When the
+   // visitor changes decades at its bookmark, continue in the new dining
+   // room instead of retaining a name and target for a removed counter.
+   let arrival=atBookmark&&after&&(!after.finish||after.finish===finish)&&clear(after.p)?after:null;
+   if(atBookmark&&after?.finish&&after.finish!==finish)arrival=placeForEra(places.find(p=>p.id==='food'),finish);
    if(!arrival&&!clear([gx,gz]))arrival=placeForEra(places.find(p=>p.id==='food'),finish);
    if(arrival){
     [x,z]=world(arrival.p);eyeY=y=2*RISE;viewId=arrival.id;

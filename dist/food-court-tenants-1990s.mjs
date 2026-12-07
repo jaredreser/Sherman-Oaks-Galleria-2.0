@@ -1,7 +1,7 @@
 // A decade-wide 1990s selection from the supplied sign research. These bay
 // assignments are reconstruction choices, not a recovered leasing plan.
-// Keep the identifiers stable so bookmarks, counters and film tributes follow
-// their established physical frontages when the remodeled banks move.
+// Keep surviving identifiers stable as their perimeter frontages move. Perry's
+// and Swensen's are absent from this later selection after Jared's correction.
 const tenant=(key,name,ground,ink,edge,finish='plain')=>Object.freeze({
  key,name,style:Object.freeze({ground,ink,edge,finish})
 });
@@ -12,8 +12,6 @@ export const foodCourtTenants90=Object.freeze({
  341:tenant('california-crisp','California Crisp','#143c40','#edffff','#7ec8c0'),
  343:tenant('orange-julius','Orange Julius','#fff4d7','#ef6d16','#e7a347'),
  352:tenant('chipyard','The Chipyard','#153d49','#c7f1f5','#e4bb63'),
- 353:tenant('swensens',"Swensen's Ice Cream",'#164b40','#fffae6','#b99a5a'),
- 355:tenant('perrys-pizza',"Perry's Pizza",'#797260','#ffbd45','#cbbba0','rivets'),
  357:tenant('sbarro','Sbarro','#fff6df','#b21c2b','#24814b'),
  359:tenant('el-pollo-loco','El Pollo Loco','#f9c946','#cf252e','#18282d'),
  361:tenant('yanagi-sushi','Yanagi Sushi','#16363c','#fff2d5','#dc564e'),

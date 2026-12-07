@@ -2,10 +2,10 @@
 #galleria-window #progress-meter:hover{background:#e5e7d8;border-color:#758b78}
 #galleria-window .progress-meter-label{white-space:nowrap}
 #galleria-window .progress-track{display:block;width:100%;height:5px;overflow:hidden;border-radius:3px;background:#d9dfd0}
-#galleria-window .progress-fill{display:block;width:0;height:100%;background:var(--ink,#183d34);border-radius:inherit}
+#galleria-window .progress-fill{display:block;width:0;height:100%;background:var(--ink,#174b3d);border-radius:inherit}
 #galleria-window #progress-meter .progress-track{height:3px;background:#d1d8c8}
 #galleria-window .discovery-meter{position:relative;flex:0 0 auto}
-#galleria-window .discovery-reward{position:absolute;bottom:calc(100% + 10px);left:0;z-index:4;display:flex;align-items:center;gap:9px;width:max-content;max-width:200px;padding:10px 13px 10px 10px;border:1px solid #e0b37d;border-radius:7px;background:#fff9eaf5;color:#183d34;box-shadow:0 4px 16px #142d3433;pointer-events:none;font:700 13px/1.2 Arial,sans-serif;white-space:nowrap;transform-origin:32px 100%;animation:discovery-melt 820ms ease-out both}
+#galleria-window .discovery-reward{position:absolute;bottom:calc(100% + 10px);left:0;z-index:4;display:flex;align-items:center;gap:9px;width:max-content;max-width:200px;padding:10px 13px 10px 10px;border:1px solid #e0b37d;border-radius:7px;background:#fff9eaf5;color:#174b3d;box-shadow:0 4px 16px #142d3433;pointer-events:none;font:700 13px/1.2 Arial,sans-serif;white-space:nowrap;transform-origin:32px 100%;animation:discovery-melt 820ms ease-out both}
 #galleria-window .discovery-mark{display:block;flex:none;width:31px;height:31px;fill:var(--brand-orange,#ed863b)}
 #galleria-window .discovery-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes discovery-melt{0%{opacity:0;transform:translateY(7px) scale(.9)}18%{opacity:1;transform:translateY(0) scale(1.025)}32%,62%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(8px) scale(.97,.91)}}
@@ -23,7 +23,7 @@
 #galleria-window .progress-category-label{font-size:14px;font-weight:700}
 #galleria-window .progress-count{font-size:13px;color:#50635b}
 #galleria-window .progress-note{margin:22px 0 0;padding-top:15px;border-top:1px solid #d0d1c1;font-size:14px;line-height:1.5;color:#50635b}
-#galleria-window .progress-save{margin:12px 0 0;font-size:13px;line-height:1.4;font-weight:700;color:var(--ink,#183d34)}
+#galleria-window .progress-save{margin:12px 0 0;font-size:13px;line-height:1.4;font-weight:700;color:var(--ink,#174b3d)}
 #galleria-window footer:has(#progress-meter){height:auto;min-height:51px;flex-wrap:wrap;padding-block:5px}
 #galleria-window footer:has(#progress-meter) .foot-actions{min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px}
 @media(max-width:620px){

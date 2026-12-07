@@ -1,0 +1,476 @@
+{
+  "release": 122,
+  "status": "PASS",
+  "foodPrimaries": {
+    "brick": 17,
+    "photo": 14
+  },
+  "lettering": {
+    "allocations": 143,
+    "sheets": 3
+  },
+  "visibility": {
+    "status": "PASS",
+    "foodCounts": {
+      "brick": 17,
+      "photo": 14
+    },
+    "allocations": 143,
+    "letteringSheets": 3,
+    "rooms": [
+      {
+        "id": 133,
+        "level": 0,
+        "width": 6.24,
+        "footprintDepth": 4.26,
+        "doorway": 2.1,
+        "sideClearance": 0.17534520194774128
+      },
+      {
+        "id": 380,
+        "level": 1,
+        "width": 4.62,
+        "footprintDepth": 3.7100000000000004,
+        "doorway": 2.0999999999999996,
+        "sideClearance": 1.7585654720060728
+      }
+    ],
+    "roomFootprintSamples": 1993,
+    "walkingSamples": 1244,
+    "rackSamples": 36,
+    "oldRackSamples": 12,
+    "physicalStockTriangles": 504,
+    "visibility": [
+      {
+        "era": "brick",
+        "id": 354,
+        "view": "theatre-side central balcony",
+        "position": [
+          123,
+          216.2
+        ],
+        "facingCosine": 0.8311712652960479,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 364,
+        "view": "central court overlook",
+        "position": [
+          142,
+          191
+        ],
+        "facingCosine": 0.7635226531532789,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 141,
+        "view": "central stair approach",
+        "position": [
+          162,
+          201
+        ],
+        "facingCosine": 0.9940334220190998,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 133,
+        "view": "central stair approach",
+        "position": [
+          162,
+          201
+        ],
+        "facingCosine": 0.5509011844682963,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 380,
+        "view": "second-floor central balcony",
+        "position": [
+          150,
+          241
+        ],
+        "facingCosine": 0.5595718992970284,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 230,
+        "view": "northern corner approach",
+        "position": [
+          111,
+          63
+        ],
+        "facingCosine": 0.9999876872286555,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 129,
+        "view": "northeastern corridor approach",
+        "position": [
+          218,
+          162
+        ],
+        "facingCosine": 0.9997261038551013,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 363,
+        "view": "central food-court sign view",
+        "position": [
+          172,
+          144
+        ],
+        "facingCosine": 0.5748434724184921,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 359,
+        "view": "central food-court seating",
+        "position": [
+          183,
+          166
+        ],
+        "facingCosine": 0.788079194177062,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 341,
+        "view": "southern food-court passage",
+        "position": [
+          214,
+          205
+        ],
+        "facingCosine": 0.9723145297065979,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 390,
+        "view": "northern food-court passage",
+        "position": [
+          196,
+          133
+        ],
+        "facingCosine": 0.2861061616577498,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 354,
+        "view": "theatre-side central balcony",
+        "position": [
+          123,
+          216.2
+        ],
+        "facingCosine": 0.8311712652960479,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 364,
+        "view": "central court overlook",
+        "position": [
+          142,
+          191
+        ],
+        "facingCosine": 0.7635226531532789,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 141,
+        "view": "central stair approach",
+        "position": [
+          162,
+          201
+        ],
+        "facingCosine": 0.9940334220190998,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 133,
+        "view": "central stair approach",
+        "position": [
+          162,
+          201
+        ],
+        "facingCosine": 0.5509011844682963,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 380,
+        "view": "second-floor central balcony",
+        "position": [
+          150,
+          241
+        ],
+        "facingCosine": 0.5595718992970284,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 230,
+        "view": "northern corner approach",
+        "position": [
+          111,
+          63
+        ],
+        "facingCosine": 0.9999876872286555,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 129,
+        "view": "northeastern corridor approach",
+        "position": [
+          218,
+          162
+        ],
+        "facingCosine": 0.9997261038551013,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 357,
+        "view": "open food court beside Time-Out",
+        "position": [
+          198,
+          155
+        ],
+        "facingCosine": 0.7439516304216722,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 357,
+        "view": "renovated food-court arrival",
+        "position": [
+          205,
+          183
+        ],
+        "facingCosine": 0.3497283828342369,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 371,
+        "view": "open food court beside Time-Out",
+        "position": [
+          198,
+          155
+        ],
+        "facingCosine": 0.9486812344188227,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 369,
+        "view": "open food court beside Time-Out",
+        "position": [
+          198,
+          155
+        ],
+        "facingCosine": 0.6042444571976217,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 367,
+        "view": "renovated food-court arrival",
+        "position": [
+          205,
+          183
+        ],
+        "facingCosine": 0.9035586318090916,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 337,
+        "view": "unobstructed Time-Out entrance",
+        "position": [
+          198,
+          155
+        ],
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 337,
+        "view": "unobstructed Time-Out entrance",
+        "position": [
+          205,
+          183
+        ],
+        "clearSamples": 9
+      }
+    ],
+    "raySamples": 225,
+    "canvasCount": 304,
+    "sourceHashes": {
+      "architecture.mjs": "eb96ef649bcad542a5d34b8a752221da2917b32d60a9822e4a2d99855dcfa484",
+      "plan.mjs": "7ce2e9fad0e2f09f7e12f19ea30a2b60f55e43f501a9d11c50f588eb137f47f3",
+      "storefront-sign-placement.mjs": "731f34a6b15feba634ba01130bfdea93a6fb13761c661f965d4d73c720786edf",
+      "retail-tenants.mjs": "d102c0b7e28268a0f784566372fbd24ae9fede3ba62e2209269a74268b55b659",
+      "shop-signs.mjs": "6536499cf8833a218709cd7549a797a4a99e97b5cfb8e57645e283b5e14f9c17",
+      "food-signs-1980s.mjs": "98a961e25bd675a5e1f1a10d51c30ab2aa9cd0ab0acbdfd56b3ebae4edafae22",
+      "renovated-food-court-plan.mjs": "c3ef1189a0df418d9ff243375832a478c2d5b2ffbcb63a02807e46ff39993f9a",
+      "food-court-tenants-1990s.mjs": "9ecc36c0f05409635ed5295aefab6b3e0ee5de85ca041cc55ed74532f8c493ae",
+      "time-out-room.mjs": "ff38590f80bad4d378a7d00606297239fa0700f9450112678c7fbc089b570074"
+    },
+    "method": "Production mounted-lettering allocations and opaque Three.js triangle intersections; translucent glass and alpha-cutout foliage excluded. Walking and shelf collisions use the production heightAt and room selectors. This does not rasterize sign artwork or measure browser GPU performance."
+  },
+  "originalSignPreservation": {
+    "status": "PASS",
+    "era": "brick",
+    "beforeCapturedAllocations": 146,
+    "afterCapturedAllocations": 143,
+    "originalEraFaces": 112,
+    "exactPreservedMountsAndTiles": 112,
+    "reallocatedAtlasSlots": 1,
+    "tileRaster": [
+      512,
+      128
+    ],
+    "comparison": "Exact source mount coordinates, dimensions, name, face type and aspect; SHA256 of complete512x128RGBA native Canvas tiles. Atlas sheet/slot position is recorded separately; no quantization is used for this preservation check.",
+    "failures": [],
+    "reallocated": [
+      {
+        "id": 390,
+        "name": "Belgian Waffle",
+        "type": "wordmark",
+        "before": {
+          "sheet": 2,
+          "u": 0.25048828125,
+          "v": 0.68798828125,
+          "du": 0.2490234375,
+          "dv": 0.0615234375
+        },
+        "after": {
+          "sheet": 2,
+          "u": 0.50048828125,
+          "v": 0.75048828125,
+          "du": 0.2490234375,
+          "dv": 0.0615234375
+        }
+      }
+    ]
+  },
+  "foodCourt": {
+    "restaurantFrontages": 13,
+    "adjacentChipyard": 1,
+    "tables": 29,
+    "frontageWidthsMetres": [
+      4.03,
+      6.9338
+    ],
+    "originalWalkingSamples": 27825,
+    "renovatedWalkingSamples": 9556,
+    "clearArcadeApronSamples": 864,
+    "connectedDestinations": 43,
+    "publicAreaMetresSquared": 1105.51,
+    "previousPublicAreaMetresSquared": 1047.83
+  },
+  "hud": {
+    "green": "#174b3d",
+    "orange": "#ed863b",
+    "shortcut": "Native logo button enables unlimited ordinary era switching for the current visit",
+    "actualControllerRepeatedEraChanges": 30,
+    "normalGateBeforeClickPreserved": true,
+    "deloreanDiscoverySeparate": true
+  },
+  "nativeReview": {
+    "publicViews": [
+      "food",
+      "food-court-signs",
+      "food-court-seating",
+      "galleria-history"
+    ],
+    "additionalViews": [
+      "arcade",
+      "arcade-floor",
+      "arcade-and-sbarro",
+      "south-bank"
+    ],
+    "brick": {
+      "triangles": 1871761,
+      "records": 1422,
+      "textures": 295
+    },
+    "photo": {
+      "triangles": 1953057,
+      "records": 1493,
+      "textures": 301
+    },
+    "limits": "Approximate native material lighting with no local shadows; not browser GPU performance validation."
+  },
+  "fallbacks": {
+    "status": "PASS",
+    "physicalCells": 13,
+    "changedFiles": 20,
+    "unrelatedFallbackFilesUnchanged": 250,
+    "bytes": 2746172,
+    "maxRms": 4.2985,
+    "maxRetainedCellRms": 2.6358,
+    "changedPaths": [
+      "photo-views/commando-phone.avif",
+      "photo-views/commando-phone.webp",
+      "photo-views/court-overlook.avif",
+      "photo-views/court-overlook.webp",
+      "photo-views/elevator-court-model.avif",
+      "photo-views/elevator-court-model.webp",
+      "photo-views/escalator-landing.avif",
+      "photo-views/escalator-landing.webp",
+      "photo-views/food-court-seating.avif",
+      "photo-views/food-court-seating.webp",
+      "photo-views/food-court-signs.avif",
+      "photo-views/food-court-signs.webp",
+      "photo-views/food.avif",
+      "photo-views/food.webp",
+      "photo-views/galleria-history.avif",
+      "photo-views/galleria-history.webp",
+      "photo-views/retrowave-elevator-court.avif",
+      "photo-views/retrowave-elevator-court.webp",
+      "photo-views/sky-elevator-court.avif",
+      "photo-views/sky-elevator-court.webp"
+    ]
+  },
+  "sourceHashes": {
+    "dist/film-curios.mjs": "eb33232e823c5340e91122ee61fe96674620f03f29082040efc5e178f5897e41",
+    "dist/film-shopping.mjs": "f1cd63cb22709673ee596195f843f9cae53f3900d4d762f920e06a594be36b89",
+    "dist/food-court-tenants-1990s.mjs": "9ecc36c0f05409635ed5295aefab6b3e0ee5de85ca041cc55ed74532f8c493ae",
+    "dist/history-wall.mjs": "42b4c6471e88acfea5bc867eb1260e02a2d565407e4c8edf43dd96fb6bbfce5f",
+    "dist/index.html": "41c7f9992b5d6238b937df88d7503423fd39bd7dba76b68a439f2574a362c38c",
+    "dist/plan.mjs": "7ce2e9fad0e2f09f7e12f19ea30a2b60f55e43f501a9d11c50f588eb137f47f3",
+    "dist/progress.css": "1f5342ccf22f6a7c4d58aafe76520c1e30dd135f2d4f770c1a3525b03b8334e3",
+    "dist/renovated-food-court-plan.mjs": "c3ef1189a0df418d9ff243375832a478c2d5b2ffbcb63a02807e46ff39993f9a",
+    "dist/style.css": "62a7d1f8b80c1e974fe46feb39707515b89b9fe5462a19db8032cf011a4b5682",
+    "dist/time-travel.mjs": "db06eb7bd75cce2585f5cc4cbea23328f3200de99479fa895b1c7dae850b6ffb",
+    "dist/walk.mjs": "0039ece51cfe9ecdd63dff4e54f35c52c4492d1b4be9140504ab49b88d735aea"
+  },
+  "syntaxCheckedModules": [
+    "dist/film-curios.mjs",
+    "dist/film-shopping.mjs",
+    "dist/food-court-tenants-1990s.mjs",
+    "dist/history-wall.mjs",
+    "dist/plan.mjs",
+    "dist/renovated-food-court-plan.mjs",
+    "dist/time-travel.mjs",
+    "dist/walk.mjs",
+    "tools/check-exploration-observer.mjs",
+    "tools/check-food-counter-clearance.mjs",
+    "tools/check-food-court-renovation.mjs",
+    "tools/check-hud-time-shortcut.mjs",
+    "tools/check-storefront-visibility.mjs"
+  ]
+}
