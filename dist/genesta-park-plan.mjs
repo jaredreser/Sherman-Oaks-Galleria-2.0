@@ -1,10 +1,13 @@
 import {venturaCenterZ} from './road-grid.mjs';
 
 // A compressed interpretation of Encino / Genesta Park placed, as requested,
-// west of the existing 16501 Ventura building, near the original map edge.
+// west of the existing 16501 Ventura building, directly east of Newcastle.
 // This is not a surveyed parcel.
 // u runs east along Ventura; v runs north into the grounds. Units are metres.
-const M=.31,slope=.06,norm=Math.hypot(1,slope),anchor=[-1530,venturaCenterZ(-1530)-43];
+const M=.31,slope=.06,norm=Math.hypot(1,slope);
+const seedAnchor=Object.freeze([-1530,venturaCenterZ(-1530)-43]);
+export const genestaParkOffset=Object.freeze([117,7.02]);
+const anchor=Object.freeze([seedAnchor[0]+genestaParkOffset[0],seedAnchor[1]+genestaParkOffset[1]]);
 export function genestaParkPoint(u,v){return [anchor[0]+(u+slope*v)/(M*norm),anchor[1]+(slope*u-v)/(M*norm)]}
 export function genestaParkLocal(x,z){const dx=(x-anchor[0])*M/norm,dz=(z-anchor[1])*M/norm;return [dx+slope*dz,slope*dx-dz]}
 const rect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]],project=b=>rect(b).map(p=>genestaParkPoint(...p));
@@ -48,6 +51,9 @@ export const genestaPark=Object.freeze({id:visitorStop.id,name:visitorStop.name,
  picnicRoute:[genestaParkPoint(15.8,33.8),genestaParkPoint(15.8,57.8),genestaParkPoint(-19,57.8)]});
 const inside=([u,v],[w,n,e,s],margin=0)=>u>=w-margin&&u<=e+margin&&v>=n-margin&&v<=s+margin;
 export function genestaParkContains(x,z,margin=0){return inside(genestaParkLocal(x,z),lotLocal,margin)}
+// The district's established palm IDs/styles come from this original seed
+// reservation. Moving the complete park must not regenerate that planting.
+export function genestaParkSeedContains(x,z,margin=0){return genestaParkContains(x+genestaParkOffset[0],z+genestaParkOffset[1],margin)}
 export function genestaParkHeight(x,z){return genestaParkContains(x,z)?0:undefined}
 export function genestaParkGroundBlocked(x,z,y=0,bodyHeight=1.64){
  if(y+bodyHeight<0||!genestaParkContains(x,z,.4))return false;

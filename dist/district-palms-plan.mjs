@@ -36,7 +36,7 @@ import {hayvenhurstCorners} from './hayvenhurst-corners-plan.mjs';
 import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
 import {billboardSites} from './billboards.mjs';
 import {basinReservedAt,basinWorldBounds,basinInsideRect} from './sepulveda-basin-plan.mjs';
-import {genestaParkContains} from './genesta-park-plan.mjs';
+import {genestaParkSeedContains} from './genesta-park-plan.mjs';
 import {regionalAccessReservedAt} from './regional-access-plan.mjs';
 
 // One deterministic planting plan supplies rendering and every collision path.
@@ -95,8 +95,11 @@ function clearRoad(x,z){
  return true;
 }
 const estateRearReserved=(x,z)=>x>=-1453&&x<=-1399&&z>=717&&z<=1193;
+// Retain the original park reservation during deterministic seeding. Existing
+// verge palms now inside the moved park remain visible, clear planting; the
+// actual park paths and fixtures are checked at their new shared positions.
 const originalPalmSiteClear=(x,z)=>clearRoad(x,z)&&!protectedParcels.some(poly=>near(x,z,poly,6))&&
- !genestaParkContains(x,z,2.1)&&!regionalAccessReservedAt(x,z,11)&&!estateRearReserved(x,z);
+ !genestaParkSeedContains(x,z,2.1)&&!regionalAccessReservedAt(x,z,11)&&!estateRearReserved(x,z);
 export const districtPalmSiteClear=(x,z)=>originalPalmSiteClear(x,z)&&!apartmentReservedAt(x,z,6)&&!southernHouseReservedAt(x,z,6);
 const candidates=[],seed=(p,zone,gelsons=false)=>{
  // Keep the established tree beside the new estate exit, moved west out of

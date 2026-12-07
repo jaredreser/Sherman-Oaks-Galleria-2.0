@@ -1,9 +1,13 @@
+import {genestaParkPoint} from './genesta-park-plan.mjs';
 // Photo-based, east-facing Newcastle Towers at the western green edge.
 // Horizontal coordinates use .31 m grid units; elevations and radii use metres.
 // Visible boxes, rails, stair treads and tree stems are the shared hard geometry.
-const M=.31,F=Object.freeze,P=p=>F([...p]),B=b=>F([...b]);
+const M=.31,F=Object.freeze;
+export const newcastleOffset=F([-6,191]);
+export const newcastlePoint=([x,z])=>[x+newcastleOffset[0],z+newcastleOffset[1]];
+const P=p=>F(newcastlePoint(p)),B=b=>F([b[0]+newcastleOffset[0],b[1]+newcastleOffset[1],b[2]+newcastleOffset[0],b[3]+newcastleOffset[1]]);
 const inside=(x,z,b,m=0)=>x>=b[0]-m&&x<=b[2]+m&&z>=b[1]-m&&z<=b[3]+m;
-const rect=b=>F([[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(P));
+const rect=b=>F([[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(F));
 const solids=[],beams=[],roofs=[],gallerySlabs=[],steps=[],railRuns=[];
 function solid(id,b,base,top,finish='stucco',support=false){const s=F({id,bounds:B(b),base,top,finish,support});solids.push(s);return s;}
 function line(id,a,ay,b,by,radius=.024,finish='iron'){const q=F({id,a:P(a),ay,b:P(b),by,radius,finish});beams.push(q);return q;}
@@ -53,14 +57,15 @@ for(const floor of [0,3.2]){
  gallerySlabs.push(mid,landing);
  for(const [run,n,s,direction] of [['out',96,101,-1],['back',105,110,1]]){
   const start=direction<0?-1593:-1607,offset=direction<0?0:1.6;
-  const flight={id:'stair-'+floor+'-'+run,floor:floor+offset,n,s,start,end:start+direction*14,direction,steps:10};
+  const end=start+direction*14;
+  const flight={id:'stair-'+floor+'-'+run,floor:floor+offset,n:n+newcastleOffset[1],s:s+newcastleOffset[1],start:start+newcastleOffset[0],end:end+newcastleOffset[0],direction,steps:10};
   stairFlights.push(F(flight));
   for(let i=0;i<10;i++){
    const a=start+direction*i*1.4,b=start+direction*(i+1)*1.4,top=floor+offset+(i+1)*.16;
    steps.push(solid(flight.id+'-tread-'+i,[Math.min(a,b),n,Math.max(a,b),s],top-.20,top,'step',true));
    for(const z of [n,s])line(flight.id+'-post-'+i+'-'+z,[(a+b)/2,z],top,[(a+b)/2,z],top+.96,.022);
   }
-  for(const z of [n,s])line(flight.id+'-hand-'+z,[start,z],floor+offset+1.04,[flight.end,z],floor+offset+2.64,.028);
+  for(const z of [n,s])line(flight.id+'-hand-'+z,[start,z],floor+offset+1.04,[end,z],floor+offset+2.64,.028);
  }
  rail('middle-west-'+floor,[-1613,96],[-1613,110],floor+1.6);
  rail('middle-north-'+floor,[-1613,96],[-1607,96],floor+1.6);
@@ -101,28 +106,35 @@ const sign=solid('name-sign',[-1499.10,112.0,-1498.90,115.6],.94,2.38,'sign');
 solid('name-sign-post',[-1499.10,111.40,-1498.90,111.60],0,2.68,'iron');
 line('name-sign-arm',[-1499,111.50],2.56,[-1499,116.05],2.56,.022);
 for(const z of [112.45,115.15])line('name-sign-hanger-'+z,[-1499,z],2.38,[-1499,z],2.56,.008);
-const entryPath=F([P([-1467.96,221.08]),P([-1485,195]),P([-1485,123.5]),P([-1533,123.5])]);
+// Connect the relocated entrance to the western end of the moved park's
+// actual cross-path, rather than carrying the former northern connection.
+const entryPath=F([F(genestaParkPoint(-24,33.8)),P([-1491,123.5]),P([-1533,123.5])]);
 const pathWidth=2.6;
+const pathMargin=pathWidth/(2*M),pathBounds=F([Math.min(...entryPath.map(p=>p[0]))-pathMargin,Math.min(...entryPath.map(p=>p[1]))-pathMargin,Math.max(...entryPath.map(p=>p[0]))+pathMargin,Math.max(...entryPath.map(p=>p[1]))+pathMargin]);
 export function newcastleInPolygon(x,z,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
 function segmentDistance(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],length2=dx*dx+dz*dz,t=length2?Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/length2)):0;return {distance:Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)*M,t};}
 const onPath=(x,z)=>entryPath.slice(1).some((b,i)=>segmentDistance(x,z,entryPath[i],b).distance<=pathWidth/2);
 const court=B([-1620,86,-1533,159]);
+const entranceBounds=B([-1533,117,-1512,130]);
+// The rear roof meets the unchanged border. Clip only the former 0.93 m
+// strip of decorative lawn beyond it; the complete building retains its size.
+const translatedParcel=B([-1647,55,-1490,190]),parcel=F([Math.max(-1650,translatedParcel[0]),translatedParcel[1],translatedParcel[2],translatedParcel[3]]);
 export const newcastleTowers=F({
- id:'newcastle-towers',name:'Newcastle Towers',bounds:B([-1647,55,-1490,190]),building,outline:rect(building),walls,roofs:F(roofs),
- solids:F(solids),beams:F(beams),gallerySlabs:F(gallerySlabs),steps:F(steps),stairFlights:F(stairFlights),railRuns:F(railRuns),trees,pool,sign,court,entryPath,pathWidth,
+ id:'newcastle-towers',name:'Newcastle Towers',bounds:parcel,building,outline:rect(building),walls,roofs:F(roofs),
+ solids:F(solids),beams:F(beams),gallerySlabs:F(gallerySlabs),steps:F(steps),stairFlights:F(stairFlights),railRuns:F(railRuns),trees,pool,sign,court,entranceBounds,entryPath,pathWidth,
  floors:F([.02,3.2,6.4]),roofTop:10.58,entrance:P([-1512,123.5]),entranceClearHeight:2.98,
- visitorStop:F({id:'newcastle-towers',name:'Newcastle Towers',p:P([-1415,130]),target:P([-1535,122]),height:0,level:0,pitch:.10,fov:48,outdoor:true,regional:true,shared:true,description:'The palm-lined apartment courtyard at the western edge, northwest of Genesta Park.'}),
+ visitorStop:F({id:'newcastle-towers',name:'Newcastle Towers',p:P([-1415,130]),target:P([-1535,122]),height:0,level:0,pitch:.10,fov:48,outdoor:true,regional:true,shared:true,description:'The palm-lined apartment courtyard at the western border, directly west of Genesta Park.'}),
  courtyardStop:F({id:'newcastle-courtyard',name:'Newcastle Towers courtyard',p:P([-1536.5,124]),target:P([-1593,127]),height:3.2,level:0,pitch:-.14,fov:68,outdoor:true,regional:true,shared:true,description:'The shared pool and garden court viewed from the first upper gallery.'}),
  discovery:F({p:P([-1538,123.5]),height:.02}),
  gardenBeds:F([F([[-1611,114],[-1603,112],[-1597,117],[-1597,125],[-1601,129],[-1610,127]].map(P)),F([[-1611,135],[-1605,132],[-1597,138],[-1597,147],[-1603,150],[-1611,146]].map(P))]),
- walkRoute:F([[-1485,123.5],[-1510,123.5],[-1538,123.5],[-1543,123.5],[-1543,149],[-1600,149],[-1616.5,149],[-1616.5,89],[-1590,89],[-1590,98.5],[-1593,98.5]].map(P))
+ walkRoute:F([entryPath[1],...[[-1510,123.5],[-1538,123.5],[-1543,123.5],[-1543,149],[-1600,149],[-1616.5,149],[-1616.5,89],[-1590,89],[-1590,98.5],[-1593,98.5]].map(P)])
 });
 export const newcastleReservedAt=(x,z,m=0)=>inside(x,z,newcastleTowers.bounds,m);
-const ownedAt=(x,z,m=0)=>newcastleReservedAt(x,z,m)||inside(x,z,[-1490,119,-1463,226],m)&&onPath(x,z);
+const ownedAt=(x,z,m=0)=>newcastleReservedAt(x,z,m)||inside(x,z,pathBounds,m)&&onPath(x,z);
 export function newcastleGroundHeight(x,z){
  if(newcastleInPolygon(x,z,pool.outline))return pool.floorHeight;
  if(newcastleInPolygon(x,z,pool.coping))return pool.copingHeight;
- return (inside(x,z,court)||inside(x,z,[-1533,117,-1512,130])||onPath(x,z))?.02:0;
+ return (inside(x,z,court)||inside(x,z,entranceBounds)||onPath(x,z))?.02:0;
 }
 function partsAt(x,z,margin=0){const parts=[],m=margin/M;
  for(const s of solids)if(inside(x,z,s.bounds,m))parts.push(s);

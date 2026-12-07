@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import {newcastleTowers as site} from './newcastle-towers-plan.mjs';
+import {newcastleTowers as site,newcastlePoint as place} from './newcastle-towers-plan.mjs';
 
 // The photo-based exterior and shared courts use the plan's exact hard parts.
 // All apartment units remain closed. Plant leaves and low planting stay soft.
@@ -40,7 +40,7 @@ export function buildNewcastleTowers({material,box,panel,beam,shape,add,at,quad,
  // The continuous courtyard paving contains real pool cutouts. Front grass
  // remains grass, with only a narrow concrete route linking to Genesta Park.
  shape(rectangle(site.court),[site.pool.coping],.02,concrete);
- shape(rectangle([-1533,117,-1512,130]),[],.02,concrete);
+ shape(rectangle(site.entranceBounds),[],.02,concrete);
  for(let i=1;i<site.entryPath.length;i++){
   const a=site.entryPath[i-1],b=site.entryPath[i],dx=b[0]-a[0],dz=b[1]-a[1],r=site.pathWidth/(2*M*Math.hypot(dx,dz)),nx=-dz*r,nz=dx*r;
   shape([[a[0]+nx,a[1]+nz],[b[0]+nx,b[1]+nz],[b[0]-nx,b[1]-nz],[a[0]-nx,a[1]-nz]],[],.02,concrete);
@@ -55,6 +55,7 @@ export function buildNewcastleTowers({material,box,panel,beam,shape,add,at,quad,
   for(const [a,b] of [[[w,n],[e,n]],[[e,n],[e,ss]],[[e,ss],[w,ss]],[[w,ss],[w,n]]])panel(a,b,(s.base+s.top)/2,s.top-s.base,.018,mats.balcony);
  }
  function window(p,y,width,height,axis,normal){
+  p=place(p);
   const outer=axis==='x'?[.05,height+.14,width+.14]:[width+.14,height+.14,.05];
   box(p,y,...outer,mats.trim);
   const q=[p[0]+(axis==='x'?normal*.10:0),p[1]+(axis==='z'?normal*.10:0)];
@@ -65,6 +66,7 @@ export function buildNewcastleTowers({material,box,panel,beam,shape,add,at,quad,
   box(c,y,...(axis==='x'?[.012,height*.96,width*.26]:[width*.26,height*.96,.012]),curtain);
  }
  function unitDoor(p,floor,axis,normal){
+  p=place(p);
   box(p,floor+1.07,...(axis==='x'?[.065,2.14,1.0]:[1.0,2.14,.065]),mats.trim);
   const q=[p[0]+(axis==='x'?normal*.12:0),p[1]+(axis==='z'?normal*.12:0)];
   box(q,floor+1.05,...(axis==='x'?[.02,2.06,.90]:[.90,2.06,.02]),door);
@@ -100,25 +102,25 @@ export function buildNewcastleTowers({material,box,panel,beam,shape,add,at,quad,
   }
  }
  // Entry lanterns use emissive paint rather than introducing point lights.
- for(const z of [115.5,131.5]){box([-1511.65,z],2.02,.18,.34,.23,lamp);box([-1511.6,z],2.22,.23,.055,.28,mats.iron);box([-1511.6,z],1.82,.22,.045,.27,mats.iron);}
+ for(const z of [115.5,131.5]){box(place([-1511.65,z]),2.02,.18,.34,.23,lamp);box(place([-1511.6,z]),2.22,.23,.055,.28,mats.iron);box(place([-1511.6,z]),1.82,.22,.045,.27,mats.iron);}
  const pool=site.pool;
  shape(pool.coping,[pool.outline],pool.copingHeight,mats.trim);
  shape(pool.outline,[],pool.floorHeight,basin);shape(pool.outline,[],pool.waterHeight,water);
  for(let i=0;i<pool.outline.length;i++)panel(pool.outline[i],pool.outline[(i+1)%pool.outline.length],(pool.floorHeight+pool.copingHeight)/2,pool.copingHeight-pool.floorHeight,.016,mats.trim);
  // A thin dark pool stripe reads under the shallow water without creating a
  // new gameplay volume; the actual basin is the supported pool floor.
- panel([-1583,127.5],[-1556,127.5],pool.floorHeight+.006,.006,.055,mats.balcony);
+ panel(place([-1583,127.5]),place([-1556,127.5]),pool.floorHeight+.006,.006,.055,mats.balcony);
  for(const bed of site.gardenBeds)shape(bed,[],.024,mulch);
- const stream=[[-1610,113],[-1608,117],[-1606,123],[-1603,128],[-1603,132],[-1601,137],[-1599,143],[-1597,149]];
+ const stream=[[-1610,113],[-1608,117],[-1606,123],[-1603,128],[-1603,132],[-1601,137],[-1599,143],[-1597,149]].map(place);
  for(let i=0;i<stream.length;i++){
   const p=stream[i];for(let j=0;j<8;j++){const a=j*2.399963+i*.7,r=.23+(j%3)*.12,q=[p[0]+Math.cos(a)*r/M,p[1]+Math.sin(a)*r/M];
    add(stoneGeometry,stone,at(q,.08),identity,new T.Vector3(.13+(j%2)*.08,.07,.12+(j%3)*.04));}
  }
- for(const p of [[-1609,119],[-1600,120],[-1608,128],[-1598,139],[-1606,143],[-1610,146],[-1599,149]])shrub(p,.58,[.75,.62,.82]);
+ for(const p of [[-1609,119],[-1600,120],[-1608,128],[-1598,139],[-1606,143],[-1610,146],[-1599,149]])shrub(place(p),.58,[.75,.62,.82]);
  // Low flowering beds remain clear of both the central entry and park path.
  for(const z of [69,78,87,96,105,140,149,158,167,176]){
-  shrub([-1508.8,z],.53,[.63,.62,.95],leaves);shrub([-1505.3,z+2],.33,[.68,.38,.75],leafLight);
-  for(let j=0;j<5;j++)add(stoneGeometry,flowers,at([-1505.7+(j%2)*.75,z+j*.65],.66+(j%2)*.05),identity,new T.Vector3(.06,.05,.06));
+  shrub(place([-1508.8,z]),.53,[.63,.62,.95],leaves);shrub(place([-1505.3,z+2]),.33,[.68,.38,.75],leafLight);
+  for(let j=0;j<5;j++)add(stoneGeometry,flowers,at(place([-1505.7+(j%2)*.75,z+j*.65]),.66+(j%2)*.05),identity,new T.Vector3(.06,.05,.06));
  }
  for(const t of site.trees){
   const trunkMaterial=t.style==='pale'?paleBark:bark;
@@ -176,11 +178,11 @@ export function buildNewcastleTowers({material,box,panel,beam,shape,add,at,quad,
    g.fillStyle=ink;g.font='bold 53px Georgia, serif';g.fillText('NO VACANCY',w/2,800,486);
   });
   const signFace=material('Newcastle Towers name lettering',0xffffff,{map,roughness:.82});
-  add(new T.PlaneGeometry(1.112,1.436),signFace,at([-1498.875,113.8],1.66),new T.Quaternion().setFromAxisAngle(up,Math.PI/2));
+  add(new T.PlaneGeometry(1.112,1.436),signFace,at(place([-1498.875,113.8]),1.66),new T.Quaternion().setFromAxisAngle(up,Math.PI/2));
  }
  // Two small opposing iron curls above the arm, and linked suspension loops.
  const signStock=(a,ay,b,by,width=.012)=>{
-  const av=at(a,ay),bv=at(b,by),d=new T.Vector3().subVectors(bv,av);
+  const av=at(place(a),ay),bv=at(place(b),by),d=new T.Vector3().subVectors(bv,av);
   add(new T.BoxGeometry(width,d.length(),width),mats.iron,av.clone().add(bv).multiplyScalar(.5),new T.Quaternion().setFromUnitVectors(up,d.normalize()));
  };
  for(const side of [-1,1])for(let i=0;i<18;i++){
