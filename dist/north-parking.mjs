@@ -251,7 +251,7 @@ export function buildNorthArrival(id,{slab,box,panel,cylinder,lettering,sign,sig
  lettering([142,mn-.60],[91,mn-.60],5.83,2.18,'May Co.',{ink:'#42352a',face:'italic bold 102px Georgia',wordWidth:.78});
  const guide={ink:'#fff4d7',paper:'#554239',face:'bold 79px Arial'};
  lettering([128,mn-5.3],[104,mn-5.3],3.51,.43,'MALL ENTRANCE',guide);
- lettering([104,ms+.78],[128,ms+.78],3.32,.52,'MAY CO.  /  PARKING',guide);
+ lettering([104,ms+.78],[128,ms+.78],3.32,.52,'MAY CO.  /  PARKING',{...guide,anchor:{brand:'may',caption:'PARKING'}});
  lettering([128,ms-.78],[104,ms-.78],3.32,.54,'GALLERIA  ↑',guide);
  lettering([104,mn+.84],[128,mn+.84],3.31,.50,'NORTH PARKING  ↑',guide);
  lettering([northStair.west,mn+.84],[northStair.east,mn+.84],3.12,.43,'PARKING STAIRS  ↑',guide);

@@ -16,6 +16,7 @@ import {cabinetArtFor} from './arcade-art.mjs';
 import {castleArcadeBounds,castleArcadeFloor,castleArcadeCabinets,castleArcadeFeatures} from './castle-arcade-plan.mjs';
 import {polishedStone,courtReflection,rustCarpet,benchTimber} from './atrium-finishes.mjs';
 import {createShopSigns,storefrontTreatment} from './shop-signs.mjs';
+import {paintAnchorStoreSign} from './anchor-store-signs.mjs';
 import {resolveStorefrontPresentation} from './storefront-sign-placement.mjs';
 import {createFoodCounterDetails} from './food-counter-details.mjs';
 import {foodCourtTables,foodCourtPlanters} from './food-court-plan.mjs';
@@ -192,16 +193,22 @@ export function buildMall(worldScene) {
  const atlasTex=new T.CanvasTexture(atlas);atlasTex.colorSpace=T.SRGBColorSpace;atlasTex.anisotropy=8;
  atlasTex.name='Wayfinding and counter labels';
  const signMat=new T.MeshBasicMaterial({map:atlasTex,toneMapped:false});
- function sign(a,b,y,h,label,style=0){
-  const key=label+'|'+style;
+ function sign(a,b,y,h,label,style=0,anchor){
+  const va=at(a,y),vb=at(b,y),width=va.distanceTo(vb);if(width<.05)return;
+  const key=label+'|'+style+(anchor?'|'+anchor.brand+'|'+(width/h):'');
   if(!cache.has(key)){
    const k=slot++,x=(k%4)*512,sy=Math.floor(k/4)*signHeight;
    const bg=['#614133','#243f42','#654742','#e7d9bd','#413a45','#53362f','#302e39','#263c33'][style%8];
    const fg=['#ffebb7','#e8f2db','#ffe7c5','#4b3833','#fbd89d','#ffdec3','#ffd67d','#fcf3d9'][style%8];
-   ctx.fillStyle=bg;ctx.fillRect(x,sy,512,signHeight);ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.font=(style%3===0?'bold 37px Georgia':'bold 37px Arial');ctx.fillText(label,x+256,sy+signHeight/2,484);cache.set(key,[x,sy]);
+   if(anchor){
+    ctx.save();ctx.translate(x,sy);paintAnchorStoreSign(ctx,512,signHeight,anchor.brand,{aspect:width/h,caption:anchor.caption});ctx.restore();
+   }else{
+    ctx.fillStyle=bg;ctx.fillRect(x,sy,512,signHeight);ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font=(style%3===0?'bold 37px Georgia':'bold 37px Arial');ctx.fillText(label,x+256,sy+signHeight/2,484);
+   }
+   cache.set(key,[x,sy]);
   }
-  const [px,py]=cache.get(key),va=at(a,y),vb=at(b,y),width=va.distanceTo(vb);if(width<.05)return;
+  const [px,py]=cache.get(key);
   const geo=new T.PlaneGeometry(width,h),uv=geo.attributes.uv;
   for(let i=0;i<uv.count;i++)uv.setXY(i,(px+1+uv.getX(i)*510)/2048,1-(py+1+(1-uv.getY(i))*(signHeight-2))/2048);
   const ang=-Math.atan2(vb.z-va.z,vb.x-va.x);add(geo,signMat,va.add(vb).multiplyScalar(.5),qYaw(ang));geo.dispose();
@@ -476,20 +483,20 @@ export function buildMall(worldScene) {
    if(name==='MAY CO.'){
     if(f){
      panel([107,z],[125,z],y+3.61,.77,.31,cream);
-     sign([108,z+.56],[124,z+.56],y+3.60,.53,'MAY CO.  /  NORTH PARKING',7);
+     sign([108,z+.56],[124,z+.56],y+3.60,.53,'MAY CO.  /  NORTH PARKING',7,{brand:'may',caption:'NORTH PARKING'});
     }
     continue;
    }
    if(f===0 && name==='ROBINSON’S'){
     panel([183,z],[217,z],4.08,1.52,.30,cream);
-    sign([214,z-.6],[186,z-.6],3.98,.75,'Robinson’s',3);
+    sign([214,z-.6],[186,z-.6],3.98,.75,'Robinson’s',3,{brand:'robinsons'});
     sign([209,z-.7],[191,z-.7],3.40,.32,'EXIT TO VENTURA BLVD',1);
     sign([186,z+.6],[214,z+.6],3.87,.63,'GALLERIA  •  ATRIUM',1);
     for(const xx of [184,216])box([xx,z],1.67,.22,3.34,.22,trim);
     continue;
    }
    const a=[xx-side*12,z],b=[xx+side*12,z];panel(a,b,y+2.1,4.2,.3,palette[0]);
-   sign([a[0],z+side*.53],[b[0],z+side*.53],y+3.2,.73,name,3);
+   sign([a[0],z+side*.53],[b[0],z+side*.53],y+3.2,.73,name,3,{brand:'robinsons'});
    for(let i=-2;i<=2;i++)box([xx+i*4,z+side*.7],y+1,.07,2,.08,brass);
   }
  }

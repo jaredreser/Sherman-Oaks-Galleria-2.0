@@ -1,7 +1,15 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Period stores, modern logos and a fuller Fashion Square (release 123)
+## Original department-store signs at the corridor ends (release 124)
+
+**Robinson's and May Company now use their recognizable original-style brand lettering.** Six existing signs cover Robinson's on all three mall levels and May Company at the ground-floor entrance and the two upper corridor ends. Robinson's uses the compact title-case outline traced from a dated 1983 advertisement; May Company uses its geometric lowercase California logo with the smaller `company` beneath it. The signs appear in both enclosed-mall eras, with the existing parking directions kept separately readable.
+
+The logos retain their natural proportions and use the existing textures and sign mounts. [Source and design notes](tools/reference/anchor-store-signs-124.md) distinguish the period artwork from the model's adapted fascia colors and placement.
+
+[Preview the installed corridor signs](tools/reference/anchor-store-signs-124-preview.jpg). Twelve mounted views were reviewed across both classic eras, and the four affected still-image sheets were refreshed. [The verification receipt](tools/reference/anchor-store-signs-124-checks.json) records preserved geometry and unrelated sign artwork.
+
+## Previous update: Period stores, modern logos and a fuller Fashion Square (release 123)
 
 **Comic City fills the unsigned 1980s storefront beside the first-floor stairs.** It occupies the same room as the 1990s comic shop and carries the existing 1980s comic collection. B. Dalton has twelve ordinary books published by 1989, with novels, classics and science titles, readable covers and author details. Software Etc. now occupies its existing second-floor room in both decades, with the complete early game and hardware collection available in the 1980s.
 

@@ -66,6 +66,7 @@ import {ridgeSegments,ridgeVertex} from './distant-ridge-plan.mjs';
 import {buildDistantLandmarks} from './distant-landmarks.mjs';
 import {SCALE,RISE,outer} from './plan.mjs';
 import {buildNorthArrival} from './north-parking.mjs';
+import {paintAnchorStoreSign} from './anchor-store-signs.mjs';
 import {boulevard,anchorBounds,anchorWalls,plazaBounds,plazaLink,plazaStairs,plazaNorthStairs,districtBuildings,rectOutline,streetTrees} from './district-plan.mjs';
 
 export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalHistoric=draw=>draw(),renovatedHistoric=draw=>draw(),freewayScenery,original,renovated,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps,treeParents,buildCastleArcade}){
@@ -104,8 +105,10 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  });
  const smoked=material('reflective office glass',0xe6dfd4,{map:glassMap,roughness:.3,metalness:.17});
  const dark=material('lobby glazing',0x374651,{roughness:.35,metalness:.20}), sill=material('window shadow reveal',0x70726a);
- function lettering(a,b,y,h,label,{ink='#34342f',face='bold 80px Georgia',paper,wordWidth}={}){
-  const tex=canvasMap(1024,128,(ctx,w,hh)=>{if(paper){ctx.fillStyle=paper;ctx.fillRect(0,0,w,hh)}
+ function lettering(a,b,y,h,label,{ink='#34342f',face='bold 80px Georgia',paper,wordWidth,anchor}={}){
+  const tex=canvasMap(1024,128,(ctx,w,hh)=>{
+   if(anchor){paintAnchorStoreSign(ctx,w,hh,anchor.brand,{aspect:Math.hypot(b[0]-a[0],b[1]-a[1])*SCALE/h,caption:anchor.caption});return}
+   if(paper){ctx.fillStyle=paper;ctx.fillRect(0,0,w,hh)}
    ctx.fillStyle=ink;ctx.font=face;ctx.textAlign='center';ctx.textBaseline='middle';
    ctx.translate(w/2,hh*.53);
    if(wordWidth){

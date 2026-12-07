@@ -9,7 +9,14 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Period retail, modern logos and Fashion Square (release 123)
+## Current update: Original anchor-store corridor signs (release 124)
+
+- Six corridor-end faces now use local period-brand contours: Robinson's on all three floors, May Company on the two upper floors and the ground-floor south entrance. Both classic modes retain the requested separate original store names.
+- `anchor-store-signs.mjs` paints in physical fascia proportions. Robinson's uses the compact title-case wordmark traced from the retailer's May 4, 1983 advertisement; the large-R handwritten signature was rejected after comparison with the Galleria's 1981 photograph. May Company uses the California lowercase geometric logo. `anchor-store-sign-traces.mjs` contains both outlines, with no runtime image or font request.
+- The existing sign mounts, geometry, UV cells and texture allocation remain. May's parking directions are separate from the brand and remain readable. Exterior building logos and other wayfinding retain their previous presentation. Source evidence and reconstruction choices are documented in `tools/reference/anchor-store-signs-124.md`.
+- Twelve native mounted views pass visual review. Both historic exports preserve geometry, UV buffers, scene records, lighting, texture counts and all unrelated artwork pixels. A six-face visibility audit selects four still-image sheets; their eight WebP/AVIF files are refreshed with existing dimensions and era order. The north-stairs view retains its lens shift. The existing sky/fallback check passes. `anchor-store-signs-124-checks.json` and `anchor-store-signs-124-preview.jpg` preserve the focused evidence and four representative views.
+
+## Previous update: Period retail, modern logos and Fashion Square (release 123)
 
 - Jared fills the unnamed 1980s stair-side suite 144 with Comic City, matching the existing 1990s room. Its unchanged early comic collection moves from B. Dalton. Suite 121 becomes an ordinary bookseller with twelve titles published by 1989, grouped into bestsellers, fiction/classics and science/ideas. `stock-books.mjs` supplies illustrated covers and author details; the shelf reader preserves portrait proportions. The new jackets are original display illustrations, not publisher facsimiles.
 - Software Etc. occupies suite 238 in both classic eras, using its existing complete room, front and bookmark. The early version carries the existing early games and hardware, including Rambo. Robinson's electronics endcap keeps its existing Rambo item. The later game assortment and trade counter remain. Comic City and Software Etc.'s early occupancy are Jared's reconstruction choices, not recovered lease dates.

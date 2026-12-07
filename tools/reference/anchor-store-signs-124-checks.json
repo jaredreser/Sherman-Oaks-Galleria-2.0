@@ -1,0 +1,202 @@
+{
+  "release": 124,
+  "scope": "Six corridor-end Robinsons and May Company signs in both classic eras",
+  "sourceSha256": {
+    "dist/anchor-store-sign-traces.mjs": "09c692f800cdeca03c1acb9b5f10fd864e34dd9b435ddd42c58599247ed0db29",
+    "dist/anchor-store-signs.mjs": "8cf3df198d38cac56bab7d261ad8e52e78e69d87f307bbae6b84b7d9bd074188",
+    "dist/architecture.mjs": "40688003fe0167fd4db7ead06645490a16a834f58a494622969defc3ae1327e8",
+    "dist/exterior.mjs": "ada4fa657b6161172ce72743642b49e8c203f0afbdffba1d34bf576abfaed3b2",
+    "dist/north-parking.mjs": "cbdc01f841028e78d62ef0a2671d2d8d6bc5f29f864fb62bff03958000901ab0"
+  },
+  "sceneGuard": {
+    "brick": {
+      "geometryExact": true,
+      "lightingExact": true,
+      "sceneRecordsExact": true,
+      "unrelatedTexturePixelsExact": true,
+      "targetTriangles": {
+        "may-level-1": 2,
+        "may-level-2": 2,
+        "may-level-3": 2,
+        "robinsons-level-1": 2,
+        "robinsons-level-2": 2,
+        "robinsons-level-3": 2
+      },
+      "changedTextures": [
+        {
+          "beforeTexture": "textures/e34b3be71c8d1e03031d85399d4baa4ef6e54a9c6af1e0e775cb008f5ee68c42.png",
+          "afterTexture": "textures/7c0138c209788ed7e61e2d5544f1f6ff810b973eb2a19fe73c8fb024fcb93d97.png",
+          "eligibleRects": [
+            [
+              0,
+              0,
+              1024,
+              128
+            ]
+          ],
+          "changedPixels": 131072
+        },
+        {
+          "beforeTexture": "textures/e6aab4d7bc719e9ab6530d820cdc8a2cc7b8696250d05892eb76ed8a409d8692.png",
+          "afterTexture": "textures/9db216dc849e7eba90351d20466c95f7ec7fb1cf81cc8f5b42002cc2fd164ecc.png",
+          "eligibleRects": [
+            [
+              1024,
+              616,
+              1536,
+              672
+            ],
+            [
+              1536,
+              336,
+              2048,
+              392
+            ],
+            [
+              1536,
+              616,
+              2048,
+              672
+            ]
+          ],
+          "changedPixels": 86016
+        }
+      ],
+      "textureCount": 295
+    },
+    "photo": {
+      "geometryExact": true,
+      "lightingExact": true,
+      "sceneRecordsExact": true,
+      "unrelatedTexturePixelsExact": true,
+      "targetTriangles": {
+        "may-level-1": 2,
+        "may-level-2": 2,
+        "may-level-3": 2,
+        "robinsons-level-1": 2,
+        "robinsons-level-2": 2,
+        "robinsons-level-3": 2
+      },
+      "changedTextures": [
+        {
+          "beforeTexture": "textures/e34b3be71c8d1e03031d85399d4baa4ef6e54a9c6af1e0e775cb008f5ee68c42.png",
+          "afterTexture": "textures/7c0138c209788ed7e61e2d5544f1f6ff810b973eb2a19fe73c8fb024fcb93d97.png",
+          "eligibleRects": [
+            [
+              0,
+              0,
+              1024,
+              128
+            ]
+          ],
+          "changedPixels": 131072
+        },
+        {
+          "beforeTexture": "textures/e6aab4d7bc719e9ab6530d820cdc8a2cc7b8696250d05892eb76ed8a409d8692.png",
+          "afterTexture": "textures/9db216dc849e7eba90351d20466c95f7ec7fb1cf81cc8f5b42002cc2fd164ecc.png",
+          "eligibleRects": [
+            [
+              1024,
+              616,
+              1536,
+              672
+            ],
+            [
+              1536,
+              336,
+              2048,
+              392
+            ],
+            [
+              1536,
+              616,
+              2048,
+              672
+            ]
+          ],
+          "changedPixels": 86016
+        }
+      ],
+      "textureCount": 301
+    }
+  },
+  "mountedViewsReviewed": 12,
+  "fallbacks": [
+    {
+      "file": "photo-views/north-stairs-model.webp",
+      "size": [
+        505,
+        600
+      ],
+      "rms": 4.279577732086182,
+      "sha256": "7c924b691305604d7d0376694ac95048b6b04627495dee8da8ee0105548b5e2f"
+    },
+    {
+      "file": "photo-views/north-stairs-model.avif",
+      "size": [
+        210,
+        250
+      ],
+      "rms": 5.047740459442139,
+      "sha256": "c25b8cdb3580b4095a10f0063db5325b8f5051b4916d1dd71bb3f48c4a745133"
+    },
+    {
+      "file": "photo-views/elevator-court-model.webp",
+      "size": [
+        640,
+        361
+      ],
+      "rms": 3.8942320346832275,
+      "sha256": "c7724741465aac933443e0ea38a5b9310fc5e22e4f1b149d877d433383e3fe84"
+    },
+    {
+      "file": "photo-views/elevator-court-model.avif",
+      "size": [
+        240,
+        135
+      ],
+      "rms": 4.8685455322265625,
+      "sha256": "8563c5a43c1da56e3dbc2bcf12abe40d244ff1863bf099721d4f1c29c223e184"
+    },
+    {
+      "file": "photo-views/escalator-landing.webp",
+      "size": [
+        800,
+        960
+      ],
+      "rms": 4.081493377685547,
+      "sha256": "d39ffc64a3772e88e1cf9c235fe1c7ad68507d3a055190550e9b3c1751203ec9"
+    },
+    {
+      "file": "photo-views/escalator-landing.avif",
+      "size": [
+        250,
+        300
+      ],
+      "rms": 5.416712284088135,
+      "sha256": "957ad6fe5afcc31e61f5ece04f77cd29604edfaa22ea03374cd87b9c0d48b961"
+    },
+    {
+      "file": "photo-views/court-overlook.webp",
+      "size": [
+        800,
+        960
+      ],
+      "rms": 5.475446701049805,
+      "sha256": "a41b68d57fd3b46b391caa28c44ef05fdfa5d0cbad24a4b8d00c1678745d36c9"
+    },
+    {
+      "file": "photo-views/court-overlook.avif",
+      "size": [
+        250,
+        300
+      ],
+      "rms": 6.685483932495117,
+      "sha256": "252dec4c5d281e609727fac400f4a8d6848b145fef80acaa5e5150734565eaf0"
+    }
+  ],
+  "limitations": [
+    "Source-based period brand recreations with adapted fascia colors.",
+    "Native scene lighting is approximate; review does not measure browser GPU performance."
+  ]
+}
