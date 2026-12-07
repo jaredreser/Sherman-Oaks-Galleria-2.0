@@ -7,7 +7,7 @@ export function buildHayvenhurstHouse({material,box,panel,beam,shape,add,at,quad
  const M=.31;
  const stucco=material('Hayvenhurst house warm tan stucco',0xc7b592,{roughness:1});
  const cream=material('Hayvenhurst house cream fascia and garage',0xe6dfca,{roughness:.87});
- const roof=material('Hayvenhurst house gray hip shingles',0x59616a,{roughness:1,side:T.DoubleSide});
+ const roof=material('Hayvenhurst house brown hip shingles',0x6b5747,{roughness:1,side:T.DoubleSide});
  const glass=material('Hayvenhurst house shaded corner glass',0x7d9b9d,{roughness:.38,metalness:.12});
  const darkGlass=material('Hayvenhurst house dark garage panes',0x34494c,{roughness:.5});
  const iron=material('Hayvenhurst house decorative dark entry gate',0x344446,{roughness:.62,metalness:.25});

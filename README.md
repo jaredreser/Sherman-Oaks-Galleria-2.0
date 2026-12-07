@@ -15,7 +15,7 @@ The whole property fits inside the existing green boundary, with the easternmost
 
 ## Southern Hayvenhurst house
 
-**A photo-based split-level house stands on the east side of Hayvenhurst's southern turnaround.** Follow the street all the way south from Ventura to find its tan facade, double garage, projecting upper story and large white-framed tan panel. Tall palms frame the driveway and raised stone entrance steps. Shallow gray roofs cover an asymmetric lower wing around a curved courtyard pool, with hedges, a date palm and flowering vines completing the garden.
+**A photo-based split-level house stands on the east side of Hayvenhurst's southern turnaround.** Follow the street all the way south from Ventura to find its tan facade, double garage, projecting upper story and large white-framed tan panel. Tall palms frame the driveway and raised stone entrance steps. Warm brown hip roofs cover the upper story and asymmetric lower wings around a curved courtyard pool, with hedges, a date palm and flowering vines completing the garden. The upper roof has a slightly higher ridge so its slope remains visible from the street above the cream fascia.
 
 The model follows the supplied street and aerial photographs while using the requested compact game placement. It appears in the three developed eras. Open `#hayvenhurst-house` for the street-side view. Its driveway meets the turnaround, and the stone steps rise to the closed garden gate. That release brought the catalog to 54 areas, with the existing 31 Easter eggs and 48 vehicles.
 

@@ -6,7 +6,7 @@ const point=p=>F([...p]),bounds=b=>F([...b]);
 const inside=(x,z,b,margin=0)=>x>=b[0]-margin&&x<=b[2]+margin&&z>=b[1]-margin&&z<=b[3]+margin;
 const solid=(id,b,base,top,finish='stucco')=>F({id,bounds:bounds(b),base,top,finish});
 const roofs=F([
- F({id:'garage-hip',bounds:bounds([-991,1295,-950,1330]),eave:6.2,top:6.85,thickness:.12}),
+ F({id:'garage-hip',bounds:bounds([-991,1295,-950,1330]),eave:6.2,top:7.30,thickness:.12}),
  F({id:'north-wing-hip',bounds:bounds([-958,1295,-881,1333]),eave:3.9,top:4.8,thickness:.12}),
  F({id:'garden-wing-hip',bounds:bounds([-912,1327,-881,1404]),eave:3.9,top:4.65,thickness:.12})
 ]);
@@ -84,7 +84,7 @@ export const hayvenhurstHouse=F({
  id:'hayvenhurst-house',name:'Southern Hayvenhurst house',bounds:bounds([-1014,1285,-875,1425]),
  building:bounds([-988,1298,-884,1401]),
  outline:F([[-988,1298],[-884,1298],[-884,1401],[-909,1401],[-909,1330],[-953,1330],[-953,1327],[-988,1327]].map(point)),
- walls,roofs,stairs,fixtures,palms,pool,driveway,approach,roofTop:6.85,
+ walls,roofs,stairs,fixtures,palms,pool,driveway,approach,roofTop:7.30,
  hedges:F([bounds([-984,1354,-978,1389]),bounds([-981,1407,-885,1413]),bounds([-882,1290,-876,1412]),bounds([-986,1287,-883,1293])]),
  visitorStop:F({id:'hayvenhurst-house',name:'Southern Hayvenhurst house',p:point([-1112,1344]),target:point([-963,1344]),
   height:0,level:0,pitch:.14,fov:46,outdoor:true,regional:true,shared:true,
