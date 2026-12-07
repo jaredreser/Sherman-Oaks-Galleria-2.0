@@ -9,7 +9,14 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: More room around Genesta's north-south court (release 110)
+## Current update: Brighter photo-matched eastern house palette (release 111)
+
+- The far-eastern house receives a focused material-color refinement from the supplied reference. Stucco changes from `#D7B86D` to honey gold `#F2C46F`; trim becomes warm cream `#F5EAD1`; the door and shutters become sage green `#719B75`; paving becomes rose beige `#DCB5A2` with `#A88B7A` seams; the roof becomes warm charcoal `#5B534E`. The existing lantern material uses `#FFE4A1` with `#FFBE62` emission at intensity 0.65.
+- Only seven existing material declarations in `eastern-house.mjs` change. A literal-level comparison against release 110 confirms that all geometry, the complete house plan, coordinates, collision, public camera, foliage, pool and global lighting remain exact. All 18 material names and other options remain; no texture, dynamic light, shader feature or per-frame work is added. The JavaScript syntax check passes.
+- Native Day and Sunset comparisons use the exact same public camera and global lighting. Both confirm the brighter, warmer house palette, with unchanged exported geometry and lighting hashes. The sky, upper foliage and foreground road are pixel-identical; changed pixels are confined to the house and its paving. The source guard matches 245 production modules and 12 source-art assets. Native material lighting is approximate and omits local shadows.
+- Only the eastern-house fallback pair is refreshed: 960 by 576 WebP and 480 by 288 AVIF, both decoded and verified. The source guard passes before and after packing. Neighborhood and sky fallback checks retain all existing era, Retrowave and Christmas behavior.
+
+## Previous update: More room around Genesta's north-south court (release 110)
 
 - The basketball court moves to the eastern side of Genesta Park and turns so the baskets run north to south. A broad lawn and connected walkway separate its concrete apron from Newcastle Towers. The apartment retains its full size and its rear placement against the western green boundary.
 - The full 28 by 15 m court is centered at park-local `[8,28]`, with playing bounds `[0.5,14,15.5,42]` and concrete apron `[-2.5,11,18.5,45]`. Hoop posts are at `[8,12]` and `[8,44]`. The minimum apron gap grows from 2.31 m to 23.89 m beyond the apartment parcel, from 9.13 m to 30.71 m beyond its wall, and from 2.83 m to 24.41 m beyond the outer frontage palm crown.

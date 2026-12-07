@@ -3,15 +3,15 @@ import {easternHouse as site,easternHouseRoofPlaneHeight,easternHouseRoofFaces,e
 
 export function buildEasternHouse({material,box,panel,beam,shape,add,at,quad,snowCaps}){
  const M=.31,up=new T.Vector3(0,1,0),identity=new T.Quaternion();
- const stucco=material('Eastern house golden yellow stucco',0xd7b86d,{roughness:1});
- const trim=material('Eastern house pale window trim',0xe4ddc8,{roughness:.86});
- const roof=material('Eastern house gray shingles',0x5a5f61,{roughness:1,side:T.DoubleSide});
+ const stucco=material('Eastern house golden yellow stucco',0xf2c46f,{roughness:1});
+ const trim=material('Eastern house pale window trim',0xf5ead1,{roughness:.86});
+ const roof=material('Eastern house gray shingles',0x5b534e,{roughness:1,side:T.DoubleSide});
  const glass=material('Eastern house shaded glazing',0x89a6a6,{roughness:.4,metalness:.12});
- const green=material('Eastern house muted green door and shutters',0x637f69,{roughness:.9});
+ const green=material('Eastern house muted green door and shutters',0x719b75,{roughness:.9});
  const iron=material('Eastern house black bowed balcony rail',0x303936,{roughness:.66,metalness:.25});
  const stone=material('Eastern house dark entry stone',0x85857b,{roughness:1});
- const paving=material('Eastern house rose stamped paving',0xc39e8e,{roughness:1});
- const joint=material('Eastern house paving seams',0x9b8277,{roughness:1});
+ const paving=material('Eastern house rose stamped paving',0xdcb5a2,{roughness:1});
+ const joint=material('Eastern house paving seams',0xa88b7a,{roughness:1});
  const wood=material('Eastern house wood carport gate',0x997348,{roughness:1});
  const bark=material('Eastern house shade tree bark',0x777262,{roughness:1});
  const leaves=material('Eastern house broadleaf garden foliage',0x526d42,{roughness:1,side:T.DoubleSide});
@@ -20,7 +20,7 @@ export function buildEasternHouse({material,box,panel,beam,shape,add,at,quad,sno
  const flowers=material('Eastern house pale flowers',0xe4d4b3,{roughness:1});
  const water=material('Eastern house rear pool water',0x58a6ad,{roughness:.2,metalness:.16,transparent:true,opacity:.86});
  const basin=material('Eastern house rear pool basin',0x87b0aa,{roughness:1});
- const lamp=material('Eastern house warm porch lantern',0xe6c98b,{roughness:.4,emissive:0xe9b952,emissiveIntensity:.4});
+ const lamp=material('Eastern house warm porch lantern',0xffe4a1,{roughness:.4,emissive:0xffbe62,emissiveIntensity:.65});
  const face=(verts,m)=>quad(verts.map(([x,y,z])=>at([x,z],y)),m);
  const rect=([w,n,e,s])=>[[w,n],[e,n],[e,s],[w,s]];
  const slab=(b,lo,hi,m)=>box([(b[0]+b[2])/2,(b[1]+b[3])/2],(lo+hi)/2,(b[2]-b[0])*M,hi-lo,(b[3]-b[1])*M,m);

@@ -9,7 +9,7 @@ The central entrance leads into shared outdoor space with a long turquoise pool,
 
 ## Eastern neighborhood house
 
-**A photo-based yellow two-story house faces west near the far eastern edge of the green playable district, between Fashion Square and Valley College.** Its front driveway connects to East Valley street. The supplied photos guide its offset gables, gray roofs, green door and shutters, curved black balcony railing, open covered driveway, broad shade trees, terracotta flowerpots and pink paving. A rounded rectangular pool sits in the rear garden.
+**A photo-based golden-yellow two-story house faces west near the far eastern edge of the green playable district, between Fashion Square and Valley College.** Its front driveway connects to East Valley street. The supplied photos guide its offset gables, warm charcoal roofs, cream trim, sage-green door and shutters, curved black balcony railing, open covered driveway, broad shade trees, terracotta flowerpots and rose-beige paving. The brighter honey-gold palette and warm porch lanterns follow the cheerful appearance of the reference photograph. A rounded rectangular pool sits in the rear garden.
 
 The whole property fits inside the existing green boundary, with the easternmost planting about 0.85 m from its edge. Open `#eastern-house` for the west-facing facade. The shared exterior appears in all three developed eras. That release brought the exploration catalog to 55 areas. Cars and ordinary vans can enter and reverse out of the carport; taller trucks stop at its actual roof.
 
