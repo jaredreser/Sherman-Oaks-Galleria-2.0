@@ -48,6 +48,9 @@ import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
 import {imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop} from '../dist/imperial-rooftop-plan.mjs';
 import {insideCornerOffice} from '../dist/corner-office-plan.mjs';
 import {createTapSpeed} from '../dist/tap-speed.mjs';
+import {createCarMixtape} from '../dist/car-mixtape.mjs';
+import {createGymRopeClimb} from '../dist/gymnastics-rope.mjs';
+import {insideGymnasticsBuilding} from '../dist/gymnastics-plan.mjs';
 import * as castleArcade from '../dist/castle-arcade-plan.mjs';
 import * as castleGrounds from '../dist/castle-park-plan.mjs';
 import {fireStationPlan} from '../dist/fire-station-plan.mjs';
@@ -93,6 +96,7 @@ function controller(name,arrow=false){
 const names=['travelNotice','syncTimeControls','walkHeight','enterWilderness','leaveWilderness',
  'updateBookmark','changeFinish','chooseEra','changeTime','showCar','driveMode','park','nearbyCar',
  'toggleCar','updateCarPrompt','isFlying','updateFlightControls','updateVehiclePowerControls','toggleFlightMode','otherObstacle','returnToTrail','screenPortal','step','releaseMovement',
+ 'gymRopeAvailable','updateGymRopeControls','stopGymRope','useGymRope','advanceGymRope','lightingArea',
  'rampOccupied','rampEnvironment','activateCurrentVehiclePower','settleRampForEra','restoreDamagedScenery','syncSceneryRepair',
  'openVisit','openPanel','closeArcadeGames','settleEraPose','legacyPlace','mapPlaces','recordDiscovery',
  'onTowerRoof','inTowerLobby','setTowerCabin','syncViewChoice','updateTowerControls','useTowerLift','isOutside','streetLocation','nearestPlace','updateLift',
@@ -176,6 +180,7 @@ function harness(){
   imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop,
   retailLandmarks:[...northRetailSites,...neighborhoodRetailStores],northRetailCeiling,
   valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeAthleticsContains,valleyCollegeCeiling,
+  gymRope:createGymRopeClimb(),gymRopePose:null,insideGymnasticsBuilding,
   fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
@@ -207,6 +212,8 @@ function harness(){
   renderArcadeLineup(container,finish){calls.arcadeReader=finish},
   renderCastleArcadeLineup(container,handlers){calls.castleArcadeReader=handlers},document:{createElement:()=>element()},
   showTradeCounter(value){calls.tradeCounter=value},stockFor,showItem(index){calls.itemIndex=index},console};
+ ctx.sound={trackIndex:0,trackCount:3,enabled:true,musicPlaying:true,playTrack(index){this.trackIndex=index;return true}};
+ ctx.carMixtape=createCarMixtape({button:get('car-song-next'),counter:get('car-song-index'),status:get('car-song-status'),sound:ctx.sound,progress,isDriving:()=>ctx.driving>=0});
  ctx.pressed=(...codes)=>codes.some(code=>ctx.keys.has(code));
  ctx.inWilderness=()=>ctx.timeTravel.era==='wilderness';
  ctx.in2000s=()=>ctx.timeTravel.era==='modern';

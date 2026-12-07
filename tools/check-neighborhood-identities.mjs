@@ -97,13 +97,16 @@ assert.equal(theatre.textures.length,1,'La Reina uses one existing atlas');
 const posterHashes={},marqueeText={};
 for(const era of ['brick','photo','modern','brick','modern','photo']){
  theatre.drawnTexts.length=0;theatreState.setEra(era);
- const program=laReinaPrograms[era];assert(theatre.drawnTexts.includes(program.title.toUpperCase()),'Actual canvas contains the correct era title');
- assert(theatre.drawnTexts.includes(program.decade.toUpperCase()+' FEATURE  '+program.year),'Actual marquee identifies a decade selection');
- for(const other of Object.values(laReinaPrograms))if(other!==program)assert(!theatre.drawnTexts.includes(other.title.toUpperCase()),'No other-era title on the current canvas');
+ const program=laReinaPrograms[era];
+ for(const film of program.films){
+  assert(theatre.drawnTexts.includes(film.title.toUpperCase()),'Actual canvas contains each correct era title');
+  assert(theatre.drawnTexts.includes(String(film.year)),'Actual marquee identifies each film year');
+ }
+ for(const other of Object.values(laReinaPrograms))if(other!==program)for(const film of other.films)assert(!theatre.drawnTexts.includes(film.title.toUpperCase()),'No other-era title on the current canvas');
  assert.equal(theatre.textures[0],texture);assert.equal(texture.image,canvas);assert.equal(theatre.textures.length,1);
  assert.deepEqual(theatreMeshes.map(m=>m.material),materialsBefore,'Era switching preserves material identities');
  const pixels=canvas.toBuffer('image/png'),h=hash(pixels);if(posterHashes[era])assert.equal(h,posterHashes[era],'Returning to an era reproduces exact pixels');posterHashes[era]=h;
- marqueeText[era]=[program.credit,program.title,program.decade+' feature '+program.year];
+ marqueeText[era]=program.films.map(film=>({title:film.title,year:film.year}));
  if(output)writeFileSync(resolve(output,'la-reina-'+era+'-atlas.png'),pixels);
 }
 assert.equal(new Set(Object.values(posterHashes)).size,3,'Three distinct programs');

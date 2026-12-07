@@ -1,11 +1,13 @@
 import * as T from './vendor/three.module.min.js';
 import {valleyCollege as site,valleyCollegeAthleticsPoint as athleticPoint,valleyCollegeAthleticsNormal as athleticNormal,valleyCollegeAthleticsYaw as athleticYaw} from './valley-college-plan.mjs';
+import {buildGymnastics} from './gymnastics.mjs';
 
 const institutionalImage=new URL('./valley-college-art/institutional.png',import.meta.url).href;
 const athleticsImage=new URL('./valley-college-art/athletics.jpeg',import.meta.url).href;
 
 // Static scenery uses the same volumes, overhangs, furnishings and foliage as
-// the walking, vehicle and aircraft queries. Interiors stay visibly closed.
+// the walking, vehicle and aircraft queries. The gymnastics shell is enterable;
+// the other established campus buildings keep their closed interiors.
 export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,at,canvasMap,snowCaps,loadTexture}){
  const M=.31,up=new T.Vector3(0,1,0),quat=a=>new T.Quaternion().setFromAxisAngle(up,a);
  const mat=(name,color,extra={})=>material('Valley College '+name,color,extra);
@@ -58,7 +60,7 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
   ['LOS ANGELES VALLEY COLLEGE','#28583e','#ffffff'],
   ['LIBRARY & ACADEMIC RESOURCE CENTER','#264b3d','#e8e7db'],
   ['HUMANITIES','#264b3d','#e8e7db'],['SCIENCE','#264b3d','#e8e7db'],
-  ['ARTS & HUMANITIES','#264b3d','#e8e7db'],['STUDENT UNION','#263e35','#e5c94f'],
+  ['GYMNASTICS BUILDING','#264b3d','#e8e7db'],['STUDENT UNION','#263e35','#e5c94f'],
   ['MONARCH ATHLETIC CENTER','#254d3d','#e8e7db'],['MONARCH STADIUM','#d7b64b','#244e3d'],
   ['MONARCHS','#e8d15e','#244e3d'],['LA VALLEY','#e8d15e','#244e3d'],
   ['10    20    30    40    50    40    30    20    10','#f1f0db','#4e8254'],
@@ -167,6 +169,7 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
   }
  }
  for(const r of site.roofs){
+  if(r.id.startsWith('gym-'))continue;
   if(r.id.includes('bleacher')||r.id.includes('colonnade')||r.id.includes('balcony'))continue;
   block(r.bounds,r.height-.055,r.height,r.id.includes('projecting')?steel:roof);
   if(snowCaps)flat(r.bounds,r.height+.017,snowCaps);
@@ -183,6 +186,7 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
   }
  }
  for(const b of site.buildings){
+  if(b.style==='gymnastics')continue;
   const primary=b.volumes[0];
   if(b.style==='library'){
    for(const normal of [[0,1],[0,-1]]){
@@ -239,6 +243,7 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
   if(sign.id==='college-entry-sign')plane([p[0]-.005/M,p[1]],.74,10.7,.48,normal,names,0);
  }
  for(const r of site.roundSolids){
+  if(r.id.startsWith('gym-'))continue;
   if(r.kind==='tree')cylinder(r.p,(r.bottom+r.top)/2,r.radius,r.top-r.bottom,bark);
   else if(r.kind==='goal')cylinder(r.p,(r.bottom+r.top)/2,r.radius,r.top-r.bottom,yellow);
   else cylinder(r.p,(r.bottom+r.top)/2,r.radius,r.top-r.bottom,dark);
@@ -259,5 +264,6 @@ export function buildValleyCollege({material,box,panel,beam,cylinder,shape,add,a
  const foliage=new T.SphereGeometry(1,12,8);
  for(const tree of site.trees)for(const [i,c] of tree.foliage.entries())add(foliage,leaves[i%3],at(c.p,c.y),new T.Quaternion(),new T.Vector3(c.rx,c.ry,c.rz));
  foliage.dispose();
- return {buildings:site.buildings.length,trees:site.trees.length,trackLanes:site.track.lanes,artworkMaps:art.size};
+ const gymnastics=buildGymnastics({material,box,panel,beam,cylinder,shape,add,at,canvasMap,snowCaps,campusNames:names,campusRows:labels.length});
+ return {buildings:site.buildings.length,trees:site.trees.length,trackLanes:site.track.lanes,artworkMaps:art.size,gymnastics};
 }

@@ -14,15 +14,18 @@ export function createRoofMixtapePlayer({container,sound,progress,discover,onSou
  const make=(tag,id,text)=>{const node=document.createElement(tag);node.id=id;if(text)node.textContent=text;return node};
  const purpose=make('p','tape-purpose','The night crew left a time capsule on the roof: their after-hours mix, a Time-Out token, and a warning about something that arrived before its time.');
  const status=make('p','tape-playback'),mission=make('p','tape-mission');
+ const carUnlock=make('p','tape-car-unlock','Cassette found. Next song is now available in vehicle controls, so you can choose among these three songs while driving.');
+ carUnlock.hidden=true;
  status.setAttribute('role','status');mission.setAttribute('aria-live','polite');
  const play=make('button','play-tape','Play mix'),next=make('button','next-tape-track','Next track');
  play.type=next.type='button';
- container.insertBefore(purpose,art);actions.prepend(play,next);container.append(status,mission);
+ container.insertBefore(purpose,art);actions.prepend(play,next);container.append(status,carUnlock,mission);
  const names=['Galleria mix','Saxophone Sunshine','Neon Sunset Drive'];
  let side='A',noteRead=false;
  function update(){
   completeRoofMixtapeTrail(progress,discover);
   if(container.hidden)return;
+  carUnlock.hidden=!progress.has('eggs','roof-mixtape');
   const playing=sound.musicPlaying;
   play.textContent=playing?'Pause mix':'Play mix';
   play.setAttribute('aria-pressed',String(playing));

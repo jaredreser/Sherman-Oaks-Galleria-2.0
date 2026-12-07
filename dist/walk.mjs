@@ -2,6 +2,7 @@ import {movieStops,movieById,publicPhones,filmObstacle} from './movie-locations.
 import {protectorStop,nearProtector} from './protector-display.mjs';
 import {roofPlan,roofAccess,roofSkylight,roofServiceLanding,isOnMallRoof,atRoofKeepsake} from './roof-walk.mjs';
 import {createRoofMixtapePlayer} from './roof-mixtape-player.mjs';
+import {createCarMixtape} from './car-mixtape.mjs';
 import {boothSeat,atWindowBooth} from './window-booth.mjs';
 import {camarilloExit,freewayDeck,footPassage,freewayRamps,rampSection,westShift,westStrip,serviceStreet,freewayPassageCeiling} from './freeway-plan.mjs';
 import {regionalBounds,regionalRoads,regionalRoadNameAt,riverBankNorth,riverBankSouth,riverPoints,waterHalfWidth} from './regional-roads-plan.mjs';
@@ -31,6 +32,8 @@ import {neighborhoodBuildings,neighborhoodStop,neighborhoodRetailStores,neighbor
 import {scatteredHouses} from './scattered-houses-plan.mjs';
 import {northRetailSites,northRetailStops,northRetailCeiling} from './north-retail-plan.mjs';
 import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeAthleticsContains,valleyCollegeCeiling} from './valley-college-plan.mjs';
+import {insideGymnasticsBuilding} from './gymnastics-plan.mjs';
+import {createGymRopeClimb} from './gymnastics-rope.mjs';
 import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling} from './fashion-square-plan.mjs';
 import {vanNuysAirport,airportStops} from './van-nuys-airport-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
@@ -132,7 +135,7 @@ function updateProgress(time){
   const [gx,gz]=grid([x,z]);
   discoveryObserver.sample({era:timeTravel.era,gx,gz,height:y,yaw,cars});
  }
- if(time>=nextProgressPaint){nextProgressPaint=time+1000;progressUI.render(progress.snapshot());roofMixtape.update()}
+ if(time>=nextProgressPaint){nextProgressPaint=time+1000;progressUI.render(progress.snapshot());roofMixtape.update();carMixtape.update()}
 }
 for(const event of ['pointerdown','keydown','wheel'])root.addEventListener(event,()=>playClock.note(performance.now()),{passive:true,capture:true});
 root.addEventListener('pointermove',event=>{if(event.buttons)playClock.note(performance.now())},{passive:true});
@@ -230,6 +233,9 @@ $('bike-park').onclick=()=>{
 };
 const cars=fleetHomes.map(createDriveState);
 let motors=null,driving=-1,carNearby=-1;
+const carMixtape=createCarMixtape({button:$('car-song-next'),counter:$('car-song-index'),status:$('car-song-status'),sound,progress,isDriving:()=>driving>=0,onSoundChange:renderSoundSwitch,onActivate:()=>canvas.focus({preventScroll:true})});
+const gymRope=createGymRopeClimb();
+let gymRopePose=null;
 let ladderLookYaw=0,ladderLookPitch=-.36;
 function nearbyCar(gx,gz){
  if(inWilderness())return canEnterCar(cars[deloreanSlot],gx,gz,y)?deloreanSlot:-1;
@@ -255,7 +261,8 @@ function updateMovementPace(){
   const scale=Math.max(direction?tapSpeeds.multiplier(direction>0?'forward':'reverse'):1,
    vertical?tapSpeeds.multiplier(vertical>0?'rise':'descend'):1);
   label=(flying?'Flight':driving>=0?'Drive':'Bike')+(scale>1?' '+scale+'×':'');
- }else{
+ }else if(gymRope.active())label='Rope climb';
+ else{
   const pace=walkingPace(direction);
   label=pace===1?'On foot':pace===5.2/2.9?'Fast walk':'Walk '+pace+'×';
  }
@@ -388,6 +395,7 @@ function settleRampForEra(){
  else if(rampIntersectsFootprint(ramp,...grid([x,z]),.32,.32,yaw,.2)){eyeY=y=0;settleEraPose()}
 }
 function driveMode(slot){
+ stopGymRope();
  driving=slot;motors?.setDriver(slot);carNearby=-1;const on=slot>=0;
  ladderLookYaw=0;ladderLookPitch=on?cars[slot].camera?.pitch??-.36:-.36;
  root.classList.toggle('driving',on);
@@ -405,8 +413,9 @@ function park(wildernessEra=inWilderness()){
  car.speed=0;car.steer=0;car.roll=0;car.flightBlend=0;car.driftAngle=0;car.driftActive=false;resetAirwolfMotion(car);showCar(driving);driveMode(-1);worldDamage.flush();
 }
 function updateCarPrompt(gx,gz){
- carNearby=driving<0&&ready?nearbyCar(gx,gz):-1;
+ carNearby=driving<0&&ready&&!gymRopeAvailable(gx,gz)?nearbyCar(gx,gz):-1;
  const on=driving>=0,visible=on||carNearby>=0;
+ carMixtape.update();
  $('car-controls').hidden=!visible;if(!visible)return;
  const car=cars[on?driving:carNearby],button=$('car-action');
  const flying=on&&isFlying(car),stop=on&&(car.airborne||flying||Math.abs(car.speed)>.25);
@@ -450,6 +459,58 @@ function otherObstacle(gx,gz,h,margin=0){
 $('car-action').onclick=toggleCar;
 $('flight-toggle').onclick=toggleFlightMode;
 $('vehicle-power-action').onclick=activateCurrentVehiclePower;
+function gymRopeAvailable(gx,gz){
+ return ready&&!inWilderness()&&driving<0&&!bike.active()&&!boothReturn&&!towerRide&&
+  (gymRope.active()||!!gymRope.nearby(gx,gz,y));
+}
+function updateGymRopeControls(gx,gz){
+ const active=gymRope.active(),visible=gymRopeAvailable(gx,gz);
+ $('gym-rope-controls').hidden=!visible;
+ if(root.classList.contains('climbing')!==active){
+  root.classList.toggle('climbing',active);
+  for(const b of touchControls){
+   const move=b.dataset.move;
+   b.setAttribute('aria-label',active?({forward:'Climb rope',back:'Descend rope',left:'Look left',right:'Look right',brake:'Brake'})[move]:moveLabels[move][Number(driving>=0)]);
+   if(move==='forward'||move==='back')b.title=active?(move==='forward'?'Hold to climb. Release to hold your height.':'Hold to descend to the mat.'):'Hold to move. Tap twice or three times and hold for 2× or 3× speed.';
+  }
+ }
+ if(!visible)return;
+ const status=active&&gymRopePose?'Rope · '+gymRopePose.height.toFixed(1)+' / '+gymRopePose.maxHeight.toFixed(1)+' m':'Northwest climbing ropes';
+ if($('gym-rope-status').textContent!==status)$('gym-rope-status').textContent=status;
+ const button=$('gym-rope-action'),lowering=active&&gymRopePose?.lowering;
+ button.textContent=active?(lowering?'Lowering to mat…':'Lower to mat · E'):'Climb rope · E';
+ button.disabled=!!lowering;
+}
+function stopGymRope(){
+ if(!gymRope.active())return false;
+ if(gymRopePose){[x,z]=world([gymRopePose.x,gymRopePose.z]);eyeY=y=gymRopePose.y-gymRopePose.height}
+ gymRope.cancel();gymRopePose=null;releaseMovement();updateGymRopeControls(...grid([x,z]));dirty=true;
+ return true;
+}
+function useGymRope(){
+ const [gx,gz]=grid([x,z]);if(!gymRopeAvailable(gx,gz))return false;
+ if(gymRope.active()){
+  if(gymRopePose?.lowering)return false;
+  gymRope.lower();if(gymRopePose)gymRopePose.lowering=true;
+ }else{
+  if(!gymRope.start(gx,gz,y))return false;
+  gymRopePose=gymRope.update(0,0);[x,z]=world([gymRopePose.x,gymRopePose.z]);eyeY=y=gymRopePose.y;
+  yaw=0;pitch=.18;walkFov=69;lensShift=0;leavingPhoto=false;projectView();
+ }
+ releaseMovement();dirty=true;updateLabels();canvas.focus({preventScroll:true});return true;
+}
+function advanceGymRope(dt){
+ const pose=gymRope.update(dt,forwardInput());if(!pose)return false;
+ const changed=y!==pose.y;[x,z]=world([pose.x,pose.z]);y=pose.y;gymRopePose=pose.finished?null:pose;
+ const turn=Number(pressed('KeyD','ArrowRight')||held.has('right'))-Number(pressed('KeyA','ArrowLeft')||held.has('left'));
+ const tilt=Number(keys.has('PageUp'))-Number(keys.has('PageDown'));
+ if(turn)yaw+=turn*dt*1.55;
+ if(tilt)pitch=clampPitch(pitch+tilt*dt*1.25);
+ if(pose.finished){releaseMovement();updateGymRopeControls(...grid([x,z]))}
+ if(changed||turn||tilt||pose.finished)dirty=true;
+ return true;
+}
+$('gym-rope-action').onclick=useGymRope;
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,applyLighting,retrowaveEnvironment,model,lastArcadeFrame=-1,ready=false,first=true;
 window.addEventListener('galleria:billboard-texture',()=>{dirty=true});
 let rampModel=null,damageRevision=-1,pendingDamageShadow=false,nextDamageShadow=0;
@@ -663,7 +724,7 @@ function changeFinish(finish,bookmark=false){
  }
  const savedPassages=transition.changed?cars.map(car=>worldDamage.floorAt(car.x,car.z,car.y,{height:carBody(car).height})):[];
  const savedWalkingPassage=transition.changed&&driving<0?worldDamage.floorAt(...grid([x,z]),y):undefined;
- if(transition.changed){releaseMovement();closeArcadeGames();stopTowerRide()}
+ if(transition.changed){stopGymRope();releaseMovement();closeArcadeGames();stopTowerRide()}
  // Time travel leaves the bicycle parked in its own decade.
  if(transition.changed&&finish!=='photo'&&bike.active())leaveBike();
  if(transition.changed&&(finish==='modern'||previous==='modern')){
@@ -841,6 +902,7 @@ const go=(p,bookmark=true)=>{
   if(!changeFinish('brick',false))return false;
  }
  p=placeForEra(p,finishChoice.value);
+ stopGymRope();
  stopTowerRide();
  boothReturn=null;
  park();if(bike.active())leaveBike();releaseMovement();viewId=p.id;
@@ -885,6 +947,7 @@ const mayFootprint=districtBuildings.find(b=>b.id==='may').bounds;
 function isOutside(gx,gz){
  if(inWilderness())return true;
  if(driving>=0&&isFlying(cars[driving]))return true;
+ if(insideGymnasticsBuilding(gx,gz,y))return false;
  if(imperialRooftopHeight(gx,gz,y)===imperialRooftop.height)return true;
  if(in2000s())return y>=-.18&&!insideTowerRecords(gx,gz,y);
  if(Math.abs(y)<.34&&insideAnimationStudio(gx,gz))return false;
@@ -896,6 +959,7 @@ function isOutside(gx,gz){
 }
 const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,genestaPark,...boulevardParcels];
 function streetLocation(gx,gz){
+ if(insideGymnasticsBuilding(gx,gz,y))return 'Gymnastics building';
  for(const site of retailLandmarks)if(inside(gx,gz,site.lotOutline))return site.name;
  if(valleyCollegeContains(gx,gz))return valleyCollegeAthleticsContains(gx,gz)?'Los Angeles Valley College · Monarch Stadium':valleyCollege.name;
  if(fashionSquareContains(gx,gz))return fashionSquareInside(gx,gz,y)?'Sherman Oaks Fashion Square · Center court':fashionSquare.name;
@@ -1012,7 +1076,7 @@ for(const b of $('lift-levels').querySelectorAll('button'))b.onclick=()=>{
 function updateLabels(){
  $('arcade-lineup').hidden=true;
  syncViewChoice();
- const [towerX,towerZ]=grid([x,z]);updateTowerControls(towerX,towerZ);
+ const [towerX,towerZ]=grid([x,z]);updateTowerControls(towerX,towerZ);updateGymRopeControls(towerX,towerZ);
  if(inWilderness()){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])$(id).hidden=true;
@@ -1053,13 +1117,13 @@ function updateLabels(){
   if(feature){nearVisit=feature.stop;$('visit-action').textContent=feature.game==='pinball'?'Play Felix pinball · E':'Play Thunder Blade · E'}
   updateCarPrompt(towerX,towerZ);bikePrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
- const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y),inBlockbuster=insideBlockbusterVideo(towerX,towerZ,y),inBank=montanaBankInside(towerX,towerZ,y),inExecutiveParking=inside(towerX,towerZ,executiveParking.outline)&&y>=-.34&&y<=executiveParking.roof+.34,inFashion=fashionSquareInside(towerX,towerZ,y);
- if(inMarket||inBilliards||inBlockbuster||inBank||inExecutiveParking||inFashion||(Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
+ const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y),inBlockbuster=insideBlockbusterVideo(towerX,towerZ,y),inBank=montanaBankInside(towerX,towerZ,y),inExecutiveParking=inside(towerX,towerZ,executiveParking.outline)&&y>=-.34&&y<=executiveParking.roof+.34,inFashion=fashionSquareInside(towerX,towerZ,y),inGym=insideGymnasticsBuilding(towerX,towerZ,y);
+ if(inMarket||inBilliards||inBlockbuster||inBank||inExecutiveParking||inFashion||inGym||(Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])$(id).hidden=true;
   const era=in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s';
-  $('level').textContent=era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':inBlockbuster?' · VIDEO STORE':inBank?' · BANK LOBBY':inExecutiveParking?' · PARKING GARAGE':inFashion?' · FASHION SQUARE':' · ANIMATION STUDIO');
-  $('location-name').textContent=inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':inBlockbuster?'Blockbuster Video · VHS shelves':inBank?'Valley Bank · Montana Realty Co. van outside':inExecutiveParking?streetLocation(towerX,towerZ):inFashion?'Sherman Oaks Fashion Square · Center court':'Imperial Bank · Warner Bros. animation studio';
+  $('level').textContent=era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':inBlockbuster?' · VIDEO STORE':inBank?' · BANK LOBBY':inExecutiveParking?' · PARKING GARAGE':inFashion?' · FASHION SQUARE':inGym?' · GYMNASIUM':' · ANIMATION STUDIO');
+  $('location-name').textContent=inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':inBlockbuster?'Blockbuster Video · VHS shelves':inBank?'Valley Bank · Montana Realty Co. van outside':inExecutiveParking?streetLocation(towerX,towerZ):inFashion?'Sherman Oaks Fashion Square · Center court':inGym?(gymRope.active()?'Gymnastics building · Northwest ropes':'Gymnastics building · Training floor'):'Imperial Bank · Warner Bros. animation studio';
   updateCarPrompt(towerX,towerZ);$('needle').style.transform='rotate('+(-yaw)+'rad)';return;
  }
  if(in2000s()){
@@ -1574,6 +1638,7 @@ root.addEventListener('keydown',e=>{if(panel.open||e.ctrlKey||e.metaKey||e.altKe
  if(e.code==='KeyF'&&driving>=0&&abilityFor(cars[driving])){e.preventDefault();if(!e.repeat)activateCurrentVehiclePower();return}
  if(driving>=0&&isFlying(cars[driving])&&['KeyR','KeyC'].includes(e.code)){e.preventDefault();pressMovementKey(e.code,e.repeat);return}
  if(movementKeys.includes(e.code)||((driving>=0||bike.active())&&e.code==='Space')){e.preventDefault();pressMovementKey(e.code,e.repeat)}
+ if(e.code==='KeyE'&&!e.repeat&&gymRopeAvailable(...grid([x,z]))){e.preventDefault();useGymRope();return}
  if(!e.repeat&&!$('tribute-action').hidden&&(e.code==='KeyI'||e.code==='KeyE'&&driving<0&&!bike.active())){
   e.preventDefault();activateNearbyTribute();return;
  }
@@ -1591,7 +1656,7 @@ window.addEventListener('blur',releaseMovement);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseMovement()});
 const walkingKeys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown'];
 canvas.addEventListener('wheel',event=>{
- if(!ready||towerRide||boothReturn||driving>=0||bike.active()||panel.open||event.ctrlKey||event.metaKey||event.altKey||!event.deltaY||Math.abs(event.deltaX)>Math.abs(event.deltaY))return;
+ if(!ready||towerRide||boothReturn||gymRope.active()||driving>=0||bike.active()||panel.open||event.ctrlKey||event.metaKey||event.altKey||!event.deltaY||Math.abs(event.deltaX)>Math.abs(event.deltaY))return;
  if(window.self!==window.top&&document.activeElement!==canvas)return;
  event.preventDefault();
  if(atLiftElevation()&&liftMoving()&&inCabin(...grid([x,z])))return;
@@ -1614,7 +1679,7 @@ function bindHoldButton(b,action,flight=false){
 root.querySelectorAll('[data-move]').forEach(b=>bindHoldButton(b,b.dataset.move));
 root.querySelectorAll('[data-flight]').forEach(b=>bindHoldButton(b,b.dataset.flight,true));
 function step(dx,dz){
- if(towerRide)return false;
+ if(towerRide||gymRope.active())return false;
  if(screenPortal(...grid([x,z]),...grid([x+dx,z+dz])))return true;
  const attempt=(xx,zz)=>{const [a,b]=grid([xx,zz]);if(otherObstacle(a,b,y)||(atLiftElevation()&&liftMoving()&&inCabin(a,b)))return false;const h=walkHeight(a,b);if(h===null)return false;x=xx;z=zz;y=h;return true};
  if(!attempt(x+dx,z+dz)){attempt(x+dx,z);attempt(x,z+dz)}
@@ -1718,6 +1783,7 @@ function positionCarCamera(car){
 }
 function lightingArea(gx,gz){
  if(inWilderness()||(driving>=0&&isFlying(cars[driving])))return 'outdoor';
+ if(insideGymnasticsBuilding(gx,gz,y))return 'interior';
  if(gelsonsInside(gx,gz,y))return 'gelsons-market';
  if(montanaBankInside(gx,gz,y))return 'ventura-bank';
  if(Math.abs(y)<.34&&insideAnimationStudio(gx,gz))return 'animation-studio';
@@ -1761,6 +1827,8 @@ function tick(time){
    forward?tapSpeeds.multiplier(forward>0?'forward':'reverse'):1)){
    bikePose();syncBike();dirty=true;
   }
+ }else if(!panel.open&&gymRope.active()){
+  advanceGymRope(dt);
  }else if(!panel.open){
   const f=forwardInput();
   const r=Number(keys.has('KeyD')||held.has('right')||strafeMouse&&keys.has('ArrowRight'))-

@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "release": 127,
+  "scope": "La Reina three-film era programs",
+  "ok": true,
+  "programs": {
+    "brick": [
+      {
+        "title": "Ghostbusters",
+        "year": 1984
+      },
+      {
+        "title": "The Goonies",
+        "year": 1985
+      },
+      {
+        "title": "The Princess Bride",
+        "year": 1987
+      }
+    ],
+    "photo": [
+      {
+        "title": "Home Alone",
+        "year": 1990
+      },
+      {
+        "title": "Men in Black",
+        "year": 1997
+      },
+      {
+        "title": "The Mummy",
+        "year": 1999
+      }
+    ],
+    "modern": [
+      {
+        "title": "Shrek",
+        "year": 2001
+      },
+      {
+        "title": "School of Rock",
+        "year": 2003
+      },
+      {
+        "title": "Finding Nemo",
+        "year": 2003
+      }
+    ]
+  },
+  "activeGalleriaInventory": {
+    "brick": [
+      {
+        "id": "empire",
+        "title": "The Empire Strikes Back",
+        "year": 1980,
+        "posterTitle": "The Empire Strikes Back"
+      },
+      {
+        "id": "shining",
+        "title": "The Shining",
+        "year": 1980,
+        "posterTitle": "The Shining"
+      },
+      {
+        "id": "raiders",
+        "title": "Raiders of the Lost Ark",
+        "year": 1981,
+        "posterTitle": "Raiders of the Lost Ark"
+      },
+      {
+        "id": "future",
+        "title": "Back to the Future",
+        "year": 1985,
+        "posterTitle": "Back to the Future"
+      },
+      {
+        "id": "ferris",
+        "title": "Ferris Bueller's Day Off",
+        "year": 1986,
+        "posterTitle": "Ferris Bueller\u2019s Day Off"
+      },
+      {
+        "id": "stand",
+        "title": "Stand by Me",
+        "year": 1986,
+        "posterTitle": "Stand by Me"
+      }
+    ],
+    "photo": [
+      {
+        "id": "groundhog",
+        "title": "Groundhog Day",
+        "year": 1993,
+        "posterTitle": "Groundhog Day"
+      },
+      {
+        "id": "jurassic",
+        "title": "Jurassic Park",
+        "year": 1993,
+        "posterTitle": "Jurassic Park"
+      },
+      {
+        "id": "pulp",
+        "title": "Pulp Fiction",
+        "year": 1994,
+        "posterTitle": "Pulp Fiction"
+      },
+      {
+        "id": "toy",
+        "title": "Toy Story",
+        "year": 1995,
+        "posterTitle": "Toy Story"
+      },
+      {
+        "id": "fargo",
+        "title": "Fargo",
+        "year": 1996,
+        "posterTitle": "Fargo"
+      },
+      {
+        "id": "will",
+        "title": "Good Will Hunting",
+        "year": 1997,
+        "posterTitle": "Good Will Hunting"
+      }
+    ]
+  },
+  "exercisedPacificPosters": 12,
+  "excludedNormalizedTitles": [
+    "theempirestrikesback",
+    "theshining",
+    "raidersofthelostark",
+    "backtothefuture",
+    "ferrisbuellersdayoff",
+    "standbyme",
+    "groundhogday",
+    "jurassicpark",
+    "pulpfiction",
+    "toystory",
+    "fargo",
+    "goodwillhunting"
+  ],
+  "modernAudit": {
+    "arcLightProgram": [],
+    "arcLightTitlePosters": [],
+    "canvasCount": 5,
+    "drawnTexts": [
+      "FRANK ZAPPA",
+      "HOT RATS",
+      "TOM PETTY",
+      "AND THE HEARTBREAKERS",
+      "Damn the Torpedoes",
+      "SOUL",
+      "AFTER HOURS",
+      "ELECTRONIC",
+      "NIGHT DRIVE",
+      "JAZZ",
+      "SESSIONS",
+      "MOVIES",
+      "DVD VIDEO",
+      "LISTEN LOCAL",
+      "THE VALLEY\u2019S",
+      "SOUND",
+      "Browse the racks.",
+      "Find your next",
+      "favorite record.",
+      "TOWER",
+      "RECORDS",
+      "MUSIC \u2022 MOVIES",
+      "CDs \u2022 Vinyl \u2022 DVDs",
+      "New releases",
+      "Staff picks",
+      "CDs / VINYL / DVDs",
+      "COME INSIDE",
+      "FOUNTAIN PLAZA / EXIT",
+      "ZAPPA / TOM PETTY  \u00b7  VINYL",
+      "ROCK / POP",
+      "HIP-HOP / R&B",
+      "NEW RELEASES",
+      "STAFF PICKS",
+      "CHECKOUT",
+      "MOVIES / BOOKS",
+      "galleria",
+      "galleria",
+      "SHERMAN OAKS",
+      "SHERMAN OAKS",
+      "SHOE",
+      "WAREHOUSE",
+      "C I N E M A S",
+      "STARBUCKS",
+      "C O F F E E",
+      "R",
+      "BEKS",
+      "Fresh Smoothies & Juices",
+      "Burke Williams",
+      "beyond the spa",
+      "g",
+      "galleria"
+    ],
+    "overlapWithAllNineFilms": false,
+    "note": "Current ArcLight model is brand signage only; all actual modern builder Canvas text checked for the nine selections."
+  },
+  "marqueeMetrics": {
+    "brick": [
+      {
+        "cell": "film",
+        "title": "Ghostbusters",
+        "font": "bold 43px Arial",
+        "titleWidth": 358.3599853515625,
+        "gap": 202.92001342773438,
+        "baselineY": 24.666666666666657
+      },
+      {
+        "cell": "film",
+        "title": "The Goonies",
+        "font": "bold 43px Arial",
+        "titleWidth": 298.6499938964844,
+        "gap": 262.6300048828125,
+        "baselineY": 74
+      },
+      {
+        "cell": "film",
+        "title": "The Princess Bride",
+        "font": "bold 43px Arial",
+        "titleWidth": 463.510009765625,
+        "gap": 97.76998901367188,
+        "baselineY": 123.33333333333331
+      },
+      {
+        "cell": "shops",
+        "title": "Ghostbusters",
+        "font": "bold 43px Arial",
+        "titleWidth": 358.3599853515625,
+        "gap": 202.92001342773438,
+        "baselineY": 24.666666666666686
+      },
+      {
+        "cell": "shops",
+        "title": "The Goonies",
+        "font": "bold 43px Arial",
+        "titleWidth": 298.6499938964844,
+        "gap": 262.6300048828125,
+        "baselineY": 74
+      },
+      {
+        "cell": "shops",
+        "title": "The Princess Bride",
+        "font": "bold 43px Arial",
+        "titleWidth": 463.510009765625,
+        "gap": 97.76998901367188,
+        "baselineY": 123.33333333333331
+      }
+    ],
+    "photo": [
+      {
+        "cell": "film",
+        "title": "Home Alone",
+        "font": "bold 43px Arial",
+        "titleWidth": 289.8500061035156,
+        "gap": 271.42999267578125,
+        "baselineY": 24.666666666666657
+      },
+      {
+        "cell": "film",
+        "title": "Men in Black",
+        "font": "bold 43px Arial",
+        "titleWidth": 312.92999267578125,
+        "gap": 248.35000610351562,
+        "baselineY": 74
+      },
+      {
+        "cell": "film",
+        "title": "The Mummy",
+        "font": "bold 43px Arial",
+        "titleWidth": 265.1400146484375,
+        "gap": 296.1399841308594,
+        "baselineY": 123.33333333333331
+      },
+      {
+        "cell": "shops",
+        "title": "Home Alone",
+        "font": "bold 43px Arial",
+        "titleWidth": 289.8500061035156,
+        "gap": 271.42999267578125,
+        "baselineY": 24.666666666666686
+      },
+      {
+        "cell": "shops",
+        "title": "Men in Black",
+        "font": "bold 43px Arial",
+        "titleWidth": 312.92999267578125,
+        "gap": 248.35000610351562,
+        "baselineY": 74
+      },
+      {
+        "cell": "shops",
+        "title": "The Mummy",
+        "font": "bold 43px Arial",
+        "titleWidth": 265.1400146484375,
+        "gap": 296.1399841308594,
+        "baselineY": 123.33333333333331
+      }
+    ],
+    "modern": [
+      {
+        "cell": "film",
+        "title": "Shrek",
+        "font": "bold 43px Arial",
+        "titleWidth": 150.52000427246094,
+        "gap": 410.75999450683594,
+        "baselineY": 24.666666666666657
+      },
+      {
+        "cell": "film",
+        "title": "School of Rock",
+        "font": "bold 43px Arial",
+        "titleWidth": 393.3800048828125,
+        "gap": 167.89999389648438,
+        "baselineY": 74
+      },
+      {
+        "cell": "film",
+        "title": "Finding Nemo",
+        "font": "bold 43px Arial",
+        "titleWidth": 317.7099914550781,
+        "gap": 243.57000732421875,
+        "baselineY": 123.33333333333331
+      },
+      {
+        "cell": "shops",
+        "title": "Shrek",
+        "font": "bold 43px Arial",
+        "titleWidth": 150.52000427246094,
+        "gap": 410.75999450683594,
+        "baselineY": 24.666666666666686
+      },
+      {
+        "cell": "shops",
+        "title": "School of Rock",
+        "font": "bold 43px Arial",
+        "titleWidth": 393.3800048828125,
+        "gap": 167.89999389648438,
+        "baselineY": 74
+      },
+      {
+        "cell": "shops",
+        "title": "Finding Nemo",
+        "font": "bold 43px Arial",
+        "titleWidth": 317.7099914550781,
+        "gap": 243.57000732421875,
+        "baselineY": 123.33333333333331
+      }
+    ]
+  },
+  "paintedPosters": {
+    "brick": [
+      {
+        "cell": "filmPoster",
+        "title": "Ghostbusters"
+      },
+      {
+        "cell": "noirPoster",
+        "title": "The Goonies"
+      },
+      {
+        "cell": "shopPoster",
+        "title": "The Princess Bride"
+      }
+    ],
+    "photo": [
+      {
+        "cell": "filmPoster",
+        "title": "Home Alone"
+      },
+      {
+        "cell": "noirPoster",
+        "title": "Men in Black"
+      },
+      {
+        "cell": "shopPoster",
+        "title": "The Mummy"
+      }
+    ],
+    "modern": [
+      {
+        "cell": "filmPoster",
+        "title": "Shrek"
+      },
+      {
+        "cell": "noirPoster",
+        "title": "School of Rock"
+      },
+      {
+        "cell": "shopPoster",
+        "title": "Finding Nemo"
+      }
+    ]
+  },
+  "foyerBanks": {
+    "original": [
+      "filmPoster",
+      "noirPoster",
+      "shopPoster",
+      "filmPoster",
+      "noirPoster",
+      "shopPoster"
+    ],
+    "renovated": [
+      "filmPoster",
+      "noirPoster",
+      "shopPoster",
+      "filmPoster",
+      "noirPoster",
+      "shopPoster"
+    ]
+  },
+  "cellCounts": {
+    "filmPoster": 6,
+    "noirPoster": 4,
+    "shopPoster": 4,
+    "tickets": 1,
+    "film": 3,
+    "show": 2,
+    "blade": 3,
+    "directory": 1,
+    "shops": 3,
+    "retail": 2,
+    "shopPoster2": 2,
+    "logo": 3
+  },
+  "atlasHashes": {
+    "brick": "59e2cc25f1ff5afaaa174fb1966f2be401ded48399499f3d2f6916b42554b16f",
+    "photo": "96b0c586f1f1090bd532168a6ec1c66d1842b1f8d98eaf2903b4c5ed9359c1b2",
+    "modern": "00b1def8e45137c971a63644bc8431a5deb845032aa88698b0566602a3f91b3d"
+  },
+  "eraTransitions": 12,
+  "stableResources": {
+    "meshCount": 519,
+    "canvasCount": 1,
+    "textureCount": 1,
+    "materialIdentities": true,
+    "geometryAndUVsAcrossTogglesExact": true
+  },
+  "baseline": {
+    "checked": true,
+    "meshCount": 519,
+    "positionsNormalsIndicesTransformsExact": true,
+    "changedUVs": [
+      2,
+      5,
+      29,
+      30,
+      32,
+      33
+    ],
+    "changedUVCount": 6,
+    "changedUVScope": "Existing 1.66 m foyer poster faces only"
+  },
+  "sources": {
+    "la-reina-plan.mjs": "b917bf82790ee013e705f41e7cd7639865d03331c397f8e44ee7e7bc6573cb1e",
+    "la-reina.mjs": "68156068f7e6adeef2030efefe1fdff82fa5ce2428eb44fa3a6dd35e7d2fe4ea",
+    "la-reina-program-art.mjs": "1a048350af99eabae25515ab4cf95878f9fd7a6bf42b40e544269a8652372335",
+    "cinema-programs.mjs": "71862abe01475746770acefe5e395bcdf4f6bd0a683abf8aabe34f251322e578",
+    "pacific-theater.mjs": "f32a876984eceac1ca92f7d3f605898a6105dfb7acc097cb1f66f2fa13ae8549",
+    "auditorium.mjs": "0e7888507fffa09478eab33944c887bfef5a20476dc33a7975e249e71cc27c27",
+    "modern-galleria.mjs": "61d926fa45494d1317672400f61abdceb34a41bb03b260364c1467737b45c3c8",
+    "modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111",
+    "modern-store-signs.mjs": "4022a8899daf8e814592751742e6d37df2aae22ee0268494d1e1c95422ea6f9e"
+  },
+  "cameras": {
+    "la-reina-program": {
+      "eye": [
+        377.5045955956076,
+        1.5299999999999998,
+        125.06851454590951
+      ],
+      "look": [
+        379.9402154185441,
+        5.505746856022105,
+        151.26140969093154
+      ],
+      "fov": 66,
+      "near": 0.065,
+      "far": 2250,
+      "area": "outdoor",
+      "mode": "day"
+    },
+    "la-reina-three-films": {
+      "eye": [
+        380.9583843609192,
+        1.64,
+        134.2919273180133
+      ],
+      "look": [
+        380.11989229072793,
+        5.25,
+        148.2667951545342
+      ],
+      "fov": 66,
+      "near": 0.065,
+      "far": 2250,
+      "area": "outdoor",
+      "mode": "day"
+    },
+    "la-reina-poster-bank": {
+      "eye": [
+        380.07796768721835,
+        1.64,
+        148.96553854636028
+      ],
+      "look": [
+        387.5285686537749,
+        1.76,
+        155.0226455486466
+      ],
+      "fov": 66,
+      "near": 0.065,
+      "far": 2250,
+      "area": "outdoor",
+      "mode": "day"
+    }
+  },
+  "limits": [
+    "Curated decade selections, not historical La Reina booking claims.",
+    "Native Canvas metrics and mounted UV checks support readability; final native scene frames require visual review.",
+    "No browser GPU performance measurement."
+  ],
+  "focusedCheck": {
+    "file": "tools/check-la-reina-programs.mjs",
+    "sha256": "351d9f62623e0347ec3604ebcaf3e6d468c93652d4907f9901d710eeda39caf7",
+    "command": "node tools/check-la-reina-programs.mjs <output-directory> <release-126-dist-directory>"
+  },
+  "atlasVisualReview": {
+    "approved": true,
+    "scope": "All nine original poster illustrations and the three complete marquee programs at native Canvas resolution. Mounted scene review is handled separately in the release receipt.",
+    "gallery": "tools/reference/la-reina-programs-127-gallery.jpg",
+    "sha256": "cfc10979e4c4b147d1245aa2a8c5d4ce70838a07e244c20ff00df65a9f8f31c8"
+  }
+}

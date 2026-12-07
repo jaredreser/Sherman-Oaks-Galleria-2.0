@@ -2,6 +2,7 @@
 // geography. Horizontal positions use the .31 m tracing grid; heights, fixture
 // widths and radii use metres. Academic grounds remain opposite Station 88;
 // the full-size athletics complex runs north/south beyond the reduced Costco.
+import {gymnasticsBuilding,gymnasticsStops} from './gymnastics-plan.mjs';
 const M=.31,F=Object.freeze,point=p=>F([...p]),rect=b=>F([...b]);
 const outline=b=>F([[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(point));
 const inside=(x,z,b,margin=0)=>x>=b[0]-margin&&x<=b[2]+margin&&z>=b[1]-margin&&z<=b[3]+margin;
@@ -41,7 +42,12 @@ const humanitiesPorch=canopy('humanities-colonnade',[980,-1415,997,-1243],3.0,3.
  [[993,-1400],[993,-1350],[993,-1300],[993,-1250]]);
 const sciences=mass('science',[865,-1190,1015,-1092],5.3);
 const sciencesPorch=canopy('science-colonnade',[1015,-1182,1033,-1100],3.0,3.28,[[1029,-1165],[1029,-1115]]);
-const arts=mass('arts',[1375,-1460,1430,-1265],5.0);
+// The gym is a hollow, enterable shell. Its actual walls, roof and equipment
+// replace the former solid Arts & Humanities volume in every movement query.
+const arts=gymnasticsBuilding.envelope;
+solids.push(...gymnasticsBuilding.solids);
+roundSolids.push(...gymnasticsBuilding.roundSolids);
+roofs.push(...gymnasticsBuilding.roofs);
 const artsPorch=canopy('arts-colonnade',[1360,-1445,1375,-1280],3.05,3.33,
  [[1364,-1410],[1364,-1350],[1364,-1290]]);
 const unionHall=mass('student-union-glass-hall',[1365,-1100,1415,-1005],9.0);
@@ -63,7 +69,7 @@ let buildings=F([
  building('library','Library & Academic Resource Center',[1000,-1490,1335,-1358],'library',[libraryMain,libraryCore],{p:[1167,-1358],normal:[0,1],width:6.3,height:2.9}),
  building('humanities','Humanities',[875,-1430,980,-1230],'classroom',[humanities],{p:[980,-1310],normal:[1,0],width:3.6,height:2.65}),
  building('science','Science',[865,-1190,1015,-1092],'classroom',[sciences],{p:[1015,-1140],normal:[1,0],width:3.6,height:2.65}),
- building('arts','Arts & Humanities',[1375,-1460,1430,-1265],'classroom',[arts],{p:[1375,-1310],normal:[-1,0],width:3.6,height:2.65}),
+ building('arts',gymnasticsBuilding.name,gymnasticsBuilding.bounds,'gymnastics',[arts],gymnasticsBuilding.door),
  building('student-union','Student Union',[1235,-1100,1415,-1005],'union',[unionHall,unionWing],{p:[1365,-1067],normal:[-1,0],width:4.2,height:2.9}),
  building('athletic-center','Monarch Athletic Center',[1960,-1510,2250,-1405],'athletics',[athleticsWing,athleticsHall],{p:[2135,-1405],normal:[0,1],width:6.3,height:3.15}),
  building('press-box','Monarch Stadium',[1725,-1466,1905,-1434],'press',[pressBox],{p:[1815,-1434],normal:[0,1],width:2.8,height:2.65})
@@ -71,14 +77,14 @@ let buildings=F([
 let canopies=F([libraryRoof,libraryPorch,humanitiesPorch,sciencesPorch,artsPorch,unionWing,unionBalcony,unionRoof,athleticsRoof]);
 // Thin parapets and rooftop plant are actual shared obstacles, not invisible
 // footprints stretched over the open colonnades and Union ground passage.
-for(const volume of [libraryMain,humanities,sciences,arts,unionHall,athleticsWing,pressBox]){
+for(const volume of [libraryMain,humanities,sciences,unionHall,athleticsWing,pressBox]){
  const [w,n,e,s]=volume.bounds,t=.19/M;
  for(const [i,b] of [[w,n,e,n+t],[w,s-t,e,s],[w,n,w+t,s],[e-t,n,e,s]].entries())
   solid(volume.id+'-parapet-'+i,b,volume.top-.04,volume.top+.27,'parapet');
 }
 for(const [i,bottom,b] of [[0,8.4,[1020,-1465,1040,-1446]],[1,8.4,[1290,-1465,1311,-1446]],
  [2,4.8,[895,-1410,912,-1395]],[3,5.3,[881,-1172,898,-1158]],
- [4,5.0,[1390,-1438,1408,-1421]],[5,8.7,[1982,-1480,2002,-1460]],[6,8.7,[2230,-1480,2241,-1460]]])
+ [5,8.7,[1982,-1480,2002,-1460]],[6,8.7,[2230,-1480,2241,-1460]]])
  solid('roof-plant-'+i,b,bottom,bottom+1.1,'hvac');
 
 const quad=F({bounds:rect([1035,-1320,1345,-1120]),outline:outline([1035,-1320,1345,-1120]),
@@ -241,7 +247,8 @@ field=F({...field,center:track.center,axis:'z',bounds:rotateRect(field.bounds),o
  point:(along,cross)=>rotate(1900+along/M,-1210+cross/M),length:109.728,width:48.768});
 const campusLink=F([[1040,-1080],[1040,-1030],[820,-1030],[820,-1535],[970,-1535],[970,-1665],[995,-1665]].map(point));
 paths=F([...paths.slice(0,7),path('north-campus-link',campusLink,18),
- ...paths.slice(8).map(p=>F({...p,points:F(p.points.map(q=>rotate(...q)))}))]);
+ ...paths.slice(8).map(p=>F({...p,points:F(p.points.map(q=>rotate(...q)))})),
+ path('gymnastics-entrance-walk',[[1348,-1310],[1375,-1310]],14)]);
 walkRoutes=F([...walkRoutes.slice(0,3),
  F(walkRoutes[3].slice(1).map(p=>rotate(...p))),...walkRoutes.slice(4).map(r=>F(r.map(p=>rotate(...p)))),campusLink]);
 driveRoutes=F([driveRoutes[0],F([[970,-1580],[970,-2340],[1300,-2340]].map(point))]);
@@ -265,7 +272,7 @@ const mapSurfaces=F([
 export const valleyCollege=F({id:'valley-college',name:'Los Angeles Valley College',bounds,outline:campusOutline,grounds,approach,approaches,street,athleticsBounds,publicConnector,
  buildings,canopies,unionRails,quad,paths,walkRoutes,driveRoutes,drives,parking,track,field,bleachers:F(bleachers),signs:F(signs),goals,lights,campusLamps,tables,benches,trees,
  solids:F(solids),roundSolids:F(roundSolids),crowns:F(crowns),roofs:F(roofs),mapSurfaces,visitorStop,stadiumStop});
-export const valleyCollegeStops=F([visitorStop,stadiumStop]);
+export const valleyCollegeStops=F([visitorStop,stadiumStop,...gymnasticsStops]);
 export const valleyCollegeAthleticsContains=(x,z)=>inside(x,z,athleticsBounds);
 export const valleyCollegeReservedAt=(x,z,margin=0)=>grounds.some(b=>inside(x,z,b,margin))||approaches.some(b=>inside(x,z,b,margin))||inside(x,z,street,margin)||
  (x>=811-margin&&x<=979+margin&&z>=-1544-margin&&z<=-1520+margin);
@@ -299,7 +306,7 @@ export function valleyCollegeRoofHeight(x,z){
 export function valleyCollegeHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=vehicle?.035:.10,ignoreBleacher=null}={}){
  if(!valleyCollegeContains(x,z,margin/M)||!Number.isFinite(previous))return undefined;
  const step=vehicle?.56:.46;
- const surfaces=roofs.filter(s=>!ownBleacher(s,ignoreBleacher)&&inside(x,z,s.bounds,s.id.includes('bleacher')?margin/M:0)&&Math.abs(s.height-previous)<=step).sort((a,b)=>b.height-a.height);
+ const surfaces=roofs.filter(s=>!ownBleacher(s,ignoreBleacher)&&inside(x,z,s.bounds,s.id.includes('bleacher')||s.kind==='gym-mat'?margin/M:0)&&Math.abs(s.height-previous)<=step).sort((a,b)=>b.height-a.height);
  for(const roof of surfaces)if(!valleyCollegeGroundBlocked(x,z,roof.height,bodyHeight,margin,ignoreBleacher))return roof.height;
  if(valleyCollegeGroundBlocked(x,z,previous,bodyHeight,margin,ignoreBleacher))return null;
  return Math.abs(previous)<=step?0:null;

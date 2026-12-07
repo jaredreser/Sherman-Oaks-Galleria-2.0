@@ -42,6 +42,7 @@ try{
  let changes=0,awards=0;
  const player=createRoofMixtapePlayer({container,sound,progress,discover:(g,id)=>{const added=progress.discover(g,id);if(added&&id==='after-hours-signal')awards++;return added},onSoundChange:()=>changes++});
  player.open();assert.match(inscription.textContent,/After Hours/);assert.equal(sound.resumes,0,'Opening and reading does not force playback');
+ assert.equal(container.querySelector('#tape-car-unlock').hidden,false,'The real cassette discovery explains its vehicle music unlock');
  flip.onclick();assert.match(inscription.textContent,/EAST side/);assert.equal(progress.has('eggs','roof-mixtape-message'),true);
  assert.equal(progress.has('eggs','after-hours-signal'),true);assert.equal(awards,1);
  player.update();player.open();flip.onclick();assert.equal(awards,1,'The trail award is idempotent');
@@ -59,6 +60,7 @@ try{
  const stillProgress=createExplorationProgress({catalog:explorationCatalog,storage:null});
  const stillPlayer=createRoofMixtapePlayer({container:still,sound,progress:stillProgress,discover:()=>false});
  stillPlayer.open();stillFlip.onclick();assert.match(still.querySelector('#tape-mission').textContent,/hidden note found/);
+ assert.equal(still.querySelector('#tape-car-unlock').hidden,true,'Fallback inspection must not claim a saved car-music unlock');
  stillFlip.onclick();assert.match(still.querySelector('#tape-mission').textContent,/hidden note found/);
  assert.equal(stillProgress.has('eggs','after-hours-signal'),false,'Still views cannot invent finding the 3D visitor');
 }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument}

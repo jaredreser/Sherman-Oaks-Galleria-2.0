@@ -57,13 +57,13 @@ export function createMallSound(player){
   }else{pending=null;player.pause()}
   return enabled;
  }
- // The roof cassette controls the existing soundtrack. Keep one media
- // element and one AudioContext, and require a deliberate Play/Next gesture.
- function playTrack(index=track){
+ // The roof cassette controls the existing soundtrack. The unlocked car
+ // selector can retain pause/mute while changing the same media element.
+ function playTrack(index=track,{preservePlayback=false}={}){
   if(!Number.isInteger(index)||index<0||index>=tracks.length)return false;
-  pending=null;musicPaused=false;track=index;failures=0;
+  pending=null;if(!preservePlayback)musicPaused=false;track=index;failures=0;
   if(loaded){player.pause();player.src=tracks[track]}
-  if(!enabled)toggle();else start();
+  if(enabled)start();else if(!preservePlayback)toggle();
   return true;
  }
  function pauseMusic(){musicPaused=true;pending=null;player.pause()}

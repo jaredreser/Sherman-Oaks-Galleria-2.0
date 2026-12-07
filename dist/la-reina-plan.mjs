@@ -16,13 +16,24 @@ const booth={v:2.8,ru:1.04,rv:1.22};
 const canopyBottom=3.86,canopyRoof=4.12;
 // Curated decade programs requested for the scene. These are not a claim
 // about La Reina's historical bookings or its later retail conversion.
+const film=(id,title,year,lines,source)=>Object.freeze({id,title,year,lines:Object.freeze(lines),source});
+const program=(era,decade,films)=>Object.freeze({era,decade,films:Object.freeze(films),presentation:'decade-themed reconstruction'});
 export const laReinaPrograms=Object.freeze({
- brick:Object.freeze({era:'brick',decade:'1980s',title:'Blade Runner',year:1982,credit:'HARRISON FORD',
-  source:'https://catalog.afi.com/Film/68260-Blade-Runner',presentation:'decade-themed reconstruction'}),
- photo:Object.freeze({era:'photo',decade:'1990s',title:'Jurassic Park',year:1993,credit:'STEVEN SPIELBERG',
-  source:'https://www.universalpicturesathome.com/movies/jurassic-park',presentation:'decade-themed reconstruction'}),
- modern:Object.freeze({era:'modern',decade:'2000s',title:'The Dark Knight',year:2008,credit:'A CHRISTOPHER NOLAN FILM',
-  source:'https://www.legendary.com/film/thedarkknight/',presentation:'decade-themed reconstruction'})
+ brick:program('brick','1980s',[
+  film('ghostbusters','Ghostbusters',1984,['GHOSTBUSTERS'],'https://www.loc.gov/item/prn-15-216/'),
+  film('goonies','The Goonies',1985,['THE GOONIES'],'https://amblin.com/movie/the-goonies/'),
+  film('princess-bride','The Princess Bride',1987,['THE PRINCESS','BRIDE'],'https://www.loc.gov/programs/national-film-preservation-board/film-registry/descriptions-and-essays/'),
+ ]),
+ photo:program('photo','1990s',[
+  film('home-alone','Home Alone',1990,['HOME ALONE'],'https://family.20thcenturystudios.com/movies/home-alone'),
+  film('men-in-black','Men in Black',1997,['MEN IN BLACK'],'https://www.sonypicturesmuseum.com/collection/film/692/men-in-black.html'),
+  film('mummy','The Mummy',1999,['THE MUMMY'],'https://www.universalpicturesathome.com/movies/the-mummy-1999'),
+ ]),
+ modern:program('modern','2000s',[
+  film('shrek','Shrek',2001,['SHREK'],'https://www.dreamworks.com/movies/shrek'),
+  film('school-of-rock','School of Rock',2003,['SCHOOL','OF ROCK'],'https://www.paramount.com/movies/school-of-rock'),
+  film('finding-nemo','Finding Nemo',2003,['FINDING NEMO'],'https://movies.disney.com/finding-nemo'),
+ ])
 });
 export const laReinaProgramForEra=era=>laReinaPrograms[era]??laReinaPrograms.photo;
 export const laReinaPlan=Object.freeze({

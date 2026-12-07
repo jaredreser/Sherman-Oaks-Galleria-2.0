@@ -226,6 +226,16 @@ html,body{margin:0;height:100%}
 #galleria-window #vehicle-power-action[aria-pressed=true]{background:var(--brand-orange);color:var(--ink)}
 #galleria-window #vehicle-power-action:disabled{background:#dfe4d8;color:#4c6357;cursor:default}
 #galleria-window #vehicle-power-status{max-width:140px;font-size:11px;line-height:1.25;color:#38574b}
+#galleria-window #car-song-next{order:2;min-height:34px;padding:7px 9px;border-radius:3px;background:var(--brand-green);color:#fff8e9;font-weight:700;white-space:nowrap;touch-action:manipulation}
+#galleria-window #car-song-index{display:inline-block;min-width:2.2em;margin-left:4px;font-size:11px;font-variant-numeric:tabular-nums;opacity:.85}
+#galleria-window #car-song-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#galleria-window #gym-rope-controls{position:absolute;top:16px;left:16px;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;max-width:min(450px,calc(100% - 80px));padding:5px 7px 5px 10px;border-radius:4px;color:var(--ink);background:#fcf8ec;box-shadow:0 2px 8px #174b3d33;font:600 13px/1.25 Arial}
+#galleria-window #gym-rope-status{font-variant-numeric:tabular-nums}
+#galleria-window #gym-rope-action{min-height:34px;padding:7px 9px;border-radius:3px;background:var(--brand-green);color:#fff8e9;font-weight:700}
+#galleria-window #gym-rope-action:disabled{background:#dfe4d8;color:#4c6357;cursor:default}
+#galleria-window #gym-rope-hint{flex-basis:100%;color:#38574b;font-size:11px;line-height:1.3}
+#galleria-window.climbing .desktop-hint,#galleria-window.climbing .mobile-hint,#galleria-window.filming #gym-rope-controls{display:none}
+#galleria-window.climbing .hint:after{content:"W / ↑ climb · S / ↓ descend · E lower"}
 #galleria-window #restore-scenery{margin-top:5px;color:var(--ink);font-weight:bold;min-height:44px}
 #galleria-window.driving-flight #drive-hint{max-width:440px;display:block;line-height:1.4}
 #galleria-window #tower-controls{position:absolute;top:16px;left:16px;z-index:1;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:7px 8px 7px 12px;border-radius:4px;color:var(--ink);background:#fcf8ec;box-shadow:0 2px 8px #174b3d33;font:600 14px/1.3 Arial}
@@ -237,8 +247,9 @@ html,body{margin:0;height:100%}
 #galleria-window.driving .desktop-hint,#galleria-window.driving .mobile-hint,#galleria-window.filming #car-controls,#galleria-window.filming #bike-controls{display:none}
 #galleria-window .touchpad button[data-move=brake]{grid-row:1;grid-column:3;font:bold 11px Arial}
 #galleria-window #find-car{color:var(--ink);font-weight:bold}
-@media(pointer:coarse),(max-width:620px){#galleria-window #car-controls{top:9px;left:9px}#galleria-window #car-action,#galleria-window #flight-controls button,#galleria-window #vehicle-power-action{min-height:44px;padding:8px 10px}#galleria-window #drive-hint{font-size:12px}}
-@media(max-width:360px){#galleria-window #car-status{font-size:12px}#galleria-window #car-action{order:0;font-size:12px;padding-inline:8px}#galleria-window #flight-controls{flex-basis:100%}}
+@media(pointer:coarse),(max-width:620px){#galleria-window #car-controls{top:9px;left:9px}#galleria-window #car-action,#galleria-window #flight-controls button,#galleria-window #vehicle-power-action,#galleria-window #car-song-next{min-height:44px;padding:8px 10px}#galleria-window #drive-hint{font-size:12px}#galleria-window #flight-controls{display:contents}#galleria-window #flight-controls button,#galleria-window #flight-status{order:1}}
+@media(max-width:360px){#galleria-window #car-status{font-size:12px}#galleria-window #car-action{order:0;font-size:12px;padding-inline:8px}#galleria-window #flight-controls{flex-basis:100%}#galleria-window #flight-controls button{font-size:12px;padding-inline:8px}}
+@media(pointer:coarse),(max-width:620px){#galleria-window #gym-rope-controls{top:9px;left:9px}#galleria-window #gym-rope-action{min-height:44px;padding:8px 10px}#galleria-window.climbing .hint:after{font-size:11px}}
 
 #galleria-window #trade-counter{margin:16px 0 0;padding:15px 0 0;border-top:1px solid #b8ac91}
 #galleria-window #trade-counter p{margin:7px 0 12px;line-height:1.4}

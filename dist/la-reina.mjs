@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {laReinaPlan as site,laReinaPoint as point,laReinaProgramForEra} from './la-reina-plan.mjs';
+import {drawLaReinaFilmPoster} from './la-reina-program-art.mjs';
 
 // The neon is drawn as a continuous script. Its silhouette is independent of
 // the fonts installed on a player's phone and the same glass appears on all three faces.
@@ -29,67 +30,42 @@ function neonScript(g){
  for(const [color,width] of [['#235c70',10.6],['#0999ac',7.9],['#29eae3',5],['#ccfff4',1.9]]){g.strokeStyle=color;g.lineWidth=width;strokes()}
  g.restore();
 }
-const region={logo:[0,0,840,190],film:[0,200,640,148],shops:[0,355,640,148],
+export const laReinaAtlasRegions={logo:[0,0,840,190],film:[0,200,640,148],shops:[0,355,640,148],
  filmPoster:[0,530,185,278],noirPoster:[191,530,185,278],shopPoster:[382,530,185,278],shopPoster2:[573,530,185,278],
  show:[649,200,180,147],retail:[649,355,180,147],tickets:[0,839,400,74],directory:[0,925,400,74],blade:[856,0,104,740]};
+const region=laReinaAtlasRegions;
 export function paintLaReinaAtlas(g,era='photo'){
  const program=laReinaProgramForEra(era);
- era=program.era;
  g.clearRect(0,0,1024,1024);
  function tile(key,draw){const [x,y,w,h]=region[key];g.save();g.translate(x,y);g.beginPath();g.rect(0,0,w,h);g.clip();draw(w,h);g.restore()}
  function rect(color,x,y,w,h){g.fillStyle=color;g.fillRect(x,y,w,h)}
  function text(value,x,y,font,color,width){g.font=font;g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(value,x,y,width)}
- function line(points,color,width=1){g.strokeStyle=color;g.lineWidth=width;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()}
- function circle(x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
  tile('logo',()=>neonScript(g));
  function reader(key,lines){tile(key,(w,h)=>{
   rect('#191e2b',0,0,w,h);rect('#b9c4bb',0,0,w,2);rect('#75878a',0,h-3,w,3);
   for(let i=1;i<5;i++)rect('#404451',0,i*h/5,w,1.5);
   lines.forEach(([s,font],i)=>text(s,w/2,(i+.55)*h/lines.length,font,'#fff4d7',w*.93));
  })}
- const listing=[[program.credit,'bold 27px Arial'],[program.title.toUpperCase(),'bold 51px Arial'],
-  [program.decade.toUpperCase()+' FEATURE  '+program.year,'bold 25px Arial']];
- reader('film',listing);reader('shops',listing);
+ // Three complete rows appear on all three existing marquee faces. The year
+ // has its own narrow column, leaving the largest possible type for each title.
+ for(const key of ['film','shops'])tile(key,(w,h)=>{
+  rect('#191e2b',0,0,w,h);rect('#b9c4bb',0,0,w,2);rect('#75878a',0,h-3,w,3);
+  program.films.forEach((film,i)=>{
+   if(i)rect('#46515b',8,i*h/3,w-16,1);
+   let size=43;const title=film.title.toUpperCase();
+   do{g.font='bold '+size+'px Arial'}while(g.measureText(title).width>w-108&&--size>30);
+   g.fillStyle='#fff4d7';g.textAlign='left';g.textBaseline='middle';g.fillText(title,17,(i+.5)*h/3);
+   g.font='bold 21px Arial';g.fillStyle='#e5c98d';g.textAlign='right';g.fillText(String(film.year),w-15,(i+.5)*h/3);
+  });
+ });
  reader('show',[['BOX','bold 27px Arial'],['OFFICE','bold 27px Arial'],['OPEN','bold 31px Arial']]);
  reader('retail',[['BOX','bold 27px Arial'],['OFFICE','bold 27px Arial'],['OPEN','bold 31px Arial']]);
  for(const key of ['tickets','directory'])tile(key,(w,h)=>{rect('#16384a',0,0,w,h);text('TICKETS',w/2,h*.53,'bold 38px Georgia','#f8e5ad',w*.9)});
  tile('blade',(w,h)=>{rect('#263e47',0,0,w,h);rect('#67dfd3',3,0,3,h);rect('#67dfd3',w-7,0,3,h);
   for(const [i,ch] of [...'LA REINA'].entries())if(ch!==' ')text(ch,w/2,52+i*89,'54px Georgia','#d2fff1',w*.75);
  });
- for(const [key,type] of [['filmPoster',0],['noirPoster',1],['shopPoster',2],['shopPoster2',3]])tile(key,(w,h)=>{
-  const palettes=era==='modern'?[['#101e2b','#417c9d','#d4e5e8'],['#162939','#77a3af','#c0d2d6']]:
-   era==='photo'?[['#112c26','#ae2e1d','#f2cd7d'],['#1b2c21','#8e321c','#edd9a1']]:
-   [['#142332','#ae5136','#e7bc80'],['#173849','#b6b3a1','#e5d4a3']];
-  const [base,accent,paper]=palettes[type%2];rect(paper,0,0,w,h);rect(base,5,5,w-10,h-10);
-  if(era==='brick'){
-   circle(126,61,38,accent);for(let i=0;i<10;i++){
-    const x=10+i*17,top=102+((i*37)%81);rect(i%2?'#2f4651':'#243641',x,top,16,199-top);if(i%3!==1)rect(paper,x+3,top+6,2,4);
-   }
-   for(let i=0;i<6;i++)line([[30+i*33,98],[4+i*33,166]],'#a99273',1.3);
-   g.fillStyle='#111f29';g.beginPath();g.moveTo(30,194);g.lineTo(52,156);g.lineTo(72,144);g.lineTo(83,117);g.lineTo(100,121);g.lineTo(105,143);g.lineTo(120,154);g.lineTo(153,194);g.fill();
-   text(type%2===0?'HARRISON FORD':'A RIDLEY SCOTT FILM',w/2,28,'bold 12px Arial',paper,w*.88);
-   text('BLADE',w/2,201,'italic bold 35px Arial',paper,w*.86);text('RUNNER',w/2,230,'italic bold 38px Arial',paper,w*.89);
-  }else if(era==='photo'){
-   // An original tropical adventure vignette, not a reproduction of the poster.
-   circle(94,108,66,paper);circle(94,108,61,accent);
-   g.fillStyle='#101c18';g.beginPath();
-   for(const [i,[x,y]] of [[19,137],[45,132],[55,112],[70,99],[91,102],[102,89],[117,81],[139,84],[147,93],[136,98],[120,98],[118,111],[135,119],[132,124],[115,118],[106,126],[95,132],[91,153],[103,167],[92,169],[79,155],[80,139],[68,145],[64,166],[52,168],[53,161],[58,139],[40,144]].entries())i?g.lineTo(x,y):g.moveTo(x,y);
-   g.closePath();g.fill();
-   for(const x of [20,165]){line([[x,169],[x+3,124],[x-2,80]],'#142b20',4);for(const dx of [-22,-13,13,23])line([[x-2,81],[x+dx,74],[x+dx*1.25,86]],'#142b20',3)}
-   text('STEVEN SPIELBERG',w/2,27,'bold 11px Arial',paper,w*.89);
-   text('JURASSIC',w/2,205,'bold 30px Arial',paper,w*.88);text('PARK',w/2,235,'bold 32px Arial',paper,w*.72);
-  }else{
-   // An original nocturnal city illustration for the 2000s program.
-   circle(97,99,60,accent);
-   for(let i=0;i<10;i++){const x=9+i*17,top=125+(i*31)%49;rect(i%2?'#233b4b':'#152b3a',x,top,16,203-top);for(let yy=top+8;yy<191;yy+=13)for(let xx=x+4;xx<x+14;xx+=6)rect('#819aa7',xx,yy,2,3)}
-   g.fillStyle='#07131f';g.beginPath();
-   for(const [i,[x,y]] of [[26,94],[52,99],[67,111],[79,106],[84,88],[92,96],[100,88],[106,106],[117,111],[132,99],[159,94],[148,115],[129,121],[114,136],[98,137],[92,152],[86,137],[70,136],[54,121],[36,115]].entries())i?g.lineTo(x,y):g.moveTo(x,y);
-   g.closePath();g.fill();
-   text('A CHRISTOPHER NOLAN FILM',w/2,27,'bold 9px Arial',paper,w*.90);
-   text('THE DARK',w/2,211,'bold 27px Arial',paper,w*.88);text('KNIGHT',w/2,239,'bold 31px Arial',paper,w*.87);
-  }
-  text(program.decade.toUpperCase()+' FEATURE  '+program.year,w/2,258,'bold 9px Arial',paper,w*.86);
- });
+ for(const [key,index] of [['filmPoster',0],['noirPoster',1],['shopPoster',2],['shopPoster2',2]])
+  tile(key,(w,h)=>drawLaReinaFilmPoster(g,w,h,program.films[index],program.decade));
 }
 
 export function buildLaReina({material,box,panel,beam,cylinder,shape,add,at,canvasMap,original,renovated}){
@@ -164,8 +140,9 @@ export function buildLaReina({material,box,panel,beam,cylinder,shape,add,at,canv
    wall(...outward(l,r,.105),1.76,1.87,.07,gold);
    wall(...outward(l,r,.157),1.76,1.76,.032,ink);
    const p=mix(l,r,.045),q=mix(l,r,.955);
-   original(()=>face(...outward(p,q,.181),1.76,1.66,i%2?'noirPoster':'filmPoster'));
-   renovated(()=>face(...outward(p,q,.181),1.76,1.66,i%2?'shopPoster2':'shopPoster'));
+   const poster=['filmPoster','noirPoster','shopPoster'][i];
+   original(()=>face(...outward(p,q,.181),1.76,1.66,poster));
+   renovated(()=>face(...outward(p,q,.181),1.76,1.66,poster));
   }
   for(const h of [.29,3.33])wall(...outward(a,b,.075),h,.085,.085,gold);
  }

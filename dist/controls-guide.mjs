@@ -21,6 +21,7 @@ export const controlsSections=[
  ]},
  {id:'vehicles',title:'Driving and cycling',rows:[
   ['Enter or leave a car','E or the displayed Drive / Exit button','Walk close to enter. Stop and leave enough space beside the car before getting out.'],
+  ['Change the car music','Next song in the driving controls','Find the rooftop cassette to unlock this button in every car. It cycles through the three existing songs and shows the selected song number. Paused music stays paused, and Sound off stays muted. The cassette discovery is saved on this browser.'],
   ['Accelerate or reverse','W / S or Up / Down','W / Up accelerates. In a ground vehicle moving forward, S / Down brakes and holds it stopped. Release, then press again to reverse. Quickly tap either direction twice or three times and hold the last press for 2× or 3× acceleration and top speed. Tap speeds also work on bicycles and in flight.'],
   ['Steer','A / D or Left / Right','The arrow keys steer while driving or cycling.'],
   ['Drift Angelyne’s Corvette','Turn at speed with the normal steering controls','The pink Corvette slides through faster turns automatically. Ease off the accelerator, countersteer, or brake to bring it back into line. Low-speed turns and parking keep their grip.'],
@@ -60,6 +61,7 @@ export const controlsSections=[
   ['Use an express elevator','E or the displayed elevator button','Choose the ride shown when you reach its entrance.'],
   ['Browse a shop','E or Browse shelves','Choose an item from the list or use Previous / Next. A trade-counter slider appears where available.'],
   ['Read or inspect something','E or the displayed action','Follow the reader’s buttons to change pages, flip an object, or return to the game.'],
+  ['Climb a gymnastics rope','E or Climb rope beside the northwest mats','Hold W / Up to climb or S / Down to descend. The forward and backward touch buttons do the same. Release to hold your height, or press E / Lower to mat for a controlled descent. Look around by dragging, or use left and right to turn.'],
   ['Sit or stand','E when a seat action appears','Extra actions use their labeled buttons. F activates the extra action when it is shown.'],
   ['Compare a photograph','Compare photograph, then Hold for photograph','Release to see the reconstruction. Keep photograph open provides a toggle instead.'],
   ['Choose a cinema showing','Box office · showtimes','Select a feature and time. Save ticket as image downloads the souvenir.'],

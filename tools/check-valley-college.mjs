@@ -19,7 +19,7 @@ const inside=(p,b)=>p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3];
 const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
 const clear=()=>false,dt=1/60;
 const sceneWalkOnly=process.argv.includes('--scene-walk-only');
-assert.deepEqual(valleyCollegeStops.map(s=>s.id),['valley-college','monarch-stadium']);
+assert.deepEqual(valleyCollegeStops.map(s=>s.id),['valley-college','monarch-stadium','gymnastics-building','gymnastics-interior','gymnastics-ropes']);
 assert.equal(site.track.lanes,10);assert.equal(site.buildings.length,7);
 assert(site.bounds[2]<regionalBounds[2]&&site.bounds[0]>fireStationPlan.bounds[2]);
 assert.equal(regionalBounds[2],1595,'The college fits the original eastern world edge');
@@ -126,9 +126,11 @@ scene.traverse(o=>{
   near(o.geometry.parameters.width/o.geometry.parameters.height,aspect,'Exact supplied artwork aspect',.00001);artFaces++;
  }
 });
-assert.equal(artFaces,4);assert.equal(maps.length,3);assert.equal(loaded.length,2);
+assert.equal(artFaces,4);assert.equal(maps.length,4);assert.equal(loaded.length,2);
 assert(loaded.some(s=>s.endsWith('/valley-college-art/institutional.png'))&&loaded.some(s=>s.endsWith('/valley-college-art/athletics.jpeg')));
-assert(triangles<65000,'Campus exceeds the static triangle budget: '+triangles);
+// Release127 adds the hollow gym, its apparatus,726 foam cubes and two modeled
+// ropes. Keep a bounded combined-campus budget above the former closed-block cap.
+assert(triangles<85000,'Campus and gymnastics building exceed the static triangle budget: '+triangles);
 
 const coupe=fleetHomes[0],baseTruck=fleetHomes.find(h=>h.id==='optimus-prime');
 const truck={...baseTruck,id:'college-long-truck-probe',profile:'college-long-truck-probe',power:null};
@@ -174,7 +176,7 @@ for(const era of ['brick','photo','modern']){
   assert(nose>edge-.7&&nose<edge+2,'The body stops at the actual visible edge: '+nose+' vs '+edge);
   if(home===truck)canopyStops++;else wallStops++;
  }
- for(const b of site.buildings.filter(b=>b.style!=='union'))assert.equal(heightAt(...center(b.volumes[0].bounds),0,0,era==='brick',modern),null,'Closed exterior has no enterable interior: '+b.id);
+ for(const b of site.buildings.filter(b=>!['union','gymnastics'].includes(b.style)))assert.equal(heightAt(...center(b.volumes[0].bounds),0,0,era==='brick',modern),null,'Closed exterior has no enterable interior: '+b.id);
  near(heightAt(1325,-1070,0,0,era==='brick',modern),0,'The Union upper wing has a real open ground passage');
  for(const [p,roof] of [[[1058,-1420],8.4],[valleyCollegeAthleticsPoint(2015,-1450),8.7]])for(const home of fleetHomes.filter(h=>h.canFly||h.profile==='DeLorean')){
   const car=createDriveState({...home,p,y:roof+6,yaw:0});Object.assign(car,{flightMode:'hover',flightBlend:1,hoverTarget:car.y});

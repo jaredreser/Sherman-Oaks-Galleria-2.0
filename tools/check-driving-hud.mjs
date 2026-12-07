@@ -81,12 +81,13 @@ advanceCar(car,{reverse:e.held.has('back')},.25,true);assert(car.reverseBrake);
 pad.onpointerup(event);assert.equal(car.reverseBrake,false,'Touch release clears the held stop');
 assert.equal(e.held.has('back'),false);
 
-const fields=['car-controls','car-status','car-action','flight-controls','flight-toggle','flight-rise','flight-lower','flight-status','vehicle-power-controls','vehicle-power-action','vehicle-power-status','drive-hint','walk-pace'];
+const fields=['car-controls','car-status','car-action','flight-controls','flight-toggle','flight-rise','flight-lower','flight-status','vehicle-power-controls','vehicle-power-action','vehicle-power-status','car-song-next','car-song-index','car-song-status','drive-hint','walk-pace'];
 const moves=()=>Object.fromEntries(e.touchControls.map(n=>[n.dataset.move,{hidden:n.hidden,label:n.getAttribute('aria-label')}]));
 f.driveMode(-1);
 const fixtures=[{id:'on-foot',classes:[],moves:moves(),nodes:{'car-controls':{hidden:true},'drive-hint':{hidden:true},'walk-pace':{textContent:'On foot'}}}];
 // HUD fixtures isolate a clear exit from the independently tested world routes.
 e.carExitPoint=()=>({p:[500,1100],height:0});
+e.progress.discover('eggs','roof-mixtape');
 for(const [id,profile,flight] of [['ferrari','Ferris Ferrari',false],['airwolf','Airwolf',true],['ecto','Ecto-1',false]]){
  const index=e.cars.findIndex(c=>c.profile===profile);f.driveMode(index);
  const c=e.cars[index];Object.assign(c,{x:500,z:1100,y:flight?45:0,speed:0,flightMode:flight?'hover':'drive',flightStatus:flight?'Hovering':'',airborne:false});
@@ -95,6 +96,7 @@ for(const [id,profile,flight] of [['ferrari','Ferris Ferrari',false],['airwolf',
  assert.equal(get('car-action').textContent,flight?'Land to exit':'Exit · E');
  if(profile==='Ferris Ferrari')assert.equal(get('vehicle-power-action').hidden,false);
  if(flight)assert.equal(get('flight-rise').hidden,false);
+ assert.equal(get('car-song-next').hidden,false,'A found cassette enables the same selector in each vehicle');
  fixtures.push({id,classes:['driving',...(flight?['driving-flight']:[])],moves:moves(),nodes:Object.fromEntries(fields.map(name=>{
   const n=get(name);return [name,{...(n.textContent?{textContent:n.textContent}:{}),hidden:n.hidden,disabled:n.disabled,title:n.title||''}];
  }))});

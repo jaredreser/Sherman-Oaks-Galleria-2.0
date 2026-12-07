@@ -1,7 +1,29 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## After Hours on the roof, neighborhood details and clearer controls (release 126)
+## Gymnastics, car music and three films at La Reina (release 127)
+
+**The college's former Arts & Humanities block becomes a larger, enterable Gymnastics building.** Jared's two interior photographs guide the open training hall: blue landing mats and spring floor, red runways, a foam pit, black roof trusses, yellow overhead ducts, balance beams, uneven bars, a high bar and a vault station. The model adapts those features to the game's campus and leaves a continuous route from the west entrance through the equipment. The training hall appears in all three developed eras.
+
+**Two ropes in the northwest corner can be climbed individually.** Walk beside either landing mat and press **E**, or choose **Climb rope**. Hold **W / Up** to climb and **S / Down** to descend; releasing the controls holds your height. The forward and backward touch buttons do the same. Press **E / Lower to mat** for a controlled descent to the landing mat. Drag to look around, or use left and right to turn while climbing. The nearby authored game scoreboard puts **Major William Kim Goodwin** in first place with **10,000** points; it is an in-game detail, not a recovered competition record.
+
+Use `#gymnastics-building` for the west entrance, `#gymnastics-interior` for the training floor, or `#gymnastics-ropes` for the northwest ropes and score board. **This release supersedes release 126's gymnastics deferral.** The existing campus architecture and original institutional and athletics artwork remain around the new gym.
+
+**Finding the rooftop cassette unlocks Next song in the driving controls.** The saved `roof-mixtape` discovery keeps the selector available when you return to a vehicle. It cycles through the three existing tracks, **Galleria mix**, **Saxophone Sunshine** and **Neon Sunset Drive**, with a visible song counter and an accessible song/state announcement. Music that was deliberately paused stays paused, and Sound off stays muted when you select another track. The cassette's existing player and After Hours discovery trail continue to use the same soundtrack.
+
+**La Reina advertises three fun films in every decade, with a different poster for each film.** All three titles appear on every marquee face, and each existing three-case foyer bank displays the complete selection.
+
+| Era | La Reina program |
+| --- | --- |
+| 1980s | *Ghostbusters* (1984), *The Goonies* (1985), *The Princess Bride* (1987) |
+| 1990s | *Home Alone* (1990), *Men in Black* (1997), *The Mummy* (1999) |
+| 2000s | *Shrek* (2001), *School of Rock* (2003), *Finding Nemo* (2003) |
+
+The nine selections are distinct and do not overlap any of Pacific Four's twelve active films or poster titles. The current ArcLight model has cinema branding without a movie program or film-title posters. [The film notes and primary sources](tools/reference/la-reina-programs-127.md) explain the selections and the inventory check. These are curated decade favorites with original display illustrations, not claims about La Reina's actual bookings or later operating history. The theatre retains its existing building, marquee mounts, booth and neon script.
+
+The [release preview](tools/reference/gymnastics-car-music-cinema-127-preview.jpg) and [combined verification receipt](tools/reference/gymnastics-car-music-cinema-127-checks.json) collect **eighteen approved native scene views**, including the gym at night, and **forty-two responsive UI cases** across seven states and six viewport sizes. Focused checks exercise the actual rope, vehicle and audio controllers. The scoped still-view refresh updates twenty image files across ten sheets and fifteen visible cells; six files are new gym views, and 256 existing files remain byte-identical. All 283 production source files match the frozen source manifest. Native lighting is approximate, and these checks do not measure browser GPU performance. The [La Reina artwork gallery](tools/reference/la-reina-programs-127-gallery.jpg) shows all nine posters and all three complete marquee programs.
+
+## Previous update: After Hours on the roof, neighborhood details and clearer controls (release 126)
 
 **The rooftop cassette is now Galleria After Hours, a playable keepsake and a small discovery trail.** Its Play/Pause and Next controls use the existing Galleria soundtrack, which can continue while you explore. Flip to Side B to read the hidden note, then follow its directions to the solid roof east of the skylight and look down. Inspecting the cassette, reading its note and finding the T-1000 together complete the After Hours signal discovery. The fictional 1986 story is an invented nostalgic detail.
 
@@ -11,9 +33,9 @@ A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, 
 
 Neighborhood additions include **The Madison**, a two-story apartment building between Mission Insurance and Union Bank Plaza; a north-facing **MNOP** door on the tan Sepulveda apartment building; and the exact lowercase lettering **on that mug** on the existing courtyard apartment door. These are user-directed placements within the compressed reconstruction. The RTD stop pole sits behind its printed sign faces, and a straight line of painted arrows follows the dam’s existing southern approach into the north launch ramp.
 
-**La Reina has a different marquee and poster program in each developed era:** *Blade Runner* (1982) in the 1980s, *Jurassic Park* (1993) in the 1990s and *The Dark Knight* (2008) in the 2000s. These are curated decade selections, not claims about the theatre’s actual bookings or later operating history. [The neighborhood notes](tools/reference/neighborhood-identities-126.md) record the placement and artwork choices.
+**Release 126 introduced one La Reina film per era:** *Blade Runner* (1982) in the 1980s, *Jurassic Park* (1993) in the 1990s and *The Dark Knight* (2008) in the 2000s. Release 127 supersedes that bill with the three-film programs above. These were curated decade selections, not claims about the theatre’s actual bookings or later operating history. [The neighborhood notes](tools/reference/neighborhood-identities-126.md) preserve the release-126 placement and artwork choices.
 
-The proposed gymnastics and LAVC work was deferred at Jared’s request; the college and gym source remains byte-identical. The [release preview](tools/reference/rooftop-neighborhood-controls-126-preview.jpg) and [verification receipt](tools/reference/rooftop-neighborhood-controls-126-checks.json) cover sixteen approved native scene views, twenty-four responsive UI cases and focused controller checks. Thirty-two fallback image files refresh sixteen sheets, fifty-five era/time cells and fourteen public cameras; the other 238 files in the fallback catalog remain byte-identical.
+The proposed gymnastics and LAVC work was deferred at Jared’s request in release 126, when the college and gym source remained byte-identical. **Release 127 supersedes that deferral with the Gymnastics building and rope activity described above.** The [release-126 preview](tools/reference/rooftop-neighborhood-controls-126-preview.jpg) and [verification receipt](tools/reference/rooftop-neighborhood-controls-126-checks.json) cover sixteen approved native scene views, twenty-four responsive UI cases and focused controller checks. Thirty-two fallback image files refreshed sixteen sheets, fifty-five era/time cells and fourteen public cameras; the other 238 files in that fallback catalog remained byte-identical.
 
 ## Previous update: New shops, a straight food court and clearer signs (release 125)
 
@@ -198,7 +220,7 @@ Architectural references include [MTRDC's photographed interior](https://www.mtr
 
 **Los Angeles Valley College occupies the airport's former neighborhood, east of LAFD Station 88 and north of the Los Angeles River.** Its academic quad remains in the vacated parcel, while the athletics grounds sit to the north beside Costco. From Sepulveda, turn east directly opposite the fire station onto the college entrance road. Use the East Valley loop's northern connector to reach the stadium entrance; the road along the academic campus's eastern side remains open.
 
-The compact campus includes a pale two-story library with a rust-red clerestory and a long shaded colonnade; classroom wings around landscaped lawns and paths; the Student Union's elevated yellow wing and shaded plaza; and Monarch Stadium with a teal running track, marked football field, bleachers and an athletics building. These are exterior buildings with open outdoor circulation. The campus appears in all three developed eras and disappears in the natural landscape. Its mixed-period architecture and compressed placement follow Jared's requested game layout, rather than a surveyed historical campus plan.
+The compact campus includes a pale two-story library with a rust-red clerestory and a long shaded colonnade; classroom wings around landscaped lawns and paths; the Student Union's elevated yellow wing and shaded plaza; and Monarch Stadium with a teal running track, marked football field, bleachers and an athletics building. Those retained buildings provide exterior scenery and open outdoor circulation. Release 127 replaces the former Arts & Humanities block with the enterable Gymnastics training hall and its two climbable ropes. The campus appears in all three developed eras and disappears in the natural landscape. Its mixed-period architecture and compressed placement follow Jared's requested game layout, rather than a surveyed historical campus plan.
 
 | Campus viewpoint | Direct bookmark |
 | --- | --- |
@@ -515,7 +537,7 @@ Seven freestanding billboards use the original artwork for All Valley Karate, An
 
 ### Ventura and Sepulveda landmarks
 
-On Ventura, drive east past Optimus Prime and the last shops to reach [La Reina Theatre](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#la-reina-theatre) on the south side. The model follows the supplied photographs of the turquoise script marquee, central ticket booth, poster cases and patterned entry. The 1980s scene depicts its movie-house years. The later scenes show the preserved marquee above a retail entrance. A contemporary [Los Angeles Times account of the conversion](https://www.latimes.com/archives/la-xpm-1986-02-28-me-12877-story.html) describes the plan to retain the facade.
+On Ventura, drive east past Optimus Prime and the last shops to reach [La Reina Theatre](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#la-reina-theatre) on the south side. The model follows the supplied photographs of the turquoise script marquee, central ticket booth, poster cases and patterned entry. Release 127's marquee and poster cases advertise three curated films from the selected decade, including invented later-era cinema programs. Those programs do not claim continued historical operation. The contemporary [Los Angeles Times account of the conversion](https://www.latimes.com/archives/la-xpm-1986-02-28-me-12877-story.html) describes the plan to retain the facade.
 
 Across Ventura from the west end of the Courtyard Marriott, the [76 gas station](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/#ventura-76) has an orange globe, striped canopies and a Food Mart. Drive west one parcel to [St. Cyril of Jerusalem](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/#st-cyril). Trees frame the red brick, the tall ornamental screen and the angel doors. The parish records that this church opened at Christmas 1966. [76 station listing](https://www.phillips66fuels.com/stations/ca/sherman-oaks/76-sher-uno-inc-0014x000011uiz5aai/) · [Parish history](https://www.st-cyril.org/parish-history).
 

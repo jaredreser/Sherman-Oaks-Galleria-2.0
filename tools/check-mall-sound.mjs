@@ -85,9 +85,16 @@ try{
  player.currentTime=41;sound.pauseMusic();sound.start();
  assert.equal(player.paused,true,'Input does not resume a deliberately paused cassette');assert.equal(sound.enabled,true);
  sound.resumeMusic();assert.equal(player.currentTime,41,'Cassette Play resumes at the paused position');
- assert.equal(sound.musicPlaying,true);
- player.paused=true;primaryEnded();assert.equal(sound.trackIndex,0,'Track selection still wraps the complete soundtrack');
+ assert.equal(sound.musicPlaying,true);sound.pauseMusic();
+ const pausedAttempts=played.length;
+ sound.playTrack(1,{preservePlayback:true});sound.start();
+ assert.equal(sound.trackIndex,1);assert.equal(player.paused,true);assert.equal(played.length,pausedAttempts,'Car selection retains intentional pause');
+ sound.resumeMusic();assert.equal(sound.musicPlaying,true);
+ sound.playTrack(2);player.paused=true;primaryEnded();assert.equal(sound.trackIndex,0,'Track selection still wraps the complete soundtrack');
  await sound.toggle();assert.equal(sound.enabled,false);
+ const mutedAttempts=played.length;
+ sound.playTrack(2,{preservePlayback:true});sound.start();
+ assert.equal(sound.trackIndex,2);assert.equal(sound.enabled,false);assert.equal(player.paused,true);assert.equal(played.length,mutedAttempts,'Car selection retains saved mute');
  sound.resumeMusic();assert.equal(sound.enabled,true,'Explicit cassette Play can turn Sound on');
  assert.equal(prefs.get('galleria-sound-muted'),'0');assert.equal(calls.contexts,1);
  await sound.toggle();
