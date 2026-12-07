@@ -5,7 +5,7 @@ A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, 
 
 **The enclosed mall's third-floor food court has a photo-based detail pass.** Perry's Pizza, Kaboby, Mexican Dan's, New York Deli and Swensen's now have lettering, sign colors and surrounds drawn from the supplied reference photographs. Illustrated menu panels, reddish wood chair backs, warm ceramic-tiled planters, broadleaf greenery and a small indoor tree give the seating area more of the original food court's character.
 
-The existing paths and restaurant approaches stay connected, with the 1980s red carpet and white rails and the 1990s pale floor and glass rails. Kaboby's and Mexican Dan's lettering also continues around their angled frontage, filling the three formerly blank sign-band sections while retaining their primary signs and menus. Open `#food-court-signs` for the storefronts or `#food-court-seating` for the tables and planting. The food-court and Perry's counter views also have separate previews for the two enclosed-mall eras.
+The restaurant assignments now follow the supplied food-court layout: the northern row includes Thai Pavilion in its proper sequence, and the central cluster includes Orange Julius and Sandwiches Unlimited beside Perry's and Swensen's. Each tenant has one principal storefront sign. The existing later-era tenant changes remain. The 1980s red carpet and white rails and the 1990s pale floor and glass rails continue to distinguish the interiors. Open `#food-court-signs` for the storefronts or `#food-court-seating` for the tables and planting. The food-court and counter views also have separate previews for the two enclosed-mall eras.
 
 ## Courtyard apartments east of Sepulveda
 

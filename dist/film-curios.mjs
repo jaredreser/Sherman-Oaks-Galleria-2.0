@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {gridMetres} from './district-plan.mjs';
 import {mallFloorRise} from './north-garage-stairs.mjs';
+import {blocks,shopFace} from './plan.mjs';
 
 const ritzYaw=-Math.atan2(13,9);
 function offset(p,x,z,yaw=0){
@@ -8,18 +9,21 @@ function offset(p,x,z,yaw=0){
  return [p[0]+(x*c+z*s)/gridMetres,p[1]+(z*c-x*s)/gridMetres];
 }
 const ritz=offset([133.5,147.5],-.83,-2.55,ritzYaw);
-const swensons=offset([212.5,193],.95,-2.66);
+const foodBlock=blocks[2][5],swensenFace=shopFace(foodBlock,foodBlock.ids.indexOf(353));
+const swensenStart=swensenFace.point(0),swensenEnd=swensenFace.point(1);
+const swensenYaw=-Math.atan2(swensenEnd[1]-swensenStart[1],swensenEnd[0]-swensenStart[0]);
+const swensons=swensenFace.point(.5+.95/swensenFace.w,-2.66);
 const windowCenter=[65.4,426.10],ventCenter=[56.03,427.92];
 export const curioStops=[
  {id:'phantom-window',name:'The broken mannequin',where:'Robinson’s window',film:'Phantom of the Mall: Eric’s Revenge',level:0,p:[64.05,430.65],target:windowCenter,pitch:-.105,fov:44},
  {id:'phantom-grille',name:'Behind the service grille',where:'Robinson’s service grille',film:'Phantom of the Mall: Eric’s Revenge',level:0,p:[60.24,429.67],target:ventCenter,pitch:-.108,fov:37},
  {id:'innerspace-pod',name:'The magnified pod',where:'Ritz Camera',film:'Innerspace',level:0,p:offset(ritz,.03,1.16,ritzYaw),target:ritz,pitch:-.19,fov:36},
- {id:'protective-ice',name:'The protective ice',where:'Swenson’s Ice Cream',film:'Mother',level:2,p:offset(swensons,-.17,1.09),target:swensons,pitch:-.46,fov:38}
+ {id:'protective-ice',name:'The protective ice',where:'Swensen’s Ice Cream',film:'Mother',level:2,p:offset(swensons,-.17,1.09,swensenYaw),target:swensons,pitch:-.46,fov:38}
 ];
 export const curioSolids=[
  {p:windowCenter,y:0,w:1.66,d:.60,yaw:0},
  {p:ritz,y:0,w:1.46,d:.72,yaw:ritzYaw},
- {p:swensons,y:2*mallFloorRise,w:1.56,d:.78,yaw:0}
+ {p:swensons,y:2*mallFloorRise,w:1.56,d:.78,yaw:swensenYaw}
 ];
 
 function text(ctx,words,x,y,font,color,align='left'){
@@ -210,17 +214,17 @@ function podDisplay(kit,m){
 }
 
 function iceCream(kit,m){
- const base=2*mallFloorRise,p=kit.prop(swensons,base,0);
+ const base=2*mallFloorRise,p=kit.prop(swensons,base,swensenYaw);
  p.box(0,.51,-.02,1.54,1.01,.72,m.mint);
  for(const x of [-.66,.66])p.box(x,.55,.345,.019,.77,.013,m.silver);
  p.box(0,.13,.35,1.48,.056,.025,m.silver);
  p.box(0,.97,0,1.58,.09,.78,m.silver);
  p.box(0,1.026,0,1.57,.033,.77,m.cream);
  p.box(0,1.25,-.345,1.49,.43,.054,m.mint);
- const parlor=kit.print('Swenson’s counter enamel',480,112,(g)=>{
+ const parlor=kit.print('Swensen’s counter enamel',480,112,(g)=>{
   g.fillStyle='#e9dfc8';g.fillRect(0,0,480,112);
   g.fillStyle='#367b72';g.fillRect(6,6,468,100);
-  text(g,'Swenson’s',231,70,'italic bold 61px Georgia','#fff1dc','center');
+  text(g,'Swensen’s',231,70,'italic bold 61px Georgia','#fff1dc','center');
   text(g,'I C E   C R E A M',243,95,'14px Arial','#f1d9b8','center');
  });
  p.art(0,1.271,-.315,1.28,.30,parlor);

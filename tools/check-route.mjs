@@ -311,7 +311,7 @@ for(const distance of [.50,1.1,1.65,2.25]){
 }
 console.log('Verified continuous level walking along both directions of the Metropolis gallery.');
 
-walkPath([[190,178],[195,192],[195,205],[207,208],[207,223],[226,226],[226,231.3]],2*RISE);
+walkPath([[190,178],[195,192],[195,201],places.find(p=>p.id==='orange-julius').p],2*RISE);
 const wheel=createWheelWalk();
 wheel.roll(-100,false);assert(wheel.advance(.05)>0);
 wheel.roll(100,false);assert(wheel.advance(.05)<0);

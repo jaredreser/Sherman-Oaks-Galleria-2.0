@@ -167,7 +167,7 @@ export function placeName(place,finish='photo'){
 }
 // Each row lists its public frontage in walking order, then the back boundary.
 // Breaks in a frontage are retained even where the next suite changes angle.
-const block=(front,back,ids)=>({front,poly:[...front,...back],ids});
+const block=(front,back,ids,signFaces)=>({front,poly:[...front,...back],ids,...(signFaces?{signFaces}:{})});
 // Pacific Four and Kay share this corner on the atrium walk in the 1981 top-level sketch.
 const kayCorner=[138,239],kayRear=[137,370];
 export const blocks=[
@@ -188,9 +188,13 @@ export const blocks=[
  block([[71,217],[91,217],[91,192],[102,180],[109,190],[109,219],[109,231],kayCorner],[kayRear,[99,361],[50,200],[71,200]],[354,354,352,352,352,354,350]),
  block([kayCorner,[157,258],[172,275],[172,285],[172,297],[172,309],[172,319],[172,331],[180,343],[180,355],[180,370]],[kayRear],[322,322,318,318,314,312,310,308,306,302]),
  block([[126,61],[126,78],[126,91],[151,91],[173,91],[201,91],[201,86],[219,86],[231,86]],[[212,60]],[383,379,379,379,379,379,379,379]),
- block([[126,97],[126,106],[133,115],[153,115],[161,124],[172,124],[185,124],[198,124],[209,114],[230,114]],[[230,92],[207,92],[207,97]],[375,375,375,361,363,365,369,367,399]),
- block([[230,120],[211,120],[201,133],[201,140],[192,147],[192,159],[201,167],[201,178],[201,193],[224,193],[231,200],[238,196],[254,180]],[[226,149],[221,149],[221,135],[230,135]],[399,357,357,357,359,359,355,355,353,353,353,353]),
- block([[201,215],[213,215],[224,215],[230,211],[236,216],[236,240],[216,240],[201,240]],[],[331,333,335,335,335,343,333]),
+ // The supplied east-up food-court plan orders this row from Chipyard to the restrooms.
+ block([[126,97],[126,106],[133,115],[153,115],[161,124],[172,124],[185,124],[198,124],[209,114],[230,114]],[[230,92],[207,92],[207,97]],[375,375,375,371,369,367,365,363,399]),
+ // Yanagi, Mexican Dan's, Kaboby, Perry's, Swensen's, Julius and Sandwiches share this cluster.
+ // A wrapping frontage still has one principal sign, chosen on the public seating/passage side.
+ block([[230,120],[211,120],[201,133],[201,140],[192,147],[192,159],[201,167],[201,178],[201,193],[224,193],[231,200],[238,196],[254,180]],[[226,149],[221,149],[221,135],[230,135]],[361,361,361,359,357,357,355,353,343,341,341,341],{361:1,357:4}),
+ // The island's rear/service edges are walls, not additional restaurant fronts.
+ block([[201,215],[213,215],[224,215],[230,211],[236,216]],[[236,240],[216,240],[201,240]],[331,333,335,335],{335:2}),
  block([[230,211],[230,204],[237,204],[255,185],[260,185]],[[270,196],[270,240],[237,240],[237,215]],[337,337,337,337]),
  block([[201,241],[201,252],[192,263],[192,280],[192,294],[192,308],[192,322],[192,330],[202,342],[216,355],[216,369]],[[265,369],[265,350],[271,350],[271,241]],[329,329,325,321,317,313,313,306,305,301])
  ]
@@ -242,7 +246,8 @@ export function shopFace(b,i){
  const f=blocks.findIndex(rows=>rows.includes(b)),approach=point(.5,.70);
  const open=b!==arcade && w>=3 && inside(...point(.5,-1.45),b.poly) && inside(...approach,outer[f])
   && !blocks[f].some(other=>other!==b&&inside(...approach,other.poly));
- const half=Math.min(.31,1.05/w);
+ // Perry's compact frontage retains a one-metre entry between its serving counters.
+ const half=Math.min(.31,(b.ids[i]===355?.50:1.05)/w);
  const windows=open?[[0,.5-half],[.5+half,1]]:[[0,1]];
  return {point,open,w,windows};
 }
@@ -517,8 +522,8 @@ export const places=[
  {id:"gallery",name:"Second-floor balcony",level:1,p:[150,241],target:[138,161],pitch:.10},
  {id:'simply-italian',name:'Simply Italian · Pink neon sign',suite:205,level:1,p:[201.17741935483872,364.741935483871],target:[211.5,357],pitch:.50,fov:65},
  {id:"food",name:"Food court",level:2,p:[190,178],target:[218,197],pitch:-.045},
- {id:"perrys-pizza",name:"Perry’s Pizza counter",level:2,p:[197.1,179],target:[201,180],pitch:-.10},
- {id:"orange-julius",name:"Orange Julius counter",level:2,p:[226,231.3],target:[226,240],pitch:-.12},
+ {id:"perrys-pizza",name:"Perry’s Pizza counter",level:2,p:[197.1,172.5],target:[201,172.5],pitch:-.10},
+ {id:"orange-julius",name:"Orange Julius counter",level:2,p:[212.5,201],target:[212.5,193],pitch:-.12},
  {id:"food-court-signs",name:"Food court storefronts",level:2,p:[172,144],target:[198,156],pitch:.14},
  {id:'food-court-seating',name:'Food court seating',level:2,p:[190,178],target:[150,146],pitch:-.04090980153962186,fov:75},
  {id:"arcade",name:"Time-Out arcade",level:2,p:[243.1,191.7],target:[251.5,199.7],pitch:.11,fov:80},

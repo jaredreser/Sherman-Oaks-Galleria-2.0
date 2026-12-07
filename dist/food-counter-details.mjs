@@ -246,13 +246,12 @@ export function createFoodCounterDetails({at,add,material,trim}){
   }
   return function drawFoodCounter(id,point,w,base,windows){
     if(id!==343&&id!==355)return false;
-    // The south elevation of the Julius block abuts the neighboring suite wall.
-    // Serve from the interior side of that same mapped counter run.
     const citrus=id===343;
     for(const [index,[lo,hi]] of windows.entries()){
       const width=(hi-lo)*w;
       if(width<.30)continue;
-      const anchor=(u,d)=>citrus?point(hi-(hi-lo)*u,-.855-d):point(lo+(hi-lo)*u,d);
+      // Every serving bay follows the selected public face, including Julius.
+      const anchor=(u,d)=>point(lo+(hi-lo)*u,d);
       const origin=anchor(0,0),end=anchor(1,0);
       const yaw=-Math.atan2(end[1]-origin[1],end[0]-origin[0]);
       const orientation=new T.Quaternion().setFromAxisAngle(up,yaw);
@@ -277,6 +276,8 @@ export function createFoodCounterDetails({at,add,material,trim}){
       block(null,0,-.397,.994,span+.014,.061,.663);
       block('paper',0,-.393,1.031,span+.017,.023,.650);
       if(citrus){
+        // Two serving bays keep the full-size drinks clear of the central entry.
+        const compact=span<4.6,fruitCenter=compact?Math.min(.90,span/2-.30):1.965;
         const cup=(x,d,height,turn=0,straw=true)=>{
           const diameter=height*.62;
           place('cup','cup',x,d,1.043+height/2,diameter,height,diameter,turn);
@@ -291,7 +292,8 @@ export function createFoodCounterDetails({at,add,material,trim}){
         const menuW=Math.min(3.1,span*.55);
         block('dark',0,-.650,2.28,menuW+.064,1.02,.076);
         face('citrusMenu',0,-.609,2.28,menuW,.957);
-        for(const x of [-span*.355,-span*.265]){
+        const blenders=compact?[-span*.40,-span*.22]:[-span*.355,-span*.265];
+        for(const x of blenders){
           block('gasket',x,-.44,1.151,.37,.216,.36);
           block(null,x,-.452,1.255,.39,.044,.372);
           block('drink',x,-.477,1.483,.324,.406,.30);
@@ -303,17 +305,20 @@ export function createFoodCounterDetails({at,add,material,trim}){
           block('dark',x,-.238,1.313,.045,.068,.037);
           block(null,x,-.280,1.075,.21,.026,.13);
         }
-        cup(-.66,-.22,.205,.18);cup(-.46,-.38,.229,-.19);cup(-.28,-.235,.18,.2);
-        cup(.53,-.29,.226,-.16);cup(.77,-.36,.184,.33);
+        const drinks=compact?
+          [[-.74,-.165,.205,.18],[-.49,-.175,.229,-.19],[-.24,-.165,.18,.2],[.01,-.175,.226,-.16],[.26,-.165,.184,.33]]:
+          [[-.66,-.22,.205,.18],[-.46,-.38,.229,-.19],[-.28,-.235,.18,.2],[.53,-.29,.226,-.16],[.77,-.36,.184,.33]];
+        for(const args of drinks)cup(...args);
         // The rolled rims on each nested cup remain visible above its sleeve.
-        for(const [x,d,n] of [[1.12,-.45,7],[1.37,-.43,5]]){
+        const stacks=compact?[[.20,-.45,7],[.41,-.43,5]]:[[1.12,-.45,7],[1.37,-.43,5]];
+        for(const [x,d,n] of stacks){
           place('cup','cup',x,d,1.15,.149,.214,.149,-.38);
           for(let j=0;j<n;j++)disc('paper',x,d,1.254+j*.012,.15,.008);
         }
         for(const [x,d,dy] of [[1.84,-.43,0],[1.97,-.39,0],[2.09,-.44,0],[1.89,-.50,.076],[2.03,-.51,.08]]){
-          place('fruit','tangerine',x,d,1.13+dy,.137,.134,.139);
+          place('fruit','tangerine',fruitCenter+x-1.965,d,1.13+dy,.137,.134,.139);
         }
-        block('green',1.965,-.452,1.07,.57,.054,.30);
+        block('green',fruitCenter,-.452,1.07,.57,.054,.30);
       }else{
         const large=width>.96,openEdge=index===0?1:-1;
         if(large){

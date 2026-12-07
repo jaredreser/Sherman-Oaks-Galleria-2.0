@@ -79,7 +79,8 @@ for(const prop of props){
 }
 {
  const {progress,observer}=fresh(),prop=props.find(p=>p.id==='perrys-shift');
- const state=stateAt(prop,'photo',{gx:prop.p[0]+4.5,gz:prop.p[1]+2.5});
+ // Stand inside the Perry entrance, where the counter jamb separates the nearby viewpoint.
+ const state=stateAt(prop,'photo',{gx:prop.p[0]+5.1,gz:prop.p[1]-2.65});
  state.yaw=Math.atan2(prop.target[0]-state.gx,state.gz-prop.target[1]);
  assert.ok(Math.hypot(state.gx-prop.p[0],state.gz-prop.p[1])*SCALE<1.8,'Nearby point is inside discovery radius');
  assert.equal(heightAt(state.gx,state.gz,state.height),state.height,'Other side of divider has a valid floor');

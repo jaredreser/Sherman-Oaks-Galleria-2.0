@@ -291,6 +291,7 @@ export function buildMall(worldScene) {
    const {point,open,w,windows}=shopFace(b,i);
    const a=point(0),c=point(1);
    const id=b.ids[i],name=suiteName(id),wall=palette[id%palette.length],isArc=b===arcade;
+   const mainSign=(b.signFaces?.[id]??longest.get(id))===i;
    const changing=hasStockEraChange(id)||hasTenantEraChange(id);
    // Suite 251's east face is a window opening in the perimeter wall.
    if(id===251&&b.front[i][0]===250&&b.front[i+1][0]===250)continue;
@@ -303,8 +304,8 @@ export function buildMall(worldScene) {
    panel(point(0,.11),point(1,.11),base+RISE-.83,.08,.1,isArc?pink:trim);
    if(isArc)continue;
    const foodRow=[355,357,359].includes(id);
-   if(foodRow){
-    // The ribbed valance continues around each bend above the food counters.
+   if(foodRow&&mainSign){
+    // Frame the serving face; unlettered side returns keep ordinary architectural trim.
     const n=Math.ceil(w/.14);
     panel(point(0,.024),point(1,.024),base+3.89,1.08,.18,foodTimber);
     for(let k=0;k<n;k++){
@@ -348,18 +349,9 @@ export function buildMall(worldScene) {
     panel(point(windows[0][1],-.15),point(windows[1][0],-.15),base+3.2,.09,.13,brass);
     box(point(.5,-1.35),base+RISE-.44,.68,.08,.44,glow);
    }
-   // Keep the primary sign and suspended menu on each counter's original face.
-   const mainSign=id===357?i===b.ids.lastIndexOf(id):id===359?i===b.ids.indexOf(id):longest.get(id)===i;
-   // Their angled return fascias also carry the same tenant's lettering.
-   // Perry's already spans both collinear bays with one continuous sign below.
-   if(!mainSign && (id===357||id===359) && w>1.7)storefrontSign(point,w,base,id,name);
+   // One principal wordmark per tenant, including storefronts that turn a corner.
    if((name||suiteName(id,'brick')) && id!==350 && mainSign && w>1.7){
-    if(id===355 && i>0 && b.ids[i-1]===id){
-     // Both pizzeria bays lie on one straight wall and share one continuous sign.
-     const fullWidth=w+lengths[i-1]*SCALE;
-     const across=(t,offset)=>point(1-(1-t)*fullWidth/w,offset);
-     storefrontSign(across,fullWidth,base,id,name);
-    }else if(hasTenantEraChange(id)){
+    if(hasTenantEraChange(id)){
      if(suiteName(id,'brick'))variant(original,()=>storefrontSign(point,w,base,id,suiteName(id,'brick'),'brick'));
      if(name)variant(renovated,()=>storefrontSign(point,w,base,id,name,'photo'));
     }else storefrontSign(point,w,base,id,name);
