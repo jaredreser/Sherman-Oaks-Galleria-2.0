@@ -1,7 +1,15 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Roadside billboards, 20 / 20 Video and the Hayvenhurst ranch (release 130)
+## A north-facing house at the end of Hayvenhurst (release 131)
+
+A third photo-inspired house closes the southern end of Hayvenhurst, between the two existing homes and facing north up the street. Its cream-white walls, low hipped roof, brick base, white divided-light windows and west-side garage follow the supplied reference. A broad brick staircase rises through the planted front garden to the recessed entrance, with low retaining walls, brick piers and mature shade trees.
+
+The walking approach joins the existing street-end apron, and a gently turning driveway reaches the garage. Shared plan geometry supplies the visible steps and slopes, walking and vehicle support, roof clearance and tree collision. A new **Hayvenhurst end house** viewpoint and discovery are available in all three developed eras.
+
+The [release preview](tools/reference/hayvenhurst-end-house-131-preview.jpg) and [verification receipt](tools/reference/hayvenhurst-end-house-131-checks.json) record the model, neighboring-house access and updated still views. Native review lighting is approximate and does not measure browser GPU performance.
+
+## Previous update: Roadside billboards, 20 / 20 Video and the Hayvenhurst ranch (release 130)
 
 The All Valley Karate Championship billboard now stands **just east of IHOP**, facing Ventura traffic. This follows Jared's last placement instruction for that sign. The Casa de Cadillac billboard moves **just west of Valley Cleaners**. Both retain their existing supplied artwork, steel frames, lights and era availability.
 

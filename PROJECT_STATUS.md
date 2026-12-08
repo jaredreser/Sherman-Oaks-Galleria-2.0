@@ -9,7 +9,14 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Billboards, 20 / 20 Video and the Hayvenhurst ranch (release 130)
+## Current update: North-facing house at southern Hayvenhurst (release 131)
+
+- `hayvenhurst-end-house-plan.mjs` and `hayvenhurst-end-house.mjs` add the third house at the street's southern end, facing north between the retained east and west homes. The supplied photo guides the white ranch exterior, low hip roof, brick base, divided-light windows, recessed entry, broad brick stairs, raised garden, brick piers and mature trees. The garage is on the viewer's right, on the west side of the new house.
+- The plan owns the hard surfaces, walking and driveway approaches, stairs, walls, roof planes and tree stems. District walking, driving, flight, camera clearance, the regional map, the exploration catalog and the `hayvenhurst-end-house` shared daytime bookmark use that plan. Generic building render and flight-height paths exclude the dedicated house.
+- The road's existing southern apron connects to the new approaches through local sidewalk openings. The road outline, map bounds, both neighboring homes and all 343 existing district palms remain. The body leaves the retained truck route south of the older house clear.
+- The [release preview](tools/reference/hayvenhurst-end-house-131-preview.jpg) and [combined checks](tools/reference/hayvenhurst-end-house-131-checks.json) document the finished layout, focused access/geometry tests and fallback maintenance. Native lighting is approximate; browser GPU performance is not asserted.
+
+## Previous update: Billboards, 20 / 20 Video and the Hayvenhurst ranch (release 130)
 
 - The last requested Karate Kid placement takes precedence: the All Valley billboard is just east of IHOP, at its local `[29,12]` position, with the same south-facing Ventura yaw. The Cadillac billboard is at `[821,496]`, west of Valley Cleaners. Original artwork, hardware and era gates remain. `plantingP` retains the old billboard reservations during deterministic tree seeding so relocating the signs cannot renumber or restyle other palms.
 - `twenty-video-plan.mjs` and `twenty-video.mjs` add a closed 21.7 m square exterior north of Costco, building bounds `[790,-1985,860,-1915]`. Four outward-facing signs carry the exact name **20 / 20 Video**. A single 1024 by 512 atlas serves the signs and window posters. Its L-shaped lot connects to Costco's north parking edge at z=-1870 and preserves the palm in the southwest green corner. The `twenty-video` bookmark and discovery work in all developed eras.

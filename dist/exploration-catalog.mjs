@@ -21,6 +21,7 @@ import {fireStationPlan} from './fire-station-plan.mjs';
 import {sepulvedaApartments} from './sepulveda-apartments-plan.mjs';
 import {hayvenhurstHouse} from './hayvenhurst-house-plan.mjs';
 import {hayvenhurstRanch} from './hayvenhurst-ranch-plan.mjs';
+import {hayvenhurstEndHouse} from './hayvenhurst-end-house-plan.mjs';
 import {twentyVideo} from './twenty-video-plan.mjs';
 import {easternHouse} from './eastern-house-plan.mjs';
 import {newcastleTowers} from './newcastle-towers-plan.mjs';
@@ -82,6 +83,7 @@ const areas=[
  area(sepulvedaApartments.id,sepulvedaApartments.name,sepulvedaApartments.discovery,developed,9),
  area(hayvenhurstHouse.id,hayvenhurstHouse.name,hayvenhurstHouse.discovery,developed,7),
  area(hayvenhurstRanch.id,hayvenhurstRanch.name,hayvenhurstRanch.discovery,developed,7),
+ area(hayvenhurstEndHouse.id,hayvenhurstEndHouse.name,hayvenhurstEndHouse.discovery,developed,7),
  area(twentyVideo.id,twentyVideo.name,twentyVideo.visitorStop,developed,11),
  area(easternHouse.id,easternHouse.name,easternHouse.discovery,developed,7),
  area(newcastleTowers.id,newcastleTowers.name,newcastleTowers.discovery,developed,5),

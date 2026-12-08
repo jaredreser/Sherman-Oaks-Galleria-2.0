@@ -51,6 +51,7 @@ import {buildFireStation} from './fire-station.mjs';
 import {buildSepulvedaApartments} from './sepulveda-apartments.mjs';
 import {buildHayvenhurstHouse} from './hayvenhurst-house.mjs';
 import {buildHayvenhurstRanch} from './hayvenhurst-ranch.mjs';
+import {buildHayvenhurstEndHouse} from './hayvenhurst-end-house.mjs';
 import {buildEasternHouse} from './eastern-house.mjs';
 import {buildNewcastleTowers} from './newcastle-towers.mjs';
 import {buildCourtyardApartments} from './courtyard-apartments.mjs';
@@ -358,7 +359,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   }
   if(b.id==='castle-park')return; // The complete enterable park is built below.
   if(b.id==='fire-station-88')return; // The station exterior and forecourt are built below.
-  if(b.id==='sepulveda-apartments'||b.id==='hayvenhurst-house'||b.id==='hayvenhurst-ranch'||b.id==='twenty-video'||b.id==='eastern-house'||b.id==='newcastle-towers'||b.id==='courtyard-apartments')return; // Dedicated shared exteriors below.
+  if(b.id==='sepulveda-apartments'||b.id==='hayvenhurst-house'||b.id==='hayvenhurst-ranch'||b.id==='hayvenhurst-end-house'||b.id==='twenty-video'||b.id==='eastern-house'||b.id==='newcastle-towers'||b.id==='courtyard-apartments')return; // Dedicated shared exteriors below.
   if(b.id==='motor-inn-wing')return; // Drawn with the motor inn and its covered court entrance.
   if(b.id==='motor-inn-777'){
    buildMotorInn({canvasMap,material,slab,box,beam,panel,add,at,quad,iron,white,wood,curb,dark,paint});return;
@@ -522,6 +523,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  buildSepulvedaApartments(boulevardKit);
  buildHayvenhurstHouse(boulevardKit);
  buildHayvenhurstRanch(boulevardKit);
+ buildHayvenhurstEndHouse(boulevardKit);
  buildEasternHouse(boulevardKit);
  buildNewcastleTowers(boulevardKit);
  buildCourtyardApartments(boulevardKit);

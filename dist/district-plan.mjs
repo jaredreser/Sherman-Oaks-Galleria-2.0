@@ -40,6 +40,7 @@ import {fireStationPlan,fireStationHeight} from './fire-station-plan.mjs';
 import {sepulvedaApartments,apartmentHeight} from './sepulveda-apartments-plan.mjs';
 import {hayvenhurstHouse,southernHouseHeight} from './hayvenhurst-house-plan.mjs';
 import {hayvenhurstRanch,ranchHeight} from './hayvenhurst-ranch-plan.mjs';
+import {hayvenhurstEndHouse,endHouseHeight} from './hayvenhurst-end-house-plan.mjs';
 import {easternHouse,easternHouseHeight} from './eastern-house-plan.mjs';
 import {newcastleTowers,newcastleHeight} from './newcastle-towers-plan.mjs';
 import {courtyardApartments,courtyardHeight} from './courtyard-apartments-plan.mjs';
@@ -107,6 +108,7 @@ export const districtBuildings = [
  {id:sepulvedaApartments.id,label:sepulvedaApartments.name,bounds:sepulvedaApartments.building,outline:sepulvedaApartments.outline,floors:2},
  {id:hayvenhurstHouse.id,label:hayvenhurstHouse.name,bounds:hayvenhurstHouse.building,outline:hayvenhurstHouse.outline,floors:2},
  {id:hayvenhurstRanch.id,label:hayvenhurstRanch.name,bounds:hayvenhurstRanch.building,outline:hayvenhurstRanch.outline,floors:1},
+ {id:hayvenhurstEndHouse.id,label:hayvenhurstEndHouse.name,bounds:hayvenhurstEndHouse.building,outline:hayvenhurstEndHouse.outline,floors:1},
  {id:twentyVideo.id,label:twentyVideo.name,bounds:twentyVideo.building,outline:twentyVideo.buildingOutline,floors:1},
  {id:easternHouse.id,label:easternHouse.name,bounds:easternHouse.building,outline:easternHouse.outline,floors:2},
  {id:newcastleTowers.id,label:newcastleTowers.name,bounds:newcastleTowers.building,outline:newcastleTowers.outline,floors:3},
@@ -161,6 +163,7 @@ export const regionalPlaces=[
  sepulvedaApartments.visitorStop,
  hayvenhurstHouse.visitorStop,
  hayvenhurstRanch.visitorStop,twentyVideo.visitorStop,
+ hayvenhurstEndHouse.visitorStop,
  easternHouse.visitorStop,
  newcastleTowers.visitorStop,newcastleTowers.courtyardStop,
  courtyardApartments.visitorStop,courtyardApartments.courtyardStop,
@@ -243,6 +246,8 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(southernHouse!==undefined)return southernHouse;
  const ranch=ranchHeight(x,z,previous);
  if(ranch!==undefined)return ranch;
+ const endHouse=endHouseHeight(x,z,previous);
+ if(endHouse!==undefined)return endHouse;
  const easternHome=easternHouseHeight(x,z,previous);
  if(easternHome!==undefined)return easternHome;
  const newcastle=newcastleHeight(x,z,previous);

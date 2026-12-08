@@ -1,6 +1,7 @@
 import {hayvenhurstRoad as road,hayvenhurstAsphalt as inner,hayvenhurstSidewalk as outer,hayvenhurstNorthAsphalt,hayvenhurstNorthSidewalk,venturaCenterZ} from './road-grid.mjs';
 import {hayvenhurstHouse} from './hayvenhurst-house-plan.mjs';
 import {hayvenhurstRanch} from './hayvenhurst-ranch-plan.mjs';
+import {hayvenhurstEndHouse} from './hayvenhurst-end-house-plan.mjs';
 import {combineStreetRegions,streetShapes} from './street-geometry.mjs';
 import {clipPrincipalStreetPaint} from './surface-streets-plan.mjs';
 
@@ -10,10 +11,11 @@ export function buildHayvenhurstRoad({shape,panel,box,beam,asphalt,curb,paint,go
  const {centerX:x,halfWidth:r,northEndZ}=road;
  const openings=[
   ...[hayvenhurstHouse.driveway.bounds,hayvenhurstHouse.approach.bounds].map(([w,n,e,s])=>[[[w-1,n],[e,n],[e,s],[w-1,s]]]),
-  ...[hayvenhurstRanch.driveway.bounds,hayvenhurstRanch.approach.bounds].map(([w,n,e,s])=>[[[w,n],[e+1,n],[e+1,s],[w,s]]])
+  ...[hayvenhurstRanch.driveway.bounds,hayvenhurstRanch.approach.bounds].map(([w,n,e,s])=>[[[w,n],[e+1,n],[e+1,s],[w,s]]]),
+  ...hayvenhurstEndHouse.curbOpenings.map(outline=>[outline])
  ];
  // The common street builder draws pavement. Sidewalks leave Ventura, the
- // north continuation and the existing house arrivals genuinely open.
+ // north continuation and all three house arrivals genuinely open.
  for(const [paving,sidewalk,north] of [[inner,outer,false],[hayvenhurstNorthAsphalt,hayvenhurstNorthSidewalk,true]]){
   for(let i=1;i<paving.length;i++){
    if(north&&i===2)continue;

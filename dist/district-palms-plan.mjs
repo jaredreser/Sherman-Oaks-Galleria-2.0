@@ -15,6 +15,7 @@ import {fireStationPlan} from './fire-station-plan.mjs';
 import {sepulvedaApartments,apartmentReservedAt} from './sepulveda-apartments-plan.mjs';
 import {hayvenhurstHouse,southernHouseReservedAt} from './hayvenhurst-house-plan.mjs';
 import {ranchReservedAt} from './hayvenhurst-ranch-plan.mjs';
+import {endHouseReservedAt} from './hayvenhurst-end-house-plan.mjs';
 import {twentyVideoReservedAt} from './twenty-video-plan.mjs';
 import {encinoMcdonalds} from './encino-mcdonalds-plan.mjs';
 import {encinoIhop} from './encino-ihop-plan.mjs';
@@ -104,7 +105,7 @@ const estateRearReserved=(x,z)=>x>=-1453&&x<=-1399&&z>=717&&z<=1193;
 // actual park paths and fixtures are checked at their new shared positions.
 const originalPalmSiteClear=(x,z)=>clearRoad(x,z)&&!protectedParcels.some(poly=>near(x,z,poly,6))&&
  !genestaParkSeedContains(x,z,2.1)&&!regionalAccessReservedAt(x,z,11)&&!estateRearReserved(x,z);
-export const districtPalmSiteClear=(x,z)=>originalPalmSiteClear(x,z)&&!apartmentReservedAt(x,z,6)&&!southernHouseReservedAt(x,z,6)&&!ranchReservedAt(x,z,6)&&!twentyVideoReservedAt(x,z,6);
+export const districtPalmSiteClear=(x,z)=>originalPalmSiteClear(x,z)&&!apartmentReservedAt(x,z,6)&&!southernHouseReservedAt(x,z,6)&&!ranchReservedAt(x,z,6)&&!endHouseReservedAt(x,z,6)&&!twentyVideoReservedAt(x,z,6);
 const candidates=[],seed=(p,zone,gelsons=false)=>{
  // Keep the established tree beside the new estate exit, moved west out of
  // its driving corridor rather than leaving a hidden stem across the gate.
@@ -147,7 +148,7 @@ for(const {p,zone,gelsons} of candidates){
 // Filter the completed original list so reserving this new garden does not
 // renumber or restyle a single retained tree elsewhere. Authored feather palms
 // share the existing five draw batches and precise stem-only collision.
-export const districtPalms=freeze([...palms.filter(p=>!apartmentReservedAt(...p.p,6)&&!southernHouseReservedAt(...p.p,6)&&!ranchReservedAt(...p.p,6)&&!twentyVideoReservedAt(...p.p,6)),...sepulvedaApartments.palms,...hayvenhurstHouse.palms]);
+export const districtPalms=freeze([...palms.filter(p=>!apartmentReservedAt(...p.p,6)&&!southernHouseReservedAt(...p.p,6)&&!ranchReservedAt(...p.p,6)&&!endHouseReservedAt(...p.p,6)&&!twentyVideoReservedAt(...p.p,6)),...sepulvedaApartments.palms,...hayvenhurstHouse.palms]);
 
 // Constant-time neighbourhood lookup. Cars and walkers only test nearby stems;
 // crowns are airy scenery, rather than invisible solid cylinders from the sky.
