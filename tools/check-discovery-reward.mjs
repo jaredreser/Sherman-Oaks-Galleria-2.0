@@ -76,9 +76,9 @@ hidden.feedback.update(snapshot(3,{eggs:['mixtape','portal'],areas:['atrium']}))
 assert.equal(hidden.shows.length,1);
 hidden.feedback.suspend();assert.equal(hidden.tasks.size,0);
 
-// Exercise real scoring: a car earns less than one displayed point; time
-// rewards occur only when the displayed score changes and stop at its cap.
-const catalog={areas:['atrium'],props:['phone'],eggs:['tape'],
+// Real discoveries still celebrate fractional gains. Repeated frames and
+// repeated actions cannot create progress or reward an elapsed duration.
+const catalog={areas:['atrium'],interactions:['browse-books','climb-rope'],props:['phone'],eggs:['tape'],
  cars:Array.from({length:40},(_,i)=>`car-${i}`),specials:['delorean'],
  eras:['brick','photo','modern','wilderness'],portals:['screen']};
 const journal=createExplorationProgress({catalog,storage:null});
@@ -87,15 +87,28 @@ journal.discover('cars','car-0');real.feedback.update(journal.snapshot());real.f
 assert.equal(journal.snapshot().percent,0);
 assert.equal(real.shows.length,1,'Fractional discoveries are rewarded');
 real.advance(DISCOVERY_REWARD_MS);
-for(let second=0;second<270;second++){journal.tick(1);real.feedback.update(journal.snapshot());real.flush()}
-assert.equal(real.shows.length,2);
-assert.equal(real.shows.at(-1).reward.discoveries,0);
-real.advance(DISCOVERY_REWARD_MS);
-for(let second=270;second<1800;second++){
- journal.tick(1);real.feedback.update(journal.snapshot());real.flush();real.advance(1000);
+const idleSnapshot=journal.snapshot();
+for(let second=0;second<1800;second++){
+ real.feedback.update(journal.snapshot());real.flush();real.advance(1000);
 }
-const atCap=real.shows.length;
-for(let second=0;second<100;second++){journal.tick(1);real.feedback.update(journal.snapshot());real.flush()}
-assert.equal(real.shows.length,atCap,'Extra playtime beyond the scoring cap stays quiet');
+assert.deepEqual(journal.snapshot(),idleSnapshot,'Thirty minutes of unchanged frames add no progress');
+assert.equal(real.shows.length,1,'Elapsed time cannot trigger a discovery reward');
+assert.equal(journal.discover('cars','car-0'),false);
+real.feedback.update(journal.snapshot());real.flush();
+assert.equal(real.shows.length,1,'Repeating a driven vehicle stays quiet');
+journal.discover('interactions','browse-books');real.feedback.update(journal.snapshot());real.flush();
+assert.equal(real.shows.length,2);
+assert.equal(real.shows.at(-1).reward.discoveries,1);
+assert.equal(real.shows.at(-1).reward.percent,10,'A completed interaction awards its discovery weight');
+real.advance(DISCOVERY_REWARD_MS);
+for(let repeated=0;repeated<100;repeated++){
+ assert.equal(journal.discover('interactions','browse-books'),false);
+ real.feedback.update(journal.snapshot());real.flush();
+}
+assert.equal(real.shows.length,2,'Repeated interactions cannot replay a reward');
+journal.discover('cars','car-1');real.feedback.update(journal.snapshot());real.flush();
+assert.equal(real.shows.length,3);
+assert.equal(real.shows.at(-1).reward.discoveries,1);
+assert.equal(real.shows.at(-1).reward.percent,10,'Another fractional discovery is rewarded without a percentage jump');
 
-console.log('Discovery rewards passed: quiet restore, fractional discoveries, group-qualified IDs, coalesced portal/vehicle awards, fixed sub-second lifetime, modal deferral, background/filming suppression, and real playtime scoring.');
+console.log('Discovery rewards passed: quiet restore, fractional discoveries, group-qualified IDs, coalesced portal/vehicle awards, fixed sub-second lifetime, modal deferral, background/filming suppression, unique interaction rewards, repeated-action silence, and no elapsed-time awards.');

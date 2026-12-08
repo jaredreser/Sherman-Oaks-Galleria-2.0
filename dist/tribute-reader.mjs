@@ -1,10 +1,10 @@
 import {valleyTributes} from './valley-tributes.mjs';
 
 const eraLabels={brick:'1980s',photo:'1990s',modern:'2000s'};
-export function createTributeReader($,progress,open){
+export function createTributeReader($,progress,open,onRead=()=>{}){
  const guide=$('tribute-list'),button=$('tribute-action');
  let near=null,selected=null;
- function show(t){selected=t;open('tribute')}
+ function show(t){selected=t;open('tribute');onRead(t)}
  function updatePrompt(t,inVehicle){
   near=t;button.hidden=!t;
   if(!t)return;

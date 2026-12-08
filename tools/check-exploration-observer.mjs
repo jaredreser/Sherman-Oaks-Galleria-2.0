@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
-import {explorationCatalog,vehicleProgressId,createExplorationObserver} from '../dist/exploration-catalog.mjs';
-import {SCALE,RISE,places,heightAt,placeForEra} from '../dist/plan.mjs';
+import {explorationCatalog,explorationRegions,vehicleProgressId,createExplorationObserver} from '../dist/exploration-catalog.mjs';
+import {SCALE,RISE,places,heightAt,placeForEra,retailRooms} from '../dist/plan.mjs';
 import {movieStops,filmObstacle} from '../dist/movie-locations.mjs';
 import {fleetHomes,createDriveState} from '../dist/driving.mjs';
 import {modernPlaces} from '../dist/modern-galleria-plan.mjs';
@@ -16,8 +16,11 @@ import {castleArcadeStop,insideCastleArcade} from '../dist/castle-arcade-plan.mj
 import {mulberryPizza} from '../dist/mulberry-pizza-plan.mjs';
 import {houseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {blockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
+import {montanaBank,montanaBankInside} from '../dist/montana-bank-plan.mjs';
+import {laReinaPlan} from '../dist/la-reina-plan.mjs';
+import {executiveParkingStops} from '../dist/executive-parking-plan.mjs';
 import {vanNuysAirport,airportPoint} from '../dist/van-nuys-airport-plan.mjs';
-import {imperialRooftop,imperialGloveStop} from '../dist/imperial-rooftop-plan.mjs';
+import {imperialRooftop,imperialGloveStop,imperialRooftopStop} from '../dist/imperial-rooftop-plan.mjs';
 import {hayvenhurstEstate} from '../dist/hayvenhurst-estate-plan.mjs';
 import {genestaPark,genestaParkPoint} from '../dist/genesta-park-plan.mjs';
 import {northRetailStops} from '../dist/north-retail-plan.mjs';
@@ -26,6 +29,9 @@ import {valleyCollegeStops} from '../dist/valley-college-plan.mjs';
 import {fashionSquareStops} from '../dist/fashion-square-plan.mjs';
 import {sepulvedaApartments} from '../dist/sepulveda-apartments-plan.mjs';
 import {hayvenhurstHouse} from '../dist/hayvenhurst-house-plan.mjs';
+import {hayvenhurstRanch} from '../dist/hayvenhurst-ranch-plan.mjs';
+import {hayvenhurstEndHouse} from '../dist/hayvenhurst-end-house-plan.mjs';
+import {twentyVideo} from '../dist/twenty-video-plan.mjs';
 import {easternHouse} from '../dist/eastern-house-plan.mjs';
 import {newcastleTowers} from '../dist/newcastle-towers-plan.mjs';
 import {courtyardApartments} from '../dist/courtyard-apartments-plan.mjs';
@@ -43,13 +49,40 @@ const stateAt=(source,era='photo',extra={})=>{
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:57,props:16,cars:fleetHomes.length,
+ {areas:68,interactions:21,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
-  eggs:31,eras:4,portals:1});
+  eggs:33,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
  assert.equal(new Set(items.map(item=>item.id)).size,items.length,`${group} IDs must be unique`);
  assert.ok(items.every(item=>typeof item.id==='string'&&item.label),`${group} needs readable labels`);
 }
+const regionIds=new Set(explorationRegions.map(region=>region.id));
+assert.equal(regionIds.size,7,'The expanded places have seven distinct regions');
+assert(explorationRegions.every(region=>region.label&&region.description),'Each region explains what to explore');
+const eraIds=new Set(explorationCatalog.eras.map(era=>era.id));
+for(const place of explorationCatalog.areas){
+ assert(regionIds.has(place.region),place.id+' belongs to exactly one known region');
+ assert(place.eras.length&&place.eras.every(era=>eraIds.has(era)),place.id+' has valid era hints');
+ assert.equal(new Set(place.eras).size,place.eras.length,place.id+' does not repeat an era');
+}
+assert.deepEqual(Object.fromEntries(explorationRegions.map(region=>[region.id,explorationCatalog.areas.filter(place=>place.region===region.id).length])),
+ {galleria:15,neighborhoods:9,shops:17,campus:7,parks:5,routes:13,wilderness:2},'Every physical area appears in one useful checklist group');
+const interactions=new Map(explorationCatalog.interactions.map(item=>[item.id,item]));
+for(const item of interactions.values()){
+ assert(item.hint&&['shops','activities'].includes(item.section),item.id+' supplies an actionable checklist hint');
+ assert(item.eras.length&&item.eras.every(era=>eraIds.has(era)),item.id+' has valid era hints');
+}
+assert.equal(explorationCatalog.interactions.filter(item=>item.section==='shops').length,13,'Only the twelve real shop rooms and electronics counter have Browse goals');
+for(const room of retailRooms){
+ const item=interactions.get('browse-'+room.id);
+ assert(item,room.slug+' has a stable browsing objective');
+ assert.deepEqual(item.eras,room.finish?[room.finish]:['brick','photo'],room.slug+' browsing follows its real tenant era');
+}
+assert.deepEqual(interactions.get('browse-electronics').eras,['brick','photo']);
+assert.match(interactions.get('browse-279').label,/Laury’s.*Metropolis/,'The clothing objective names both real era tenants');
+assert.deepEqual(explorationCatalog.interactions.filter(item=>item.section==='activities').map(item=>item.id),[
+ 'read-galleria-history','read-valley-story','greet-protector','window-seat','ride-glass-lift','ride-office-lift','climb-gym-rope','car-music'
+]);
 assert.equal(vehicleProgressId(fleetHomes[33],33),'delorean');
 assert.equal(vehicleProgressId(fleetHomes[34],34),'ecto-1');
 assert.equal(vehicleProgressId(fleetHomes[0],0),'car-0');
@@ -143,6 +176,50 @@ areaObserver.sample(stateAt(hayvenhurstHouse.discovery,'photo'));
 areaObserver.sample(stateAt(easternHouse.discovery,'photo'));
 areaObserver.sample(stateAt(newcastleTowers.discovery,'photo'));
 areaObserver.sample(stateAt(courtyardApartments.discovery,'photo'));
+// Recent homes and the video storefront retain their existing identities;
+// five already-built destinations now join the same physical visit catalog.
+const expandedAreas=[
+ [hayvenhurstRanch.id,hayvenhurstRanch.discovery],
+ [hayvenhurstEndHouse.id,hayvenhurstEndHouse.discovery],
+ [twentyVideo.id,twentyVideo.visitorStop],
+ ['ventura-bank-interior',montanaBank.interiorStop],
+ ['la-reina-theatre',laReinaPlan.visitorStop],
+ ...executiveParkingStops.map(stop=>[stop.id,stop]),
+ ['imperial-rooftop',imperialRooftopStop]
+];
+for(const [id,stop] of expandedAreas){
+ areaObserver.sample(stateAt(stop,'photo'));
+ for(const era of ['brick','photo','modern']){
+  const {progress,observer}=fresh(),visit=stateAt(stop,era);
+  assert.equal(heightAt(visit.gx,visit.gz,visit.height,0,era==='brick',era==='modern'),visit.height,id+' has actual walking support in '+era);
+  observer.sample({...visit,era:'wilderness'});observer.sample({...visit,height:visit.height+12});
+  assert(!progress.has('areas',id),id+' cannot be discovered in wilderness or from a high fly-by');
+  assert(observer.sample(visit),id+' production approach awards its visit in '+era);
+  assert(progress.has('areas',id),id+' is recorded at its real plan anchor');
+  assert.equal(observer.sample(visit),false,id+' repeated visits are deduplicated');
+ }
+}
+for(const era of ['brick','photo','modern']){
+ const {progress,observer}=fresh(),outside={p:montanaBank.point(-26.15,15.9),height:0};
+ assert.equal(montanaBankInside(...outside.p,0),false,'The bank doorway approach remains outside the lobby');
+ assert.equal(heightAt(...outside.p,0,0,era==='brick',era==='modern'),0,'The exterior bank probe is a real walking point');
+ assert(Math.hypot(outside.p[0]-montanaBank.interiorStop.p[0],outside.p[1]-montanaBank.interiorStop.p[1])*SCALE<6,'The bank exterior is within the discovery radius');
+ observer.sample(stateAt(outside,era));
+ assert(!progress.has('areas','ventura-bank-interior'),'Looking through the open bank doorway is not an interior visit');
+ for(const [id,stop] of [['executive-parking-roof',executiveParkingStops[1]],['imperial-rooftop',imperialRooftopStop]]){
+  observer.sample(stateAt(stop,era,{height:0}));
+  observer.sample(stateAt(stop,era,{height:stop.height-2.91}));
+  assert(!progress.has('areas',id),id+' cannot be found through a roof or from a lower parking deck');
+ }
+ const rooftopEdge={p:[447,89],height:imperialRooftop.height};
+ assert(Math.hypot(rooftopEdge.p[0]-imperialRooftopStop.p[0],rooftopEdge.p[1]-imperialRooftopStop.p[1])*SCALE<15,'The unsupported Imperial edge probe is inside its radius');
+ observer.sample(stateAt(rooftopEdge,era));
+ assert(!progress.has('areas','imperial-rooftop'),'Flying beside the Imperial roof at deck height is not a rooftop visit');
+ for(const house of [hayvenhurstRanch,hayvenhurstEndHouse]){
+  observer.sample(stateAt(house.visitorStop,era));
+  assert(!progress.has('areas',house.id),house.id+' still requires its actual approach rather than the distant street bookmark');
+ }
+}
 for(const era of ['brick','photo','modern']){
  const {progress,observer}=fresh(),visit=stateAt(courtyardApartments.discovery,era);
  assert.equal(heightAt(visit.gx,visit.gz,visit.height,0,era==='brick',era==='modern'),visit.height,'Courtyard apartment discovery has real walking support');
@@ -234,6 +311,7 @@ for(const [id,place,era] of [
 assert.equal(areaProgress.snapshot().counts.areas.found,explorationCatalog.areas.length,'All area targets are attainable');
 assert.equal(areaProgress.snapshot().counts.eras.found,0,'Era visits are recorded explicitly by the controller');
 assert.equal(areaProgress.snapshot().counts.portals.found,0,'Portal credit requires an actual crossing');
+assert.equal(areaProgress.snapshot().counts.interactions.found,0,'Area visits do not award an interaction before an object is used');
 for(const era of ['brick','photo','modern']){
  const {observer,progress}=fresh(),interior={p:gelsonsMarket.interiorCenter,height:0};
  observer.sample(stateAt(gelsonsMarket.visitorStop,era));
@@ -398,4 +476,4 @@ for(const era of ['brick','photo','modern']){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 57 reachable areas including the courtyard apartments, Newcastle Towers, the eastern neighborhood house, southern Hayvenhurst house, Sepulveda apartments, Fashion Square and its center court, Valley College, Monarch Stadium, six branded stores, Genesta Park and the basin, 31 Easter eggs including the moved rooftop glove, retained estate discovery, floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');
+console.log('Exploration observer checks passed: 68 reachable areas in seven regions, including all three southern Hayvenhurst houses, 20 / 20 Video, the bank lobby, La Reina frontage, Executive parking and roof, and Imperial helipad; 21 era-aware interaction objectives, 33 Easter eggs, retained floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');

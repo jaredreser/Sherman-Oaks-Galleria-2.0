@@ -1715,7 +1715,7 @@ console.log('A-Team controller passed: real placement button/callbacks, slow-spe
  assert.equal(plan.baseHeightAt(...photoHole,0,0,false,false),null);
  carve(photoHole);const photoCells=worldDamage.stats.activeCells;
  assert(photoCells>0);assert(ef.changeFinish('brick'));assert.equal(worldDamage.stats.activeCells,brickCells);
- ef.recordDiscovery('eggs','roof-mixtape');e.progress.tick(1,true);
+ ef.recordDiscovery('eggs','roof-mixtape');
  const journal=e.progress.snapshot();assert(e.progress.has('eggs','roof-mixtape'));
  Object.assign(car,driving.createDriveState({...driving.fleetHomes[0],p:brickHole,y:0,yaw:0}));
  const ghost=e.cars[powerSlot('ecto-1')];Object.assign(ghost,driving.createDriveState({...driving.fleetHomes[powerSlot('ecto-1')],p:brickHole,y:0,yaw:0}));
@@ -1731,7 +1731,7 @@ console.log('A-Team controller passed: real placement button/callbacks, slow-spe
  assert.equal(shortcut.hidden,true,'Repair hides the shortcut when this era is clean');
  assert.equal(e.driving,-1);assert.equal(worldDamage.stats.activeCells,0);
  assert.equal(worldDamage.stats.storedCells,photoCells,'Restoring one era must preserve all openings in the other era');
- assert.deepEqual(e.progress.snapshot(),journal,'Repairing scenery must preserve discoveries and active play time');
+ assert.deepEqual(e.progress.snapshot(),journal,'Repairing scenery must preserve all discovery goals');
  assert.deepEqual([car.x,car.z],driving.fleetHomes[0].p,'Restoration must rehome cars inside repaired buildings');
  assert.deepEqual([ghost.x,ghost.z],brickHole,'Automatic ghost driving may safely remain inside repaired geometry');
  const arrival=plan.grid([e.x,e.z]);assert(Number.isFinite(ef.walkHeight(...arrival,e.y)));assert(!ef.otherObstacle(...arrival,e.y));

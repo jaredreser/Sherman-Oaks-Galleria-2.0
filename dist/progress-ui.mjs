@@ -1,12 +1,17 @@
-// A compact, spoiler-free view of the local exploration journal.
+// The journal lists public destinations and real activities. Hidden discoveries
+// stay as aggregate counts; every checklist row reflects the saved journal.
 import {createDiscoveryReward} from './discovery-reward.mjs';
 const rows=[
- ['time','Active play'],['areas','Places explored'],['props','Movie props'],
- ['eggs','Easter eggs'],['cars','Cars driven'],['specials','Specialty vehicles'],
- ['travel','Time travel and portals']
+ ['props','Movie props','Look closely at movie details in the 1980s and 1990s.'],
+ ['eggs','Easter eggs','Play the arcade games, follow the bicycle trail, and investigate the rooftop mixtape and other surprises.'],
+ ['cars','Vehicles driven','Drive each different vehicle a short distance.'],
+ ['specials','Specialty vehicles','Find the special vehicles, then take each for a drive or flight.'],
+ ['travel','Time travel and portals','Visit each era and cross the theater’s unusual screen.']
 ];
+const eraLabels={brick:'1980s',photo:'1990s',modern:'2000s',wilderness:'1880s'};
 const finite=value=>Number.isFinite(value)?Math.max(0,value):0;
 const percent=value=>Math.min(100,Math.max(0,Math.floor(finite(value))));
+const items=value=>Array.isArray(value)?value:[];
 function text(node,value){if(node.textContent!==value)node.textContent=value}
 function attr(node,name,value){if(node.getAttribute(name)!==value)node.setAttribute(name,value)}
 function fill(node,value){const width=`${percent(value)}%`;if(node.style.width!==width)node.style.width=width}
@@ -14,9 +19,12 @@ function count(value,fallback=0){
  const total=Math.floor(finite(value?.total??fallback));
  return `${Math.min(total,Math.floor(finite(value?.found)))} / ${total}`;
 }
+function erasFor(entry){
+ return items(entry.eras).map(id=>eraLabels[id]).filter(Boolean).join(' · ');
+}
 
-export function createProgressUI({button,content}){
- const doc=content.ownerDocument;
+export function createProgressUI({button,content,catalog={},regions=[]}){
+ const doc=content.ownerDocument,areas=items(catalog.areas),interactions=items(catalog.interactions);
  const element=(tag,className,value)=>{
   const node=doc.createElement(tag);
   if(className)node.className=className;
@@ -31,8 +39,7 @@ export function createProgressUI({button,content}){
  button.type='button';
  button.setAttribute('aria-haspopup','dialog');
  button.setAttribute('aria-controls','panel');
- const buttonText=element('span','progress-meter-label');
- const buttonBar=bar();
+ const buttonText=element('span','progress-meter-label'),buttonBar=bar();
  button.replaceChildren(buttonText,buttonBar.track);
  const reward=createDiscoveryReward({button});
 
@@ -40,44 +47,109 @@ export function createProgressUI({button,content}){
  const heading=element('h3','progress-summary');
  heading.id='progress-summary';heading.tabIndex=-1;
  const totalText=element('strong','progress-total');
- heading.append(totalText,element('span','progress-complete','complete'));
- const minutes=element('p','progress-minutes');
- overview.append(heading,minutes);
- const list=element('ul','progress-categories');
- const categoryNodes=new Map();
- for(const [id,label] of rows){
+ heading.append(totalText,element('span','progress-complete','explored'));
+ const goals=element('p','progress-goals');
+ overview.append(heading,goals);
+ const lead=element('p','progress-lead','Visit places and try the things you find. Every goal counts once.');
+ const note=element('p','progress-era-note','Some goals belong to a particular era.');
+ const priorities=element('div','progress-priorities'),priorityNodes=new Map();
+ for(const [id,label] of [['areas','Places to visit'],['interactions','Things to try']]){
+  const card=element('div','progress-focus-card');card.setAttribute('data-category',id);
+  const title=element('p','progress-focus-label',label),detail=element('strong','progress-focus-count'),meter=bar();
+  card.append(title,detail,meter.track);priorities.append(card);
+  priorityNodes.set(id,{detail,fill:meter.value});
+ }
+ const section=(id,title)=>{
+  const node=element('section','progress-section'),heading=element('h3','progress-section-heading',title);
+  heading.id=id;node.setAttribute('aria-labelledby',id);node.append(heading);
+  return node;
+ };
+ const places=section('progress-places-heading','Explore by region');
+ const activities=section('progress-activities-heading','Choose something to try');
+ const checklistNodes=[],objectiveNodes=[];
+ function checklist(parent,group,id,label,description,entries){
+  if(!entries.length)return;
+  const details=element('details','progress-group'),summary=element('summary','progress-group-summary');
+  details.setAttribute('data-category',group);details.setAttribute('data-section',id);
+  const arrow=element('span','progress-disclosure','›');arrow.setAttribute('aria-hidden','true');
+  const caption=element('span','progress-group-label',label),detail=element('span','progress-group-count');
+  summary.append(arrow,caption,detail);details.append(summary);
+  if(description)details.append(element('p','progress-group-description',description));
+  const list=element('ul','progress-objectives');
+  for(const entry of entries){
+   const row=element('li','progress-objective'),body=element('div','progress-objective-body');
+   row.setAttribute('data-goal',entry.id);row.setAttribute('data-category',group);
+   body.append(element('span','progress-objective-label',entry.label));
+   const era=erasFor(entry);
+   if(era)body.append(element('span','progress-objective-era',era));
+   if(entry.hint)body.append(element('p','progress-objective-hint',entry.hint));
+   const status=element('span','progress-objective-status');
+   row.append(body,status);list.append(row);
+   objectiveNodes.push({row,status,group,id:entry.id});
+  }
+  details.append(list);parent.append(details);
+  checklistNodes.push({detail,group,ids:entries.map(entry=>entry.id)});
+ }
+ const groupedAreas=new Set();
+ for(const region of items(regions)){
+  const entries=areas.filter(entry=>entry.region===region.id);
+  for(const entry of entries)groupedAreas.add(entry.id);
+  checklist(places,'areas',region.id,region.label,region.description,entries);
+ }
+ checklist(places,'areas','other','More places','Explore these destinations as you travel.',areas.filter(entry=>!groupedAreas.has(entry.id)));
+ checklist(activities,'interactions','shops','Shop collections','Step inside a shop and browse its collection.',interactions.filter(entry=>entry.section==='shops'));
+ checklist(activities,'interactions','activities','Other activities','Use the nearby action, then follow the goal below.',interactions.filter(entry=>entry.section!=='shops'));
+
+ const discoveries=section('progress-discoveries-heading','More discoveries');
+ const list=element('ul','progress-categories'),categoryNodes=new Map();
+ for(const [id,label,hint] of rows){
   const row=element('li','progress-category'),line=element('div','progress-category-line');
-  const caption=element('span','progress-category-label',label),detail=element('span','progress-count');
-  const meter=bar();
-  line.append(caption,detail);row.append(line,meter.track);list.append(row);
+  row.setAttribute('data-category',id);
+  const caption=element('span','progress-category-label',label),detail=element('span','progress-count'),meter=bar();
+  line.append(caption,detail);row.append(line,meter.track,element('p','progress-category-hint',hint));list.append(row);
   categoryNodes.set(id,{detail,fill:meter.value});
  }
- const note=element('p','progress-note','Discoveries make up most of your progress. Active play adds a small amount, up to 30 minutes.');
- const saved=element('p','progress-save');
- saved.setAttribute('role','status');
- content.replaceChildren(overview,list,note,saved);
+ discoveries.append(list);
+ const saved=element('p','progress-save');saved.setAttribute('role','status');
+ content.replaceChildren(overview,lead,note,priorities,places,activities,discoveries,saved);
 
+ // Build once, update text and state in place. An open checklist, its scroll
+ // position and focused summary survive the regular progress repaint.
  function render(snapshot={}){
   const complete=percent(snapshot.percent),counts=snapshot.counts||{};
-  const activeMinutes=finite(snapshot.activeMinutes??finite(snapshot.activeSeconds)/60);
-  const wholeMinutes=Math.floor(activeMinutes),goal=Math.max(1,Math.round(finite(snapshot.activeMinutesGoal)||30));
+  const byId=new Map(items(snapshot.categories).map(category=>[category.id,category]));
+  const found={areas:new Set(items(snapshot.discovered?.areas)),interactions:new Set(items(snapshot.discovered?.interactions))};
+  const fallbackGoals=areas.length+interactions.length+items(catalog.props).length+items(catalog.eggs).length+
+   items(catalog.cars).length+items(catalog.specials).length*2+items(catalog.eras).length+items(catalog.portals).length;
+  const totalGoals=Math.floor(finite(snapshot.totalGoals??fallbackGoals));
+  const totalFound=Math.min(totalGoals,Math.floor(finite(snapshot.totalFound)));
   text(buttonText,`Explored ${complete}%`);
-  attr(button,'aria-label',`Open your progress, ${complete} percent complete`);
-  fill(buttonBar.value,complete);
-  text(totalText,`${complete}%`);
-  text(minutes,activeMinutes>0&&activeMinutes<1?'Less than 1 active minute':`${wholeMinutes} active minute${wholeMinutes===1?'':'s'}`);
-  const byId=new Map((snapshot.categories||[]).map(category=>[category.id,category]));
+  attr(button,'aria-label',`Open exploration journal, ${complete} percent explored`);
+  fill(buttonBar.value,complete);text(totalText,`${complete}%`);
+  text(goals,`${totalFound} of ${totalGoals} goals complete`);
+  for(const [id,nodes] of priorityNodes){
+   const category=byId.get(id),entries=id==='areas'?areas:interactions;
+   text(nodes.detail,count(counts[id]||category,entries.length));
+   fill(nodes.fill,finite(category?.progress)*100);
+  }
+  for(const {detail,group,ids} of checklistNodes){
+   const completed=ids.filter(id=>found[group].has(id)).length;
+   text(detail,`${completed} / ${ids.length}`);
+   attr(detail,'aria-label',`${completed} of ${ids.length} complete`);
+  }
+  for(const {row,status,group,id} of objectiveNodes){
+   const done=found[group].has(id);
+   attr(row,'data-complete',String(done));
+   text(status,done?'Done':group==='areas'?'To visit':'To try');
+  }
   for(const [id] of rows){
    const category=byId.get(id),nodes=categoryNodes.get(id);
    let detail;
-   if(id==='time')detail=`${Math.min(wholeMinutes,goal)} / ${goal} min`;
-   else if(id==='specials')detail=`Found ${count(counts.specialFound,7)} · Driven ${count(counts.specialDriven,7)}`;
-   else if(id==='travel')detail=`Eras ${count(counts.eras,4)} · Portals ${count(counts.portals,1)}`;
-   else detail=count(counts[id]||category);
-   text(nodes.detail,detail);
-   fill(nodes.fill,finite(category?.progress)*100);
+   if(id==='specials')detail=`Found ${count(counts.specialFound,items(catalog.specials).length)} · Driven ${count(counts.specialDriven,items(catalog.specials).length)}`;
+   else if(id==='travel')detail=`Eras ${count(counts.eras,items(catalog.eras).length)} · Portals ${count(counts.portals,items(catalog.portals).length)}`;
+   else detail=count(counts[id]||category,items(catalog[id]).length);
+   text(nodes.detail,detail);fill(nodes.fill,finite(category?.progress)*100);
   }
-  text(note,`Discoveries make up most of your progress. Active play adds a small amount, up to ${goal} minutes.`);
   const persists=snapshot.storageAvailable===true&&snapshot.sessionOnly!==true;
   text(saved,persists?'Saved on this device':'Progress lasts for this visit');
   reward.update(snapshot);

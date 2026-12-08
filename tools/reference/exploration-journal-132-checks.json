@@ -1,0 +1,238 @@
+{
+  "release": 132,
+  "status": "PASS",
+  "scope": "Replace elapsed-play completion with a regional exploration journal and successful action goals",
+  "catalog": {
+    "places": 68,
+    "regions": 7,
+    "interactions": 21,
+    "shopCollections": 13,
+    "otherActivities": 8,
+    "props": 16,
+    "eggs": 33,
+    "cars": 48,
+    "specialtyVehicles": 12,
+    "eras": 4,
+    "portals": 1,
+    "goalMilestones": 215
+  },
+  "savedProgress": {
+    "sameStorageKey": "galleria-exploration-v1",
+    "schemaVersion": 1,
+    "allPrior63AreaDefinitionsPreserved": true,
+    "allPrior189MilestonesPreserved": true,
+    "cassetteUnlockPreserved": true,
+    "legacyElapsedTimeRemoved": true,
+    "priorFullyCompleteSaveNewPercent": 77,
+    "futureVersionBytesProtected": true,
+    "repeatCredit": false,
+    "completeWithoutWaiting": true
+  },
+  "weights": {
+    "areas": 40,
+    "interactions": 20,
+    "props": 10,
+    "eggs": 10,
+    "cars": 5,
+    "specials": 10,
+    "travel": 5
+  },
+  "checks": [
+    {
+      "command": "node tools/check-exploration-progress.mjs",
+      "status": "PASS",
+      "coverage": "Migration, category growth, one-time IDs, saved rewards, future-version protection, storage failure, quiet unchanged frames, 99 percent cap and immediate 100 percent when complete"
+    },
+    {
+      "command": "node tools/check-exploration-observer.mjs",
+      "status": "PASS",
+      "coverage": "All current place anchors and era gates, interior and roof elevation guards, retained physical area definitions, passive visits award no actions"
+    },
+    {
+      "command": "node tools/check-exploration-actions.mjs",
+      "status": "PASS",
+      "scenarios": 79,
+      "productionFrames": 3307,
+      "uniqueActionObjectives": 21
+    },
+    {
+      "command": "node tools/check-exploration-ui.mjs",
+      "status": "PASS",
+      "coverage": "68 places, 21 actions, nine native disclosures, five aggregate categories, 215 milestones, complete/reset/session-only states, stable focus and disclosure nodes, hidden-label protection and no timer language"
+    },
+    {
+      "command": "node tools/check-discovery-reward.mjs",
+      "status": "PASS",
+      "coverage": "Real discoveries and actions retain reward behavior; repeated and unchanged frames add no rewards"
+    },
+    {
+      "command": "node tools/check-car-mixtape.mjs",
+      "status": "PASS",
+      "coverage": "Six gates, ten playback cases, three tracks, retained pause/mute behavior and shared audio player"
+    },
+    {
+      "command": "node tools/check-space-interaction.mjs",
+      "status": "PASS",
+      "cases": 28,
+      "coverage": "Actual Space handler, entry/exit, repeat isolation, forms and disclosures, forward-car brake latch and retained B brake"
+    },
+    {
+      "command": "node tools/check-curated-directory.mjs",
+      "status": "PASS",
+      "coverage": "Exactly ten existing public destinations per era; no hidden jump shortcuts"
+    },
+    {
+      "command": "node --check on all changed and new JavaScript modules",
+      "status": "PASS",
+      "moduleCount": 13
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "browserReview": {
+    "status": "PASS",
+    "surface": "Production index and Exploration journal in managed cloud Chrome",
+    "viewport": {
+      "width": 1363,
+      "height": 936
+    },
+    "webglAvailable": false,
+    "renderMode": "Existing still-view fallback",
+    "observations": [
+      "Explored button opens Exploration journal",
+      "68 places, 21 things to try and 215 goals render",
+      "Seven region and two activity disclosures are accessible",
+      "Three southern Hayvenhurst houses appear in Valley neighborhoods",
+      "Other activities reveal real era labels and actionable hints",
+      "Space toggles the focused disclosure without activating game input",
+      "No elapsed-time goal is visible",
+      "Desktop screenshot review shows readable content and no horizontal panel overflow"
+    ],
+    "panelClientWidth": 573,
+    "panelScrollWidth": 573,
+    "contentClientWidth": 525,
+    "contentScrollWidth": 525,
+    "limits": [
+      "No browser GPU gameplay or performance claim",
+      "No mobile-device browser claim; narrow layout rules are covered by the UI source checks"
+    ]
+  },
+  "actionDetails": [
+    "All thirteen physical collections award once after opening their stock",
+    "Browse rejects outside credit",
+    "Browse rejects stale-shop credit",
+    "Browse rejects wrong-height credit",
+    "Browse rejects modern credit",
+    "Browse rejects wilderness credit",
+    "Browse rejects fallback credit",
+    "Browse rejects hidden credit",
+    "Era-specific tenant 121 cannot award in its absent era",
+    "Era-specific tenant 125 cannot award in its absent era",
+    "Era-specific tenant 375 cannot award in its absent era",
+    "Physical brick history wall awards only one reading",
+    "Physical photo history wall awards only one reading",
+    "History rejects remote credit",
+    "History rejects stale-wall credit",
+    "History rejects wrong-height credit",
+    "History rejects modern credit",
+    "History rejects wilderness credit",
+    "History rejects fallback credit",
+    "History rejects hidden credit",
+    "History rejects render-failure credit",
+    "A successful physical Valley-story reading awards once",
+    "Valley-story action rejects none credit",
+    "Valley-story action rejects stale-prompt credit",
+    "Valley-story action rejects failed-open credit",
+    "Valley-story action rejects wilderness credit",
+    "Valley-story action rejects fallback credit",
+    "Valley-story action rejects hidden credit",
+    "Undiscovered Valley stories cannot award through an unrelated reader call",
+    "Valley-story render failure cannot award",
+    "Reading a discovered story from the Visitor Guide awards once",
+    "Physical brick protector scan awards once",
+    "Physical photo protector scan awards once",
+    "Protector greeting rejects remote credit",
+    "Protector greeting rejects wrong-height credit",
+    "Protector greeting rejects modern credit",
+    "Protector greeting rejects wilderness credit",
+    "Protector greeting rejects fallback credit",
+    "Protector greeting rejects hidden credit",
+    "Actual window-booth sitting awards once, standing up never does",
+    "Window seat rejects remote credit",
+    "Window seat rejects wrong-height credit",
+    "Window seat rejects modern credit",
+    "Window seat rejects wilderness credit",
+    "Window seat rejects fallback credit",
+    "Window seat rejects hidden credit",
+    "Completed actual glass-elevator ascent awards once; descent remains repeatable",
+    "Glass elevator rejects idle credit",
+    "Glass elevator rejects empty-cabin credit",
+    "Glass elevator rejects phantom-height credit",
+    "Glass elevator rejects short-trip credit",
+    "Glass elevator rejects left-cabin credit",
+    "Glass elevator rejects modern credit",
+    "Glass elevator rejects wilderness credit",
+    "Glass elevator rejects fallback credit",
+    "Glass elevator rejects hidden credit",
+    "Completed office-lift ascent awards once and return descent adds no credit",
+    "Office lift rejects roof-arrival credit",
+    "Office lift rejects cancelled-low credit",
+    "Office lift rejects cancelled-high credit",
+    "Office lift rejects remote credit",
+    "Office lift rejects wilderness credit",
+    "Office lift rejects fallback credit",
+    "Office lift rejects hidden credit",
+    "Actual brick rope ascent awards once after one metre; holding and lowering do not",
+    "Actual photo rope ascent awards once after one metre; holding and lowering do not",
+    "Actual modern rope ascent awards once after one metre; holding and lowering do not",
+    "Rope climbing rejects remote credit",
+    "Rope climbing rejects wilderness credit",
+    "Rope climbing rejects fallback credit",
+    "Rope climbing rejects hidden credit",
+    "Rope climbing rejects lower-only credit",
+    "Actual car selector awards a successful changed track once",
+    "Car music rejects locked credit",
+    "Car music rejects not-driving credit",
+    "Car music rejects failed-play credit",
+    "Car music rejects one-track credit",
+    "Car music rejects fallback credit",
+    "Car music rejects hidden credit"
+  ],
+  "preservation": {
+    "unchangedImageFiles": 302,
+    "allImageBytesPreserved": true,
+    "changedRuntimeFiles": [
+      "dist/car-mixtape.mjs",
+      "dist/controls-guide.mjs",
+      "dist/exploration-catalog.mjs",
+      "dist/exploration-progress.mjs",
+      "dist/index.html",
+      "dist/progress-ui.mjs",
+      "dist/progress.css",
+      "dist/tribute-reader.mjs",
+      "dist/walk.mjs"
+    ],
+    "otherRuntimeFilesPreserved": true,
+    "noSceneGeometryChanges": true
+  },
+  "sourceHashes": {
+    "dist/car-mixtape.mjs": "a72e5f3e8986a7a05c1132d4a8129240a787f9b77baf5dba6f8ccc171868b5f4",
+    "dist/controls-guide.mjs": "39965929365ad1cf264eea21909ba91fb150c069f4116dfc659e326ecf18912e",
+    "dist/exploration-catalog.mjs": "1b06dffa6c42fcc1011da13e805c9cc7be2c9e521d21dc380197d94b39c04957",
+    "dist/exploration-progress.mjs": "f13a79a10596b8cd4f78e99cc659e7dceaaf49e3d54a3a4252a5f10921d06fa3",
+    "dist/index.html": "1927038e3dc212a10a4c371f2560123fed09160a8c28cc6cbe144f17238fafbf",
+    "dist/progress-ui.mjs": "15d0bf41d630ac25dda9a934354aff455cbd5a2b31e5869063ffcc39608d3433",
+    "dist/progress.css": "eff2e90d998ccfe153e98c8c8fe7443d457b84697ccbfa54f092f01605ca6098",
+    "dist/tribute-reader.mjs": "41721057480d1c8e9cf8022a1be0b43d80667ee849d182336bc73e8fc6b589a0",
+    "dist/walk.mjs": "e55874c793a5dff5477ae6ab8191a27523e9ee73eb3ed1aa09e61b033f789c9f",
+    "tools/check-discovery-reward.mjs": "c664ffa730580938e9905b90a2cf0f9ce5b781c8e6b4eeb467bfcf1cef9e7e7b",
+    "tools/check-exploration-actions.mjs": "f09c97bdf25e8c14251f3f149d3c23ee5c8d481f2b241cb9d2660bd0abbf7a08",
+    "tools/check-exploration-observer.mjs": "98330185233faa02c4238f831b7923458ff31049b954a68ea29ae1a1e606db0c",
+    "tools/check-exploration-progress.mjs": "e644c1b3822b6473aec0e2c78a7defd14c256e5d296558a055c2816775e1716b",
+    "tools/check-exploration-ui.mjs": "444a47ad5026dcdf2df862a99db05c7cb40099cc3391f1cd4a46e2a7c314a6ab",
+    "tools/check-time-travel-flow.mjs": "bc09371d7441d9e0a18c44803a13a5304d7c852a6f9ea8a823cf53fd34ce66e4"
+  },
+  "knownInheritedLimit": "The unrelated full check-time-travel-flow.mjs suite has the documented Perry Pizza cross-era fixture mismatch from earlier releases. This release uses focused controller tests and does not claim that full suite passes."
+}

@@ -1,6 +1,6 @@
 // Discovery coordinates come from the same plans as the walkable scene.
 // Positions use the plan grid; radii, elevation and driven distance use metres.
-import {SCALE,RISE,places,heightAt,placeForEra} from './plan.mjs';
+import {SCALE,RISE,places,heightAt,placeForEra,retailRooms,suiteName} from './plan.mjs';
 import {movieStops,filmObstacle} from './movie-locations.mjs';
 import {fleetHomes,carBody} from './driving.mjs';
 import {modernPlaces} from './modern-galleria-plan.mjs';
@@ -17,6 +17,9 @@ import {gelsonsMarket,gelsonsInside} from './gelsons-market-plan.mjs';
 import {houseOfBilliards,insideHouseOfBilliards} from './house-of-billiards-plan.mjs';
 import {blockbusterVideo,insideBlockbusterVideo} from './blockbuster-video-plan.mjs';
 import {mulberryPizza} from './mulberry-pizza-plan.mjs';
+import {montanaBank,montanaBankInside} from './montana-bank-plan.mjs';
+import {laReinaPlan} from './la-reina-plan.mjs';
+import {executiveParking,executiveParkingStops,executiveParkingHeight} from './executive-parking-plan.mjs';
 import {fireStationPlan} from './fire-station-plan.mjs';
 import {sepulvedaApartments} from './sepulveda-apartments-plan.mjs';
 import {hayvenhurstHouse} from './hayvenhurst-house-plan.mjs';
@@ -36,7 +39,7 @@ import {fashionSquareStops,fashionSquareInside} from './fashion-square-plan.mjs'
 import {valleyTributes} from './valley-tributes.mjs';
 import {liberaceHouse} from './liberace-house-plan.mjs';
 import {hayvenhurstEstate,insideHayvenhurstGallery} from './hayvenhurst-estate-plan.mjs';
-import {imperialRooftop,imperialRooftopHeight} from './imperial-rooftop-plan.mjs';
+import {imperialRooftop,imperialRooftopHeight,imperialRooftopStop} from './imperial-rooftop-plan.mjs';
 
 const classic=['brick','photo'],developed=[...classic,'modern'];
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
@@ -70,6 +73,9 @@ const areas=[
  at('courtyard-marriott','Courtyard Marriott frontage','courtyard-marriott',developed,18),
  at('tower-lobby','Office tower lobby','tower-lobby',developed,1.7),
  at('tower-roof','Office tower rooftop','tower-overlook',developed,15),
+ area('executive-parking','Executive Tower parking entrance',executiveParkingStops[0],developed,11),
+ {...area('executive-parking-roof','Executive parking roof deck',executiveParkingStops[1],developed,12),contains:(x,z,height)=>executiveParkingHeight(x,z,height)===executiveParking.roof},
+ {...area('imperial-rooftop','Imperial rooftop helicopter pad',imperialRooftopStop,developed,15),contains:(x,z,height)=>imperialRooftopHeight(x,z,height)===imperialRooftop.height},
  at('freeway-interchange','101 and 405 overlook','interchange-overlook',developed,23),
  at('los-angeles-river','Los Angeles River','los-angeles-river',developed,17),
  {...area('castle-park-entrance','Castle Park entrance',castleParkStop,developed,9),contains:insideCastlePark},
@@ -79,6 +85,8 @@ const areas=[
  {...area('house-of-billiards','Inside House of Billiards',houseOfBilliards.interiorStop,developed,9),contains:insideHouseOfBilliards},
  {...area('blockbuster-video','Inside Blockbuster Video',blockbusterVideo.interiorStop,developed,7),contains:insideBlockbusterVideo},
  area('mulberry-pizza','Mulberry Street Pizza',{p:mulberryPizza.walkRoute[1],height:0},developed,9),
+ {...area('ventura-bank-interior','Inside Valley Bank',montanaBank.interiorStop,developed,6),contains:montanaBankInside},
+ area('la-reina-theatre','La Reina Theatre frontage',laReinaPlan.visitorStop,developed,11),
  area('fire-station-88','LAFD Fire Station 88',fireStationPlan.visitorStop,developed,11),
  area(sepulvedaApartments.id,sepulvedaApartments.name,sepulvedaApartments.discovery,developed,9),
  area(hayvenhurstHouse.id,hayvenhurstHouse.name,hayvenhurstHouse.discovery,developed,7),
@@ -102,8 +110,51 @@ const specialIndices=fleetHomes.flatMap((home,index)=>home.id||home.profile==='D
 export function vehicleProgressId(home,index){return home?.id||(home?.profile==='DeLorean'?'delorean':`car-${index}`)}
 const entry=(id,label)=>Object.freeze({id,label});
 const entries=values=>Object.freeze(values);
+// Display groups leave the saved area identities and physical discovery rules
+// intact. Each destination belongs to one region of the exploration checklist.
+const regionDefinitions=[
+ {id:'galleria',label:'Galleria through the decades',description:'Explore the classic mall and its open-air 2000s spaces.',areas:[
+  'classic-atrium','classic-gallery','food-court','time-out','pacific-four','robinsons','mall-roof','raised-promenade',
+  'tower-records-interior','fountain-plaza','glass-promenade','retail-court','cinema-gallery','garden-court','pf-changs-horse']},
+ {id:'neighborhoods',label:'Valley neighborhoods',description:'Follow the residential approaches, gardens and neighborhood landmarks.',areas:[
+  'courtyard-marriott','fire-station-88','sepulveda-apartments','hayvenhurst-house','hayvenhurst-ranch','hayvenhurst-end-house',
+  'eastern-house','newcastle-towers','courtyard-apartments']},
+ {id:'shops',label:'Shops and attractions',description:'Visit local storefronts, entertainment spots and the animation studio.',areas:[
+  'animation-studio','castle-park-entrance','castle-park-golf','castle-park-arcade','gelsons-market','house-of-billiards',
+  'blockbuster-video','mulberry-pizza','ventura-bank-interior','la-reina-theatre','twenty-video',
+  ...northRetailStops.map(stop=>stop.id),...neighborhoodRetailStops.map(stop=>stop.id)]},
+ {id:'campus',label:'College and Fashion Square',description:'Walk the campus, stadium, gymnastics hall and shopping center.',areas:[
+  ...valleyCollegeStops.map(stop=>stop.id),...fashionSquareStops.map(stop=>stop.id)]},
+ {id:'parks',label:'Parks and airport',description:'Visit the basin lakes, dam, park grounds and airport.',areas:[
+  'van-nuys-airport',...basinStops.map(stop=>stop.id),'genesta-park']},
+ {id:'routes',label:'Roads, parking and rooftops',description:'Explore the river, road connections, garages and high viewpoints.',areas:[
+  'ventura-sepulveda','galleria-lane','camarillo-underpass','underground-parking','north-garage','north-garage-roof',
+  'tower-lobby','tower-roof','executive-parking','executive-parking-roof','imperial-rooftop','freeway-interchange','los-angeles-river']},
+ {id:'wilderness',label:'The early valley',description:'Travel to the 1880s and explore the natural landscape.',areas:[
+  'ventura-trail','oak-grove']}
+];
+export const explorationRegions=entries(regionDefinitions.map(({id,label,description})=>Object.freeze({id,label,description})));
+const areaRegions=new Map(regionDefinitions.flatMap(region=>region.areas.map(id=>[id,region.id])));
+const interaction=(id,label,hint,eras,section='activities')=>Object.freeze({id,label,hint,section,eras:entries([...eras])});
+const shopInteractions=retailRooms.map(room=>{
+ const eras=room.finish?[room.finish]:classic;
+ const names=[...new Set(eras.map(era=>suiteName(room.id,era)))];
+ return interaction('browse-'+room.id,'Browse '+names.join(' / '),'Enter the shop and choose Browse shelves.',eras,'shops');
+});
 export const explorationCatalog=Object.freeze({
- areas:entries(areas.map(({id,label})=>entry(id,label))),
+ areas:entries(areas.map(({id,label,eras})=>Object.freeze({id,label,region:areaRegions.get(id),eras:entries([...eras])}))),
+ interactions:entries([
+  ...shopInteractions,
+  interaction('browse-electronics','Browse Robinson’s electronics','At the electronics counter, choose Browse shelves.',classic,'shops'),
+  interaction('read-galleria-history','Read the Galleria history','Find the history wall and open its story.',classic),
+  interaction('read-valley-story','Read a Valley story','Find a tribute display and choose Read about its subject.',developed),
+  interaction('greet-protector','Greet Protector 101','Approach the robot at Incredible Machine and choose Greet the bot.',classic),
+  interaction('window-seat','Sit at the window booth','Find the McDonald’s window booth and choose Sit at window.',classic),
+  interaction('ride-glass-lift','Ride the glass elevator','Step into the mall elevator and ride to another floor.',classic),
+  interaction('ride-office-lift','Ride the office tower elevator','Take the Valley Executive express elevator between the lobby and roof.',developed),
+  interaction('climb-gym-rope','Climb a gymnastics rope','Mount either northwest rope and climb at least one metre.',developed),
+  interaction('car-music','Change the car’s music','Find the rooftop mixtape, then choose Next song while driving.',[...developed,'wilderness'])
+ ]),
  props:entries(props.map(({id,name})=>entry(id,name))),
  cars:entries(fleetHomes.map((home,index)=>entry(vehicleProgressId(home,index),home.name))),
  specials:entries(specialIndices.map(index=>entry(vehicleProgressId(fleetHomes[index],index),fleetHomes[index].name))),

@@ -23,7 +23,9 @@ export function createCarMixtape({button,counter,status,sound,progress,isDriving
   // Check the real state at activation, including keyboard activation of a
   // button that was focused just before leaving a car or resetting progress.
   if(!update())return;
-  sound.playTrack((sound.trackIndex+1)%sound.trackCount,{preservePlayback:true});
+  const before=sound.trackIndex,next=(before+1)%sound.trackCount;
+  if(next===before||sound.playTrack(next,{preservePlayback:true})!==true)return;
+  if(sound.trackIndex!==next)return;
   onSoundChange();update();onActivate();
  };
  update();

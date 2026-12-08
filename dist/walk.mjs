@@ -87,8 +87,7 @@ import {executiveTower,towerEntranceStop,towerLobbyStop,towerRoofStop,executiveT
 import {createExecutiveLift} from './valley-executive.mjs';
 import {getDirectoryPlaces,directoryMapPlaces} from './curated-directory.mjs';
 import {createExplorationProgress} from './exploration-progress.mjs';
-import {explorationCatalog,createExplorationObserver} from './exploration-catalog.mjs';
-import {createActivePlayClock} from './exploration-activity.mjs';
+import {explorationCatalog,explorationRegions,createExplorationObserver} from './exploration-catalog.mjs';
 import {createTributeReader} from './tribute-reader.mjs';
 import {createProgressUI} from './progress-ui.mjs';
 import {insideAnimationStudio} from './animation-studio-plan.mjs';
@@ -99,13 +98,16 @@ const $=id=>root.querySelector('#'+id);
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
 const tapSpeeds=createTapSpeed(),buttonHolds=new Map();
 const progress=createExplorationProgress({catalog:explorationCatalog});
-const discoveryObserver=createExplorationObserver(progress),playClock=createActivePlayClock();
-const progressUI=createProgressUI({button:$('progress-meter'),content:$('progress-content')});
+const discoveryObserver=createExplorationObserver(progress);
+const progressUI=createProgressUI({button:$('progress-meter'),content:$('progress-content'),catalog:explorationCatalog,regions:explorationRegions});
 progressUI.render(progress.snapshot());
-const tributeReader=createTributeReader($,progress,openPanel);
+const tributeReader=createTributeReader($,progress,openPanel,tribute=>{
+ if(progress.has('eggs',tribute.discovery))recordInteraction('read-valley-story');
+});
 $('tribute-action').onclick=activateNearbyTribute;
 let nextTributeSample=0,lastTributeView='';
 function activateNearbyTribute(){
+ if(!ready||document.hidden||panel.open)return;
  // A directory jump or an era change can precede the next proximity sample.
  nextTributeSample=0;lastTributeView='';updateTributePrompt(performance.now());
  if(tributeReader.near())tributeReader.openNearby();
@@ -127,9 +129,14 @@ function recordDiscovery(group,id){
  if(changed)progressUI.render(progress.snapshot());
  return changed;
 }
+function recordInteraction(id){
+ if(!ready||document.hidden)return false;
+ const goal=explorationCatalog.interactions.find(item=>item.id===id);
+ if(!goal||!goal.eras.includes(timeTravel.era))return false;
+ return recordDiscovery('interactions',id);
+}
 function updateProgress(time){
- const seconds=playClock.advance(time,{active:ready&&!document.hidden&&!panel.open,held:keys.size>0||held.size>0});
- progress.tick(seconds);
+ if(!ready||document.hidden)return;
  if(!panel.open&&time>=nextProgressSample){
   nextProgressSample=time+500;
   progress.discover('eras',timeTravel.era);
@@ -140,11 +147,9 @@ function updateProgress(time){
  }
  if(time>=nextProgressPaint){nextProgressPaint=time+1000;progressUI.render(progress.snapshot());roofMixtape.update();carMixtape.update()}
 }
-for(const event of ['pointerdown','keydown','wheel'])root.addEventListener(event,()=>playClock.note(performance.now()),{passive:true,capture:true});
-root.addEventListener('pointermove',event=>{if(event.buttons)playClock.note(performance.now())},{passive:true});
 window.addEventListener('pagehide',()=>{progress.flush();worldDamage.flush()});
-window.addEventListener('blur',()=>{playClock.pause();progress.flush();worldDamage.flush()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){playClock.pause();progress.flush();worldDamage.flush()}});
+window.addEventListener('blur',()=>{progress.flush();worldDamage.flush()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){progress.flush();worldDamage.flush()}});
 const wheel=createWheelWalk(),sound=createMallSound($('soundtrack'));
 let timeTravel=createTimeTravelState(),modernReturn=null,noticeTimer=null;
 const inWilderness=()=>timeTravel.era==='wilderness';
@@ -236,7 +241,7 @@ $('bike-park').onclick=()=>{
 };
 const cars=fleetHomes.map(createDriveState);
 let motors=null,driving=-1,carNearby=-1;
-const carMixtape=createCarMixtape({button:$('car-song-next'),counter:$('car-song-index'),status:$('car-song-status'),sound,progress,isDriving:()=>driving>=0,onSoundChange:renderSoundSwitch,onActivate:()=>canvas.focus({preventScroll:true})});
+const carMixtape=createCarMixtape({button:$('car-song-next'),counter:$('car-song-index'),status:$('car-song-status'),sound,progress,isDriving:()=>driving>=0,onSoundChange:renderSoundSwitch,onActivate:()=>{recordInteraction('car-music');canvas.focus({preventScroll:true})}});
 const gymRope=createGymRopeClimb();
 let gymRopePose=null;
 let ladderLookYaw=0,ladderLookPitch=-.36;
@@ -504,7 +509,8 @@ function useGymRope(){
 }
 function advanceGymRope(dt){
  const pose=gymRope.update(dt,forwardInput());if(!pose)return false;
- const changed=y!==pose.y;[x,z]=world([pose.x,pose.z]);y=pose.y;gymRopePose=pose.finished?null:pose;
+ const changed=y!==pose.y,ascending=pose.y>y;[x,z]=world([pose.x,pose.z]);y=pose.y;gymRopePose=pose.finished?null:pose;
+ if(ascending&&!pose.lowering&&!pose.finished&&pose.height>=1)recordInteraction('climb-gym-rope');
  const turn=Number(pressed('KeyD','ArrowRight')||held.has('right'))-Number(pressed('KeyA','ArrowLeft')||held.has('left'));
  const tilt=Number(keys.has('PageUp'))-Number(keys.has('PageDown'));
  if(turn)yaw+=turn*dt*1.55;
@@ -558,9 +564,10 @@ function changeBoothSeat(){
  if(boothReturn){
   [x,z,yaw,pitch]=boothReturn;boothReturn=null;
  }else{
-  if(Math.abs(y-RISE)>.05||!atWindowBooth(...grid([x,z])))return;
+  if(inWilderness()||in2000s()||driving>=0||bike.active()||towerRide||gymRope.active()||Math.abs(y-RISE)>.05||!atWindowBooth(...grid([x,z])))return;
   boothReturn=[x,z,yaw,pitch];[x,z]=world(boothSeat);
   yaw=1.82;pitch=-.14;
+  recordInteraction('window-seat');
  }
  releaseMovement();dirty=true;updateLabels();canvas.focus({preventScroll:true});
 }
@@ -629,7 +636,11 @@ function advanceTowerRide(dt){
  towerRide.elapsed=Math.min(executiveTower.rideSeconds,towerRide.elapsed+Math.max(0,dt));
  const u=towerRide.elapsed/executiveTower.rideSeconds,eased=u*u*(3-2*u);
  y=eyeY=towerRide.from+(towerRide.to-towerRide.from)*eased;setTowerCabin(y);
- if(u>=1)arriveTower(towerRide.to);
+ if(u>=1){
+  const distance=Math.abs(towerRide.to-towerRide.from);
+  arriveTower(towerRide.to);
+  if(distance>=.5)recordInteraction('ride-office-lift');
+ }
  return true;
 }
 function updateTowerControls(gx,gz){
@@ -892,7 +903,7 @@ function changeTime(time,bookmark=false){
  root.dataset.light=timeChoice.value;dirty=true;redrawStill?.();if(bookmark)updateBookmark();
 }
 timeChoice.onchange=()=>changeTime(timeChoice.value,true);
-let liftY=0,liftTarget=0,eyeY=0;
+let liftY=0,liftTarget=0,eyeY=0,glassLiftDistance=0;
 const liftMoving=()=>liftY!==liftTarget;
 const atLiftElevation=()=>!inWilderness()&&!in2000s()&&y>=-.05&&y<=2*RISE+.05;
 const level=()=>Math.max(-1,Math.min(2,Math.round(y/RISE)));
@@ -1053,6 +1064,19 @@ const visitActions={'chopping-mall-bot':'Greet the bot · Space','roof-keepsake'
 const visitStops=places.filter(p=>archiveViews[p.id]||p.id==='theatre'||p.id==='canyon-flight'||p.id==='galleria-history');
 let currentShop=null;
 let browsing=null;
+function nearbyBrowseShop(){
+ if(inWilderness()||in2000s()||driving>=0||bike.active()||towerRide||gymRope.active())return null;
+ const [gx,gz]=grid([x,z]),f=level();
+ if(isOutside(gx,gz)||Math.abs(y-f*RISE)>.32)return null;
+ if(f===0&&Math.abs(y)<.2&&Math.abs(gx-electronicsStop.target[0])<12&&gz>electronicsStop.target[1]&&gz<electronicsStop.target[1]+17)return electronicsShop;
+ return retailRooms.find(room=>room.level===f&&retailRoomActive(room,finishChoice.value)&&inside(gx,gz,room.poly))||null;
+}
+function atHistoryWall(){
+ if(inWilderness()||in2000s()||driving>=0||bike.active())return false;
+ const p=placeForEra(visitStops.find(stop=>stop.id==='galleria-history'),finishChoice.value),[gx,gz]=grid([x,z]);
+ return !!p&&!isOutside(gx,gz)&&Math.abs(y-(p.height??p.level*RISE))<.32&&
+  gx>=p.target[0]-(finishChoice.value==='photo'?22:8)&&gx<=p.target[0]&&Math.abs(gz-p.target[1])<=12.5&&Math.hypot(gx-p.p[0],gz-p.p[1])<18;
+}
 function updateLift(gx,gz){
  const aboard=atLiftElevation()&&inCabin(gx,gz),near=aboard||(atLiftElevation()&&gx>159&&gx<171.4&&Math.abs(gz-232)<3);
  const controls=$('lift-controls');controls.hidden=!near;
@@ -1157,8 +1181,7 @@ function updateLabels(){
  else if(inCabin(gx,gz))name='Glass elevator';
  else if(Math.abs(y-f*RISE)>.32)name=gx>173?'Escalators':'North stairs';
  else if(site&&!site.id.startsWith('inside-')&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<36)name=site.name;
- currentShop=outside?null:retailRooms.find(room=>room.level===f && retailRoomActive(room,finishChoice.value) && inside(gx,gz,room.poly));
- if(!outside&&f===0&&Math.abs(y)<.2&&Math.abs(gx-electronicsStop.target[0])<12&&gz>electronicsStop.target[1]&&gz<electronicsStop.target[1]+17)currentShop=electronicsShop;
+ currentShop=nearbyBrowseShop();
  if(currentShop)name=placeName(currentShop.view,finishChoice.value).slice(7);
  $('browse-stock').hidden=!currentShop;
  const arcadeRoom=arcadeForEra(finishChoice.value);
@@ -1484,8 +1507,10 @@ function openVisit(){
  const castleGame=castleFeaturedGames.find(feature=>feature.id===p.id);
  if(castleGame){openPanel(castleGame.game);return}
  if(p===protectorStop){
+  if(!ready||inWilderness()||in2000s()||!nearProtector(...grid([x,z]),y))return;
   botGreeted=true;
   if(ready){scanStart=performance.now();model.setBotScan(0);dirty=true}
+  recordInteraction('greet-protector');
   $('bot-message').hidden=false;
   canvas.focus({preventScroll:true});return;
  }
@@ -1506,7 +1531,7 @@ function openPanel(type){
  }
  if(root.classList.contains('filming'))setFilming(false);
  releaseMovement();const dir=type==='directory',stock=type==='stock';
- if(stock&&!currentShop)return;
+ if(stock){currentShop=nearbyBrowseShop();if(!currentShop)return}
  closeArcadeGames();
  panel.classList.toggle('history-reader',type==='history');
  panel.classList.toggle('controls-reader',type==='controls');
@@ -1518,7 +1543,7 @@ function openPanel(type){
  if(type==='tribute')tributeReader.renderCard();
  if(type==='help')tributeReader.renderGuide();
  if(type==='controls'){$('panel-title').textContent='Controls';renderControlsGuide($('controls-content'))}
- if(type==='progress'){$('panel-title').textContent='Your progress';progressUI.render(progress.snapshot())}
+ if(type==='progress'){$('panel-title').textContent='Exploration journal';progressUI.render(progress.snapshot())}
  if(type==='arcade'){
   if(castle){
    $('panel-title').textContent='1980s & 1990s arcade lineup';$('panel-kicker').textContent='SHERMAN OAKS CASTLE PARK';
@@ -1539,6 +1564,7 @@ function openPanel(type){
  if(type==='history'){
   $('panel-title').textContent='Sherman Oaks Galleria';$('panel-kicker').textContent='THE HISTORY WALL';
   renderHistory($('history-content'));
+  if(atHistoryWall())recordInteraction('read-galleria-history');
  }
  if(type==='cinema'){$('panel-title').textContent='Pacific Four box office';$('panel-kicker').textContent='THIRD FLOOR · SHERMAN OAKS';visits.cinema()}
  if(stock){
@@ -1551,6 +1577,7 @@ function openPanel(type){
   }));
   showTradeCounter(!!stock.tradeIn&&finishChoice.value==='photo');
   showItem(stock.featured??0);
+  recordInteraction('browse-'+browsing.id);
  }
  if(dir){mapLevel=currentMap();renderMap()}if(!panel.open)panel.showModal();(stock?$('stock-select'):type==='progress'?$('progress-summary'):type==='arcade'?$('arcade-lineup-intro'):type==='controls'?$('controls-intro'):type==='help'?$('open-controls'):type==='photo'?$('photo-hold'):type==='cinema'?$('program-film'):type==='canyon'?$('canyon-start'):type==='pinball'?$('pinball-launch'):type==='keepsake'?$('flip-tape'):$('close')).focus();
  if(['history','help','controls','arcade','progress','pinball','tribute'].includes(type))panel.scrollTop=0;
@@ -1808,11 +1835,14 @@ function tick(time){
  const dt=Math.min(.05,Math.max(0,(time-prevTime)/1000));prevTime=time;
  if(panel.open&&!$('tribute-content').hidden)return;
  advanceTowerRide(dt);
- const riding=!!towerRide||atLiftElevation()&&liftMoving()&&inCabin(...grid([x,z]));
+ const ridingGlass=!towerRide&&atLiftElevation()&&liftMoving()&&Math.abs(y-liftY)<.08&&inCabin(...grid([x,z]));
+ const riding=!!towerRide||ridingGlass;
+ if(!ridingGlass)glassLiftDistance=0;
  if(!inWilderness()&&!in2000s()&&liftMoving()){
-  const remaining=liftTarget-liftY;
+  const remaining=liftTarget-liftY,beforeLiftY=liftY;
   liftY=Math.abs(remaining)<=dt*1.95?liftTarget:liftY+Math.sign(remaining)*dt*1.95;
-  model.moveCabin(liftY);if(riding)y=liftY;dirty=true;
+  model.moveCabin(liftY);if(ridingGlass){y=liftY;glassLiftDistance+=Math.abs(liftY-beforeLiftY)}dirty=true;
+  if(ridingGlass&&liftY===liftTarget){if(glassLiftDistance>=.5)recordInteraction('ride-glass-lift');glassLiftDistance=0}
  }
  if(!panel.open&&driving>=0){
   const car=cars[driving];

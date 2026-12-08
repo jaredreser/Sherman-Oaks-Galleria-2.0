@@ -3,12 +3,13 @@ import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 
 const catalog={
  areas:[{id:'atrium',label:'Central atrium'},{id:'roof',label:'Mall roof'}],
- props:['phone','pod'],eggs:['tape','fries'],cars:['coupe','delorean'],
+ interactions:['browse-books','climb-rope'],
+ props:['phone','pod'],eggs:['roof-mixtape','jumping-fries'],cars:['coupe','delorean'],
  specials:['delorean'],eras:['brick','photo','modern','wilderness'],portals:['screen']
 };
 const key='test-progress';
-function memoryStorage(initial){
- const items=new Map(initial===undefined?[]:[[key,initial]]);
+function memoryStorage(initial,name=key){
+ const items=new Map(initial===undefined?[]:[[name,initial]]);
  return {writes:0,getItem(name){return items.get(name)??null},
   setItem(name,value){this.writes++;items.set(name,value)},items};
 }
@@ -18,6 +19,8 @@ const progress=create();
 assert.equal(progress.snapshot().percent,0);
 assert.equal(progress.snapshot().storageAvailable,true);
 assert.deepEqual(progress.snapshot().counts.specialFound,{found:0,total:1});
+assert.equal(progress.snapshot().totalFound,0);
+assert.equal(progress.snapshot().totalGoals,17,'Composite specialty and travel goals are counted once');
 assert.equal(storage.writes,1,'Opening a journal must establish writable local storage');
 assert.equal(progress.discover('areas','atrium'),true);
 assert.equal(progress.discover('areas','atrium'),false,'Repeat visits cannot earn more credit');
@@ -27,46 +30,76 @@ assert.equal(progress.discover('toString','atrium'),false);
 assert.equal(progress.has('areas','atrium'),true);
 assert.equal(progress.has('areas','unknown'),false);
 assert.equal(progress.has('__proto__','anything'),false);
-assert.equal(progress.snapshot().percent,12,'One of two areas contributes half of 25 points');
+assert.equal(progress.snapshot().percent,20,'One of two areas contributes half of 40 points');
 
-const baselineWrites=storage.writes;
-for(const bad of [undefined,null,-1,0,NaN,Infinity,3,120])assert.equal(progress.tick(bad),0);
-assert.equal(progress.tick(1,false),0,'Idle, hidden and menu time is excluded');
-assert.equal(progress.snapshot().activeSeconds,0);
-for(let i=0;i<14;i++)assert.equal(progress.tick(1),1);
-assert.equal(storage.writes,baselineWrites,'Clock writes are throttled');
-progress.tick(1);
-assert.equal(storage.writes,baselineWrites+1,'Fifteen active seconds flush the journal');
-assert.equal(progress.snapshot().activeSeconds,15);
-assert.equal(progress.tick(60),0,'A suspended frame cannot award a minute');
-progress.tick(.25);
-progress.flush();
-assert.equal(JSON.parse(storage.getItem(key)).activeSeconds,15.25);
+assert.equal(progress.discover('interactions','browse-books'),true);
+const afterInteraction=progress.snapshot(),afterInteractionWrites=storage.writes;
+assert.equal(afterInteraction.percent,30);
+assert.equal(afterInteraction.totalFound,2);
+assert.equal(progress.discover('interactions','browse-books'),false,'Repeat interactions cannot earn more credit');
+assert.equal(progress.discover('interactions','unknown'),false);
+for(let frame=0;frame<1800;frame++){
+ assert.deepEqual(progress.snapshot(),afterInteraction,'Unchanged frames cannot add progress');
+ progress.flush();
+}
+assert.equal(storage.writes,afterInteractionWrites,'Reading or flushing an unchanged journal creates no writes');
+assert.equal('tick' in progress,false,'There is no elapsed-time scoring API');
+for(const field of ['activeSeconds','activeMinutes','activeMinutesGoal']){
+ assert.equal(Object.hasOwn(progress.snapshot(),field),false,'No clock field in the public snapshot: '+field);
+ assert.equal(Object.hasOwn(JSON.parse(storage.getItem(key)),field),false,'No clock field in persisted state: '+field);
+}
+assert(!progress.snapshot().categories.some(c=>c.id==='time'),'Every scored category is a discovery goal');
 
 progress.discover('specialDriven','delorean');
 assert(progress.has('specialFound','delorean'),'Driving a specialty car also discovers it');
 assert.equal(progress.snapshot().counts.specialDriven.found,1);
-assert.equal(progress.snapshot().categories.find(c=>c.id==='specials').points,15);
+assert.equal(progress.snapshot().categories.find(c=>c.id==='specials').points,10);
 assert.equal(progress.snapshot().counts.cars.found,0,'The controller explicitly credits general driving');
+assert.equal(progress.snapshot().totalFound,4,'Found and driven are two specialty goals');
 progress.discover('cars','delorean');
 progress.discover('eras','brick');progress.discover('portals','screen');
 assert.equal(progress.snapshot().categories.find(c=>c.id==='travel').progress,2/5);
+assert.equal(progress.snapshot().totalFound,7);
 const restored=create();
-assert.deepEqual(restored.snapshot(),progress.snapshot(),'The journal restores active time and discoveries');
+assert.deepEqual(restored.snapshot(),progress.snapshot(),'The journal restores discoveries and interaction goals');
 const detached=restored.snapshot();
 detached.discovered.areas.push('roof');detached.counts.cars.found=99;
+detached.categories.find(c=>c.id==='interactions').found=99;
 assert(!restored.has('areas','roof'),'Snapshots cannot mutate the journal');
 assert.equal(restored.snapshot().counts.cars.found,1);
+assert.equal(restored.snapshot().counts.interactions.found,1);
+
+// Existing device journals use the same key and schema. Only their legitimate
+// discoveries survive; the retired thirty-minute requirement has no value.
+const legacyKey='galleria-exploration-v1';
+for(const activeSeconds of [0,1800,1e9,-90,'999',null]){
+ const legacy=memoryStorage(JSON.stringify({version:1,activeSeconds,discovered:{}}),legacyKey);
+ const migrated=createExplorationProgress({catalog,storage:legacy});
+ assert.equal(migrated.snapshot().percent,0,'Legacy playtime alone grants no progress');
+ assert.equal(migrated.snapshot().totalFound,0);
+ const saved=JSON.parse(legacy.getItem(legacyKey));
+ assert.equal(saved.version,1);assert.equal(Object.hasOwn(saved,'activeSeconds'),false);
+}
+const oldDiscoveries={areas:['atrium','roof'],props:['phone'],eggs:['roof-mixtape'],
+ cars:['delorean'],specialDriven:['delorean'],eras:['brick'],portals:['screen']};
+const legacy=memoryStorage(JSON.stringify({version:1,activeSeconds:1800,discovered:oldDiscoveries}),legacyKey);
+const migrated=createExplorationProgress({catalog,storage:legacy});
+for(const [group,ids] of Object.entries(oldDiscoveries))assert.deepEqual(migrated.snapshot().discovered[group],ids);
+assert(migrated.has('eggs','roof-mixtape'),'The existing cassette discovery and its car-music unlock survive');
+assert(migrated.has('specialFound','delorean'),'Migrated specialty driving still implies discovery');
+assert.deepEqual(migrated.snapshot().discovered.interactions,[],'New activities are not invented from old visits');
+assert.equal(Object.hasOwn(JSON.parse(legacy.getItem(legacyKey)),'activeSeconds'),false);
+assert.deepEqual(createExplorationProgress({catalog,storage:legacy}).snapshot(),migrated.snapshot(),'The rewritten journal reloads exactly');
 
 // Unknown IDs, duplicate arrays, wrong types, and inconsistent specialty
 // records do not create progress that the current catalog cannot complete.
 const messy=memoryStorage(JSON.stringify({version:1,activeSeconds:-90,discovered:{
- areas:['atrium','atrium','gone'],props:'phone',cars:['coupe',{},null],
- specialFound:[],specialDriven:['delorean','unknown'],eras:['brick','future']
+ areas:['atrium','atrium','gone'],interactions:['climb-rope','climb-rope','unknown'],
+ props:'phone',cars:['coupe',{},null],specialFound:[],specialDriven:['delorean','unknown'],eras:['brick','future']
 }}));
 const sanitized=create({storage:messy});
-assert.equal(sanitized.snapshot().activeSeconds,0);
 assert.deepEqual(sanitized.snapshot().discovered.areas,['atrium']);
+assert.deepEqual(sanitized.snapshot().discovered.interactions,['climb-rope']);
 assert.deepEqual(sanitized.snapshot().discovered.props,[]);
 assert.deepEqual(sanitized.snapshot().discovered.cars,['coupe']);
 assert.deepEqual(sanitized.snapshot().discovered.specialFound,['delorean']);
@@ -74,47 +107,62 @@ assert.deepEqual(sanitized.snapshot().discovered.eras,['brick']);
 assert.deepEqual(JSON.parse(messy.getItem(key)).discovered.areas,['atrium']);
 for(const raw of ['{broken',JSON.stringify(null),JSON.stringify({version:1,activeSeconds:'999',discovered:null})]){
  const state=create({storage:memoryStorage(raw)}).snapshot();
- assert.equal(state.percent,0);assert.equal(state.activeSeconds,0);assert(state.storageAvailable);
+ assert.equal(state.percent,0);assert.equal(state.totalFound,0);assert(state.storageAvailable);
 }
 
 const blocked={getItem(){throw new Error('blocked')},setItem(){throw new Error('blocked')}};
 const session=create({storage:blocked});
 assert.equal(session.snapshot().sessionOnly,true);
-session.discover('areas','roof');session.tick(1);assert.equal(session.snapshot().activeSeconds,1);
+session.discover('areas','roof');session.discover('interactions','climb-rope');
 assert.equal(session.has('areas','roof'),true,'Blocked storage must not disable live progress');
+assert.equal(session.has('interactions','climb-rope'),true);
 assert.equal(session.flush(),false);
 const quota={getItem(){return null},setItem(){throw new Error('quota')}};
 assert.equal(create({storage:quota}).snapshot().sessionOnly,true,'Write failures are reported in the snapshot');
 assert.equal(create({storage:null}).snapshot().sessionOnly,true);
-const future=memoryStorage(JSON.stringify({version:2,activeSeconds:200,discovered:{areas:['roof']}}));
-const futureState=create({storage:future});
-futureState.discover('areas','atrium');futureState.flush();
+const futureRaw=JSON.stringify({version:2,activeSeconds:200,discovered:{areas:['roof']}});
+const future=memoryStorage(futureRaw),futureState=create({storage:future});
+futureState.discover('areas','atrium');futureState.discover('interactions','climb-rope');futureState.flush();
 assert.equal(futureState.snapshot().sessionOnly,true);
 assert.equal(future.writes,0,'This version must not overwrite a newer journal');
-assert.equal(JSON.parse(future.getItem(key)).version,2);
+assert.equal(future.getItem(key),futureRaw,'Future-version storage remains byte-identical');
 
-// Completing the current catalog is deterministic. Time is only five points,
-// and an almost-complete journal can never round up to 100 percent.
-const finish=create({storage:memoryStorage(),activeMinutesGoal:1});
-for(const [group,list] of Object.entries(catalog)){
- const target=group==='specials'?'specialDriven':group;
- for(const item of list)finish.discover(target,typeof item==='string'?item:item.id);
+function complete(journal,source,skip=()=>false){
+ for(const [group,list] of Object.entries(source)){
+  const target=group==='specials'?'specialDriven':group;
+  for(const item of list){const id=typeof item==='string'?item:item.id;if(!skip(target,id))journal.discover(target,id)}
+ }
 }
-assert.equal(finish.snapshot().percent,95);
-for(let second=0;second<59;second++)finish.tick(1);
-finish.tick(.999999);
-assert.equal(finish.snapshot().percent,99);
-finish.tick(.000001);
+// All actual discoveries complete the game immediately, with no time gate.
+const finishStore=memoryStorage(),finish=create({storage:finishStore});
+complete(finish,catalog);
 assert.equal(finish.snapshot().percent,100);
+assert.equal(finish.snapshot().totalFound,17);assert.equal(finish.snapshot().totalGoals,17);
 assert.equal(finish.snapshot().categories.reduce((sum,c)=>sum+c.weight,0),100);
+assert.deepEqual(Object.fromEntries(finish.snapshot().categories.map(c=>[c.id,c.weight])),
+ {areas:40,interactions:20,props:10,eggs:10,cars:5,specials:10,travel:5});
 assert(finish.snapshot().categories.every(c=>c.progress===1));
-finish.tick(1);assert.equal(finish.snapshot().activeSeconds,61,'Actual time continues beyond the scoring goal');
-assert.equal(finish.snapshot().percent,100);
-finish.reset();assert.equal(finish.snapshot().percent,0);assert.equal(finish.snapshot().activeSeconds,0);
-assert.equal(create({storage:memoryStorage(),activeMinutesGoal:Infinity}).snapshot().activeMinutesGoal,30);
-const empty=createExplorationProgress({catalog:{},storage:null,activeMinutesGoal:1});
-assert.equal(empty.snapshot().percent,95,'Empty categories are already complete, not impossible goals');
-for(let i=0;i<60;i++)empty.tick(1);
-assert.equal(empty.snapshot().percent,100);
 
-console.log('Completion journal passed: stable IDs, deduplication, weighted scoring, all-goals 100%, active-only clock, throttled persistence, sanitization, restore, storage failure fallback, and future-version protection.');
+// Catalog additions retain all earlier discoveries and add only unmet goals.
+const grownCatalog={...catalog,areas:[...catalog.areas,{id:'garden',label:'Garden'}],interactions:[...catalog.interactions,'play-arcade']};
+const grown=create({catalog:grownCatalog,storage:finishStore});
+assert.deepEqual(grown.snapshot().discovered,finish.snapshot().discovered);
+assert.equal(grown.snapshot().totalFound,17);assert.equal(grown.snapshot().totalGoals,19);
+assert(grown.snapshot().percent<100);
+grown.discover('areas','garden');grown.discover('interactions','play-arcade');
+assert.equal(grown.snapshot().percent,100);
+
+const largeCatalog={...catalog,cars:Array.from({length:1000},(_,i)=>'car-'+i)};
+const almost=create({catalog:largeCatalog,storage:null});
+complete(almost,largeCatalog,(group,id)=>group==='cars'&&id==='car-999');
+assert.equal(almost.snapshot().percent,99,'One tiny missing goal can never round up to completion');
+assert.equal(almost.snapshot().totalFound,almost.snapshot().totalGoals-1);
+almost.discover('cars','car-999');assert.equal(almost.snapshot().percent,100);
+
+finish.reset();assert.equal(finish.snapshot().percent,0);assert.equal(finish.snapshot().totalFound,0);
+assert(finish.snapshot().categories.every(c=>c.found===0));
+const empty=createExplorationProgress({catalog:{},storage:null});
+assert.equal(empty.snapshot().percent,100,'Empty categories are complete, not impossible goals');
+assert.equal(empty.snapshot().totalFound,0);assert.equal(empty.snapshot().totalGoals,0);
+
+console.log('Completion journal passed: discovery-only weights, interaction and visit deduplication, no clock API or state, legacy cassette/discovery migration, catalog growth, immediate all-goals 100%, 99% incomplete cap, aggregate goal counts, sanitization, persistence, storage failures, and future-version protection.');
