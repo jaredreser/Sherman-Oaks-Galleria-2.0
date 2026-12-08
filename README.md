@@ -1,7 +1,21 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Space controls, separated rooftop discoveries and the gym layout (release 129)
+## Roadside billboards, 20 / 20 Video and the Hayvenhurst ranch (release 130)
+
+The All Valley Karate Championship billboard now stands **just east of IHOP**, facing Ventura traffic. This follows Jared's last placement instruction for that sign. The Casa de Cadillac billboard moves **just west of Valley Cleaners**. Both retain their existing supplied artwork, steel frames, lights and era availability.
+
+**20 / 20 Video** is a closed exterior rental store immediately north of Costco. The exact name appears on all four sides. Its navy signs, warm-white walls, coral trim, movie posters, return slot and glazed storefront use one small shared artwork atlas. A parking connection joins Costco's existing north aisle, with an open corner around the existing palm. The store is visible in all three developed eras and has a public viewpoint and discovery entry.
+
+A new **east-facing Hayvenhurst ranch house** stands on the west side of the road, across from the existing southern house. Jared's supplied photograph guides the gray-green vertical siding, low shingle roofs, two front gables, white garage and window trim, brick chimney, dark recessed entry, stepping-stone path, drought-tolerant garden and mature trees. This is an exterior interpretation of the visible photograph; no unseen interior is invented. The existing house remains, and the new driveway and walking path connect through openings in the west sidewalk.
+
+Both properties share their visible geometry plans with walking, car collision, flight, roof support and camera clearance. The original map bounds and neighboring buildings remain. One existing palm in the new house's garden is replaced by the reference-inspired planting; the other 343 district palms keep their exact positions and appearances. The 1980s startup and Space interaction controls from earlier releases remain.
+
+The [release preview](tools/reference/billboards-video-ranch-130-preview.jpg) and [verification receipt](tools/reference/billboards-video-ranch-130-checks.json) record the finished scenes, actual controller and mesh checks, and affected still-view updates. Native scene lighting is approximate and does not measure browser GPU performance.
+
+The release binds 293 runtime files to seven complete environment exports. The visual review covers 15 location frames and 32 refreshed still-view cells across 17 image sheets. Four new image files supply the ranch and video-store arrival views; 248 existing fallback files retain their exact bytes. Focused checks cover sign orientation, billboard clearance, walkable approaches, real vehicle routes, roof support and the retained neighboring house and shops.
+
+## Previous update: Space controls, separated rooftop discoveries and the gym layout (release 129)
 
 **Space is now the primary Interact key**, including getting into and out of cars, riding or leaving a bicycle, using elevators, browsing shelves, inspecting objects and climbing or lowering from the gym ropes. The on-screen prompts, visitor guide and accessibility shortcuts use the same key. A held key does not repeatedly activate an action. The former E shortcut remains available as a compatibility alias.
 

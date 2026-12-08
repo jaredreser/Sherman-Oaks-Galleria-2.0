@@ -33,10 +33,12 @@ import {executiveParkingHeight,executiveParkingCeiling,executiveParkedCars} from
 import {neighborhoodGroundBlocked} from './neighborhood-infill-plan.mjs';
 import {genestaParkVehicleBlocked} from './genesta-park-plan.mjs';
 import {northRetailHeight,northRetailCeiling} from './north-retail-plan.mjs';
+import {twentyVideoHeight,twentyVideoCeiling} from './twenty-video-plan.mjs';
 import {valleyCollegeHeight,valleyCollegeCeiling,valleyCollegeGroundBlocked,valleyCollegeBleacherAt,valleyCollegeBleacherFootprintHeight,valleyCollegeBleacherTransition} from './valley-college-plan.mjs';
 import {fashionSquareHeight,fashionSquareCeiling} from './fashion-square-plan.mjs';
 import {apartmentHeight,apartmentCeiling} from './sepulveda-apartments-plan.mjs';
 import {southernHouseHeight,southernHouseCeiling} from './hayvenhurst-house-plan.mjs';
+import {ranchHeight,ranchCeiling} from './hayvenhurst-ranch-plan.mjs';
 import {easternHouseHeight,easternHouseCeiling} from './eastern-house-plan.mjs';
 import {newcastleHeight,newcastleCeiling} from './newcastle-towers-plan.mjs';
 import {courtyardHeight,courtyardCeiling} from './courtyard-apartments-plan.mjs';
@@ -154,6 +156,8 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(imperialRoof!==undefined)return existingSurface(imperialRoof,false);
  const retail=northRetailHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(retail!==undefined)return existingSurface(retail,false);
+ const video=twentyVideoHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
+ if(video!==undefined)return existingSurface(video,false);
  const college=valleyCollegeHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16,ignoreBleacher});
  if(college!==undefined)return existingSurface(college,false);
  const fashion=fashionSquareHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
@@ -162,6 +166,8 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(apartments!==undefined)return existingSurface(apartments,false);
  const southernHouse=southernHouseHeight(x,z,previous,{bodyHeight,margin:.16});
  if(southernHouse!==undefined)return existingSurface(southernHouse,false);
+ const ranch=ranchHeight(x,z,previous,{bodyHeight,margin:.16});
+ if(ranch!==undefined)return existingSurface(ranch,false);
  const easternHome=easternHouseHeight(x,z,previous,{bodyHeight,margin:.16});
  if(easternHome!==undefined)return existingSurface(easternHome,false);
  const newcastle=newcastleHeight(x,z,previous,{bodyHeight,margin:.16});
@@ -234,7 +240,7 @@ function launchHeight(x){
 // Match the existing rendered parking slabs, ramp undersides and low headers.
 // Only taller custom bodies use this extra gate; ordinary cars keep their routes.
 function parkingCeiling(x,z,floor){
- let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor),northRetailCeiling(x,z,floor),valleyCollegeCeiling(x,z,floor),fashionSquareCeiling(x,z,floor),apartmentCeiling(x,z,floor),southernHouseCeiling(x,z,floor),easternHouseCeiling(x,z,floor),newcastleCeiling(x,z,floor),courtyardCeiling(x,z,floor));
+ let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor),northRetailCeiling(x,z,floor),twentyVideoCeiling(x,z,floor),valleyCollegeCeiling(x,z,floor),fashionSquareCeiling(x,z,floor),apartmentCeiling(x,z,floor),southernHouseCeiling(x,z,floor),ranchCeiling(x,z,floor),easternHouseCeiling(x,z,floor),newcastleCeiling(x,z,floor),courtyardCeiling(x,z,floor));
  const damCeiling=basinDamCeiling(x,z);
  if(damCeiling>floor+.05)ceiling=Math.min(ceiling,damCeiling);
  const overhead=(bottom,top=bottom)=>{if(top>floor+.05)ceiling=Math.min(ceiling,bottom)};

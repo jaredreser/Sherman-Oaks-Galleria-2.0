@@ -3,13 +3,18 @@
 // The frame, cross-bracing and hardware are shared across every sign.
 import * as T from './vendor/three.module.min.js';
 import {sepulvedaPoint,venturaPoint,venturaYaw} from './road-grid.mjs';
+import {encinoIhop} from './encino-ihop-plan.mjs';
+import {roadsideDisplays} from './tribute-residential-and-roadside.mjs';
 
 const GRID_METRES=.31;
 const FACE_WIDTH=13.3,FRAME_WIDTH=14.0,FRAME_HEIGHT=6.8;
 const FACE_Y=9.15;
+const cleaners=roadsideDisplays.find(site=>site.id==='eastwood');
 export const billboardSites=Object.freeze([
   {id:'karate',name:'All Valley Karate Championship',image:'karate',pixels:[1536,704],
-   p:sepulvedaPoint([438,799]),yaw:Math.PI+venturaYaw-.45,onlyRenovated:false},
+   // Beside the east edge of IHOP's lot, with its frame behind the curb palms.
+   p:encinoIhop.point(29,12),yaw:venturaYaw,onlyRenovated:false,
+   plantingP:sepulvedaPoint([438,799])},
   {id:'angelyne',name:'Angelyne',image:'angelyne',pixels:[1536,668],
    p:[560,-650],yaw:-Math.PI/2,onlyRenovated:false},
   {id:'power-106',name:'Power 106 FM',image:'power-106',pixels:[1536,704],
@@ -17,7 +22,9 @@ export const billboardSites=Object.freeze([
   {id:'universal',name:'Universal Studios Hollywood',image:'universal',pixels:[1536,705],
    p:[392,-365],yaw:Math.PI/2+.30,onlyRenovated:false},
   {id:'cadillac',name:'Casa de Cadillac',image:'cadillac',pixels:[1536,640],
-   p:venturaPoint([1175,508]),yaw:venturaYaw-.35,onlyRenovated:false},
+   // West of the Valley Cleaners window, clear of the frontage building.
+   p:[cleaners.p[0]-46,cleaners.p[1]+7],yaw:venturaYaw,onlyRenovated:false,
+   plantingP:venturaPoint([1175,508])},
   {id:'secession',name:'Valley secession campaign, 2002',image:'secession',pixels:[1536,640],
    p:[425,930],yaw:Math.PI/2,onlyRenovated:false,shared:true},
   {id:'gta-sherman-oaks',name:'Grand Theft Auto: Sherman Oaks',image:'gta-sherman-oaks',pixels:[1536,640],

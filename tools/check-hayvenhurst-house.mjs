@@ -17,7 +17,7 @@ const clear=()=>false;
 assert(site.building[0]>hayvenhurstRoad.centerX+hayvenhurstRoad.turnRadius,'House is east of the southern turnaround');
 assert(site.bounds[3]<1520,'House remains inside the existing southern map edge');
 for(const p of districtPalms)if(southernHouseReservedAt(...p.p,6))assert(site.palms.includes(p),'Generated stem survives inside new house garden');
-assert.equal(districtPalms.length,344,'The 340 retained palms remain, plus four authored house palms');
+assert.equal(districtPalms.length,343,'The ranch across the street reserves one former garden palm; all four original house palms remain');
 assert.equal(scatteredHouses.length,62,'All 62 retained scattered homes remain');
 const scene=new T.Group(),snowGroup=new T.Group(),materials=new Set(),up=new T.Vector3(0,1,0),down=new T.Vector3(0,-1,0);
 scene.add(snowGroup);snowGroup.visible=false;
