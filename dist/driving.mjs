@@ -72,6 +72,22 @@ const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
 const approach=(from,to,step)=>from+clamp(to-from,-step,step);
 const speedScale=value=>Number.isFinite(value)?clamp(value,1,3):1;
 const clear=()=>false;
+const slideDiagonal=Math.SQRT1_2,slideSine=Math.sin(Math.PI/8),slideCosine=Math.cos(Math.PI/8);
+const slideAxes=[[1,0],[0,1],[slideDiagonal,slideDiagonal],[slideDiagonal,-slideDiagonal],
+ [slideCosine,slideSine],[slideSine,slideCosine],[slideCosine,-slideSine],[slideSine,-slideCosine]];
+// Keep the part of a blocked step that runs along a nearby surface. Every
+// candidate is shorter than the requested step and must pass the caller's
+// unchanged footprint/support query; this never shrinks a wall or hitbox.
+export function slideAlongObstacles(dx,dz,attempt,minProgress=.05){
+ const length2=dx*dx+dz*dz;
+ if(length2<1e-14)return null;
+ const candidates=slideAxes.map(([nx,nz])=>{
+  const along=dx*nx+dz*nz;return {x:nx*along,z:nz*along,progress:along*along/length2};
+ }).filter(p=>p.progress>=minProgress&&p.progress<1-1e-12)
+  .sort((a,b)=>b.progress-a.progress);
+ for(const p of candidates){const hit=attempt(p.x,p.z);if(hit)return {...p,hit}}
+ return null;
+}
 const paints=[0xcfbd8a,0x8d503e,0x7696a1,0xdbd7bd];
 const roofs=[0xeee2bd,0xdcba9d,0xcdd8d1,0xdad1bc];
 const finishes=['Champagne','Copper','Slate blue','Ivory'];
@@ -482,7 +498,7 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
  if(car.speed===0)return;
  const body=carBody(car),distance=car.speed*dt,rotation=distance*Math.tan(car.steer)/body.wheelbase;
  const mid=car.yaw+rotation*.5,nextYaw=car.yaw+rotation;
- const x=car.x+distance*Math.sin(mid-slip)/SCALE,z=car.z-distance*Math.cos(mid-slip)/SCALE;
+ let x=car.x+distance*Math.sin(mid-slip)/SCALE,z=car.z-distance*Math.cos(mid-slip)/SCALE;
  if(power==='ghost'){
   if(!insideWorld(x,z,nextYaw,body)){car.speed=0;return}
   car.x=x;car.z=z;car.yaw=nextYaw;return;
@@ -545,9 +561,34 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
   car.x=x;car.z=z;car.y=target.y;car.yaw=nextYaw;
   car.pitch=approach(car.pitch,supported?.pitch??0,dt*1.35);return;
  }
- const ground=bodyGround(x,z,nextYaw,car.y,blocked,car.landedOffroad,wilderness,modern,body,!!car.rampDeparture,!!car.damDeparture,car.bleacherDeparture);
- if(!ground){car.speed=0;car.driftAngle=0;car.driftActive=false;return}
- car.x=x;car.z=z;car.y=ground.y;car.yaw=nextYaw;
+ let ground=bodyGround(x,z,nextYaw,car.y,blocked,car.landedOffroad,wilderness,modern,body,!!car.rampDeparture,!!car.damDeparture,car.bleacherDeparture),acceptedYaw=nextYaw;
+ if(!ground){
+  const probe=(px,pz,yaw)=>bodyGround(px,pz,yaw,car.y,blocked,car.landedOffroad,wilderness,modern,body,!!car.rampDeparture,!!car.damDeparture,car.bleacherDeparture);
+  // A steering corner can touch a wall while the current body still has a
+  // clear forward route. Keep that route instead of stopping the whole car.
+  const straight=Math.abs(rotation)>1e-8?probe(x,z,car.yaw):null;
+  if(straight){ground=straight;acceptedYaw=car.yaw}
+  else{
+   const slide=slideAlongObstacles(x-car.x,z-car.z,(dx,dz)=>{
+    const px=car.x+dx,pz=car.z+dz;
+    // A shorter diagonal may fit the last millimetre before a head-on wall.
+    // Require continuation along the candidate, not an automatic side nudge.
+    const ahead=Math.max(1,Math.max(.04,Math.abs(distance)*1.5)/(Math.hypot(dx,dz)*SCALE));
+    const along=yaw=>{const h=probe(px,pz,yaw);return h&&probe(car.x+dx*ahead,car.z+dz*ahead,yaw)?h:null};
+    const h=along(nextYaw);
+    if(h)return {ground:h,yaw:nextYaw};
+    const fixed=Math.abs(rotation)>1e-8?along(car.yaw):null;
+    return fixed?{ground:fixed,yaw:car.yaw}:null;
+   },.52);
+   if(!slide){car.speed=0;car.driftAngle=0;car.driftActive=false;return}
+   x=car.x+slide.x;z=car.z+slide.z;ground=slide.hit.ground;acceptedYaw=slide.hit.yaw;
+  }
+  // Time-based scrape drag stays gentle at both high and low frame rates.
+  // Direct impacts still stop above; repeated glancing contacts do not erase
+  // the forward speed on every collision microstep.
+  car.speed=approach(car.speed,0,.9*dt);car.driftAngle=0;car.driftActive=false;
+ }
+ car.x=x;car.z=z;car.y=ground.y;car.yaw=acceptedYaw;
  car.pitch=approach(car.pitch,ground.pitch,dt*1.35);
  if(car.landedOffroad&&inRect(x,z,[east+8,eastApron[1]+8,eastApron[2]-8,eastApron[3]-8]))car.landedOffroad=false;
 }

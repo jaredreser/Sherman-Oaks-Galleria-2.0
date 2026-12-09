@@ -151,7 +151,7 @@ def look_at(eye, look):
     return floats([[*right, -right @ eye], [*up, -up @ eye], [*-forward, forward @ eye], [0, 0, 0, 1]])
 
 
-def perspective(fov, aspect, near=.065, far=2250.):
+def perspective(fov, aspect, near=.14, far=2250.):
     if not all(math.isfinite(v) for v in [fov, aspect, near, far]) or not 0 < fov < 180 or aspect <= 0 or not 0 < near < far:
         raise ValueError('Invalid perspective camera')
     t = 1 / math.tan(math.radians(fov) / 2)
@@ -348,7 +348,7 @@ class SceneRenderer:
         if len(cam.get('eye', [])) != 3 or len(cam.get('look', [])) != 3:
             raise ValueError('Each camera needs eye/look world-space vectors')
         view = look_at(cam['eye'], cam['look'])
-        projection = perspective(cam['fov'], self.width / self.height, cam.get('near', .065), cam.get('far', 2250.))
+        projection = perspective(cam['fov'], self.width / self.height, cam.get('near', .14), cam.get('far', 2250.))
         projection[1, 2] += float(cam.get('lensShift', 0))
         config = self.lighting[lighting_key]
         glBindVertexArray(self.vao)
@@ -507,7 +507,7 @@ def main():
             'rendererSha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'bindingsSha256': hashlib.sha256(Path(__file__).with_name('gl.py').read_bytes()).hexdigest(),
             'lightingSha256': hashlib.sha256(args.lighting.read_bytes()).hexdigest(),
-            'projection': 'Separate float32 view/projection; production .065m near and2250m far unless camera overrides.',
+            'projection': 'Separate float32 view/projection; production .14m near and2250m far unless camera overrides.',
             'limits': 'Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation.',
         }
     destination = args.receipt or args.output_dir / f'{prefix}-render-receipt.json'

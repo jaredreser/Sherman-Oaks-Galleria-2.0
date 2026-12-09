@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import {overlayDepth} from './render-depth.mjs';
 import {retailTenantName} from './retail-tenants.mjs';
 import {paintSimplyItalian} from './simply-italian-sign.mjs';
 import {paintFoodCourt80} from './food-signs-1980s.mjs';
@@ -449,7 +450,7 @@ export function createShopSigns(){
   if(slot===0){
    const c=document.createElement('canvas');c.width=c.height=sheetSize;
    const tex=new T.CanvasTexture(c);tex.name='Storefront lettering';tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
-   sheets.push({ctx:c.getContext('2d'),tex,mat:new T.MeshBasicMaterial({map:tex,toneMapped:false})});
+   sheets.push({ctx:c.getContext('2d'),tex,mat:new T.MeshBasicMaterial({map:tex,toneMapped:false,...overlayDepth})});
   }
   const sheet=sheets[sheets.length-1],px=(slot%columns)*cellW,py=Math.floor(slot/columns)*cellH;
   const entry={id,name,face,era,width:cellH*aspect,style:storefrontTreatment(id,era),sheet,px,py};

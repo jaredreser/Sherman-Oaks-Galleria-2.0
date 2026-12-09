@@ -4,9 +4,9 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {places,retailRooms,suiteName,world,grid} from '../dist/plan.mjs';
+import {places,placeForEra,retailRooms,suiteName,world,grid} from '../dist/plan.mjs';
 import {modernPlaces} from '../dist/modern-galleria-plan.mjs';
-import {regionalPlaces,retrowaveHorizon} from '../dist/district-plan.mjs';
+import {retrowaveHorizon} from '../dist/district-plan.mjs';
 import {roofAccess,roofSkylight,roofServiceLanding} from '../dist/roof-walk.mjs';
 import {movieById} from '../dist/movie-locations.mjs';
 import {towerRoofStop,towerLobbyStop,towerEntranceStop} from '../dist/executive-tower-plan.mjs';
@@ -14,6 +14,19 @@ import {venturaDiningStop} from '../dist/ventura-dining-plan.mjs';
 import {gelsonsMarket} from '../dist/gelsons-market-plan.mjs';
 import {houseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {blockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
+import {laReinaPlan} from '../dist/la-reina-plan.mjs';
+import {encinoCarWash} from '../dist/encino-car-wash-plan.mjs';
+import {hayvenhurstCorners} from '../dist/hayvenhurst-corners-plan.mjs';
+import {genestaPark} from '../dist/genesta-park-plan.mjs';
+import {encinoIhop} from '../dist/encino-ihop-plan.mjs';
+import {encinoMcdonalds} from '../dist/encino-mcdonalds-plan.mjs';
+import {montanaBank} from '../dist/montana-bank-plan.mjs';
+import {stCyril} from '../dist/st-cyril-plan.mjs';
+import {ventura76} from '../dist/ventura-76-plan.mjs';
+import {mcgeesStorage} from '../dist/mcgees-storage-plan.mjs';
+import {mulberryPizza} from '../dist/mulberry-pizza-plan.mjs';
+import {casaDeCadillac} from '../dist/casa-de-cadillac-plan.mjs';
+import {mobilStation} from '../dist/mobil-station-plan.mjs';
 import {hayvenhurstHouseIds,hayvenhurstMailbox,isHayvenhurstRevealed,setHayvenhurstRevealed} from '../dist/hayvenhurst-reveal.mjs';
 
 const [source,html]=await Promise.all([
@@ -25,6 +38,10 @@ assert(start>=0&&end>start,'The production fallback controller must be available
 const controller=source.slice(start,end);
 const mailboxStopBinding=source.match(/^const hayvenhurstMailboxStop=\{[\s\S]+?^ height:[^\n]+;/m)?.[0];
 assert(mailboxStopBinding,'The mailbox fallback uses the production bookmark');
+const parcelBinding=source.match(/^const boulevardParcels=\[[^\n]+/m)?.[0],streetBinding=source.match(/^const streetLandmarks=\[[^\n]+/m)?.[0];
+assert(parcelBinding&&streetBinding,'Use the actual street-landmark availability gate');
+const landmarks={laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,genestaPark,encinoIhop,encinoMcdonalds,montanaBank,stCyril,ventura76,mcgeesStorage,blockbusterVideo,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation};
+const streetLandmarks=new Function(...Object.keys(landmarks),parcelBinding+'\n'+streetBinding+'\nreturn streetLandmarks;')(...Object.values(landmarks));
 setHayvenhurstRevealed(false);
 const nodes=new Map(),draws=[],pending=[],requested=[];
 function element(id){
@@ -53,8 +70,10 @@ function flushImages(){
  while(pending.length){
   assert(++count<30,'Fallback image loading did not settle');
   const image=pending.shift(),asset=[...nodes.values()].find(node=>node.dataset.model===image.src||node.dataset.lockedModel===image.src)?.dataset;
-  image.naturalWidth=asset?.skyEras?3840:asset?.eras==='all-developed'?2880:asset?.eras==='historic-modern'?1920:960;
-  image.naturalHeight=asset?.retroEras?asset.retroEras.split(' ').length*576:asset?.skyEras?asset.skyEras.split(' ').length*576:asset?.paired==='true'?1152:576;
+  const id=image.src.split('/').at(-1).replace(/\.webp$/,''),compact=['north-coupe','motor-inn-777','drive','freeway-ramps','west-parking-drive','rubins-red-hot','north-garage-stairs','north-garage-landing'].includes(id),plaza=['north-parking','may-north-entrance'].includes(id);
+  const width=compact?800:plaza?640:960,height=compact?480:plaza?384:576;
+  image.naturalWidth=width*(asset?.skyEras?4:asset?.eras==='all-developed'?3:asset?.eras==='historic-modern'?2:1);
+  image.naturalHeight=height*(asset?.retroEras?asset.retroEras.split(' ').length:asset?.skyEras?asset.skyEras.split(' ').length:asset?.paired==='true'?2:1);
   image.onload?.();
  }
 }
@@ -64,7 +83,7 @@ const e={console,Image:ImageAdapter,ResizeObserver:class{observe(){}},$,
  places,modernPlaces,retailRooms,suiteName,grid,roofAccess,roofSkylight,roofServiceLanding,movieById,
  towerRoofStop,towerLobbyStop,towerEntranceStop,venturaDiningStop,gelsonsMarket,houseOfBilliards,blockbusterVideo,
  hayvenhurstHouseIds,hayvenhurstMailbox,isHayvenhurstRevealed,
- streetLandmarks:regionalPlaces.map(visitorStop=>({visitorStop})),currentShop:null,go(){},
+ streetLandmarks,currentShop:null,go(){},
  insideCastlePark:()=>false,arcadeEraLabel:()=>'',outside:true};
 e.inWilderness=()=>e.finishChoice.value==='wilderness';e.in2000s=()=>e.finishChoice.value==='modern';
 e.bikeAvailable=()=>e.finishChoice.value==='photo';e.lightingArea=()=>e.outside?'outdoor':'interior';
@@ -72,7 +91,7 @@ vm.createContext(e);vm.runInContext(mailboxStopBinding+'\n'+controller+'\nglobal
 e.openFallback();flushImages();
 function show(era,mode,id,outside=true){
  e.finishChoice.value=era;e.timeChoice.value=mode;e.viewId=id;e.outside=outside;
- const stop=id===retrowaveHorizon.id?retrowaveHorizon:places.find(place=>place.id===id)||modernPlaces.find(place=>place.id===id);
+ const stop=placeForEra(id===retrowaveHorizon.id?retrowaveHorizon:places.find(place=>place.id===id)||modernPlaces.find(place=>place.id===id)||movieById.get(id),era);
  [e.x,e.z]=world(stop?.p||[568,631]);e.y=stop?.height||0;
  draws.length=0;e.redrawStill();flushImages();
  return draws.at(-1);
@@ -148,7 +167,7 @@ for(const era of ['brick','photo','modern'])for(const mode of modes)for(const id
 // Switching back and forth must select the right image even when both versions
 // are already cached, without fetching another copy or painting a stale frame.
 const mailboxSurroundings=[
- ['gelsons-market','historic-modern'],['encino-car-wash',undefined],
+ ['gelsons-market','all-developed'],['encino-car-wash','all-developed'],
  ['ventura-bank','all-developed'],['imperial-rooftop-glove','all-developed']
 ];
 assert.deepEqual([...nodes.values()].filter(node=>node.dataset.lockedModel).map(node=>node.id).sort(),
@@ -198,9 +217,37 @@ for(const era of ['brick','photo','modern'])for(const id of ['genesta-park','bas
  const draw=show(era,'day',id);
  assert.equal(still.hidden,false,'Shared park, bridge and retail views remain available in '+era+': '+id);
  assert.equal(draw?.src,'./photo-views/'+id+'.webp');
- assert.deepEqual(Array.from(draw.values.slice(0,4)),[0,0,960,576],'Shared outdoor view uses its complete image');
+ const column=$(id+'-files').dataset.eras==='all-developed'?['brick','photo','modern'].indexOf(era):0;
+ assert.deepEqual(Array.from(draw.values.slice(0,4)),[column*960,0,960,576],'Shared outdoor view uses its complete era image');
  assert(draw.values[6]<=still.clientWidth&&draw.values[7]<=still.clientHeight,'New outdoor composition fits the phone screen');
 }
+// Release136 gives every selected road view a distinct image for its usable era.
+// These fixed inventories also catch a missing metadata upgrade. Image adapters
+// use the preserved per-cell resolutions; final packing checks validate files.
+const roadThreeEraViews=["ventura-76","house-of-billiards","blockbuster-video","mulberry-pizza","st-cyril","ventura-restaurants","encino-mcdonalds","encino-ihop","hayvenhurst-corners","gelsons-market","encino-car-wash","mobil-station","genesta-park","target","wendys","costco","cvs","marshalls","gymnastics-building","sepulveda-apartments","hayvenhurst-house","hayvenhurst-ranch","hayvenhurst-end-house","twenty-video","eastern-house","newcastle-towers","courtyard-apartments","monarch-stadium","basin-connector-bridge","castle-river-bridge","east-valley-river-bridge"];
+const roadClassicPairs=["north-coupe","motor-inn-777","drive","freeway-ramps","west-parking-drive","rubins-red-hot","north-garage-stairs","north-garage-landing","north-parking","may-north-entrance"];
+let roadCropChecks=0,roadSuppressionChecks=0;
+for(const id of roadThreeEraViews){
+ const asset=$(id+'-files').dataset;assert.equal(asset.eras,'all-developed',id+' has three explicit era columns');
+ for(const [column,era] of ['brick','photo','modern'].entries()){
+  const draw=show(era,'day',id);assert.equal(still.hidden,false);assert.equal(draw?.src,asset.model);
+  assert.deepEqual(Array.from(draw.values.slice(0,4)),[column*960,0,960,576],id+' uses its exact era crop');roadCropChecks++;
+ }
+}
+for(const id of roadClassicPairs){
+ const asset=$(id+'-files').dataset,plaza=['north-parking','may-north-entrance'].includes(id),w=plaza?640:800,h=plaza?384:480;
+ assert.equal(asset.paired,'true',id+' has a separate classic era row');assert.equal(asset.times,undefined,'Obsolete weather cells are not used');
+ if(plaza)assert.equal(asset.standalone,'true','New road still bypasses the shared plaza atlas');
+ for(const [row,era] of ['photo','brick'].entries()){
+  const draw=show(era,'day',id);assert.equal(still.hidden,false);assert.equal(draw?.src,asset.model);
+  assert.deepEqual(Array.from(draw.values.slice(0,4)),[0,row*h,w,h],id+' uses its exact classic crop');roadCropChecks++;
+ }
+ assert.equal(show('modern','day',id),undefined,id+' retains the modern suppression');assert(still.hidden);roadSuppressionChecks++;
+}
+for(const era of ['brick','photo'])for(const mode of ['night','cloudy','sunset','xmas','retrowave']){
+ assert.equal(show(era,mode,'rubins-red-hot'),undefined,'Removing obsolete Rubins weather cells retains suppression');assert(still.hidden);roadSuppressionChecks++;
+}
+console.log(`Road-era fallback passed: ${roadCropChecks} exact crops across ${roadThreeEraViews.length} three-era views and ${roadClassicPairs.length} classic pairs, plus ${roadSuppressionChecks} retained suppression cases.`);
 setHayvenhurstRevealed(false);
 for(const id of hayvenhurstHouseIds){
  assert.equal(show('photo','day',id),undefined,'Cached house images do not bypass the reveal state');assert(still.hidden);mailboxChecks++;

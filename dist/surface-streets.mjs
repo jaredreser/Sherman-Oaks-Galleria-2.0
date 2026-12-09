@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import {overlayDepth} from './render-depth.mjs';
 import {surfaceStreetNetwork,surfaceStreetHeight,principalStreetRegions} from './surface-streets-plan.mjs';
 import {streetShapes,clipStreetLine,offsetStreetPath,streetDashes} from './street-geometry.mjs';
 
@@ -8,8 +9,8 @@ export function buildSurfaceStreets({add,at,shape,material,asphalt,buff,paint,go
  const network=surfaceStreetNetwork();
  const road=material('Street pavement asphalt',0xffffff,{map:asphalt.map,roughness:.96});
  const shoulder=material('Street shoulder paving',buff.color.getHex(),{roughness:.96});
- const edgePaint=material('Street edge road paint',paint.color.getHex(),{roughness:.85});
- const centerPaint=material('Street center lane paint',gold.color.getHex(),{roughness:.85});
+ const edgePaint=material('Street edge road paint',paint.color.getHex(),{roughness:.85,...overlayDepth});
+ const centerPaint=material('Street center lane paint',gold.color.getHex(),{roughness:.85,...overlayDepth});
  const mesh=(positions,mat)=>{
   if(!positions.length)return;
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));

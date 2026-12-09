@@ -1,5 +1,6 @@
 import {movieStops,movieById,publicPhones,filmObstacle} from './movie-locations.mjs';
 import {protectorStop,nearProtector} from './protector-display.mjs';
+import {cameraNear,cameraFar} from './render-depth.mjs';
 import {roofPlan,roofAccess,roofSkylight,roofServiceLanding,isOnMallRoof,atRoofKeepsake} from './roof-walk.mjs';
 import {createRoofMixtapePlayer} from './roof-mixtape-player.mjs';
 import {createCarMixtape} from './car-mixtape.mjs';
@@ -60,7 +61,7 @@ import {buildMall} from './architecture.mjs';
 import {modernPlaces,modernBuildings,modernSiteBounds,modernSurfaces,modernStairs,modernFountain,modernRotunda,modernCourtyards,modernCanopies,modernSourcePoint,modernFloorHeights,modernSiteObstacle} from './modern-galleria-plan.mjs';
 import {world,grid,RISE,arcadeForEra,outer,holes,blocksForEra,inside,retailRooms,retailRoomActive,places,placeName,placeForEra,suiteName,heightAt,baseHeightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
-import {carContains,carBody,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower} from './driving.mjs';
+import {carContains,carBody,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower,slideAlongObstacles} from './driving.mjs';
 import {flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from './delorean-flight.mjs';
 import {groundCameraSolidHeight,cameraStreetFixture} from './car-camera-clearance.mjs';
 import {abilityFor} from './vehicle-powers.mjs';
@@ -1747,7 +1748,7 @@ function step(dx,dz){
  if(towerRide||gymRope.active())return false;
  if(screenPortal(...grid([x,z]),...grid([x+dx,z+dz])))return true;
  const attempt=(xx,zz)=>{const [a,b]=grid([xx,zz]);if(otherObstacle(a,b,y)||(atLiftElevation()&&liftMoving()&&inCabin(a,b)))return false;const h=walkHeight(a,b);if(h===null)return false;x=xx;z=zz;y=h;return true};
- if(!attempt(x+dx,z+dz)){attempt(x+dx,z);attempt(x,z+dz)}
+ if(!attempt(x+dx,z+dz))slideAlongObstacles(dx,dz,(sx,sz)=>attempt(x+sx,z+sz));
  return false;
 }
 function initialise(){
@@ -1756,7 +1757,7 @@ function initialise(){
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  scene=new T.Scene();applyLighting=createMallLighting(scene,renderer);
- camera=new T.PerspectiveCamera(69,1,.065,2250);camera.rotation.order='YXZ';
+ camera=new T.PerspectiveCamera(69,1,cameraNear,cameraFar);camera.rotation.order='YXZ';
  modernWorld=new T.Group();modernWorld.name='Galleria and modern neighborhood';scene.add(modernWorld);
  bikeWorld=new T.Group();bikeWorld.name='1990s red bicycle';bikeWorld.visible=bikeAvailable();modernWorld.add(bikeWorld);
  showBike=createBikeModel(bikeWorld);syncBike();

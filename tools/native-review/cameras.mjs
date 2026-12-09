@@ -12,6 +12,10 @@ if(eraIndex>=0)args.splice(eraIndex,2);
 const output=resolve(args[0]||'native-cameras.json');
 const dist=resolve(args[1]||fileURLToPath(new URL('../../dist',import.meta.url)));
 const mod=name=>import(pathToFileURL(resolve(dist,name)).href);
+// Sources before release136 retain their original clipping range in comparisons.
+const {cameraNear=.065,cameraFar=2250}=await mod('render-depth.mjs').catch(error=>{
+ if(error.code==='ERR_MODULE_NOT_FOUND')return {};throw error;
+});
 const [plan,{modernPlaces},{retrowaveHorizon},{movieStops}]=await Promise.all([
  mod('plan.mjs'),mod('modern-galleria-plan.mjs'),mod('district-plan.mjs'),mod('movie-locations.mjs')
 ]);
@@ -26,7 +30,7 @@ for(const match of html.matchAll(/<i\b[^>]*\bid="([^"]+)-files"[^>]*>/g)){
  const data=Object.fromEntries([...match[0].matchAll(/data-([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
  if(!data.model||data.times==='era'||data.junction)continue;
  const [x,z]=world(p.p),[tx,tz]=world(p.target),height=(p.height??p.level*RISE)+1.64;
- cameras[id]={eye:[x,height,z],look:[tx,height+Math.hypot(tx-x,tz-z)*Math.tan(p.pitch??0),tz],fov:p.fov||69,near:.065,far:2250,area:p.outdoor?'outdoor':'indoor',mode:'day',lensShift:p.lensShift||0};
+ cameras[id]={eye:[x,height,z],look:[tx,height+Math.hypot(tx-x,tz-z)*Math.tan(p.pitch??0),tz],fov:p.fov||69,near:cameraNear,far:cameraFar,area:p.outdoor?'outdoor':'indoor',mode:'day',lensShift:p.lensShift||0};
  const cells=data.eras==='all-developed'?[['brick','day'],['photo','day'],['modern','day']]:
   data.eras==='historic-modern'?[['photo','day'],['modern','day']]:
   data.paired==='true'?[['photo','day'],['brick','day']]:

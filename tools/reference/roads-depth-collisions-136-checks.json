@@ -1,0 +1,2434 @@
+{
+  "release": 136,
+  "status": "PASS",
+  "scope": [
+    "Era-specific exterior asphalt colors",
+    "Depth precision and explicit printed/painted overlay ordering",
+    "Forgiving ground movement along obstacles"
+  ],
+  "sourceHashes": {
+    "dist/road-era-finish.mjs": "b3131b4da85d2d935ff97f200cafd10f92053f62c0a16cf26af9a45d08219880",
+    "dist/exterior.mjs": "c08efb938816d3da345ff338cacb204a034d1860be1b33d705aff250208f2cfd",
+    "dist/architecture.mjs": "6eb34d16aa626715594d0f708ce5863667c52a2958134f333b92189bc671f43a",
+    "dist/retrowave-environment.mjs": "68ec91397510d6b82e2daeb306faeaa12e5c6fb776652dc337011c2862393be6",
+    "dist/walk.mjs": "d5f2715d908eacb3ef56e957229180555b79695a7f9f06bea31931f275cf4ac2",
+    "dist/render-depth.mjs": "4ca982b8fa3909e6398611d3551153bb24a557c81dac0ed7d7bdd80eb8034962",
+    "dist/shop-signs.mjs": "20df0b5ef12a6b0c3b2f6a6bd45c3ca30fa998cf91f4085e649038977dfaaf36",
+    "dist/surface-streets.mjs": "8de212d3076d00ea8373e9a8acdc4a19f1fe1a28fbc166a1ddd6a0ad0c7c657e",
+    "tools/native-review/cameras.mjs": "f73501f3d8b7613d8bfbc088a48d607af1b07da8386c385f3bcc46f24dee0a74",
+    "tools/native-review/render.py": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+    "dist/driving.mjs": "aac75102d6df8cb5d38b8888dae464ac54f999eceb89d0aa5a61d38e75dbf026",
+    "dist/index.html": "57e2ed2363df816648708f3258fe48d958f09e78ccd9645feae213dd2942118e",
+    "dist/controls-guide.mjs": "39965929365ad1cf264eea21909ba91fb150c069f4116dfc659e326ecf18912e",
+    "dist/tribute-reader.mjs": "41721057480d1c8e9cf8022a1be0b43d80667ee849d182336bc73e8fc6b589a0",
+    "dist/bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+    "dist/felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241",
+    "tools/check-time-travel-flow.mjs": "f7a0bdea634729c409bf43bf3e0c771a91d4c304cfd8deb160d5d2ed839f76ca",
+    "tools/check-sky-fallback.mjs": "05ba275730a28f80822473d4d0de6497e0414d1c40be54fbeab0b006965af098"
+  },
+  "checkFileHashes": {
+    "tools/check-road-era-finish.mjs": "42cd7016f9090dedecf9bf7fb7dc6b0b886b8858ad507e54e523e145be81c86f",
+    "tools/check-render-depth.mjs": "6808723c61fbbbf95990dd143fecff6f3023009d30a8701d7e00faace7125b13",
+    "tools/check-collision-sliding.mjs": "66c4e5c2ee8e9facc755c022ee0af68e4790914c5cd48b1392de19bb23a13cff",
+    "tools/check-vehicle-ramp-driving.mjs": "708eca8b71a35bfe83dc22e093a4db5ae3c7d8d3f9144023ec9bd6911e0bd276",
+    "tools/check-vehicle-powers.mjs": "0bb9e1b1e3b376cc01d46b498d1e1c90c8918ed433bc705ba70717c325d37105",
+    "tools/check-space-interaction.mjs": "6633c320dc8449e1bde707009ec724962854ab384a851074a89300ac1d241bb8",
+    "tools/check-time-travel-flow.mjs": "f7a0bdea634729c409bf43bf3e0c771a91d4c304cfd8deb160d5d2ed839f76ca",
+    "tools/check-sky-fallback.mjs": "05ba275730a28f80822473d4d0de6497e0414d1c40be54fbeab0b006965af098"
+  },
+  "evidenceHashes": {
+    "road-era-checks.json": "e9e7be03eb85c5a89b25b0cda1dcc9ae6d7910d7c958ac61b5257b5a96bc8916",
+    "render-depth-checks.json": "24e1ee3af406cde1bb736ca586040aebaaece99135ee362c5b6a638dfe7759ad",
+    "collision-sliding-check.json": "bf4396c44770177ac6d4e90bff9e57fa34933d7a9738f765875e5a56080e9395",
+    "collision-baseline.json": "96e4b7e851346dfd84d5b556646a2bbb646cefd1c30be905a37fe9d334992d16",
+    "ramp-driving-check.txt": "2fe3cdbcda5ff542761f7c4dcd338475b3f6c6a6cd559d015f1b9ead2fffd824",
+    "vehicle-powers-check.txt": "2b9c0baaaf71c76c07db1209eb868e311cadceb1b83bb287eb0bbfc2b5f0fdf0",
+    "space-interaction-check.txt": "6afb4ef87902e7905565d1ee69d50e82769fc56c6aaabf44e68fde95a924ef45",
+    "shared-harness-slide-check.json": "a0b82791ec82bac181e3406bfe36ac7a521a8de566f26e4b1e087e16488b3e06",
+    "fallback-pack-receipt.json": "fb7ee861561d372b66a36eb68c5afc2d2fb85a9dafdad1af059478ace1c7f3cc",
+    "final-fallback-verification.json": "2d8fffed3341916a379cab517005837da2cd480347a00db6a9597584af116387",
+    "final-runtime-cost.json": "f72895f54f1c60042b7a546eb45906ff4737c29b94e0708a19e8a259eae19fcc",
+    "final-native-visual-qa.json": "139dbd67c6530a77ea6c74d605f2f48156a667fcd796f859210a19ea3e499427",
+    "mask-source-equivalence.json": "a9ad428b5ff2616a1de196a991858fe910079f89483fabffda7fd739b96f3bc0"
+  },
+  "commands": [
+    "node tools/check-road-era-finish.mjs",
+    "node tools/check-render-depth.mjs",
+    "node tools/check-collision-sliding.mjs",
+    "node tools/check-vehicle-ramp-driving.mjs",
+    "node tools/check-vehicle-powers.mjs",
+    "node tools/check-space-interaction.mjs"
+  ],
+  "roads": {
+    "status": "PASS",
+    "cases": 19,
+    "productionUpdateCalls": 56,
+    "asphaltMaterials": [
+      "20 / 20 Video parking asphalt",
+      "Casa de Cadillac motor court",
+      "Encino IHOP lot asphalt",
+      "Encino McDonald\u2019s paved lane",
+      "Encino wash asphalt surround",
+      "Executive parking apron asphalt",
+      "Fashion Square parking asphalt",
+      "Gelsons customer lot asphalt",
+      "Imperial rooftop helipad asphalt",
+      "North retail parking asphalt",
+      "Sepulveda Basin road asphalt",
+      "Street pavement asphalt",
+      "Valley Bank lot asphalt",
+      "Valley College campus parking asphalt",
+      "Van Nuys Airport runway asphalt",
+      "weathered asphalt"
+    ],
+    "protectedMaterials": [
+      "garage asphalt",
+      "sidewalk concrete",
+      "Street shoulder paving",
+      "Street edge road paint",
+      "Street center lane paint",
+      "crosswalk paint",
+      "traffic paint",
+      "Van Nuys Airport runway traffic paint",
+      "Van Nuys Airport taxiway traffic paint",
+      "Van Nuys Airport apron concrete paving",
+      "Valley College campus concrete paving",
+      "Fashion Square cream concourse tile paving"
+    ],
+    "brightness": {
+      "brick": 1.24,
+      "photo": 1,
+      "modern": 0.78
+    },
+    "exact1990sRestoration": true,
+    "resourceIdentitiesUnchanged": {
+      "geometry": true,
+      "materials": true,
+      "roadTextures": true,
+      "retrowave": true
+    },
+    "productionEraAndTimeBlocks": true
+  },
+  "depth": {
+    "status": "PASS",
+    "camera": {
+      "near": 0.14,
+      "far": 2250,
+      "previousNear": 0.065,
+      "distantPrecisionRatio": 2.153846153846154,
+      "normalShopWallClearance": 0.1705
+    },
+    "overlay": {
+      "polygonOffset": true,
+      "polygonOffsetFactor": 0,
+      "polygonOffsetUnits": -2
+    },
+    "actualProductionLayers": [
+      {
+        "label": "Comic City sign",
+        "gap": 0.001999999999999974,
+        "backingThickness": 0.1
+      },
+      {
+        "label": "Galleria Lane printed face",
+        "gap": 0.004000000000001759,
+        "backingThickness": 0.085
+      },
+      {
+        "label": "Foot Locker storefront sign",
+        "gap": 0.006000000000000033,
+        "backingThickness": 0.21
+      }
+    ],
+    "native": {
+      "status": "PASS",
+      "layerCases": 324,
+      "occlusionCases": 324,
+      "oldBackingWins": 88,
+      "newBackingWins": 0,
+      "occlusionFailures": 0,
+      "closeCases": [
+        {
+          "distance": 0.16,
+          "expected": [
+            0,
+            255,
+            0
+          ],
+          "pixel": [
+            0,
+            255,
+            0
+          ]
+        },
+        {
+          "distance": 0.18,
+          "expected": [
+            0,
+            255,
+            0
+          ],
+          "pixel": [
+            0,
+            255,
+            0
+          ]
+        },
+        {
+          "distance": 0.3,
+          "expected": [
+            0,
+            255,
+            0
+          ],
+          "pixel": [
+            0,
+            255,
+            0
+          ]
+        },
+        {
+          "distance": 0.13,
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "pixel": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "engine": "Native GLES3, highp separate view/projection,24-bit depth; not browser GPU validation"
+    },
+    "primaryReferences": [
+      "https://threejs.org/manual/pages/cameras.html",
+      "https://threejs.org/docs/pages/Material.html",
+      "https://threejs.org/docs/pages/WebGLRenderer"
+    ]
+  },
+  "collisions": {
+    "status": "PASS",
+    "scenarios": 52,
+    "driveFrames": 5164,
+    "walkSteps": 800,
+    "bodyAssertions": 4124,
+    "fullFootprintsRetained": true,
+    "ordinaryAccelerationUnchanged": true,
+    "bodyCoverage": [
+      "Ordinary car",
+      "13.1m long truck with destruction disabled"
+    ],
+    "eras": [
+      "1980s",
+      "1990s",
+      "2000s"
+    ],
+    "coverage": [
+      "Forward and reverse facade glances",
+      "Rotated geometric walls",
+      "Head-on impacts without lateral nudges",
+      "Closed corners",
+      "20cm barriers at120Hz,60Hz,20Hz and250ms steps",
+      "Narrow clear and blocked passages",
+      "Exposed underground shaft",
+      "Low stair",
+      "Actual angled garage walking",
+      "Walking direct impacts and unsupported edges"
+    ],
+    "facadeResults": [
+      {
+        "era": "brick",
+        "kind": "actual-facade",
+        "vehicle": "car",
+        "reverse": false,
+        "travelled": 23.294795062041953,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "brick",
+        "kind": "actual-facade",
+        "vehicle": "car",
+        "reverse": true,
+        "travelled": 8.994790961311185,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "brick",
+        "kind": "actual-facade",
+        "vehicle": "long truck",
+        "reverse": false,
+        "travelled": 20.133377329216014,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "brick",
+        "kind": "actual-facade",
+        "vehicle": "long truck",
+        "reverse": true,
+        "travelled": 6.899914449459061,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "photo",
+        "kind": "actual-facade",
+        "vehicle": "car",
+        "reverse": false,
+        "travelled": 23.294795062041953,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "photo",
+        "kind": "actual-facade",
+        "vehicle": "car",
+        "reverse": true,
+        "travelled": 8.994790961311185,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "photo",
+        "kind": "actual-facade",
+        "vehicle": "long truck",
+        "reverse": false,
+        "travelled": 20.133377329216014,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "photo",
+        "kind": "actual-facade",
+        "vehicle": "long truck",
+        "reverse": true,
+        "travelled": 6.899914449459061,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "modern",
+        "kind": "actual-facade",
+        "vehicle": "car",
+        "reverse": false,
+        "travelled": 23.294795062041953,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "modern",
+        "kind": "actual-facade",
+        "vehicle": "car",
+        "reverse": true,
+        "travelled": 8.994790961311185,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "modern",
+        "kind": "actual-facade",
+        "vehicle": "long truck",
+        "reverse": false,
+        "travelled": 20.133377329216014,
+        "stoppedFrames": 0
+      },
+      {
+        "era": "modern",
+        "kind": "actual-facade",
+        "vehicle": "long truck",
+        "reverse": true,
+        "travelled": 6.899914449459061,
+        "stoppedFrames": 0
+      }
+    ],
+    "recordedBaseline": [
+      {
+        "kind": "existing south building facade",
+        "modern": false,
+        "distance": 1.0743573125244472,
+        "zero": 103,
+        "end": [
+          978.4656687500789,
+          455.3693538897388
+        ],
+        "speed": 0
+      },
+      {
+        "kind": "existing south building facade",
+        "modern": true,
+        "distance": 1.0743573125244472,
+        "zero": 103,
+        "end": [
+          978.4656687500789,
+          455.3693538897388
+        ],
+        "speed": 0
+      },
+      {
+        "kind": "walking 45 degree wall",
+        "end": [
+          0,
+          0
+        ]
+      }
+    ],
+    "baselineComparisonNote": "The baseline uses the recorded release-135 facade start at[975,456]. New automated facade fixtures initialize the body0.2m from the wall. Both hold forward for120frames at60Hz with8m/s initial car speed; the comparison describes the same contact failure and does not claim browser performance.",
+    "rampRegression": {
+      "ok": true,
+      "drives": 14,
+      "walkingSamples": 404
+    },
+    "vehiclePowersRegression": {
+      "status": "PASS",
+      "summary": "Vehicle powers passed: identity/reset state, automatic flat ghost with safe exits and map bounds, racing/tap tiers/braking/sweeps, ballistic KITT cooldown/collision/roof landings, and persistent truck passages used by ordinary cars."
+    }
+  },
+  "runtimeCost": {
+    "addedGeometry": 0,
+    "addedTextures": 0,
+    "addedDrawCalls": 0,
+    "description": "Small material/depth policies and movement fallback code; unchanged clear routes bypass the slide search.",
+    "javascriptNetAddedBytes": 4309,
+    "sceneGeometryAgainstRelease135": [
+      {
+        "era": "brick",
+        "geometryBytesIdenticalToRelease135": true,
+        "triangles": 1947271,
+        "vertices": 5841813,
+        "textures": 298
+      },
+      {
+        "era": "photo",
+        "geometryBytesIdenticalToRelease135": true,
+        "triangles": 2005484,
+        "vertices": 6016452,
+        "textures": 304
+      },
+      {
+        "era": "modern",
+        "geometryBytesIdenticalToRelease135": true,
+        "triangles": 1455131,
+        "vertices": 4365393,
+        "textures": 240
+      }
+    ],
+    "fallbackImageNetAddedBytes": 6012743,
+    "fallbackImageUse": "These cached still images are loaded by the fallback viewer when the WebGL scene is unavailable; they are not extra 3D textures."
+  },
+  "verificationLimits": [
+    "Native GLES validation is not browser GPU validation or an FPS benchmark.",
+    "Scene material lighting in native review is approximate.",
+    "The depth correction addresses reproduced layered-surface conflicts; other unidentified flashes may have different causes.",
+    "The older broad open-ground suite retains an inherited first-eastbound-fixture failure: both release-135 and the updated controller stop nearx560.87. No complete broad-suite pass is claimed; the relevant shaft and stair guards pass in the focused check."
+  ],
+  "artifacts": {
+    "preview": "tools/reference/roads-depth-collisions-136-preview.jpg"
+  },
+  "visualReview": {
+    "status": "PASS",
+    "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+    "exports": [
+      {
+        "name": "final-brick",
+        "era": "brick",
+        "environment": "ordinary",
+        "mailboxState": "locked",
+        "modules": 296,
+        "assets": 15,
+        "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+        "manifestSha256": "1ac76f4ed15d7c3034201f13fbd61ee9789bbaffee27fa1e612228da931ffa4f"
+      },
+      {
+        "name": "final-brick-retrowave",
+        "era": "brick",
+        "environment": "retrowave",
+        "mailboxState": "locked",
+        "modules": 296,
+        "assets": 15,
+        "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+        "manifestSha256": "8df1c408b692528de227e452abf7915b6cb3a36b856383256e3d3d536574a8f4"
+      },
+      {
+        "name": "final-brick-revealed",
+        "era": "brick",
+        "environment": "ordinary",
+        "mailboxState": "revealed",
+        "modules": 296,
+        "assets": 15,
+        "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+        "manifestSha256": "496d73fd820d3c181a42262042c88fdb3eaeb279a7db2a757e9590f6df47c4fa"
+      },
+      {
+        "name": "final-modern",
+        "era": "modern",
+        "environment": "ordinary",
+        "mailboxState": "locked",
+        "modules": 296,
+        "assets": 15,
+        "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+        "manifestSha256": "34d33922976d7a9b4f226f4e831d7635751ef4b056541644f568e6d3d26d9b6f"
+      },
+      {
+        "name": "final-modern-retrowave",
+        "era": "modern",
+        "environment": "retrowave",
+        "mailboxState": "locked",
+        "modules": 296,
+        "assets": 15,
+        "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+        "manifestSha256": "38c2724b121c40ed67350b10174fb9c8821f40a0966b06d5fb8357946b82e354"
+      },
+      {
+        "name": "final-modern-revealed",
+        "era": "modern",
+        "environment": "ordinary",
+        "mailboxState": "revealed",
+        "modules": 296,
+        "assets": 15,
+        "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+        "manifestSha256": "ee2427c7864baa67983fd7cc995de323366138d8669c792e22a25cc7fea9cdd5"
+      },
+      {
+        "name": "final-modern-xmas",
+        "era": "modern",
+        "environment": "xmas",
+        "mailboxState": "locked",
+        "modules": 296,
+        "assets": 15,
+        "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+        "manifestSha256": "0440d500513a3c46d434f860a598a7ab48c370bc74b21a3942ce313f27ec89aa"
+      },
+      {
+        "name": "final-photo",
+        "era": "photo",
+        "environment": "ordinary",
+        "mailboxState": "locked",
+        "modules": 296,
+        "assets": 15,
+        "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+        "manifestSha256": "1ba9f3a84ed787011be3fe3397dbe295d6bddd10202a239368fca024809820f6"
+      },
+      {
+        "name": "final-photo-retrowave",
+        "era": "photo",
+        "environment": "retrowave",
+        "mailboxState": "locked",
+        "modules": 296,
+        "assets": 15,
+        "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+        "manifestSha256": "35a29b50a739830f83b3265f80ab02448d157ba779ab036c49e54572de283599"
+      },
+      {
+        "name": "final-photo-revealed",
+        "era": "photo",
+        "environment": "ordinary",
+        "mailboxState": "revealed",
+        "modules": 296,
+        "assets": 15,
+        "sourceModuleDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+        "manifestSha256": "58d1399f4e1e51e42ce889cb879d0402d575fb3b0b5f2428896ca1ba24f242cb"
+      }
+    ],
+    "reviewedRoadComparison": "tools/reference/roads-depth-collisions-136-preview.jpg",
+    "previewSha256": "fe41a1b62db12357e8a1e9992eef4d20d709b77844777d831cffad1b57aeb567",
+    "representativeNativeReview": {
+      "source_module_digest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3",
+      "preview": "/workspace/scratch/9351b3f781c4/galleria/.sites-checkout/tools/reference/roads-depth-collisions-136-preview.jpg",
+      "preview_sha256": "fe41a1b62db12357e8a1e9992eef4d20d709b77844777d831cffad1b57aeb567",
+      "preview_bytes": 308159,
+      "preview_dimensions": [
+        1464,
+        680
+      ],
+      "frames_reviewed": [
+        {
+          "path": "/workspace/scratch/9351b3f781c4/release-136/frames-locked/brick-costco-day.png",
+          "sha256": "dad0da2118c50dc492d9c1c6a820016f8de4bc7ff72a4112c8d549975a55b55d"
+        },
+        {
+          "path": "/workspace/scratch/9351b3f781c4/release-136/frames-locked/modern-costco-day.png",
+          "sha256": "cc3984aaf93ebb8144ab829bd2a7d53a4bbb82d8c79a7ee8396adc62b1de7144"
+        },
+        {
+          "path": "/workspace/scratch/9351b3f781c4/release-136/frames-locked/brick-castle-river-bridge-day.png",
+          "sha256": "f1c133600b2c51132e5ec10ce2f8999f0a29f2f2524bda3c4f231f008004edad"
+        },
+        {
+          "path": "/workspace/scratch/9351b3f781c4/release-136/frames-locked/modern-castle-river-bridge-day.png",
+          "sha256": "2172c952822a85c5d51711cb04d5b43219dad2f9984e471b1886237548095ecf"
+        },
+        {
+          "path": "/workspace/scratch/9351b3f781c4/release-136/frames-revealed/brick-hayvenhurst-ranch-day.png",
+          "sha256": "67fd9c9db05f19bf3902b9f3491e8c73431feef1171ebd35e23f1b7ffdcf16ba"
+        },
+        {
+          "path": "/workspace/scratch/9351b3f781c4/release-136/frames-revealed/modern-hayvenhurst-ranch-day.png",
+          "sha256": "8b4192053f5806fbbe7e732f31d2a8e517731d1f22964d7e5744739c5b45a5b5"
+        },
+        {
+          "path": "/workspace/scratch/9351b3f781c4/release-136/frames-locked/photo-intersection-night.png",
+          "sha256": "27c2eafd4dad56700ae3749ef37ae4f58256f3f99d19867d3d90d752461547de"
+        },
+        {
+          "path": "/workspace/scratch/9351b3f781c4/release-136/frames-locked/modern-intersection-night.png",
+          "sha256": "a11d81ba41e63aa5ea8dae268ea93ce7fc3bf9ddb05713b9c718c4c4636f26d2"
+        },
+        {
+          "path": "/workspace/scratch/9351b3f781c4/release-136/frames-retrowave/modern-intersection-retrowave.png",
+          "sha256": "d165660dee143db378011dd8f3b7ccd2ddb75ce30fe416a97e2c972e948dc855"
+        },
+        {
+          "path": "/workspace/scratch/9351b3f781c4/release-136/frames-xmas/modern-modern-pf-changs-xmas.png",
+          "sha256": "4fc2a244281faa7775e92c8ab478f6c4f801b6bf46c072db4e33bda38b9e6394"
+        }
+      ],
+      "findings": "No new visual issues observed. 1980s roads/lot surfaces are visibly lighter than 2000s. Bridge lane lines, sidewalks, ranch driveway, and building appearance retain correct separation. Classic versus modern architecture changes are visible. Night, Retrowave, and Christmas samples remain coherent.",
+      "limits": "Read-only still-frame review of actual-game geometry/material exports in native renderer with approximate lighting. Does not establish browser animation stability, WebGL compatibility, or frame rate."
+    },
+    "roadVisibilityMaskCases": 356,
+    "maskSourceEquivalence": {
+      "status": "PASS",
+      "note": "Final driving contact-continuation correction changes code only. Every scene record, geometry byte, material, lighting and texture input to completed masks is identical to the final exports. Camera files and renderer are unchanged.",
+      "proof": [
+        {
+          "era": "brick",
+          "allGeometryMaterialsLightingTexturesIdentical": true,
+          "oldDigest": "cc03c75f0d0f665b57e790fee436fed24bf758224db864ac291e37fdc2c9895a",
+          "newDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3"
+        },
+        {
+          "era": "photo",
+          "allGeometryMaterialsLightingTexturesIdentical": true,
+          "oldDigest": "cc03c75f0d0f665b57e790fee436fed24bf758224db864ac291e37fdc2c9895a",
+          "newDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3"
+        },
+        {
+          "era": "modern",
+          "allGeometryMaterialsLightingTexturesIdentical": true,
+          "oldDigest": "cc03c75f0d0f665b57e790fee436fed24bf758224db864ac291e37fdc2c9895a",
+          "newDigest": "3c7d8b126851fd37a625ee332383f09a220bbd4e780d93ec106c7a347b09f3a3"
+        }
+      ]
+    },
+    "fallbackSheets": 79,
+    "fallbackCells": 233,
+    "fallbackImageFiles": 158,
+    "fallbackPackedBytes": 20256839,
+    "fallbackImageOutputs": [
+      {
+        "file": "photo-views/la-reina-theatre.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 245764,
+        "sha256": "eeb6ad1637419710f4d3243e2a587d1339b8a4dc6ee41a6e409a18b105465e33",
+        "rms": 3.5756,
+        "new": false
+      },
+      {
+        "file": "photo-views/la-reina-theatre.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 82160,
+        "sha256": "f31fe646b3c8b79504cfe15ac05eb37d0137581688d0c9833b0816910a471dd8",
+        "rms": 4.594,
+        "new": false
+      },
+      {
+        "file": "photo-views/ventura-76.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 245626,
+        "sha256": "7621f5811ef5ac1f6c303dbfa3486630fb34f9a62d75f6d17624b1b60729237b",
+        "rms": 3.5534,
+        "new": false
+      },
+      {
+        "file": "photo-views/ventura-76.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 81067,
+        "sha256": "b473a0ea8640519f4a32a5e54fd79518595b7bc22288ac6b497caf8b252da9b1",
+        "rms": 4.7325,
+        "new": false
+      },
+      {
+        "file": "photo-views/casa-de-cadillac.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 264164,
+        "sha256": "8819b2de777ba74bd3bf4f04e09e27f9c15b4f4ef003d9cdad499650193090c0",
+        "rms": 4.6822,
+        "new": false
+      },
+      {
+        "file": "photo-views/casa-de-cadillac.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 89227,
+        "sha256": "c91f9085937bb865ab703a9a009586d90e307d952de9ad14de5cf1f37946a257",
+        "rms": 5.9004,
+        "new": false
+      },
+      {
+        "file": "photo-views/mcgees-storage.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 228016,
+        "sha256": "09926f32c4ab01334eff9d2bb272fd5e13dd6394d38d0a467c417e3d78059883",
+        "rms": 3.1937,
+        "new": false
+      },
+      {
+        "file": "photo-views/mcgees-storage.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 75452,
+        "sha256": "49e0e241f1abf252bbc8fabd7a8dc9a974b2cc35eaa751c6954c6f541c6b25bc",
+        "rms": 3.9999,
+        "new": false
+      },
+      {
+        "file": "photo-views/house-of-billiards.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 166278,
+        "sha256": "00da1f8ce2c3fe801108998cc13a74401871b954d5e4d00db259a7a6d488e7a4",
+        "rms": 2.9188,
+        "new": false
+      },
+      {
+        "file": "photo-views/house-of-billiards.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 62028,
+        "sha256": "057e0bd4d5594fafbd90bc2c6fb331163c7848b203c3ed2ef813c7c8c5871778",
+        "rms": 3.9762,
+        "new": false
+      },
+      {
+        "file": "photo-views/blockbuster-video.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 192578,
+        "sha256": "74bf0d00e8975ae90d6ce42715d51d03f5fa8a4863b1d02f2c4aa018556468a1",
+        "rms": 5.486,
+        "new": false
+      },
+      {
+        "file": "photo-views/blockbuster-video.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 68746,
+        "sha256": "72fe004c44b773d0798496504d3d5e3b9fd96b81ff4ca16f3e4b38fe6c52a4d6",
+        "rms": 7.8709,
+        "new": false
+      },
+      {
+        "file": "photo-views/mulberry-pizza.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 245818,
+        "sha256": "f23df5a82490ca076211030e71a0f6a40fc69d12935a571210e1240d804b7c60",
+        "rms": 2.4462,
+        "new": false
+      },
+      {
+        "file": "photo-views/mulberry-pizza.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 84582,
+        "sha256": "08e3b8b097b33c5d7408ef1c54cd8bec8b732f4943fcfa5a8c036de44d8eeadd",
+        "rms": 2.7643,
+        "new": false
+      },
+      {
+        "file": "photo-views/modern-pf-changs.webp",
+        "size": [
+          960,
+          576
+        ],
+        "bytes": 97400,
+        "sha256": "e80b1dc42086ee172d0a8a61063b4add826df4354126e29dbf47df230de9bf35",
+        "rms": 3.7287,
+        "new": false
+      },
+      {
+        "file": "photo-views/modern-pf-changs.avif",
+        "size": [
+          480,
+          288
+        ],
+        "bytes": 31924,
+        "sha256": "e93da6da88a8e196c670bc316a497b9258ac3dc4b2cc4cc5b27f52b14dd41112",
+        "rms": 4.6475,
+        "new": false
+      },
+      {
+        "file": "photo-views/modern-northern-court.webp",
+        "size": [
+          960,
+          576
+        ],
+        "bytes": 86436,
+        "sha256": "d2fc304f4beefc23661bec00ccbe6f605993f019edeab33cf8b0e5ccfb3fe98e",
+        "rms": 2.9289,
+        "new": false
+      },
+      {
+        "file": "photo-views/modern-northern-court.avif",
+        "size": [
+          480,
+          288
+        ],
+        "bytes": 27756,
+        "sha256": "f8d936414dc5d64bef4cf52b7a948730718939386ee1be0f157dd62c9e9c75ce",
+        "rms": 3.7828,
+        "new": false
+      },
+      {
+        "file": "photo-views/st-cyril.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 375388,
+        "sha256": "295f0fcb0a4e09aed585c7c5b6ec394b8305faa470a233cb8400ae0dbb5dc255",
+        "rms": 3.2038,
+        "new": false
+      },
+      {
+        "file": "photo-views/st-cyril.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 108527,
+        "sha256": "7e1f4298408787b8715f21c4d9515fffdd69c4402cb5786faef39d475aced730",
+        "rms": 3.6535,
+        "new": false
+      },
+      {
+        "file": "photo-views/ventura-restaurants.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 255374,
+        "sha256": "1c039ec7327cf087c54cd9b6d282ad79d658a90d89506dca416c085f2c8240df",
+        "rms": 3.9806,
+        "new": false
+      },
+      {
+        "file": "photo-views/ventura-restaurants.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 83175,
+        "sha256": "c8f23a82b0483a975c66e6e27ebf07d6dfd7c807eded8d1597048d155fa68309",
+        "rms": 4.7634,
+        "new": false
+      },
+      {
+        "file": "photo-views/encino-mcdonalds.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 265442,
+        "sha256": "e96812cd07f37d4e249005e23bac0b78ce19a2dd02fe519c73c2b1b9654d38f2",
+        "rms": 4.2061,
+        "new": false
+      },
+      {
+        "file": "photo-views/encino-mcdonalds.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 85155,
+        "sha256": "ef7a5fa2c78cf14b3087f62643bd768f96b6004ce35a06bd028b6b87937fb4bd",
+        "rms": 5.5517,
+        "new": false
+      },
+      {
+        "file": "photo-views/encino-ihop.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 270126,
+        "sha256": "f9a499e2b1c5eb4a24f1981718a71f95d49ee4526ccc37e09e898b7d661ca7ee",
+        "rms": 3.6248,
+        "new": false
+      },
+      {
+        "file": "photo-views/encino-ihop.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 85928,
+        "sha256": "4e8615d52fd22b48d4e065993140edc4f5b46d58900f3b3f8cee68db14948b8f",
+        "rms": 4.9022,
+        "new": false
+      },
+      {
+        "file": "photo-views/hayvenhurst-corners.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 269040,
+        "sha256": "8ca6039e5f877d43d4078d920ba8c93e1ec863ab38489c70be699ee4c2e35213",
+        "rms": 2.9911,
+        "new": false
+      },
+      {
+        "file": "photo-views/hayvenhurst-corners.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 88042,
+        "sha256": "80fab10ef217b61867354f310861404571300d02fe62c12d168cd544cfc8a567",
+        "rms": 3.6276,
+        "new": false
+      },
+      {
+        "file": "photo-views/gelsons-market-mailbox-locked.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 276902,
+        "sha256": "0640bbda01ab2c132dd40514d98d0224ccedcaec492054db26ac2be38083b375",
+        "rms": 3.2614,
+        "new": false
+      },
+      {
+        "file": "photo-views/gelsons-market-mailbox-locked.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 89080,
+        "sha256": "684f23bf170ae9322e417a7ed7cdef33d05e74e5844f7c5b3509110c8f40f455",
+        "rms": 3.772,
+        "new": false
+      },
+      {
+        "file": "photo-views/gelsons-market.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 278002,
+        "sha256": "d9d75ce7febcef82633ac9e90b2b08bce0345f0e223bb24735a3a81615ee50c0",
+        "rms": 3.268,
+        "new": false
+      },
+      {
+        "file": "photo-views/gelsons-market.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 89548,
+        "sha256": "3749bf63d3a2c8696809117ebec289bf00afa4d6008aa1499009aabdece70090",
+        "rms": 3.781,
+        "new": false
+      },
+      {
+        "file": "photo-views/encino-car-wash-mailbox-locked.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 250064,
+        "sha256": "4d39a66cf70e1ef57b00395b553281188084950e655d3e60a1bfe18996ee298f",
+        "rms": 3.5404,
+        "new": false
+      },
+      {
+        "file": "photo-views/encino-car-wash-mailbox-locked.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 83941,
+        "sha256": "c00e677810187709ae84d0840bfbbd2a81de9c907622620b4806a44ff6c95e70",
+        "rms": 3.9168,
+        "new": false
+      },
+      {
+        "file": "photo-views/encino-car-wash.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 250110,
+        "sha256": "3180c4e413806e8e642e3002c4d535eca8ac29e47875bab97a59a3539232a6a9",
+        "rms": 3.5408,
+        "new": false
+      },
+      {
+        "file": "photo-views/encino-car-wash.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 84028,
+        "sha256": "e02883df84e430b2927ea978adbee935dd29917a704c913606a1c7806721941c",
+        "rms": 3.9174,
+        "new": false
+      },
+      {
+        "file": "photo-views/mobil-station.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 312634,
+        "sha256": "945f5a73d665d9f71f929c53c35d219e9474a86cd2d4be546485880a0294ff16",
+        "rms": 3.5133,
+        "new": false
+      },
+      {
+        "file": "photo-views/mobil-station.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 97697,
+        "sha256": "1ec1d47636e2db758de2d609fc7d2c225c9ddeee151c59be0ba239640d57f4f1",
+        "rms": 4.548,
+        "new": false
+      },
+      {
+        "file": "photo-views/tunnel-prop-case.webp",
+        "size": [
+          832,
+          998
+        ],
+        "bytes": 30912,
+        "sha256": "b6fc33f1d79fd9b8530b28dc0449c62afa299d0a2c37d6d81e8ec6c308ee76b2",
+        "rms": 1.1269,
+        "new": false
+      },
+      {
+        "file": "photo-views/tunnel-prop-case.avif",
+        "size": [
+          288,
+          346
+        ],
+        "bytes": 7911,
+        "sha256": "5dd4ba011b65e8fab7bab6959457b3d8540058ef6f4f2cb09d056f3fbbdd6ee7",
+        "rms": 1.3935,
+        "new": false
+      },
+      {
+        "file": "photo-views/time-machine.webp",
+        "size": [
+          832,
+          998
+        ],
+        "bytes": 83668,
+        "sha256": "5af968f6b2ac95693381faa5a82855053709f6671ee488dba9d5a21b2ac6f93d",
+        "rms": 2.122,
+        "new": false
+      },
+      {
+        "file": "photo-views/time-machine.avif",
+        "size": [
+          288,
+          346
+        ],
+        "bytes": 17360,
+        "sha256": "2053cbb6a825152e711c2d13fb7037d264ff659916b00058647df8abb2f1c1e7",
+        "rms": 2.9958,
+        "new": false
+      },
+      {
+        "file": "photo-views/north-coupe.webp",
+        "size": [
+          800,
+          960
+        ],
+        "bytes": 76234,
+        "sha256": "95708057a7b9aa496db26799f47a7a9c36173236612d6934f705fa20d2c460e0",
+        "rms": 2.5878,
+        "new": false
+      },
+      {
+        "file": "photo-views/north-coupe.avif",
+        "size": [
+          265,
+          318
+        ],
+        "bytes": 14780,
+        "sha256": "061863a180e35b22f9237fbcdd759511911c1e089912a3e1afd90512e979fc44",
+        "rms": 3.3817,
+        "new": false
+      },
+      {
+        "file": "photo-views/motor-inn-777.webp",
+        "size": [
+          800,
+          960
+        ],
+        "bytes": 106368,
+        "sha256": "39e66f2fda918a41a3886befc6fd502b0c3ac1249b84ed1c3b9fb00533852a3d",
+        "rms": 3.5244,
+        "new": false
+      },
+      {
+        "file": "photo-views/motor-inn-777.avif",
+        "size": [
+          265,
+          318
+        ],
+        "bytes": 20259,
+        "sha256": "acf2854deb9581eb5168e454b0e36e0f28d858cdaade2a9afe5ec864d7987def",
+        "rms": 5.407,
+        "new": false
+      },
+      {
+        "file": "photo-views/drive.webp",
+        "size": [
+          800,
+          960
+        ],
+        "bytes": 77472,
+        "sha256": "9f319c8ccdccf2170d4fae722ca4f571401fe9e22478ebf11a3ae9874589a5c2",
+        "rms": 2.4061,
+        "new": false
+      },
+      {
+        "file": "photo-views/drive.avif",
+        "size": [
+          265,
+          318
+        ],
+        "bytes": 17572,
+        "sha256": "6694c5df69271e8f3cba4aca0ea98f28dc285406873a6ca5b2e861c4b69aef81",
+        "rms": 3.6113,
+        "new": false
+      },
+      {
+        "file": "photo-views/camarillo-tunnel.webp",
+        "size": [
+          800,
+          960
+        ],
+        "bytes": 50554,
+        "sha256": "32658fe242f3a1fef77fe41e31130064254f005bed0247b1bd5384fc04f9ce1a",
+        "rms": 1.9618,
+        "new": false
+      },
+      {
+        "file": "photo-views/camarillo-tunnel.avif",
+        "size": [
+          265,
+          318
+        ],
+        "bytes": 11444,
+        "sha256": "cb76a1ffe8baa5826266db207a97f2cfef5faf213c768304e923728a5ad57d1b",
+        "rms": 3.0528,
+        "new": false
+      },
+      {
+        "file": "photo-views/freeway-ramps.webp",
+        "size": [
+          800,
+          960
+        ],
+        "bytes": 105386,
+        "sha256": "2a6d944bc37545f35d4d1288ab77afa4a97be906ee2c0362d7ffb910ea211f0a",
+        "rms": 2.7142,
+        "new": false
+      },
+      {
+        "file": "photo-views/freeway-ramps.avif",
+        "size": [
+          265,
+          318
+        ],
+        "bytes": 18852,
+        "sha256": "6bf36dd5ddf48362605251909bd346f38cea4aff6cc83b8baddaf6b5d118e802",
+        "rms": 3.6848,
+        "new": false
+      },
+      {
+        "file": "photo-views/west-parking-drive.webp",
+        "size": [
+          800,
+          960
+        ],
+        "bytes": 53906,
+        "sha256": "f673c732311a9955c8f4d02ccfc981fb26f765e1a8cc307ed28ce214db3d2fe4",
+        "rms": 1.7974,
+        "new": false
+      },
+      {
+        "file": "photo-views/west-parking-drive.avif",
+        "size": [
+          265,
+          318
+        ],
+        "bytes": 10689,
+        "sha256": "80ebde769e65ad6e0ddd6d293c1b57214875eb38be6ff9a9b4b0fb41b0edf29d",
+        "rms": 2.3795,
+        "new": false
+      },
+      {
+        "file": "photo-views/rubins-red-hot.webp",
+        "size": [
+          800,
+          960
+        ],
+        "bytes": 112740,
+        "sha256": "ec08dcb5cacca8227f80fc18562ad2616b4a84faf7767b81e128bc5d96f6afed",
+        "rms": 3.9891,
+        "new": false
+      },
+      {
+        "file": "photo-views/rubins-red-hot.avif",
+        "size": [
+          280,
+          336
+        ],
+        "bytes": 23987,
+        "sha256": "78117ed82a9c6a0ffa319a426d4c597a20ac9dbd89a1e7ed1d739dcf3067dd77",
+        "rms": 7.0369,
+        "new": false
+      },
+      {
+        "file": "photo-views/north-garage-stairs.webp",
+        "size": [
+          800,
+          960
+        ],
+        "bytes": 96176,
+        "sha256": "7eda33fd16d9e73162c1b12a71f649f1783f947100c145c138056ca89f95760d",
+        "rms": 3.0609,
+        "new": false
+      },
+      {
+        "file": "photo-views/north-garage-stairs.avif",
+        "size": [
+          265,
+          318
+        ],
+        "bytes": 17130,
+        "sha256": "6acad62b2e4a504253aa2a6de37d9c5b29d4cac8dcdc86e4d3ca24ac9323ec7d",
+        "rms": 3.8205,
+        "new": false
+      },
+      {
+        "file": "photo-views/north-garage-landing.webp",
+        "size": [
+          800,
+          960
+        ],
+        "bytes": 93836,
+        "sha256": "a054bd8ab0e56c47def32e675dd25b561aad88dc60cfae274285839519c9125f",
+        "rms": 2.6957,
+        "new": false
+      },
+      {
+        "file": "photo-views/north-garage-landing.avif",
+        "size": [
+          265,
+          318
+        ],
+        "bytes": 19747,
+        "sha256": "b19534c179bd38d8a33245521df5871d44d4af85f8fca1bcbdc027f7d2c98740",
+        "rms": 3.9809,
+        "new": false
+      },
+      {
+        "file": "photo-views/valley-center.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 266858,
+        "sha256": "7f47831405635900a6ee216cdee2b671e0a38937a7c301d305592f2a67861d47",
+        "rms": 2.4991,
+        "new": false
+      },
+      {
+        "file": "photo-views/valley-center.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 91766,
+        "sha256": "5a8c2e450ea5c3c8f5f69efd7700b46af34e83b7957a24bce82f1385186bad7f",
+        "rms": 3.0128,
+        "new": false
+      },
+      {
+        "file": "photo-views/valley-office-plaza.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 343618,
+        "sha256": "b343aa877b48bdfa59fca704a6eb5b5c909caa3b47ddc4d0aae6b0e5f519bf5b",
+        "rms": 3.1646,
+        "new": false
+      },
+      {
+        "file": "photo-views/valley-office-plaza.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 99994,
+        "sha256": "0ee98a2f846beaedcf0086a64e2506da62287a20396c38a5930869ab7d1b839c",
+        "rms": 3.688,
+        "new": false
+      },
+      {
+        "file": "photo-views/van-nuys-airport.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 92432,
+        "sha256": "cf1bacc74b0953d28e8d809e57ff24ef9d0c22f527a9c2866078e7fbcdda39cb",
+        "rms": 1.6938,
+        "new": false
+      },
+      {
+        "file": "photo-views/van-nuys-airport.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 35209,
+        "sha256": "785c3c27bbe4cbe8659fa90e2ba99a055613751116bd5fdde2d6ff9962e2e8bf",
+        "rms": 2.0918,
+        "new": false
+      },
+      {
+        "file": "photo-views/sepulveda-dam.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 179986,
+        "sha256": "ba66d57059365a5ff5084eacb7a835800b682335fb821f510a28a9a8f32b53c9",
+        "rms": 2.2435,
+        "new": false
+      },
+      {
+        "file": "photo-views/sepulveda-dam.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 64699,
+        "sha256": "d7420fe9995ecea1cee55bbaa1c672a7c371a008e9f8c4552ef1604d75cda669",
+        "rms": 2.5355,
+        "new": false
+      },
+      {
+        "file": "photo-views/lake-balboa.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 98638,
+        "sha256": "0f89593f4e156201f3e43e896b588bcd370658aa24c1fb4c4b57265121905cd7",
+        "rms": 2.2428,
+        "new": false
+      },
+      {
+        "file": "photo-views/lake-balboa.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 41710,
+        "sha256": "a7c93818e2ca29892c4177603bc11a455b78bb82664346bf484ce59990329212",
+        "rms": 2.9242,
+        "new": false
+      },
+      {
+        "file": "photo-views/wildlife-lake.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 129576,
+        "sha256": "c2780fa314b745d4cffe6c8af7a64ca65c6cab2c117b414e0fa0826b8f191f48",
+        "rms": 2.5071,
+        "new": false
+      },
+      {
+        "file": "photo-views/wildlife-lake.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 49145,
+        "sha256": "b4fdb1a6896e18f493c777c8eb5be550bf2f00abb7735a1213c58da1e157e354",
+        "rms": 3.2359,
+        "new": false
+      },
+      {
+        "file": "photo-views/genesta-park.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 170638,
+        "sha256": "31693dda7d70bf87f80c13f5b07f8b052ffb8a2804480bbfed1221a46a2a726e",
+        "rms": 2.7513,
+        "new": false
+      },
+      {
+        "file": "photo-views/genesta-park.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 61272,
+        "sha256": "6c3ade7bfa36a7982a9351fc0df934e0c2c1d07ad8b99cdb7ff51c93a85ccefa",
+        "rms": 3.3083,
+        "new": false
+      },
+      {
+        "file": "photo-views/target.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 139546,
+        "sha256": "f8f68fb096587a7cb0bc32d0bea57e7c937851a0813ce6caf1188234579372b9",
+        "rms": 2.7621,
+        "new": false
+      },
+      {
+        "file": "photo-views/target.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 48825,
+        "sha256": "6153ed25da1bdb5443f46d859ed820a026863858c15fe65eb2079750377c84ca",
+        "rms": 3.7157,
+        "new": false
+      },
+      {
+        "file": "photo-views/wendys.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 117528,
+        "sha256": "724b071b408780fc55d32bfd0a335a785e6e31261eb70622642f1ce9e510224d",
+        "rms": 2.7741,
+        "new": false
+      },
+      {
+        "file": "photo-views/wendys.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 42963,
+        "sha256": "2e65936df935f837af03fd55dbd66c2cb2ebcfb59d2755484dc4ca3cdcda7b64",
+        "rms": 3.4739,
+        "new": false
+      },
+      {
+        "file": "photo-views/costco.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 112294,
+        "sha256": "396b96920fd9f2db555aa27ecf35d002f5c3d188352d229513998c3885971a87",
+        "rms": 2.4852,
+        "new": false
+      },
+      {
+        "file": "photo-views/costco.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 41945,
+        "sha256": "2190aedbb21f5ee50394ce1ce6ec3ed0debb3f8d82f29acdf2589a171866fb75",
+        "rms": 3.3954,
+        "new": false
+      },
+      {
+        "file": "photo-views/cvs.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 129088,
+        "sha256": "e888bf504705fdc3911b0d4dfb12a6fdfaf29146e3fe0066e4250418e85c5411",
+        "rms": 3.1513,
+        "new": false
+      },
+      {
+        "file": "photo-views/cvs.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 47424,
+        "sha256": "4d10a63c94c82203c0318022f9e5ca6639e0db192c7ca786e1874ab27f00bf9c",
+        "rms": 4.3374,
+        "new": false
+      },
+      {
+        "file": "photo-views/marshalls.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 106586,
+        "sha256": "0c2999680d0493c284cd4d0515756f338ae4fdd7d72ce405b5aff8496e6f1a7b",
+        "rms": 2.1623,
+        "new": false
+      },
+      {
+        "file": "photo-views/marshalls.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 41269,
+        "sha256": "5b5eb4ee07e2dad5a438fedb887da86638b2310d0f0a0c8341170d5f03fa37ca",
+        "rms": 3.0571,
+        "new": false
+      },
+      {
+        "file": "photo-views/gymnastics-building.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 86206,
+        "sha256": "deb5ffe8be17a321a22712f8f655cb0d30710fcf257a125a99baa7f41c0d2acc",
+        "rms": 2.3846,
+        "new": false
+      },
+      {
+        "file": "photo-views/gymnastics-building.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 30299,
+        "sha256": "7404fc02da2e6eacbae1ef2bfc03d6dae10e11197a864edbd914821f39555cae",
+        "rms": 2.8595,
+        "new": false
+      },
+      {
+        "file": "photo-views/sepulveda-apartments.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 219944,
+        "sha256": "4baa218e4fb67fb1cb48a50408481a4e69ab4645f809cbfbaf544b866d4f6811",
+        "rms": 3.7029,
+        "new": false
+      },
+      {
+        "file": "photo-views/sepulveda-apartments.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 77224,
+        "sha256": "5e5e0b1fbdb3a2a00b6264c6497c815d4ad22f71cb9a4f58985ebeb5f9b0856f",
+        "rms": 4.2313,
+        "new": false
+      },
+      {
+        "file": "photo-views/hayvenhurst-house.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 202636,
+        "sha256": "024a2c6c6ed730f9505cd8057b7d558ba2323d0383be22ed2f0c5b28add99415",
+        "rms": 3.1812,
+        "new": false
+      },
+      {
+        "file": "photo-views/hayvenhurst-house.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 71855,
+        "sha256": "c7d6a33a6f6cffd90c5a8caf284e98af1e4b1db396e4c76d7744faa81f946975",
+        "rms": 3.8756,
+        "new": false
+      },
+      {
+        "file": "photo-views/hayvenhurst-ranch.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 202894,
+        "sha256": "58f1fd85c9484c06c00aae5ce99691c41bb41207287b68494ca27d9710005b68",
+        "rms": 2.1217,
+        "new": false
+      },
+      {
+        "file": "photo-views/hayvenhurst-ranch.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 74369,
+        "sha256": "e2c9a02448b14ffe8a0e74bcddaae40ffc5abab02c9cd2bd6f8ad79b7e596ab6",
+        "rms": 2.6899,
+        "new": false
+      },
+      {
+        "file": "photo-views/hayvenhurst-end-house.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 177528,
+        "sha256": "889251c0f862c387a42c2f40144fb1ffdef48c8ff8d57cd3679a0a41bd12e76c",
+        "rms": 2.6926,
+        "new": false
+      },
+      {
+        "file": "photo-views/hayvenhurst-end-house.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 70146,
+        "sha256": "d78d4775ab0f12d4955412b206079f4852a57c4fd8581ebd5af9bc559f40c815",
+        "rms": 2.7108,
+        "new": false
+      },
+      {
+        "file": "photo-views/twenty-video.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 107830,
+        "sha256": "d8b25ffa2ed6aaa3131dfad9f3f382a7d4c24117080d972baf689917b6de4602",
+        "rms": 3.02,
+        "new": false
+      },
+      {
+        "file": "photo-views/twenty-video.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 41292,
+        "sha256": "e9727d27badef7d4a18d94958cf153111a49064358647da7939be1e41cbbd685",
+        "rms": 3.7668,
+        "new": false
+      },
+      {
+        "file": "photo-views/eastern-house.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 120552,
+        "sha256": "9664c78395d0cb8e3035397f56e7d7960e036a54bdd706da68abe6a3173e0e83",
+        "rms": 2.2616,
+        "new": false
+      },
+      {
+        "file": "photo-views/eastern-house.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 44379,
+        "sha256": "2a335ff7a198771563a8f21380fe37aaf6c4f370131685819aeb9fc7663424f5",
+        "rms": 2.8579,
+        "new": false
+      },
+      {
+        "file": "photo-views/newcastle-towers.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 217606,
+        "sha256": "bacdf925fa0a1e11cb84957d67141903117298e878ff3b91abbc5f82b326c8e5",
+        "rms": 3.195,
+        "new": false
+      },
+      {
+        "file": "photo-views/newcastle-towers.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 73733,
+        "sha256": "cd9bbec4d115f7677fdc0f9611943c7bcb3613827b01794493c433ba306f7c0d",
+        "rms": 3.5915,
+        "new": false
+      },
+      {
+        "file": "photo-views/courtyard-apartments.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 125218,
+        "sha256": "4e27aa08ca1d527627a04b7a9ad3e9d6b0c49499ea39868ffa358df8d1511187",
+        "rms": 2.4254,
+        "new": false
+      },
+      {
+        "file": "photo-views/courtyard-apartments.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 46287,
+        "sha256": "b62cd4ee3687c5688a88bd34eeb8c68a6e29e6674fcec4e388ddc70d414e5594",
+        "rms": 3.1929,
+        "new": false
+      },
+      {
+        "file": "photo-views/monarch-stadium.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 172972,
+        "sha256": "298b0ed424762f0f050b0c4407944796f9777166c0882262f95d7418793d7a8d",
+        "rms": 2.6819,
+        "new": false
+      },
+      {
+        "file": "photo-views/monarch-stadium.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 54117,
+        "sha256": "7ec4785c53489044f09593882e22164adab40df662c70ab305a9cab39853f8c4",
+        "rms": 3.1331,
+        "new": false
+      },
+      {
+        "file": "photo-views/fashion-square.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 109826,
+        "sha256": "127637a8ba1fd921c5bbcc8fdda8ca57e7923b41ce562fced6e4dab55bfe4df3",
+        "rms": 1.8954,
+        "new": false
+      },
+      {
+        "file": "photo-views/fashion-square.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 43931,
+        "sha256": "edfe6da9ff67051ae2ce7d7632aba3bb7362488483100406c4f31069b0af8ef0",
+        "rms": 2.4528,
+        "new": false
+      },
+      {
+        "file": "photo-views/fashion-square-court.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 213640,
+        "sha256": "845bce4d5d3cf235d956e9b20bb1f88f887a15bf1f1cd6c777792a410d725a8b",
+        "rms": 2.5491,
+        "new": false
+      },
+      {
+        "file": "photo-views/fashion-square-court.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 69762,
+        "sha256": "a8f42e1bc0160d87b40c1d620440f744a05ca8dc1851f1a2d18b681a4bfebd05",
+        "rms": 3.1722,
+        "new": false
+      },
+      {
+        "file": "photo-views/basin-connector-bridge.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 199022,
+        "sha256": "a4f594b3027e4bbf8885cd27b875c2850ca3813054aee17c6eabb8a97cd7fb60",
+        "rms": 2.1531,
+        "new": false
+      },
+      {
+        "file": "photo-views/basin-connector-bridge.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 71289,
+        "sha256": "a2431d050ca23cb3be5575d0c98485ec2b56b8539ce93c26d66df419769b73a4",
+        "rms": 2.6246,
+        "new": false
+      },
+      {
+        "file": "photo-views/castle-river-bridge.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 197778,
+        "sha256": "f2645d3d9ea1d32ab487be6c8976c870f15f5d1b7e3e0cc677d63cbc12482aa3",
+        "rms": 2.2896,
+        "new": false
+      },
+      {
+        "file": "photo-views/castle-river-bridge.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 69762,
+        "sha256": "5eb4f487f31e7ace89b94a6d9f42f7c2ea9b055ac07775f0888d436f0e7cb257",
+        "rms": 2.807,
+        "new": false
+      },
+      {
+        "file": "photo-views/east-valley-river-bridge.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 201446,
+        "sha256": "1efab1734b19599a7041418548b23494cdef2f0121f5af52e8eec969573a356c",
+        "rms": 2.475,
+        "new": false
+      },
+      {
+        "file": "photo-views/east-valley-river-bridge.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 73322,
+        "sha256": "cf48b3cc56d607909d4df936833cd050a2e9fd8272c23095c1858687276255d4",
+        "rms": 3.0151,
+        "new": false
+      },
+      {
+        "file": "photo-views/airport-runway.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 114176,
+        "sha256": "73a7819499227b9fd5a3c6e3363b61c082d81b83e63412a5c8331e51a7bafb78",
+        "rms": 1.9648,
+        "new": false
+      },
+      {
+        "file": "photo-views/airport-runway.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 43017,
+        "sha256": "6b6c853747ea1bed968b63beec91e0526ccb7706d5b5a1e7641017f10ec81de2",
+        "rms": 2.2903,
+        "new": false
+      },
+      {
+        "file": "photo-views/airwolf.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 121894,
+        "sha256": "d4ee6f56c01b7d7bb1caf742e675c2a801ce8d136e750dea24472346d45e988e",
+        "rms": 2.3467,
+        "new": false
+      },
+      {
+        "file": "photo-views/airwolf.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 44493,
+        "sha256": "5bd3319ccf5d7a3e2765255f36e6f6a2d1a815db77bb8747b3d7aa10593b8610",
+        "rms": 3.038,
+        "new": false
+      },
+      {
+        "file": "photo-views/ventura-bank-mailbox-locked.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 226340,
+        "sha256": "ea35a52ba1b7d0f02d2c5a5932542b97480c2983903e13fb04143a120faa1542",
+        "rms": 2.8506,
+        "new": false
+      },
+      {
+        "file": "photo-views/ventura-bank-mailbox-locked.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 78720,
+        "sha256": "87ec9646dd6a4691d82a7047ded5598cdb2a65b03ba250e3d77a4e909fce0ad8",
+        "rms": 3.7328,
+        "new": false
+      },
+      {
+        "file": "photo-views/ventura-bank.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 226506,
+        "sha256": "7232e703cd0cd79a1b0b153f12761e376dc727a6e5b5d2bf5c456a7332c751e5",
+        "rms": 2.8505,
+        "new": false
+      },
+      {
+        "file": "photo-views/ventura-bank.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 78746,
+        "sha256": "b1bc8000ae0d1edc48bd7af118ce74f936c09a94fd96698aad948c52caa89f84",
+        "rms": 3.7347,
+        "new": false
+      },
+      {
+        "file": "photo-views/executive-parking.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 298674,
+        "sha256": "57a4f5a160279995b7deeff8fc6093202d96771a91fe558098ce7bc5473ee3dd",
+        "rms": 3.1307,
+        "new": false
+      },
+      {
+        "file": "photo-views/executive-parking.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 92975,
+        "sha256": "04b36bd6fbaebf092c3608097eac62a455df7930636deac63e26721584c84de5",
+        "rms": 3.7676,
+        "new": false
+      },
+      {
+        "file": "photo-views/neighborhood-street.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 170184,
+        "sha256": "88dfcaf7759df32d27ab71227b0478389367bfe2cf4ff7eaec45629bce0d8662",
+        "rms": 2.6858,
+        "new": false
+      },
+      {
+        "file": "photo-views/neighborhood-street.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 62720,
+        "sha256": "eb91dba0c84dc8b94489d3998ccea93e1ec10824577ba91f2d33e178fcd9f8af",
+        "rms": 3.4528,
+        "new": false
+      },
+      {
+        "file": "photo-views/imperial-tower.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 280202,
+        "sha256": "af76f9a86ff060301874bcefb798ae60b56edad6f6b062d8f2ae34962edb0fb1",
+        "rms": 3.1184,
+        "new": false
+      },
+      {
+        "file": "photo-views/imperial-tower.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 81858,
+        "sha256": "1e8e7821174998c3c05791396c07533eb21f7601ff990fce91e17c8bbce716a6",
+        "rms": 3.5623,
+        "new": false
+      },
+      {
+        "file": "photo-views/imperial-rooftop.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 103848,
+        "sha256": "787ac9d771abdb6bd84e8ea0448e78aa12805dc81296674efdacf8b8244cabbf",
+        "rms": 1.8591,
+        "new": false
+      },
+      {
+        "file": "photo-views/imperial-rooftop.avif",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 91610,
+        "sha256": "0c520006c0f5760fac8cf7b626147953f37067f1b5906a4fbb6f36ab76a3d21d",
+        "rms": 1.8216,
+        "new": false
+      },
+      {
+        "file": "photo-views/imperial-rooftop-glove-mailbox-locked.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 89660,
+        "sha256": "7d80bbf1cbe6eb2e7c996fc2437e64170418fc8efeedbf319f489875d91b5e7c",
+        "rms": 1.7563,
+        "new": false
+      },
+      {
+        "file": "photo-views/imperial-rooftop-glove-mailbox-locked.avif",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 82309,
+        "sha256": "dbf384716a3eb96178f96ccc7b2fe360a37531b12322d2335bb8cb68618e6cea",
+        "rms": 1.7141,
+        "new": false
+      },
+      {
+        "file": "photo-views/imperial-rooftop-glove.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 91196,
+        "sha256": "3de203a96815bf3d0703812a22d568d7bc58a53adcb3f3bd63bc8437eae7b546",
+        "rms": 1.7951,
+        "new": false
+      },
+      {
+        "file": "photo-views/imperial-rooftop-glove.avif",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 83729,
+        "sha256": "47d4930c904d320968fc432752901dabf21158ccd48f6ae644911653da6e914c",
+        "rms": 1.7278,
+        "new": false
+      },
+      {
+        "file": "photo-views/valley-executive-tower.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "bytes": 384878,
+        "sha256": "bea3d89c4c89a458810943840777c922bff99b32f47fc20a9e08a1d18289a5d7",
+        "rms": 3.4832,
+        "new": false
+      },
+      {
+        "file": "photo-views/valley-executive-tower.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "bytes": 123022,
+        "sha256": "cbf1bee0219aff1dffaac1777cfb05c2ccf292b8ea2401a5489341a4263a24ec",
+        "rms": 4.3307,
+        "new": false
+      },
+      {
+        "file": "photo-views/north-parking.webp",
+        "size": [
+          640,
+          768
+        ],
+        "bytes": 72604,
+        "sha256": "8413c1b67fae3b7424e1029a1202e0a8ebdb1f98bb53de813b445c2f5f2371a3",
+        "rms": 3.0842,
+        "new": true
+      },
+      {
+        "file": "photo-views/north-parking.avif",
+        "size": [
+          188,
+          226
+        ],
+        "bytes": 10744,
+        "sha256": "a91e1e2766fe5054142a1c6e8335bd2dc4913b21e9f6b695ffd2a876c53ac03c",
+        "rms": 3.722,
+        "new": true
+      },
+      {
+        "file": "photo-views/may-north-entrance.webp",
+        "size": [
+          640,
+          768
+        ],
+        "bytes": 40226,
+        "sha256": "775aa13a67b6721c3851851837d8ce2f1a362f0fb8ba0a1dba940febe341abda",
+        "rms": 2.1931,
+        "new": true
+      },
+      {
+        "file": "photo-views/may-north-entrance.avif",
+        "size": [
+          188,
+          226
+        ],
+        "bytes": 8392,
+        "sha256": "e597e58b6e1aa970e12a1fe702d91bf6b3dc1620b182899478beb5c0f0d85637",
+        "rms": 3.5421,
+        "new": true
+      },
+      {
+        "file": "photo-views/sky-intersection.webp",
+        "size": [
+          3840,
+          1728
+        ],
+        "bytes": 953764,
+        "sha256": "cd36b80107fcc03520f314463878976a171487e8abf65ba17a0bd062a5eb120f",
+        "rms": 2.6149,
+        "new": false
+      },
+      {
+        "file": "photo-views/sky-intersection.avif",
+        "size": [
+          1920,
+          864
+        ],
+        "bytes": 305732,
+        "sha256": "f9d96d135a784cef0d741d0eb4d552b1144f2447284c08ae562cdfd536392043",
+        "rms": 3.1432,
+        "new": false
+      },
+      {
+        "file": "photo-views/sky-ventura-view.webp",
+        "size": [
+          3840,
+          1728
+        ],
+        "bytes": 643096,
+        "sha256": "eb6092d072e99e5bf852ad0797a89cf512296019b075b76ff02cb7abc9a5798a",
+        "rms": 2.2153,
+        "new": false
+      },
+      {
+        "file": "photo-views/sky-ventura-view.avif",
+        "size": [
+          1920,
+          864
+        ],
+        "bytes": 235728,
+        "sha256": "1f7f507d66ecee2979ca0f9570782c180e039ccb98b8fc2963b6e5dceafa5e40",
+        "rms": 2.5821,
+        "new": false
+      },
+      {
+        "file": "photo-views/sky-modern-corner.webp",
+        "size": [
+          3840,
+          576
+        ],
+        "bytes": 367794,
+        "sha256": "eb8ce2fbb1eb10fe419cd824e525b06aea6225d46bc38687cc3f32c841e1fbf2",
+        "rms": 3.2129,
+        "new": false
+      },
+      {
+        "file": "photo-views/sky-modern-corner.avif",
+        "size": [
+          1920,
+          288
+        ],
+        "bytes": 117158,
+        "sha256": "5ddfaf7717433d2d69d7df2d9d90e122baa3700279be26f0dd09d378139a0cea",
+        "rms": 3.8379,
+        "new": false
+      },
+      {
+        "file": "photo-views/xmas-modern-pf-changs.webp",
+        "size": [
+          960,
+          576
+        ],
+        "bytes": 89804,
+        "sha256": "85f2f66b4e30a4ffd6c9b17dee68d3acdc20f2e7eacc31d6b274754680b1f9b3",
+        "rms": 3.0742,
+        "new": false
+      },
+      {
+        "file": "photo-views/xmas-modern-pf-changs.avif",
+        "size": [
+          480,
+          288
+        ],
+        "bytes": 29678,
+        "sha256": "c35b8954f0a780c8129db965dcecacc6f651b1893101321405e9d60c81d88d98",
+        "rms": 3.8519,
+        "new": false
+      },
+      {
+        "file": "photo-views/retrowave-intersection.webp",
+        "size": [
+          960,
+          1728
+        ],
+        "bytes": 296616,
+        "sha256": "72a693469124a81ec888ded85efeeba2fe9669346fa8a76bbbd73358ed55226c",
+        "rms": 6.0123,
+        "new": false
+      },
+      {
+        "file": "photo-views/retrowave-intersection.avif",
+        "size": [
+          480,
+          864
+        ],
+        "bytes": 86431,
+        "sha256": "8b8dcc7241184e1043113bac51a5497b7c3741308e48c22b3950fa61c926c22a",
+        "rms": 6.7156,
+        "new": false
+      },
+      {
+        "file": "photo-views/retrowave-ventura-view.webp",
+        "size": [
+          960,
+          1728
+        ],
+        "bytes": 202858,
+        "sha256": "97dd7fd457e31dd328ce3982569dde433621115c06a75c227797fdfc45e17325",
+        "rms": 5.4769,
+        "new": false
+      },
+      {
+        "file": "photo-views/retrowave-ventura-view.avif",
+        "size": [
+          480,
+          864
+        ],
+        "bytes": 66524,
+        "sha256": "ad1f2c5974707c5c0c97aea6c0952eafd8921c8b04e9332baf18935ecdb7f781",
+        "rms": 6.0947,
+        "new": false
+      },
+      {
+        "file": "photo-views/retrowave-modern-corner.webp",
+        "size": [
+          960,
+          576
+        ],
+        "bytes": 96956,
+        "sha256": "569ce858dcfc664e367ed02f906f5b39063ad82d75bd33839e32fdee1164cfc4",
+        "rms": 5.349,
+        "new": false
+      },
+      {
+        "file": "photo-views/retrowave-modern-corner.avif",
+        "size": [
+          480,
+          288
+        ],
+        "bytes": 30867,
+        "sha256": "c7f4a6ad36e1053c8d78ba5a2fdb351181fb49cca642bb5eb9f30ecfe89c2dca",
+        "rms": 6.29,
+        "new": false
+      },
+      {
+        "file": "photo-views/retrowave-retrowave-horizon.webp",
+        "size": [
+          960,
+          1728
+        ],
+        "bytes": 266134,
+        "sha256": "c564838c285942ce0dc07ce1450ac9fd6487e2de3520b89f0e408b6be65a4847",
+        "rms": 6.282,
+        "new": false
+      },
+      {
+        "file": "photo-views/retrowave-retrowave-horizon.avif",
+        "size": [
+          480,
+          864
+        ],
+        "bytes": 82838,
+        "sha256": "a31cb22efd33ee057034539b56bcf5d0fe12ee94c8ccf10781f7367b7eda79fb",
+        "rms": 7.1032,
+        "new": false
+      },
+      {
+        "file": "photo-views/xmas-modern-christmas-court.webp",
+        "size": [
+          960,
+          576
+        ],
+        "bytes": 91956,
+        "sha256": "0a763c8d2a57e1e82e32c72507a9014be8ea8e3631d7ffb50e247488f012be47",
+        "rms": 3.303,
+        "new": false
+      },
+      {
+        "file": "photo-views/xmas-modern-christmas-court.avif",
+        "size": [
+          480,
+          288
+        ],
+        "bytes": 30100,
+        "sha256": "ba0a183673b2d8ae4f1489beddfad2f1b3b3c3ccf41a5fe163db5422584e01d4",
+        "rms": 3.9884,
+        "new": false
+      }
+    ],
+    "finalControllerAudit": {
+      "status": "PASS",
+      "unchangedPriorAvailabilityAndSelectionCases": 708,
+      "priorViews": 118,
+      "finalViews": 120,
+      "finalStates": 720,
+      "visible": 571,
+      "suppressed": 149,
+      "actualDayCropChecks": 200,
+      "imageFilesVerified": 158,
+      "newStandaloneClassicViews": [
+        "north-parking",
+        "may-north-entrance"
+      ],
+      "sourceHashes": {
+        "dist/index.html": "57e2ed2363df816648708f3258fe48d958f09e78ccd9645feae213dd2942118e",
+        "dist/walk.mjs": "d5f2715d908eacb3ef56e957229180555b79695a7f9f06bea31931f275cf4ac2",
+        "tools/check-sky-fallback.mjs": "05ba275730a28f80822473d4d0de6497e0414d1c40be54fbeab0b006965af098"
+      }
+    },
+    "limitations": [
+      "Native scene lighting is approximate and does not render local shadows.",
+      "Native depth checks and static views do not measure browser GPU frame rate or guarantee the removal of every unspecified flash."
+    ]
+  },
+  "inputIntegration": {
+    "status": "PASS",
+    "checks": 28,
+    "details": [
+      "Space entry, exit, repeat guard and E compatibility",
+      "Space separated from braking and retained moving/airborne/blocked exits",
+      "ArrowDown brakes, holds, releases and reverses through real frames",
+      "KeyS brakes, holds, releases and reverses through real frames",
+      "Airwolf flight exit guard and B brake",
+      "DeLorean flight exit guard and B brake",
+      "Bike action and B brake use separate input paths",
+      "Space routes tribute once",
+      "Space routes elevator once",
+      "Space routes seat once",
+      "Space routes shop once",
+      "Space routes visit once",
+      "I retains vehicle trivia while Space exits",
+      "button Space isolation",
+      "a Space isolation",
+      "summary Space isolation",
+      "select Space isolation",
+      "input Space isolation",
+      "textarea Space isolation",
+      "editable Space isolation",
+      "panel Space isolation",
+      "ctrlKey Space isolation",
+      "altKey Space isolation",
+      "metaKey Space isolation",
+      "Empty-scene Space does not scroll",
+      "Focused touch Brake button uses Space without world interaction",
+      "Actual pinball Space launch and native launch button remain isolated",
+      "Visible controls, accessible shortcuts and tribute prompts agree"
+    ],
+    "actualInputAndFrameHandlers": true,
+    "primaryInteract": "Space",
+    "compatibilityInteract": "E",
+    "keyboardBrake": "B",
+    "groundForwardBrake": [
+      "ArrowDown",
+      "KeyS"
+    ]
+  },
+  "sharedHarness": {
+    "status": "PASS",
+    "cases": 2,
+    "walkSteps": 200,
+    "actualHelperBinding": true,
+    "slidingEnd": [
+      3.5000000000000044,
+      3.5000000000000044
+    ],
+    "headOnEnd": [
+      0,
+      0
+    ],
+    "binding": "The shared VM imports the complete driving namespace and spreads it into ctx, including slideAlongObstacles. No harness patch was needed."
+  }
+}

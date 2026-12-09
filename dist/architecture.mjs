@@ -12,6 +12,7 @@ import {buildWindowBooth,isBoothWindow} from './window-booth.mjs';
 import {buildAuditorium} from './auditorium.mjs';
 import {pacificAuditorium} from './plan.mjs';
 import * as T from './vendor/three.module.min.js';
+import {overlayDepth} from './render-depth.mjs';
 import {cabinetArtFor} from './arcade-art.mjs';
 import {castleArcadeBounds,castleArcadeFloor,castleArcadeCabinets,castleArcadeFeatures} from './castle-arcade-plan.mjs';
 import {polishedStone,courtReflection,rustCarpet,benchTimber} from './atrium-finishes.mjs';
@@ -198,7 +199,7 @@ export function buildMall(worldScene) {
  const ctx=atlas.getContext('2d'),cache=new Map();let slot=0;
  const atlasTex=new T.CanvasTexture(atlas);atlasTex.colorSpace=T.SRGBColorSpace;atlasTex.anisotropy=8;
  atlasTex.name='Wayfinding and counter labels';
- const signMat=new T.MeshBasicMaterial({map:atlasTex,toneMapped:false});
+ const signMat=new T.MeshBasicMaterial({map:atlasTex,toneMapped:false,...overlayDepth});
  function sign(a,b,y,h,label,style=0,anchor){
   const va=at(a,y),vb=at(b,y),width=va.distanceTo(vb);if(width<.05)return;
   const key=label+'|'+style+(anchor?'|'+anchor.brand+'|'+(width/h):'');

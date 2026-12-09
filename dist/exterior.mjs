@@ -11,6 +11,7 @@ import {venturaOutline,sepulvedaOutline,venturaPoint,sepulvedaPoint,sepulvedaLin
 import {lowerOpening,parkingDriveCut,parkingDrive} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,sepulvedaParkingCut} from './sepulveda-parking-plan.mjs';
 import * as T from './vendor/three.module.min.js';
+import {overlayDepth} from './render-depth.mjs';
 import {buildRobinsonsFront} from './robinsons-front.mjs';
 import {buildGalleriaWestSign} from './galleria-branding.mjs';
 import {createExteriorTreeGrowth} from './exterior-tree-growth.mjs';
@@ -20,6 +21,7 @@ import {buildPioneerChicken} from './pioneer-chicken.mjs';
 import {buildLiberaceHouse} from './liberace-house.mjs';
 import {buildHayvenhurstRoad} from './hayvenhurst-road.mjs';
 import {buildSurfaceStreets} from './surface-streets.mjs';
+import {createRoadEraFinish} from './road-era-finish.mjs';
 import {clipPrincipalStreetPaint} from './surface-streets-plan.mjs';
 import {buildHayvenhurstEstate} from './hayvenhurst-estate.mjs';
 import {buildHayvenhurstMemorabilia} from './hayvenhurst-memorabilia.mjs';
@@ -77,6 +79,7 @@ import {paintAnchorStoreSign} from './anchor-store-signs.mjs';
 import {boulevard,anchorBounds,anchorWalls,plazaBounds,plazaLink,plazaStairs,plazaNorthStairs,districtBuildings,rectOutline,streetTrees} from './district-plan.mjs';
 
 export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalHistoric=draw=>draw(),renovatedHistoric=draw=>draw(),revealHouses=draw=>draw(),protectedMailbox=draw=>draw(),freewayScenery,original,renovated,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps,treeParents,buildCastleArcade}){
+ const roadFinish=createRoadEraFinish(material);material=roadFinish.material;
  const white=material('enamel cladding',0xebe4d4), buff=material('precast limestone',0xcebda6);
  const curb=material('sidewalk concrete',0xd5c8b1),joint=material('pavement seams',0xa79d89);
  const metal=material('streetlight aluminum',0x919d9b,{metalness:.38,roughness:.44});
@@ -123,7 +126,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
     ctx.fillStyle='#ac9e90';ctx.fillText(label,1.6,3);ctx.fillStyle=ink;
    }
    ctx.fillText(label,0,0,w*.95);});
-  const mat=new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08,side:T.FrontSide,depthWrite:false,toneMapped:false});
+  const mat=new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.08,side:T.FrontSide,depthWrite:false,toneMapped:false,...overlayDepth});
   const p=at(a,y),q=at(b,y),g=new T.PlaneGeometry(p.distanceTo(q),h);
   const angle=-Math.atan2(q.z-p.z,q.x-p.x);add(g,mat,p.add(q).multiplyScalar(.5),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),angle));g.dispose();
  }
@@ -567,6 +570,6 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   for(let i=1;i<points.length;i++)quad([points[i-1][0],points[i][0],points[i][1],points[i-1][1]],hills[layer]);
  }
  buildDistantLandmarks({material,box,cylinder,beam});
- return {setTreeGrowth:treeGrowth.setTreeGrowth,setEra:era=>{castleDetails.setEra(era);laReinaDetails.setEra(era)},castlePark:castleDetails,
+ return {setTreeGrowth:treeGrowth.setTreeGrowth,setEra:era=>{roadFinish.setEra(era);castleDetails.setEra(era);laReinaDetails.setEra(era)},castlePark:castleDetails,
   setBasinSnow:basinDetails.setSnow,basinStats:basinDetails.stats};
 }

@@ -1,7 +1,21 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Mailbox prompt, gym entrances and clear dam approach (release 135)
+## Roads through the decades, steadier surfaces and smoother movement (release 136)
+
+Street asphalt now changes with the selected era: **lighter and weathered in the 1980s**, the original finish in the **1990s**, and **darker, freshly repaved-looking pavement in the 2000s**. The treatment follows the existing asphalt across streets, freeways and outdoor paved areas, while lane markings, concrete and interior garage finishes retain their colors. These are visual era cues rather than claims about actual repaving dates.
+
+Closely layered signs and road markings now have a consistent depth preference over their backing surfaces. The camera also reserves more depth precision for distant surfaces. This addresses a reproduced cause of white or alternating-color flashes; other unidentified flashing may have different causes. Normal occlusion remains active, so artwork is still hidden by intervening walls and vehicles.
+
+**Walking and driving are more forgiving beside walls.** A shallow scrape can continue along a clear direction instead of repeatedly stopping. Walking also handles angled surfaces. Cars and long trucks retain their full collision footprints, direct impacts still stop, and every proposed movement uses the existing support and obstacle checks. Clear routes keep their original acceleration and speed.
+
+Focused checks pass 19 road-state cases, 324 layered-surface cases, 324 occlusion cases and 52 movement scenarios. The native depth probe's incorrect backing-surface wins fall from 88 to zero in the tested cases. Movement checks include 5,164 actual driving frames, 800 walking steps and 4,124 independent body-clearance assertions. Existing ramp and vehicle-power checks also pass.
+
+The still-view fallback also reflects the new pavement colors. The refresh covers 79 sheets and 233 era, lighting and mailbox-state cells; 39 existing views gain separate era images, and two parking views gain dedicated classic-era pairs. A final controller audit preserves all 708 prior availability and asset-selection cases and verifies 200 daytime crops against the actual packed image dimensions.
+
+The main 3D runtime adds 4,309 bytes of JavaScript and no geometry, textures or draw calls. The [release preview](tools/reference/roads-depth-collisions-136-preview.jpg) and [combined verification receipt](tools/reference/roads-depth-collisions-136-checks.json) document the changes and their verification. Native scene lighting is approximate, and these checks do not establish browser GPU performance or frame rates.
+
+## Previous update: Mailbox prompt, gym entrances and clear dam approach (release 135)
 
 Approaching the Hayvenhurst mailbox now shows a prominent **Press Space to reveal the three homes** prompt. The same card is clickable and shows **Tap here to reveal the three homes** on touch devices. It appears only within the real interaction range and disappears after revealing the homes or stepping away. Existing saved reveals and discoveries remain valid.
 
