@@ -94,7 +94,7 @@ export function buildCourtyardApartments({material,box,panel,beam,shape,add,at,q
   unitDoor([703.8,-1162.94],floor,'z',1);
  }
  const namedDoor=site.northeastDoorLabel;
- addApartmentLettering({add,at},namedDoor.text,namedDoor.p,namedDoor.y,namedDoor.width,mats.trim,namedDoor.heading);
+ for(const line of namedDoor.lines)addApartmentLettering({add,at},line.text,namedDoor.p,line.y,line.width,mats.trim,namedDoor.heading);
  for(const [w,e] of [[628,643],[743,758]])for(let y=.82;y<6.9;y+=.19)
   panel([w,-1084.90],[e,-1084.90],y,.012,.014,mats.plinth);
  for(const b of site.balconies){

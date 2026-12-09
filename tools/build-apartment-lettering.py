@@ -1,4 +1,4 @@
-"""Export three small physical labels as font-independent curve geometry.
+"""Export four small physical labels as font-independent curve geometry.
 
 Run from the repository root. Liberation fonts are the same open-source font
 family used by the native scene exporter; no font file is loaded by the game.
@@ -26,7 +26,7 @@ class Curves(BasePen):
     def _endPath(self): pass
 
 labels = {}
-for text, filename in [('MNOP','LiberationSans-Bold.ttf'),('on that mug','LiberationSans-Bold.ttf'),('The Madison','LiberationSerif-Regular.ttf')]:
+for text, filename in [('MNOP','LiberationSans-Bold.ttf'),('THE OLD PLACE','LiberationSans-Bold.ttf'),('On that mug','LiberationSans-Bold.ttf'),('The Madison','LiberationSerif-Regular.ttf')]:
     font = TTFont(FONTS / filename)
     glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
     x, commands, bounds = 0, [], []

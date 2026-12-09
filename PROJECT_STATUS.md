@@ -9,7 +9,13 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Hayvenhurst mailbox and gymnastics legends (release 133)
+## Current update: The Old Place courtyard door (release 134)
+
+- The existing northeast ground-floor courtyard apartment door now reads **THE OLD PLACE** above **On that mug**, with the requested capitalization. Two white contour-text rows share the existing sage door and use the same lettering material.
+- `courtyard-apartments-plan.mjs` stores the two line positions and widths. The builder renders both through `addApartmentLettering`; `build-apartment-lettering.py` generates their font-independent contours. The neighborhood identity check now expects both rows and sizes its optional preview sheet for four labels.
+- The existing identity check passes both label attachments and sightlines. A native close-up confirms the exact two-line text; the public courtyard still is refreshed using the same production scene. Other apartment-name contours remain exact.
+
+## Previous update: Hayvenhurst mailbox and gymnastics legends (release 133)
 
 - The three southern houses start locked. `hayvenhurst-reveal.mjs` owns their shared reveal state, IDs and the physical mailbox at `[-1025.5,1349]`. `hayvenhurst-mailbox.mjs` builds the curbside mailbox with a raised red flag and north-facing nameplate. Its road approach is `[-1033,1349]` at height -0.11.
 - `buildMall` compiles the complete houses and four associated palms into a separate initially hidden group and exposes `setHayvenhurstRevealed(boolean)`. Walking, driving, roof and flight support, chase-camera clearance and palm collision follow the same state. The six original house plan/model files are unchanged. The mailbox is protected from destruction, and empty hidden parcels cannot acquire new damage before reveal.

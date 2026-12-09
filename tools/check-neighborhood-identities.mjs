@@ -69,7 +69,7 @@ function verifyAttached(kit,text,normal,width){
  return {label,samples,triangles:(index?.count??p.count)/3};
 }
 function saveLetterSheet(labels){
- if(!output)return;const c=createCanvas(1080,440),g=c.getContext('2d');g.fillStyle='#ede9df';g.fillRect(0,0,c.width,c.height);
+ if(!output)return;const c=createCanvas(1080,labels.length*145+5),g=c.getContext('2d');g.fillStyle='#ede9df';g.fillRect(0,0,c.width,c.height);
  labels.forEach(({label},i)=>{const geo=label.geometry,p=geo.attributes.position,idx=geo.index,b=geo.boundingBox,w=b.max.x-b.min.x,h=b.max.y-b.min.y,s=Math.min(920/w,75/h),y=60+i*145;
   g.fillStyle=i===0?'#8b7350':i===1?'#303a38':'#59685a';g.fillRect(40,y-45,1000,105);g.fillStyle='#eeeee1';
   g.beginPath();for(let k=0;k<(idx?.count??p.count);k+=3){for(let j=0;j<3;j++){const n=idx?idx.getX(k+j):k+j,x=540+p.getX(n)*s,yy=y-p.getY(n)*s;j?g.lineTo(x,yy):g.moveTo(x,yy)}g.closePath()}g.fill();
@@ -79,7 +79,7 @@ function saveLetterSheet(labels){
 const infill=makeKit();buildNeighborhoodInfill(infill.ctx);
 const north=makeKit();buildSepulvedaApartments(north.ctx);
 const court=makeKit();buildCourtyardApartments(court.ctx);
-const letters=[verifyAttached(infill,'The Madison',[-1,0,0],3.86),verifyAttached(north,'MNOP',[0,0,-1],.79),verifyAttached(court,'on that mug',[0,0,1],.70)];
+const letters=[verifyAttached(infill,'The Madison',[-1,0,0],3.86),verifyAttached(north,'MNOP',[0,0,-1],.79),verifyAttached(court,'THE OLD PLACE',[0,0,1],.74),verifyAttached(court,'On that mug',[0,0,1],.50)];
 saveLetterSheet(letters);
 const mission=neighborhoodBuildings.find(b=>b.name==='MISSION INSURANCE');
 assert(mission.bounds[3]<madisonApartments.bounds[1]&&madisonApartments.bounds[3]<unionBounds[1],'Madison fits between Mission Insurance and Union Bank Plaza');

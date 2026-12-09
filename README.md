@@ -1,7 +1,16 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Hidden Hayvenhurst homes and gymnastics legends (release 133)
+## The Old Place courtyard door (release 134)
+
+The northeast ground-floor door inside the apartment courtyard now has two white lines of lettering on its sage-green panel:
+
+```text
+THE OLD PLACE
+On that mug
+```
+
+## Previous update: Hidden Hayvenhurst homes and gymnastics legends (release 133)
 
 The three houses at the southern end of Hayvenhurst now start hidden. Walk to the sage-green mailbox beside the street apron and press **Space**, or choose **Open mailbox**, to reveal all three homes together. The mailbox has a raised red flag and a **HAYVENHURST** nameplate. The reveal is saved in the existing exploration journal and carries across the three developed eras and later visits when browser storage is available.
 
