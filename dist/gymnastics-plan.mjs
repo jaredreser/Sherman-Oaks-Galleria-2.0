@@ -79,9 +79,15 @@ export const gymRopePlan=F([3.8,7.7].map((u,i)=>F({id:'gym-rope-'+(i+1),p:gymnas
  baseHeight:.12,maxHeight:7,anchorHeight:9.5,ropeBottom:.20,approachRadius:1.65,climbSpeed:1.65,lowerSpeed:2.0})));
 const ropeAnchor=volume('rope-anchor',[2.735,6.435,8.765,6.565],9.435,9.565,'gym-steel');
 const ropeHangers=F([2.8,8.7].map((u,i)=>post('rope-hanger-'+i,u,6.5,.04,9.5,wallTop)));
+// A playful game board with ten celebrated artistic gymnasts. These points
+// and their order are authored game details, not real competition results.
 export const gymGameScores=F([
- F({rank:1,name:'Major William Kim Goodwin',score:10000}),F({rank:2,name:'Alex Harper',score:8650}),
- F({rank:3,name:'Sam Rivera',score:8200}),F({rank:4,name:'Casey Morgan',score:7750}),F({rank:5,name:'Jamie Ellis',score:7300})
+ F({rank:1,name:'Major William Kim Goodwin',score:10000}),
+ F({rank:2,name:'Simone Biles',score:8650}),F({rank:3,name:'Nadia Comaneci',score:8200}),
+ F({rank:4,name:'Larisa Latynina',score:7750}),F({rank:5,name:'Vera Caslavska',score:7300}),
+ F({rank:6,name:'Olga Korbut',score:6850}),F({rank:7,name:'Kohei Uchimura',score:6400}),
+ F({rank:8,name:'Nikolai Andrianov',score:5950}),F({rank:9,name:'Sawao Kato',score:5500}),
+ F({rank:10,name:'Boris Shakhlin',score:5050}),F({rank:11,name:'Vitaly Scherbo',score:4600})
 ]);
 const scoreboard=F({p:gymnasticsPoint(6.2,.34),normal:point([0,1]),width:9.4,height:3.7,y:3.65,
  solid:volume('scoreboard',[1.5,.30,10.9,.48],1.8,5.5,'gym-scoreboard')});

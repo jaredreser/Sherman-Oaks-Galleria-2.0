@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import {setHayvenhurstRevealed} from '../dist/hayvenhurst-reveal.mjs';
+// This fixture verifies the authored house after the mailbox has revealed it.
+setHayvenhurstRevealed(true);
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

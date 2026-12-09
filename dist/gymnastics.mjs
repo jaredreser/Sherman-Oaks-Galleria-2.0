@@ -158,14 +158,21 @@ export function buildGymnastics({material,box,panel,beam,cylinder,shape,add,at,c
  }
  const scoreMap=canvasMap(1536,608,(g,w,h)=>{
   g.fillStyle='#102541';g.fillRect(0,0,w,h);g.strokeStyle='#d6b557';g.lineWidth=12;g.strokeRect(9,9,w-18,h-18);
-  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f3d777';g.font='700 70px Arial, sans-serif';g.fillText('GYM GAME HIGH SCORES',w/2,66,w-95);
-  g.fillStyle='#c6d8ef';g.font='600 30px Arial, sans-serif';g.fillText('ROPE CHALLENGE · HALL OF FAME',w/2,126,w-120);
-  g.strokeStyle='#486482';g.lineWidth=2;g.beginPath();g.moveTo(55,164);g.lineTo(w-55,164);g.stroke();
-  for(const entry of gymGameScores){
-   const y=216+(entry.rank-1)*72;g.fillStyle=entry.rank===1?'#ffe28b':'#eff4f7';g.font=(entry.rank===1?'700 ':'600 ')+'43px Arial, sans-serif';
-   g.textAlign='center';g.fillText(String(entry.rank),92,y);g.textAlign='left';g.fillText(entry.name,174,y,1000);g.textAlign='right';g.fillText(entry.score.toLocaleString('en-US'),1452,y,220);
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f3d777';g.font='700 64px Arial, sans-serif';g.fillText('GYM GAME HIGH SCORES',w/2,59,w-95);
+  g.fillStyle='#c6d8ef';g.font='600 30px Arial, sans-serif';g.fillText('ALL-TIME GYMNASTICS GREATS',w/2,116,w-120);
+  g.fillStyle='#1d3b57';g.fillRect(46,151,w-92,78);
+  const champion=gymGameScores[0];g.fillStyle='#ffe28b';g.font='700 46px Arial, sans-serif';
+  g.textAlign='center';g.fillText(String(champion.rank),92,191);g.textAlign='left';g.fillText(champion.name,174,191,1000);g.textAlign='right';g.fillText(champion.score.toLocaleString('en-US'),1452,191,220);
+  // Two generous columns retain readable names on the original wall panel.
+  // Scores are fictional game points; the names celebrate the whole sport.
+  g.strokeStyle='#486482';g.lineWidth=2;g.beginPath();g.moveTo(w/2,250);g.lineTo(w/2,520);g.stroke();
+  for(const [index,entry]of gymGameScores.slice(1).entries()){
+   const left=index<5,dx=left?0:744,y=271+(index%5)*56;
+   if(index%2===0){g.fillStyle='#16314d';g.fillRect(48+dx,y-25,696,50)}
+   g.fillStyle='#eff4f7';g.font='600 34px Arial, sans-serif';
+   g.textAlign='center';g.fillText(String(entry.rank),85+dx,y);g.textAlign='left';g.fillText(entry.name,136+dx,y,450);g.textAlign='right';g.fillText(entry.score.toLocaleString('en-US'),713+dx,y,116);
   }
-  g.textAlign='center';g.fillStyle='#b1c9e0';g.font='26px Arial, sans-serif';g.fillText('Climb the northwest ropes · W / ↑ up · S / ↓ down',w/2,568,w-100);
+  g.textAlign='center';g.fillStyle='#b1c9e0';g.font='26px Arial, sans-serif';g.fillText('FICTIONAL GAME SCORES · A TRIBUTE TO GYMNASTICS LEGENDS',w/2,568,w-100);
  });
  scoreMap.name='Gymnastics authored game scoreboard with permanent first place';
  const scoreMaterial=new T.MeshBasicMaterial({name:'Gymnastics game high-score lettering',map:scoreMap,toneMapped:false});

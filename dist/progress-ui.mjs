@@ -85,7 +85,7 @@ export function createProgressUI({button,content,catalog={},regions=[]}){
    if(entry.hint)body.append(element('p','progress-objective-hint',entry.hint));
    const status=element('span','progress-objective-status');
    row.append(body,status);list.append(row);
-   objectiveNodes.push({row,status,group,id:entry.id});
+   objectiveNodes.push({row,status,group,id:entry.id,requires:entry.requires});
   }
   details.append(list);parent.append(details);
   checklistNodes.push({detail,group,ids:entries.map(entry=>entry.id)});
@@ -137,10 +137,10 @@ export function createProgressUI({button,content,catalog={},regions=[]}){
    text(detail,`${completed} / ${ids.length}`);
    attr(detail,'aria-label',`${completed} of ${ids.length} complete`);
   }
-  for(const {row,status,group,id} of objectiveNodes){
-   const done=found[group].has(id);
-   attr(row,'data-complete',String(done));
-   text(status,done?'Done':group==='areas'?'To visit':'To try');
+  for(const {row,status,group,id,requires} of objectiveNodes){
+   const done=found[group].has(id),locked=!!requires&&!found.interactions.has(requires);
+   attr(row,'data-complete',String(done&&!locked));attr(row,'data-locked',String(locked));
+   text(status,locked?'Hidden':done?'Done':group==='areas'?'To visit':'To try');
   }
   for(const [id] of rows){
    const category=byId.get(id),nodes=categoryNodes.get(id);

@@ -31,6 +31,7 @@ import {sepulvedaApartments} from '../dist/sepulveda-apartments-plan.mjs';
 import {hayvenhurstHouse} from '../dist/hayvenhurst-house-plan.mjs';
 import {hayvenhurstRanch} from '../dist/hayvenhurst-ranch-plan.mjs';
 import {hayvenhurstEndHouse} from '../dist/hayvenhurst-end-house-plan.mjs';
+import {hayvenhurstRevealId,hayvenhurstHouseIds,setHayvenhurstRevealed} from '../dist/hayvenhurst-reveal.mjs';
 import {twentyVideo} from '../dist/twenty-video-plan.mjs';
 import {easternHouse} from '../dist/eastern-house-plan.mjs';
 import {newcastleTowers} from '../dist/newcastle-towers-plan.mjs';
@@ -38,8 +39,12 @@ import {courtyardApartments} from '../dist/courtyard-apartments-plan.mjs';
 import {onBoulevard} from '../dist/road-grid.mjs';
 
 const fresh=()=>{
+ setHayvenhurstRevealed(false);
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
  return {progress,observer:createExplorationObserver(progress)};
+};
+const revealForPhysicalCheck=progress=>{
+ progress.discover('interactions',hayvenhurstRevealId);setHayvenhurstRevealed(true);
 };
 const stateAt=(source,era='photo',extra={})=>{
  const place=placeForEra(source,era);
@@ -49,7 +54,7 @@ const stateAt=(source,era='photo',extra={})=>{
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:68,interactions:21,props:16,cars:fleetHomes.length,
+ {areas:68,interactions:22,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
   eggs:33,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
@@ -81,8 +86,14 @@ for(const room of retailRooms){
 assert.deepEqual(interactions.get('browse-electronics').eras,['brick','photo']);
 assert.match(interactions.get('browse-279').label,/Laury’s.*Metropolis/,'The clothing objective names both real era tenants');
 assert.deepEqual(explorationCatalog.interactions.filter(item=>item.section==='activities').map(item=>item.id),[
- 'read-galleria-history','read-valley-story','greet-protector','window-seat','ride-glass-lift','ride-office-lift','climb-gym-rope','car-music'
+ 'read-galleria-history','read-valley-story','greet-protector','window-seat','ride-glass-lift','ride-office-lift','climb-gym-rope','car-music',hayvenhurstRevealId
 ]);
+for(const id of hayvenhurstHouseIds){
+ const entry=explorationCatalog.areas.find(area=>area.id===id);
+ assert.equal(entry.requires,hayvenhurstRevealId,id+' requires deliberate mailbox use');
+ assert.match(entry.hint,/mailbox/i,id+' explains how to reveal the house');
+}
+assert.deepEqual(interactions.get(hayvenhurstRevealId).eras,['brick','photo','modern']);
 assert.equal(vehicleProgressId(fleetHomes[33],33),'delorean');
 assert.equal(vehicleProgressId(fleetHomes[34],34),'ecto-1');
 assert.equal(vehicleProgressId(fleetHomes[0],0),'car-0');
@@ -170,7 +181,19 @@ for(const era of ['brick','photo','modern']){
   assert(!progress.has('areas','van-nuys-airport'),'A neighboring road or high fly-by does not count as an airport visit');
  }
 }
+// Accurate positions, old area visits, or a renderer flag cannot substitute
+// for the journal's actual mailbox interaction requirement.
+for(const era of ['brick','photo','modern'])for(const house of [hayvenhurstHouse,hayvenhurstRanch,hayvenhurstEndHouse]){
+ const {progress,observer}=fresh(),visit=stateAt(house.discovery,era);
+ observer.sample(visit);assert(!progress.has('areas',house.id),'Hidden '+house.id+' cannot be discovered in '+era);
+ setHayvenhurstRevealed(true);observer.sample(visit);
+ assert(!progress.has('areas',house.id),'Renderer state alone cannot discover '+house.id);
+ assert.equal(progress.snapshot().counts.interactions.found,0,'Passive visits never open the mailbox');
+ revealForPhysicalCheck(progress);observer.sample(visit);
+ assert(progress.has('areas',house.id),'Mailbox use makes '+house.id+' physically discoverable');
+}
 const {progress:areaProgress,observer:areaObserver}=fresh();
+revealForPhysicalCheck(areaProgress);
 areaObserver.sample(stateAt(sepulvedaApartments.discovery,'photo'));
 areaObserver.sample(stateAt(hayvenhurstHouse.discovery,'photo'));
 areaObserver.sample(stateAt(easternHouse.discovery,'photo'));
@@ -188,9 +211,11 @@ const expandedAreas=[
  ['imperial-rooftop',imperialRooftopStop]
 ];
 for(const [id,stop] of expandedAreas){
+ if(hayvenhurstHouseIds.includes(id))setHayvenhurstRevealed(true);
  areaObserver.sample(stateAt(stop,'photo'));
  for(const era of ['brick','photo','modern']){
   const {progress,observer}=fresh(),visit=stateAt(stop,era);
+  if(hayvenhurstHouseIds.includes(id))revealForPhysicalCheck(progress);
   assert.equal(heightAt(visit.gx,visit.gz,visit.height,0,era==='brick',era==='modern'),visit.height,id+' has actual walking support in '+era);
   observer.sample({...visit,era:'wilderness'});observer.sample({...visit,height:visit.height+12});
   assert(!progress.has('areas',id),id+' cannot be discovered in wilderness or from a high fly-by');
@@ -216,6 +241,7 @@ for(const era of ['brick','photo','modern']){
  observer.sample(stateAt(rooftopEdge,era));
  assert(!progress.has('areas','imperial-rooftop'),'Flying beside the Imperial roof at deck height is not a rooftop visit');
  for(const house of [hayvenhurstRanch,hayvenhurstEndHouse]){
+  revealForPhysicalCheck(progress);
   observer.sample(stateAt(house.visitorStop,era));
   assert(!progress.has('areas',house.id),house.id+' still requires its actual approach rather than the distant street bookmark');
  }
@@ -248,6 +274,7 @@ for(const era of ['brick','photo','modern']){
 }
 for(const era of ['brick','photo','modern']){
  const {progress,observer}=fresh(),visit=stateAt(hayvenhurstHouse.discovery,era);
+ revealForPhysicalCheck(progress);
  assert.equal(heightAt(visit.gx,visit.gz,visit.height,0,era==='brick',era==='modern'),.6,'The house discovery is on its real stair landing');
  observer.sample({...visit,era:'wilderness'});observer.sample({...visit,height:12});
  observer.sample(stateAt(hayvenhurstHouse.visitorStop,era));
@@ -311,7 +338,7 @@ for(const [id,place,era] of [
 assert.equal(areaProgress.snapshot().counts.areas.found,explorationCatalog.areas.length,'All area targets are attainable');
 assert.equal(areaProgress.snapshot().counts.eras.found,0,'Era visits are recorded explicitly by the controller');
 assert.equal(areaProgress.snapshot().counts.portals.found,0,'Portal credit requires an actual crossing');
-assert.equal(areaProgress.snapshot().counts.interactions.found,0,'Area visits do not award an interaction before an object is used');
+assert.deepEqual(areaProgress.snapshot().discovered.interactions,[hayvenhurstRevealId],'Visits add no actions beyond the explicit mailbox precondition');
 for(const era of ['brick','photo','modern']){
  const {observer,progress}=fresh(),interior={p:gelsonsMarket.interiorCenter,height:0};
  observer.sample(stateAt(gelsonsMarket.visitorStop,era));
@@ -476,4 +503,4 @@ for(const era of ['brick','photo','modern']){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 68 reachable areas in seven regions, including all three southern Hayvenhurst houses, 20 / 20 Video, the bank lobby, La Reina frontage, Executive parking and roof, and Imperial helipad; 21 era-aware interaction objectives, 33 Easter eggs, retained floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');
+console.log('Exploration observer checks passed: 68 reachable areas in seven regions, all three southern Hayvenhurst houses gated by mailbox use, 20 / 20 Video, bank lobby, La Reina frontage, Executive parking and roof, and Imperial helipad; 22 era-aware interaction objectives, 33 Easter eggs, retained floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');

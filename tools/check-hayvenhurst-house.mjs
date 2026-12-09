@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import {setHayvenhurstRevealed} from '../dist/hayvenhurst-reveal.mjs';
+// This fixture verifies the authored house after the mailbox has revealed it.
+setHayvenhurstRevealed(true);
 import * as T from '../dist/vendor/three.module.min.js';
 import {hayvenhurstHouse as site,southernHouseReservedAt,southernHouseHeight,southernHouseGroundHeight,
  southernHouseGroundBlocked,southernHouseRoofHeight,southernHouseCeiling,southernHouseInPolygon} from '../dist/hayvenhurst-house-plan.mjs';

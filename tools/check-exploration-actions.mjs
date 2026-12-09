@@ -323,11 +323,13 @@ for(const scenario of ['locked','not-driving','failed-play','one-track','fallbac
  pass('Car music rejects '+scenario+' credit');
 }
 
-assert.equal(explorationCatalog.interactions.length,21,'Thirteen collections plus eight existing activities are catalogued');
+assert.equal(explorationCatalog.interactions.length,22,'Thirteen collections, eight retained activities and the mailbox action are catalogued');
+assert(explorationCatalog.interactions.some(item=>item.id==='open-hayvenhurst-mailbox'),'The new mailbox objective has its separate production-controller check');
 const files=['walk.mjs','exploration-progress.mjs','exploration-catalog.mjs','tribute-reader.mjs','car-mixtape.mjs','gymnastics-rope.mjs'];
 const sourceHashes=Object.fromEntries(await Promise.all(files.map(async name=>[name,createHash('sha256').update(await readFile(new URL('../dist/'+name,import.meta.url))).digest('hex')])));
-const result={release:132,status:'PASS',checks:checks.length,physicalShopCases,productionFrames,
+const result={release:133,status:'PASS',checks:checks.length,physicalShopCases,productionFrames,
  actualActionControllers:true,actualFrameLoop:true,uniqueActionObjectives:21,
+ catalogActionObjectives:explorationCatalog.interactions.length,mailboxCoverage:'tools/check-hayvenhurst-mailbox.mjs',
  meaningfulActionsOnly:true,repeatCredit:false,hiddenAndFallbackCredit:false,details:checks,sourceHashes};
 if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify(result));

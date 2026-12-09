@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import {setHayvenhurstRevealed} from '../dist/hayvenhurst-reveal.mjs';
+// Verify the complete authored palm inventory, including the revealed garden.
+setHayvenhurstRevealed(true);
 import * as T from '../dist/vendor/three.module.min.js';
 import {SCALE,world,heightAt} from '../dist/plan.mjs';
 import {districtBuildings,pointInOutline} from '../dist/district-plan.mjs';

@@ -41,6 +41,7 @@ import {sepulvedaApartments,apartmentHeight} from './sepulveda-apartments-plan.m
 import {hayvenhurstHouse,southernHouseHeight} from './hayvenhurst-house-plan.mjs';
 import {hayvenhurstRanch,ranchHeight} from './hayvenhurst-ranch-plan.mjs';
 import {hayvenhurstEndHouse,endHouseHeight} from './hayvenhurst-end-house-plan.mjs';
+import {isHayvenhurstRevealed,hayvenhurstHouseIds,hayvenhurstMailboxBlocked} from './hayvenhurst-reveal.mjs';
 import {easternHouse,easternHouseHeight} from './eastern-house-plan.mjs';
 import {newcastleTowers,newcastleHeight} from './newcastle-towers-plan.mjs';
 import {courtyardApartments,courtyardHeight} from './courtyard-apartments-plan.mjs';
@@ -227,6 +228,7 @@ export const anchorWalls=[
 export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(!inRect(x,z,regionalBounds))return null;
  if(intersectionFurnitureBlocked(x,z,previous))return null;
+ if(hayvenhurstMailboxBlocked(x,z,previous))return null;
  if(airportGroundBlocked(x,z,previous))return null;
  if(districtPalmGroundBlocked(x,z,previous))return null;
  if(genestaParkGroundBlocked(x,z,previous))return null;
@@ -242,12 +244,14 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(fashion!==undefined)return fashion;
  const apartments=apartmentHeight(x,z,previous);
  if(apartments!==undefined)return apartments;
- const southernHouse=southernHouseHeight(x,z,previous);
- if(southernHouse!==undefined)return southernHouse;
- const ranch=ranchHeight(x,z,previous);
- if(ranch!==undefined)return ranch;
- const endHouse=endHouseHeight(x,z,previous);
- if(endHouse!==undefined)return endHouse;
+ if(isHayvenhurstRevealed()){
+  const southernHouse=southernHouseHeight(x,z,previous);
+  if(southernHouse!==undefined)return southernHouse;
+  const ranch=ranchHeight(x,z,previous);
+  if(ranch!==undefined)return ranch;
+  const endHouse=endHouseHeight(x,z,previous);
+  if(endHouse!==undefined)return endHouse;
+ }
  const easternHome=easternHouseHeight(x,z,previous);
  if(easternHome!==undefined)return easternHome;
  const newcastle=newcastleHeight(x,z,previous);
@@ -329,6 +333,7 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(motorInnFixture(x,z)||sevenElevenFixture(x,z)||!modern&&rubinsFixture(x,z)||
    (!modern||z< -50.1)&&northArrivalBlocked(x,z,nearSegment))return null;
  for(const {id,bounds,outline} of districtBuildings){
+  if(!isHayvenhurstRevealed()&&hayvenhurstHouseIds.includes(id))continue;
   if(id==='may'||id==='north-garage'||id==='executive-garage'||modern&&['corner','middle','north-office','rubins'].includes(id))continue;
   if(!inRect(x,z,bounds))continue;
   const cornerBlocked=cornerOfficeGroundBlocked(id,x,z,.45);

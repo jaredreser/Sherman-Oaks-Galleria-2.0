@@ -14,6 +14,7 @@ import {venturaDiningStop} from '../dist/ventura-dining-plan.mjs';
 import {gelsonsMarket} from '../dist/gelsons-market-plan.mjs';
 import {houseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {blockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
+import {hayvenhurstHouseIds,hayvenhurstMailbox,isHayvenhurstRevealed,setHayvenhurstRevealed} from '../dist/hayvenhurst-reveal.mjs';
 
 const [source,html]=await Promise.all([
  readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8'),
@@ -22,6 +23,9 @@ const [source,html]=await Promise.all([
 const start=source.indexOf('function openStillViews(){'),end=source.indexOf('\ntry{initialise()',start);
 assert(start>=0&&end>start,'The production fallback controller must be available');
 const controller=source.slice(start,end);
+const mailboxStopBinding=source.match(/^const hayvenhurstMailboxStop=\{[\s\S]+?^ height:[^\n]+;/m)?.[0];
+assert(mailboxStopBinding,'The mailbox fallback uses the production bookmark');
+setHayvenhurstRevealed(false);
 const nodes=new Map(),draws=[],pending=[],requested=[];
 function element(id){
  const classes=new Set();
@@ -48,8 +52,8 @@ function flushImages(){
  let count=0;
  while(pending.length){
   assert(++count<30,'Fallback image loading did not settle');
-  const image=pending.shift(),asset=[...nodes.values()].find(node=>node.dataset.model===image.src)?.dataset;
-  image.naturalWidth=asset?.skyEras?3840:asset?.eras==='all-developed'?2880:960;
+  const image=pending.shift(),asset=[...nodes.values()].find(node=>node.dataset.model===image.src||node.dataset.lockedModel===image.src)?.dataset;
+  image.naturalWidth=asset?.skyEras?3840:asset?.eras==='all-developed'?2880:asset?.eras==='historic-modern'?1920:960;
   image.naturalHeight=asset?.retroEras?asset.retroEras.split(' ').length*576:asset?.skyEras?asset.skyEras.split(' ').length*576:asset?.paired==='true'?1152:576;
   image.onload?.();
  }
@@ -59,11 +63,12 @@ const e={console,Image:ImageAdapter,ResizeObserver:class{observe(){}},$,
  finishChoice:{value:'photo'},timeChoice:{value:'day'},viewId:'intersection',x:0,z:0,y:0,
  places,modernPlaces,retailRooms,suiteName,grid,roofAccess,roofSkylight,roofServiceLanding,movieById,
  towerRoofStop,towerLobbyStop,towerEntranceStop,venturaDiningStop,gelsonsMarket,houseOfBilliards,blockbusterVideo,
+ hayvenhurstHouseIds,hayvenhurstMailbox,isHayvenhurstRevealed,
  streetLandmarks:regionalPlaces.map(visitorStop=>({visitorStop})),currentShop:null,go(){},
  insideCastlePark:()=>false,arcadeEraLabel:()=>'',outside:true};
 e.inWilderness=()=>e.finishChoice.value==='wilderness';e.in2000s=()=>e.finishChoice.value==='modern';
 e.bikeAvailable=()=>e.finishChoice.value==='photo';e.lightingArea=()=>e.outside?'outdoor':'interior';
-vm.createContext(e);vm.runInContext(controller+'\nglobalThis.openFallback=openStillViews;',e);
+vm.createContext(e);vm.runInContext(mailboxStopBinding+'\n'+controller+'\nglobalThis.openFallback=openStillViews;',e);
 e.openFallback();flushImages();
 function show(era,mode,id,outside=true){
  e.finishChoice.value=era;e.timeChoice.value=mode;e.viewId=id;e.outside=outside;
@@ -138,23 +143,67 @@ for(const era of ['brick','photo','modern'])for(const mode of modes)for(const id
  assert.equal(draw?.src,'./photo-views/'+id+'.webp','An indoor shop should retain its fallback view');
  assert.equal(still.hidden,false);
 }
+// Four wider views can see small parts of the secret neighborhood. They have
+// matching locked/revealed sheets with the same layout and original era order.
+// Switching back and forth must select the right image even when both versions
+// are already cached, without fetching another copy or painting a stale frame.
+const mailboxSurroundings=[
+ ['gelsons-market','historic-modern'],['encino-car-wash',undefined],
+ ['ventura-bank','all-developed'],['imperial-rooftop-glove','all-developed']
+];
+assert.deepEqual([...nodes.values()].filter(node=>node.dataset.lockedModel).map(node=>node.id).sort(),
+ mailboxSurroundings.map(([id])=>id+'-files').sort(),'Exactly the four observed surrounding views use locked alternates');
+let surroundingChecks=0;
+for(const [id,layout] of mailboxSurroundings){
+ const asset=$(id+'-files').dataset;
+ assert.equal(asset.eras,layout,id+' preserves its sheet layout');
+ assert.equal(asset.model,'./photo-views/'+id+'.webp',id+' retains its revealed source');
+ assert.equal(asset.lockedModel,'./photo-views/'+id+'-mailbox-locked.webp',id+' has its locked source');
+ for(const [eraColumn,era] of ['brick','photo','modern'].entries())for(const revealed of [false,true,false,true]){
+  setHayvenhurstRevealed(revealed);
+  const expected=revealed?asset.model:asset.lockedModel;
+  const before=requested.filter(src=>src===expected).length;
+  const draw=show(era,'day',id);
+  const column=layout==='all-developed'?eraColumn:Number(layout==='historic-modern'&&era==='modern');
+  assert.equal(still.hidden,false,id+' remains available '+(revealed?'after':'before')+' mailbox use');
+  assert.equal(draw?.src,expected,id+' chooses the correct mailbox state');
+  assert(draws.every(frame=>frame.src===expected),'No cached frame from the other mailbox state is drawn');
+  assert.deepEqual(Array.from(draw.values.slice(0,4)),[column*960,0,960,576],id+' preserves the era crop in either state');
+  assert(draw.values[6]<=still.clientWidth&&draw.values[7]<=still.clientHeight,'The full composition still fits the phone');
+  assert.equal(requested.filter(src=>src===expected).length,before||1,'A cached state switch reuses the existing sheet');
+  surroundingChecks++;
+ }
+}
+setHayvenhurstRevealed(false);
 // New neighborhood bookmarks use actual era-specific geometry in a three-column strip.
 let neighborhoodChecks=0;
 for(const [column,era] of ['brick','photo','modern'].entries())for(const id of ['ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','van-nuys-airport','airport-runway','airwolf','imperial-rooftop','imperial-rooftop-glove','sepulveda-dam','lake-balboa','wildlife-lake','fashion-square','fashion-square-court']){
  const draw=show(era,'day',id,!['ventura-bank-interior','animation-studio','fashion-square-court'].includes(id));
  assert.equal(still.hidden,false,'Neighborhood view missing in '+era+': '+id);
- assert.equal(draw?.src,'./photo-views/'+id+'.webp');
+ assert.equal(draw?.src,$(id+'-files')?.dataset.lockedModel||'./photo-views/'+id+'.webp');
  assert.deepEqual(Array.from(draw.values.slice(0,4)),[column*960,0,960,576],'Wrong neighborhood era strip');
  assert(draw.values[6]<=still.clientWidth&&draw.values[7]<=still.clientHeight,'Neighborhood composition must fit phone screen');
  neighborhoodChecks++;
 }
 console.log(`Neighborhood fallback passed: ${neighborhoodChecks} current era crops for shared neighborhood, basin, airport and rooftop views.`);
+let mailboxChecks=0;
+for(const era of ['brick','photo','modern'])for(const mode of [...modes,'xmas','retrowave'])for(const id of [...hayvenhurstHouseIds,'hayvenhurst-mailbox']){
+ const before=requested.length;
+ assert.equal(show(era,mode,id),undefined,'A locked house or mailbox cannot load a revealing still');
+ assert(still.hidden);assert.match(notice.textContent,/mailbox needs the 3D view/);
+ assert.equal(requested.length,before,'Locked house images are not requested');mailboxChecks++;
+}
+setHayvenhurstRevealed(true);
 for(const era of ['brick','photo','modern'])for(const id of ['genesta-park','basin-connector-bridge','castle-river-bridge','east-valley-river-bridge','target','wendys','costco','twenty-video','cvs','fedex','marshalls','valley-college','monarch-stadium','sepulveda-apartments','hayvenhurst-house','hayvenhurst-ranch','hayvenhurst-end-house','eastern-house','newcastle-towers','newcastle-courtyard','courtyard-apartments','courtyard-apartments-court']){
  const draw=show(era,'day',id);
  assert.equal(still.hidden,false,'Shared park, bridge and retail views remain available in '+era+': '+id);
  assert.equal(draw?.src,'./photo-views/'+id+'.webp');
  assert.deepEqual(Array.from(draw.values.slice(0,4)),[0,0,960,576],'Shared outdoor view uses its complete image');
  assert(draw.values[6]<=still.clientWidth&&draw.values[7]<=still.clientHeight,'New outdoor composition fits the phone screen');
+}
+setHayvenhurstRevealed(false);
+for(const id of hayvenhurstHouseIds){
+ assert.equal(show('photo','day',id),undefined,'Cached house images do not bypass the reveal state');assert(still.hidden);mailboxChecks++;
 }
 const holiday=show('modern','xmas','modern-christmas-court');
 assert.equal(holiday?.src,'./photo-views/xmas-modern-christmas-court.webp');
@@ -166,4 +215,4 @@ assert(still.hidden);assert.match(notice.textContent,/snow-covered Christmas sce
 assert.equal(show('wilderness','sunset','intersection'),undefined);
 assert(still.hidden);assert.match(notice.textContent,/1880s trail/);
 
-console.log(`Sky fallback passed: ${currentChecks} exact regular era/time crops, ${retroChecks} Retrowave crops, ${staleChecks} stale outdoor views suppressed, both indoor shops retained in 3 eras, and current Christmas views unchanged.`);
+console.log(`Sky fallback passed: ${currentChecks} exact regular era/time crops, ${retroChecks} Retrowave crops, ${staleChecks} stale outdoor views suppressed, ${mailboxChecks} locked mailbox/house cases, ${surroundingChecks} surrounding-view state/crop cases, both indoor shops retained in 3 eras, and current Christmas views unchanged.`);

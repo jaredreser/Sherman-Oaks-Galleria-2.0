@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import {hayvenhurstUncutAt,hayvenhurstMailboxProtectedAt} from './hayvenhurst-reveal.mjs';
 
 // A fixed world grid cuts the actual building fragments, including batched
 // facades. The same cells answer collision queries. No decals, replacement
@@ -169,7 +170,7 @@ export function createWorldDamage(options={}){
   return Math.floor((z-bounds[1])/dz)*width+Math.floor((x-bounds[0])/dx);
  }
  function rangeAt(x,z){
-  if(!activeEra)return 0;
+  if(!activeEra||hayvenhurstMailboxProtectedAt(x,z))return 0;
   const index=cellAt(x,z);
   return index<0?0:stateFor(activeEra).cells[index];
  }
@@ -234,6 +235,7 @@ export function createWorldDamage(options={}){
    if(x+reachX<bounds[0]||x-reachX>=bounds[2]||z+reachZ<bounds[1]||z-reachZ>=bounds[3])continue;
    const cut=packedRange(floor,floor+body.height+.32),cutLow=lowCode(cut),cutHigh=highCode(cut);
    for(let iz=minZ;iz<=maxZ;iz++)for(let ix=minX;ix<=maxX;ix++){
+    if(hayvenhurstUncutAt(bounds[0]+(ix+.5)*dx,bounds[1]+(iz+.5)*dz,Math.max(cellHalfX,cellHalfZ)))continue;
     const vx=(bounds[0]+(ix+.5)*dx-x)*SCALE,vz=(bounds[1]+(iz+.5)*dz-z)*SCALE;
     // Rectangle/cell separating axes: conservative coverage makes both
     // rendering and physical clearance include the full cab and trailer.

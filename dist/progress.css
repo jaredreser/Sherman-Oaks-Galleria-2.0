@@ -44,6 +44,7 @@
 #galleria-window .progress-objective-hint{font-size:14px;line-height:1.5;color:#50635b;margin:5px 0 0}
 #galleria-window .progress-objective-status{font-size:14px;line-height:1.4;white-space:nowrap;padding:3px 7px;border:1px solid #c2cbb8;border-radius:4px;background:#f0f0e5;color:#50635b}
 #galleria-window .progress-objective[data-complete=true] .progress-objective-status{background:#dce8d8;border-color:#819b7d;color:#174b3d;font-weight:700}
+#galleria-window .progress-objective[data-locked=true] .progress-objective-status{background:#f2e5ca;border-color:#bca17b;color:#74512d}
 #galleria-window .progress-categories{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 #galleria-window .progress-category{margin:0;padding:0;min-width:0}
 #galleria-window .progress-category-line{display:flex;justify-content:space-between;align-items:baseline;gap:5px 14px;flex-wrap:wrap;margin-bottom:7px;line-height:1.4}

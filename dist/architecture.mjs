@@ -33,6 +33,7 @@ import {buildCanyonCabinet} from './canyon-cabinet.mjs';
 import {buildFelixPinballCabinet} from './felix-pinball-cabinet.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
+import {isHayvenhurstRevealed,setHayvenhurstRevealed as setHayvenhurstRevealState} from './hayvenhurst-reveal.mjs';
 import {createValleyTributes} from './valley-tributes.mjs';
 import {buildBillboards} from './billboards.mjs';
 import {buildModernGalleria} from './modern-galleria.mjs';
@@ -48,6 +49,10 @@ import {buildSanta} from './holiday-santa.mjs';
 export function buildMall(worldScene) {
  const scene=new T.Group();scene.name='Original enclosed Galleria';worldScene.add(scene);
  const surroundings=new T.Group();surroundings.name='Shared neighborhood and parking';worldScene.add(surroundings);
+ const hayvenhurstGroup=new T.Group();hayvenhurstGroup.name='Hidden Hayvenhurst houses';
+ hayvenhurstGroup.visible=isHayvenhurstRevealed();surroundings.add(hayvenhurstGroup);
+ const mailboxGroup=new T.Group();mailboxGroup.name='Hayvenhurst reveal mailbox';mailboxGroup.userData.noWorldDamage=true;surroundings.add(mailboxGroup);
+ function setHayvenhurstRevealed(visible){setHayvenhurstRevealState(visible);hayvenhurstGroup.visible=isHayvenhurstRevealed()}
  const modernExterior=new T.Group();modernExterior.name='2000s neighborhood and parking details';modernExterior.visible=false;surroundings.add(modernExterior);
  const distantNeighborhood=createDistantNeighborhood(surroundings);
  let redevelopment=null,snowEnabled=false,christmasEnabled=false,finishPhoto=true,modernEnabled=false;
@@ -1080,10 +1085,10 @@ export function buildMall(worldScene) {
  });
  const freewayGroup=new T.Group(),openRoad=new T.Group(),closedRoad=new T.Group();
  freewayGroup.name='West freeway';freewayGroup.add(openRoad,closedRoad);surroundings.add(freewayGroup);
- const modernExteriorBatches=new Map(),exteriorBatches=new Map(),roadBatches=new Map(),openBatches=new Map(),closedBatches=new Map();
+ const modernExteriorBatches=new Map(),exteriorBatches=new Map(),roadBatches=new Map(),openBatches=new Map(),closedBatches=new Map(),hayvenhurstBatches=new Map(),mailboxBatches=new Map();
  const billboards=buildBillboards(scene,world,{sharedParent:surroundings});
  let exteriorDetails;
- variant(exteriorBatches,()=>{exteriorDetails=buildExterior({historic:draw=>variant(shared,draw),modernOnly:draw=>variant(modernExteriorBatches,draw),originalHistoric:draw=>variant(original,draw),renovatedHistoric:draw=>variant(renovated,draw),freewayScenery:draw=>variant(roadBatches,draw),original:draw=>variant(openBatches,draw),renovated:draw=>variant(closedBatches,draw),treeParents:{historic:scene,shared:surroundings},buildCastleArcade,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps})});
+ variant(exteriorBatches,()=>{exteriorDetails=buildExterior({historic:draw=>variant(shared,draw),modernOnly:draw=>variant(modernExteriorBatches,draw),originalHistoric:draw=>variant(original,draw),renovatedHistoric:draw=>variant(renovated,draw),freewayScenery:draw=>variant(roadBatches,draw),original:draw=>variant(openBatches,draw),renovated:draw=>variant(closedBatches,draw),revealHouses:draw=>variant(hayvenhurstBatches,draw),protectedMailbox:draw=>variant(mailboxBatches,draw),treeParents:{historic:scene,shared:surroundings,hayvenhurst:hayvenhurstGroup},buildCastleArcade,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps})});
  let scatteredHouseStats;
  variant(exteriorBatches,()=>{scatteredHouseStats=buildScatteredHouses({material,box,panel,beam,shape,quad,at,snowCaps})});
  const parkingRail=(a,b,y,by=y)=>{
@@ -1145,6 +1150,8 @@ export function buildMall(worldScene) {
  filmKit.finishBuild(emit,{shared:scene,brick:earlyGroup,photo:photoGroup});
  emit(shared,scene);emit(original,earlyGroup);emit(renovated,photoGroup);
  emit(exteriorBatches,surroundings);emit(modernExteriorBatches,modernExterior);
+ emit(hayvenhurstBatches,hayvenhurstGroup);
+ emit(mailboxBatches,mailboxGroup);
  emit(roadBatches,freewayGroup);emit(openBatches,openRoad);emit(closedBatches,closedRoad);
  const snowTints=[['planted strips',0xe8edf1],['Castle Park planted gardens',0xe8edf1],['Station 88 forecourt grass',0xe8edf1],
   ['Castle Park course 1',0xf1f3f4],['Castle Park course 2',0xf1f3f4],['Castle Park course 3',0xf1f3f4],['distant ridgeline 0',0xd1dbe5],
@@ -1191,7 +1198,7 @@ export function buildMall(worldScene) {
  setFinish(true);
  [boxG,cylG,roundG,...temps].forEach(g=>g.dispose());
  return {
-  setChristmas,setSnow,setBotScan,windowBooth,setModern,
+  setChristmas,setSnow,setBotScan,windowBooth,setModern,setHayvenhurstRevealed,
   neighborhoodStats:distantNeighborhood.stats,scatteredHouseStats,tributes,
   bankCanyonSeat,bankCastleCanyonSeat,
   setFreewayVisible(visible){freewayGroup.visible=visible},

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
+import {explorationCatalog} from '../dist/exploration-catalog.mjs';
+import {hayvenhurstRevealId,hayvenhurstHouseIds} from '../dist/hayvenhurst-reveal.mjs';
 
 const catalog={
  areas:[{id:'atrium',label:'Central atrium'},{id:'roof',label:'Mall roof'}],
@@ -165,4 +167,17 @@ const empty=createExplorationProgress({catalog:{},storage:null});
 assert.equal(empty.snapshot().percent,100,'Empty categories are complete, not impossible goals');
 assert.equal(empty.snapshot().totalFound,0);assert.equal(empty.snapshot().totalGoals,0);
 
-console.log('Completion journal passed: discovery-only weights, interaction and visit deduplication, no clock API or state, legacy cassette/discovery migration, catalog growth, immediate all-goals 100%, 99% incomplete cap, aggregate goal counts, sanitization, persistence, storage failures, and future-version protection.');
+// Old house visits remain discoveries, but do not invent the new mailbox use.
+const oldHomes=memoryStorage(JSON.stringify({version:1,discovered:{areas:[...hayvenhurstHouseIds],eggs:['roof-mixtape']}}),legacyKey);
+const homes=createExplorationProgress({catalog:explorationCatalog,storage:oldHomes});
+assert.deepEqual(homes.snapshot().discovered.areas,hayvenhurstHouseIds);
+assert(homes.has('eggs','roof-mixtape'));
+assert(!homes.has('interactions',hayvenhurstRevealId),'Prior house discoveries do not open the mailbox');
+assert.equal(homes.snapshot().totalGoals,216,'The mailbox adds exactly one action milestone');
+assert.equal(homes.discover('interactions',hayvenhurstRevealId),true);
+const unlockedHomes=createExplorationProgress({catalog:explorationCatalog,storage:oldHomes});
+assert(unlockedHomes.has('interactions',hayvenhurstRevealId),'Mailbox use survives a saved journal reload');
+assert.deepEqual(unlockedHomes.snapshot(),homes.snapshot());
+assert.equal(unlockedHomes.discover('interactions',hayvenhurstRevealId),false,'Repeated mailbox use adds no credit');
+
+console.log('Completion journal passed: discovery-only weights, interaction and visit deduplication, no clock API or state, legacy cassette/discovery migration, preserved old house visits without automatic mailbox credit, saved mailbox reload, catalog growth, immediate all-goals 100%, 99% incomplete cap, aggregate goal counts, sanitization, persistence, storage failures, and future-version protection.');

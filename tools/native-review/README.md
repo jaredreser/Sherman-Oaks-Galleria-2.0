@@ -46,6 +46,24 @@ Retrowave captures the production ground-grid shader, classified materials,
 mountains and hidden distant scenery. Christmas captures the production holiday
 and snow geometry. Select the matching lighting mode when rendering each one.
 An ordinary capture cannot stand in for either environment.
+
+The optional final argument selects the actual Hayvenhurst mailbox state:
+`locked` (the default) or `revealed`. The exporter calls the production model's
+reveal setter and records the selected state in both `scene.json` and
+`manifest.json`. Use separate output directories when reviewing before and
+after the mailbox interaction:
+
+```sh
+node tools/native-review/export.mjs /tmp/galleria-locked photo /tmp/frozen-dist ordinary locked
+node tools/native-review/export.mjs /tmp/galleria-revealed photo /tmp/frozen-dist ordinary revealed
+```
+
+Frozen sources predating the mailbox feature retain their original scene and
+are labelled `legacy-visible`; they cannot accept the explicit `revealed`
+argument. A locked capture must not replace a fallback intended for a revealed
+house. Suppress those house fallbacks in the controller until the mailbox has
+been used.
+
 The export contains `scene.bin`, `scene.json`, `lighting.json`, the complete
 set of used texture PNGs and `manifest.json`. The lighting export records both
 production indoor and outdoor configurations; select the indoor configuration

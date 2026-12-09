@@ -1,4 +1,5 @@
 import {venturaCenterZ,sepulvedaCenterX,hayvenhurstRoad,hayvenhurstPlantingEnvelope} from './road-grid.mjs';
+import {isHayvenhurstRevealed} from './hayvenhurst-reveal.mjs';
 import {regionalRoads,pointNearRiver} from './regional-roads-plan.mjs';
 import {freewayDeck,freewayRamps,rampSection,westShift,camarillo,serviceStreet} from './freeway-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
@@ -157,7 +158,7 @@ for(const palm of districtPalms){const k=key(...palm.p);if(!cells.has(k))cells.s
 function nearStem(x,z,margin=0){
  const cx=Math.floor(x/CELL),cz=Math.floor(z/CELL);
  for(let a=cx-1;a<=cx+1;a++)for(let b=cz-1;b<=cz+1;b++)for(const t of cells.get(a+','+b)||[])
-  if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius+margin)return t;
+  if((t.zone!=='hayvenhurst-house'||isHayvenhurstRevealed())&&Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius+margin)return t;
 }
 export function districtPalmGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.14){
  const t=nearStem(x,z,margin);return !!t&&y<t.height&&y+bodyHeight>0;

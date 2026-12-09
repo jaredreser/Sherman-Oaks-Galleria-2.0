@@ -34,6 +34,7 @@ import {northRetailSites,northRetailStops,northRetailCeiling} from './north-reta
 import {twentyVideo,twentyVideoCeiling} from './twenty-video-plan.mjs';
 import {hayvenhurstRanch,ranchCeiling} from './hayvenhurst-ranch-plan.mjs';
 import {hayvenhurstEndHouse,endHouseCeiling} from './hayvenhurst-end-house-plan.mjs';
+import {hayvenhurstRevealId,hayvenhurstHouseIds,hayvenhurstMailbox,isHayvenhurstRevealed,setHayvenhurstRevealed} from './hayvenhurst-reveal.mjs';
 import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeAthleticsContains,valleyCollegeCeiling} from './valley-college-plan.mjs';
 import {insideGymnasticsBuilding} from './gymnastics-plan.mjs';
 import {createGymRopeClimb} from './gymnastics-rope.mjs';
@@ -98,6 +99,7 @@ const $=id=>root.querySelector('#'+id);
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
 const tapSpeeds=createTapSpeed(),buttonHolds=new Map();
 const progress=createExplorationProgress({catalog:explorationCatalog});
+setHayvenhurstRevealed(progress.has('interactions',hayvenhurstRevealId));
 const discoveryObserver=createExplorationObserver(progress);
 const progressUI=createProgressUI({button:$('progress-meter'),content:$('progress-content'),catalog:explorationCatalog,regions:explorationRegions});
 progressUI.render(progress.snapshot());
@@ -105,6 +107,7 @@ const tributeReader=createTributeReader($,progress,openPanel,tribute=>{
  if(progress.has('eggs',tribute.discovery))recordInteraction('read-valley-story');
 });
 $('tribute-action').onclick=activateNearbyTribute;
+$('hayvenhurst-mailbox-action').onclick=openHayvenhurstMailbox;
 let nextTributeSample=0,lastTributeView='';
 function activateNearbyTribute(){
  if(!ready||document.hidden||panel.open)return;
@@ -134,6 +137,20 @@ function recordInteraction(id){
  const goal=explorationCatalog.interactions.find(item=>item.id===id);
  if(!goal||!goal.eras.includes(timeTravel.era))return false;
  return recordDiscovery('interactions',id);
+}
+function atHayvenhurstMailbox(){
+ if(!ready||document.hidden||panel.open||inWilderness()||driving>=0||bike.active()||gymRope.active()||towerRide||boothReturn||isHayvenhurstRevealed())return false;
+ const [gx,gz]=grid([x,z]);
+ if(Math.abs(y-hayvenhurstMailbox.groundHeight)>.32||Math.hypot(gx-hayvenhurstMailbox.p[0],gz-hayvenhurstMailbox.p[1])*.31>hayvenhurstMailbox.radiusMetres)return false;
+ const support=walkHeight(gx,gz,y);
+ return Number.isFinite(support)&&Math.abs(support-y)<.2;
+}
+function openHayvenhurstMailbox(){
+ if(!atHayvenhurstMailbox()||!recordInteraction(hayvenhurstRevealId))return false;
+ setHayvenhurstRevealed(true);model.setHayvenhurstRevealed(true);
+ releaseMovement();dirty=true;renderer.shadowMap.needsUpdate=true;
+ travelNotice('The Hayvenhurst homes are revealed.','Explore the three houses around the end of the street.');
+ updateLabels();redrawStill?.();canvas.focus({preventScroll:true});return true;
 }
 function updateProgress(time){
  if(!ready||document.hidden)return;
@@ -539,9 +556,11 @@ function closeArcadeGames(){canyon.close();pinball.close()}
 const visits=createVisits($,(program,film)=>{model?.setCinemaProgram(program,film);dirty=true});
 const boulevardParcels=[encinoIhop,encinoMcdonalds,montanaBank,stCyril,ventura76,mcgeesStorage,blockbusterVideo,houseOfBilliards,mulberryPizza,casaDeCadillac,mobilStation];
 const retailLandmarks=[...northRetailSites,...neighborhoodRetailStores,twentyVideo];
+const hayvenhurstMailboxStop={id:'hayvenhurst-mailbox',name:'Hayvenhurst mailbox',p:[-1033,1349],target:hayvenhurstMailbox.p,
+ height:-.11,level:0,pitch:-.06,fov:64,outdoor:true,regional:true,shared:true};
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
- modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...fashionSquareStops,...airportStops,...basinStops,...regionalAccessStops,genestaPark.visitorStop,airwolfStop,twentyVideo.visitorStop,hayvenhurstRanch.visitorStop,hayvenhurstEndHouse.visitorStop];
+ modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...fashionSquareStops,...airportStops,...basinStops,...regionalAccessStops,genestaPark.visitorStop,airwolfStop,twentyVideo.visitorStop,hayvenhurstRanch.visitorStop,hayvenhurstEndHouse.visitorStop,hayvenhurstMailboxStop];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -908,6 +927,7 @@ const liftMoving=()=>liftY!==liftTarget;
 const atLiftElevation=()=>!inWilderness()&&!in2000s()&&y>=-.05&&y<=2*RISE+.05;
 const level=()=>Math.max(-1,Math.min(2,Math.round(y/RISE)));
 const go=(p,bookmark=true)=>{
+ if(hayvenhurstHouseIds.includes(p.id)&&!isHayvenhurstRevealed())p=hayvenhurstMailboxStop;
  // Directory visits obey the same era rule as the buttons, before moving anyone.
  const requested=p.finish||archiveViews[p.id]?.finish||(in2000s()&&legacyPlace(p)?'photo':null);
  if(requested&&!changeFinish(requested,false))return false;
@@ -984,7 +1004,8 @@ function streetLocation(gx,gz){
  const basinName=basinLocationAt(gx,gz);if(basinName)return basinName;
  if(imperialRooftopHeight(gx,gz,y)===imperialRooftop.height)return 'Imperial Bank · Rooftop helipad';
  if(inside(gx,gz,executiveParking.outline))return 'Executive parking · '+(Math.abs(y-executiveParking.roof)<.34?'Roof deck':'Deck '+(Math.round(y/executiveParking.rise)+1));
- const sharedStop=places.find(p=>p.id===viewId&&p.shared);
+ if(Math.hypot(gx-hayvenhurstMailbox.p[0],gz-hayvenhurstMailbox.p[1])<12&&Math.abs(y-hayvenhurstMailbox.groundHeight)<.35)return 'Hayvenhurst mailbox';
+ const sharedStop=places.find(p=>p.id===viewId&&p.shared&&(isHayvenhurstRevealed()||!hayvenhurstHouseIds.includes(p.id)));
  if(sharedStop&&Math.hypot(gx-sharedStop.p[0],gz-sharedStop.p[1])<12&&Math.abs(y-(sharedStop.height??0))<.35)return sharedStop.name;
  if(inRect(gx,gz,vanNuysAirport.bounds))return inside(gx,gz,vanNuysAirport.runwayOutline)?'Van Nuys Airport · Runway':Math.hypot(gx-vanNuysAirport.airwolfPad[0],gz-vanNuysAirport.airwolfPad[1])*.31<vanNuysAirport.helipadRadius?'Van Nuys Airport · Airwolf helipad':'Van Nuys Airport';
  if(Math.hypot(gx-neighborhoodStop.p[0],gz-neighborhoodStop.p[1])<60)return neighborhoodStop.name;
@@ -1046,7 +1067,7 @@ function legacyPlace(p){
  return !p.modern&&((!p.outdoor&&!['lower-parking','lower-plaza'].includes(p.id))||['rubins-red-hot','robinsons-sign','corner-sign','promenade','robinsons-bikes','doors','may-north-entrance','bike-trip','public-phones'].includes(p.id)||roofPlaces.includes(p)||movieById.has(p.id));
 }
 function mapPlaces(f){
- return directoryMapPlaces(timeTravel.era,f);
+ return directoryMapPlaces(timeTravel.era,f).filter(p=>isHayvenhurstRevealed()||!hayvenhurstHouseIds.includes(p.id));
 }
 function nearestPlace(f,x,z,radius=Infinity){
  let nearest=null,best=radius*radius;
@@ -1102,6 +1123,7 @@ for(const b of $('lift-levels').querySelectorAll('button'))b.onclick=()=>{
 };
 function updateLabels(){
  $('arcade-lineup').hidden=true;
+ $('hayvenhurst-mailbox-action').hidden=!atHayvenhurstMailbox();
  syncViewChoice();
  const [towerX,towerZ]=grid([x,z]);updateTowerControls(towerX,towerZ);updateGymRopeControls(towerX,towerZ);
  if(inWilderness()){
@@ -1274,6 +1296,7 @@ function drawPropertyMap(draw){
  if(in2000s())for(const b of modernBuildings)draw(b.poly,'#c7cfc4','#6e8780');
  else{draw(outer[0],'#b3bca6','#6c7d66');draw(rectOutline(anchorBounds),'#b3bca6','#6c7d66')}
  for(const b of districtBuildings){
+  if(!isHayvenhurstRevealed()&&hayvenhurstHouseIds.includes(b.id))continue;
   if(in2000s()&&['corner','middle','north-office','may','rubins'].includes(b.id))continue;
   draw(b.outline||rectOutline(b.bounds),'#c3c7b3','#83917a');
  }
@@ -1334,8 +1357,10 @@ function drawRegionalMap(g,draw,frame){
  for(const site of northRetailSites)draw(site.lotOutline,'#c1c4b8','#8c9585');
  draw(twentyVideo.lotOutline,'#bfc4c0','#8c9585');
  draw(rectOutline(twentyVideo.connection),'#bfc4c0','#8c9585');
- draw(hayvenhurstEndHouse.driveway.outline,'#c5c4b9','#8c9585');
- draw(hayvenhurstEndHouse.approach.outline,'#c7aa91','#8c9585');
+ if(isHayvenhurstRevealed()){
+  draw(hayvenhurstEndHouse.driveway.outline,'#c5c4b9','#8c9585');
+  draw(hayvenhurstEndHouse.approach.outline,'#c7aa91','#8c9585');
+ }
  for(const surface of valleyCollege.mapSurfaces)draw(surface.outline,surface.color);
  for(const road of valleyCollege.drives)line(road.points,road.width,'#a7b3a5');
  for(const path of valleyCollege.paths)line(path.points,path.width,'#d7d3bf');
@@ -1409,7 +1434,7 @@ function drawRegionalMap(g,draw,frame){
 function renderMap(){
  root.querySelectorAll('[data-floor]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.floor===mapLevel)));
  const c=$('map'),g=c.getContext('2d'),f=mapLevel;
- c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, southern Hayvenhurst homes, scattered houses and open fields, Sherman Oaks Fashion Square north of Ventura and east of the 405, Los Angeles Valley College and Monarch Stadium east of Station 88, Target, Wendy’s, Costco, 20 / 20 Video, CVS, FedEx, Marshalls, Genesta Park, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve south of the 101, Van Nuys Airport west of Costco, Castle Park, 101 and 405 freeways, and Los Angeles River bridges and 405 passages with viewpoint markers':'Floor plan with viewpoint markers');
+ c.setAttribute('aria-label',in2000s()&&f>=0?'2000s Galleria plan with courtyards, shopping promenade, fountain and viewpoint markers':f===-5?'Regional map of the Galleria, southern Hayvenhurst, scattered houses and open fields, Sherman Oaks Fashion Square north of Ventura and east of the 405, Los Angeles Valley College and Monarch Stadium east of Station 88, Target, Wendy’s, Costco, 20 / 20 Video, CVS, FedEx, Marshalls, Genesta Park, Sepulveda Dam, Lake Balboa, Wildlife Lake and reserve south of the 101, Van Nuys Airport west of Costco, Castle Park, 101 and 405 freeways, and Los Angeles River bridges and 405 passages with viewpoint markers':'Floor plan with viewpoint markers');
  g.clearRect(0,0,c.width,c.height);g.save();const frame=mapFrame(f);g.translate(frame.x,frame.y);g.scale(frame.s,frame.s);
  const draw=(points,fill,stroke)=>{g.beginPath();points.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.stroke()}};
  if(in2000s()&&f>=0){
@@ -1678,6 +1703,7 @@ root.addEventListener('keydown',e=>{if(panel.open||e.ctrlKey||e.metaKey||e.altKe
  if(driving>=0&&isFlying(cars[driving])&&['KeyR','KeyC'].includes(e.code)){e.preventDefault();pressMovementKey(e.code,e.repeat);return}
  if(movementKeys.includes(e.code)||((driving>=0||bike.active())&&e.code==='KeyB')){e.preventDefault();pressMovementKey(e.code,e.repeat)}
  if(interact&&gymRopeAvailable(...grid([x,z]))){useGymRope();return}
+ if(interact&&atHayvenhurstMailbox()){openHayvenhurstMailbox();return}
  if(!e.repeat&&!$('tribute-action').hidden&&(e.code==='KeyI'||interact&&driving<0&&!bike.active())){
   e.preventDefault();activateNearbyTribute();return;
  }
@@ -1735,7 +1761,7 @@ function initialise(){
  bikeWorld=new T.Group();bikeWorld.name='1990s red bicycle';bikeWorld.visible=bikeAvailable();modernWorld.add(bikeWorld);
  showBike=createBikeModel(bikeWorld);syncBike();
  T.DefaultLoadingManager.onLoad=()=>{dirty=true;renderer.shadowMap.needsUpdate=true};
- model=buildMall(modernWorld);model.setChristmas(timeChoice.value==='xmas');model.setSnow(timeChoice.value==='xmas');motors=createMotorcars(scene);
+ model=buildMall(modernWorld);model.setHayvenhurstRevealed(isHayvenhurstRevealed());model.setChristmas(timeChoice.value==='xmas');model.setSnow(timeChoice.value==='xmas');motors=createMotorcars(scene);
  bikeWorld.userData.noWorldDamage=true;
  rampModel=createRampModel(scene);rampModel.root.userData.noWorldDamage=true;
  executiveLift=createExecutiveLift(modernWorld);executiveLift.setHeight(towerLiftY);
@@ -1787,7 +1813,7 @@ function positionCarCamera(car){
  }
  // Use a driver's-eye view under low ceilings. A tail camera would pass through the deck above.
  const underground=car.y<-.22&&(onParkingDrive(car.x,car.z)||inRect(car.x,car.z,lowerParking));
- const passageCeiling=Math.min(freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y),twentyVideoCeiling(car.x,car.z,car.y),ranchCeiling(car.x,car.z,car.y),endHouseCeiling(car.x,car.z,car.y),valleyCollegeCeiling(car.x,car.z,car.y,{ignoreTrees:true}),fashionSquareCeiling(car.x,car.z,car.y,{ignoreTrees:true,ignoreStreetFixtures:true}));
+ const passageCeiling=Math.min(freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y),twentyVideoCeiling(car.x,car.z,car.y),isHayvenhurstRevealed()?ranchCeiling(car.x,car.z,car.y):Infinity,isHayvenhurstRevealed()?endHouseCeiling(car.x,car.z,car.y):Infinity,valleyCollegeCeiling(car.x,car.z,car.y,{ignoreTrees:true}),fashionSquareCeiling(car.x,car.z,car.y,{ignoreTrees:true,ignoreStreetFixtures:true}));
  const underpass=Number.isFinite(passageCeiling)&&car.y+body.height<passageCeiling;
  const covered=!inWilderness()&&((garage&&car.y<northRoofLaunch.roof-.18)||underground||underpass);
  if(covered){
@@ -1932,6 +1958,7 @@ changeTime(settings.get('time')||root.dataset.initialTime);
 const initialFinish=settings.get('finish')||root.dataset.initialFinish||'1980s';
 changeFinish(['1990s','photo'].includes(initialFinish)?'photo':['2000s','modern'].includes(initialFinish)?'modern':'brick');
 function linkedPlace(id){
+ if(id===hayvenhurstMailboxStop.id)return hayvenhurstMailboxStop;
  if(id===retrowaveHorizon.id)return retrowaveHorizon;
  if(id===modernChristmasCourt.id&&timeChoice.value==='xmas')return modernChristmasCourt;
  if(id===christmasCourt.id&&timeChoice.value==='xmas')return christmasCourt;
@@ -1971,6 +1998,10 @@ function openStillViews(){
   if(inWilderness()){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
    notice.textContent='The 1880s trail and oak landscape need WebGL. Choose another era to return to the Galleria.';return;
+  }
+  if(viewId===hayvenhurstMailboxStop.id||!isHayvenhurstRevealed()&&hayvenhurstHouseIds.includes(viewId)){
+   still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
+   notice.textContent='The Hayvenhurst mailbox needs the 3D view. Walk to the end of Hayvenhurst and press Space at the mailbox to reveal the three homes.';return;
   }
   // Old Christmas stills predate the opaque snow roof and white landscape.
   // Keep the current guide/directory usable without showing those old views.
@@ -2036,7 +2067,7 @@ function openStillViews(){
   const sunsetKey=viewId==='camarillo-tunnel'?(originalFinish?'camarillo-original':'camarillo-renovated'):viewId;
   const sunsetIndex=timeChoice.value==='sunset'&&!junctionView&&!currentSky?sunsetViews.indexOf(sunsetKey):-1;
   const sheetId=weather?'weather-files':sunsetIndex!==-1?'street-sunset-files':plazaIndex!==-1?'plaza-files':viewId+'-files';
-  const asset=(holidayFile||currentSky||$(sheetId))?.dataset,extra=asset?.model;
+  const asset=(holidayFile||currentSky||$(sheetId))?.dataset,extra=!isHayvenhurstRevealed()&&asset?.lockedModel||asset?.model;
   const localWeather=!!asset?.times,eraWeather=asset?.times==='era';
   still.classList.toggle('rendered-light',!!holidayFile||!!currentSky||weather||localWeather||sunsetIndex!==-1||viewId==='cinema-screen');
   let i=views.indexOf(viewId);

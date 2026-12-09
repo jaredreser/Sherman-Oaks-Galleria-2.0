@@ -48,6 +48,7 @@ import {apartmentFlightHeight,apartmentRoofHeight} from './sepulveda-apartments-
 import {southernHouseFlightHeight,southernHouseRoofHeight} from './hayvenhurst-house-plan.mjs';
 import {ranchFlightHeight,ranchRoofHeight} from './hayvenhurst-ranch-plan.mjs';
 import {endHouseFlightHeight} from './hayvenhurst-end-house-plan.mjs';
+import {isHayvenhurstRevealed,hayvenhurstMailboxSolidHeight} from './hayvenhurst-reveal.mjs';
 import {easternHouseFlightHeight,easternHouseRoofHeight} from './eastern-house-plan.mjs';
 import {newcastleFlightHeight,newcastleRoofHeight} from './newcastle-towers-plan.mjs';
 import {courtyardFlightHeight,courtyardRoofHeight} from './courtyard-apartments-plan.mjs';
@@ -135,9 +136,12 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  lift(valleyCollegeFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
  lift(fashionSquareFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,ignoreStreetFixtures}));
  lift(apartmentFlightHeight(x,z));
- lift(southernHouseFlightHeight(x,z));
- lift(ranchFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
- lift(endHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
+ if(isHayvenhurstRevealed()){
+  lift(southernHouseFlightHeight(x,z));
+  lift(ranchFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
+  lift(endHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
+ }
+ lift(hayvenhurstMailboxSolidHeight(x,z));
  lift(easternHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
  lift(newcastleFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
  lift(courtyardFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
@@ -331,11 +335,11 @@ function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  const fashion=wilderness?undefined:fashionSquareRoofHeight(car.x,car.z);
  const residence=wilderness?undefined:scatteredHouseRoofHeight(car.x,car.z);
  const apartments=wilderness?undefined:apartmentRoofHeight(car.x,car.z);
- const southernHouse=wilderness?undefined:southernHouseRoofHeight(car.x,car.z);
- const ranch=wilderness?undefined:ranchRoofHeight(car.x,car.z);
+ const southernHouse=wilderness||!isHayvenhurstRevealed()?undefined:southernHouseRoofHeight(car.x,car.z);
+ const ranch=wilderness||!isHayvenhurstRevealed()?undefined:ranchRoofHeight(car.x,car.z);
  // The new house's graded driveway and raised entry are landing surfaces too.
  // The full-footprint checks below still reject walls, stems and uneven edges.
- const endHouse=wilderness?undefined:endHouseFlightHeight(car.x,car.z,{ignoreTrees:true});
+ const endHouse=wilderness||!isHayvenhurstRevealed()?undefined:endHouseFlightHeight(car.x,car.z,{ignoreTrees:true});
  const easternHome=wilderness?undefined:easternHouseRoofHeight(car.x,car.z);
  const newcastle=wilderness?undefined:newcastleRoofHeight(car.x,car.z);
  const courtyard=wilderness?undefined:courtyardRoofHeight(car.x,car.z);

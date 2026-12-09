@@ -65,6 +65,7 @@ import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 import {basinStops,basinLocationAt,basinDamCeiling} from '../dist/sepulveda-basin-plan.mjs';
 import {regionalAccessStops,regionalAccessRoadAt} from '../dist/regional-access-plan.mjs';
 import {genestaPark,genestaParkContains} from '../dist/genesta-park-plan.mjs';
+import * as hayvenhurstReveal from '../dist/hayvenhurst-reveal.mjs';
 
 const source=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
 const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
@@ -99,7 +100,8 @@ const names=['travelNotice','syncTimeControls','walkHeight','enterWilderness','l
  'toggleCar','updateCarPrompt','isFlying','updateFlightControls','updateVehiclePowerControls','toggleFlightMode','otherObstacle','returnToTrail','screenPortal','step','releaseMovement',
  'gymRopeAvailable','updateGymRopeControls','stopGymRope','useGymRope','advanceGymRope','lightingArea',
  'rampOccupied','rampEnvironment','activateCurrentVehiclePower','settleRampForEra','restoreDamagedScenery','syncSceneryRepair',
- 'openVisit','openPanel','closeArcadeGames','settleEraPose','legacyPlace','mapPlaces','recordDiscovery',
+ 'openVisit','openPanel','closeArcadeGames','settleEraPose','legacyPlace','mapPlaces','recordDiscovery','recordInteraction',
+ 'atHayvenhurstMailbox','openHayvenhurstMailbox',
  'onTowerRoof','inTowerLobby','setTowerCabin','syncViewChoice','updateTowerControls','useTowerLift','isOutside','streetLocation','nearestPlace','updateLift',
  'advanceTowerRide','arriveTower','stopTowerRide','chooseView',
  'syncBike','bikePose','leaveBike','updateBikePad','bikePrompt','useBike','atCastleArcade','linkedPlace','positionCarCamera'];
@@ -122,7 +124,11 @@ const inputHelpers=source.slice(source.indexOf('const tapSpeedKeys='),source.ind
 assert(inputHelpers,'Production movement helpers must exist');
 const visitBindings=['visitActions','visitStops'].map(name=>source.match(new RegExp('^const '+name+'=[^\\n]+','m'))?.[0]);
 assert(visitBindings.every(Boolean),'The production physical visit-action bindings must exist');
-const controllerSource=inputHelpers+'\n'+visitBindings.join('\n')+'\n'+names.map(name=>controller(name)).join('\n')+'\n'+controller('bikeAvailable',true)+'\n'+controller('go',true)+'\n'+eraBindings.join('\n')+
+const mailboxStopBinding=source.match(/^const hayvenhurstMailboxStop=\{[\s\S]+?^ height:[^\n]+;/m)?.[0];
+const mailboxStateBinding=source.match(/^setHayvenhurstRevealed\(progress\.has\('interactions',hayvenhurstRevealId\)\);/m)?.[0];
+const mailboxActionBinding=source.match(/^\$\('hayvenhurst-mailbox-action'\)\.onclick=[^\n]+/m)?.[0];
+assert(mailboxStopBinding&&mailboxStateBinding&&mailboxActionBinding,'The production mailbox bookmark, saved-state initialization and button binding must exist');
+const controllerSource=inputHelpers+'\n'+mailboxStopBinding.replace('const hayvenhurstMailboxStop=','globalThis.hayvenhurstMailboxStop=')+'\n'+mailboxStateBinding+'\n'+visitBindings.join('\n')+'\n'+names.map(name=>controller(name)).join('\n')+'\n'+controller('bikeAvailable',true)+'\n'+controller('go',true)+'\n'+eraBindings.join('\n')+'\n'+mailboxActionBinding+
  '\n'+arcadeBindings.join('\n')+'\n'+pointerBinding+'\n'+controller('updateLabels').replace('function updateLabels(','function actualUpdateLabels(')+
  '\nglobalThis.flow={'+[...names,'bikeAvailable','go','actualUpdateLabels'].join(',')+'};';
 
@@ -176,14 +182,14 @@ function harness(){
   setDriver(slot){this.driver=slot},setWilderness(value){this.natural=value},setEra(value){this.era=value}};
  const window={matchMedia:()=>({matches:false})};window.self=window.top=window;
  const location=new URL('https://example.test/');
- const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,montanaBank,montanaBankInside,executiveParking,executiveParkingStops,neighborhoodStop,vanNuysAirport,airportStops,airwolfHome,airwolfStop,insideCornerOffice,roofServiceLanding,
+ const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,...hayvenhurstReveal,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,montanaBank,montanaBankInside,executiveParking,executiveParkingStops,neighborhoodStop,vanNuysAirport,airportStops,airwolfHome,airwolfStop,insideCornerOffice,roofServiceLanding,
   movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,freewayPassageCeiling,
   imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop,
   retailLandmarks:[...northRetailSites,...neighborhoodRetailStores],northRetailCeiling,
   valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeAthleticsContains,valleyCollegeCeiling,
   gymRope:createGymRopeClimb(),gymRopePose:null,insideGymnasticsBuilding,
   fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling,
-  getDirectoryPlaces,directoryMapPlaces,progress,progressUI,tributeReader:{renderGuide(){},renderCard(){}},
+  getDirectoryPlaces,directoryMapPlaces,progress,progressUI,explorationCatalog,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
   camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
@@ -202,7 +208,7 @@ function harness(){
   bike:createBikeTrip(),bikeAction:'',showBike(){calls.bikeSync=(calls.bikeSync||0)+1},
   moveLabels:{forward:['Move forward','Accelerate'],back:['Move back','Reverse'],
    left:['Step left','Steer left'],right:['Step right','Steer right'],brake:['Brake','Brake']},
-  model:{snow:false,setFinish(value){assertOrdinaryMaterials();this.photo=value},setModern(value){assertOrdinaryMaterials();this.modern=value},setChristmas(value){assertOrdinaryMaterials();this.christmas=value},setSnow(value){assertOrdinaryMaterials();this.snow=value}},
+  model:{snow:false,setFinish(value){assertOrdinaryMaterials();this.photo=value},setModern(value){assertOrdinaryMaterials();this.modern=value},setChristmas(value){assertOrdinaryMaterials();this.christmas=value},setSnow(value){assertOrdinaryMaterials();this.snow=value},setHayvenhurstRevealed(value){hayvenhurstReveal.setHayvenhurstRevealed(value);this.hayvenhurstRevealed=!!value;(calls.houseVisibility??=[]).push(!!value)}},
   renderer:{shadowMap:{needsUpdate:false}},projectView(){},redrawStill:null,
   updateLabels(){calls.labels++},visits:{setFinish(){},photo(){calls.photos++},cinema(){},reset(){}},
   window,location,URL,history:{state:null,replaceState(state,title,url){calls.bookmarks++;location.href=url}},

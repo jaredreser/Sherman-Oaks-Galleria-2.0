@@ -1,7 +1,17 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## An exploration journal built around visits and activities (release 132)
+## Hidden Hayvenhurst homes and gymnastics legends (release 133)
+
+The three houses at the southern end of Hayvenhurst now start hidden. Walk to the sage-green mailbox beside the street apron and press **Space**, or choose **Open mailbox**, to reveal all three homes together. The mailbox has a raised red flag and a **HAYVENHURST** nameplate. The reveal is saved in the existing exploration journal and carries across the three developed eras and later visits when browser storage is available.
+
+Hidden houses have no visible buildings, gardens, map footprints, collision walls or roof supports. Their exploration rows show **Hidden** and a mailbox hint; visiting the empty parcels cannot award house credit. Existing house discoveries remain saved, but opening the mailbox is a new activity. Old house bookmarks lead to the mailbox while it is locked. The journal now has **68 places**, **22 things to try** and **216 total goal milestones**, with no playtime requirement. The mailbox remains intact when Optimus damages nearby scenery.
+
+Inside the Valley College gymnastics building, the high-score board retains **Major William Kim Goodwin** in the highlighted first position with **10,000** points. Below it are ten gymnastics legends: **Simone Biles, Nadia Comaneci, Larisa Latynina, Vera Caslavska, Olga Korbut, Kohei Uchimura, Nikolai Andrianov, Sawao Kato, Boris Shakhlin and Vitaly Scherbo**. Their names use two readable columns on the existing board. The displayed scores are fictional game scores, and the selection is a tribute rather than an official historical ranking. [Selection sources](tools/reference/gymnastics-legends-133.md).
+
+Focused production checks cover mailbox inputs and guards, save migration and reloads, exploration and map visibility, walking, driving, flight landings, camera clearance, damage protection and scoreboard layout. The [release preview](tools/reference/hayvenhurst-mailbox-gym-133-preview.jpg) and [verification receipt](tools/reference/hayvenhurst-mailbox-gym-133-checks.json) document the before/after scene and final checks. Browser review uses the still-view fallback because WebGL is unavailable in the review environment; the native scene captures use actual production geometry with approximate lighting.
+
+## Previous update: An exploration journal built around visits and activities (release 132)
 
 The **Explored** button now opens an **Exploration journal** with regional checklists for **68 places** and **21 things to try**. Seven groups cover the Galleria through the decades, neighborhoods, shops and attractions, Valley College and Fashion Square, parks and the airport, roads and rooftops, and the early valley. The place list includes the three southern Hayvenhurst houses, 20 / 20 Video and the gymnastics center. Five existing destinations gain explicit visit goals: Valley Bank's lobby, La Reina's frontage, the Executive parking entrance and roof, and the Imperial rooftop helipad.
 

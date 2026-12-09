@@ -2,14 +2,16 @@ import * as T from './vendor/three.module.min.js';
 import {districtPalms} from './district-palms-plan.mjs';
 
 // Reuse a few folded-leaf crowns for the entire district. Instancing keeps
-// hundreds of varied palms to five draw batches, with no per-frame tree work.
-export function buildDistrictPalms({parent,at}){
- const root=new T.Group();root.name='District palms';root.userData.palmCount=districtPalms.length;parent.add(root);
+// hundreds of varied palms to a few draw batches, with no per-frame tree work.
+// A supplied subset lets a revealed garden keep its palms in the same group.
+export function buildDistrictPalms({parent,at,palms=districtPalms}){
+ const root=new T.Group();root.name='District palms';root.userData.palmCount=palms.length;parent.add(root);
  const bark=new T.MeshStandardMaterial({name:'District palm warm ringed bark',color:0x8b7b62,roughness:1});
  const leaf=new T.MeshStandardMaterial({name:'District palm layered green fronds',color:0xffffff,roughness:.88,side:T.DoubleSide});
  const skirt=new T.MeshStandardMaterial({name:'District palm dry fan skirt',color:0x837055,roughness:1});
  const up=new T.Vector3(0,1,0),identity=new T.Quaternion(),matrix=new T.Matrix4();
  function batch(name,geometry,material,items){
+  if(!items.length){geometry.dispose();return null}
   const mesh=new T.InstancedMesh(geometry,material,items.length);mesh.name='District palms · '+name;
   mesh.castShadow=true;mesh.receiveShadow=true;
   for(let i=0;i<items.length;i++){
@@ -27,7 +29,7 @@ export function buildDistrictPalms({parent,at}){
   stemPos.setX(i,stemPos.getX(i)*factor);stemPos.setZ(i,stemPos.getZ(i)*factor);
  }stem.computeVertexNormals();
  const foliage={fan:[],feather:[],date:[]},trunks=[],skirts=[];
- for(const p of districtPalms){
+ for(const p of palms){
   trunks.push({position:at(p.p,p.height/2),scale:new T.Vector3(p.radius,p.height,p.radius)});
   foliage[p.style].push({position:at(p.p,p.height),rotation:new T.Quaternion().setFromAxisAngle(up,p.yaw),
    scale:new T.Vector3(p.crown,1+(p.height%2)*.1,p.crown),

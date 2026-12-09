@@ -25,6 +25,7 @@ import {sepulvedaApartments} from './sepulveda-apartments-plan.mjs';
 import {hayvenhurstHouse} from './hayvenhurst-house-plan.mjs';
 import {hayvenhurstRanch} from './hayvenhurst-ranch-plan.mjs';
 import {hayvenhurstEndHouse} from './hayvenhurst-end-house-plan.mjs';
+import {hayvenhurstHouseIds,hayvenhurstRevealId} from './hayvenhurst-reveal.mjs';
 import {twentyVideo} from './twenty-video-plan.mjs';
 import {easternHouse} from './eastern-house-plan.mjs';
 import {newcastleTowers} from './newcastle-towers-plan.mjs';
@@ -142,7 +143,8 @@ const shopInteractions=retailRooms.map(room=>{
  return interaction('browse-'+room.id,'Browse '+names.join(' / '),'Enter the shop and choose Browse shelves.',eras,'shops');
 });
 export const explorationCatalog=Object.freeze({
- areas:entries(areas.map(({id,label,eras})=>Object.freeze({id,label,region:areaRegions.get(id),eras:entries([...eras])}))),
+ areas:entries(areas.map(({id,label,eras})=>Object.freeze({id,label,region:areaRegions.get(id),eras:entries([...eras]),
+  ...(hayvenhurstHouseIds.includes(id)?{requires:hayvenhurstRevealId,hint:'Open the mailbox at the southern end of Hayvenhurst to reveal this home.'}:{})}))),
  interactions:entries([
   ...shopInteractions,
   interaction('browse-electronics','Browse Robinson’s electronics','At the electronics counter, choose Browse shelves.',classic,'shops'),
@@ -153,7 +155,8 @@ export const explorationCatalog=Object.freeze({
   interaction('ride-glass-lift','Ride the glass elevator','Step into the mall elevator and ride to another floor.',classic),
   interaction('ride-office-lift','Ride the office tower elevator','Take the Valley Executive express elevator between the lobby and roof.',developed),
   interaction('climb-gym-rope','Climb a gymnastics rope','Mount either northwest rope and climb at least one metre.',developed),
-  interaction('car-music','Change the car’s music','Find the rooftop mixtape, then choose Next song while driving.',[...developed,'wilderness'])
+  interaction('car-music','Change the car’s music','Find the rooftop mixtape, then choose Next song while driving.',[...developed,'wilderness']),
+  interaction(hayvenhurstRevealId,'Open the Hayvenhurst mailbox','Walk to the mailbox at the southern end of Hayvenhurst and press Space to reveal the three homes.',developed)
  ]),
  props:entries(props.map(({id,name})=>entry(id,name))),
  cars:entries(fleetHomes.map((home,index)=>entry(vehicleProgressId(home,index),home.name))),
@@ -207,6 +210,7 @@ export function createExplorationObserver(progress){
   const record=(group,id)=>{if(progress.discover(group,id))changed=true};
   for(const zone of areas){
    if(progress.has('areas',zone.id)||!zone.eras.includes(state.era))continue;
+   if(hayvenhurstHouseIds.includes(zone.id)&&!progress.has('interactions',hayvenhurstRevealId))continue;
    if(zone.contains&&!zone.contains(state.gx,state.gz,state.height))continue;
    if(zone.roof){if(isOnMallRoof(state.gx,state.gz,state.height))record('areas',zone.id);continue}
    const pose=zone.placeId?placeForEra(byId.get(zone.placeId),state.era):zone;

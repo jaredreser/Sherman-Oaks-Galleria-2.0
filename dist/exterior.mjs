@@ -52,6 +52,8 @@ import {buildSepulvedaApartments} from './sepulveda-apartments.mjs';
 import {buildHayvenhurstHouse} from './hayvenhurst-house.mjs';
 import {buildHayvenhurstRanch} from './hayvenhurst-ranch.mjs';
 import {buildHayvenhurstEndHouse} from './hayvenhurst-end-house.mjs';
+import {buildHayvenhurstMailbox} from './hayvenhurst-mailbox.mjs';
+import {districtPalms} from './district-palms-plan.mjs';
 import {buildEasternHouse} from './eastern-house.mjs';
 import {buildNewcastleTowers} from './newcastle-towers.mjs';
 import {buildCourtyardApartments} from './courtyard-apartments.mjs';
@@ -74,7 +76,7 @@ import {buildNorthArrival} from './north-parking.mjs';
 import {paintAnchorStoreSign} from './anchor-store-signs.mjs';
 import {boulevard,anchorBounds,anchorWalls,plazaBounds,plazaLink,plazaStairs,plazaNorthStairs,districtBuildings,rectOutline,streetTrees} from './district-plan.mjs';
 
-export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalHistoric=draw=>draw(),renovatedHistoric=draw=>draw(),freewayScenery,original,renovated,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps,treeParents,buildCastleArcade}){
+export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalHistoric=draw=>draw(),renovatedHistoric=draw=>draw(),revealHouses=draw=>draw(),protectedMailbox=draw=>draw(),freewayScenery,original,renovated,material,box,panel,beam,cylinder,shape,sign,add,at,quad,cream,trim,wood,black,glow,tiles,snowCaps,treeParents,buildCastleArcade}){
  const white=material('enamel cladding',0xebe4d4), buff=material('precast limestone',0xcebda6);
  const curb=material('sidewalk concrete',0xd5c8b1),joint=material('pavement seams',0xa79d89);
  const metal=material('streetlight aluminum',0x919d9b,{metalness:.38,roughness:.44});
@@ -468,7 +470,8 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   });
  }
  treeGrowth.finish();
- buildDistrictPalms({parent:treeParents.shared,at});
+ buildDistrictPalms({parent:treeParents.shared,at,palms:districtPalms.filter(p=>p.zone!=='hayvenhurst-house')});
+ buildDistrictPalms({parent:treeParents.hayvenhurst||treeParents.shared,at,palms:districtPalms.filter(p=>p.zone==='hayvenhurst-house')});
  // The long view out of the west portal ends on a small residential block.
  // Reuse the street materials, with a few simple rooflines and tree crowns.
  freewayScenery(()=>{
@@ -521,9 +524,12 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
  buildValleyCollege(boulevardKit);
  buildFashionSquare(boulevardKit);
  buildSepulvedaApartments(boulevardKit);
- buildHayvenhurstHouse(boulevardKit);
- buildHayvenhurstRanch(boulevardKit);
- buildHayvenhurstEndHouse(boulevardKit);
+ revealHouses(()=>{
+  buildHayvenhurstHouse(boulevardKit);
+  buildHayvenhurstRanch(boulevardKit);
+  buildHayvenhurstEndHouse(boulevardKit);
+ });
+ protectedMailbox(()=>buildHayvenhurstMailbox(boulevardKit));
  buildEasternHouse(boulevardKit);
  buildNewcastleTowers(boulevardKit);
  buildCourtyardApartments(boulevardKit);

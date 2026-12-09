@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {createProgressUI} from '../dist/progress-ui.mjs';
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 import {explorationCatalog,explorationRegions} from '../dist/exploration-catalog.mjs';
+import {hayvenhurstRevealId,hayvenhurstHouseIds} from '../dist/hayvenhurst-reveal.mjs';
 
 class Element{
  constructor(doc,tag){
@@ -67,7 +68,8 @@ for(const [category,entries] of [['areas',explorationCatalog.areas],['interactio
  for(const entry of entries){
   const row=objective(category,entry.id);assert(row,'Every scored public goal has a checklist row: '+entry.id);
   assert.equal(row.querySelector('.progress-objective-label').textContent,entry.label);
-  assert.equal(status(row),category==='areas'?'To visit':'To try');
+  assert.equal(status(row),entry.requires?'Hidden':category==='areas'?'To visit':'To try');
+  assert.equal(row.getAttribute('data-locked'),String(!!entry.requires));
   assert.equal(row.getAttribute('data-complete'),'false');
   assert(row.querySelector('.progress-objective-era').textContent,'Every objective names its available eras');
   if(entry.hint)assert.equal(row.querySelector('.progress-objective-hint').textContent,entry.hint);
@@ -119,6 +121,24 @@ for(let frame=0;frame<30;frame++)ui.render(progress.snapshot());
 assert.equal(doc.writes,stableWrites,'Unchanged snapshots do not rewrite text or attributes');
 assert.equal(doc.activeElement,focused);assert(opened.open&&other.open);
 
+// A release-132 visit is retained in the totals but cannot expose a hidden
+// house before the new mailbox interaction has been completed.
+const oldHomes=createExplorationProgress({catalog:explorationCatalog,storage:null});
+oldHomes.discover('areas',hayvenhurstHouseIds[0]);ui.render(oldHomes.snapshot());
+for(const id of hayvenhurstHouseIds){
+ const row=objective('areas',id);assert.equal(status(row),'Hidden');
+ assert.equal(row.getAttribute('data-locked'),'true');assert.equal(row.getAttribute('data-complete'),'false');
+}
+assert.equal(card('areas').querySelector('.progress-focus-count').textContent,'1 / '+explorationCatalog.areas.length,'Prior discoveries remain counted');
+oldHomes.discover('interactions',hayvenhurstRevealId);ui.render(oldHomes.snapshot());
+for(const [index,id] of hayvenhurstHouseIds.entries()){
+ const row=objective('areas',id);assert.equal(status(row),index===0?'Done':'To visit');
+ assert.equal(row.getAttribute('data-locked'),'false');
+}
+assert.equal(status(objective('interactions',hayvenhurstRevealId)),'Done');
+assert.equal(doc.activeElement,focused);assert(opened.open&&other.open);
+ui.render(progress.snapshot());
+
 ui.render({...progress.snapshot(),storageAvailable:false,sessionOnly:true});
 assert.equal(one('progress-save').textContent,'Progress lasts for this visit');
 for(const [category,entries] of Object.entries(explorationCatalog)){
@@ -140,5 +160,5 @@ assert(opened.open&&other.open,'Resetting goals does not collapse the visitor’
 console.log(JSON.stringify({status:'PASS',areas:explorationCatalog.areas.length,interactions:explorationCatalog.interactions.length,
  checklists:details.length,aggregateCategories:withClass('progress-category').length,totalGoals:progress.snapshot().totalGoals,
  checks:['real production UI','all objectives and era hints','no manual completion or travel controls','hidden discovery names protected',
- 'save/session notices','partial and complete counts','reset','stable disclosures, focus and DOM','quiet unchanged renders','no time-goal language'],
+ 'save/session notices','partial and complete counts','retained old house visits remain hidden until mailbox use','reset','stable disclosures, focus and DOM','quiet unchanged renders','no time-goal language'],
  browserLayoutVerified:false}));
