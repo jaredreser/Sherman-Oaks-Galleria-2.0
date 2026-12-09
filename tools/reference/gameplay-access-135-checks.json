@@ -1,0 +1,661 @@
+{
+  "release": 135,
+  "status": "PASS",
+  "scope": "Requested mailbox prompt, north/south gym entrances, mixed gym legends and private display name, clear northbound dam approach, and Old Place door shift.",
+  "optimizationChanges": false,
+  "sourceBinding": {
+    "sourceModuleDigest": "0832d667057fba0cc9227b074f50d8a4ae9588ebb89db7d602b340f876b98b47",
+    "moduleCount": 294,
+    "assetCount": 15,
+    "exports": [
+      {
+        "id": "native-brick",
+        "era": "brick",
+        "environment": "ordinary",
+        "houseState": "locked",
+        "manifestSha256": "4a924edd1fd1ef610fe0569e0bb6c241a7df9c4f961c667ee26268258444c89f"
+      },
+      {
+        "id": "native-photo",
+        "era": "photo",
+        "environment": "ordinary",
+        "houseState": "locked",
+        "manifestSha256": "3b75d81f15532ec0864bd099cde9078d5d27533d7b25d84e45b30cf7c0e23a01"
+      },
+      {
+        "id": "native-modern",
+        "era": "modern",
+        "environment": "ordinary",
+        "houseState": "locked",
+        "manifestSha256": "366967179b4689b4dc7ef93fc5e30ea37dbb4ba655fae3b6ce9afa7f2aaacb6c"
+      },
+      {
+        "id": "native-retro-brick",
+        "era": "brick",
+        "environment": "retrowave",
+        "houseState": "locked",
+        "manifestSha256": "fe4f3ccd239a877783a70bc9ae4a95363adfa5a0e3ffe6c3326accb57fdd5927"
+      },
+      {
+        "id": "native-retro-photo",
+        "era": "photo",
+        "environment": "retrowave",
+        "houseState": "locked",
+        "manifestSha256": "c157b57e0c5d3ffbf711eef60b800e6abe9dfe7966a0943448c6e0409e1676d0"
+      },
+      {
+        "id": "native-retro-modern",
+        "era": "modern",
+        "environment": "retrowave",
+        "houseState": "locked",
+        "manifestSha256": "b71610e21ebadf89b6c60a980357788b87260b35e19b0ba0e6b6058b87682f8f"
+      }
+    ],
+    "sourceHashes": {
+      "dist/walk.mjs": "477b297314180de19c3ae428084565b6e1786521917278c5b0241325397e43f6",
+      "dist/index.html": "749edca6f183120f94ceaa8aa0a54fdadc2e6c3482b867d3e83c776c52d27402",
+      "dist/style.css": "488f2e81241286b6493caf84ed9f3eb6271cb109306284b00525b3a9b8496910",
+      "dist/hayvenhurst-reveal.mjs": "e755264e49235f9bbd7b6a79b5273aefac29c3f7941799c1de77b3719b791095",
+      "dist/exploration-catalog.mjs": "f02227721ef0a33ef2c027d7d3dbc7b89d3f3918aa31a8e313641ad55d5cf5d3",
+      "dist/exploration-progress.mjs": "f13a79a10596b8cd4f78e99cc659e7dceaaf49e3d54a3a4252a5f10921d06fa3",
+      "dist/progress-ui.mjs": "aefc8ee976833c38b3cb7931441858012f67587d501fd7e1964e3d7fad8066d0",
+      "dist/gymnastics-plan.mjs": "d62afcca60f02282013723ee8b7ce5fa58f2254ab5c391556ae85dac78203e8e",
+      "dist/gymnastics.mjs": "9196b1a54e3f64c81e577c9c73855c44c793f15e7826b079cd7fe809683311b5",
+      "dist/gymnastics-rope.mjs": "37c3d7aec8052c5aa446e5124a2eef34dd81aa45c65039f81feab0cd9e426a6d",
+      "dist/valley-college-plan.mjs": "868e4cfd3fd3c592cfe9fcc1143316a2f24b4ab7ef6e7114ca3d361a0145c221",
+      "dist/valley-college.mjs": "410db4c01e063685a5b3a1caf03e7c80d8f3203a0164b0d8dac82720ee77e5ed",
+      "dist/courtyard-apartments-plan.mjs": "fbeb2b25755391979fd4579ec3a64f70d1d9ba9c8906add4c400568bbf86a252",
+      "dist/courtyard-apartments.mjs": "01823873551c4091b4a5239a7b8877ad046248ff30b6f0bd38abc3c66049dacf",
+      "dist/neighborhood-infill-plan.mjs": "ce05fe5191af4afdaaba84519dfa1501a9d460051b40ecdc228a06c4106a85f0",
+      "dist/district-palms-plan.mjs": "9067fa5027dfb98c3ca7d36155d89b4834f2d5af86ccd1927d15276c2c6cf681"
+    }
+  },
+  "checks": {
+    "mailbox": {
+      "status": "PASS",
+      "cases": 43,
+      "actualControllers": true,
+      "actualKeyAndButtonBindings": true,
+      "eras": [
+        "brick",
+        "photo",
+        "modern"
+      ]
+    },
+    "gymGeometry": {
+      "doors": [
+        {
+          "id": "north",
+          "p": [
+            1420.1612903225807,
+            -1470
+          ],
+          "local": [
+            14,
+            0
+          ],
+          "normal": [
+            0,
+            -1
+          ],
+          "width": 4.2,
+          "height": 2.95
+        },
+        {
+          "id": "south",
+          "p": [
+            1425.6451612903227,
+            -1245
+          ],
+          "local": [
+            15.7,
+            69.75
+          ],
+          "normal": [
+            0,
+            1
+          ],
+          "width": 4.2,
+          "height": 2.95
+        }
+      ],
+      "layoutSamples": 363,
+      "layoutRays": 122,
+      "retainedGymPlans": 18,
+      "walkingSamples": 28656,
+      "geometryRays": 436,
+      "entranceRays": 444,
+      "ropeFrames": 572,
+      "baselineMeshesRetained": 2964,
+      "retainedTitleRows": 12,
+      "triangleDelta": 120
+    },
+    "gymScoreboard": {
+      "status": "PASS",
+      "scoreRows": 11,
+      "legendColumns": [
+        [
+          "Simone Biles",
+          "Kohei Uchimura",
+          "Nadia Comaneci",
+          "Nikolai Andrianov",
+          "Larisa Latynina"
+        ],
+        [
+          "Sawao Kato",
+          "Vera Caslavska",
+          "Boris Shakhlin",
+          "Olga Korbut",
+          "Vitaly Scherbo"
+        ]
+      ],
+      "champion": {
+        "rank": 1,
+        "name": "Major Kim G.",
+        "score": 10000
+      },
+      "actualTextDraws": 36,
+      "atlas": [
+        1536,
+        608
+      ],
+      "textUncompressed": true,
+      "textInsideBoard": true,
+      "textNonoverlapping": true,
+      "retainedApparatus": true
+    },
+    "gymRopeController": {
+      "status": "PASS",
+      "checks": 11,
+      "ropes": 2,
+      "actualFrameAndInputHandlers": true,
+      "interiorEras": 3
+    },
+    "damRunup": {
+      "status": "PASS",
+      "movedHomes": [
+        {
+          "id": "infill-22",
+          "name": "LAUREL COURT",
+          "p": [
+            -855,
+            25
+          ],
+          "bounds": [
+            -873.0645161290323,
+            5.6451612903225765,
+            -836.9354838709677,
+            44.35483870967742
+          ]
+        },
+        {
+          "id": "infill-24",
+          "name": "OAKS COTTAGE",
+          "p": [
+            -855,
+            130
+          ],
+          "bounds": [
+            -872.0967741935484,
+            108.70967741935485,
+            -837.9032258064516,
+            151.29032258064515
+          ]
+        }
+      ],
+      "movedPalm": {
+        "id": "district-palm-303",
+        "p": [
+          -745,
+          163.9806416466957
+        ]
+      },
+      "corridor": {
+        "startZ": 350,
+        "lipZ": -350,
+        "lengthMetres": 217,
+        "widthMetres": 16.12
+      },
+      "preservationChecks": 439,
+      "walkingSamples": 14331,
+      "driveFrames": 17199,
+      "completedDrives": 18,
+      "vehicles": [
+        "Garnet touring coupe",
+        "Optimus Prime · cartoon truck"
+      ],
+      "eras": [
+        "brick",
+        "photo",
+        "modern"
+      ],
+      "laneOffsetsMetres": [
+        -6,
+        0,
+        6
+      ],
+      "destructionEnabled": false,
+      "relatedChecks": {
+        "neighborhoodInfillExitCode": 0,
+        "scatteredHousesExitCode": 0,
+        "districtPalmsExitCode": 0
+      }
+    },
+    "apartmentIdentity": {
+      "status": "PASS",
+      "labels": [
+        {
+          "text": "The Madison",
+          "samples": 25,
+          "triangles": 737
+        },
+        {
+          "text": "MNOP",
+          "samples": 25,
+          "triangles": 217
+        },
+        {
+          "text": "THE OLD PLACE",
+          "samples": 26,
+          "triangles": 377
+        },
+        {
+          "text": "On that mug",
+          "samples": 25,
+          "triangles": 826
+        }
+      ],
+      "visibilityRays": 101,
+      "groundDoorGrid": [
+        700.8,
+        -1162.94
+      ],
+      "leftShiftMetres": 0.93,
+      "upperDoorPreserved": true,
+      "duplicateOldGroundPanel": false,
+      "labelsCenteredOnShiftedPanel": true
+    },
+    "mailboxBrowserLayout": {
+      "status": "PASS",
+      "source": "Production index.html and style.css in temporary layout fixtures, no game state bypass",
+      "viewports": [
+        [
+          1024,
+          620
+        ],
+        [
+          390,
+          720
+        ],
+        [
+          667,
+          375
+        ]
+      ],
+      "prompt": "Press Space to reveal the three homes.",
+      "clipping": false,
+      "browserGameplay": "WebGL unavailable; production controller checks cover interactions"
+    },
+    "skyFallback": {
+      "status": "PASS",
+      "sharedNeighborhoodCrops": 51,
+      "regularEraTimeCrops": 36,
+      "retrowaveCrops": 12,
+      "staleOutdoorViewsSuppressed": 19,
+      "lockedMailboxHouseCases": 75,
+      "surroundingViewStateCropCases": 48,
+      "christmasViewsUnchanged": true
+    }
+  },
+  "fallbackRefresh": {
+    "sheets": 10,
+    "cells": 27,
+    "imageFiles": 20,
+    "finalImageHashesVerified": true,
+    "outputs": [
+      {
+        "path": "dist/photo-views/gymnastics-building.webp",
+        "sha256": "7ffc5b550d26f97f6b8306adce6bf1f91cd399a372eb9df34ee2a2a2bfd9c66a",
+        "bytes": 29046,
+        "dimensions": [
+          960,
+          576
+        ],
+        "encodingRms": 2.3736
+      },
+      {
+        "path": "dist/photo-views/gymnastics-building.avif",
+        "sha256": "396fa2db1e5ebeb473fbf6f7347ac643137cf4818af4187a39cfad643025e8f3",
+        "bytes": 10369,
+        "dimensions": [
+          480,
+          288
+        ],
+        "encodingRms": 2.8454
+      },
+      {
+        "path": "dist/photo-views/gymnastics-interior.webp",
+        "sha256": "b5693dd6419979e4b444056c71ed0101f6e5c3aaa903a1db653b66403b50ae33",
+        "bytes": 67108,
+        "dimensions": [
+          960,
+          576
+        ],
+        "encodingRms": 3.6183
+      },
+      {
+        "path": "dist/photo-views/gymnastics-interior.avif",
+        "sha256": "9e66b62121b6ef4f7eedb48655a76cbb3c3d14463e2b2c836ba335d2110ad0b8",
+        "bytes": 22986,
+        "dimensions": [
+          480,
+          288
+        ],
+        "encodingRms": 4.8625
+      },
+      {
+        "path": "dist/photo-views/gymnastics-ropes.webp",
+        "sha256": "248f7059d36553b85b819f42687243a3e147b6f09d47616667be2338f9ae7057",
+        "bytes": 63240,
+        "dimensions": [
+          960,
+          576
+        ],
+        "encodingRms": 3.645
+      },
+      {
+        "path": "dist/photo-views/gymnastics-ropes.avif",
+        "sha256": "8a62f63e2b740fc93a42e411b492a7978aaa4337848726f71414c7036dec6d6c",
+        "bytes": 19800,
+        "dimensions": [
+          480,
+          288
+        ],
+        "encodingRms": 5.1298
+      },
+      {
+        "path": "dist/photo-views/courtyard-apartments-court.webp",
+        "sha256": "3380ece1e0138578f83c642388c363b6f1b435900352d4d2c5a8f18d664cb66c",
+        "bytes": 55552,
+        "dimensions": [
+          960,
+          576
+        ],
+        "encodingRms": 1.8928
+      },
+      {
+        "path": "dist/photo-views/courtyard-apartments-court.avif",
+        "sha256": "9e58f4bac319baa5e30e3c028b89bc50eebf2ac9d21d7760ee83a2436052d6db",
+        "bytes": 19966,
+        "dimensions": [
+          480,
+          288
+        ],
+        "encodingRms": 2.4396
+      },
+      {
+        "path": "dist/photo-views/sepulveda-dam.webp",
+        "sha256": "002c8be9cb2e9a254a08c4a32f6ee795def07db088668cf4afe8aa969031b1d5",
+        "bytes": 180426,
+        "dimensions": [
+          2880,
+          576
+        ],
+        "encodingRms": 2.2446
+      },
+      {
+        "path": "dist/photo-views/sepulveda-dam.avif",
+        "sha256": "222f4f86ade76115703c555022856a924f138813f95140456c942873cb1ae157",
+        "bytes": 64847,
+        "dimensions": [
+          1440,
+          288
+        ],
+        "encodingRms": 2.5259
+      },
+      {
+        "path": "dist/photo-views/fedex.webp",
+        "sha256": "209f717234a266cb33af5dbab72fd9618466a98c899621713f886efeb2a29f81",
+        "bytes": 33728,
+        "dimensions": [
+          960,
+          576
+        ],
+        "encodingRms": 2.1356
+      },
+      {
+        "path": "dist/photo-views/fedex.avif",
+        "sha256": "1c576285c7cc11e917562e8bde08c08e039af248bae1f835af8d4b2a79a10e05",
+        "bytes": 13885,
+        "dimensions": [
+          480,
+          288
+        ],
+        "encodingRms": 2.8659
+      },
+      {
+        "path": "dist/photo-views/monarch-stadium.webp",
+        "sha256": "28e6d4461616dd88931a6f29282e8ba6fe5c44bb5a9d1e8b1ed39b18b14d712e",
+        "bytes": 60050,
+        "dimensions": [
+          960,
+          576
+        ],
+        "encodingRms": 2.6727
+      },
+      {
+        "path": "dist/photo-views/monarch-stadium.avif",
+        "sha256": "4721ddf9dbeeb30a55282422a6293621465827093862a8201322dd980cf79780",
+        "bytes": 19276,
+        "dimensions": [
+          480,
+          288
+        ],
+        "encodingRms": 3.1205
+      },
+      {
+        "path": "dist/photo-views/intersection.webp",
+        "sha256": "569bd63aa85a4b9e9307697146f507ed718aca4d83cd44a3011c5ce22adf2509",
+        "bytes": 287296,
+        "dimensions": [
+          2880,
+          576
+        ],
+        "encodingRms": 2.9701
+      },
+      {
+        "path": "dist/photo-views/intersection.avif",
+        "sha256": "ab34a4cc911241a418803b47c1c32e5db4117198fd11e94205ece45bd92f2ce6",
+        "bytes": 87453,
+        "dimensions": [
+          1440,
+          288
+        ],
+        "encodingRms": 3.6335
+      },
+      {
+        "path": "dist/photo-views/sky-intersection.webp",
+        "sha256": "3a8ff6871e26cc529293043eeeac0d268c3d2d0c1d39d3d44c7732c8ff661d53",
+        "bytes": 954468,
+        "dimensions": [
+          3840,
+          1728
+        ],
+        "encodingRms": 2.6154
+      },
+      {
+        "path": "dist/photo-views/sky-intersection.avif",
+        "sha256": "702ece54c6c0fa3e03d4c432f90fa7a567b2a2161bda393093b1692e8ecc887f",
+        "bytes": 305535,
+        "dimensions": [
+          1920,
+          864
+        ],
+        "encodingRms": 3.1398
+      },
+      {
+        "path": "dist/photo-views/retrowave-intersection.webp",
+        "sha256": "6c55edb7e46788c7849494f343fffb1f856d79179b0c510b80e067a48ae850ac",
+        "bytes": 296652,
+        "dimensions": [
+          960,
+          1728
+        ],
+        "encodingRms": 6.0149
+      },
+      {
+        "path": "dist/photo-views/retrowave-intersection.avif",
+        "sha256": "ed87c65918f196db2a77b3b6967b5518805f9e5ae616319c12284186d5d3de25",
+        "bytes": 86401,
+        "dimensions": [
+          480,
+          864
+        ],
+        "encodingRms": 6.7108
+      }
+    ],
+    "diffAuditSummary": {
+      "brick": {
+        "changed": [
+          {
+            "id": "fedex",
+            "pixelsOver2": 8,
+            "maxDelta": 43,
+            "rms": 0.04848694459641994
+          },
+          {
+            "id": "monarch-stadium",
+            "pixelsOver2": 7,
+            "maxDelta": 44,
+            "rms": 0.0702385156027238
+          },
+          {
+            "id": "sepulveda-dam",
+            "pixelsOver2": 6549,
+            "maxDelta": 203,
+            "rms": 6.848123012713835
+          }
+        ],
+        "unchangedViews": 28
+      },
+      "photo": {
+        "changed": [
+          {
+            "id": "fedex",
+            "pixelsOver2": 8,
+            "maxDelta": 43,
+            "rms": 0.04848694459641994
+          },
+          {
+            "id": "monarch-stadium",
+            "pixelsOver2": 7,
+            "maxDelta": 44,
+            "rms": 0.0702385156027238
+          },
+          {
+            "id": "sepulveda-dam",
+            "pixelsOver2": 6549,
+            "maxDelta": 203,
+            "rms": 6.8461036069312025
+          }
+        ],
+        "unchangedViews": 28
+      },
+      "modern": {
+        "changed": [
+          {
+            "id": "canyon-flight",
+            "pixelsOver2": 68,
+            "maxDelta": 25,
+            "rms": 0.07898446992414097
+          },
+          {
+            "id": "commando-phone",
+            "pixelsOver2": 1006,
+            "maxDelta": 58,
+            "rms": 0.5925461927544886
+          },
+          {
+            "id": "fedex",
+            "pixelsOver2": 8,
+            "maxDelta": 43,
+            "rms": 0.04848694459641994
+          },
+          {
+            "id": "food-court-seating",
+            "pixelsOver2": 123,
+            "maxDelta": 29,
+            "rms": 0.16078113658378224
+          },
+          {
+            "id": "intersection",
+            "pixelsOver2": 45,
+            "maxDelta": 208,
+            "rms": 0.5858257352254757
+          },
+          {
+            "id": "monarch-stadium",
+            "pixelsOver2": 7,
+            "maxDelta": 44,
+            "rms": 0.0702385156027238
+          },
+          {
+            "id": "sepulveda-dam",
+            "pixelsOver2": 6547,
+            "maxDelta": 202,
+            "rms": 6.780123389873216
+          },
+          {
+            "id": "tempest-lobby",
+            "pixelsOver2": 2063,
+            "maxDelta": 62,
+            "rms": 1.0425462143181938
+          }
+        ],
+        "unchangedViews": 23
+      }
+    }
+  },
+  "visualReview": {
+    "preview": {
+      "path": "tools/reference/gameplay-access-135-preview.jpg",
+      "sha256": "435184f6e796d1d3d5759fc2866b65355e38794c667ee3ea5e010ec5463576c0",
+      "bytes": 569490,
+      "dimensions": [
+        1992,
+        2171
+      ]
+    },
+    "reviewedFrames": {
+      "photo-gymnastics-building-day.png": "e6a918008e60dcafb357602924706d7318083a784ed5f32736a7f0feffbac127",
+      "photo-gym-north-door-day.png": "163088198dab9e0ec4b960df5d73b6dfb516af670f683620cdac7b5e00b41b25",
+      "photo-gymnastics-ropes-day.png": "320d9e4fc5430698edd7f9c80c5461e1485ab4d953c18d62f09f7ced765f983c",
+      "photo-dam-north-runup-day.png": "2b49e77d2bfb19731571def5f36a279781ad68e1b120ef430ebd435e060612b3",
+      "photo-courtyard-mug-door-day.png": "cbfeae7c85fa7dae769d1d106333a91cd9072d8c8ab282a2fdd400f50865205f",
+      "photo-dam-relocated-homes-day.png": "ae5ed0e90569fa341547de5445a12e71180a680fb0b84d1bc65cba1783bfe4d7",
+      "photo-courtyard-apartments-court-day.png": "cf216699e1b92382892f6d4bb69f06c9959182644d8752af56e40b80e1cc7363",
+      "photo-gymnastics-interior-day.png": "bb35f196cd37101d28fc4821bce2af014c681b63d870cb5fa2dc98650e2c4cd1"
+    },
+    "findings": "Both new gym entrances are open; mixed board and Old Place lettering are legible; cleared dam approach and retained relocated houses are visible. Wide courtyard view partly hides the door behind the existing tree; close-up confirms no overlap."
+  },
+  "evidenceSha256": {
+    "mailbox-check.json": "aedecefdb27803e1400f3e5702d6cf86938faa814688e90a237a8bde02c08fa3",
+    "gym-geometry-checks.json": "ab461fcc654023eb584dcfdc41a6dfe328d47a3b3c7945c6f67a79f47cd1c5d5",
+    "gym-scoreboard/scoreboard-checks.json": "ec2a5521735c466e5c7a5a2cce93ff80b359439ecfb3fa66f593f76f03a8f00f",
+    "dam-checks.json": "ce752a375b83e94f6e8bc79837789f75348107b33cf2edd13ead92464795f20b",
+    "identity-check/identity-check-receipt.json": "c3d3a47860cf4f89ac22c46c7cb03a381e43bf79d306352695a052e00b798b65",
+    "mailbox-layout-review.json": "633855d7f22eb2625bcd4a6bfdfcf8a964ab592f1f057439310d686280b8ac58",
+    "fallback-diff-audit.json": "d315047aca493d37448b4c4c1faf26f4c05da9a475c221bab5d3f02a89cdc4e5",
+    "fallback-pack.json": "e54c87b29eb0a22f456f254c604dc555eca1cc10db33bd19238f0d72f749128f",
+    "intersection-pack.json": "b49be2b87ca216af345419a3d8b20e501446b033148f42e5074017970580b31b",
+    "final-source-binding.json": "4cac0e107b17f478d80b6dd407dfa6dc4825edce8ac5083a7b2a2ebc8d460c85",
+    "final-gym-rope-check.json": "6d78d3e72fdc4972d91ded15cf814747c8440a0fb3ecf87d52c8427e10621406",
+    "sky-fallback-final.txt": "8c01b69804cf803b9a0a19859468d12eefd8826f67f5ed888ef1d2fd22687243"
+  },
+  "limitations": [
+    "Browser WebGL was unavailable. Mailbox browser checks cover layout; production controllers and native scene checks cover gameplay behavior.",
+    "Native material lighting is approximate and omits local shadows.",
+    "These results are not browser GPU, FPS, mobile performance or hardware compatibility benchmarks.",
+    "This receipt covers the listed focused checks, not completion of every optional broad driving or whole-game suite."
+  ]
+}

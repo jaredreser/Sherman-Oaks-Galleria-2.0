@@ -248,7 +248,8 @@ field=F({...field,center:track.center,axis:'z',bounds:rotateRect(field.bounds),o
 const campusLink=F([[1040,-1080],[1040,-1030],[820,-1030],[820,-1535],[970,-1535],[970,-1665],[995,-1665]].map(point));
 paths=F([...paths.slice(0,7),path('north-campus-link',campusLink,18),
  ...paths.slice(8).map(p=>F({...p,points:F(p.points.map(q=>rotate(...q)))})),
- path('gymnastics-entrance-walk',[[1348,-1310],[1375,-1310]],14)]);
+ path('gymnastics-north-entrance-walk',[[1348,-1465],[1348,-1482],[gymnasticsBuilding.doors[0].p[0],-1482],gymnasticsBuilding.doors[0].p],14),
+ path('gymnastics-south-entrance-walk',[[1388,-1222],[gymnasticsBuilding.doors[1].p[0],-1222],gymnasticsBuilding.doors[1].p],14)]);
 walkRoutes=F([...walkRoutes.slice(0,3),
  F(walkRoutes[3].slice(1).map(p=>rotate(...p))),...walkRoutes.slice(4).map(r=>F(r.map(p=>rotate(...p)))),campusLink]);
 driveRoutes=F([driveRoutes[0],F([[970,-1580],[970,-2340],[1300,-2340]].map(point))]);

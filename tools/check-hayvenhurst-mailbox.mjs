@@ -1,4 +1,4 @@
-// Release 133: the actual mailbox controller, keyboard/button bindings,
+// The actual mailbox controller, keyboard/button bindings,
 // saved-state initialization, bookmark routing, map and discovery observer.
 // DOM and renderer adapters expose state. Eligibility and persistence use
 // production functions, including the real supporting floor at the mailbox.
@@ -75,6 +75,16 @@ const assertRevealed=h=>{
  assert.equal(h.ctx.model.hayvenhurstRevealed,true);
  assert.deepEqual(interactions(h),[hayvenhurstRevealId]);
 };
+
+// Approaching announces the available action; leaving removes the prompt
+// without revealing anything. The same button remains the touch action.
+for(const era of eras){
+ const h=setup({era}),e=h.ctx;h.approach();assertLocked(h);
+ [e.x,e.z]=e.world([hayvenhurstMailbox.p[0]-10.5,hayvenhurstMailbox.p[1]]);
+ e.updateLabels();assert.equal(h.get('hayvenhurst-mailbox-action').hidden,true);assertLocked(h);
+ h.approach();assert.equal(h.get('hayvenhurst-mailbox-action').hidden,false);assertLocked(h);
+ pass(era+' proximity prompt appears on approach, hides out of reach, and does not reveal automatically');
+}
 
 // A previous visit to a home does not stand in for the new deliberate action.
 for(const oldVisits of [false,true]){
@@ -225,11 +235,15 @@ for(const era of eras){
 
 const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
 assert.match(html,/<button[^>]*id="hayvenhurst-mailbox-action"[^>]*aria-keyshortcuts="Space"/);
-assert.match(html,/<button[^>]*id="hayvenhurst-mailbox-action"[^>]*>[\s\S]*?Space<\/button>/);
-pass('The visible mailbox control advertises its accessible Space shortcut');
-const files=['walk.mjs','index.html','hayvenhurst-reveal.mjs','exploration-catalog.mjs','exploration-progress.mjs','progress-ui.mjs'];
+assert.equal((html.match(/id="hayvenhurst-mailbox-action"/g)||[]).length,1);
+const mailboxButton=html.match(/<button[^>]*id="hayvenhurst-mailbox-action"[^>]*>[\s\S]*?<\/button>/)?.[0];
+assert.match(mailboxButton,/Press <kbd>Space<\/kbd> to reveal the three homes\./);
+assert.match(mailboxButton,/Tap here to reveal the three homes\./);
+assert.match(mailboxButton,/aria-live="polite"/);
+pass('The prominent mailbox control describes the result and advertises keyboard and touch actions');
+const files=['walk.mjs','index.html','style.css','hayvenhurst-reveal.mjs','exploration-catalog.mjs','exploration-progress.mjs','progress-ui.mjs'];
 const sourceHashes=Object.fromEntries(await Promise.all(files.map(async name=>[name,createHash('sha256').update(await readFile(new URL('../dist/'+name,import.meta.url))).digest('hex')])));
-const result={release:133,status:'PASS',checks:checks.length,actualControllers:true,actualKeyAndButtonBindings:true,
+const result={release:135,status:'PASS',checks:checks.length,actualControllers:true,actualKeyAndButtonBindings:true,
  actualFloorForSuccessfulInteractions:true,actualSavedStateInitialization:true,actualPropertyMap:true,
  rendererGeometryCoverage:'tools/check-hayvenhurst-reveal-world.mjs',fallbackCoverage:'tools/check-sky-fallback.mjs',
  eras,actionId:hayvenhurstRevealId,hiddenHouseIds:hayvenhurstHouseIds,details:checks,sourceHashes};

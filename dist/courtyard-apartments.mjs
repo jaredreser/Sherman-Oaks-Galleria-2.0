@@ -4,7 +4,8 @@ import {addApartmentLettering} from './apartment-lettering.mjs';
 
 // Photo-based south frontage with tiled caps, pale flat roof decks and a real
 // open central court. Private interiors remain closed. The requested door
-// lettering is attached to its existing green panel, with no altered opening.
+// lettering travels with its green panel, frame and handle. The named ground-
+// floor door sits slightly left of the unchanged upper-floor apartment door.
 export function buildCourtyardApartments({material,box,panel,beam,shape,add,at,quad,snowCaps}){
  const M=.31,identity=new T.Quaternion(),up=new T.Vector3(0,1,0);
  const mats={
@@ -78,6 +79,7 @@ export function buildCourtyardApartments({material,box,panel,beam,shape,add,at,q
  }
  // The long street frontage combines dark recessed windows with broad plain
  // white balcony parapets. Fine horizontal lines remain on the end siding.
+ const namedDoor=site.northeastDoorLabel;
  for(const floor of site.floors){
   window([658,-1090.94],floor+1.70,6.0,1.85);window([726.5,-1090.94],floor+1.70,6.2,1.85);
   window([635.4,-1084.94],floor+1.76,2.35,1.64);window([750.6,-1084.94],floor+1.76,2.35,1.64);
@@ -91,9 +93,8 @@ export function buildCourtyardApartments({material,box,panel,beam,shape,add,at,q
    unitDoor([709.94,z-4],floor,'x',-1);window([709.94,z+2],floor+1.64,1.85,1.44,'x',-1);
   }
   unitDoor([680.3,-1162.94],floor,'z',1);window([692,-1162.94],floor+1.68,2.8,1.5);
-  unitDoor([703.8,-1162.94],floor,'z',1);
+  unitDoor(floor===namedDoor.floor?namedDoor.door:[703.8,-1162.94],floor,'z',1);
  }
- const namedDoor=site.northeastDoorLabel;
  for(const line of namedDoor.lines)addApartmentLettering({add,at},line.text,namedDoor.p,line.y,line.width,mats.trim,namedDoor.heading);
  for(const [w,e] of [[628,643],[743,758]])for(let y=.82;y<6.9;y+=.19)
   panel([w,-1084.90],[e,-1084.90],y,.012,.014,mats.plinth);

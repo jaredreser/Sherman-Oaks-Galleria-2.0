@@ -43,17 +43,17 @@ export function buildGymnastics({material,box,panel,beam,cylinder,shape,add,at,c
  // White dado, a dark kick line and framed clerestories make the tall volume
  // read at pedestrian scale. Windows retain transparent faces on all sides.
  for(const u of [.315,gym.width-.315]){
-  const spans=u<1?[[.30,49.6-2.1],[49.6+2.1,gym.length-.30]]:[[.30,gym.length-.30]];
-  for(const [a,b]of spans){
-   localBox(u,(a+b)/2,1.25,.026,2.5,b-a,white);
-   localBox(u,(a+b)/2,.10,.04,.20,b-a,blueDark);
-  }
+  localBox(u,gym.length/2,1.25,.026,2.5,gym.length-.6,white);
+  localBox(u,gym.length/2,.10,.04,.20,gym.length-.6,blueDark);
   for(const y of [gym.windowBottom,gym.windowTop])localBox(u,gym.length/2,y,.085,.11,gym.length-.6,steel);
   for(let v=3;v<gym.length-1;v+=4.6)localBox(u,v,(gym.windowBottom+gym.windowTop)/2,.085,gym.windowTop-gym.windowBottom,.10,steel);
  }
- for(const v of [.315,gym.length-.315]){
-  localBox(gym.width/2,v,1.25,gym.width-.6,2.5,.026,white);
-  localBox(gym.width/2,v,.10,gym.width-.6,.20,.04,blueDark);
+ for(const door of gym.doors){
+  const [u,edge]=door.local,v=edge===0?.315:gym.length-.315;
+  for(const [a,b]of [[.30,u-door.width/2],[u+door.width/2,gym.width-.30]]){
+   localBox((a+b)/2,v,1.25,b-a,2.5,.026,white);
+   localBox((a+b)/2,v,.10,b-a,.20,.04,blueDark);
+  }
   for(const y of [gym.windowBottom,gym.windowTop])localBox(gym.width/2,v,y,gym.width-.6,.11,.085,steel);
   for(let u=2.8;u<gym.width-1;u+=4.6)localBox(u,v,(gym.windowBottom+gym.windowTop)/2,.10,gym.windowTop-gym.windowBottom,.085,steel);
  }
@@ -178,12 +178,17 @@ export function buildGymnastics({material,box,panel,beam,cylinder,shape,add,at,c
  const scoreMaterial=new T.MeshBasicMaterial({name:'Gymnastics game high-score lettering',map:scoreMap,toneMapped:false});
  physical(gym.scoreboard.solid,steel);
  plane(gp(6.2,.492),gym.scoreboard.y,gym.scoreboard.width-.10,gym.scoreboard.height-.10,[0,1],scoreMaterial);
- // Campus title uses the original atlas allocation, with only the former
- // Arts & Humanities row renamed. The actual entrance stays fully open.
- physical(gym.entranceSign.solid,steel);
- if(campusNames)plane(gym.entranceSign.p,gym.entranceSign.y,gym.entranceSign.width-.10,gym.entranceSign.height-.08,[-1,0],campusNames,4);
- for(const v of [46.2,53.0])localBox(-4.70,v,3.35,.09,.12,.10,steel);
- for(const v of [49.6-2.1,49.6+2.1])localBox(.16,v,1.475,.32,2.95,.11,steel);
- localBox(.16,49.6,2.99,.34,.12,4.32,steel);
+ // Both campus-facing entrances reuse the same title atlas. Their frames and
+ // all finish layers share the real openings in the collision plan.
+ for(const sign of gym.entranceSigns){
+  physical(sign.solid,steel);
+  if(campusNames)plane(sign.p,sign.y,sign.width-.10,sign.height-.08,sign.normal,campusNames,4);
+ }
+ for(const door of gym.doors){
+  const [u,edge]=door.local,v=edge===0?.15:gym.length-.15;
+  for(const side of [-1,1])localBox(u+side*door.width/2,v,door.height/2,.11,door.height,.32,steel);
+  localBox(u,v,door.height+.06,door.width+.12,.12,.34,steel);
+  localBox(u,v-door.normal[1]*.20,door.height+.34,.72,.23,.035,green);
+ }
  return {foamBlocks:nx*nz,ropes:gym.ropes.length,scoreRows:gymGameScores.length,footprintMetres:[gym.width,gym.length]};
 }

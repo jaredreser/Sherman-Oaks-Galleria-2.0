@@ -19,8 +19,12 @@ seeds[0].category='restaurant';
 [[720,-260],[720,-95],[730,80],[735,240]].forEach((p,i)=>seeds.push({p,yaw:Math.PI/2,style:types[(i+2)%6],sector:'Northeast back streets'}));
 [1145,1240,1335,1430].forEach((z,i)=>seeds.push({p:[sepulvedaCenterX(z)+95,z],yaw:Math.PI/2,style:types[(i+1)%6],sector:'Sepulveda southeast',frontage:'sepulveda'}));
 [1030,1150,1270].forEach((z,i)=>seeds.push({p:[sepulvedaCenterX(z)-95,z],yaw:-Math.PI/2,style:types[(i+3)%6],sector:'Sepulveda southwest',frontage:'sepulveda'}));
-// Move these existing parcels south of the dam and its two launch corridors.
-[[-760,25],[-650,25],[-760,130],[-650,130]].forEach((p,i)=>seeds.push({p,yaw:i<2?Math.PI:0,style:i%2?'spanish-office':'walkup',sector:'West of the freeway'}));
+// Keep the north jump's straight acceleration corridor open. Laurel Court
+// and Oaks Cottage move beside the retained western homes; their old lots
+// remain seed reservations so this cannot reshuffle the district's palms.
+[[-760,25],[-855,25],[-760,130],[-855,130]].forEach((p,i)=>seeds.push({p,
+ ...(i%2?{plantingP:[-650,p[1]]}:{}),yaw:i<2?Math.PI:0,
+ style:i%2?'spanish-office':'walkup',sector:'West of the freeway'}));
 // The former park-side shops retain their stable identities. Their retail
 // replacements below now meet Ventura after the park moves west of 16501.
 [-984,-898,-816].forEach((x,i)=>seeds.push({p:[x,i<2?183+i*2:venturaCenterZ(x)-85],yaw:Math.PI+venturaYaw,style:types[i],
@@ -61,6 +65,7 @@ export const neighborhoodBuildings=Object.freeze(seeds.map((seed,i)=>{
  b.roofHeight=height+(style==='spanish-office'?1.3:style==='midcentury'?1.05:style==='deco-office'?.62:.40);
  b.outline=ring(b,-width/2,-depth/2,width/2,depth/2);b.bounds=limits(b.outline);
  b.lotOutline=ring(b,-width/2-.8,-depth/2-(b.frontageDepth??3.6),width/2+.8,depth/2+.8);
+ if(b.plantingP)b.plantingLotOutline=ring({...b,p:b.plantingP},-width/2-.8,-depth/2-(b.frontageDepth??3.6),width/2+.8,depth/2+.8);
  b.awning=['brick-shop','deco-office','walkup','midcentury'].includes(style);
  if(retail){
   b.signWidth=b.signHeight*508/60;

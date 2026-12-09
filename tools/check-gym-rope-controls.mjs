@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {gymRopePlan,gymnasticsStops} from '../dist/gymnastics-plan.mjs';
+import {twentyVideoCeiling} from '../dist/twenty-video-plan.mjs';
+import {ranchCeiling} from '../dist/hayvenhurst-ranch-plan.mjs';
+import {endHouseCeiling} from '../dist/hayvenhurst-end-house-plan.mjs';
 
 const flowURL=new URL('./check-time-travel-flow.mjs',import.meta.url),flowSource=await readFile(flowURL,'utf8');
 const boundary='const {ctx,get,calls,flow}=harness();';assert.equal(flowSource.split(boundary).length,2);
@@ -12,11 +15,15 @@ const foundation=flowSource.slice(0,flowSource.indexOf(boundary))
  .replaceAll('import.meta.url',JSON.stringify(flowURL.href));
 const {harness,controller,source}=await import('data:text/javascript;base64,'+Buffer.from(foundation+'\nexport {harness,controller,source};').toString('base64'));
 const {ctx:e,get,flow:f}=harness(),rope=gymRopePlan[0];
+Object.assign(e,{twentyVideoCeiling,ranchCeiling,endHouseCeiling});
 const checks=[];
 const pass=name=>checks.push(name);
 const close=(a,b,label)=>assert(Math.abs(a-b)<1e-8,label+': '+a+' versus '+b);
 const place=()=>{[e.x,e.z]=e.world(rope.stance);e.eyeY=e.y=rope.baseHeight;e.yaw=0;e.pitch=.18};
 e.moveLabels=vm.runInContext('('+source.match(/^const moveLabels=([^\n]+);$/m)[1]+')',e);
+// The outside arrival now runs the normal label branch after leaving a rope.
+// Include that branch's real shop lookup in this focused controller harness.
+vm.runInContext(controller('nearbyBrowseShop'),e);
 e.updateLabels=()=>f.actualUpdateLabels();
 place();f.updateGymRopeControls(...rope.stance);
 assert.equal(get('gym-rope-controls').hidden,true);assert.equal(f.useGymRope(),false);pass('fallback cannot start a climb');

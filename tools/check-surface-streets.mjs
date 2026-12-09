@@ -15,6 +15,7 @@ import {districtPalms} from '../dist/district-palms-plan.mjs';
 import {hayvenhurstAsphalt,hayvenhurstNorthAsphalt,onHayvenhurst} from '../dist/road-grid.mjs';
 import {hayvenhurstHouse} from '../dist/hayvenhurst-house-plan.mjs';
 import {valleyCollege} from '../dist/valley-college-plan.mjs';
+import {gymnasticsBuilding} from '../dist/gymnastics-plan.mjs';
 import {fashionSquare} from '../dist/fashion-square-plan.mjs';
 import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
 import {freewayVehiclePassages,freewayPassageCeiling,freewayDeck,westPoint} from '../dist/freeway-plan.mjs';
@@ -139,8 +140,11 @@ for(const center of [[-1060,-415],[-1060,-300],[-1515,-300],[501,-415],[501,569]
   assert.equal(found.length,1,'Overlapping pavement faces at '+p);stats.duplicatePavementSamples++;stats.junctionRays++;
  }
 }
-for(const [id,x,z] of [['student-union',1363,-1067],['athletic-center',1412,-1775],['gymnastics',1374.9,-1310]]){
+for(const [id,x,z] of [['student-union',1363,-1067],['athletic-center',1412,-1775]]){
  for(const side of [-4,0,4]){assert(hits([x,z+side],walks).length,id+' flat threshold remains connected');stats.doorwayRays++}
+}
+for(const door of gymnasticsBuilding.doors)for(const side of [-4,0,4]){
+ assert(hits([door.p[0]+side,door.p[1]+door.normal[1]*.1],walks).length,'Gym '+door.id+' flat threshold remains connected');stats.doorwayRays++;
 }
 // Lane paint cannot cross another road's actual junction footprint.
 for(const road of network.roads){

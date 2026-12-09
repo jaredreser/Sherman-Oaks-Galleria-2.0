@@ -15,8 +15,9 @@ const runtime=process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'/opt/codex/runtim
 const require=createRequire(resolve(runtime,'gymnastics-scoreboard-check.cjs'));
 const {createCanvas,GlobalFonts}=require('@napi-rs/canvas');
 for(const style of ['Regular','Bold'])GlobalFonts.registerFromPath('/usr/share/fonts/truetype/liberation/LiberationSans-'+style+'.ttf','Arial');
-const expected=['Simone Biles','Nadia Comaneci','Larisa Latynina','Vera Caslavska','Olga Korbut','Kohei Uchimura','Nikolai Andrianov','Sawao Kato','Boris Shakhlin','Vitaly Scherbo'];
-assert.deepEqual(gymGameScores[0],{rank:1,name:'Major William Kim Goodwin',score:10000});
+const expected=['Simone Biles','Kohei Uchimura','Nadia Comaneci','Nikolai Andrianov','Larisa Latynina','Sawao Kato','Vera Caslavska','Boris Shakhlin','Olga Korbut','Vitaly Scherbo'];
+const women=new Set(['Simone Biles','Nadia Comaneci','Larisa Latynina','Vera Caslavska','Olga Korbut']);
+assert.deepEqual(gymGameScores[0],{rank:1,name:'Major Kim G.',score:10000});
 assert.equal(gymGameScores.length,11);assert.deepEqual(gymGameScores.slice(1).map(e=>e.name),expected);
 assert.equal(new Set(gymGameScores.map(e=>e.name)).size,11);
 assert(Object.isFrozen(gymGameScores)&&gymGameScores.every(Object.isFrozen));
@@ -66,6 +67,12 @@ for(const entry of gymGameScores){
  assert(row.some(d=>d.text===String(entry.rank)),'Rank painted beside '+entry.name);
  assert(row.some(d=>d.text===entry.score.toLocaleString('en-US')),'Score painted beside '+entry.name);
 }
+const legendColumns=[136,880].map(x=>built.draws.filter(d=>d.x===x&&expected.includes(d.text)).sort((a,b)=>a.y-b.y).map(d=>d.text));
+for(const column of legendColumns){
+ assert.equal(column.length,5,'Each visible column has five legends');
+ assert(column.some(name=>women.has(name))&&column.some(name=>!women.has(name)),'Each visible column mixes women and men');
+ for(let i=1;i<column.length;i++)assert.notEqual(women.has(column[i]),women.has(column[i-1]),'Names alternate within the actual painted column');
+}
 for(const d of built.draws){
  assert(d.maxWidth===undefined||d.width<=d.maxWidth,'No compressed or clipped text: '+d.text);
  const [l,t,r,b]=d.bounds;assert(l>=15&&r<=built.canvas.width-15&&t>=15&&b<=built.canvas.height-15,'Text stays inside board: '+d.text);
@@ -74,7 +81,7 @@ for(let i=0;i<built.draws.length;i++)for(let j=i+1;j<built.draws.length;j++){
  const a=built.draws[i],b=built.draws[j],overlap=a.bounds[0]<b.bounds[2]&&a.bounds[2]>b.bounds[0]&&a.bounds[1]<b.bounds[3]&&a.bounds[3]>b.bounds[1];
  assert(!overlap,'Text does not overlap: '+a.text+' / '+b.text);
 }
-let geometryUnchanged=null;
+let geometryUnchanged=null,retainedApparatus=null;
 if(baseline){
  assert(/^[a-f0-9]{40}$/.test(baseline),'Use a full immutable baseline commit SHA');
  const oldSource=name=>execFileSync('git',['show',baseline+':dist/'+name],{cwd:root,encoding:'utf8'});
@@ -82,13 +89,13 @@ if(baseline){
  const oldPlanUrl=data(oldSource('gymnastics-plan.mjs')),oldPlan=await import(oldPlanUrl);
  const source=oldSource('gymnastics.mjs').replace("'./vendor/three.module.min.js'",JSON.stringify(new URL('../dist/vendor/three.module.min.js',import.meta.url).href)).replace("'./gymnastics-plan.mjs'",JSON.stringify(oldPlanUrl));
  const old=build((await import(data(source))).buildGymnastics);
- assert.deepEqual(gymnasticsBuilding,oldPlan.gymnasticsBuilding,'All geometry and walking plans retained');
- assert.equal(built.geometryDigest,old.geometryDigest,'Every gym geometry command and direct mesh is retained');
- assert.equal(built.geometryCalls,old.geometryCalls);geometryUnchanged=true;
+ for(const key of ['bounds','width','length','wall','wallTop','windowBottom','windowTop','roof','ducts','mats','beams','bars','pit','vault','stacks','scoreboard','ropes','ropeAnchor','ropeHangers'])
+  assert.deepEqual(gymnasticsBuilding[key],oldPlan.gymnasticsBuilding[key],'Retained apparatus and scoreboard geometry: '+key);
+ retainedApparatus=true;geometryUnchanged=built.geometryDigest===old.geometryDigest;
 }
-const report={release:133,status:'PASS',scoreRows:11,legends:expected,champion:gymGameScores[0],actualTextDraws:built.draws.length,
+const report={release:135,status:'PASS',scoreRows:11,legends:expected,legendColumns,champion:gymGameScores[0],actualTextDraws:built.draws.length,
  atlas:[built.canvas.width,built.canvas.height],textUncompressed:true,textInsideBoard:true,textNonoverlapping:true,
- geometryCalls:built.geometryCalls,geometryDigest:built.geometryDigest,baseline:baseline||null,geometryUnchanged,
+ geometryCalls:built.geometryCalls,geometryDigest:built.geometryDigest,baseline:baseline||null,geometryUnchanged,retainedApparatus,
  sourceHashes:Object.fromEntries(['gymnastics-plan.mjs','gymnastics.mjs'].map(name=>[name,createHash('sha256').update(readFileSync(new URL('../dist/'+name,import.meta.url))).digest('hex')]))};
 if(out){mkdirSync(resolve(out),{recursive:true});writeFileSync(resolve(out,'scoreboard.png'),built.canvas.toBuffer('image/png'));writeFileSync(resolve(out,'scoreboard-checks.json'),JSON.stringify(report,null,2)+'\n')}
 console.log(JSON.stringify(report,null,2));

@@ -1,6 +1,6 @@
 # Gymnastics legends board, release 133
 
-The existing playful high-score board retains **Major William Kim Goodwin** in first place with **10,000** points. Its ten other names now honor a curated selection of artistic-gymnastics greats. These are fictional game points and positions, not a historical ranking or real competition results. The same tribute is present in all three developed eras, including athletes whose careers came later.
+The existing playful high-score board retains **Major Kim G.** in first place with **10,000** points. Its ten other names now honor a curated selection of artistic-gymnastics greats. These are fictional game points and positions, not a historical ranking or real competition results. The same tribute is present in all three developed eras, including athletes whose careers came later.
 
 | Name | Reason for inclusion |
 | --- | --- |

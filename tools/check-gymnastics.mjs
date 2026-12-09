@@ -42,7 +42,7 @@ assert.deepEqual(gym.bounds,[1375,-1470,1454,-1245]);
 assert(gym.width*gym.length>1.6*(1430-1375)*(1460-1265)*SCALE*SCALE);
 assert(gym.bounds[2]<site.street[0]&&gym.bounds[3]<-1239.5,'Street and quad cross-walk keep their clearance');
 assert.equal(site.buildings.find(b=>b.id==='arts').name,'Gymnastics building');
-assert.equal(gymGameScores[0].name,'Major William Kim Goodwin');assert.equal(gymGameScores[0].rank,1);
+assert.equal(gymGameScores[0].name,'Major Kim G.');assert.equal(gymGameScores[0].rank,1);
 assert(Object.isFrozen(gymGameScores)&&gymGameScores.every(Object.isFrozen),'Authored game records remain permanent');
 assert.deepEqual(valleyCollegeStops.slice(-3).map(p=>p.id),gymnasticsStops.map(p=>p.id));
 assert(gym.ropes.every(r=>r.p[0]<gym.bounds[0]+(gym.bounds[2]-gym.bounds[0])*.45&&r.p[1]<gym.bounds[1]+(gym.bounds[3]-gym.bounds[1])*.20),'Ropes are in the northwest corner');
@@ -86,16 +86,27 @@ for(const era of ['brick','photo','modern']){
  }
  for(const stop of gymnasticsStops){near(heightAt(...stop.p,stop.height,0,era==='brick',era==='modern'),stop.height,'Supported bookmark '+stop.id,.00001);assert.equal(insideGymnasticsBuilding(...stop.p,stop.height),stop.outdoor===false)}
 }
-// Actual mesh rays cover a full, comfortably passable west doorway, including
-// the retained outside porch and both new internal finish layers.
-for(let offset=-1.85;offset<=1.85;offset+=.10)for(const y of [.25,1.0,1.65,2.5]){
- const start=[1353,-1310+offset/SCALE],end=[1378,-1310+offset/SCALE];
- assert.equal(cast(start,y,new T.Vector3(1,0,0),(end[0]-start[0])*SCALE).length,0,'Entrance has no hidden wall/trim');entranceRays++;
+// Actual mesh rays cover both new doorways, including every internal finish
+// layer. The former west entry must be a visible and collision-solid wall.
+assert.deepEqual(gym.doors.map(d=>d.id),['north','south']);
+for(const door of gym.doors){
+ for(let offset=-1.85;offset<=1.85;offset+=.10)for(const y of [.25,1.0,1.65,2.5]){
+  const start=[door.p[0]+offset/SCALE,door.p[1]+door.normal[1]*4/SCALE];
+  assert.equal(cast(start,y,new T.Vector3(0,0,-door.normal[1]),5.1).length,0,door.id+' entrance has no hidden wall/trim');entranceRays++;
+ }
+ const threshold=[door.p[0],door.p[1]-door.normal[1]*.15/SCALE];
+ assert.equal(valleyCollegeHeight(...threshold,0,{vehicle:true,bodyHeight:3.9}),null,door.id+' real header stops tall vehicles');
+ const sign=gym.entranceSigns.find(s=>s.id===door.id),outside=[door.p[0],door.p[1]+door.normal[1]*7/SCALE];
+ const signDirection=built.at(sign.p,sign.y).sub(built.at(outside,1.64));
+ const signHit=cast(outside,1.64,signDirection.clone().normalize(),signDirection.length()+.2)[0];
+ assert.equal(signHit?.object.material.name,'Valley College opaque campus titles',door.id+' sign is visible from its outside approach');geometryRays++;
 }
-assert.equal(valleyCollegeHeight(...gp(.15,49.6),0,{vehicle:true,bodyHeight:3.9}),null,'The real header stops tall vehicles');
-const outside=gymnasticsStops[0],sign=gym.entranceSign,signDirection=built.at(sign.p,sign.y).sub(built.at(outside.p,outside.height+1.64));
-const signHit=cast(outside.p,outside.height+1.64,signDirection.clone().normalize(),signDirection.length()+.2)[0];
-assert.equal(signHit?.object.material.name,'Valley College opaque campus titles','Gymnastics name is visible from its actual outside arrival');geometryRays++;
+for(let offset=-1.85;offset<=1.85;offset+=.10)for(const y of [.25,1.0,1.65,2.5]){
+ const hits=cast(gp(-1,49.6+offset),y,new T.Vector3(1,0,0),1.5);
+ assert(hits.some(h=>h.object.material.name==='Gymnastics warm cream walls'),'Former west door has a complete visible wall');entranceRays++;
+}
+assert.equal(valleyCollegeHeight(...gp(.15,49.6),0),null,'The former west opening is solid for walking');
+assert(!site.paths.some(p=>p.id==='gymnastics-entrance-walk'),'Old path no longer directs players into the sealed west wall');
 for(const p of [gp(12,18),gp(12,49.6),gp(12,60)]){
  near(valleyCollegeRoofHeight(...p),11.86,'Roof support');near(valleyCollegeFlightHeight(...p),11.86,'Aircraft roof collision');
  const hit=cast(p,14,down,15)[0];near(hit.point.y,11.86,'Visible roof matches flight support');geometryRays++;
@@ -126,7 +137,7 @@ for(const r of gymRopePlan){
  assert(control.start(...r.stance,r.baseHeight));control.lower();control.cancel();assert(!control.active());
  assert(control.start(...r.stance,r.baseHeight));assert.equal(control.update(.1,0).lowering,false,'Cancel clears automatic descent');control.cancel();
 }
-let retainedTitleRows=0;
+let retainedTitleRows=0,oldGymPlan=null;
 if(baseline){
  const oldPlan=await import(pathToFileURL(resolve(baseline,'valley-college-plan.mjs')).href),oldBuilder=await import(pathToFileURL(resolve(baseline,'valley-college.mjs')).href);
  const baselineHasGym=oldPlan.valleyCollegeStops.some(stop=>stop.id==='gymnastics-building');
@@ -134,18 +145,19 @@ if(baseline){
   const clean=v=>JSON.parse(JSON.stringify(v));assert.deepEqual(clean(site[key]),clean(oldPlan.valleyCollege[key]),'Retained campus plan '+key);
  }
  assert.deepEqual(site.buildings.filter(b=>b.id!=='arts'),oldPlan.valleyCollege.buildings.filter(b=>b.id!=='arts'));
- assert.deepEqual(baselineHasGym?site.paths:site.paths.slice(0,-1),oldPlan.valleyCollege.paths);
+ assert.deepEqual(site.paths.filter(p=>!p.id.startsWith('gymnastics-')),oldPlan.valleyCollege.paths.filter(p=>!p.id.startsWith('gymnastics-')));
  const removed=new Set(['arts','arts-parapet-0','arts-parapet-1','arts-parapet-2','arts-parapet-3','roof-plant-4']);
  assert.deepEqual(site.solids.filter(s=>!s.id.startsWith('gym-')),oldPlan.valleyCollege.solids.filter(s=>!removed.has(s.id)&&!s.id.startsWith('gym-')));
  assert.deepEqual(site.roundSolids.filter(s=>!s.id.startsWith('gym-')),oldPlan.valleyCollege.roundSolids.filter(s=>!s.id.startsWith('gym-')));
  assert.deepEqual(site.roofs.filter(s=>!s.id.startsWith('gym-')),oldPlan.valleyCollege.roofs.filter(s=>s.id!=='arts'&&!s.id.startsWith('gym-')));
  if(baselineHasGym){
   const {gymnasticsBuilding:oldGym}=await import(pathToFileURL(resolve(baseline,'gymnastics-plan.mjs')).href);
-  for(const key of ['bounds','width','length','wall','wallTop','windowBottom','windowTop','door','envelope','shell','roof','trusses','ducts','beams','bars','vault','stacks','scoreboard','entranceSign','ropes','ropeAnchor','ropeHangers']){
+  oldGymPlan=oldGym;
+  for(const key of ['bounds','width','length','wall','wallTop','windowBottom','windowTop','envelope','roof','ducts','beams','bars','vault','stacks','scoreboard','ropes','ropeAnchor','ropeHangers']){
    assert.deepEqual(gym[key],oldGym[key],'Retained gym plan '+key);retainedGymPlans++;
   }
-  const otherMats=mats=>mats.filter(m=>!['spring-floor','rope-landing'].includes(m.id));
-  assert.deepEqual(otherMats(gym.mats),otherMats(oldGym.mats),'Other apparatus mats retain their exact positions');
+  assert.deepEqual(gym.mats,oldGym.mats,'Every apparatus mat retains its exact position');
+  assert.deepEqual(gym.pit,oldGym.pit,'Southern foam pit retains its exact position');
  }
  const old=build(oldBuilder.buildValleyCollege),title=maps=>maps.find(m=>m.name==='Valley College shared complete campus titles').image;
  baselineTriangles=old.scene.children.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
@@ -162,11 +174,13 @@ if(baseline){
  const keys=new Map();for(const mesh of built.scene.children){const k=meshKey(mesh);keys.set(k,(keys.get(k)||0)+1)}
  for(const mesh of old.scene.children){
   const b=new T.Box3().setFromObject(mesh),intersects=b.max.x>=gym.bounds[0]*SCALE-.25&&b.min.x<=gym.bounds[2]*SCALE+.25&&b.max.z>=gym.bounds[1]*SCALE-.25&&b.min.z<=gym.bounds[3]*SCALE+.25;
-  if(intersects)continue;const k=meshKey(mesh);assert(keys.get(k)>0,'Unrelated campus geometry retained: '+mesh.material.name);keys.set(k,keys.get(k)-1);baselineMeshesRetained++;
+  const oldSign=oldGymPlan?.entranceSign.solid.bounds;
+  const replacedSign=oldSign&&b.min.x>=oldSign[0]*SCALE-.06&&b.max.x<=oldSign[2]*SCALE+.06&&b.min.z>=oldSign[1]*SCALE-.06&&b.max.z<=oldSign[3]*SCALE+.06;
+  if(intersects||replacedSign)continue;const k=meshKey(mesh);assert(keys.get(k)>0,'Unrelated campus geometry retained: '+mesh.material.name);keys.set(k,keys.get(k)-1);baselineMeshesRetained++;
  }
 }
 const scoreboardMap=built.maps.find(m=>m.name==='Gymnastics authored game scoreboard with permanent first place');assert(scoreboardMap);
 const triangles=built.scene.children.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0);
-const report={release:129,scope:'North spring floor, south foam pit, retained gym access and ropes in all three developed eras',footprintGrid:gym.bounds,footprintMetres:[gym.width,gym.length],springFloorBounds:spring.bounds,foamPitBounds:pit.bounds,ropeLandingBounds:ropeLanding.bounds,layoutSamples,layoutRays,retainedGymPlans,walkingSamples,geometryRays,entranceRays,ropeFrames,baselineMeshesRetained,retainedTitleRows,baselineTriangles,triangles,triangleDelta:baselineTriangles===null?null:triangles-baselineTriangles,scoreboardFirst: gymGameScores[0],publicStops:gymnasticsStops.map(s=>({id:s.id,p:s.p,height:s.height,outdoor:s.outdoor})),builderStats:built.stats,sourceHashes:Object.fromEntries(['gymnastics-plan.mjs','gymnastics.mjs','gymnastics-rope.mjs','valley-college-plan.mjs','valley-college.mjs'].map(name=>[name,hash(readFileSync(new URL('../dist/'+name,import.meta.url)))]))};
+const report={release:135,scope:'North and south entrances, sealed west wall, retained north spring floor, south foam pit and ropes in all three developed eras',footprintGrid:gym.bounds,footprintMetres:[gym.width,gym.length],doors:gym.doors,springFloorBounds:spring.bounds,foamPitBounds:pit.bounds,ropeLandingBounds:ropeLanding.bounds,layoutSamples,layoutRays,retainedGymPlans,walkingSamples,geometryRays,entranceRays,ropeFrames,baselineMeshesRetained,retainedTitleRows,baselineTriangles,triangles,triangleDelta:baselineTriangles===null?null:triangles-baselineTriangles,scoreboardFirst: gymGameScores[0],publicStops:gymnasticsStops.map(s=>({id:s.id,p:s.p,height:s.height,outdoor:s.outdoor})),builderStats:built.stats,sourceHashes:Object.fromEntries(['gymnastics-plan.mjs','gymnastics.mjs','gymnastics-rope.mjs','valley-college-plan.mjs','valley-college.mjs'].map(name=>[name,hash(readFileSync(new URL('../dist/'+name,import.meta.url)))]))};
 if(outputArg)writeFileSync(resolve(outputArg),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));

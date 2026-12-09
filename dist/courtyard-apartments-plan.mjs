@@ -107,7 +107,7 @@ export const courtyardApartments=F({
  outline:rect([628,-1182,758,-1082]),floors:F([.64,3.84]),stories:2,roofTop:Math.max(...roofs.map(r=>r.top)),
  walls:F(walls),solids:F(solids),beams:F(beams),roofs:F(roofs),steps:F(steps),gallerySlabs:F(gallerySlabs),railRuns:F(railRuns),balconies:F(balconies),stairFlight,trees,hedges,gardenBeds,
  court,entranceBounds,entryPath,entrance:P([692,-1085]),entranceClearHeight:2.98,
- northeastDoorLabel:F({door:P([703.8,-1162.94]),p:P([703.8,-1162.76]),floor:.64,heading:0,
+ northeastDoorLabel:F({door:P([700.8,-1162.94]),p:P([700.8,-1162.76]),floor:.64,heading:0,
   lines:F([F({text:'THE OLD PLACE',y:2.34,width:.74}),F({text:'On that mug',y:2.15,width:.50})])}),
  visitorStop:F({id:'courtyard-apartments',name:'Courtyard apartments',p:P([693,-990]),target:P([693,-1120]),height:0,level:0,pitch:.08,fov:56,outdoor:true,regional:true,shared:true,description:'The south-facing terracotta-roof apartments east of Sepulveda, south of Costco.'}),
  courtyardStop:F({id:'courtyard-apartments-court',name:'Apartment garden courtyard',p:P([692,-1106]),target:P([692,-1156]),height:.64,level:0,pitch:.12,fov:68,outdoor:true,regional:true,shared:true,description:'The narrow shared garden court behind the tiled apartment frontage.'}),

@@ -85,7 +85,14 @@ const mission=neighborhoodBuildings.find(b=>b.name==='MISSION INSURANCE');
 assert(mission.bounds[3]<madisonApartments.bounds[1]&&madisonApartments.bounds[3]<unionBounds[1],'Madison fits between Mission Insurance and Union Bank Plaza');
 assert.equal(madisonApartments.floors,2);assert.equal(madisonApartments.residential,true);
 near(sepulvedaApartments.northDoor.p[0],(586+633)/2,'New door is centered on the actual north wall');
-assert.deepEqual(courtyardApartments.northeastDoorLabel.door,[703.8,-1162.94],'Use the existing northeast courtyard door');
+const namedDoor=courtyardApartments.northeastDoorLabel;
+assert.deepEqual(namedDoor.door,[700.8,-1162.94],'Named ground-floor door shifts 0.93 m left in its courtyard bay');
+const sageDoors=meshes(court).filter(m=>m.material.name==='Courtyard apartments closed sage doors');
+const shiftedDoor=sageDoors.filter(m=>m.position.distanceTo(at([700.8,-1162.82],1.68))<1e-5);
+assert.equal(shiftedDoor.length,1,'Actual sage door panel follows the shared named-door position');
+assert.equal(sageDoors.filter(m=>m.position.distanceTo(at([703.8,-1162.82],4.88))<1e-5).length,1,'Upper-floor unit door keeps its original position');
+assert.equal(sageDoors.filter(m=>m.position.distanceTo(at([703.8,-1162.82],1.68))<1e-5).length,0,'No duplicate panel remains at the old ground-floor position');
+for(const {label} of letters.slice(2))near(label.position.x,shiftedDoor[0].position.x,'Both name rows stay centered on the shifted door');
 for(const era of ['brick','photo','modern']){
  const p=infillPoint(madisonApartments,0,-madisonApartments.depth/2-.5);
  assert.equal(heightAt(...p,0,0,era==='brick',era==='modern'),0,'Madison front entry approach remains walkable');
@@ -130,7 +137,7 @@ const cameras={
  'madison-front':camera([550,345],1.64,[604,345],3.5,68),
  'madison-neighbors':camera([527,343],6.5,[605,344],4.1,79),
  'mnop-north-door':camera([609.5,-1009],1.64,[609.5,-995],1.6,48),
- 'courtyard-mug-door':camera([703.8,-1149],2.28,[703.8,-1162.94],2.19,48),
+ 'courtyard-mug-door':camera([namedDoor.door[0],-1149],2.28,namedDoor.door,2.19,48),
  'la-reina-program':camera(stop.p,(stop.height??0)+1.64,stop.target,(stop.height??0)+1.64+Math.hypot(stop.target[0]-stop.p[0],stop.target[1]-stop.p[1])*SCALE*Math.tan(stop.pitch),stop.fov)
 };
 if(output)writeFileSync(resolve(output,'neighborhood-identity-cameras.json'),JSON.stringify(cameras,null,2)+'\n');

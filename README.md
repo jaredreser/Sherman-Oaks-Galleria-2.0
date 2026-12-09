@@ -1,7 +1,21 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## The Old Place courtyard door (release 134)
+## Mailbox prompt, gym entrances and clear dam approach (release 135)
+
+Approaching the Hayvenhurst mailbox now shows a prominent **Press Space to reveal the three homes** prompt. The same card is clickable and shows **Tap here to reveal the three homes** on touch devices. It appears only within the real interaction range and disappears after revealing the homes or stepping away. Existing saved reveals and discoveries remain valid.
+
+The gymnastics building has working **north and south entrances**, with corresponding signs and connected campus paths. The former west doorway is closed. The public arrival now faces the south entrance. The north spring floor, south foam pit, ropes and other apparatus stay in place.
+
+The high-score board now calls the first-place friend **Major Kim G.**, still with **10,000** fictional points. The ten other names alternate women and men through both columns: Simone Biles, Kohei Uchimura, Nadia Comaneci, Nikolai Andrianov, Larisa Latynina, Sawao Kato, Vera Caslavska, Boris Shakhlin, Olga Korbut and Vitaly Scherbo. This remains a curated tribute with fictional game scores.
+
+Laurel Court and Oaks Cottage move west out of the **northbound Sepulveda Dam jump approach**, with one palm shifted to the side. The clear straight run is **217 m long** and follows the **16.12 m** ramp width. Actual car and long-truck runs verify the route in all three developed eras without using destruction powers. Other neighborhood homes and trees retain their positions.
+
+Inside the courtyard apartments, the named sage-green **THE OLD PLACE / On that mug** door, frame, handle and lettering move **0.93 m left** together. The upstairs apartment door and the main open passage retain their positions.
+
+Focused checks cover 43 mailbox interaction cases, both gym doorways and the sealed west wall, scoreboard readability, 18 completed car/truck launches across three eras, and the shifted apartment lettering. The [release preview](tools/reference/gameplay-access-135-preview.jpg) and [combined verification receipt](tools/reference/gameplay-access-135-checks.json) document the result. Ten fallback sheets refresh 27 cells in 20 image files. Six ordinary/Retrowave scene exports share the same final runtime sources. Browser WebGL is unavailable in this review environment; native material lighting is approximate, and no GPU performance claim is made. Optimization is deferred to the next step.
+
+## Previous update: The Old Place courtyard door (release 134)
 
 The northeast ground-floor door inside the apartment courtyard now has two white lines of lettering on its sage-green panel:
 
@@ -16,7 +30,7 @@ The three houses at the southern end of Hayvenhurst now start hidden. Walk to th
 
 Hidden houses have no visible buildings, gardens, map footprints, collision walls or roof supports. Their exploration rows show **Hidden** and a mailbox hint; visiting the empty parcels cannot award house credit. Existing house discoveries remain saved, but opening the mailbox is a new activity. Old house bookmarks lead to the mailbox while it is locked. The journal now has **68 places**, **22 things to try** and **216 total goal milestones**, with no playtime requirement. The mailbox remains intact when Optimus damages nearby scenery.
 
-Inside the Valley College gymnastics building, the high-score board retains **Major William Kim Goodwin** in the highlighted first position with **10,000** points. Below it are ten gymnastics legends: **Simone Biles, Nadia Comaneci, Larisa Latynina, Vera Caslavska, Olga Korbut, Kohei Uchimura, Nikolai Andrianov, Sawao Kato, Boris Shakhlin and Vitaly Scherbo**. Their names use two readable columns on the existing board. The displayed scores are fictional game scores, and the selection is a tribute rather than an official historical ranking. [Selection sources](tools/reference/gymnastics-legends-133.md).
+Inside the Valley College gymnastics building, the high-score board retains **Major Kim G.** in the highlighted first position with **10,000** points. Below it are ten gymnastics legends: **Simone Biles, Nadia Comaneci, Larisa Latynina, Vera Caslavska, Olga Korbut, Kohei Uchimura, Nikolai Andrianov, Sawao Kato, Boris Shakhlin and Vitaly Scherbo**. Their names use two readable columns on the existing board. The displayed scores are fictional game scores, and the selection is a tribute rather than an official historical ranking. [Selection sources](tools/reference/gymnastics-legends-133.md).
 
 Focused production checks cover mailbox inputs and guards, save migration and reloads, exploration and map visibility, walking, driving, flight landings, camera clearance, damage protection and scoreboard layout. The [release preview](tools/reference/hayvenhurst-mailbox-gym-133-preview.jpg) and [verification receipt](tools/reference/hayvenhurst-mailbox-gym-133-checks.json) document the before/after scene and final checks. Browser review uses the still-view fallback because WebGL is unavailable in the review environment; the native scene captures use actual production geometry with approximate lighting.
 
@@ -102,7 +116,7 @@ Verification includes **thirty approved final scene views** and **fourteen addit
 
 **The college's former Arts & Humanities block becomes a larger, enterable Gymnastics building.** Jared's two interior photographs guide the open training hall: blue landing mats and spring floor, red runways, a foam pit, black roof trusses, yellow overhead ducts, balance beams, uneven bars, a high bar and a vault station. The model adapts those features to the game's campus and leaves a continuous route from the west entrance through the equipment. The training hall appears in all three developed eras.
 
-**Two ropes in the northwest corner can be climbed individually.** Walk beside either landing mat and press **E**, or choose **Climb rope**. Hold **W / Up** to climb and **S / Down** to descend; releasing the controls holds your height. The forward and backward touch buttons do the same. Press **E / Lower to mat** for a controlled descent to the landing mat. Drag to look around, or use left and right to turn while climbing. The nearby authored game scoreboard puts **Major William Kim Goodwin** in first place with **10,000** points; it is an in-game detail, not a recovered competition record.
+**Two ropes in the northwest corner can be climbed individually.** Walk beside either landing mat and press **E**, or choose **Climb rope**. Hold **W / Up** to climb and **S / Down** to descend; releasing the controls holds your height. The forward and backward touch buttons do the same. Press **E / Lower to mat** for a controlled descent to the landing mat. Drag to look around, or use left and right to turn while climbing. The nearby authored game scoreboard puts **Major Kim G.** in first place with **10,000** points; it is an in-game detail, not a recovered competition record.
 
 Use `#gymnastics-building` for the west entrance, `#gymnastics-interior` for the training floor, or `#gymnastics-ropes` for the northwest ropes and score board. **This release supersedes release 126's gymnastics deferral.** The existing campus architecture and original institutional and athletics artwork remain around the new gym.
 
