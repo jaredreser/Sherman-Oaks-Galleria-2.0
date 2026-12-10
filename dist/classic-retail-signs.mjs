@@ -3,6 +3,11 @@
 // fascia adaptations, not claims about an exact Galleria branch installation.
 import {radioClassic,software80,software90Word,software90Etc,kaybee80,kb90} from './classic-retail-sign-traces.mjs';
 
+// Separate the existing left signature block from the word shapes across its
+// original clear gap. Both parts retain their source outlines and proportions.
+const software80Dalton={box:[23,13,240,234],paths:software80.paths.filter(p=>p.every((v,i)=>i%2||v<=240))};
+const software80Lettering={box:[259,13,1041,234],paths:software80.paths.filter(p=>p.every((v,i)=>i%2||v>=259))};
+
 const styles={
  radio:{ground:'#c9252b',ink:'#fff9eb',edge:'#8e171e',finish:'brand-lightbox'},
  software80:{ground:'#faf6e9',ink:'#202225',edge:'#a43834',finish:'brand-lightbox'},
@@ -32,6 +37,20 @@ function panel(g,w,style){
  g.fillStyle=style.ground;g.fillRect(0,0,w,128);
  g.fillStyle=style.edge;g.fillRect(0,0,w,3);g.fillRect(0,125,w,3);
 }
+function softwareFloppy(g,x,y,size,style){
+ // Adapt the original signature square into one 5.25-inch disk, keeping its
+ // traced B. Dalton script as the label. The open hub, index hole, read slot
+ // and notch are a requested adaptation, not a recovered storefront logo.
+ g.save();g.translate(x,y);g.scale(size/100,size/100);
+ draw(g,software80Dalton,0,0,100,100,style.ink);
+ g.fillStyle=style.ground;g.fillRect(94,30,6,11);
+ g.fillStyle='#bdb9ae';g.fillRect(7,33,80,1.4);
+ g.strokeStyle='#747572';g.lineWidth=2;g.beginPath();g.arc(50,58,20,0,Math.PI*2);g.stroke();
+ g.fillStyle=style.ground;g.beginPath();g.arc(50,58,15.5,0,Math.PI*2);g.fill();
+ g.beginPath();g.arc(75,73,3.5,0,Math.PI*2);g.fill();
+ g.beginPath();g.arc(50,84,5.5,Math.PI,0);g.lineTo(55.5,91);
+ g.arc(50,91,5.5,0,Math.PI);g.closePath();g.fill();g.restore();
+}
 
 export function paintClassicRetail(g,w,id,era='photo'){
  const style=classicRetailStyle(id,era);if(!style)return false;
@@ -40,7 +59,10 @@ export function paintClassicRetail(g,w,id,era='photo'){
   // The same cut-counter wordmark appears on the actual 1988 and 1993 catalogs.
   draw(g,radioClassic,20,21,w-40,86,style.ink);
  }else if(id===238&&era==='brick'){
-  draw(g,software80,19,11,w-38,106,style.ink);
+  const [x0,y0,x1,y1]=software80Lettering.box,wordWidth=106*(x1-x0)/(y1-y0);
+  const total=106+22+wordWidth,s=Math.min(1,(w-38)/total),left=(w-total*s)/2,top=(128-106*s)/2;
+  softwareFloppy(g,left,top,106*s,style);
+  draw(g,software80Lettering,left+128*s,top,wordWidth*s,106*s,style.ink);
  }else if(id===238){
   // Preserve the relative word/circle proportions of the dated 1993 ad.
   const s=Math.min((w-32)/650,110/170),left=(w-650*s)/2,top=(128-170*s)/2;

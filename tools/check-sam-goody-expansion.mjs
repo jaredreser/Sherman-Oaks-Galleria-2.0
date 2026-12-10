@@ -97,8 +97,10 @@ assert(foodCourtFace(341,'brick'),'The separate original Sandwiches Unlimited re
 
 // A clear glass material is insufficient if a display-box backing wall still
 // sits behind it. Trace the actual scene through every window pane in both
-// directions, including the west and angled return frontages. End just past
-// the former display-box back, before the genuine interior shelf fixtures.
+// directions, including the west and angled return frontages. Release 156
+// fills each pane with larger album displays, so trace the clear upper strip
+// above them and below the lights. End just past the former display-box back,
+// before the genuine interior shelf fixtures.
 const noop=()=>{};
 globalThis.document={
  createElement(tag){
@@ -118,7 +120,7 @@ const scene=new T.Group(),model=buildMall(scene);
 const enclosed=scene.getObjectByName('Original enclosed Galleria'),ray=new T.Raycaster();
 const at=(p,h)=>{const [x,z]=world(p);return new T.Vector3(x,h,z)};
 const windowBounds=new T.Box3();
-for(const p of [[120,94],[170,122]])for(const h of [y+1.25,y+2.2])windowBounds.expandByPoint(at(p,h));
+for(const p of [[120,94],[170,122]])for(const h of [y+3.01,y+3.21])windowBounds.expandByPoint(at(p,h));
 const subsets=new Map();
 function localMesh(node){
  if(subsets.has(node))return subsets.get(node);
@@ -153,7 +155,7 @@ for(const era of ['brick','photo']){
     // Aim through the center of each pane; adjacent corner mullions remain
     // legitimate obstructions when looking obliquely through a pane's edge.
     const u=lo+(hi-lo)*(pane+.5)/spans;
-    for(const height of [1.4,1.65,2.1])for(const reverse of [false,true]){
+    for(const height of [3.04,3.10,3.16])for(const reverse of [false,true]){
      const ends=[at(face.point(u,.60),y+height),at(face.point(u,-.93),y+height)];
      if(reverse)ends.reverse();
      const direction=ends[1].clone().sub(ends[0]);ray.near=.002;ray.far=direction.length();ray.set(ends[0],direction.normalize());

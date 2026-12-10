@@ -5,6 +5,7 @@ import {electronicsStop} from './district-plan.mjs';
 import {stockFor,allStockItems} from './store-stock.mjs';
 import {onRetailImageReady} from './retail-image-atlas.mjs';
 import {softwareDemoScreens,softwareScreensFor} from './software-game-art.mjs';
+import {fitWindowItem} from './window-display-fit.mjs';
 
 // Window merchandise, shelf fronts and browsing share illustrations and supplied photos.
 export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering}){
@@ -73,8 +74,8 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   }else{
    const [w,h,d]=item.size;
    const caseColor=item.musicPackage&&item.format!=='vinyl LP'?'#a4afb5':edge;
-   box(pos(0,0),y+h/2,w,h,d,paint(caseColor),angle);
-   card(item,'art',pos(0,d/2+.002),y+h/2,angle,w,h);
+   box(pos(0,0),y+h*scale/2,w*scale,h*scale,d*scale,paint(caseColor),angle);
+   card(item,'art',pos(0,d/2+.002),y+h*scale/2,angle,w*scale,h*scale);
   }
  }
  let dressCameraWindow;
@@ -87,9 +88,13 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   const merchandise=id===238?stock.items.filter(item=>!item.model):stock.items;
   const rack={point,length,yaw};
   const start=Math.round(Math.abs(point(0)[0]))%merchandise.length;
+  const toyHeroes=finish==='brick'?['Optimus Prime','Luke Skywalker']:['Dino Megazord','Iron Man'];
   for(let i=0;i<spans;i++){
-   const count=length/spans>1.55?2:1;
-   for(let j=0;j<count;j++)sample(merchandise[(start+i*count+j)%merchandise.length],rack,(i+(j+.5)/count)/spans,-.49,base+.822);
+   const hero=id===106?merchandise.find(item=>item.name===toyHeroes[((side===0?0:1)+i)%2]):null;
+   const item=hero||merchandise[(start+i)%merchandise.length],fit=fitWindowItem(item,length/spans);
+   // One large presentation per pane reads from the concourse. Its complete
+   // shape, including weapons and wings, stays behind the existing glass.
+   sample(item,rack,(i+.5)/spans+fit.xOffset/length,fit.depth,base+fit.lift,fit.scale);
   }
   return true;
  }
@@ -229,10 +234,10 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    }
    span(2.80,.34,.16,.09,paint(trim));
    const headerHalf=Math.min(.43,1.58/length);
-   if(id===144&&side===1){
-    const half=1.22/length;
-    mountedLettering(point(.5-half,.185),point(.5+half,.185),base+2.89,.45,id,'Comic City','comic-masthead');
-   }else sign(point(.5-headerHalf,.185),point(.5+headerHalf,.185),base+2.80,.252,headers[side],wood?0:1);
+   // The main wall in these favorite shops carries its actual exterior logo,
+   // mounted by architecture from the same atlas cell. Side headers stay put.
+   if(side!==1||!['music','comics','games','toys'].includes(kind))
+    sign(point(.5-headerHalf,.185),point(.5+headerHalf,.185),base+2.80,.252,headers[side],wood?0:1);
    span(2.60,.026,.048,.16,light,.035,.965);
    span(3.27,.11,.29,.15,paint(blank));
    if(!consoleWall){

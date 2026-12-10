@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import {fitWindowBounds} from './window-display-fit.mjs';
 
 // Featured object and companion pieces for the two sides of a storefront.
 const assortments={
@@ -100,15 +101,12 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
   const phase=bay+section;
   const pick=(a,i=0)=>a[((phase+i)%a.length+a.length)%a.length];
   const hero=pick(pieces),bayWidth=length/spans;
-  const paired=bayWidth>1.85&&!['piano','chair','aquarium','train','dress','shirt','suit','jeans','blouse'].includes(hero);
   const middle=(bay+.5)/spans;
   const ink=goods[(id+Math.floor(variation[0]*3))%goods.length],accent=goods[(id+3+Math.floor(variation[1]*3))%goods.length];
-  function place(kind,u,fit,elevation=0,depth=-.52){
-   const where=(x,z)=>point(u+x*fit/length,depth+z*fit);
+  function place(kind,u){
+   const parts=[];
    const build=(form,x,y,z,w,h,d,mat,tilt=0)=>{
-    rot.setFromAxisAngle(up,yaw);
-    if(tilt)rot.multiply(roll.setFromAxisAngle(front,tilt));
-    add(solids[form],mat,at(where(x,z),base+.82+elevation+y*fit),rot,scale.set(w*fit,h*fit,d*fit),finish);
+    parts.push({geometry:solids[form],x,y,z,w,h,d,mat,tilt});
    };
    const b=(x,y,z,w,h,d,m,tilt=0)=>build('block',x,y,z,w,h,d,m,tilt);
    const o=(x,y,z,w,h,d,m)=>build('oval',x,y,z,w,h,d,m);
@@ -278,24 +276,28 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
    case 'pipe':
     o(-.115,.083,0,.08,.08,.077,wood);line(-.07,.074,.20,.122,0,.033,black);break;
    }
-  }
-  const size=Math.min(1.24,bayWidth*.68/(paired?1.12:hero==='piano'?.96:.68));
-  if(paired){place(hero,middle-.14/spans,size);place(pick(pieces,1),middle+.16/spans,size*.81);}
-  else place(hero,middle,size);
-  // Shallow wall shelves put the smaller goods at eye level. The open sales door
-  // is outside this clipped window segment, even at sharply angled junctions.
-  if(pieces.includes('books')||pieces.includes('record')||pieces.includes('glasses')||
-     pieces.includes('bust')||pieces.includes('pump')||pieces.includes('bottles')||
-     pieces.includes('bonbons')||pieces.includes('sneaker')||pieces.includes('pretzel')||pieces.includes('cd')||pieces.includes('cookie')){
-   const upper=pieces.includes('glasses')?'glasses':pick(pieces,1),height=.73+variation[2]*.15;
-   const upperWidth=Math.min(1.15,bayWidth*.70),bracketOffset=upperWidth*.32/length;
-   rot.setFromAxisAngle(up,yaw);
-   for(const u of [middle-bracketOffset,middle+bracketOffset]){
-    add(solids.block,trim,at(point(u,-.675),base+.75+height),rot,scale.set(.025,.12,.14),finish);
+   // Fit the full object, including arms, handles and decorative details. The
+   // same bounded cavity is used by the detailed favorite-store merchandise.
+   const bounds=new T.Box3(),matrix=new T.Matrix4(),position=new T.Vector3();
+   for(const part of parts){
+    if(!part.geometry.boundingBox)part.geometry.computeBoundingBox();
+    matrix.compose(position.set(part.x,part.y,part.z),roll.setFromAxisAngle(front,part.tilt),scale.set(part.w,part.h,part.d));
+    bounds.union(part.geometry.boundingBox.clone().applyMatrix4(matrix));
    }
-   add(solids.block,cream,at(point(middle,-.589),base+.799+height),rot,scale.set(upperWidth,.042,.29),finish);
-   place(upper,middle,Math.min(size,upperWidth/.68),height,-.575);
+   if(bounds.isEmpty())return;
+   const min=bounds.min.toArray(),max=bounds.max.toArray();
+   const fit=fitWindowBounds({min,max,size:max.map((n,i)=>n-min[i]),center:max.map((n,i)=>(n+min[i])/2)},bayWidth);
+   for(const part of parts){
+    rot.setFromAxisAngle(up,yaw);
+    if(part.tilt)rot.multiply(roll.setFromAxisAngle(front,part.tilt));
+    const p=point(u+(fit.xOffset+part.x*fit.scale)/length,fit.depth+part.z*fit.scale);
+    add(part.geometry,part.mat,at(p,base+fit.lift+part.y*fit.scale),rot,
+     scale.set(part.w*fit.scale,part.h*fit.scale,part.d*fit.scale),finish);
+   }
   }
+  // A single large presentation uses the pane's space without another shelf
+  // crossing its silhouette. Doorways are outside this clipped window span.
+  place(hero,middle);
  }
  return {dress,finish};
 }

@@ -225,6 +225,7 @@ export function buildMall(worldScene) {
  }
  buildHistoryWall({base:2*RISE,panel,add,at,trim,variant:(era,draw)=>variant(era==='brick'?original:renovated,draw)});
  const storefrontSigns=createShopSigns();
+ const storefrontBrandFaces=new Map();
  const appendedOriginalSigns=[];
  const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering});
  const windowMerchandise=createWindowMerchandise({scene,at,wood,black,cream,brass,trim,goods});
@@ -233,20 +234,44 @@ export function buildMall(worldScene) {
  const setBotScan=buildSecurityShowroom({add,at,material,panel,box,pot,trim,black,wood,glow,reflections});
  const drawFoodCounter=createFoodCounterDetails({add,at,material,trim});
  let setCinemaProgram,showProjection;
- function mountedLettering(start,end,y,height,id,name,faceType,era='photo'){
+ function mountedSignFace(start,end,y,height,faceArt){
   const a=at(start,y),b=at(end,y),width=a.distanceTo(b);
-  const {mat,u,v,du,dv}=storefrontSigns.allocate(id,name,width/height,faceType,era);
+  const {mat,u,v,du,dv}=faceArt;
   const face=new T.PlaneGeometry(width,height),uv=face.attributes.uv;
   for(let k=0;k<uv.count;k++)uv.setXY(k,u+du*uv.getX(k),v+dv*uv.getY(k));
   const angle=-Math.atan2(b.z-a.z,b.x-a.x);
   add(face,mat,a.add(b).multiplyScalar(.5),qYaw(angle));face.dispose();
+ }
+ function mountedLettering(start,end,y,height,id,name,faceType,era='photo'){
+  const width=at(start,y).distanceTo(at(end,y));
+  const {mat,u,v,du,dv}=storefrontSigns.allocate(id,name,width/height,faceType,era);
+  const face={mat,u,v,du,dv};
+  mountedSignFace(start,end,y,height,face);
+  return {...face,width,height};
+ }
+ function interiorStorefrontSign(room,base,era='photo'){
+  if(!['music','comics','games','toys'].includes(stockFor(room.id,era)?.kind))return;
+  // Reuse the actual exterior atlas cell, including its lettering, colors and
+  // period identity. Uniform scaling preserves the complete fascia artwork.
+  const face=storefrontBrandFaces.get(room.id+':'+era)||
+   (!hasTenantEraChange(room.id)&&storefrontBrandFaces.get(room.id+':photo'));
+  if(!face)return;
+  // These two shorter, tapered rooms need a lower and narrower lockup so the
+  // full frame fits the established entrance view above the toys and CRTs.
+  const compact=room.id===106||room.id===238,maxHeight=room.id===106?.40:room.id===238?.36:.48;
+  const rack=room.racks[1],scale=Math.min(1,(rack.length-.50)/face.width,maxHeight/face.height);
+  const width=face.width*scale,height=face.height*scale,half=width/(2*rack.length),y=base+(compact?2.86:2.93);
+  const a=rack.point(.5-half,.177),b=rack.point(.5+half,.177);
+  panel(a,b,y,height+.075,.065,black);
+  mountedSignFace(rack.point(.5-half,.215),rack.point(.5+half,.215),y,height,face);
  }
  function storefrontSign(point,w,base,id,name,era='photo'){
   if(id===144){
    const width=Math.min(w*.78,4.1),half=width/(2*w),height=Math.min(.56,width/4.1);
    const left=.5-half,right=.5+half,y=base+3.84;
    panel(point(left,.13),point(right,.13),y,height,.10,material('Comic City blue',0x1c405e));
-   mountedLettering(point(left,.182),point(right,.182),y,height,id,name);
+   const face=mountedLettering(point(left,.182),point(right,.182),y,height,id,name,undefined,era);
+   storefrontBrandFaces.set(id+':'+era,face);
    return;
   }
   const {finish}=storefrontTreatment(id,era);
@@ -257,7 +282,8 @@ export function buildMall(worldScene) {
   panel(point(.015,.02),point(.985,.02),y,1.06,.15,woodwork?wood:frame);
   const lo=.5-half,hi=.5+half;
   panel(point(lo,.151),point(hi,.151),y,height+.055,.21,frame);
-  mountedLettering(point(lo,.262),point(hi,.262),y,height,id,name,undefined,era);
+  const face=mountedLettering(point(lo,.262),point(hi,.262),y,height,id,name,undefined,era);
+  storefrontBrandFaces.set(id+':'+era,face);
   const angle=-Math.atan2(point(1)[1]-point(0)[1],point(1)[0]-point(0)[0]);
   if(woodwork||finish==='rivets'){
    for(const t of [.19,.81]){
@@ -543,6 +569,15 @@ export function buildMall(worldScene) {
  // Append the new original-only identity after the established allocations,
  // keeping the remodeled court's atlas positions and painted pixels exact.
  variant(original,()=>{for(const draw of appendedOriginalSigns)draw();});
+ // The renovated food-court storefronts are allocated after room furniture.
+ // Mount interior copies only once both eras' exterior artwork is available.
+ for(const room of retailRooms){
+  const y=room.level*RISE;
+  if(hasStockEraChange(room.id)){
+   variant(original,()=>interiorStorefrontSign(room,y,'brick'));
+   variant(renovated,()=>interiorStorefrontSign(room,y,'photo'));
+  }else interiorStorefrontSign(room,y);
+ }
  underside.side=T.DoubleSide;shape(roofPlan.mainOutline,[roofHole],roofPlan.levels.main,roofSurface);
  buildRoofWalk({add,at,material,box,panel,beam,quad,sign,trim,roofMaterial:roofSurface});
  // Only a thin visible dusting is added to the two anchor roofs. Walking

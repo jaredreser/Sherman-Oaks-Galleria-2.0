@@ -1,7 +1,19 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## White Hot Dog sign, clear Sam Goody windows and original album/movie artwork (release 155)
+## Larger window displays and matching interior logos (release 156)
+
+The merchandise in the storefront display bays now fills the available space. **One large presentation per glass pane** replaces miniature pairs and small upper duplicates. Existing toy models, album sleeves, CDs, game boxes, comics, footwear and the other generic window props are measured and uniformly fitted to each pane's width, height and shallow depth. Their complete shapes remain behind the glass and clear of the entrance, mullions and fascia. The merchandise on the shelves inside keeps its established size.
+
+Kay-Bee's 1980s windows feature **Optimus Prime and Luke Skywalker**, about 1.70 and 2.11 metres tall respectively. The 1990s KB windows feature **Dino Megazord and Iron Man**, about 1.65 and 2.16 metres tall. These use the existing era-specific models, enlarged for presentation. All 267 catalogue entries and the real package/album/comic/game artwork remain.
+
+**Licorice Pizza, Sam Goody, Comic City, Software Etc. and Kay-Bee/KB Toys now carry their exterior logo inside above the central merchandise.** Each interior sign reuses the actual exterior atlas cell and material, with uniform proportions and the correct period identity. The 2000s Tower Records interior already shares its authentic exterior logo renderer and retains that treatment. No extra logo image or GPU texture is added.
+
+The 1980s Software Etc. mark has **one integrated 5.25-inch floppy-disk emblem**, using the early B. Dalton script as its label and preserving the traced SOFTWARE ETC lettering alongside it. This is the requested visual adaptation of the documented early wordmark, not a claim that the exact Galleria sign originally depicted a disk. The 1990s purple word-and-circle logo remains. See the [source note](tools/reference/classic-retail-signs-123.md).
+
+The [release verification](tools/reference/retail-displays-156-checks.json) covers actual window geometry, doorway clearance, interior/exterior sign identity and sightlines, unchanged interior merchandise, era switching, native scene review and refreshed affected still views. See the [production preview](tools/reference/retail-displays-156-preview.jpg). Native review uses approximate lighting; it does not measure physical-device frame rate.
+
+## Previous update: White Hot Dog sign, clear Sam Goody windows and original album/movie artwork (release 155)
 
 **Hot Dog on a Stick now has a white sign background in both the 1980s and 1990s**, with the existing colored logo and lettering. **Sam Goody's windows are clear in both eras**: the full-height opaque backing panels are removed from all three frontage sections. The glass, frames, low album displays and open entrance remain, revealing the space behind the windows.
 
