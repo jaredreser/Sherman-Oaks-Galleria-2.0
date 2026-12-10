@@ -1,6 +1,6 @@
 // The roof keepsake unlocks a selector for the existing shared music player.
 // Selecting a different song does not override intentional pause or mute.
-const names=['Galleria mix','Saxophone Sunshine','Neon Sunset Drive'];
+const names=['Northridge','Reseda','Tarzana','Van Nuys'];
 
 export function createCarMixtape({button,counter,status,sound,progress,isDriving,onSoundChange=()=>{},onActivate=()=>{}}){
  function update(){
@@ -11,8 +11,9 @@ export function createCarMixtape({button,counter,status,sound,progress,isDriving
   if(!visible)return false;
   const index=sound.trackIndex,count=sound.trackCount;
   const state=!sound.enabled?'Sound off':sound.musicPlaying?'Playing':'Paused';
-  const summary='Song '+(index+1)+' of '+count+': '+(names[index]||'Galleria mix')+'. '+state+'.';
-  const fraction=(index+1)+'/'+count;
+  const name=names[index]||'Galleria track';
+  const summary='Song '+(index+1)+' of '+count+': '+name+'. '+state+'.';
+  const fraction=name+' · '+(index+1)+'/'+count;
   if(counter.textContent!==fraction)counter.textContent=fraction;
   if(status.textContent!==summary){
    status.textContent=summary;

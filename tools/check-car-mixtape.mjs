@@ -9,7 +9,9 @@ import {explorationCatalog} from '../dist/exploration-catalog.mjs';
 
 const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
 const tracks=html.match(/id="soundtrack"[^>]+data-tracks="([^"]+)"/)[1];
-assert.equal(tracks.split(' ').length,3);
+const trackPaths=tracks.split(' '),names=['Northridge','Reseda','Tarzana','Van Nuys'];
+assert.deepEqual(trackPaths,['./music/galleria-1.mp3','./music/galleria-reseda.mp3','./music/saxophone-sunshine.mp3','./music/neon-sunset-drive.mp3']);
+assert.match(html,/<audio id="soundtrack" preload="none"/,'The fourth song must not preload the soundtrack');
 const element=()=>({hidden:true,textContent:'',title:'',attributes:new Map(),setAttribute(k,v){this.attributes.set(k,v)}});
 const saved=new Map(),storage={getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};
 const progress=createExplorationProgress({catalog:explorationCatalog,storage});
@@ -45,23 +47,26 @@ try{
  const restored=createExplorationProgress({catalog:explorationCatalog,storage});
  assert(restored.has('eggs','roof-mixtape'));
  control=createCarMixtape({button,counter,status,sound,progress:restored,isDriving:()=>driving,onActivate:()=>activations++});
- assert.equal(button.hidden,false);assert.equal(counter.textContent,'1/3');
+ assert.equal(button.hidden,false);assert.equal(counter.textContent,'Northridge · 1/4');
+ assert.match(status.textContent,/Song 1 of 4: Northridge\./);
  assert.equal(restored.has('eggs','after-hours-signal'),false,'Joint-trail completion is not required');
  assert.equal(calls.contexts,0,'Unlocking and rendering the selector do not create audio');gateCases++;
 
  sound.start();await settled();control.update();
- for(const index of [1,2,0]){
+ for(const index of [1,2,3,0]){
   button.onclick();await settled();
-  assert.equal(sound.trackIndex,index);assert.equal(player.src,tracks.split(' ')[index]);
-  assert.equal(counter.textContent,(index+1)+'/3');assert.match(status.textContent,/Playing/);
-  assert(button.attributes.get('aria-label').includes('Song '+(index+1)+' of 3'));
+  assert.equal(sound.trackIndex,index);assert.equal(player.src,trackPaths[index]);
+  assert.equal(counter.textContent,names[index]+' · '+(index+1)+'/4');
+  const summary='Song '+(index+1)+' of 4: '+names[index]+'. Playing.';
+  assert.equal(status.textContent,summary);assert.equal(button.attributes.get('aria-label'),'Next song. '+summary);
+  assert(button.title.startsWith(summary));
   assert.equal(sound.musicPlaying,true);playbackCases++;
  }
- assert.equal(activations,3,'Each deliberate selector activation returns control to driving');
+ assert.equal(activations,4,'Each deliberate selector activation returns control to driving');
  player.paused=true;handlers.get('ended')();await settled();control.update();
- assert.equal(counter.textContent,'2/3');assert.match(status.textContent,/Saxophone Sunshine/);playbackCases++;
- sound.playTrack(2);await settled();control.update();
- assert.equal(counter.textContent,'3/3','Rooftop selection updates the car display');playbackCases++;
+ assert.equal(counter.textContent,'Reseda · 2/4');assert.match(status.textContent,/Reseda/);playbackCases++;
+ sound.playTrack(3);await settled();control.update();
+ assert.equal(counter.textContent,'Van Nuys · 4/4','Rooftop selection updates the car display');assert.match(status.textContent,/Van Nuys/);playbackCases++;
 
  sound.pauseMusic();control.update();const pausedPlays=calls.plays;
  button.onclick();await settled();sound.start();await settled();
@@ -94,7 +99,7 @@ try{
  assert.deepEqual(initialMute.calls,{contexts:0,mediaSources:0,plays:0});
  initialMute.sound.toggle();await settled();mutedControl.update();
  assert.equal(initialMute.player.src,tracks.split(' ')[2]);assert.equal(initialMute.calls.contexts,1);assert.equal(initialMute.calls.mediaSources,1);playbackCases++;
- console.log(JSON.stringify({status:'PASS',gateCases,playbackCases,tracks:3,persistedCassetteGate:true,jointTrailNotRequired:true,pauseAndMutePreserved:true,automaticTrackDisplay:true,contextsPerPlayer:1,mediaSourcesPerPlayer:1,mutedBeforeLoadAllocations:0}));
+ console.log(JSON.stringify({status:'PASS',gateCases,playbackCases,tracks:4,names,trackPaths,persistedCassetteGate:true,jointTrailNotRequired:true,pauseAndMutePreserved:true,automaticTrackDisplay:true,contextsPerPlayer:1,mediaSourcesPerPlayer:1,mutedBeforeLoadAllocations:0}));
 }finally{
  if(previousWindow===undefined)delete globalThis.window;else globalThis.window=previousWindow;
 }

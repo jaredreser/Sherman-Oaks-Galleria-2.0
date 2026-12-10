@@ -235,7 +235,7 @@ function harness(){
   renderArcadeLineup(container,finish){calls.arcadeReader=finish},
   renderCastleArcadeLineup(container,handlers){calls.castleArcadeReader=handlers},document,
   showTradeCounter(value){calls.tradeCounter=value},stockFor,showItem(index){calls.itemIndex=index},console};
- ctx.sound={trackIndex:0,trackCount:3,enabled:true,musicPlaying:true,playTrack(index){this.trackIndex=index;return true}};
+ ctx.sound={trackIndex:0,trackCount:html.match(/id="soundtrack"[^>]+data-tracks="([^"]+)"/)[1].split(' ').length,enabled:true,musicPlaying:true,playTrack(index){this.trackIndex=index;return true}};
  const keepsake=get('keepsake-content'),actions=get('tape-actions'),art=get('tape-art');
  keepsake.querySelector=selector=>selector==='.visit-actions'?actions:get(selector.slice(1));
  keepsake.insertBefore=keepsake.append=actions.prepend=()=>{};

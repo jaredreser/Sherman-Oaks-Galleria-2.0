@@ -56,7 +56,7 @@ try{
  sound.update(cx,cz,0,true,true);
  assert.equal(calls.contexts,0,'There is no audio allocation before Sound on');
  sound.start();
- for(let i=0;i<3;i++){player.paused=true;handlers.get('ended')()}
+ for(let i=0;i<4;i++){player.paused=true;handlers.get('ended')()}
  const order=tracks.split(' ');assert.deepEqual(played,[...order,order[0]]);
  player.currentTime=17;
  audio.currentTime=.3;sound.update(cx,cz,0,true,true);
@@ -79,9 +79,9 @@ try{
  assert.equal(calls.contexts,1);assert.equal(calls.buffers,0,'Walking noise requires no audio buffer');
  // The roof cassette reuses this same media element and context. Pausing
  // the mix must survive unrelated input and must not mute arcade ambience.
- assert.equal(sound.trackCount,3);assert.equal(sound.playTrack(2),true);
- assert.equal(player.src,order[2]);assert.equal(sound.trackIndex,2);assert.equal(sound.musicPlaying,true);
- assert.equal(sound.playTrack(-1),false);assert.equal(sound.playTrack(3),false);assert.equal(sound.trackIndex,2);
+ assert.equal(sound.trackCount,4);assert.equal(sound.playTrack(3),true);
+ assert.equal(player.src,order[3]);assert.equal(sound.trackIndex,3);assert.equal(sound.musicPlaying,true);
+ assert.equal(sound.playTrack(-1),false);assert.equal(sound.playTrack(4),false);assert.equal(sound.trackIndex,3);
  player.currentTime=41;sound.pauseMusic();sound.start();
  assert.equal(player.paused,true,'Input does not resume a deliberately paused cassette');assert.equal(sound.enabled,true);
  sound.resumeMusic();assert.equal(player.currentTime,41,'Cassette Play resumes at the paused position');
@@ -90,7 +90,7 @@ try{
  sound.playTrack(1,{preservePlayback:true});sound.start();
  assert.equal(sound.trackIndex,1);assert.equal(player.paused,true);assert.equal(played.length,pausedAttempts,'Car selection retains intentional pause');
  sound.resumeMusic();assert.equal(sound.musicPlaying,true);
- sound.playTrack(2);player.paused=true;primaryEnded();assert.equal(sound.trackIndex,0,'Track selection still wraps the complete soundtrack');
+ sound.playTrack(3);player.paused=true;primaryEnded();assert.equal(sound.trackIndex,0,'Track selection still wraps the complete soundtrack');
  await sound.toggle();assert.equal(sound.enabled,false);
  const mutedAttempts=played.length;
  sound.playTrack(2,{preservePlayback:true});sound.start();
@@ -101,4 +101,4 @@ try{
 }finally{
  if(previousWindow===undefined)delete globalThis.window;else globalThis.window=previousWindow;
 }
-console.log('Mall sound passed: silent walking, Time-Out and Castle ambience, no coordinate-only 1880s leak, three-track loop, cassette selection/pause/resume, saved mute, and one audio context.');
+console.log('Mall sound passed: silent walking, Time-Out and Castle ambience, no coordinate-only 1880s leak, four-track loop, cassette selection/pause/resume, saved mute, and one audio context.');

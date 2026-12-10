@@ -1,0 +1,387 @@
+{
+  "release": 139,
+  "status": "PASS",
+  "scope": "Four-track audio integration and preserved cassette/car controls",
+  "tracks": [
+    {
+      "name": "Northridge",
+      "source": "./music/galleria-1.mp3"
+    },
+    {
+      "name": "Reseda",
+      "source": "./music/galleria-reseda.mp3"
+    },
+    {
+      "name": "Tarzana",
+      "source": "./music/saxophone-sunshine.mp3"
+    },
+    {
+      "name": "Van Nuys",
+      "source": "./music/neon-sunset-drive.mp3"
+    }
+  ],
+  "upload": {
+    "name": "Galleria Reseda.mp3",
+    "deployedPath": "dist/music/galleria-reseda.mp3",
+    "sha256": "2a28428bd4ecb9d2c4350801ea8157ab0463f4dff999090f6d6cabb3e691937d",
+    "sizeBytes": 6014304,
+    "exactUploadedBytes": true,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "254.424000",
+        "size": "6014304"
+      }
+    },
+    "fullDecode": {
+      "command": "ffmpeg -v error -xerror -i dist/music/galleria-reseda.mp3 -map 0:a:0 -f null -",
+      "exitCode": 0
+    }
+  },
+  "checks": [
+    {
+      "command": "node tools/check-car-mixtape.mjs",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "gateCases": 6,
+        "playbackCases": 11,
+        "tracks": 4,
+        "names": [
+          "Northridge",
+          "Reseda",
+          "Tarzana",
+          "Van Nuys"
+        ],
+        "trackPaths": [
+          "./music/galleria-1.mp3",
+          "./music/galleria-reseda.mp3",
+          "./music/saxophone-sunshine.mp3",
+          "./music/neon-sunset-drive.mp3"
+        ],
+        "persistedCassetteGate": true,
+        "jointTrailNotRequired": true,
+        "pauseAndMutePreserved": true,
+        "automaticTrackDisplay": true,
+        "contextsPerPlayer": 1,
+        "mediaSourcesPerPlayer": 1,
+        "mutedBeforeLoadAllocations": 0
+      },
+      "log": "car-mixtape.log"
+    },
+    {
+      "command": "node tools/check-roof-mixtape.mjs",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "eraChecks": 4,
+        "discoveryOrders": 2,
+        "persistedTrail": true,
+        "idempotentAward": true,
+        "playerActions": 6,
+        "trackNames": [
+          "Northridge",
+          "Reseda",
+          "Tarzana",
+          "Van Nuys"
+        ],
+        "fullFourTrackCycle": true,
+        "autoplayOnReading": false
+      },
+      "log": "roof-mixtape.log"
+    },
+    {
+      "command": "node tools/check-mall-sound.mjs",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "summary": "Mall sound passed: silent walking, Time-Out and Castle ambience, no coordinate-only 1880s leak, four-track loop, cassette selection/pause/resume, saved mute, and one audio context."
+      },
+      "log": "mall-sound.log"
+    },
+    {
+      "command": "node tools/check-exploration-actions.mjs",
+      "exitCode": 0,
+      "result": {
+        "release": 133,
+        "status": "PASS",
+        "checks": 79,
+        "physicalShopCases": 13,
+        "productionFrames": 3307,
+        "actualActionControllers": true,
+        "actualFrameLoop": true,
+        "uniqueActionObjectives": 21,
+        "catalogActionObjectives": 22,
+        "mailboxCoverage": "tools/check-hayvenhurst-mailbox.mjs",
+        "meaningfulActionsOnly": true,
+        "repeatCredit": false,
+        "hiddenAndFallbackCredit": false,
+        "details": [
+          "All thirteen physical collections award once after opening their stock",
+          "Browse rejects outside credit",
+          "Browse rejects stale-shop credit",
+          "Browse rejects wrong-height credit",
+          "Browse rejects modern credit",
+          "Browse rejects wilderness credit",
+          "Browse rejects fallback credit",
+          "Browse rejects hidden credit",
+          "Era-specific tenant 121 cannot award in its absent era",
+          "Era-specific tenant 125 cannot award in its absent era",
+          "Era-specific tenant 375 cannot award in its absent era",
+          "Physical brick history wall awards only one reading",
+          "Physical photo history wall awards only one reading",
+          "History rejects remote credit",
+          "History rejects stale-wall credit",
+          "History rejects wrong-height credit",
+          "History rejects modern credit",
+          "History rejects wilderness credit",
+          "History rejects fallback credit",
+          "History rejects hidden credit",
+          "History rejects render-failure credit",
+          "A successful physical Valley-story reading awards once",
+          "Valley-story action rejects none credit",
+          "Valley-story action rejects stale-prompt credit",
+          "Valley-story action rejects failed-open credit",
+          "Valley-story action rejects wilderness credit",
+          "Valley-story action rejects fallback credit",
+          "Valley-story action rejects hidden credit",
+          "Undiscovered Valley stories cannot award through an unrelated reader call",
+          "Valley-story render failure cannot award",
+          "Reading a discovered story from the Visitor Guide awards once",
+          "Physical brick protector scan awards once",
+          "Physical photo protector scan awards once",
+          "Protector greeting rejects remote credit",
+          "Protector greeting rejects wrong-height credit",
+          "Protector greeting rejects modern credit",
+          "Protector greeting rejects wilderness credit",
+          "Protector greeting rejects fallback credit",
+          "Protector greeting rejects hidden credit",
+          "Actual window-booth sitting awards once, standing up never does",
+          "Window seat rejects remote credit",
+          "Window seat rejects wrong-height credit",
+          "Window seat rejects modern credit",
+          "Window seat rejects wilderness credit",
+          "Window seat rejects fallback credit",
+          "Window seat rejects hidden credit",
+          "Completed actual glass-elevator ascent awards once; descent remains repeatable",
+          "Glass elevator rejects idle credit",
+          "Glass elevator rejects empty-cabin credit",
+          "Glass elevator rejects phantom-height credit",
+          "Glass elevator rejects short-trip credit",
+          "Glass elevator rejects left-cabin credit",
+          "Glass elevator rejects modern credit",
+          "Glass elevator rejects wilderness credit",
+          "Glass elevator rejects fallback credit",
+          "Glass elevator rejects hidden credit",
+          "Completed office-lift ascent awards once and return descent adds no credit",
+          "Office lift rejects roof-arrival credit",
+          "Office lift rejects cancelled-low credit",
+          "Office lift rejects cancelled-high credit",
+          "Office lift rejects remote credit",
+          "Office lift rejects wilderness credit",
+          "Office lift rejects fallback credit",
+          "Office lift rejects hidden credit",
+          "Actual brick rope ascent awards once after one metre; holding and lowering do not",
+          "Actual photo rope ascent awards once after one metre; holding and lowering do not",
+          "Actual modern rope ascent awards once after one metre; holding and lowering do not",
+          "Rope climbing rejects remote credit",
+          "Rope climbing rejects wilderness credit",
+          "Rope climbing rejects fallback credit",
+          "Rope climbing rejects hidden credit",
+          "Rope climbing rejects lower-only credit",
+          "Actual car selector awards a successful changed track once",
+          "Car music rejects locked credit",
+          "Car music rejects not-driving credit",
+          "Car music rejects failed-play credit",
+          "Car music rejects one-track credit",
+          "Car music rejects fallback credit",
+          "Car music rejects hidden credit"
+        ],
+        "sourceHashes": {
+          "walk.mjs": "139d963bb5793cae5fc321bd1d379e6d1a056cb3b42e2e90d386f2913ad4cace",
+          "exploration-progress.mjs": "f13a79a10596b8cd4f78e99cc659e7dceaaf49e3d54a3a4252a5f10921d06fa3",
+          "exploration-catalog.mjs": "f02227721ef0a33ef2c027d7d3dbc7b89d3f3918aa31a8e313641ad55d5cf5d3",
+          "tribute-reader.mjs": "41721057480d1c8e9cf8022a1be0b43d80667ee849d182336bc73e8fc6b589a0",
+          "car-mixtape.mjs": "1d67220cb2cf2d1f451ea97661f75dd2cd4f25228aabcf9e3e277a5f613acb9b",
+          "gymnastics-rope.mjs": "37c3d7aec8052c5aa446e5124a2eef34dd81aa45c65039f81feab0cd9e426a6d"
+        }
+      },
+      "log": "exploration-actions.log"
+    },
+    {
+      "command": "node tools/check-driving-hud.mjs",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "brakeCases": 14,
+        "vehicleProfiles": 7,
+        "reverseTiers": 3,
+        "flightProfiles": 2,
+        "airbornePower": true,
+        "realKeyboardAndTouchRelease": true,
+        "paceLabels": [
+          "On foot",
+          "Walk 2×",
+          "Walk 3×"
+        ],
+        "hudStates": 4
+      },
+      "log": "driving-hud.log"
+    },
+    {
+      "command": "node tools/check-gym-rope-controls.mjs",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "checks": 11,
+        "details": [
+          "fallback cannot start a climb",
+          "nearby prompt and location",
+          "actual Space handler and repeat guard",
+          "frame excludes walking, jump and wheel motion",
+          "height cap, hold and all-era interior lighting",
+          "controlled lowering overrides climb and restores the mat",
+          "actual touch binding",
+          "travel cancellation order",
+          "era cancellation order",
+          "vehicle cancellation order",
+          "1880s unavailable"
+        ],
+        "ropes": 2,
+        "actualFrameAndInputHandlers": true,
+        "interiorEras": 3,
+        "supportedMatHeight": 0.12
+      },
+      "log": "gym-rope-controls.log"
+    }
+  ],
+  "sourceHashes": {
+    "dist/index.html": "5b35dcfd18450ebac202bb0b61f906b71ae62c519b2583a372066ff32f2883e0",
+    "dist/car-mixtape.mjs": "1d67220cb2cf2d1f451ea97661f75dd2cd4f25228aabcf9e3e277a5f613acb9b",
+    "dist/roof-mixtape-player.mjs": "a90135c4e4a3abcee9656808e6e8e1ac3d733aaf09007e03ebef927bb10c5148",
+    "dist/mall-sound.mjs": "e85dbc62754b493f2f97c3ec62a8a2714981ea77ab608c14f99346e4cb3b6e43",
+    "dist/controls-guide.mjs": "94f49ccd6509ff12c675af7c2c70a8a3df280b8a540598bbdf451f7d7594b13d",
+    "dist/style.css": "791407200ff78328c284470b5018de407c4c656daf3009681e77eea864d16bb8",
+    "dist/music/galleria-reseda.mp3": "2a28428bd4ecb9d2c4350801ea8157ab0463f4dff999090f6d6cabb3e691937d",
+    "tools/check-car-mixtape.mjs": "f2e3f701679dbe4fbd74d0684c0369e50fe3065bd29fbea80508bf5a5f604714",
+    "tools/check-roof-mixtape.mjs": "f0e6ad073c40ffab906ebeab81c509af6d2b87d9fe4824aa138a0b517a2398c8",
+    "tools/check-mall-sound.mjs": "928f89ee29b020f12d6d3f2b684f7bc0cf02fba33b0ece89a37326d99e88fa13",
+    "tools/check-time-travel-flow.mjs": "2f0be5084ef5b5c28b12bc0143520a92406fb1211a9f6395369a0dbd69f6b954",
+    "tools/check-hud-layout.mjs": "72f0f93c4556da7a36dce90a1e07cc504562d174ea2b76c4193c1f07bf148238",
+    "tools/check-exploration-actions.mjs": "4378ba85cd9bf04562bc95f26252680c18bbf79756584b2cc3f0cdc6d6a5f88e",
+    "tools/check-driving-hud.mjs": "2e64fe81abba9b9e3a491d4835098542992c9de5738b396b97069abe8181f205",
+    "tools/check-gym-rope-controls.mjs": "e40101df1d42578d3436cd7e100d4b693906f83795e4f34c60c5d7a3f9458fe1",
+    "tools/check-mobile-layout.mjs": "17eeb1d4d2388efd4e82ad789d67067b12f61094f1b9ea59d6ec0e407d409377"
+  },
+  "limits": [
+    "Node browser/audio adapters verify source selection, state and allocation rather than audible browser output. Parent browser review is recorded separately.",
+    "An optional full check-time-travel-flow run stops at an inherited ReferenceError: nearbyBrowseShop is absent from its controller harness. A temporary actual-helper diagnostic then reached an inherited hidden-house arrival-height assertion. The diagnostic helper additions were reverted; release changes only make its sound adapter count derive from current HTML. Focused audio, exploration and HUD checks pass."
+  ],
+  "sourceComparison": {
+    "siteCommit": "d6d37e00ae97541f51a4511526746ea2fe29252f",
+    "githubCommit": "e60116a57e8123e42f95ee5dde53f74965a4bb6e",
+    "githubTree": "37af5e30888ecf133a5b616825ca118b930dac52",
+    "siteFiles": 858,
+    "githubFiles": 857,
+    "differences": [],
+    "onlySite": [
+      ".openai/hosting.json"
+    ],
+    "onlyGitHub": []
+  },
+  "browserAudio": {
+    "status": "PASS",
+    "scope": "Actual production cassette player in Chrome review browser; WebGL unavailable, using existing still-view cassette UI.",
+    "playlist": [
+      {
+        "title": "Northridge",
+        "src": "music/galleria-1.mp3",
+        "duration": 207.4
+      },
+      {
+        "title": "Reseda",
+        "src": "music/galleria-reseda.mp3",
+        "duration": 254.4
+      },
+      {
+        "title": "Tarzana",
+        "src": "music/saxophone-sunshine.mp3",
+        "duration": 174
+      },
+      {
+        "title": "Van Nuys",
+        "src": "music/neon-sunset-drive.mp3",
+        "duration": 204.4
+      }
+    ],
+    "observations": {
+      "allFourMediaReadyState": 4,
+      "allFourPaused": false,
+      "allFourCurrentTimeGreaterThanZero": true,
+      "allFourMediaErrors": null,
+      "visibleTitlesAndFourTrackCounts": true,
+      "manualNextFourToOneWrap": true
+    },
+    "limitations": [
+      "No physical iPhone audio-device check",
+      "Car UI uses actual controller verification and responsive fixture because this browser cannot create WebGL"
+    ]
+  },
+  "browserLayout": {
+    "status": "PASS",
+    "viewports": 6,
+    "layoutCases": 42,
+    "interactionCases": 5,
+    "scope": "Production HTML and all linked CSS; actual controller HUD fixtures; coarse-pointer media conditions explicitly simulated. No WebGL or native iPhone device emulation.",
+    "sourceHashes": {
+      "dist/index.html": "5b35dcfd18450ebac202bb0b61f906b71ae62c519b2583a372066ff32f2883e0",
+      "dist/walk.mjs": "139d963bb5793cae5fc321bd1d379e6d1a056cb3b42e2e90d386f2913ad4cace",
+      "dist/graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+      "dist/touch-look-settings.mjs": "8d32e18e58f260bcddaabc0b2362d3079cf529c93925fc5a0069b0060c84f7e6",
+      "dist/touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+      "dist/controls-guide.mjs": "94f49ccd6509ff12c675af7c2c70a8a3df280b8a540598bbdf451f7d7594b13d",
+      "dist/style.css": "791407200ff78328c284470b5018de407c4c656daf3009681e77eea864d16bb8",
+      "dist/progress.css": "117e874672d16600931273ca8ee11bc7210c14bf990991a02a68008f3169d516",
+      "dist/graphics.css": "73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e",
+      "dist/mobile-controls.css": "0033369539cd6ab93b68ac79f764f1b9a1cd14a6ad804c3fdaa027f1760229c9",
+      "dist/graphics-recovery.css": "b8510fc245e1ecd242e407fed55f05e39a03846736118e90958746115e4594b2"
+    },
+    "fixtureHashes": {
+      "driving": "525844f8447536c68513ff0f106ac4a26c733f1f90c6ef64c336cc1123425b01",
+      "rope": "c09dbc7778f3d8d80c8d4c4c19d4531f7ed523f20c456c720dec0998ccb68396"
+    },
+    "allLayoutErrors": [],
+    "allInteractionErrors": [],
+    "smallestPhoneSongButton": {
+      "viewport": "320x640",
+      "x": 19,
+      "y": 281,
+      "width": 186.546875,
+      "height": 44,
+      "right": 205.546875,
+      "bottom": 325
+    },
+    "visualReview": "Northridge · 1/4 is visible within Next song; controls do not overlap at 320px."
+  },
+  "syntax": {
+    "status": "PASS",
+    "moduleCount": 8
+  },
+  "preservation": {
+    "existingThreeAudioAssets": true,
+    "mallSoundController": true,
+    "walkRuntime": true,
+    "release138MobileOptimizations": true
+  },
+  "scopeNotes": [
+    "The optional full time-travel flow harness did not pass; this release uses the focused checks and browser review listed here. See limits for the inherited harness errors."
+  ]
+}

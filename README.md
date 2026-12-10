@@ -1,7 +1,17 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Mobile controls and lower startup memory (release 138)
+## Four Valley songs (release 139)
+
+The soundtrack now contains four songs: **Northridge**, **Reseda**, **Tarzana**, and **Van Nuys**, in that order. Reseda is Jared's newly supplied `Galleria Reseda.mp3`, included without changing its audio. The other three songs retain their recordings with the new Valley names.
+
+Inspecting the **rooftop cassette** unlocks **Next song** in vehicle controls. The cassette discovery is saved in the existing exploration journal; completing the separate hidden-note and T-1000 trail is not required. The driving button now visibly shows the selected city and song number, including on phones. The cassette player and Help → Controls use the same four names.
+
+All four songs play through the existing single audio element and repeat in order. Selecting another song in a car preserves intentional pause and Sound off. The player keeps `preload="none"` and loads the selected recording when needed. The new asset adds 6,014,304 bytes, with no extra audio player or scene resources.
+
+The [soundtrack verification receipt](tools/reference/valley-soundtrack-139-checks.json) records four-track playback, the saved unlock, pause/mute behavior, the exact uploaded audio, and the responsive controls review. Actual browser playback succeeded for all four songs. The existing mobile fixture passes 42 layouts and five input checks; this is not a physical iPhone test.
+
+## Previous update: Mobile controls and lower startup memory (release 138)
 
 Touchscreen looking defaults to **Camera look**: dragging right turns the view right while buildings move left, and dragging up looks up. This follows Jared's explicit direction clarification. **Help → Controls → Swipe direction** also offers **Drag scene**, which moves the scenery with the finger and reverses both touch axes. A valid saved choice takes precedence on later visits. Mouse and keyboard directions retain their existing behavior.
 
@@ -754,7 +764,7 @@ For a shortcut to the car, enter Pacific Four on Level 3 and walk down the audit
 - In Incredible Machine on Level 1, visit `#chopping-mall-bot` to see the film tribute. Walk up and press E or tap **Greet the bot** to activate its red scanner.
 - In the 1990s, white lettering marks the `#comic-city` entrance and an illustrated masthead hangs above the back issues inside. Browse at `#inside-comic-city`. In the 1980s, visit `#inside-b-dalton` for the comic selection; the later Comic City interior is inactive.
 - Browse 1980s vinyl records at `?finish=1980s#inside-licorice-pizza`, or 1990s music at `#inside-sam-goody`. At the later `#inside-software-etc`, the Nintendo 64 section includes *GoldenEye 007*, *Super Mario 64* and *The Legend of Zelda: Ocarina of Time*.
-- The first click, tap or keypress starts the soundtrack at low volume. **Galleria 1**, **Saxophone Sunshine** and **Neon Sunset Drive** play in order and repeat while walking, driving or changing eras. The footer Sound button mutes both the music and nearby arcade sounds and remembers your choice.
+- The first click, tap or keypress starts the soundtrack at low volume. **Northridge**, **Reseda**, **Tarzana**, and **Van Nuys** play in order and repeat while walking, driving or changing eras. The footer Sound button mutes both the music and nearby arcade sounds and remembers your choice.
 - Visit `#motor-inn-777` at Camarillo and Sepulveda. A red crown with dark red trim sits above the 777 numerals. The footprint and signage are interpretations informed by the aerial in [Jared’s blog](https://www.observedimpulse.com/2025/05/lets-digitally-recreate-original.html) and [the surviving motel](https://www.777motorinn.com/).
 
 ### Tap twice or three times to move faster

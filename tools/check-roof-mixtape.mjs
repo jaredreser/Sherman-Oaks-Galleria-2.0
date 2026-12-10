@@ -37,18 +37,25 @@ try{
  const inscription=new Element('p');inscription.id='tape-inscription';
  const actions=new Element();actions.className='visit-actions';
  const flip=new Element('button');flip.id='flip-tape';actions.append(flip);container.append(art,inscription,actions);
- const sound={trackIndex:0,trackCount:3,musicPlaying:false,resumes:0,pauses:0,
+ const sound={trackIndex:0,trackCount:4,musicPlaying:false,resumes:0,pauses:0,
   resumeMusic(){this.resumes++;this.musicPlaying=true},pauseMusic(){this.pauses++;this.musicPlaying=false},playTrack(index){this.trackIndex=index;this.musicPlaying=true}};
  let changes=0,awards=0;
  const player=createRoofMixtapePlayer({container,sound,progress,discover:(g,id)=>{const added=progress.discover(g,id);if(added&&id==='after-hours-signal')awards++;return added},onSoundChange:()=>changes++});
  player.open();assert.match(inscription.textContent,/After Hours/);assert.equal(sound.resumes,0,'Opening and reading does not force playback');
  assert.equal(container.querySelector('#tape-car-unlock').hidden,false,'The real cassette discovery explains its vehicle music unlock');
+ assert.match(container.querySelector('#tape-car-unlock').textContent,/four songs/);
+ assert.match(container.querySelector('#tape-playback').textContent,/Northridge · Track 1 of 4\./);
  flip.onclick();assert.match(inscription.textContent,/EAST side/);assert.equal(progress.has('eggs','roof-mixtape-message'),true);
  assert.equal(progress.has('eggs','after-hours-signal'),true);assert.equal(awards,1);
  player.update();player.open();flip.onclick();assert.equal(awards,1,'The trail award is idempotent');
  const play=container.querySelector('#play-tape'),next=container.querySelector('#next-tape-track');
  play.onclick();assert.equal(sound.musicPlaying,true);play.onclick();assert.equal(sound.musicPlaying,false);
- for(let i=0;i<3;i++)next.onclick();assert.equal(sound.trackIndex,0);assert.equal(changes,5);
+ const names=['Northridge','Reseda','Tarzana','Van Nuys'];
+ for(const index of [1,2,3,0]){
+  next.onclick();assert.equal(sound.trackIndex,index);
+  assert.equal(container.querySelector('#tape-playback').textContent,names[index]+' · Track '+(index+1)+' of 4. Playing while you explore.');
+ }
+ assert.equal(sound.trackIndex,0);assert.equal(changes,6);
  assert.match(container.querySelector('#tape-mission').textContent,/signal found/);
  const restored=createExplorationProgress({catalog:explorationCatalog,storage:journal});
  assert(restored.has('eggs','after-hours-signal'));assert.equal(completeRoofMixtapeTrail(restored),false);
@@ -69,4 +76,4 @@ const reverseOrder=createExplorationProgress({catalog:explorationCatalog,storage
 reverseOrder.discover('eggs','roof-mixtape');reverseOrder.discover('eggs','roof-mixtape-message');
 assert.equal(completeRoofMixtapeTrail(reverseOrder),false);
 reverseOrder.discover('props','liquid-metal');assert.equal(completeRoofMixtapeTrail(reverseOrder),true,'Finding the visitor after the note completes the trail');
-console.log(JSON.stringify({status:'PASS',eraChecks,discoveryOrders:2,persistedTrail:true,idempotentAward:true,playerActions:5,autoplayOnReading:false}));
+console.log(JSON.stringify({status:'PASS',eraChecks,discoveryOrders:2,persistedTrail:true,idempotentAward:true,playerActions:6,trackNames:['Northridge','Reseda','Tarzana','Van Nuys'],fullFourTrackCycle:true,autoplayOnReading:false}));

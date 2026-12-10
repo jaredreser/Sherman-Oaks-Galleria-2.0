@@ -14,13 +14,13 @@ export function createRoofMixtapePlayer({container,sound,progress,discover,onSou
  const make=(tag,id,text)=>{const node=document.createElement(tag);node.id=id;if(text)node.textContent=text;return node};
  const purpose=make('p','tape-purpose','The night crew left a time capsule on the roof: their after-hours mix, a Time-Out token, and a warning about something that arrived before its time.');
  const status=make('p','tape-playback'),mission=make('p','tape-mission');
- const carUnlock=make('p','tape-car-unlock','Cassette found. Next song is now available in vehicle controls, so you can choose among these three songs while driving.');
+ const carUnlock=make('p','tape-car-unlock','Cassette found. Next song is now available in vehicle controls, so you can choose among these four songs while driving.');
  carUnlock.hidden=true;
  status.setAttribute('role','status');mission.setAttribute('aria-live','polite');
  const play=make('button','play-tape','Play mix'),next=make('button','next-tape-track','Next track');
  play.type=next.type='button';
  container.insertBefore(purpose,art);actions.prepend(play,next);container.append(status,carUnlock,mission);
- const names=['Galleria mix','Saxophone Sunshine','Neon Sunset Drive'];
+ const names=['Northridge','Reseda','Tarzana','Van Nuys'];
  let side='A',noteRead=false;
  function update(){
   completeRoofMixtapeTrail(progress,discover);
@@ -29,7 +29,7 @@ export function createRoofMixtapePlayer({container,sound,progress,discover,onSou
   const playing=sound.musicPlaying;
   play.textContent=playing?'Pause mix':'Play mix';
   play.setAttribute('aria-pressed',String(playing));
-  status.textContent=`${names[sound.trackIndex]||'Galleria mix'} · Track ${sound.trackIndex+1} of ${sound.trackCount}. `+
+  status.textContent=`${names[sound.trackIndex]||'Galleria track'} · Track ${sound.trackIndex+1} of ${sound.trackCount}. `+
    (playing?'Playing while you explore.':'Press Play mix to listen.');
   mission.textContent=progress.has('eggs','after-hours-signal')?
    '✓ After Hours signal found. You followed the night crew’s warning to the T-1000, a visitor from another decade. This rooftop discovery is saved in your progress.':

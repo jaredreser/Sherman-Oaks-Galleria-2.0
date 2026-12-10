@@ -34,7 +34,7 @@ function runReview(fixtures,sizes,documentHTML,hashes){
    for(let a=0;a<leaves.length;a++)for(let b=a+1;b<leaves.length;b++){const p=leaves[a],q=leaves[b];check(Math.min(p.right,q.right)-Math.max(p.x,q.x)<=1||Math.min(p.bottom,q.bottom)-Math.max(p.y,q.y)<=1,p.id+' overlaps '+q.id)}
    if(kind==='car'){check(leaves.some(n=>n.id==='car-status'&&n.text.includes('mph')),'mph missing');check(leaves.some(n=>n.id==='car-action'),'exit missing');if(f.id==='ferrari')check(leaves.some(n=>n.id==='vehicle-power-action'),'power missing');if(f.id==='airwolf')for(const id of ['flight-toggle','flight-rise','flight-lower'])check(leaves.some(n=>n.id===id),id+' missing')}
    else{check(leaves.some(n=>n.id==='gym-rope-action'),'rope action missing');check(leaves.some(n=>n.id==='gym-rope-hint'&&n.text.includes('descend')),'rope instructions missing')}
-   if(f.nodes['car-song-next']?.hidden===false)check(leaves.some(n=>n.id==='car-song-next'&&n.text.includes('1/3')),'unlocked music selector missing');
+   if(f.nodes['car-song-next']?.hidden===false)check(leaves.some(n=>n.id==='car-song-next'&&n.text.includes(f.nodes['car-song-index'].textContent)),'unlocked music selector missing');
   }
   return {state:f.id,width:size.width,height:size.height,hudHeight:hud?.height??0,hudWidth:hud?.width??0,footerHeight:footer.height,sceneHeight:view.height,keyGraphics:keys.length,errors};
  }

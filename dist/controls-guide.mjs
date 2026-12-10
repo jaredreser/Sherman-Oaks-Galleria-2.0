@@ -22,7 +22,7 @@ export const controlsSections=[
  ]},
  {id:'vehicles',title:'Driving and cycling',rows:[
   ['Enter or leave a car','Space or the displayed Drive / Exit button','Walk close to enter. Stop and leave enough space beside the car before getting out.'],
-  ['Change the car music','Next song in the driving controls','Find the rooftop cassette to unlock this button in every car. It cycles through the three existing songs and shows the selected song number. Paused music stays paused, and Sound off stays muted. The cassette discovery is saved on this browser.'],
+  ['Change the car music','Next song in the driving controls','Find the rooftop cassette to unlock this button in every car. Cycle through Northridge, Reseda, Tarzana, and Van Nuys. The button shows the selected song name and number. Paused music stays paused, and Sound off stays muted. The cassette discovery is saved on this browser.'],
   ['Accelerate or reverse','W / S or Up / Down','W / Up accelerates. In a ground vehicle moving forward, S / Down brakes and holds it stopped. Release, then press again to reverse. Quickly tap either direction twice or three times and hold the last press for 2× or 3× acceleration and top speed. Tap speeds also work on bicycles and in flight.'],
   ['Steer','A / D or Left / Right','The arrow keys steer while driving or cycling.'],
   ['Drift Angelyne’s Corvette','Turn at speed with the normal steering controls','The pink Corvette slides through faster turns automatically. Ease off the accelerator, countersteer, or brake to bring it back into line. Low-speed turns and parking keep their grip.'],
