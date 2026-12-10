@@ -1,0 +1,327 @@
+{
+  "release": 148,
+  "feature": "Original game covers, hardware-only shelf labels and six gameplay television screens",
+  "sourceModuleDigest": "233192c1b421ac432a5545dd3dbcf1b03d95e24f4ce65aee4580d314817e1ec2",
+  "sourceModuleCount": 323,
+  "files": {
+    "dist/retail-image-atlas.mjs": "9b1f9118855fb0aa6c148ee69eb3fcf2e8deca8e347c05b11923b47064a2e296",
+    "dist/software-game-art.mjs": "a202268be0314aa8d9ed430f00714eeecc377dbe13283b91e2c129f138510bd7",
+    "dist/game-art-data.mjs": "3c5ec84a2aa91872edbd7c5c1ee5efdb54b81e0a6074c88cd52fd59bea02d97d",
+    "dist/nes-photo-boxes.mjs": "bae780db0ddd9b112982bad7853a7d8ef90b487d6b07139b42d0d9d807932f00",
+    "dist/stock-games.mjs": "3c00378d9edeab6c905a16adc9c0db546b43ba3885ba7b2a4ea678b8efb9c99a",
+    "dist/store-stock.mjs": "407551909c48fd7d65fed92cf717fdbec812db0cf6c756cb2f15d83d0935fb30",
+    "dist/store-windows.mjs": "d4485fb9a03ef15a7272487e41899c613e2f8d772ad8523ddd6b2fa4e40d985d",
+    "dist/walk.mjs": "93bc4beb3cb6c9150fa0a5a3d5fbb1c71fbf6bc78abfbd404c4e142e16e73f8b",
+    "dist/game-art/nes-boxes.webp": "c4616f6033eb8182a580c279ff6a75e4eb222b9125ad3171eea08ff83c271f67",
+    "dist/game-art/game-covers.webp": "9d6b5659ce54ea72c964ef8194fe2898026780ed7daa6d4a9267b278bee430ea",
+    "dist/game-art/game-screens.webp": "1731d4f65b470049a82429069d7abecd3e1fceb86defe13ae25f5f4cfd24e20d",
+    "tools/build-software-artwork.mjs": "7c98afe557a8e10f69d9e0fcd622fedaf9e0d86d7f3e4c8e6baffa4f54c78804",
+    "tools/check-nes-photo-boxes.mjs": "508143428adc462210cdf9a768eaebccef6ad6a27ed43854b6d8c1ea9fd2ae0a",
+    "tools/check-retail-eras.mjs": "4b27ed03f6c2d37bd8c42b8d8fe2f5f33375f8d34bbc6e865a2ab1e87690d6dc",
+    "tools/reference/software-artwork-148-sources.json": "0a44a187cecba8edd04904ea12fe0016f70bb83951ed682be3065ac9178da34b",
+    "tools/reference/software-artwork-148-preview.jpg": "8461e29db17699e8e4fbef287e2e4a3046a76ca2bc5bbc5edf37f75e594d9718"
+  },
+  "artwork": {
+    "originalPhotoCovers": 15,
+    "newCovers": 29,
+    "gameplayScreens": 6,
+    "newCompressedBytes": 581156,
+    "newSourceDownloadBytes": 12539756,
+    "atlases": {
+      "cover": {
+        "file": "dist/game-art/game-covers.webp",
+        "width": 1151,
+        "height": 1574,
+        "bytes": 406312,
+        "sha256": "9d6b5659ce54ea72c964ef8194fe2898026780ed7daa6d4a9267b278bee430ea",
+        "gutter": 2,
+        "encoding": "WebP quality80",
+        "entries": 29
+      },
+      "screen": {
+        "file": "dist/game-art/game-screens.webp",
+        "width": 260,
+        "height": 1242,
+        "bytes": 174844,
+        "sha256": "1731d4f65b470049a82429069d7abecd3e1fceb86defe13ae25f5f4cfd24e20d",
+        "gutter": 2,
+        "encoding": "lossless WebP",
+        "entries": 6
+      }
+    }
+  },
+  "catalogue": {
+    "positionsPreserved": 179,
+    "software1980s": {
+      "products": 22,
+      "games": 20,
+      "consoles": 2
+    },
+    "software1990s": {
+      "products": 36,
+      "games": 34,
+      "consoles": 2
+    },
+    "uniqueGames": 44,
+    "eraOrdersUnchanged": true,
+    "onlyProductMetadataCorrection": "PlayStation Doom(1995) uses the original CD longbox format and proportions"
+  },
+  "checks": [
+    {
+      "command": "node tools/check-nes-photo-boxes.mjs",
+      "passed": true,
+      "exactSourceCrops": 50,
+      "coverage": [
+        "All44game fronts and6screen frames match their source rectangles",
+        "Package aspect ratios",
+        "4:3 CRT display and screen bounds",
+        "Three delayed source loads repaint the existing merchandise canvas and actual open reader",
+        "Selected game stays selected",
+        "One merchandise GPU texture"
+      ]
+    },
+    {
+      "command": "node tools/check-retail-eras.mjs",
+      "passed": true,
+      "coverage": [
+        "Software Etc.game tags absent andconsole name/date tags present",
+        "Other store labels unchanged",
+        "ThreecorrectCRTframes perera",
+        "Allproducts physicallydisplay correct era art",
+        "3,060 walking-route and216shelf samples",
+        "20era flips preserve scene andgraphics resource identities"
+      ],
+      "merchandiseTriangles": 2434
+    },
+    {
+      "command": "node tools/build-preview.mjs /tmp/galleria148-offline-preview.html",
+      "passed": true,
+      "bundledModules": 322,
+      "bytes": 67645643,
+      "allThreeArtworkAtlasesEmbedded": true,
+      "unresolvedGameArtPaths": false
+    },
+    {
+      "name": "Release147catalogue comparison",
+      "passed": true,
+      "unchangedProductPositions": 179,
+      "unchangedSoftwareEraOrders": true
+    },
+    {
+      "command": "git diff --check",
+      "passed": true
+    }
+  ],
+  "resources": {
+    "sourceImages": 3,
+    "merchandiseGpuTextures": 1,
+    "atlasSize": [
+      2044,
+      2044
+    ],
+    "additionalDecodedImageBytes": 8538376,
+    "additionalMerchandiseCanvasBytes": 1193696,
+    "additionalImageBackingBytes": 9732072,
+    "note": "Dimension-based buffer calculations, not browser process or physical-device performance measurements."
+  },
+  "nativeReview": [
+    {
+      "era": "brick",
+      "productionModuleHashesVerified": true,
+      "diagnostics": {
+        "records": 1550,
+        "vertices": 6073065,
+        "triangles": 2024355,
+        "lineSegments": 0,
+        "validBounds": true,
+        "boundsMetres": [
+          [
+            -1267.9000244140625,
+            -5.360000133514404,
+            -1548.449951171875
+          ],
+          [
+            1398.0999755859375,
+            172.57164001464844,
+            1391.9000244140625
+          ]
+        ],
+        "geometrySha256": "539a86c0abd7dd9216002db7ab765bac1d17abb3bd8b19f4db8b36511434242c",
+        "sceneJsonSha256": "e0c95bd6f6078f7abe3bfe53e0a94451a6755737d5fe5c29ad5a3d4045854220",
+        "textures": 303
+      },
+      "manifest": {
+        "verified": true,
+        "manifestSha256": "41eb069a5568ebcd228242b9726a6b0a596e5ba75c6332ccd14223ee3a9204e8",
+        "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+        "era": "brick",
+        "files": {
+          "modules": 323,
+          "assets": 18,
+          "outputs": 306
+        }
+      },
+      "frames": [
+        {
+          "id": "software-nes-1980s",
+          "sha256": "6c5b6547a0117432f6d0bc410ef21e61dcdaf5471e665f628ad60147af85f246",
+          "camera": {
+            "eye": [
+              -15.630940502822376,
+              6.79,
+              2.045186599969021
+            ],
+            "look": [
+              -14.041672370669623,
+              6.565,
+              3.9750121890116454
+            ],
+            "fov": 65,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        },
+        {
+          "id": "software-tvs-1980s",
+          "sha256": "25fcae9615479b8a56f0f3ee1720439d43fc13a33725c502b390d2e25cb4f0d0",
+          "camera": {
+            "eye": [
+              -13.513543296032246,
+              6.83,
+              2.2100933769683855
+            ],
+            "look": [
+              -16.02516184359511,
+              6.87,
+              3.0552396788228093
+            ],
+            "fov": 65,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        },
+        {
+          "id": "software-pc-1980s",
+          "sha256": "4386db00be10d58fcbebd0132f71560e56b5b8068923b0c765d949a937c3e2fb",
+          "camera": {
+            "eye": [
+              -14.758205259965923,
+              6.83,
+              1.6891905383668009
+            ],
+            "look": [
+              -15.997834403045063,
+              6.87,
+              0.18392657891355185
+            ],
+            "fov": 65,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        }
+      ]
+    },
+    {
+      "era": "photo",
+      "productionModuleHashesVerified": true,
+      "diagnostics": {
+        "records": 1594,
+        "vertices": 6247968,
+        "triangles": 2082656,
+        "lineSegments": 0,
+        "validBounds": true,
+        "boundsMetres": [
+          [
+            -1267.9000244140625,
+            -5.360000133514404,
+            -1548.449951171875
+          ],
+          [
+            1398.0999755859375,
+            172.57164001464844,
+            1391.9000244140625
+          ]
+        ],
+        "geometrySha256": "857b9cd8f1a74a149f06e04d519660361926501c3a6f848b92a63d1b7fd0d7dc",
+        "sceneJsonSha256": "d983a7266a7ef4a3b27d58309ad5462f5b1db9eb06086262e4f0839ba90fabef",
+        "textures": 309
+      },
+      "manifest": {
+        "verified": true,
+        "manifestSha256": "eff96e17bcf2003e7bc64dc9d0536d5014a761dea9cb4de7c0608a24589afbcc",
+        "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+        "era": "photo",
+        "files": {
+          "modules": 323,
+          "assets": 18,
+          "outputs": 312
+        }
+      },
+      "frames": [
+        {
+          "id": "software-nes-1990s",
+          "sha256": "108c6155c722885c8068013c68afab21a2c05aadcf20b6a2e3e128604cef55a0",
+          "camera": {
+            "eye": [
+              -13.608321354430847,
+              6.79,
+              2.2419856902459108
+            ],
+            "look": [
+              -15.977772814395813,
+              6.565,
+              3.039293522184047
+            ],
+            "fov": 65,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        },
+        {
+          "id": "software-playstation-1990s",
+          "sha256": "71c5b93a0a6fb5cec8cae13fb551d01d3644592a970f9ca5d78782a39876e758",
+          "camera": {
+            "eye": [
+              -15.567369777536268,
+              6.83,
+              2.122379623530722
+            ],
+            "look": [
+              -14.00988700802657,
+              6.87,
+              4.0136087007924965
+            ],
+            "fov": 65,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Native views use actual production geometry and artwork with approximate lighting.",
+    "The shared managed preview belongs to a separate active project and was left untouched; live browser cover review follows publication.",
+    "No physical-phone frame-rate or memory benchmark is claimed."
+  ]
+}

@@ -39,6 +39,7 @@ globalThis.document={
 };
 
 const {storeStock,originalStock,stockFor,allStockItems}=await import('../dist/store-stock.mjs');
+const {softwareScreensFor}=await import('../dist/software-game-art.mjs');
 const {comicStock80,comicStock90}=await import('../dist/stock-comics.mjs');
 const {gameStock1980s}=await import('../dist/stock-games.mjs');
 const {bookStock1980s}=await import('../dist/stock-books.mjs');
@@ -159,8 +160,9 @@ function decode(texture,u,v){
  assert(Number.isFinite(u)&&Number.isFinite(v)&&u>=0&&u<=1&&v>=0&&v<=1,'Invalid merchandise UV');
  const x=u*texture.image.width,y=(1-v)*texture.image.height,col=Math.floor(x/cell),row=Math.floor(y/cell);
  const index=row*columns+col,item=texture.userData.stockItems[index];
- assert(item,'Merchandise UV points to an unused atlas cell '+index);
- return {item,tag:(y-row*cell)/cell*256>200};
+ const screen=texture.userData.demoScreens?.[index-texture.userData.stockItems.length];
+ assert(item||screen,'Merchandise UV points to an unused atlas cell '+index);
+ return {item,screen,tag:Boolean(item)&&(y-row*cell)/cell*256>200};
 }
 parent.traverse(node=>{
  for(const material of materialList(node)){
@@ -186,8 +188,9 @@ parent.traverse(node=>{
    }
    point.multiplyScalar(1/3);
    assert(mapped.every(entry=>entry.item===mapped[0].item),'A merchandise triangle crosses product atlas cells');
+   assert(mapped.every(entry=>entry.screen===mapped[0].screen),'A TV triangle crosses screenshot atlas cells');
    assert(mapped.every(entry=>entry.tag===mapped[0].tag),'A merchandise triangle crosses artwork and label regions');
-   triangles.push({node,item:mapped[0].item,tag:mapped[0].tag,p:grid([point.x,point.z]),y:point.y});
+   triangles.push({node,item:mapped[0].item,screen:mapped[0].screen,tag:mapped[0].tag,p:grid([point.x,point.z]),y:point.y});
   }
  }
 });
@@ -201,14 +204,24 @@ function assertVisibleEra(era){
  assert.equal(era.group.visible,true,era.label+' retail group is hidden');
  assert.equal(eras.find(other=>other!==era).group.visible,false,'Inactive retail group is visible');
  const visible=triangles.filter(record=>visibleNodes.has(record.node));
- const displayed=new Set(visible.map(record=>record.item));
+ const displayed=new Set(visible.filter(record=>record.item).map(record=>record.item));
  sameMembers(displayed,era.items,era.label+' actual visible UVs must match selected stock');
  if(!era.photo)for(const item of displayed)assert(!ninetiesOnly.has(item),'1990s-only merchandise leaked into 1980s geometry: '+item.name);
  for(const room of retailRooms){
   const tags=visible.filter(record=>record.tag&&record.y>room.level*RISE+.4&&record.y<room.level*RISE+2.5&&inside(...record.p,room.poly));
   const displayedHere=new Set(tags.map(record=>record.item));
   const stock=stockFor(room.id,era.finish);
-  sameMembers(displayedHere,new Set(stock?.items||[]),era.label+' '+room.id+' actual shelf labels must cover exactly its stock');
+  const labeled=room.id===238?stock?.items.filter(item=>item.model):stock?.items;
+  sameMembers(displayedHere,new Set(labeled||[]),era.label+' '+room.id+' actual shelf labels must match its intended products');
+  if(room.id===238&&stock){
+   const shelfArt=visible.filter(record=>record.item&&!record.tag&&!record.item.model&&
+    record.y>room.level*RISE+.4&&record.y<room.level*RISE+2.5&&inside(...record.p,room.poly));
+   sameMembers(new Set(shelfArt.map(record=>record.item)),new Set(stock.items.filter(item=>!item.model)),
+    era.label+' Software Etc. must show every game cover without individual game tags');
+   const screens=visible.filter(record=>record.screen&&inside(...record.p,room.poly));
+   sameMembers(new Set(screens.map(record=>record.screen)),new Set(softwareScreensFor(era.finish)),
+    era.label+' Software Etc. CRTs must show the correct three gameplay stills');
+  }
  }
  const [cx,cz]=electronicsStop.target;
  const endcap=visible.filter(record=>record.tag&&record.y>.4&&record.y<2.3&&Math.abs(record.p[0]-cx)*SCALE<1.75&&Math.abs((record.p[1]-cz)*SCALE-.44)<.02);
@@ -258,7 +271,7 @@ for(let i=0;i<20;i++){
  assert.equal(canvases.length,canvasCount,'Retail era switch allocated a new canvas');
 }
 assert.equal(geometryFingerprint(),fingerprint,'Switching periods modified merchandise positions or UVs in place');
-console.log('Production buildMall passed: visible merchandise UVs match the selected era and every shop’s shelf labels.');
+console.log('Production buildMall passed: merchandise UVs match each era; Software Etc. shows game covers, console labels and three gameplay stills.');
 console.log('Shared Comic City/Software Etc./KB Toys, original B. Dalton books/Licorice Pizza, and later Sam Goody passed.');
 console.log('Future-release cutoffs, complete shelf groups, Robinson’s endcap and era-specific shelf collisions passed.');
 console.log('Twenty era flips preserved scene, geometry, buffer, material, texture and canvas identities.');

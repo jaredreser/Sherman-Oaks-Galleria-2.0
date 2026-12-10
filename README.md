@@ -1,7 +1,21 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Photographed NES boxes at Software Etc. (release 147)
+## Original game covers and television screens (release 148)
+
+Software Etc. now has original cover artwork for every game it stocks: the fifteen NES boxes photographed by Jared, plus **29 additional covers** sourced from the [Libretro thumbnail archive](https://github.com/libretro-thumbnails/libretro-thumbnails). These include Rambo, Super Mario Bros. and its sequel, Metroid, The Legend of Zelda, Mega Man 2, Phantasy Star, King's Quest IV, Space Quest, and the remaining PlayStation, Saturn, Genesis, Nintendo 64, Super Nintendo and PC titles already in the store. Each front retains its original aspect ratio, including square CD covers, tall longboxes and wider Nintendo cartons.
+
+Individual game shelf signs are removed so the printed covers remain unobstructed. Console displays keep their identifying names and dates. **Browse shelves** continues to show each game's name, platform and year alongside its original cover. The 1980s and 1990s inventories retain their existing game selections.
+
+The televisions use original gameplay screenshots. In the 1980s, they show **Super Mario Bros., Mega Man 2 and Phantasy Star**; in the 1990s, they show **Crash Bandicoot, Daytona USA and Sonic the Hedgehog**. Each frame is displayed in a 4:3 area inside its CRT. The images are static, with no additional animation or recurring rendering task.
+
+The 29 new covers and six screenshots occupy **581,156 bytes combined**, about **95% less** than the 12.54 MB of source images. Box fronts are reduced to at most 272 pixels on either side; screenshots retain up to 256 × 240 pixels. They are packed into two local WebP sheets and copied into the same shared merchandise GPU texture used by the existing store. The original fifteen-photo sheet stays unchanged.
+
+The [source manifest](tools/reference/software-artwork-148-sources.json) credits the image archive and records immutable repository URLs and hashes for each original package front or gameplay frame. The [crop receipt](tools/reference/software-artwork-148.json) records exact rectangles, output dimensions and compression. Run `node tools/build-software-artwork.mjs <source-cache-directory>` to reproduce the compact sheets; it retrieves missing source images from their pinned URLs and verifies their hashes. Source downloads remain outside the deployed game.
+
+The [four-view preview](tools/reference/software-artwork-148-preview.jpg) shows the updated shelves and CRTs in both eras. The [verification receipt](tools/reference/software-artwork-148-checks.json) records all 50 source crops, the actual reader's loading behavior, game/console labels, screen fit, era transitions, offline export and five reviewed native frames. Native review uses approximate lighting and does not measure physical-device performance.
+
+## Previous update: Photographed NES boxes at Software Etc. (release 147)
 
 Software Etc. now stocks the fifteen photographed NES boxes supplied by Jared. Their fronts are individually cropped, perspective-corrected and reduced to 192 × 272 pixels, preserving the original printed artwork. A single 980 × 828 WebP sheet holds all fifteen with small edge gutters. At 200,552 bytes, the complete image sheet is about 81% smaller than the supplied 1,044,171-byte photograph. The full source photo is not downloaded by the game.
 

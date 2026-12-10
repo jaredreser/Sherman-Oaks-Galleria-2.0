@@ -8,6 +8,7 @@ import {shoeStock} from './stock-shoes.mjs';
 import {specialtyStock} from './stock-specialty.mjs';
 import {laurysStock} from './stock-apparel.mjs';
 import {sunglassStock,engravedGiftStock} from './gap-shop-stock.mjs';
+import {applySoftwareGameCovers} from './software-game-art.mjs';
 
 const indices=(items,predicate)=>items.flatMap((item,i)=>predicate(item)?[i]:[]);
 const partition=items=>[0,1,2].map(side=>items.flatMap((_,i)=>i%3===side?[i]:[]));
@@ -106,3 +107,4 @@ function addNESPhotos(stock,original){
 storeStock[238]=addNESPhotos(storeStock[238],false);
 originalStock[238]=addNESPhotos(originalStock[238],true);
 for(const item of nesPhotoStock)if(!allStockItems.includes(item))allStockItems.push(item);
+applySoftwareGameCovers(allStockItems);

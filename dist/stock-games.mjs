@@ -264,9 +264,9 @@ const gameInventory = (() => {
  };
  const stock=[];
  function makeGame(platform,name,year,title,sub,colors,scene){
-  const wide=platform===n64||platform===snes;
-  const size=wide?[.252,.178,.041]:platform===ps?[.142,.125,.016]:platform===sat?[.16,.23,.027]:platform===pc?[.23,.28,.045]:platform===sms?[.14,.195,.025]:[.17,.23,.04];
-  const format=platform===ps?'CD jewel case':platform===sat?'CD longbox':platform===pc?'PC big box · floppy disks':platform===sms?'cartridge clamshell':'cartridge carton';
+  const wide=platform===n64||platform===snes,longbox=platform===sat||platform===ps&&name==='Doom';
+  const size=wide?[.252,.178,.041]:longbox?[.16,.23,.027]:platform===ps?[.142,.125,.016]:platform===pc?[.23,.28,.045]:platform===sms?[.14,.195,.025]:[.17,.23,.04];
+  const format=longbox?'CD longbox':platform===ps?'CD jewel case':platform===pc?'PC big box · floppy disks':platform===sms?'cartridge clamshell':'cartridge carton';
   return {name,year,releaseYear:year,region:'North America',platform,format,detail:platform+' · '+year+' · '+format,size,art:cover(platform,title,sub,colors,paint[scene])};
  }
  function game(...args){

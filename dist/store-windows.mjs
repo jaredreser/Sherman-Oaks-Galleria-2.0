@@ -3,7 +3,8 @@ import {SCALE} from './plan.mjs';
 import {createCameraWindow} from './camera-window.mjs';
 import {electronicsStop} from './district-plan.mjs';
 import {stockFor,allStockItems} from './store-stock.mjs';
-import {onNESPhotoReady} from './nes-photo-boxes.mjs';
+import {onRetailImageReady} from './retail-image-atlas.mjs';
+import {softwareDemoScreens,softwareScreensFor} from './software-game-art.mjs';
 
 // Window merchandise, shelf fronts and browsing share illustrations and supplied photos.
 export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering}){
@@ -15,11 +16,11 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
  const up=new T.Vector3(0,1,0),ball=new T.SphereGeometry(1,12,8);
  const rotation=angle=>new T.Quaternion().setFromAxisAngle(up,angle);
  const blank='#e3d9c4',edge='#484541';
- const items=allStockItems;
+ const items=allStockItems,artwork=[...items,...softwareDemoScreens];
  // Keep shelf art in a single texture that fits the minimum WebGL 2 texture limit.
  // The browse panel draws the original artwork directly at its own resolution.
- const columns=Math.ceil(Math.sqrt(items.length)),cell=Math.min(256,Math.floor(2048/columns)),tileScale=cell/256;
- const atlas=document.createElement('canvas');atlas.width=columns*cell;atlas.height=Math.ceil(items.length/columns)*cell;
+ const columns=Math.ceil(Math.sqrt(artwork.length)),cell=Math.min(256,Math.floor(2048/columns)),tileScale=cell/256;
+ const atlas=document.createElement('canvas');atlas.width=columns*cell;atlas.height=Math.ceil(artwork.length/columns)*cell;
  const g=atlas.getContext('2d'),tiles=new Map();
  function faceGeometry(x,y,w,h){
   const face=new T.PlaneGeometry(1,1),uv=face.attributes.uv;
@@ -40,10 +41,15 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   g.fillStyle='#544c49';g.font='15px Arial';g.fillText(item.detail,x+126,y+238,242);
   tiles.set(item,{art:faceGeometry(x,y,252,196),tag:faceGeometry(x,y+199,252,52)});
  });
+ softwareDemoScreens.forEach((screen,i)=>{
+  const index=items.length+i,x=index%columns*256+2,y=Math.floor(index/columns)*256+2;
+  drawArtwork(screen,index);tiles.set(screen,{art:faceGeometry(x,y,252,196)});
+ });
  const tex=new T.CanvasTexture(atlas);tex.name='Shop merchandise and shelf labels';tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
- tex.userData.stockItems=items;tex.userData.atlasColumns=columns;
- onNESPhotoReady(()=>{
-  items.forEach((item,index)=>{if(item.nesPhoto)drawArtwork(item,index)});
+ tex.userData.stockItems=items;tex.userData.demoScreens=softwareDemoScreens;tex.userData.atlasColumns=columns;
+ const sources=new Set(artwork.map(item=>item.coverArt?.atlas||item.atlas).filter(Boolean));
+ for(const source of sources)onRetailImageReady(source,()=>{
+  artwork.forEach((item,index)=>{if((item.coverArt?.atlas||item.atlas)===source)drawArtwork(item,index)});
   tex.needsUpdate=true;
  });
  const print=new T.MeshBasicMaterial({map:tex,toneMapped:false});
@@ -207,7 +213,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
       box(point(u,.10),base+shelf+h/2,w,h,.075,paint(trim),yaw);
       card(item,'art',point(u,.14),base+shelf+h/2,yaw,w-.01,h-.01);
      }
-     card(item,'tag',point(u,.497),base+shelf-.062,yaw,tagWidth,.115);
+     if(id!==238||item.model)card(item,'tag',point(u,.497),base+shelf-.062,yaw,tagWidth,.115);
      if(!item.model && ['comics','games','music','books'].includes(kind)){
       // A second facing and copies behind the featured cover fill out each bay.
       const [w,h,d]=item.size,additional=u+(w+.035)/length;
@@ -219,8 +225,8 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
     }
    }
    if(side===1){
-    // Backlit promotional panels above the merchandise use the same cover art as the racks.
-    const count=Math.min(3,indices.length);
+    // Gameplay stills fill Software Etc.'s CRTs; other shops reuse their cover art.
+    const count=id===238?softwareScreensFor(finish).length:Math.min(3,indices.length);
     for(let i=0;i<count;i++){
      const item=items[indices[Math.floor(i*indices.length/count)]],u=.5+(i-(count-1)/2)*.84/length;
      if(id===238||id===380){
@@ -228,8 +234,11 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
       box(point(u,.18),base+2.06,.51,.05,.35,paint(slat),yaw);
       box(point(u,.22),base+2.30,.59,.45,.31,paint('#46464b'),yaw);
       box(point(u,.381),base+2.31,.51,.352,.02,paint('#161b25'),yaw);
-      const screen=id===238?items[[1,5,9][i]]:item;
-      card(screen,'art',point(u,.394),base+2.32,yaw,.447,.29);
+      if(id===238){
+       const screen=softwareScreensFor(finish)[i],aspect=screen.displayAspect||screen.rect[2]/screen.rect[3];
+       const h=Math.min(.29,.447/aspect);
+       card(screen,'art',point(u,.394),base+2.32,yaw,h*aspect,h);
+      }else card(item,'art',point(u,.394),base+2.32,yaw,.447,.29);
       box(point(u+.225/length,.395),base+2.13,.023,.012,.013,light,yaw);
      }else{
       box(point(u,.093),base+2.29,.62,.51,.056,paint(trim),yaw);
