@@ -1,6 +1,7 @@
 import {ramboBox} from './remembered-games.mjs';
 import {comicStock80,comicStock90} from './stock-comics.mjs';
 import {comicExpansion80,comicExpansion90} from './stock-comics-expanded.mjs';
+import {comicMainstream80,comicMainstream90} from './stock-comics-mainstream.mjs';
 import {applyComicCovers} from './comic-cover-art.mjs';
 import {bookStock1980s} from './stock-books.mjs';
 import {gameStock1980s,gameStock1990s,nesPhotoStock} from './stock-games.mjs';
@@ -25,10 +26,7 @@ const earlyShoes=shoeStock.filter(item=>item.year<1990);
 export const storeStock={
  electronics:{kind:'games',items:lateGames,featured:0,period:'1990s games · consoles and PC'},
  144:{kind:'comics',featured:0,items:comicStock90,wall:'#463f46',trim:'#bb4937',floor:'#827969',
-  headers:['1990s COMICS','COMIC CITY','COLLECTOR BACK ISSUES'],
-  groups:[indices(comicStock90,item=>item.year>=1990&&/X-Men|X-Force|Spider|Marvel/.test(item.name)),
-   indices(comicStock90,item=>item.year>=1990&&!/X-Men|X-Force|Spider|Marvel/.test(item.name)),
-   indices(comicStock90,item=>item.year<1990)],period:'1990s new issues and collector back issues'},
+  period:'1990s new issues and collector back issues'},
  238:{kind:'games',tradeIn:true,featured:Math.max(0,gameStock1990s.findIndex(item=>item.name==='Mortal Kombat Trilogy')),items:gameStock1990s,
   wall:'#374a61',trim:'#286d91',floor:'#62667a',headers:['PLAYSTATION  /  SEGA SATURN','NINTENDO  /  HARDWARE','GENESIS  /  PC GAMES'],
   groups:[indices(gameStock1990s,item=>/PlayStation|Saturn/.test(item.platform)&&!item.model),
@@ -57,10 +55,6 @@ export const originalStock={
  // Sam Goody's later collection does not occupy the early Chipyard bay.
  375:null,
  144:{kind:'comics',featured:0,items:comicStock80,wall:'#463f46',trim:'#bb4937',floor:'#827969',
-  headers:['MARVEL COMICS','COMIC CITY','MORE 1980s COMICS'],
-  groups:[indices(comicStock80,item=>/X-Men|Spider|Secret Wars|G.I.|Transformers/.test(item.name)),
-   indices(comicStock80,item=>/Watchmen|Dark Knight|Turtles|TMNT/.test(item.name)),
-   indices(comicStock80,item=>!/X-Men|Spider|Secret Wars|G.I.|Transformers|Watchmen|Dark Knight|Turtles|TMNT/.test(item.name))],
   period:'1980s comics · Comic City by the first-floor stairs'},
  121:{kind:'books',featured:0,items:bookStock1980s,wall:'#695140',trim:'#754433',floor:'#9a8266',
   headers:['BESTSELLERS','FICTION  /  CLASSICS','SCIENCE  /  IDEAS'],
@@ -121,19 +115,29 @@ applySoftwareGameCovers(allStockItems);
 // Expand Comic City only after establishing all previous catalogue positions.
 // Existing issues keep their identities, order, dates and remembered stories.
 function comicCollection(stock,extra,original){
- const items=[...stock.items,...extra];
+ const items=[...stock.items,...extra.filter(item=>!stock.items.includes(item))];
+ const mainNames=original?['Avengers #223','Fantastic Four #249','Justice League of America #200','Justice League #1','Thor #337','Wolverine #1']:[];
+ const spiderMutants=item=>/X-Men|X-Force|Spider|Marvels/.test(item.name);
  const groups=original?[
-  indices(items,item=>/X-Men|Spider|Secret Wars|G.I.|Transformers/.test(item.name)),
-  indices(items,item=>/Watchmen|Dark Knight|Turtles|TMNT/.test(item.name)),
-  indices(items,item=>!/X-Men|Spider|Secret Wars|G.I.|Transformers|Watchmen|Dark Knight|Turtles|TMNT/.test(item.name))
+  indices(items,spiderMutants),
+  indices(items,item=>mainNames.includes(item.name)),
+  indices(items,item=>!spiderMutants(item)&&!mainNames.includes(item.name))
  ]:[
-  indices(items,item=>item.year>=1990&&/X-Men|X-Force|Spider|Marvel/.test(item.name)),
-  indices(items,item=>item.year>=1990&&!/X-Men|X-Force|Spider|Marvel/.test(item.name)),
+  indices(items,item=>item.year>=1990&&spiderMutants(item)),
+  indices(items,item=>item.year>=1990&&!spiderMutants(item)),
   indices(items,item=>item.year<1990)
  ];
- return {...stock,items,groups};
+ const displayNames=original?['Avengers #223','Fantastic Four #249','Justice League of America #200']:
+  ['Avengers #1 (1998)','Fantastic Four #1 (1998)','JLA #1'];
+ const featuredCovers=displayNames.map(name=>items.findIndex(item=>item.name===name));
+ const headers=original?['SPIDER-MAN  /  X-MEN','COMIC CITY','COMIC BOOK FAVORITES']:
+  ['SPIDER-MAN  /  X-MEN','COMIC CITY','COLLECTOR BACK ISSUES'];
+ return {...stock,items,groups,headers,featuredCovers};
 }
-originalStock[144]=comicCollection(originalStock[144],comicExpansion80,true);
-storeStock[144]=comicCollection(storeStock[144],comicExpansion90,false);
+originalStock[144]=comicCollection(originalStock[144],[...comicExpansion80,...comicMainstream80],true);
+storeStock[144]=comicCollection(storeStock[144],[...comicExpansion90,...comicMainstream90],false);
 allStockItems.push(...comicExpansion80,...comicExpansion90);
+// Two mainstream issues occupy the explicitly replaced old slots. The other
+// ten append after all established catalogue positions.
+for(const item of [...comicMainstream80,...comicMainstream90])if(!allStockItems.includes(item))allStockItems.push(item);
 applyComicCovers([...originalStock[144].items,...storeStock[144].items]);

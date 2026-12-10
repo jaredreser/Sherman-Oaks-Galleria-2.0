@@ -119,6 +119,17 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   sign(pt(-1.64,.30),pt(1.64,.30),2.62,.17,finish==='brick'?'1980s  /  CARTRIDGES & COMPUTERS':'1990s  /  CONSOLES & PC GAMES',0);
  }
  const light=material('Retail strip lights',0xffe5b5,{emissive:0xffe8c6,emissiveIntensity:.88});
+ const longBoxBody=material('Comic long-box cardboard',0xe8e1d2);
+ const longBoxLid=material('Comic long-box lids',0xf3eedf);
+ const longBoxHandle=material('Comic long-box handholds',0x5a554b);
+ function closedComicLongBox(rack,u,y){
+  const {point,yaw,length}=rack,depth=.28;
+  // These closed props have no product artwork or interaction. The long axis
+  // follows the wall, within its existing 0.57 m shelf collision strip.
+  box(point(u,depth),y+.135,.90,.27,.28,longBoxBody,yaw);
+  box(point(u,depth),y+.2825,.94,.035,.32,longBoxLid,yaw);
+  for(const end of [-1,1])box(point(u+end*.451/length,depth),y+.15,.004,.035,.10,longBoxHandle,yaw);
+ }
  // Stock below the eye-level shelves gives each shop its own display furniture.
  function bins(id,kind,item,rack,u,y,k){
   const {point,yaw}=rack,p=(x,z)=>point(u+x/rack.length,z);
@@ -176,14 +187,18 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    span(.22,.39,.43,.22,paint(wood?'#664731':'#44454a'));
    span(.44,.07,.47,.24,paint(blank));
    const binsAcross=Math.max(2,Math.floor((length-.65)/.58));
-   for(let i=0;i<binsAcross;i++){
-    const u=.5+((i+.5)/binsAcross-.5)*(1-1.02/length);
-    if(consoleWall)continue; // Keep the central hardware display clear of game boxes.
-    bins(id,kind,items[indices[i%indices.length]],rack,u,base+.477,i);
-    if(kind==='comics'&&finish==='photo'&&indices.some(j=>/Inferno/.test(items[j].name))&&i===0){
+   if(kind==='comics'){
+    for(const u of side===1?[.30,.70]:[.5])closedComicLongBox(rack,u,base+.477);
+    if(finish==='photo'&&indices.some(j=>/Inferno/.test(items[j].name))){
+     // Retain the established marker next to the upright Inferno back issue.
+     const u=.5+(.5/binsAcross-.5)*(1-1.02/length);
      box(point(u,.20),base+.93,.42,.13,.025,paint('#fdedb6'),yaw);
      sign(point(u-.18/length,.215),point(u+.18/length,.215),base+.93,.071,'INFERNO  /  BACK ISSUES',0);
     }
+   }else for(let i=0;i<binsAcross;i++){
+    const u=.5+((i+.5)/binsAcross-.5)*(1-1.02/length);
+    if(consoleWall)continue; // Keep the central hardware display clear of game boxes.
+    bins(id,kind,items[indices[i%indices.length]],rack,u,base+.477,i);
    }
    if(consoleWall){
     // One prominent instance of each console sits at the front of a raised
@@ -235,9 +250,10 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    }
    if(side===1){
     // Gameplay stills fill Software Etc.'s CRTs; other shops reuse their cover art.
-    const count=id===238?softwareScreensFor(finish).length:Math.min(3,indices.length);
+    const featured=id===144?stock.featuredCovers:null;
+    const count=id===238?softwareScreensFor(finish).length:featured?.length||Math.min(3,indices.length);
     for(let i=0;i<count;i++){
-     const item=items[indices[Math.floor(i*indices.length/count)]],u=.5+(i-(count-1)/2)*.84/length;
+     const item=items[featured?featured[i]:indices[Math.floor(i*indices.length/count)]],u=.5+(i-(count-1)/2)*.84/length;
      if(id===238||id===380){
       // CRT demo monitors sit on steel wall brackets above the hardware.
       box(point(u,.18),base+2.06,.51,.05,.35,paint(slat),yaw);

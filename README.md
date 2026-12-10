@@ -1,7 +1,26 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Actual comic covers and an expanded Comic City collection (release 150)
+## Mainstream comic collections and closed long boxes (release 151)
+
+Comic City replaces **Watchmen #1** and **The Dark Knight Returns #1** with more mainstream superhero comics. **Twelve new original cover fronts** bring the shop to **20 issues in the 1980s** and **24 in the 1990s**. The existing Spider-Man and X-Men selections, Justice League #1 (1987), and the remembered Inferno back issue remain.
+
+| Collection | Added issues |
+| --- | --- |
+| 1980s | Avengers #223; Fantastic Four #249; Thor #337; Justice League of America #200; The New Teen Titans #1; The Flash #323 |
+| 1990s | Avengers #1 (1998); Fantastic Four #1 (1998); Captain America #444; JLA #1; The Flash #92; Green Lantern #48 |
+
+The two 1998 Heroes Return series labels identify the editions; their reader details distinguish the 1998 cover dates from late-1997 on-sale dates. All additions belong to their respective decade collections. Exact print editions and dates are recorded in the [source manifest](tools/reference/comic-artwork-151-sources.json).
+
+Avengers, Fantastic Four and Justice League/JLA receive prominent central displays. The lower displays now have **four closed cardboard long boxes in each era**, with fitted lids and dark handholds. These are simple static props, without individual comic contents or interaction prompts. They remain within the existing shelf strips and leave the aisle and entrances clear. Upright shelves continue to display every issue in the collection, with the original artwork proportions and no redundant individual title signs.
+
+The twelve additions join the 32 retained fronts in one **1280 × 1932 WebP sheet of 909,202 bytes**, less than 1 MB for all 44 covers. Each cover is reduced to fit **192 × 272 pixels**. The entire sheet adds only 223,162 image bytes compared with release 150, and all 32 retained source crops remain exact. The [crop receipt](tools/reference/comic-artwork-151.json) records original image hashes and exact crop geometry. Full-resolution sources are not deployed. The shared merchandise texture is now **2040 × 2040**, still a single texture. The two explicitly replaced catalogue positions are reused, preserving the other 200 existing positions; ten additional positions bring the complete merchandise catalogue to 212.
+
+The [four-view preview](tools/reference/comic-collection-151-preview.jpg) shows both central superhero displays, the long boxes, early favorites and the retained Spider-Man/X-Men shelves. The [verification receipt](tools/reference/comic-collection-151-checks.json) records 109 artwork crop checks, actual reader refreshes, all 44 upright issue displays, exact center-frame selections, closed-box bounds and contents checks, 3,060 walking samples, 216 shelf samples, 20 stable era changes and the self-contained offline export. Six production-scene views were reviewed. All 24 other store/era configurations, including Software Etc., are unchanged. Native lighting is approximate; no physical-device performance measurement is claimed.
+
+Open [1980s Comic City](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#inside-comic-city) or [1990s Comic City](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#inside-comic-city).
+
+## Previous update: Actual comic covers and an expanded Comic City collection (release 150)
 
 Comic City now uses **actual published cover artwork for all 34 issues**. The 26 existing illustrated fronts are replaced with source scans, and eight additional issues expand the Amazing Spider-Man and Uncanny X-Men selections. The original issue identities, release dates, stories and era placements are retained, including **Uncanny X-Men #241: Inferno** in the later store's collector back issues.
 

@@ -1,0 +1,785 @@
+{
+  "release": 151,
+  "production": {
+    "modules": 328,
+    "moduleDigest": "6ab7ec83733936ba265aa60936b9fd5b1c4069379b0f998cf025c606d2183155"
+  },
+  "inventory": {
+    "originalComics": 20,
+    "laterComics": 24,
+    "groups": {
+      "brick": [
+        6,
+        6,
+        8
+      ],
+      "photo": [
+        8,
+        12,
+        4
+      ]
+    },
+    "catalogueItems": 212,
+    "softwareProducts": {
+      "brick": 27,
+      "photo": 36
+    },
+    "additions": [
+      {
+        "name": "Avengers #223",
+        "year": 1982,
+        "coverYear": 1982,
+        "era": "1980s",
+        "detail": "Marvel \u00b7 1982 original issue."
+      },
+      {
+        "name": "Fantastic Four #249",
+        "year": 1982,
+        "coverYear": 1982,
+        "era": "1980s",
+        "detail": "Marvel \u00b7 1982 original issue."
+      },
+      {
+        "name": "Thor #337",
+        "year": 1983,
+        "coverYear": 1983,
+        "era": "1980s",
+        "detail": "Marvel \u00b7 1983 original issue."
+      },
+      {
+        "name": "Justice League of America #200",
+        "year": 1981,
+        "coverYear": 1982,
+        "era": "1980s",
+        "detail": "DC Comics \u00b7 Released in 1981; March 1982 cover."
+      },
+      {
+        "name": "The New Teen Titans #1",
+        "year": 1980,
+        "coverYear": 1980,
+        "era": "1980s",
+        "detail": "DC Comics \u00b7 Original 1980 series \u00b7 November 1980 cover."
+      },
+      {
+        "name": "The Flash #323",
+        "year": 1983,
+        "coverYear": 1983,
+        "era": "1980s",
+        "detail": "DC Comics \u00b7 July 1983 cover."
+      },
+      {
+        "name": "Avengers #1 (1998)",
+        "year": 1997,
+        "coverYear": 1998,
+        "era": "1990s",
+        "detail": "Marvel \u00b7 1998 series \u00b7 Released in 1997; February 1998 cover."
+      },
+      {
+        "name": "Fantastic Four #1 (1998)",
+        "year": 1997,
+        "coverYear": 1998,
+        "era": "1990s",
+        "detail": "Marvel \u00b7 1998 series \u00b7 Released in 1997; January 1998 cover."
+      },
+      {
+        "name": "Captain America #444",
+        "year": 1995,
+        "coverYear": 1995,
+        "era": "1990s",
+        "detail": "Marvel \u00b7 October 1995 cover."
+      },
+      {
+        "name": "JLA #1",
+        "year": 1996,
+        "coverYear": 1997,
+        "era": "1990s",
+        "detail": "DC Comics \u00b7 Released in 1996; January 1997 cover."
+      },
+      {
+        "name": "The Flash #92",
+        "year": 1994,
+        "coverYear": 1994,
+        "era": "1990s",
+        "detail": "DC Comics \u00b7 July 1994 cover."
+      },
+      {
+        "name": "Green Lantern #48",
+        "year": 1993,
+        "coverYear": 1994,
+        "era": "1990s",
+        "detail": "DC Comics \u00b7 Released in 1993; January 1994 cover."
+      }
+    ]
+  },
+  "focusedChecks": [
+    {
+      "name": "artwork-reader-comic-displays",
+      "command": "node tools/check-nes-photo-boxes.mjs",
+      "status": "passed",
+      "metrics": {
+        "sourceImages": 4,
+        "gameCovers": 59,
+        "comicCovers": 44,
+        "gameplayScreens": 6,
+        "photos1980s": 15,
+        "photos1990s": 0,
+        "catalogueItems": 212,
+        "atlasSize": [
+          2040,
+          2040
+        ],
+        "gpuTextures": 1,
+        "longBoxesPerEra": 4,
+        "longBoxComponents": 32,
+        "featuredComicNames": {
+          "brick": [
+            "Avengers #223",
+            "Fantastic Four #249",
+            "Justice League of America #200"
+          ],
+          "photo": [
+            "Avengers #1 (1998)",
+            "Fantastic Four #1 (1998)",
+            "JLA #1"
+          ]
+        }
+      },
+      "stdout": "All 15 supplied photos, 44 further game covers, 44 original comic covers and six gameplay crops passed with original aspect ratios.\nBoth eras show one prominent instance of each console, centered under the TVs with clear labels and unchanged collision bounds.\nEvery comic remains upright with its source proportions; center frames feature Avengers, Fantastic Four and Justice League/JLA.\nEach era has four closed long boxes with fitted lids and handholds inside existing shelf strips; the Inferno marker remains.\nFour delayed sources repainted the same shelf texture and open reader without changing the selection.\n{\"sourceImages\":4,\"gameCovers\":59,\"comicCovers\":44,\"gameplayScreens\":6,\"photos1980s\":15,\"photos1990s\":0,\"catalogueItems\":212,\"atlasSize\":[2040,2040],\"gpuTextures\":1,\"longBoxesPerEra\":4,\"longBoxComponents\":32,\"featuredComicNames\":{\"brick\":[\"Avengers #223\",\"Fantastic Four #249\",\"Justice League of America #200\"],\"photo\":[\"Avengers #1 (1998)\",\"Fantastic Four #1 (1998)\",\"JLA #1\"]}}\n",
+      "coverage": [
+        "109 exact source crop renders: 44 comics, 59 games and six TV frames",
+        "All twelve source names and release/cover years match provenance",
+        "Each of 44 comics has an upright shelf cover with original aspect",
+        "Mainstream center frames show Avengers, Fantastic Four and Justice League/JLA",
+        "Four closed long boxes per era with fitted lids and handholds inside existing shelf strips",
+        "No lower box comic contents, redundant comic labels or removed title art",
+        "Four delayed sources repaint the same GPU texture; the open Inferno reader preserves title, details and selection",
+        "Software console bounds, hardware labels, game covers and demo frames remain"
+      ]
+    },
+    {
+      "name": "production-retail-geometry",
+      "command": "node tools/check-retail-eras.mjs",
+      "status": "passed",
+      "metrics": {
+        "catalogueItems": 212,
+        "visible1980s": 108,
+        "visible1990s": 124,
+        "atlasSize": [
+          2040,
+          2040
+        ],
+        "merchandiseTriangles": 2196,
+        "shelfSamples": 216,
+        "floorSamples": 3060,
+        "totalCanvases": 310
+      },
+      "stdout": "Production buildMall passed: merchandise UVs match each era; Comic City shows every comic cover; Software Etc. retains its covers, console labels and gameplay stills.\nShared Comic City/Software Etc./KB Toys, original B. Dalton books/Licorice Pizza, and later Sam Goody passed.\nEra selection, the explicit original-shop NES collection, complete shelf groups, Robinson\u2019s endcap and shelf collisions passed.\nTwenty era flips preserved scene, geometry, buffer, material, texture and canvas identities.\n{\"catalogueItems\":212,\"visible1980s\":108,\"visible1990s\":124,\"atlasSize\":[2040,2040],\"merchandiseTriangles\":2196,\"shelfSamples\":216,\"floorSamples\":3060,\"totalCanvases\":310}\nThis is a Node geometry/state regression check, not a GPU render or visual-appearance test.\n",
+      "coverage": [
+        "Actual visible merchandise UVs match selected stock in both eras",
+        "Every comic and game cover is physically displayed",
+        "Existing doors, aisles and shelf collision samples are clear",
+        "20 era flips preserve scene, geometry, buffer, material, texture and canvas identities"
+      ]
+    }
+  ],
+  "preservation": {
+    "pass": true,
+    "baselineCatalogue": 202,
+    "catalogue": 212,
+    "retainedMetadataAndIndices": 200,
+    "replacements": [
+      {
+        "index": 137,
+        "before": "Watchmen #1",
+        "after": "Avengers #223"
+      },
+      {
+        "index": 138,
+        "before": "The Dark Knight Returns #1",
+        "after": "Fantastic Four #249"
+      }
+    ],
+    "appended": [
+      "Thor #337",
+      "Justice League of America #200",
+      "The New Teen Titans #1",
+      "The Flash #323",
+      "Avengers #1 (1998)",
+      "Fantastic Four #1 (1998)",
+      "Captain America #444",
+      "JLA #1",
+      "The Flash #92",
+      "Green Lantern #48"
+    ],
+    "unchangedStoreEras": 24,
+    "unchangedComicCrops": 32,
+    "comicCounts": {
+      "brick": 20,
+      "photo": 24
+    },
+    "softwareCounts": [
+      27,
+      36
+    ],
+    "unchangedFiles": {
+      "dist/game-art-data.mjs": "3241fe2f3f2c6ebe59d82079fee599d1562a02b7217d17d34d0e99751e49d68c",
+      "dist/nes-photo-boxes.mjs": "bae780db0ddd9b112982bad7853a7d8ef90b487d6b07139b42d0d9d807932f00",
+      "dist/software-game-art.mjs": "a202268be0314aa8d9ed430f00714eeecc377dbe13283b91e2c129f138510bd7",
+      "dist/retail-image-atlas.mjs": "9b1f9118855fb0aa6c148ee69eb3fcf2e8deca8e347c05b11923b47064a2e296",
+      "dist/stock-games.mjs": "3c00378d9edeab6c905a16adc9c0db546b43ba3885ba7b2a4ea678b8efb9c99a",
+      "dist/stock-games-1990s.mjs": "e98c720b7390fcfba2d00f0d0edc0f6f19712cc49472a523beb23dbd04ccc12d",
+      "dist/game-art/game-covers.webp": "8865adba0407bac3cd4c8b051ee47d52b820b985386cc297c79b6fabf266fea7",
+      "dist/game-art/game-screens.webp": "1731d4f65b470049a82429069d7abecd3e1fceb86defe13ae25f5f4cfd24e20d",
+      "dist/game-art/nes-boxes.webp": "c4616f6033eb8182a580c279ff6a75e4eb222b9125ad3171eea08ff83c271f67",
+      "dist/walk.mjs": "cb41a472a01db4666055f4536d46b0d5c557234760a2fe7a53eac3c4bdd0b9ad",
+      "dist/plan.mjs": "a7392d2e1607d3c8f6ebd68f438a4485a88f69f7e3f4472579c1fcfcf0467f37",
+      "dist/architecture.mjs": "0606975678af17943235ddaa10b5128be97f36dfa7560394683290fb28409b72"
+    }
+  },
+  "offline": {
+    "command": "node tools/build-preview.mjs /workspace/scratch/7fc1953ed0a1/galleria151-review/offline-preview.html",
+    "status": "passed",
+    "file": "/workspace/scratch/7fc1953ed0a1/galleria151-review/offline-preview.html",
+    "bytes": 69664388,
+    "sha256": "a3cd830ccff52c988f57993c9dc97b879add4c104ee66ea778f5e25673312cff",
+    "modules": 327,
+    "embeddedArtworkAtlases": 4,
+    "sourceHashes": [
+      {
+        "module": "nes-photo-boxes.mjs",
+        "bytes": 200552,
+        "sha256": "c4616f6033eb8182a580c279ff6a75e4eb222b9125ad3171eea08ff83c271f67"
+      },
+      {
+        "module": "game-art-data.mjs",
+        "bytes": 618226,
+        "sha256": "8865adba0407bac3cd4c8b051ee47d52b820b985386cc297c79b6fabf266fea7"
+      },
+      {
+        "module": "game-art-data.mjs",
+        "bytes": 174844,
+        "sha256": "1731d4f65b470049a82429069d7abecd3e1fceb86defe13ae25f5f4cfd24e20d"
+      },
+      {
+        "module": "comic-art-data.mjs",
+        "bytes": 909202,
+        "sha256": "0e1c635949163f5de6cf38d9f9ffc73027bb41855f2fdf70098f2800a95c442a"
+      }
+    ],
+    "newMainstreamModuleIncluded": true,
+    "removedComicArtAbsent": true,
+    "closedLongBoxesIncluded": true,
+    "unresolvedArtworkPaths": false
+  },
+  "diffCheck": {
+    "command": "git diff --check",
+    "status": "passed"
+  },
+  "cameraFile": "/workspace/scratch/7fc1953ed0a1/galleria151-review/cameras.json",
+  "ownedRuntimeFiles": [
+    "dist/stock-comics-mainstream.mjs",
+    "dist/stock-comics.mjs",
+    "dist/store-stock.mjs",
+    "dist/store-windows.mjs"
+  ],
+  "ownedToolFiles": [
+    "tools/check-nes-photo-boxes.mjs",
+    "tools/check-retail-eras.mjs"
+  ],
+  "limitations": [
+    "Native production-scene renders use approximate lighting, without local shadows.",
+    "Node geometry and image checks do not measure browser GPU performance or physical-device frame rate or memory.",
+    "Live publication is verified separately after this release receipt is committed."
+  ],
+  "comicAtlas": {
+    "width": 1280,
+    "height": 1932,
+    "bytes": 909202,
+    "sha256": "0e1c635949163f5de6cf38d9f9ffc73027bb41855f2fdf70098f2800a95c442a",
+    "entries": 44
+  },
+  "artwork": {
+    "covers": 44,
+    "retainedCropsExact": 32,
+    "newCovers": 12,
+    "removedCovers": [
+      "Watchmen #1",
+      "The Dark Knight Returns #1"
+    ],
+    "atlas": {
+      "file": "dist/comic-art/comic-covers.webp",
+      "width": 1280,
+      "height": 1932,
+      "bytes": 909202,
+      "sha256": "0e1c635949163f5de6cf38d9f9ffc73027bb41855f2fdf70098f2800a95c442a",
+      "gutter": 2,
+      "encoding": "WebP quality82",
+      "entries": 44
+    },
+    "rawSourceBytes": 43914835,
+    "bytesAddedSince150": 223162,
+    "visuallyReviewedNewCovers": 12,
+    "sourceManifest": "comic-artwork-151-sources.json",
+    "cropReceipt": "comic-artwork-151.json"
+  },
+  "nativeReview": {
+    "reviewedFrames": 6,
+    "productionModuleDigest": "6ab7ec83733936ba265aa60936b9fd5b1c4069379b0f998cf025c606d2183155",
+    "cameras": {
+      "comics-marvel-1980s": {
+        "eye": [
+          4.698954504518281,
+          1.68,
+          -7.510645398825682
+        ],
+        "look": [
+          3.1625119453235335,
+          1.55,
+          -9.35437646985938
+        ],
+        "fov": 65,
+        "near": 0.14,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      },
+      "comics-featured-1980s": {
+        "eye": [
+          4.133031495214877,
+          1.68,
+          -6.518359579345738
+        ],
+        "look": [
+          6.360873206047266,
+          1.55,
+          -8.374894338372728
+        ],
+        "fov": 65,
+        "near": 0.14,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      },
+      "comics-classics-1980s": {
+        "eye": [
+          5.21110202424987,
+          1.68,
+          -6.896068375147783
+        ],
+        "look": [
+          6.7475445834446175,
+          1.55,
+          -5.0523373041140855
+        ],
+        "fov": 65,
+        "near": 0.14,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      },
+      "comics-marvel-1990s": {
+        "eye": [
+          4.698954504518281,
+          1.68,
+          -7.510645398825682
+        ],
+        "look": [
+          3.1625119453235335,
+          1.55,
+          -9.35437646985938
+        ],
+        "fov": 65,
+        "near": 0.14,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      },
+      "comics-featured-1990s": {
+        "eye": [
+          4.133031495214877,
+          1.68,
+          -6.518359579345738
+        ],
+        "look": [
+          6.360873206047266,
+          1.55,
+          -8.374894338372728
+        ],
+        "fov": 65,
+        "near": 0.14,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      },
+      "comics-backissues-1990s": {
+        "eye": [
+          5.21110202424987,
+          1.68,
+          -6.896068375147783
+        ],
+        "look": [
+          6.7475445834446175,
+          1.55,
+          -5.0523373041140855
+        ],
+        "fov": 65,
+        "near": 0.14,
+        "far": 2250,
+        "area": "indoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    "captures": [
+      {
+        "era": "brick",
+        "sourceModuleDigest": "6ab7ec83733936ba265aa60936b9fd5b1c4069379b0f998cf025c606d2183155",
+        "moduleCount": 328,
+        "assetHashes": {
+          "vendor/shop-type/court-block.woff": "3f8b11595264675e28bfd0b3ecefb3f3b51e4d4fc6ab4f8f098bf02945b1c4f5",
+          "vendor/shop-type/court-script.woff": "882d7382d924b851aea4be70e088078f0899130c2802820154f294cae9c3ad18",
+          "vendor/shop-type/court-geometric.woff": "a456244cab98f95aa504d5539fa478c7a2e0aede4b4f664115feffe1789f43db",
+          "comic-art/comic-covers.webp": "0e1c635949163f5de6cf38d9f9ffc73027bb41855f2fdf70098f2800a95c442a",
+          "game-art/game-covers.webp": "8865adba0407bac3cd4c8b051ee47d52b820b985386cc297c79b6fabf266fea7",
+          "game-art/nes-boxes.webp": "c4616f6033eb8182a580c279ff6a75e4eb222b9125ad3171eea08ff83c271f67",
+          "game-art/game-screens.webp": "1731d4f65b470049a82429069d7abecd3e1fceb86defe13ae25f5f4cfd24e20d",
+          "billboard-images/karate.webp": "b2a44a27a83747f8c30caf40897f2013fa32f442b5bba438c3176f2598d05ceb",
+          "billboard-images/angelyne.webp": "2f60992c1357833b0ca52524bec57d2bdb426db2966847575dc085beb986dbb9",
+          "billboard-images/power-106.webp": "5f1e8cb4418ff863314a719be46fe3b2d879072dce89938031fb2a12a9a314b1",
+          "billboard-images/universal.webp": "6ee0644df0d32d76d8bab9718352f3fce703bbc143202208cdce42436f3943cb",
+          "billboard-images/cadillac.webp": "b6c7e03192c6065ddd6df4119e68e9c0a1f0894d2acea3daf92ffc8f0bba0df0",
+          "billboard-images/secession.webp": "dbbf925ba9d1a766389d04bd542ed3229f548ef7071fd6f73eacc9a48792ad8d",
+          "billboard-images/gta-sherman-oaks.webp": "cfbdcbaee119f866b4f1422449ae9ef931adf4dc0297de411d8b1aa012503413",
+          "artwork/pioneer-chicken-sign.webp": "63542b10f265c56d050bc80f1db0fabc3f309c87d1055d7cbb8d0f1f2cdd61e0",
+          "valley-college-art/institutional.png": "4277974989d5c7160d68bda35404a6a1d6d556e6a57d864183222306eee5ef15",
+          "valley-college-art/athletics.jpeg": "8d7d2febb01210d160086cb087f6afeb752ab649047fad70e2c88c356297579c",
+          "artwork/st-cyril-ornament.webp": "3e3d35ac294b64f2e0e673ff58092c88592d30683ff4c7d905701dc48e8875a2",
+          "vehicle-art/montana-realty.jpeg": "9c103fa1ff5fa998ad6c51de1ae6914259499f8ef3e6763e43858cf45ce48185"
+        },
+        "render": {
+          "schema": 1,
+          "scene": "/workspace/scratch/7fc1953ed0a1/galleria151-review/brick",
+          "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "glesVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+          "depthBits": 24,
+          "renderSize": [
+            1920,
+            1152
+          ],
+          "outputSize": [
+            960,
+            576
+          ],
+          "diagnostics": {
+            "records": 1555,
+            "vertices": 6044031,
+            "triangles": 2014677,
+            "lineSegments": 0,
+            "validBounds": true,
+            "boundsMetres": [
+              [
+                -1267.9000244140625,
+                -5.360000133514404,
+                -1548.449951171875
+              ],
+              [
+                1398.0999755859375,
+                172.57164001464844,
+                1391.9000244140625
+              ]
+            ],
+            "geometrySha256": "2de536edd74ca25bb4ec15e570a8998d6226e0a090c92ba0436f73667136b2cc",
+            "sceneJsonSha256": "e2503c89555186a2c6e331c05bbf40f220a15de1255499d6800ffd144a87b228",
+            "textures": 303
+          },
+          "manifest": {
+            "verified": true,
+            "manifestSha256": "a9890f30023cfc89ae14072b19ae6c22034cfefb48cb14b6687d52abd601ae4d",
+            "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+            "era": "brick",
+            "files": {
+              "modules": 328,
+              "assets": 19,
+              "outputs": 306
+            }
+          },
+          "frames": [
+            {
+              "id": "comics-marvel-1980s",
+              "file": "/workspace/scratch/7fc1953ed0a1/galleria151-review/frames/brick-comics-marvel-1980s-day.png",
+              "lighting": "indoor-day",
+              "camera": {
+                "eye": [
+                  4.698954504518281,
+                  1.68,
+                  -7.510645398825682
+                ],
+                "look": [
+                  3.1625119453235335,
+                  1.55,
+                  -9.35437646985938
+                ],
+                "fov": 65,
+                "near": 0.14,
+                "far": 2250,
+                "area": "indoor",
+                "mode": "day",
+                "lensShift": 0
+              },
+              "sha256": "a9759c5632f58be11864aebe494a402f10496191e8c587a2576174d56cc1aeba"
+            },
+            {
+              "id": "comics-featured-1980s",
+              "file": "/workspace/scratch/7fc1953ed0a1/galleria151-review/frames/brick-comics-featured-1980s-day.png",
+              "lighting": "indoor-day",
+              "camera": {
+                "eye": [
+                  4.133031495214877,
+                  1.68,
+                  -6.518359579345738
+                ],
+                "look": [
+                  6.360873206047266,
+                  1.55,
+                  -8.374894338372728
+                ],
+                "fov": 65,
+                "near": 0.14,
+                "far": 2250,
+                "area": "indoor",
+                "mode": "day",
+                "lensShift": 0
+              },
+              "sha256": "092ee282424bb643d0ea5d8946010041e222fdf4d60ec254af9a31daa13e5c3c"
+            },
+            {
+              "id": "comics-classics-1980s",
+              "file": "/workspace/scratch/7fc1953ed0a1/galleria151-review/frames/brick-comics-classics-1980s-day.png",
+              "lighting": "indoor-day",
+              "camera": {
+                "eye": [
+                  5.21110202424987,
+                  1.68,
+                  -6.896068375147783
+                ],
+                "look": [
+                  6.7475445834446175,
+                  1.55,
+                  -5.0523373041140855
+                ],
+                "fov": 65,
+                "near": 0.14,
+                "far": 2250,
+                "area": "indoor",
+                "mode": "day",
+                "lensShift": 0
+              },
+              "sha256": "b4a50194c48025b3b7ca234bc2b3417c0f3fbe34a583166f578d602635f5f6bd"
+            }
+          ],
+          "maskRegex": null,
+          "rendererSha256": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+          "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+          "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af",
+          "projection": "Separate float32 view/projection; production .14m near and2250m far unless camera overrides.",
+          "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+        }
+      },
+      {
+        "era": "photo",
+        "sourceModuleDigest": "6ab7ec83733936ba265aa60936b9fd5b1c4069379b0f998cf025c606d2183155",
+        "moduleCount": 328,
+        "assetHashes": {
+          "vendor/shop-type/court-block.woff": "3f8b11595264675e28bfd0b3ecefb3f3b51e4d4fc6ab4f8f098bf02945b1c4f5",
+          "vendor/shop-type/court-script.woff": "882d7382d924b851aea4be70e088078f0899130c2802820154f294cae9c3ad18",
+          "vendor/shop-type/court-geometric.woff": "a456244cab98f95aa504d5539fa478c7a2e0aede4b4f664115feffe1789f43db",
+          "comic-art/comic-covers.webp": "0e1c635949163f5de6cf38d9f9ffc73027bb41855f2fdf70098f2800a95c442a",
+          "game-art/game-covers.webp": "8865adba0407bac3cd4c8b051ee47d52b820b985386cc297c79b6fabf266fea7",
+          "game-art/nes-boxes.webp": "c4616f6033eb8182a580c279ff6a75e4eb222b9125ad3171eea08ff83c271f67",
+          "game-art/game-screens.webp": "1731d4f65b470049a82429069d7abecd3e1fceb86defe13ae25f5f4cfd24e20d",
+          "billboard-images/karate.webp": "b2a44a27a83747f8c30caf40897f2013fa32f442b5bba438c3176f2598d05ceb",
+          "billboard-images/angelyne.webp": "2f60992c1357833b0ca52524bec57d2bdb426db2966847575dc085beb986dbb9",
+          "billboard-images/power-106.webp": "5f1e8cb4418ff863314a719be46fe3b2d879072dce89938031fb2a12a9a314b1",
+          "billboard-images/universal.webp": "6ee0644df0d32d76d8bab9718352f3fce703bbc143202208cdce42436f3943cb",
+          "billboard-images/cadillac.webp": "b6c7e03192c6065ddd6df4119e68e9c0a1f0894d2acea3daf92ffc8f0bba0df0",
+          "billboard-images/secession.webp": "dbbf925ba9d1a766389d04bd542ed3229f548ef7071fd6f73eacc9a48792ad8d",
+          "billboard-images/gta-sherman-oaks.webp": "cfbdcbaee119f866b4f1422449ae9ef931adf4dc0297de411d8b1aa012503413",
+          "artwork/pioneer-chicken-sign.webp": "63542b10f265c56d050bc80f1db0fabc3f309c87d1055d7cbb8d0f1f2cdd61e0",
+          "valley-college-art/institutional.png": "4277974989d5c7160d68bda35404a6a1d6d556e6a57d864183222306eee5ef15",
+          "valley-college-art/athletics.jpeg": "8d7d2febb01210d160086cb087f6afeb752ab649047fad70e2c88c356297579c",
+          "artwork/st-cyril-ornament.webp": "3e3d35ac294b64f2e0e673ff58092c88592d30683ff4c7d905701dc48e8875a2",
+          "vehicle-art/montana-realty.jpeg": "9c103fa1ff5fa998ad6c51de1ae6914259499f8ef3e6763e43858cf45ce48185"
+        },
+        "render": {
+          "schema": 1,
+          "scene": "/workspace/scratch/7fc1953ed0a1/galleria151-review/photo",
+          "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "glesVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+          "depthBits": 24,
+          "renderSize": [
+            1920,
+            1152
+          ],
+          "outputSize": [
+            960,
+            576
+          ],
+          "diagnostics": {
+            "records": 1596,
+            "vertices": 6236256,
+            "triangles": 2078752,
+            "lineSegments": 0,
+            "validBounds": true,
+            "boundsMetres": [
+              [
+                -1267.9000244140625,
+                -5.360000133514404,
+                -1548.449951171875
+              ],
+              [
+                1398.0999755859375,
+                172.57164001464844,
+                1391.9000244140625
+              ]
+            ],
+            "geometrySha256": "6d930e11924569df221c9d4fef9e23fb1cba442a48d1483b7be909e45cb60a74",
+            "sceneJsonSha256": "0fccddd5a011bee0169601fed16342032ea7732ffce359180d6bc3d5b85c0e87",
+            "textures": 309
+          },
+          "manifest": {
+            "verified": true,
+            "manifestSha256": "d3e81d1ec58f1bef301f9e53134055a23e6539ede5bd6439c4e514d1787961da",
+            "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+            "era": "photo",
+            "files": {
+              "modules": 328,
+              "assets": 19,
+              "outputs": 312
+            }
+          },
+          "frames": [
+            {
+              "id": "comics-marvel-1990s",
+              "file": "/workspace/scratch/7fc1953ed0a1/galleria151-review/frames/photo-comics-marvel-1990s-day.png",
+              "lighting": "indoor-day",
+              "camera": {
+                "eye": [
+                  4.698954504518281,
+                  1.68,
+                  -7.510645398825682
+                ],
+                "look": [
+                  3.1625119453235335,
+                  1.55,
+                  -9.35437646985938
+                ],
+                "fov": 65,
+                "near": 0.14,
+                "far": 2250,
+                "area": "indoor",
+                "mode": "day",
+                "lensShift": 0
+              },
+              "sha256": "823016b92c061fac4c821d1a51db34cb7ebad8868f803f84c6479aa55e95ba96"
+            },
+            {
+              "id": "comics-featured-1990s",
+              "file": "/workspace/scratch/7fc1953ed0a1/galleria151-review/frames/photo-comics-featured-1990s-day.png",
+              "lighting": "indoor-day",
+              "camera": {
+                "eye": [
+                  4.133031495214877,
+                  1.68,
+                  -6.518359579345738
+                ],
+                "look": [
+                  6.360873206047266,
+                  1.55,
+                  -8.374894338372728
+                ],
+                "fov": 65,
+                "near": 0.14,
+                "far": 2250,
+                "area": "indoor",
+                "mode": "day",
+                "lensShift": 0
+              },
+              "sha256": "73702d47472725fa39a5516fd0bcf6b3e77d17ee147a1508fd0b2208fa5c2ca1"
+            },
+            {
+              "id": "comics-backissues-1990s",
+              "file": "/workspace/scratch/7fc1953ed0a1/galleria151-review/frames/photo-comics-backissues-1990s-day.png",
+              "lighting": "indoor-day",
+              "camera": {
+                "eye": [
+                  5.21110202424987,
+                  1.68,
+                  -6.896068375147783
+                ],
+                "look": [
+                  6.7475445834446175,
+                  1.55,
+                  -5.0523373041140855
+                ],
+                "fov": 65,
+                "near": 0.14,
+                "far": 2250,
+                "area": "indoor",
+                "mode": "day",
+                "lensShift": 0
+              },
+              "sha256": "050d325b9871b0462d0c1afd312a04ec1903f2ffcd7d84e9e5f5666447a22bdc"
+            }
+          ],
+          "maskRegex": null,
+          "rendererSha256": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+          "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+          "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+          "projection": "Separate float32 view/projection; production .14m near and2250m far unless camera overrides.",
+          "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+        }
+      }
+    ],
+    "preview": {
+      "file": "tools/reference/comic-collection-151-preview.jpg",
+      "bytes": 387499,
+      "sha256": "d31ef042f51472cc48c67f3ec4b310473e5c83e61e5c67415822ca615c515a53",
+      "frames": [
+        "brick-comics-featured-1980s-day.png",
+        "photo-comics-featured-1990s-day.png",
+        "brick-comics-classics-1980s-day.png",
+        "photo-comics-marvel-1990s-day.png"
+      ]
+    },
+    "findings": [
+      "Both center displays visibly feature original Avengers, Fantastic Four and Justice League/JLA fronts.",
+      "All twelve additions are visible in their intended decades.",
+      "The two retired titles are absent from all reviewed shelves and frames.",
+      "Four closed elongated cardboard boxes appear per era, with fitted lids and visible end handholds.",
+      "Long boxes contain no displayed comics and leave the existing walking space clear.",
+      "Existing Spider-Man, X-Men and Inferno collections remain visible with correct cover proportions."
+    ]
+  },
+  "fileHashes": {
+    "dist/stock-comics-mainstream.mjs": "445cc8a6f6503c3b07654cd63e40d7dea50153ff1c07c3a21c7eedf6710b16a0",
+    "dist/stock-comics.mjs": "5b9803b933c8864557f36ddb768d83b04f8371a53fbcc6152273b8f7f2a780e8",
+    "dist/store-stock.mjs": "b539026c4093323add67f6fdb3054037e1279a6386664cee7d0048df4a77b47f",
+    "dist/store-windows.mjs": "0467df4376eb61bbb14b1adcf846554f847fa0c3be7858d3f40ea33ffbb59b4f",
+    "tools/check-nes-photo-boxes.mjs": "4b8a249018f59ee2a31a0f81e3778a2fba4f7ba3fc642cdf2c757807d80ba4a0",
+    "tools/check-retail-eras.mjs": "b0a078c79279d177aeea068ab7fcdd1b795152dd99725962697378c7c60acb22",
+    "dist/comic-art-data.mjs": "745ca044f490d072f1981d51daa26f2612398e345e72f952c549d3155e6b9a2b",
+    "dist/comic-art/comic-covers.webp": "0e1c635949163f5de6cf38d9f9ffc73027bb41855f2fdf70098f2800a95c442a",
+    "tools/build-comic-artwork.mjs": "476452d8762514e81d559cc742070429762f7d3219bc14017398ae776930a081",
+    "tools/reference/comic-artwork-151-sources.json": "ddb00bd745453c07bb0122fc16ddad82b2506b3d225317dd65b3a4e26559d2d9",
+    "tools/reference/comic-artwork-151.json": "e78072f166c8a726b87959151d94398d438118b1944c8b9390cd791ebcf9206d"
+  },
+  "independentReview": {
+    "status": "passed",
+    "scope": "Retired title removal, exact issue/date metadata, catalogue preservation, featured cover selection, closed box bounds and interaction scope, Software Etc. preservation."
+  }
+}

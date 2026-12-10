@@ -1,5 +1,6 @@
-// Original shelf-size illustrations for real period issues, not scans of covers.
+// Fallback shelf-size illustrations remain while the original scans load.
 // `year` is the original on-sale year; cover dates are named separately where different.
+import {comicSlotReplacements} from './stock-comics-mainstream.mjs';
 const comicEras=(()=>{
  const ink='#151827',paper='#fff2cf';
  function shape(g,c,pts,outline=''){
@@ -180,21 +181,6 @@ const comicEras=(()=>{
   shape(g,'#d5b47b',[[0,252],[24,228],[39,221],[30,218],[54,199],[66,201],[57,208],[92,215],[132,228],[150,233],[179,251]],ink);
   stripe(g,[[9,241],[48,216],[74,220]],'#fae1a0',4);
  }
- function watchmen(g){
-  skyline(g,248,'#302f43');
-  for(let y=90;y<245;y+=29)stripe(g,[[0,y],[200,y-31]],'#846256',2);
-  oval(g,102,158,67,67,'#e5bd36');oval(g,80,143,7,12,ink);oval(g,124,143,7,12,ink);
-  g.beginPath();g.arc(102,155,38,.18,Math.PI-.18);g.lineWidth=6;g.strokeStyle=ink;g.stroke();
-  stripe(g,[[111,97],[116,114],[124,123]],'#9d2839',8);
-  oval(g,124,125,5,7,'#9d2839');
-  for(let i=0;i<12;i++){const a=i*Math.PI/6;stripe(g,[[102+72*Math.cos(a),158+72*Math.sin(a)],[102+78*Math.cos(a),158+78*Math.sin(a)]],paper,1.4)}
- }
- function darkKnight(g){
-  for(const dx of [-4,4])stripe(g,[[144+dx,63],[116+dx,104],[137+dx,101],[94+dx,164],[117+dx,159],[64+dx,245]],'#dce6ed',4);
-  shape(g,ink,[[9,244],[34,193],[61,175],[67,133],[77,107],[81,128],[96,129],[103,105],[109,140],[105,164],[139,183],[193,240],[161,222],[145,224],[123,206],[108,214],[89,201],[70,218],[56,213],[31,236]]);
-  shape(g,'#555c70',[[74,169],[92,177],[107,168],[126,194],[110,213],[80,206],[60,198]]);
-  stripe(g,[[77,149],[84,151]],paper,2);stripe(g,[[92,151],[101,146]],paper,2);
- }
  function secretWars(g){
   for(let i=0;i<16;i++){const a=i*Math.PI/8;stripe(g,[[100,160],[100+210*Math.cos(a),160+210*Math.sin(a)]],'#e5bd36',2)}
   const heroes=[[44,170,'#315aab'],[105,126,'#bf2934'],[154,174,'#658f59']];
@@ -301,8 +287,8 @@ const comicEras=(()=>{
   issue('Batman',404,1986,'DC Comics','Year One',['#67707a','#f8cb55'],bat,1987),
   issue('Wolverine',1,1982,'Marvel','Limited series',['#a34236','#ffdf79'],wolverine),
   {...issue('Uncanny X-Men',142,1980,'Marvel','Days of Future Past',['#865b67','#f9d382'],sentinel,1981),detail:'Marvel · Released in 1980; February 1981 cover. Days of Future Past, part two.'},
-  issue('Watchmen',1,1986,'DC Comics','Who watches the Watchmen?',['#846256','#ffe15b'],watchmen),
-  issue('The Dark Knight Returns',1,1986,'DC Comics','The Dark Knight Returns',['#45638c','#f4ecd6'],darkKnight),
+  comicSlotReplacements[0],
+  comicSlotReplacements[1],
   issue('Secret Wars',1,1984,'Marvel','The heroes gather',['#8b4559','#ffe15b'],secretWars),
   {...issue('Amazing Spider-Man',252,1984,'Marvel','The new black costume',['#6c7983','#f4ecd6'],g=>spider(g,true)),detail:'Marvel · 1984 original issue. Spider-Man returns from Battleworld wearing the black costume.'},
   issue('Teenage Mutant Ninja Turtles',1,1984,'Mirage Studios','Original Mirage first issue',['#727b7c','#d74a41'],turtleComic),

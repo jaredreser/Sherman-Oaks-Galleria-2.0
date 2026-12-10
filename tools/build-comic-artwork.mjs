@@ -11,7 +11,7 @@ const require=createRequire(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES
 const sharp=require('sharp');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const cache=path.resolve(process.argv[2]||'/tmp/galleria-comic-artwork-sources');
-const sourcePath=path.resolve(process.argv[3]||path.join(root,'tools/reference/comic-artwork-150-sources.json'));
+const sourcePath=path.resolve(process.argv[3]||path.join(root,'tools/reference/comic-artwork-151-sources.json'));
 const sourceManifest=JSON.parse(await fs.readFile(sourcePath,'utf8'));
 const release=sourceManifest.release;
 if(!Number.isInteger(release)||!Array.isArray(sourceManifest.entries)||!sourceManifest.entries.length)

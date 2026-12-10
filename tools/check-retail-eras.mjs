@@ -105,7 +105,15 @@ for(const id of [106,144,238]){
 }
 assert.deepEqual(stockFor(144,'brick').items.slice(0,comicStock80.length),comicStock80,'Original Comic City must retain every established early issue');
 assert.deepEqual(stockFor(144,'photo').items.slice(0,comicStock90.length),comicStock90,'Later Comic City must retain every established later issue');
-assert.equal(stockFor(144,'brick').items.length,16);assert.equal(stockFor(144,'photo').items.length,18);
+assert.equal(stockFor(144,'brick').items.length,20);assert.equal(stockFor(144,'photo').items.length,24);
+assert(!allStockItems.some(item=>/Watchmen|Dark Knight Returns/i.test(item.name)),'Removed comics must be absent from every active selection and atlas cell');
+for(const finish of ['brick','photo']){
+ const stock=stockFor(144,finish);
+ assert.deepEqual(stock.featuredCovers.map(index=>stock.items[index].name),finish==='brick'?
+  ['Avengers #223','Fantastic Four #249','Justice League of America #200']:
+  ['Avengers #1 (1998)','Fantastic Four #1 (1998)','JLA #1']);
+ assert(stock.featuredCovers.every(index=>stock.groups[1].includes(index)),'The mainstream featured covers belong on the center wall');
+}
 assert.equal(stockFor(121,'brick').kind,'books','B. Dalton must sell ordinary books');
 assert.strictEqual(stockFor(121,'brick').items,bookStock1980s,'B. Dalton must use the period bookseller collection');
 assert(bookStock1980s.length>=12&&bookStock1980s.every(item=>item.author&&item.year<1990),'Period books need authors and valid publication dates');

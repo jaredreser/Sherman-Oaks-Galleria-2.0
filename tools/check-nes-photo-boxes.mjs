@@ -40,6 +40,7 @@ const {nesPhotoAtlas,nesPhotoBoxes,onNESPhotoReady}=await import('../dist/nes-ph
 const {gameCoverAtlas,gameCovers,gameScreenAtlas,gameScreens}=await import('../dist/game-art-data.mjs');
 const {comicCoverAtlas,comicCovers}=await import('../dist/comic-art-data.mjs');
 const {comicExpansion80,comicExpansion90}=await import('../dist/stock-comics-expanded.mjs');
+const {comicMainstream80,comicMainstream90}=await import('../dist/stock-comics-mainstream.mjs');
 const {softwareDemoScreens}=await import('../dist/software-game-art.mjs');
 const {nesPhotoStock,gameStock,gameStock1980s,gameStock1990s}=await import('../dist/stock-games.mjs');
 const {gameStockExpansion1990s}=await import('../dist/stock-games-1990s.mjs');
@@ -48,11 +49,15 @@ const {createFavoriteDisplays}=await import('../dist/store-windows.mjs');
 const {retailRooms,SCALE}=await import('../dist/plan.mjs');
 const provenance=JSON.parse(readFileSync(new URL('./reference/nes-photo-boxes-147.json',import.meta.url),'utf8'));
 const sourcedArt=JSON.parse(readFileSync(new URL('./reference/software-artwork-149.json',import.meta.url),'utf8'));
-const comicArt=JSON.parse(readFileSync(new URL('./reference/comic-artwork-150.json',import.meta.url),'utf8'));
+const comicArt=JSON.parse(readFileSync(new URL('./reference/comic-artwork-151.json',import.meta.url),'utf8'));
+const comicSources=JSON.parse(readFileSync(new URL('./reference/comic-artwork-151-sources.json',import.meta.url),'utf8'));
 assert.equal(nesPhotoBoxes.length,15);assert.equal(nesPhotoStock.length,15);
 assert.equal(gameCovers.length,44);assert.equal(gameScreens.length,6);assert.equal(sourcedArt.release,149);
-assert.equal(comicCovers.length,34);assert.equal(comicArt.release,150);
-assert.equal(new Set(comicCovers.map(spec=>spec.name)).size,34,'Each original comic front needs one issue identity');
+assert.equal(comicCovers.length,44);assert.equal(comicArt.release,151);
+assert.equal(new Set(comicCovers.map(spec=>spec.name)).size,44,'Each original comic front needs one issue identity');
+const retiredComic=/Watchmen|Dark Knight Returns/i;
+assert(!comicCovers.some(spec=>retiredComic.test(spec.name)),'Removed covers must not be loaded in the comic source sheet');
+assert(!allStockItems.some(item=>retiredComic.test(item.name)),'Removed comics must not remain in the atlas catalogue');
 assert.equal(comicCoverAtlas.width,comicArt.atlas.width);assert.equal(comicCoverAtlas.height,comicArt.atlas.height);
 assert.equal(hash(readFileSync(fileURLToPath(comicCoverAtlas.source))),comicArt.atlas.sha256);
 for(const spec of comicCovers){
@@ -83,14 +88,22 @@ for(const spec of gameCovers){
  assert(Math.abs(item.size[0]/item.size[1]-spec.rect[2]/spec.rect[3])<1e-12);
 }
 const comics=[...stockFor(144,'brick').items,...stockFor(144,'photo').items];
-assert.equal(comics.length,34);assert.equal(new Set(comics).size,34);
+assert.equal(comics.length,44);assert.equal(new Set(comics).size,44);
 assert(comics.every(item=>item.coverArt),'Every Comic City issue needs an original cover scan');
 for(const spec of comicCovers){
  const item=comics.find(item=>item.name===spec.name);assert(item,'Every sourced issue must be in Comic City');
  assert.strictEqual(item.coverArt.atlas,comicCoverAtlas);assert.deepEqual(item.coverArt.rect,spec.rect);
  assert(Math.abs(item.size[0]/item.size[1]-spec.rect[2]/spec.rect[3])<1e-12);
 }
-for(const [finish,additions,count] of [['brick',comicExpansion80,16],['photo',comicExpansion90,18]]){
+for(const item of [...comicMainstream80,...comicMainstream90]){
+ const source=comicSources.entries.find(entry=>entry.name===item.name);
+ assert(source,'Every added issue needs verified source metadata');
+ assert.equal(item.year,source.runtimeYear);assert.equal(item.era,source.era==='brick'?'1980s':'1990s');
+ assert.equal(item.coverYear,source.coverYear||Number(source.coverDate.slice(0,4)));
+ if(item.year!==item.coverYear)assert(item.detail.includes(String(item.year))&&item.detail.includes(String(item.coverYear)),
+  item.name+' must distinguish its release and cover years');
+}
+for(const [finish,additions,count] of [['brick',[...comicExpansion80,...comicMainstream80],20],['photo',[...comicExpansion90,...comicMainstream90],24]]){
  const stock=stockFor(144,finish);assert.equal(stock.items.length,count);
  for(const item of additions){assert(stock.items.includes(item));assert.equal(item.era,finish==='brick'?'1980s':'1990s')}
  const comicRoom=retailRooms.find(room=>room.id===144);
@@ -129,7 +142,7 @@ for(const [finish,count] of [['brick',15],['photo',0]]){
  });
 }
 
-const textures=new Set(),surfaces=[],noop=()=>{},modelCalls=[],consoleShapes=[],signs=[];
+const textures=new Set(),surfaces=[],noop=()=>{},modelCalls=[],consoleShapes=[],signs=[],longBoxShapes=[];
 let activeConsole=null,activeFinish=null;
 const models=new Map([...new Set([...stockFor(238,'brick').items,...stockFor(238,'photo').items])]
  .filter(item=>item.model).map(item=>[item,item.model]));
@@ -144,8 +157,11 @@ const displays=createFavoriteDisplays({
   else if(activeConsole)consoleShape([position.x,position.z],position.y,scale.x*2,scale.y*2,scale.z*2);
  },
  at:(p,y)=>new T.Vector3(p[0],y,p[1]),
- material:(_name,color,options)=>new T.MeshStandardMaterial({color,...options}),
- box:(p,y,w,h,d)=>consoleShape(p,y,w,h,d),
+ material:(name,color,options)=>{const material=new T.MeshStandardMaterial({color,...options});material.name=name;return material},
+ box:(p,y,w,h,d,material,yaw)=>{
+  consoleShape(p,y,w,h,d);
+  if(material?.name.startsWith('Comic long-box'))longBoxShapes.push({p,y,w,h,d,yaw,material:material.name,finish:activeFinish});
+ },
  cylinder:(p,y,r,h)=>consoleShape(p,y,r*2,h,r*2),
  panel:noop,sign:(...args)=>signs.push({text:args[4],finish:activeFinish}),shape:noop,mountedLettering:noop
 });
@@ -188,12 +204,14 @@ for(const finish of ['brick','photo']){
  assert.equal(labels.length,2);assert.equal(new Set(labels).size,2,'Each central console needs one clear name/date plate');
 }
 for(const [item,model] of models)item.model=model;
-// Original comic proportions must also survive the lower bins and upper
-// framed displays, which previously used generic near-square artwork areas.
+// Every issue remains upright on the shelves; the lower strips now contain
+// closed long boxes. Source proportions also survive the upper framed displays.
 const comicRoom=retailRooms.find(room=>room.id===144);
+const featuredComicNames={brick:['Avengers #223','Fantastic Four #249','Justice League of America #200'],
+ photo:['Avengers #1 (1998)','Fantastic Four #1 (1998)','JLA #1']};
 for(const finish of ['brick','photo']){
  activeFinish=finish;const start=surfaces.length;displays.interior(comicRoom,0,finish);
- const shown=new Set();
+ const shown=new Set(),upright=new Set(),framed=[];
  for(const surface of surfaces.slice(start)){
   const uv=surface.geometry.attributes.uv,columns=texture.userData.atlasColumns,cell=atlasCanvas.width/columns;
   const x=uv.getX(0)*atlasCanvas.width,y=(1-uv.getY(0))*atlasCanvas.height;
@@ -203,9 +221,31 @@ for(const finish of ['brick','photo']){
   assert(stockFor(144,finish).items.includes(item),'Comic cover belongs to the current era');
   assert(Math.abs(surface.scale.x/surface.scale.y-item.size[0]/item.size[1])<1e-12,
    item.name+' must retain its original aspect on every visible comic surface');
+  assert(surface.position.y-surface.scale.y/2>=.96-1e-9,'Closed lower boxes must not display individual comic contents');
+  if(Math.abs(surface.position.y-2.29)<1e-9)framed.push(item.name);else upright.add(item);
   shown.add(item);
  }
  assert.equal(shown.size,stockFor(144,finish).items.length,'Every comic issue needs a visible cover');
+ assert.equal(upright.size,stockFor(144,finish).items.length,'Every comic issue must remain upright on a shelf');
+ assert.deepEqual(framed,featuredComicNames[finish],'The center frames must feature Avengers, Fantastic Four and Justice League/JLA');
+ const shapes=longBoxShapes.filter(shape=>shape.finish===finish),rackCounts=[0,0,0];
+ assert.equal(shapes.filter(shape=>shape.material==='Comic long-box cardboard').length,4);
+ assert.equal(shapes.filter(shape=>shape.material==='Comic long-box lids').length,4);
+ assert.equal(shapes.filter(shape=>shape.material==='Comic long-box handholds').length,8);
+ for(const shape of shapes){
+  const fits=comicRoom.racks.map((rack,index)=>{
+   const tx=(rack.b[0]-rack.a[0])*SCALE/rack.length,tz=(rack.b[1]-rack.a[1])*SCALE/rack.length;
+   const x=(shape.p[0]-rack.a[0])*SCALE,z=(shape.p[1]-rack.a[1])*SCALE,along=x*tx+z*tz,depth=-x*tz+z*tx;
+   return Math.abs(shape.yaw-rack.yaw)<1e-9&&along-shape.w/2>=0&&along+shape.w/2<=rack.length&&
+    depth-shape.d/2>=0&&depth+shape.d/2<=.57?index:-1;
+  }).filter(index=>index>=0);
+  assert.equal(fits.length,1,'Each long-box component must fit one existing shelf collision strip');
+  assert(shape.y-shape.h/2>=.477-1e-9&&shape.y+shape.h/2<.87,'Closed long boxes must stay below the upright shelf');
+  if(shape.material==='Comic long-box cardboard'){
+   rackCounts[fits[0]]++;assert(shape.w/shape.d>3,'Comic long boxes should have a clearly elongated shape');
+  }
+ }
+ assert.deepEqual(rackCounts,[1,2,1],'Place one closed box on each side wall and two on the center wall');
 }
 assert.equal(signs.filter(sign=>sign.text==='INFERNO  /  BACK ISSUES').length,1);
 assert.equal(signs.find(sign=>sign.text==='INFERNO  /  BACK ISSUES').finish,'photo');
@@ -284,9 +324,11 @@ for(const item of [...games,...comics,...softwareDemoScreens]){
 context.panel.open=false;context.dirty=false;const readerHash=hash(pixels(art));
 eventHandlers.get('galleria:stock-artwork')();
 assert(context.dirty);assert.equal(hash(pixels(art)),readerHash);
-console.log('All 15 supplied photos, 44 further game covers, 34 original comic covers and six gameplay crops passed with original aspect ratios.');
+console.log('All 15 supplied photos, 44 further game covers, 44 original comic covers and six gameplay crops passed with original aspect ratios.');
 console.log('Both eras show one prominent instance of each console, centered under the TVs with clear labels and unchanged collision bounds.');
-console.log('Comic shelves, bins and framed covers preserve source proportions; redundant comic tags are absent and the Inferno marker remains.');
+console.log('Every comic remains upright with its source proportions; center frames feature Avengers, Fantastic Four and Justice League/JLA.');
+console.log('Each era has four closed long boxes with fitted lids and handholds inside existing shelf strips; the Inferno marker remains.');
 console.log('Four delayed sources repainted the same shelf texture and open reader without changing the selection.');
 console.log(JSON.stringify({sourceImages:requests,gameCovers:games.length,comicCovers:comics.length,gameplayScreens:softwareDemoScreens.length,photos1980s:15,photos1990s:0,
- catalogueItems:allStockItems.length,atlasSize:[atlasCanvas.width,atlasCanvas.height],gpuTextures:textures.size}));
+ catalogueItems:allStockItems.length,atlasSize:[atlasCanvas.width,atlasCanvas.height],gpuTextures:textures.size,
+ longBoxesPerEra:4,longBoxComponents:longBoxShapes.length,featuredComicNames}));
