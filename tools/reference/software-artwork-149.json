@@ -1,0 +1,2236 @@
+{
+  "release": 149,
+  "method": "Pinned source images; explicit front crops; aspect-preserving downsizing; edge-extruded gutters; compact shared sheets. Screens retain the original gameplay pixels, with 4:3 CRT display metadata.",
+  "sourceManifest": "software-artwork-149-sources.json",
+  "atlases": {
+    "cover": {
+      "file": "dist/game-art/game-covers.webp",
+      "width": 1404,
+      "height": 2044,
+      "bytes": 618226,
+      "sha256": "8865adba0407bac3cd4c8b051ee47d52b820b985386cc297c79b6fabf266fea7",
+      "gutter": 2,
+      "encoding": "WebP quality80",
+      "entries": 44
+    },
+    "screen": {
+      "file": "dist/game-art/game-screens.webp",
+      "width": 260,
+      "height": 1242,
+      "bytes": 174844,
+      "sha256": "1731d4f65b470049a82429069d7abecd3e1fceb86defe13ae25f5f4cfd24e20d",
+      "gutter": 2,
+      "encoding": "lossless WebP",
+      "entries": 6
+    }
+  },
+  "entries": [
+    {
+      "id": "cover-rambo",
+      "kind": "cover",
+      "name": "Rambo",
+      "platform": "Nintendo Entertainment System",
+      "year": 1987,
+      "region": "North America",
+      "filename": "cover-rambo.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Rambo%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Rambo%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System",
+      "repositoryCommit": "29607117d7dd3a0d42273dc5599ad5982cf5eb91",
+      "repositoryRootTree": "963a520c34027221d84c37d071bababf0d47ddd3",
+      "repositoryPath": "Named_Boxarts/Rambo (USA).png",
+      "repositoryBlobSha": "5b6957eb1618121931d0f357bb177671c7d8cf40",
+      "sha256": "90a1863263e47750af18fbe98959ab57e1c3f90eb8019f23d0c32c00a2ee0505",
+      "sourceBytes": 511841,
+      "width": 512,
+      "height": 731,
+      "crop": [
+        0,
+        0,
+        512,
+        731
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        731
+      ],
+      "rect": [
+        590,
+        830,
+        191,
+        272
+      ],
+      "rawCropSha256": "2a1513b9ff3537862d17b1d17d947224a0483e09a70fa04e2b8324b1c086fa17"
+    },
+    {
+      "id": "cover-super-mario-bros",
+      "kind": "cover",
+      "name": "Super Mario Bros.",
+      "platform": "Nintendo Entertainment System",
+      "year": 1985,
+      "region": "North America",
+      "filename": "cover-super-mario-bros.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Super%20Mario%20Bros.%20%28World%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Super%20Mario%20Bros.%20%28World%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System",
+      "repositoryCommit": "29607117d7dd3a0d42273dc5599ad5982cf5eb91",
+      "repositoryRootTree": "963a520c34027221d84c37d071bababf0d47ddd3",
+      "repositoryPath": "Named_Boxarts/Super Mario Bros. (World).png",
+      "repositoryBlobSha": "3ec172ad5a82770c664c51ae887f51c31d39040c",
+      "sha256": "b0bd41e596496801ae9319a6bcf0875ee82edee3634e3cbde9c548722f41a2dc",
+      "sourceBytes": 324871,
+      "width": 355,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        355,
+        512
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        355,
+        512
+      ],
+      "rect": [
+        392,
+        1106,
+        189,
+        272
+      ],
+      "rawCropSha256": "c7d5037e5ea60841bd43ef96279a3748e930daacd33e508f9226950da7a2f8ee"
+    },
+    {
+      "id": "cover-super-mario-bros-2",
+      "kind": "cover",
+      "name": "Super Mario Bros. 2",
+      "platform": "Nintendo Entertainment System",
+      "year": 1988,
+      "region": "North America",
+      "filename": "cover-super-mario-bros-2.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Super%20Mario%20Bros.%202%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Super%20Mario%20Bros.%202%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System",
+      "repositoryCommit": "29607117d7dd3a0d42273dc5599ad5982cf5eb91",
+      "repositoryRootTree": "963a520c34027221d84c37d071bababf0d47ddd3",
+      "repositoryPath": "Named_Boxarts/Super Mario Bros. 2 (USA).png",
+      "repositoryBlobSha": "f5063af64cbbb7c56ed4f94082220dbbdae2b1ea",
+      "sha256": "9f27532bb555bc82f29f34139822bc417b9e158370ba6d3923df872d21c21fea",
+      "sourceBytes": 350119,
+      "width": 359,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        359,
+        512
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        359,
+        512
+      ],
+      "rect": [
+        785,
+        830,
+        191,
+        272
+      ],
+      "rawCropSha256": "45ab9d16a654380cb5b26a279b2fd50c6f16acd910e5cb10f5ce6260c59ecb1a"
+    },
+    {
+      "id": "cover-the-legend-of-zelda",
+      "kind": "cover",
+      "name": "The Legend of Zelda",
+      "platform": "Nintendo Entertainment System",
+      "year": 1987,
+      "region": "North America",
+      "filename": "cover-the-legend-of-zelda.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System",
+      "repositoryCommit": "29607117d7dd3a0d42273dc5599ad5982cf5eb91",
+      "repositoryRootTree": "963a520c34027221d84c37d071bababf0d47ddd3",
+      "repositoryPath": "Named_Boxarts/Legend of Zelda, The (USA).png",
+      "repositoryBlobSha": "c5c70440800361a2e0c86909c331f8a975b84bc5",
+      "sha256": "4ab0be443b2c3ed4a2d1520f85068877873c457c5c95809ba86c30f7ad7cf622",
+      "sourceBytes": 302958,
+      "width": 359,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        359,
+        512
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        359,
+        512
+      ],
+      "rect": [
+        980,
+        830,
+        191,
+        272
+      ],
+      "rawCropSha256": "4da464b5054119ff5509f0861415562c893fc7433f2bea12f808627599b48e08"
+    },
+    {
+      "id": "cover-metroid",
+      "kind": "cover",
+      "name": "Metroid",
+      "platform": "Nintendo Entertainment System",
+      "year": 1987,
+      "region": "North America",
+      "filename": "cover-metroid.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Metroid%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Metroid%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System",
+      "repositoryCommit": "29607117d7dd3a0d42273dc5599ad5982cf5eb91",
+      "repositoryRootTree": "963a520c34027221d84c37d071bababf0d47ddd3",
+      "repositoryPath": "Named_Boxarts/Metroid (USA).png",
+      "repositoryBlobSha": "435931a1fbb178920ab204c2eff3508c122e0485",
+      "sha256": "005aa3de5152eabcaf4038df012acb0810e2835ec1dadbe7d4123a37b1a29063",
+      "sourceBytes": 118487,
+      "width": 359,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        359,
+        512
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        359,
+        512
+      ],
+      "rect": [
+        1175,
+        830,
+        191,
+        272
+      ],
+      "rawCropSha256": "47c6cc690737861ce50811f8814768ca90bcef3a123ca7cfe1f7b099b989a179"
+    },
+    {
+      "id": "cover-mega-man-2",
+      "kind": "cover",
+      "name": "Mega Man 2",
+      "platform": "Nintendo Entertainment System",
+      "year": 1989,
+      "region": "North America",
+      "filename": "cover-mega-man-2.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Mega%20Man%202%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Mega%20Man%202%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System",
+      "repositoryCommit": "29607117d7dd3a0d42273dc5599ad5982cf5eb91",
+      "repositoryRootTree": "963a520c34027221d84c37d071bababf0d47ddd3",
+      "repositoryPath": "Named_Boxarts/Mega Man 2 (USA).png",
+      "repositoryBlobSha": "db0f1e434cfb724d5aeb2071a962076558333d28",
+      "sha256": "507e52d5994f415e3df8f50735a7b845a055ecfffbd063b227ed80513fbeb8f7",
+      "sourceBytes": 580449,
+      "width": 512,
+      "height": 731,
+      "crop": [
+        0,
+        0,
+        512,
+        731
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        731
+      ],
+      "rect": [
+        2,
+        1106,
+        191,
+        272
+      ],
+      "rawCropSha256": "8a62a9caad668b9f4ed859908631e871008a25e27618247324fd3087bd1a32bd"
+    },
+    {
+      "id": "cover-phantasy-star",
+      "kind": "cover",
+      "name": "Phantasy Star",
+      "platform": "Sega Master System",
+      "year": 1988,
+      "region": "USA/Europe",
+      "filename": "cover-phantasy-star.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/3bb5e044786a3bc456c3f58c5d473748899b3dca/Named_Boxarts/Phantasy%20Star%20%28USA%2C%20Europe%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/blob/3bb5e044786a3bc456c3f58c5d473748899b3dca/Named_Boxarts/Phantasy%20Star%20%28USA%2C%20Europe%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Master_System_-_Mark_III",
+      "repositoryCommit": "3bb5e044786a3bc456c3f58c5d473748899b3dca",
+      "repositoryRootTree": "5c806439f900202ccf3da48a62fc2dd33dae4213",
+      "repositoryPath": "Named_Boxarts/Phantasy Star (USA, Europe).png",
+      "repositoryBlobSha": "725927f882b6e9be7f8dd15ea9c9c29e9b50e172",
+      "sha256": "cd6d3663ef411da3201686999ee645c89c41c0a98262b70ea91403fa598a5ba7",
+      "sourceBytes": 129679,
+      "width": 480,
+      "height": 680,
+      "crop": [
+        0,
+        0,
+        480,
+        680
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        480,
+        680
+      ],
+      "rect": [
+        841,
+        554,
+        192,
+        272
+      ],
+      "rawCropSha256": "50e02cbf9bf9441abea79ff73e5de6431c4fa13f87f967392013ccde11693ca2"
+    },
+    {
+      "id": "cover-king-s-quest-iv-the-perils-of-rosella",
+      "kind": "cover",
+      "name": "King’s Quest IV: The Perils of Rosella",
+      "platform": "MS-DOS",
+      "year": 1988,
+      "region": "English-language PC packaging",
+      "filename": "cover-king-s-quest-iv-the-perils-of-rosella.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/DOS/2f6336592694d29272b0c0c343abbd6418827f8f/Named_Boxarts/King%27s%20Quest%20IV_%20The%20Perils%20of%20Rosella.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/DOS/blob/2f6336592694d29272b0c0c343abbd6418827f8f/Named_Boxarts/King%27s%20Quest%20IV_%20The%20Perils%20of%20Rosella.png",
+      "repository": "libretro-thumbnails/DOS",
+      "repositoryCommit": "2f6336592694d29272b0c0c343abbd6418827f8f",
+      "repositoryRootTree": "71160a739716d0a96df0c4b3d4b0fea544b4d42b",
+      "repositoryPath": "Named_Boxarts/King's Quest IV_ The Perils of Rosella.png",
+      "repositoryBlobSha": "b27cc89b8b383d50a5a9d5c220c04962b086898f",
+      "sha256": "952c9b8dfbc660014a59082bd46920143f823c28ccdaf3566b5fd8c4a0480f45",
+      "sourceBytes": 235875,
+      "width": 320,
+      "height": 409,
+      "crop": [
+        0,
+        0,
+        320,
+        409
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        320,
+        409
+      ],
+      "rect": [
+        221,
+        554,
+        213,
+        272
+      ],
+      "rawCropSha256": "ad03c3106d619df2110e1706a95fe71bb7fb5a002d9c91d8c8d0c509e3f122b8"
+    },
+    {
+      "id": "cover-space-quest",
+      "kind": "cover",
+      "name": "Space Quest",
+      "platform": "MS-DOS",
+      "year": 1986,
+      "region": "English-language IBM/Tandy PC packaging",
+      "filename": "cover-space-quest.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/DOS/2f6336592694d29272b0c0c343abbd6418827f8f/Named_Boxarts/Space%20Quest%20chapter%20I_%20the%20sarien%20encounter.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/DOS/blob/2f6336592694d29272b0c0c343abbd6418827f8f/Named_Boxarts/Space%20Quest%20chapter%20I_%20the%20sarien%20encounter.png",
+      "repository": "libretro-thumbnails/DOS",
+      "repositoryCommit": "2f6336592694d29272b0c0c343abbd6418827f8f",
+      "repositoryRootTree": "71160a739716d0a96df0c4b3d4b0fea544b4d42b",
+      "repositoryPath": "Named_Boxarts/Space Quest chapter I_ the sarien encounter.png",
+      "repositoryBlobSha": "3fb6b055d75c1146f267451cdcaf2faf89ca1696",
+      "sha256": "abac0ba0fe58f8c81776efac0604c6b2e717ca76423c68f5f7040396121ed972",
+      "sourceBytes": 150714,
+      "width": 512,
+      "height": 640,
+      "crop": [
+        0,
+        0,
+        512,
+        640
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        640
+      ],
+      "rect": [
+        1067,
+        278,
+        218,
+        272
+      ],
+      "rawCropSha256": "c9da9859560ec556bc424579e432d7e40239eb1b8de4f694f2a4827824580613"
+    },
+    {
+      "id": "cover-yars-revenge",
+      "kind": "cover",
+      "name": "Yars’ Revenge",
+      "platform": "Atari 2600",
+      "year": 1982,
+      "region": "North America",
+      "filename": "cover-yars-revenge.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Atari_-_2600/8c91fd5d4cdadb6e66e146ab5b5334aebd3c82e9/Named_Boxarts/Yars%27%20Revenge%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Atari_-_2600/blob/8c91fd5d4cdadb6e66e146ab5b5334aebd3c82e9/Named_Boxarts/Yars%27%20Revenge%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Atari_-_2600",
+      "repositoryCommit": "8c91fd5d4cdadb6e66e146ab5b5334aebd3c82e9",
+      "repositoryRootTree": "1769a73f4bdc0a6642cd2c1a0f5ab1a75a8bd0ce",
+      "repositoryPath": "Named_Boxarts/Yars' Revenge (USA).png",
+      "repositoryBlobSha": "f7633e4b8903ecd796af31825b1c046de6e28ea9",
+      "sha256": "8e8e50cb9b88aa0e63d7467d78debfabe96e82561117f5dd740e2152e668258c",
+      "sourceBytes": 102282,
+      "width": 500,
+      "height": 680,
+      "crop": [
+        0,
+        0,
+        500,
+        680
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        500,
+        680
+      ],
+      "rect": [
+        438,
+        554,
+        200,
+        272
+      ],
+      "rawCropSha256": "05b24cef5c0fb86fa166399edd71e993496d8bda059a5f551b7884ba7a912fc6"
+    },
+    {
+      "id": "cover-final-fantasy-vii",
+      "kind": "cover",
+      "name": "Final Fantasy VII",
+      "platform": "PlayStation",
+      "year": 1997,
+      "region": "North America / USA",
+      "filename": "cover-final-fantasy-vii.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Final%20Fantasy%20VII%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Final%20Fantasy%20VII%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Boxarts/Final Fantasy VII (USA).png",
+      "repositoryBlobSha": "d53334ea57fd1391d1a9994950df692f231617d3",
+      "sha256": "34e25e5f52ea85eb410c9e1a0e1a09cb91feab97e55e152821cbeddd2514d701",
+      "sourceBytes": 284012,
+      "width": 512,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rect": [
+        2,
+        2,
+        272,
+        272
+      ],
+      "rawCropSha256": "94905816b2f7ead095b2355b7521b7eb41cd3458bccb642fb7a47a40001afcf1"
+    },
+    {
+      "id": "cover-crash-bandicoot",
+      "kind": "cover",
+      "name": "Crash Bandicoot",
+      "platform": "PlayStation",
+      "year": 1996,
+      "region": "North America / USA",
+      "filename": "cover-crash-bandicoot.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Crash%20Bandicoot%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Crash%20Bandicoot%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Boxarts/Crash Bandicoot (USA).png",
+      "repositoryBlobSha": "6c41ab05d8f33d576ace25f67c55b70b3404097f",
+      "sha256": "53da89f702471310d68dda076f42490e7f6bfcc22dd7402917c6a8077bf85a77",
+      "sourceBytes": 435814,
+      "width": 512,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rect": [
+        278,
+        2,
+        272,
+        272
+      ],
+      "rawCropSha256": "35e66e367782c4d8c75e476882289dc581ab3a28e8b2d7e587dfa31bcc804998"
+    },
+    {
+      "id": "cover-tekken-3",
+      "kind": "cover",
+      "name": "Tekken 3",
+      "platform": "PlayStation",
+      "year": 1998,
+      "region": "North America / USA",
+      "filename": "cover-tekken-3.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Tekken%203%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Tekken%203%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Boxarts/Tekken 3 (USA).png",
+      "repositoryBlobSha": "f9809e5d9b5845d701edf7039617a689a7f7a4a4",
+      "sha256": "080ad8cba468ea08f0d3c25b4396e586043852814a5e6d3690d86c41d8c6b1e1",
+      "sourceBytes": 457419,
+      "width": 512,
+      "height": 499,
+      "crop": [
+        0,
+        0,
+        512,
+        499
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        499
+      ],
+      "rect": [
+        167,
+        1382,
+        272,
+        265
+      ],
+      "rawCropSha256": "ab8d6438527e5aa4ac985833485f40d380064f65acbb374f62574ea04d9db2cf"
+    },
+    {
+      "id": "cover-castlevania-symphony-of-the-night",
+      "kind": "cover",
+      "name": "Castlevania: Symphony of the Night",
+      "platform": "PlayStation",
+      "year": 1997,
+      "region": "North America / USA",
+      "filename": "cover-castlevania-symphony-of-the-night.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Castlevania%20-%20Symphony%20of%20the%20Night%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Castlevania%20-%20Symphony%20of%20the%20Night%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Boxarts/Castlevania - Symphony of the Night (USA).png",
+      "repositoryBlobSha": "d08bea8298eb2bf049f8bb5f070cce1fd996b596",
+      "sha256": "0a3064fc4eaa9c9fab4885dc5b65dac044b4079ab731a036f06411bb20048b57",
+      "sourceBytes": 418865,
+      "width": 512,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rect": [
+        554,
+        2,
+        272,
+        272
+      ],
+      "rawCropSha256": "c5d3fc52330e37274426564a923b8b6d6d73be34bcd5cb9c4e50aa0666c7909a"
+    },
+    {
+      "id": "cover-nights-into-dreams",
+      "kind": "cover",
+      "name": "NiGHTS into Dreams…",
+      "platform": "Sega Saturn",
+      "year": 1996,
+      "region": "North America / USA",
+      "filename": "cover-nights-into-dreams.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Saturn/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Boxarts/NiGHTS%20into%20Dreams...%20%28USA%2C%20Brazil%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Saturn/blob/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Boxarts/NiGHTS%20into%20Dreams...%20%28USA%2C%20Brazil%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Saturn",
+      "repositoryCommit": "2a5434fefbcd7d81b91e069fc3c68aec27c06480",
+      "repositoryRootTree": "99ecd24b503e2a5ed44c34e30790928c5fcd2499",
+      "repositoryPath": "Named_Boxarts/NiGHTS into Dreams... (USA, Brazil).png",
+      "repositoryBlobSha": "9f9806852525301b501a9f4eb277b3d8d2dcea44",
+      "sha256": "811e7ba0ee2961e5d8bad60f4082838cdc8e3a546e5f81e28475972a877920b7",
+      "sourceBytes": 729356,
+      "width": 512,
+      "height": 863,
+      "crop": [
+        0,
+        0,
+        512,
+        863
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        863
+      ],
+      "rect": [
+        2,
+        1382,
+        161,
+        272
+      ],
+      "rawCropSha256": "36397630cacc4bba97293f942987443082eb6db2b7709ddc7b99c8ef90a8d7c3"
+    },
+    {
+      "id": "cover-daytona-usa",
+      "kind": "cover",
+      "name": "Daytona USA",
+      "platform": "Sega Saturn",
+      "year": 1995,
+      "region": "North America / USA",
+      "filename": "cover-daytona-usa.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Saturn/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Boxarts/Daytona%20USA%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Saturn/blob/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Boxarts/Daytona%20USA%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Saturn",
+      "repositoryCommit": "2a5434fefbcd7d81b91e069fc3c68aec27c06480",
+      "repositoryRootTree": "99ecd24b503e2a5ed44c34e30790928c5fcd2499",
+      "repositoryPath": "Named_Boxarts/Daytona USA (USA).png",
+      "repositoryBlobSha": "96b18a78134eee617399cc0139cd84fa5a552ea3",
+      "sha256": "a88adc6b6a0dbd76d8cf591ee153d18de1ed48ec8711a2fb8ecfa7e253b60ee7",
+      "sourceBytes": 670075,
+      "width": 512,
+      "height": 853,
+      "crop": [
+        0,
+        0,
+        512,
+        853
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        853
+      ],
+      "rect": [
+        753,
+        1106,
+        163,
+        272
+      ],
+      "rawCropSha256": "a2d5c0dcfd47ddace137432080ed502e44ad4686887bc989974f4e4b05df1b1d"
+    },
+    {
+      "id": "cover-street-fighter-alpha-2",
+      "kind": "cover",
+      "name": "Street Fighter Alpha 2",
+      "platform": "Sega Saturn",
+      "year": 1996,
+      "region": "North America / USA",
+      "filename": "cover-street-fighter-alpha-2.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Saturn/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Boxarts/Street%20Fighter%20Alpha%202%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Saturn/blob/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Boxarts/Street%20Fighter%20Alpha%202%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Saturn",
+      "repositoryCommit": "2a5434fefbcd7d81b91e069fc3c68aec27c06480",
+      "repositoryRootTree": "99ecd24b503e2a5ed44c34e30790928c5fcd2499",
+      "repositoryPath": "Named_Boxarts/Street Fighter Alpha 2 (USA).png",
+      "repositoryBlobSha": "c987a6d99e52621ebc5040671d1e1a98fe1a3fe0",
+      "sha256": "73d1e48482fd39bed8d2fe28360bae2f734d42a33f6122e0d8a13dc1be77dbfb",
+      "sourceBytes": 693685,
+      "width": 512,
+      "height": 850,
+      "crop": [
+        0,
+        0,
+        512,
+        850
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        850
+      ],
+      "rect": [
+        585,
+        1106,
+        164,
+        272
+      ],
+      "rawCropSha256": "dae499f5e61ac372160e68b17d17f94d0b63b61bcbe6f970c20f1c38d214a930"
+    },
+    {
+      "id": "cover-virtua-fighter-2",
+      "kind": "cover",
+      "name": "Virtua Fighter 2",
+      "platform": "Sega Saturn",
+      "year": 1995,
+      "region": "North America / USA",
+      "filename": "cover-virtua-fighter-2.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Saturn/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Boxarts/Virtua%20Fighter%202%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Saturn/blob/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Boxarts/Virtua%20Fighter%202%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Saturn",
+      "repositoryCommit": "2a5434fefbcd7d81b91e069fc3c68aec27c06480",
+      "repositoryRootTree": "99ecd24b503e2a5ed44c34e30790928c5fcd2499",
+      "repositoryPath": "Named_Boxarts/Virtua Fighter 2 (USA).png",
+      "repositoryBlobSha": "39a2839301825bf56af609cf59729351b664ce2b",
+      "sha256": "c692cbd7288cf6b7bc14df700896a60be29c046a5a6dbd41d37d027cc5633a50",
+      "sourceBytes": 819662,
+      "width": 512,
+      "height": 858,
+      "crop": [
+        0,
+        0,
+        512,
+        858
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        858
+      ],
+      "rect": [
+        920,
+        1106,
+        162,
+        272
+      ],
+      "rawCropSha256": "5c1788ddbf4725ad045a56aa7e6a99c95b53c0b0b59b44c5c2fded707c539914"
+    },
+    {
+      "id": "cover-sonic-the-hedgehog",
+      "kind": "cover",
+      "name": "Sonic the Hedgehog",
+      "platform": "Sega Genesis",
+      "year": 1991,
+      "region": "North America / USA",
+      "filename": "cover-sonic-the-hedgehog.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Sonic%20The%20Hedgehog%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Sonic%20The%20Hedgehog%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis",
+      "repositoryCommit": "cdae3026b7499b36c0162b394a1ec2ef28b82705",
+      "repositoryRootTree": "ab611849608a8df1c570b355f6f65417bd5e6c22",
+      "repositoryPath": "Named_Boxarts/Sonic The Hedgehog (USA).png",
+      "repositoryBlobSha": "7a553bf81eb66070d5d5ed174db22f4be37a7832",
+      "sha256": "6fb5e8f86532044471761ffebc9e557764ea7c2354b8c11d859d1665372ffd40",
+      "sourceBytes": 530083,
+      "width": 479,
+      "height": 680,
+      "crop": [
+        0,
+        0,
+        479,
+        680
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        479,
+        680
+      ],
+      "rect": [
+        1037,
+        554,
+        192,
+        272
+      ],
+      "rawCropSha256": "767d222e551cecc87bbe21240ab5573fea62ea5e5fe1207cd909ef39179f26b8"
+    },
+    {
+      "id": "cover-streets-of-rage-2",
+      "kind": "cover",
+      "name": "Streets of Rage 2",
+      "platform": "Sega Genesis",
+      "year": 1992,
+      "region": "North America / USA",
+      "filename": "cover-streets-of-rage-2.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Streets%20of%20Rage%202%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Streets%20of%20Rage%202%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis",
+      "repositoryCommit": "cdae3026b7499b36c0162b394a1ec2ef28b82705",
+      "repositoryRootTree": "ab611849608a8df1c570b355f6f65417bd5e6c22",
+      "repositoryPath": "Named_Boxarts/Streets of Rage 2 (USA).png",
+      "repositoryBlobSha": "2b6e5accdc179a617df9b3902342e11de990faa3",
+      "sha256": "393034ba5b05e851decad54748b57997732097ea584c770a7f558b9fba2723ff",
+      "sourceBytes": 727587,
+      "width": 512,
+      "height": 713,
+      "crop": [
+        0,
+        0,
+        512,
+        713
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        713
+      ],
+      "rect": [
+        642,
+        554,
+        195,
+        272
+      ],
+      "rawCropSha256": "54244cc898925c305f769d44136cff5419d519c34d1f2f7bd56df6ec99843bc9"
+    },
+    {
+      "id": "cover-ecco-the-dolphin",
+      "kind": "cover",
+      "name": "Ecco the Dolphin",
+      "platform": "Sega Genesis",
+      "year": 1992,
+      "region": "North America / USA",
+      "filename": "cover-ecco-the-dolphin.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Ecco%20the%20Dolphin%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Ecco%20the%20Dolphin%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis",
+      "repositoryCommit": "cdae3026b7499b36c0162b394a1ec2ef28b82705",
+      "repositoryRootTree": "ab611849608a8df1c570b355f6f65417bd5e6c22",
+      "repositoryPath": "Named_Boxarts/Ecco the Dolphin (USA).png",
+      "repositoryBlobSha": "fbfd7a73c16f6cbcfd347d6546984bf30d86dfa3",
+      "sha256": "f94fc4ab3e9734cef35514b7b91caf59022d12ce29cbd2216817b4748aecc7f5",
+      "sourceBytes": 515981,
+      "width": 479,
+      "height": 680,
+      "crop": [
+        0,
+        0,
+        479,
+        680
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        479,
+        680
+      ],
+      "rect": [
+        2,
+        830,
+        192,
+        272
+      ],
+      "rawCropSha256": "500b2c29edf7c1229b65a1941e1f70c45bac08b441a477e8e4e1e560c2174c3a"
+    },
+    {
+      "id": "cover-mortal-kombat-trilogy",
+      "kind": "cover",
+      "name": "Mortal Kombat Trilogy",
+      "platform": "PlayStation",
+      "year": 1996,
+      "region": "North America / USA",
+      "filename": "cover-mortal-kombat-trilogy.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Mortal%20Kombat%20Trilogy%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Mortal%20Kombat%20Trilogy%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Boxarts/Mortal Kombat Trilogy (USA).png",
+      "repositoryBlobSha": "e0dc450b4320c27fa11a15c2873d8eff1d87a7eb",
+      "sha256": "8bd255b6df148c002b16f5b36123d1e8a7acb96a031b27e2407dec0c22e1b2b7",
+      "sourceBytes": 260088,
+      "width": 512,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rect": [
+        830,
+        2,
+        272,
+        272
+      ],
+      "rawCropSha256": "806053d3ec1178e8c17d92508f99650055d1e4e3ed0f4d2a722704cb2265f488"
+    },
+    {
+      "id": "cover-doom",
+      "kind": "cover",
+      "name": "Doom",
+      "platform": "PlayStation",
+      "year": 1995,
+      "region": "North America / USA",
+      "filename": "cover-doom.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Doom%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Doom%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Boxarts/Doom (USA).png",
+      "repositoryBlobSha": "e31ce60e9e1a6db7edc96facc378629e602389ca",
+      "sha256": "695ee76619902771974967b91b839f66cff2ac154850d10a288a3ffca8017240",
+      "sourceBytes": 606887,
+      "width": 512,
+      "height": 825,
+      "crop": [
+        0,
+        0,
+        512,
+        825
+      ],
+      "visuallyReviewed": true,
+      "packageNote": "Original 1995 North American PlayStation Doom uses a tall CD longbox.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        825
+      ],
+      "rect": [
+        1233,
+        554,
+        169,
+        272
+      ],
+      "rawCropSha256": "072e309b7ed93a8eea76f0b02265210c2fd6001c440c9502e86da7fc438c71c1"
+    },
+    {
+      "id": "cover-goldeneye-007",
+      "kind": "cover",
+      "name": "GoldenEye 007",
+      "platform": "Nintendo 64",
+      "year": 1997,
+      "region": "North America / USA",
+      "filename": "cover-goldeneye-007.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/GoldenEye%20007%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64/blob/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/GoldenEye%20007%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_64",
+      "repositoryCommit": "ff0badea277f2d2d15e9008b04f1a0fd6abc40a3",
+      "repositoryRootTree": "7bde362031c02c83073bfb5b598e078592b6816d",
+      "repositoryPath": "Named_Boxarts/GoldenEye 007 (USA).png",
+      "repositoryBlobSha": "188e11e506f064723953bcce2b5e076f9a6d4e36",
+      "sha256": "e3a2cfed3e140e14a738a8ecf5afb12740645ef4d793b2da0b99d3fa21434049",
+      "sourceBytes": 255512,
+      "width": 512,
+      "height": 357,
+      "crop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "rect": [
+        719,
+        1382,
+        272,
+        190
+      ],
+      "rawCropSha256": "2b7a08e9d60797bd60e501e378302927a49fb3099c87c86dd689da8750bdd2a5"
+    },
+    {
+      "id": "cover-the-legend-of-zelda-ocarina-of-time",
+      "kind": "cover",
+      "name": "The Legend of Zelda: Ocarina of Time",
+      "platform": "Nintendo 64",
+      "year": 1998,
+      "region": "North America / USA",
+      "filename": "cover-the-legend-of-zelda-ocarina-of-time.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Ocarina%20of%20Time%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64/blob/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Ocarina%20of%20Time%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_64",
+      "repositoryCommit": "ff0badea277f2d2d15e9008b04f1a0fd6abc40a3",
+      "repositoryRootTree": "7bde362031c02c83073bfb5b598e078592b6816d",
+      "repositoryPath": "Named_Boxarts/Legend of Zelda, The - Ocarina of Time (USA).png",
+      "repositoryBlobSha": "89d6258c8a5053a98c964cadbf2427ba958826bc",
+      "sha256": "1d71330d40934b4234901ea1df7d835eab74f7cc26fa2f45b2d4214ebb8f4890",
+      "sourceBytes": 166785,
+      "width": 512,
+      "height": 357,
+      "crop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "rect": [
+        995,
+        1382,
+        272,
+        190
+      ],
+      "rawCropSha256": "a4112e544e6e2b31091f9c8fbcf2d7acb0eb9459c00d201e29b8aa7410209bd3"
+    },
+    {
+      "id": "cover-super-mario-64",
+      "kind": "cover",
+      "name": "Super Mario 64",
+      "platform": "Nintendo 64",
+      "year": 1996,
+      "region": "North America / USA",
+      "filename": "cover-super-mario-64.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Super%20Mario%2064%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64/blob/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Super%20Mario%2064%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_64",
+      "repositoryCommit": "ff0badea277f2d2d15e9008b04f1a0fd6abc40a3",
+      "repositoryRootTree": "7bde362031c02c83073bfb5b598e078592b6816d",
+      "repositoryPath": "Named_Boxarts/Super Mario 64 (USA).png",
+      "repositoryBlobSha": "75d2554291b2382ffcb0bd5aebd6cf76e62f6d9e",
+      "sha256": "ec5ba1a5967bf2b5276ac164e5ce2970cee6c5bec4eb3013396faf2a6aa1ec2c",
+      "sourceBytes": 276622,
+      "width": 512,
+      "height": 357,
+      "crop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "rect": [
+        2,
+        1658,
+        272,
+        190
+      ],
+      "rawCropSha256": "597267a684c05c6a31f68b5d45b9e2ff0fb82c0a9bce8618d5ed2d50200a735c"
+    },
+    {
+      "id": "cover-sonic-the-hedgehog-2",
+      "kind": "cover",
+      "name": "Sonic the Hedgehog 2",
+      "platform": "Sega Genesis",
+      "year": 1992,
+      "region": "North America / USA",
+      "filename": "cover-sonic-the-hedgehog-2.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Sonic%20The%20Hedgehog%202%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Sonic%20The%20Hedgehog%202%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis",
+      "repositoryCommit": "cdae3026b7499b36c0162b394a1ec2ef28b82705",
+      "repositoryRootTree": "ab611849608a8df1c570b355f6f65417bd5e6c22",
+      "repositoryPath": "Named_Boxarts/Sonic The Hedgehog 2 (USA).png",
+      "repositoryBlobSha": "bdb55f7bbe9fbf977cfb3ba30086d4cd90318dd8",
+      "sha256": "00551991d5fbb78c824e4a3f97f11060a6d2123e89e78afe6a75bf954bd82649",
+      "sourceBytes": 654973,
+      "width": 512,
+      "height": 731,
+      "crop": [
+        0,
+        0,
+        512,
+        731
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        731
+      ],
+      "rect": [
+        197,
+        1106,
+        191,
+        272
+      ],
+      "rawCropSha256": "9bc80571c91337d599e081511c432363e22698321ace7824fbf772c55ed6e19c"
+    },
+    {
+      "id": "cover-super-mario-world",
+      "kind": "cover",
+      "name": "Super Mario World",
+      "platform": "Super Nintendo",
+      "year": 1991,
+      "region": "North America / USA",
+      "filename": "cover-super-mario-world.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Super%20Mario%20World%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Super%20Mario%20World%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System",
+      "repositoryCommit": "3298e21ecddfba90a589180f81ea242d2a90d7bb",
+      "repositoryRootTree": "a0efd333151c2976d55414094497b1656955b299",
+      "repositoryPath": "Named_Boxarts/Super Mario World (USA).png",
+      "repositoryBlobSha": "970a39ec6f6705568684c554da470d4cdec2abee",
+      "sha256": "8c2bb5b52df24943e057efed073646fb9d3658348800602d23430dfd02812193",
+      "sourceBytes": 301072,
+      "width": 512,
+      "height": 357,
+      "crop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "rect": [
+        278,
+        1658,
+        272,
+        190
+      ],
+      "rawCropSha256": "a6c353c9b72f9a163624c86d48673829cb2f25cc12909faf142449f5c646e8d3"
+    },
+    {
+      "id": "cover-doom-ii",
+      "kind": "cover",
+      "name": "Doom II",
+      "platform": "MS-DOS",
+      "year": 1994,
+      "region": "North America / USA",
+      "filename": "cover-doom-ii.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/DOS/2f6336592694d29272b0c0c343abbd6418827f8f/Named_Boxarts/DOOM%20II%20%281994%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/DOS/blob/2f6336592694d29272b0c0c343abbd6418827f8f/Named_Boxarts/DOOM%20II%20%281994%29.png",
+      "repository": "libretro-thumbnails/DOS",
+      "repositoryCommit": "2f6336592694d29272b0c0c343abbd6418827f8f",
+      "repositoryRootTree": "71160a739716d0a96df0c4b3d4b0fea544b4d42b",
+      "repositoryPath": "Named_Boxarts/DOOM II (1994).png",
+      "repositoryBlobSha": "a9dd44ba9d94053b23df1722738a1e6072d89d90",
+      "sha256": "fcbd3859ac149c23e2207adf1e8282dc07941e0a809f6783dfca64d56938d8c3",
+      "sourceBytes": 236935,
+      "width": 320,
+      "height": 405,
+      "crop": [
+        0,
+        0,
+        320,
+        405
+      ],
+      "visuallyReviewed": true,
+      "sourceCrop": [
+        0,
+        0,
+        320,
+        405
+      ],
+      "rect": [
+        2,
+        554,
+        215,
+        272
+      ],
+      "rawCropSha256": "9cb62f8d352783f70b2bfef0293329bf5672fa3bf485a81d3cca88fed6f58c6e"
+    },
+    {
+      "id": "screen-brick-0-super-mario-bros",
+      "kind": "screen",
+      "name": "Super Mario Bros.",
+      "platform": "Nintendo Entertainment System",
+      "year": 1985,
+      "region": "North America",
+      "filename": "screen-brick-0-super-mario-bros.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Snaps/Super%20Mario%20Bros.%20%28World%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Snaps/Super%20Mario%20Bros.%20%28World%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System",
+      "repositoryCommit": "29607117d7dd3a0d42273dc5599ad5982cf5eb91",
+      "repositoryRootTree": "963a520c34027221d84c37d071bababf0d47ddd3",
+      "repositoryPath": "Named_Snaps/Super Mario Bros. (World).png",
+      "repositoryBlobSha": "5f363a124dc5338fd35be6937f51978b19b7430f",
+      "sha256": "9a15a7a2fc592b12df7d74c4e5e6be2839da897e4d897eeb04afab1460b6add9",
+      "sourceBytes": 1392,
+      "width": 256,
+      "height": 240,
+      "crop": [
+        0,
+        0,
+        256,
+        240
+      ],
+      "visuallyReviewed": true,
+      "era": "brick",
+      "slot": 0,
+      "pixelArt": true,
+      "sourceCrop": [
+        0,
+        0,
+        256,
+        240
+      ],
+      "rect": [
+        2,
+        2,
+        256,
+        240
+      ],
+      "rawCropSha256": "723161564e59c8976dc40951d1771352bfb54fff764f80b6ee7641f9c1db75b4"
+    },
+    {
+      "id": "screen-brick-1-mega-man-2",
+      "kind": "screen",
+      "name": "Mega Man 2",
+      "platform": "Nintendo Entertainment System",
+      "year": 1989,
+      "region": "North America",
+      "filename": "screen-brick-1-mega-man-2.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Snaps/Mega%20Man%202%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Snaps/Mega%20Man%202%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System",
+      "repositoryCommit": "29607117d7dd3a0d42273dc5599ad5982cf5eb91",
+      "repositoryRootTree": "963a520c34027221d84c37d071bababf0d47ddd3",
+      "repositoryPath": "Named_Snaps/Mega Man 2 (USA).png",
+      "repositoryBlobSha": "8a78abcb385d46ef6ef600324d81ef1a1b33705f",
+      "sha256": "d59da5140da0ac9d002ceb93b8d1ac9a2e0d735aa86ac6b5ae310ed11fadcbdd",
+      "sourceBytes": 2886,
+      "width": 256,
+      "height": 240,
+      "crop": [
+        0,
+        0,
+        256,
+        240
+      ],
+      "visuallyReviewed": true,
+      "era": "brick",
+      "slot": 1,
+      "pixelArt": true,
+      "sourceCrop": [
+        0,
+        0,
+        256,
+        240
+      ],
+      "rect": [
+        2,
+        246,
+        256,
+        240
+      ],
+      "rawCropSha256": "29593a8289d644da62b69c2d7a80af04d82b4996fd1dcdbb6308b89dc09812ac"
+    },
+    {
+      "id": "screen-brick-2-phantasy-star",
+      "kind": "screen",
+      "name": "Phantasy Star",
+      "platform": "Sega Master System",
+      "year": 1988,
+      "region": "USA/Europe",
+      "filename": "screen-brick-2-phantasy-star.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/3bb5e044786a3bc456c3f58c5d473748899b3dca/Named_Snaps/Phantasy%20Star%20%28USA%2C%20Europe%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/blob/3bb5e044786a3bc456c3f58c5d473748899b3dca/Named_Snaps/Phantasy%20Star%20%28USA%2C%20Europe%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Master_System_-_Mark_III",
+      "repositoryCommit": "3bb5e044786a3bc456c3f58c5d473748899b3dca",
+      "repositoryRootTree": "5c806439f900202ccf3da48a62fc2dd33dae4213",
+      "repositoryPath": "Named_Snaps/Phantasy Star (USA, Europe).png",
+      "repositoryBlobSha": "d52d1ef9673c21d5920ea93983c6a417c24fab72",
+      "sha256": "657d700b9251527619f1ff9cc3c8d56c5daefa12cfaea10702727b38212b3fc3",
+      "sourceBytes": 8506,
+      "width": 256,
+      "height": 192,
+      "crop": [
+        0,
+        0,
+        256,
+        192
+      ],
+      "visuallyReviewed": true,
+      "era": "brick",
+      "slot": 2,
+      "pixelArt": true,
+      "sourceCrop": [
+        0,
+        0,
+        256,
+        192
+      ],
+      "rect": [
+        2,
+        490,
+        256,
+        192
+      ],
+      "rawCropSha256": "d48c81cfcdaf06da4fe6f3eb6a924a015eac81850eb380f8ca769b47819d01c4"
+    },
+    {
+      "id": "screen-photo-0-crash-bandicoot",
+      "kind": "screen",
+      "name": "Crash Bandicoot",
+      "platform": "PlayStation",
+      "year": 1996,
+      "region": "North America / USA",
+      "filename": "screen-photo-0-crash-bandicoot.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Snaps/Crash%20Bandicoot%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Snaps/Crash%20Bandicoot%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Snaps/Crash Bandicoot (USA).png",
+      "repositoryBlobSha": "f66a53094d4a156fa99317f77fa648361cd8c7e8",
+      "sha256": "1a6a72a74cb03e0ddbc2bb83b2088e8c4e536153e47157dc3ede19c3cfc7e169",
+      "sourceBytes": 288844,
+      "width": 512,
+      "height": 349,
+      "crop": [
+        0,
+        0,
+        512,
+        349
+      ],
+      "visuallyReviewed": true,
+      "era": "photo",
+      "slot": 0,
+      "pixelArt": false,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        349
+      ],
+      "rect": [
+        2,
+        1065,
+        256,
+        175
+      ],
+      "rawCropSha256": "c25fab8ad8c372b38f0f59a3d3646baf71d0c5b47242ff073381aea2278170fa"
+    },
+    {
+      "id": "screen-photo-1-daytona-usa",
+      "kind": "screen",
+      "name": "Daytona USA",
+      "platform": "Sega Saturn",
+      "year": 1995,
+      "region": "North America / USA",
+      "filename": "screen-photo-1-daytona-usa.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Saturn/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Snaps/Daytona%20USA%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Saturn/blob/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Snaps/Daytona%20USA%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Saturn",
+      "repositoryCommit": "2a5434fefbcd7d81b91e069fc3c68aec27c06480",
+      "repositoryRootTree": "99ecd24b503e2a5ed44c34e30790928c5fcd2499",
+      "repositoryPath": "Named_Snaps/Daytona USA (USA).png",
+      "repositoryBlobSha": "5a14c977d49a73b927c02696f42eb83b5b0d58b9",
+      "sha256": "1f377f6549160b69887c84dbe2d9bf43a28a01c6bf47065657dfb070dafc9199",
+      "sourceBytes": 381815,
+      "width": 512,
+      "height": 384,
+      "crop": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "visuallyReviewed": true,
+      "era": "photo",
+      "slot": 1,
+      "pixelArt": false,
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "rect": [
+        2,
+        686,
+        256,
+        192
+      ],
+      "rawCropSha256": "720fda9645f4ef94283b91b496f6daad33ae8a5311b818d7b4f50a935a1250b7"
+    },
+    {
+      "id": "screen-photo-2-sonic-the-hedgehog",
+      "kind": "screen",
+      "name": "Sonic the Hedgehog",
+      "platform": "Sega Genesis",
+      "year": 1991,
+      "region": "North America / USA",
+      "filename": "screen-photo-2-sonic-the-hedgehog.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Snaps/Sonic%20The%20Hedgehog%20%28USA%2C%20Europe%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Snaps/Sonic%20The%20Hedgehog%20%28USA%2C%20Europe%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis",
+      "repositoryCommit": "cdae3026b7499b36c0162b394a1ec2ef28b82705",
+      "repositoryRootTree": "ab611849608a8df1c570b355f6f65417bd5e6c22",
+      "repositoryPath": "Named_Snaps/Sonic The Hedgehog (USA, Europe).png",
+      "repositoryBlobSha": "fa926335952a8a7afce92356b3510368ad015e01",
+      "sha256": "58775e8f1c1d5db7669114e35675c2a45d70eed81299785d57dee5a319c5688c",
+      "sourceBytes": 7625,
+      "width": 320,
+      "height": 224,
+      "crop": [
+        0,
+        0,
+        320,
+        224
+      ],
+      "visuallyReviewed": true,
+      "era": "photo",
+      "slot": 2,
+      "pixelArt": true,
+      "sourceCrop": [
+        0,
+        0,
+        320,
+        224
+      ],
+      "rect": [
+        2,
+        882,
+        256,
+        179
+      ],
+      "rawCropSha256": "e46744d6f982dc322dd027773d12f666a3564c411104a401cb98444ca2a4433f"
+    },
+    {
+      "id": "cover-super-metroid",
+      "kind": "cover",
+      "name": "Super Metroid",
+      "platform": "Super Nintendo",
+      "year": 1994,
+      "region": "North America",
+      "filename": "cover-super-metroid.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Super%20Metroid%20%28Japan%2C%20USA%29%20%28En%2CJa%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Super%20Metroid%20%28Japan%2C%20USA%29%20%28En%2CJa%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System",
+      "repositoryCommit": "3298e21ecddfba90a589180f81ea242d2a90d7bb",
+      "repositoryRootTree": "a0efd333151c2976d55414094497b1656955b299",
+      "repositoryPath": "Named_Boxarts/Super Metroid (Japan, USA) (En,Ja).png",
+      "repositoryBlobSha": "3190570ab0fc9c0114b78ed066c42d019fc126ad",
+      "sha256": "5f2ee5da7bbc2fc4042ba77726e0fa19a9619bd427fa04d780d1ce1210de7d65",
+      "sourceBytes": 314351,
+      "width": 512,
+      "height": 357,
+      "crop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "title": "Super NES Games historical release list",
+          "url": "https://snes.5ht.co/snes_games.pdf",
+          "type": "Historical publisher release-list mirror",
+          "supports": "North American release years for all five selected Super Nintendo games"
+        }
+      ],
+      "yearVerified": true,
+      "selectionNote": "Archive filename identifies the shared Japan/USA ROM, but the selected scan is the English North American Super Nintendo front, visually verified.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "rect": [
+        554,
+        1658,
+        272,
+        190
+      ],
+      "rawCropSha256": "39d94c2e31119c9b1d3b0d0143cb162353972189f35d25f07761c4fa0ca76522"
+    },
+    {
+      "id": "cover-zelda-a-link-to-the-past",
+      "kind": "cover",
+      "name": "The Legend of Zelda: A Link to the Past",
+      "platform": "Super Nintendo",
+      "year": 1992,
+      "region": "North America",
+      "filename": "cover-zelda-a-link-to-the-past.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20A%20Link%20to%20the%20Past%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20A%20Link%20to%20the%20Past%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System",
+      "repositoryCommit": "3298e21ecddfba90a589180f81ea242d2a90d7bb",
+      "repositoryRootTree": "a0efd333151c2976d55414094497b1656955b299",
+      "repositoryPath": "Named_Boxarts/Legend of Zelda, The - A Link to the Past (USA).png",
+      "repositoryBlobSha": "e97d6b86a2f48c4d9cb91a5a4790aae44336cb04",
+      "sha256": "ad56494a337cd5d2bf0477c7c8f2f344ef661ff43158f58cd2593b625ba2fddc",
+      "sourceBytes": 180711,
+      "width": 512,
+      "height": 357,
+      "crop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "title": "Super NES Games historical release list",
+          "url": "https://snes.5ht.co/snes_games.pdf",
+          "type": "Historical publisher release-list mirror",
+          "supports": "North American release years for all five selected Super Nintendo games"
+        }
+      ],
+      "yearVerified": true,
+      "selectionNote": "Original North American game package front; full flat front retained.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "rect": [
+        830,
+        1658,
+        272,
+        190
+      ],
+      "rawCropSha256": "36c9df79906ea24f215cd4fb2b434f0a2757daba76e4f8ce744231a83123c83f"
+    },
+    {
+      "id": "cover-donkey-kong-country",
+      "kind": "cover",
+      "name": "Donkey Kong Country",
+      "platform": "Super Nintendo",
+      "year": 1994,
+      "region": "North America",
+      "filename": "cover-donkey-kong-country.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Donkey%20Kong%20Country%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Donkey%20Kong%20Country%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System",
+      "repositoryCommit": "3298e21ecddfba90a589180f81ea242d2a90d7bb",
+      "repositoryRootTree": "a0efd333151c2976d55414094497b1656955b299",
+      "repositoryPath": "Named_Boxarts/Donkey Kong Country (USA).png",
+      "repositoryBlobSha": "d89d04b01a133be289027a232f8f5d75996bf249",
+      "sha256": "f2f8873d7433212f811aeff06f56681b7101eb532d1c2b21511cc7d7e5faa315",
+      "sourceBytes": 352266,
+      "width": 512,
+      "height": 357,
+      "crop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "title": "Super NES Games historical release list",
+          "url": "https://snes.5ht.co/snes_games.pdf",
+          "type": "Historical publisher release-list mirror",
+          "supports": "North American release years for all five selected Super Nintendo games"
+        }
+      ],
+      "yearVerified": true,
+      "selectionNote": "Original North American game package front; full flat front retained.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "rect": [
+        1106,
+        1658,
+        272,
+        190
+      ],
+      "rawCropSha256": "034576bedc5d54a98ffd94cddf7b324e9eb6a85c0493ebdba7b08fba44abf37e"
+    },
+    {
+      "id": "cover-chrono-trigger",
+      "kind": "cover",
+      "name": "Chrono Trigger",
+      "platform": "Super Nintendo",
+      "year": 1995,
+      "region": "North America",
+      "filename": "cover-chrono-trigger.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Chrono%20Trigger%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Chrono%20Trigger%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System",
+      "repositoryCommit": "3298e21ecddfba90a589180f81ea242d2a90d7bb",
+      "repositoryRootTree": "a0efd333151c2976d55414094497b1656955b299",
+      "repositoryPath": "Named_Boxarts/Chrono Trigger (USA).png",
+      "repositoryBlobSha": "e5d679b49ffdfa9dd2d0e9bcfe86086f4a0225ee",
+      "sha256": "424f3104c6a62d7f50b01059cfa1d80cce594e5ce7b89b7040252d12deda160b",
+      "sourceBytes": 275554,
+      "width": 512,
+      "height": 364,
+      "crop": [
+        0,
+        0,
+        512,
+        364
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "title": "Super NES Games historical release list",
+          "url": "https://snes.5ht.co/snes_games.pdf",
+          "type": "Historical publisher release-list mirror",
+          "supports": "North American release years for all five selected Super Nintendo games"
+        }
+      ],
+      "yearVerified": true,
+      "selectionNote": "Original North American game package front; full flat front retained.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        364
+      ],
+      "rect": [
+        443,
+        1382,
+        272,
+        193
+      ],
+      "rawCropSha256": "9a2fae9c7547a6ca62770811f2cd24b7c0d3052fe030d1ecf318afa2d09bd373"
+    },
+    {
+      "id": "cover-super-mario-kart",
+      "kind": "cover",
+      "name": "Super Mario Kart",
+      "platform": "Super Nintendo",
+      "year": 1992,
+      "region": "North America",
+      "filename": "cover-super-mario-kart.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Super%20Mario%20Kart%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Super%20Mario%20Kart%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System",
+      "repositoryCommit": "3298e21ecddfba90a589180f81ea242d2a90d7bb",
+      "repositoryRootTree": "a0efd333151c2976d55414094497b1656955b299",
+      "repositoryPath": "Named_Boxarts/Super Mario Kart (USA).png",
+      "repositoryBlobSha": "1e0081de809f5f5cbf592e0eb2026f1619c23090",
+      "sha256": "9b070df8c591a4eeaaf1f91cb7cf4b32595303fcb744aecd72c771fbadba790d",
+      "sourceBytes": 298376,
+      "width": 512,
+      "height": 357,
+      "crop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "title": "Super NES Games historical release list",
+          "url": "https://snes.5ht.co/snes_games.pdf",
+          "type": "Historical publisher release-list mirror",
+          "supports": "North American release years for all five selected Super Nintendo games"
+        }
+      ],
+      "yearVerified": true,
+      "selectionNote": "Original North American game package front; full flat front retained.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "rect": [
+        2,
+        1852,
+        272,
+        190
+      ],
+      "rawCropSha256": "3e58b52419414f37b91d0c636ef1e3b46cb6ba3900c7c431b4a14a713492b516"
+    },
+    {
+      "id": "cover-sonic-the-hedgehog-3",
+      "kind": "cover",
+      "name": "Sonic the Hedgehog 3",
+      "platform": "Sega Genesis",
+      "year": 1994,
+      "region": "North America",
+      "filename": "cover-sonic-the-hedgehog-3.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Sonic%20The%20Hedgehog%203%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Sonic%20The%20Hedgehog%203%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis",
+      "repositoryCommit": "cdae3026b7499b36c0162b394a1ec2ef28b82705",
+      "repositoryRootTree": "ab611849608a8df1c570b355f6f65417bd5e6c22",
+      "repositoryPath": "Named_Boxarts/Sonic The Hedgehog 3 (USA).png",
+      "repositoryBlobSha": "02b56b074410718f33f2e585d1826afc5d0b736c",
+      "sha256": "42887dfe6069dfe71cca677d1894b4bfefc27c37d3a701531ab0c418b2de6b9f",
+      "sourceBytes": 492817,
+      "width": 479,
+      "height": 680,
+      "crop": [
+        0,
+        0,
+        479,
+        680
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "title": "Sonic Origins official Sega manual",
+          "url": "https://manuals.sega.com/wp-content/uploads/2022/06/SM_Sonic_Origin_En_220617.pdf",
+          "page": 25,
+          "type": "Publisher primary source",
+          "supports": "Sonic the Hedgehog 3 US release on February 2, 1994"
+        }
+      ],
+      "yearVerified": true,
+      "selectionNote": "Original North American game package front; full flat front retained.",
+      "sourceCrop": [
+        0,
+        0,
+        479,
+        680
+      ],
+      "rect": [
+        198,
+        830,
+        192,
+        272
+      ],
+      "rawCropSha256": "564ed371ed6cea6c7bbbd9b3bdd7a7bcb30bc9284971d2513bb59d7b307f4be7"
+    },
+    {
+      "id": "cover-mortal-kombat-ii",
+      "kind": "cover",
+      "name": "Mortal Kombat II",
+      "platform": "Sega Genesis",
+      "year": 1994,
+      "region": "North America",
+      "filename": "cover-mortal-kombat-ii.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Mortal%20Kombat%20II%20%28World%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Mortal%20Kombat%20II%20%28World%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis",
+      "repositoryCommit": "cdae3026b7499b36c0162b394a1ec2ef28b82705",
+      "repositoryRootTree": "ab611849608a8df1c570b355f6f65417bd5e6c22",
+      "repositoryPath": "Named_Boxarts/Mortal Kombat II (World).png",
+      "repositoryBlobSha": "e400a379d1d24d1e1f0cdac0ae20d0b33333bf39",
+      "sha256": "3582dbcbac0289bd2c14eb346f183760f88646cbab7d268c3b40e39dac4e15f3",
+      "sourceBytes": 326709,
+      "width": 479,
+      "height": 680,
+      "crop": [
+        0,
+        0,
+        479,
+        680
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "title": "Mortal Kombat II Genesis release data",
+          "url": "https://gamefaqs.gamespot.com/genesis/563224-mortal-kombat-ii/data",
+          "type": "Release database",
+          "supports": "Genesis US release September 9, 1994; Acclaim product T-81346"
+        },
+        {
+          "title": "Mortal Kombat II Genesis releases",
+          "url": "https://www.mobygames.com/game/600/mortal-kombat-ii/releases/genesis/",
+          "type": "Release database",
+          "supports": "United States Genesis release in September 1994"
+        }
+      ],
+      "yearVerified": true,
+      "selectionNote": "Archive filename uses World; the selected scan is the North American Sega Genesis cover, visually verified by Genesis branding and MA-17 badge.",
+      "sourceCrop": [
+        0,
+        0,
+        479,
+        680
+      ],
+      "rect": [
+        394,
+        830,
+        192,
+        272
+      ],
+      "rawCropSha256": "0837c9225adf274f1a11fbf5677198f3a885c32c99aa15f5aaf3c1b84b578dba"
+    },
+    {
+      "id": "cover-mario-kart-64",
+      "kind": "cover",
+      "name": "Mario Kart 64",
+      "platform": "Nintendo 64",
+      "year": 1997,
+      "region": "North America",
+      "filename": "cover-mario-kart-64.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Mario%20Kart%2064%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64/blob/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Mario%20Kart%2064%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_64",
+      "repositoryCommit": "ff0badea277f2d2d15e9008b04f1a0fd6abc40a3",
+      "repositoryRootTree": "7bde362031c02c83073bfb5b598e078592b6816d",
+      "repositoryPath": "Named_Boxarts/Mario Kart 64 (USA).png",
+      "repositoryBlobSha": "31af20caa22c405bf99f548db6ee71d05fdb2197",
+      "sha256": "c6de99137340869eaa86200ab8209b161c2daad6a7bdd0241d585a3603df22ce",
+      "sourceBytes": 313299,
+      "width": 512,
+      "height": 357,
+      "crop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "title": "Nintendo 64 Nintendo Classics US catalog",
+          "url": "https://www.nintendo.com/us/store/products/nintendo-64-nintendo-classics-switch/",
+          "type": "Publisher primary source",
+          "supports": "Mario Kart 64 and Star Fox 64 are both listed as 1997"
+        },
+        {
+          "title": "Iwata Asks: Mario Kart Wii",
+          "url": "https://iwataasks.nintendo.com/interviews/wii/mariokart/0/0/",
+          "type": "Publisher primary source",
+          "supports": "Footnote explicitly identifies Mario Kart 64 North American release in February 1997"
+        }
+      ],
+      "yearVerified": true,
+      "selectionNote": "Original North American game package front; full flat front retained.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "rect": [
+        278,
+        1852,
+        272,
+        190
+      ],
+      "rawCropSha256": "d67e6764e592b4f209e38833833364d9fbcd7d694ae5d00b9da0b7dd31e43c79"
+    },
+    {
+      "id": "cover-star-fox-64",
+      "kind": "cover",
+      "name": "Star Fox 64",
+      "platform": "Nintendo 64",
+      "year": 1997,
+      "region": "North America",
+      "filename": "cover-star-fox-64.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Star%20Fox%2064%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64/blob/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Star%20Fox%2064%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Nintendo_-_Nintendo_64",
+      "repositoryCommit": "ff0badea277f2d2d15e9008b04f1a0fd6abc40a3",
+      "repositoryRootTree": "7bde362031c02c83073bfb5b598e078592b6816d",
+      "repositoryPath": "Named_Boxarts/Star Fox 64 (USA).png",
+      "repositoryBlobSha": "058b0691705aaf451bd9a9854c46cfa3d97bcf18",
+      "sha256": "8670bd0fceaad36321753b28f2460d468799b240a5d5dea1fa14c4a4d397f249",
+      "sourceBytes": 321392,
+      "width": 512,
+      "height": 357,
+      "crop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "title": "Nintendo 64 Nintendo Classics US catalog",
+          "url": "https://www.nintendo.com/us/store/products/nintendo-64-nintendo-classics-switch/",
+          "type": "Publisher primary source",
+          "supports": "Mario Kart 64 and Star Fox 64 are both listed as 1997"
+        }
+      ],
+      "yearVerified": true,
+      "selectionNote": "Original North American package front with the included Rumble Pak shown on the box.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        357
+      ],
+      "rect": [
+        554,
+        1852,
+        272,
+        190
+      ],
+      "rawCropSha256": "6d6dff9e02658bc040f2a0c7d8370d2cccda41f1901436c54d51553a1a6f2ede"
+    },
+    {
+      "id": "cover-resident-evil",
+      "kind": "cover",
+      "name": "Resident Evil",
+      "platform": "PlayStation",
+      "year": 1996,
+      "region": "North America",
+      "filename": "cover-resident-evil.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Resident%20Evil%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Resident%20Evil%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Boxarts/Resident Evil (USA).png",
+      "repositoryBlobSha": "e101ed25d6e69de9222b06af6767448e04be653f",
+      "sha256": "05f5eb209ed59e4dfa1e62704aeb0bb6a6bff0d20fe54366d1d8532dc60433b3",
+      "sourceBytes": 360253,
+      "width": 512,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "url": "https://www.playstation.com/en-us/playstation-history/1994-ps-one/",
+          "title": "PlayStation history: original console games",
+          "kind": "official platform history"
+        },
+        {
+          "url": "https://vgcollect.com/item/7413",
+          "title": "Resident Evil original North American release",
+          "kind": "package and region corroboration"
+        }
+      ],
+      "yearVerified": true,
+      "packageFormat": "CD jewel case",
+      "releaseNotes": "1996 is the original game release year. The chosen original-game black-label jewel-case front is the same game, not Director's Cut or Greatest Hits. First US release was also issued in a longbox.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rect": [
+        1106,
+        2,
+        272,
+        272
+      ],
+      "rawCropSha256": "3cf5a59fcee0deed4326007efec287132f60e694c7198539b16aa7e86d2daced"
+    },
+    {
+      "id": "cover-tomb-raider",
+      "kind": "cover",
+      "name": "Tomb Raider",
+      "platform": "PlayStation",
+      "year": 1996,
+      "region": "North America",
+      "filename": "cover-tomb-raider.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Tomb%20Raider%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Tomb%20Raider%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Boxarts/Tomb Raider (USA).png",
+      "repositoryBlobSha": "2f540e43b88edcf44421a2eb2301617055d4cbbc",
+      "sha256": "0a59fbe7fe454f4fc586af4da1df0fc6a15ddcc12fe0b1e7bd00ab2ea4089ea9",
+      "sourceBytes": 390499,
+      "width": 512,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "url": "https://www.playstation.com/en-us/playstation-history/1994-ps-one/",
+          "title": "PlayStation history: original console games",
+          "kind": "official platform history"
+        },
+        {
+          "url": "https://www.tombraider.com/products/games/tomb-raider-1996",
+          "title": "Tomb Raider (1996)",
+          "kind": "official game history"
+        },
+        {
+          "url": "https://www.nostalgiabit.com/playstation/tomb-raider",
+          "title": "Tomb Raider North American PlayStation release",
+          "kind": "region corroboration"
+        }
+      ],
+      "yearVerified": true,
+      "packageFormat": "CD jewel case",
+      "releaseNotes": "Original North American PlayStation game, released in 1996; uses the original black-label front rather than Saturn or PC packaging.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rect": [
+        2,
+        278,
+        272,
+        272
+      ],
+      "rawCropSha256": "9cd3a2015107ba6312a811c7d1e37a3476fcaed964fa8388bd44c8e576235716"
+    },
+    {
+      "id": "cover-metal-gear-solid",
+      "kind": "cover",
+      "name": "Metal Gear Solid",
+      "platform": "PlayStation",
+      "year": 1998,
+      "region": "North America",
+      "filename": "cover-metal-gear-solid.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Metal%20Gear%20Solid%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Metal%20Gear%20Solid%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Boxarts/Metal Gear Solid (USA).png",
+      "repositoryBlobSha": "efd1afc822f6c4fa532cd2d8b74c6be8922392a1",
+      "sha256": "213bc7c6de0ee52bb7981cd66f3294f51057b0d96ce2f6f3ad440aa452ec8120",
+      "sourceBytes": 95918,
+      "width": 512,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "url": "https://www.playstation.com/en-us/playstation-history/1994-ps-one/",
+          "title": "PlayStation history: original console games",
+          "kind": "official platform history"
+        },
+        {
+          "url": "https://gamefaqs.gamespot.com/ps/197909-metal-gear-solid",
+          "title": "Metal Gear Solid original PlayStation release",
+          "kind": "region corroboration"
+        }
+      ],
+      "yearVerified": true,
+      "packageFormat": "double CD jewel case",
+      "releaseNotes": "Original North American 1998 PlayStation two-disc game; standard white/red black-label package, not a later collection.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rect": [
+        278,
+        278,
+        272,
+        272
+      ],
+      "rawCropSha256": "24f8f5f74c7d69a8bb7762644fb680a05421511be2c645875ca045ac6dd0a570"
+    },
+    {
+      "id": "cover-spyro-the-dragon",
+      "kind": "cover",
+      "name": "Spyro the Dragon",
+      "platform": "PlayStation",
+      "year": 1998,
+      "region": "North America",
+      "filename": "cover-spyro-the-dragon.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Spyro%20the%20Dragon%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Spyro%20the%20Dragon%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sony_-_PlayStation",
+      "repositoryCommit": "a92f384c16df4d022a4450c82847ef0d2dcd4175",
+      "repositoryRootTree": "2a4a3ab4313c9c6be85b8995d9bbd9a1b9ff7862",
+      "repositoryPath": "Named_Boxarts/Spyro the Dragon (USA).png",
+      "repositoryBlobSha": "211464c178aacabe43c199a35ccbba4d31dfe623",
+      "sha256": "14d9a52c23559fbce8e337363c674d9a9abac3d81d2ba17fc9775d98728f303b",
+      "sourceBytes": 477087,
+      "width": 512,
+      "height": 512,
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "url": "https://blog.playstation.com/?p=384113",
+          "title": "Spyro at 25: Insomniac Games and Toys for Bob celebrate 25 years",
+          "kind": "official publisher and developer retrospective"
+        }
+      ],
+      "yearVerified": true,
+      "packageFormat": "CD jewel case",
+      "releaseNotes": "Official PlayStation developer retrospective dates the original game to September 9, 1998. Standard North American black-label PlayStation front.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rect": [
+        554,
+        278,
+        272,
+        272
+      ],
+      "rawCropSha256": "436b20ca75c53bdb4d4076e4c5326322af3dd9eac7e503d74706ca2683bfb8a1"
+    },
+    {
+      "id": "cover-panzer-dragoon",
+      "kind": "cover",
+      "name": "Panzer Dragoon",
+      "platform": "Sega Saturn",
+      "year": 1995,
+      "region": "North America",
+      "filename": "cover-panzer-dragoon.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Saturn/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Boxarts/Panzer%20Dragoon%20%28USA%29.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/Sega_-_Saturn/blob/2a5434fefbcd7d81b91e069fc3c68aec27c06480/Named_Boxarts/Panzer%20Dragoon%20%28USA%29.png",
+      "repository": "libretro-thumbnails/Sega_-_Saturn",
+      "repositoryCommit": "2a5434fefbcd7d81b91e069fc3c68aec27c06480",
+      "repositoryRootTree": "99ecd24b503e2a5ed44c34e30790928c5fcd2499",
+      "repositoryPath": "Named_Boxarts/Panzer Dragoon (USA).png",
+      "repositoryBlobSha": "90b38957db064622b7b7a90dc9d8aa5ab6bd6f23",
+      "sha256": "b8747414a4037f0905667d72d6d3f2b6226ea2d21c0b8a510c89a20de6bdd9eb",
+      "sourceBytes": 679802,
+      "width": 512,
+      "height": 862,
+      "crop": [
+        0,
+        0,
+        512,
+        862
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "url": "https://media.gdcvault.com/gdc2019/presentations/yukio_futatsugi_Panzer%20Dragoon.pdf",
+          "title": "Panzer Dragoon postmortem by Yukio Futatsugi and Kentaro Yoshida",
+          "kind": "original creators; US release stated on page2"
+        }
+      ],
+      "yearVerified": true,
+      "packageFormat": "CD longbox",
+      "releaseNotes": "Original creators' GDC postmortem explicitly dates US Saturn launch to May 11, 1995. Standard original Saturn longbox front, not Zwei or Saga.",
+      "sourceCrop": [
+        0,
+        0,
+        512,
+        862
+      ],
+      "rect": [
+        1086,
+        1106,
+        162,
+        272
+      ],
+      "rawCropSha256": "80d64a7bfec81d16edc8822c72d3e9354ca0800ee87c1bd90f86cf741e03327d"
+    },
+    {
+      "id": "cover-quake",
+      "kind": "cover",
+      "name": "Quake",
+      "platform": "MS-DOS",
+      "year": 1996,
+      "region": "North America",
+      "filename": "cover-quake.png",
+      "downloadUrl": "https://raw.githubusercontent.com/libretro-thumbnails/DOS/2f6336592694d29272b0c0c343abbd6418827f8f/Named_Boxarts/Quake.png",
+      "sourcePage": "https://github.com/libretro-thumbnails/DOS/blob/2f6336592694d29272b0c0c343abbd6418827f8f/Named_Boxarts/Quake.png",
+      "repository": "libretro-thumbnails/DOS",
+      "repositoryCommit": "2f6336592694d29272b0c0c343abbd6418827f8f",
+      "repositoryRootTree": "71160a739716d0a96df0c4b3d4b0fea544b4d42b",
+      "repositoryPath": "Named_Boxarts/Quake.png",
+      "repositoryBlobSha": "fa733a4db792fd23da67e68593a790e8b36ffb30",
+      "sha256": "cb937d84f9a8c896b1e55c6ff06450fb05ecff5430988b7a5ca8886ec4420179",
+      "sourceBytes": 151068,
+      "width": 320,
+      "height": 373,
+      "crop": [
+        0,
+        0,
+        320,
+        373
+      ],
+      "visuallyReviewed": true,
+      "releaseYearSources": [
+        {
+          "url": "https://bethesda.net/en-US/news/celebrating-25-years-of-quake",
+          "title": "Join us in celebrating 25 years of Quake",
+          "kind": "official publisher retrospective"
+        },
+        {
+          "url": "https://www.mobygames.com/game/374/quake/releases/",
+          "title": "Quake DOS releases",
+          "kind": "platform and region corroboration"
+        }
+      ],
+      "yearVerified": true,
+      "packageFormat": "PC big box · CD-ROM",
+      "releaseNotes": "Original 1996 English-language DOS full registered version. Official publisher retrospective confirms 1996; original DOS release records support the North American year. This is the original game, not a modern remaster or mission pack.",
+      "sourceCrop": [
+        0,
+        0,
+        320,
+        373
+      ],
+      "rect": [
+        830,
+        278,
+        233,
+        272
+      ],
+      "rawCropSha256": "3616375c5cc5b0b14036f6b5e060953136e4910a7d642a82785a51af5ced0641"
+    }
+  ]
+}

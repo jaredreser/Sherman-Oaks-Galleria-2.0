@@ -56,14 +56,14 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
  function card(item,type,p,y,yaw,w,h){
   add(tiles.get(item)[type],print,at(p,y),rotation(yaw),new T.Vector3(w,h,1));
  }
- function sample(item,rack,u,depth,y){
-  const pos=(x,z)=>rack.point(u+x/rack.length,depth+z),angle=rack.yaw;
+ function sample(item,rack,u,depth,y,scale=1){
+  const pos=(x,z)=>rack.point(u+x*scale/rack.length,depth+z*scale),angle=rack.yaw;
   if(item.model){
    item.model({
-    box:(x,h,z,w,ht,d,c,a=0)=>box(pos(x,z),y+h,w,ht,d,paint(c),angle+a),
-    cylinder:(x,h,z,r,ht,c)=>cylinder(pos(x,z),y+h,r,ht,paint(c),true),
-    oval:(x,h,z,rx,ry,rz,c)=>add(ball,paint(c),at(pos(x,z),y+h),rotation(angle),new T.Vector3(rx,ry,rz)),
-    mesh:(geo,x,h,z,c,a=0)=>add(geo,paint(c),at(pos(x,z),y+h),rotation(angle+a))
+    box:(x,h,z,w,ht,d,c,a=0)=>box(pos(x,z),y+h*scale,w*scale,ht*scale,d*scale,paint(c),angle+a),
+    cylinder:(x,h,z,r,ht,c)=>cylinder(pos(x,z),y+h*scale,r*scale,ht*scale,paint(c),true),
+    oval:(x,h,z,rx,ry,rz,c)=>add(ball,paint(c),at(pos(x,z),y+h*scale),rotation(angle),new T.Vector3(rx*scale,ry*scale,rz*scale)),
+    mesh:(geo,x,h,z,c,a=0)=>add(geo,paint(c),at(pos(x,z),y+h*scale),rotation(angle+a),new T.Vector3(scale,scale,scale))
    });
   }else{
    const [w,h,d]=item.size;
@@ -78,11 +78,12 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    dressCameraWindow(point,length,yaw,base,side);return true;
   }
   const stock=stockFor(id,finish);if(!stock)return false;
+  const merchandise=id===238?stock.items.filter(item=>!item.model):stock.items;
   const rack={point,length,yaw};
-  const start=Math.round(Math.abs(point(0)[0]))%stock.items.length;
+  const start=Math.round(Math.abs(point(0)[0]))%merchandise.length;
   for(let i=0;i<spans;i++){
    const count=length/spans>1.55?2:1;
-   for(let j=0;j<count;j++)sample(stock.items[(start+i*count+j)%stock.items.length],rack,(i+(j+.5)/count)/spans,-.49,base+.822);
+   for(let j=0;j<count;j++)sample(merchandise[(start+i*count+j)%merchandise.length],rack,(i+(j+.5)/count)/spans,-.49,base+.822);
   }
   return true;
  }
@@ -167,6 +168,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   // Uprights, slatwall and lit cornices define each section even from the concourse.
   racks.forEach((rack,side)=>{
    const {length,point,yaw}=rack,indices=stock.groups?.[side]||items.map((_,i)=>i);
+   const consoleWall=id===238&&side===1;
    const span=(y,h,d,depth,mat,lo=0,hi=1)=>panel(point(lo,depth),point(hi,depth),base+y,h,d,mat);
    span(2.30,4.60,.11,0,paint(wall));
    for(let k=0;k<10;k++)span(.45+k*.23,.014,.012,.064,paint(slat));
@@ -176,20 +178,25 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    const binsAcross=Math.max(2,Math.floor((length-.65)/.58));
    for(let i=0;i<binsAcross;i++){
     const u=.5+((i+.5)/binsAcross-.5)*(1-1.02/length);
-    if(stock.tradeIn&&side===1)continue; // The hardware wall has a used-game counter here.
+    if(consoleWall)continue; // Keep the central hardware display clear of game boxes.
     bins(id,kind,items[indices[i%indices.length]],rack,u,base+.477,i);
     if(kind==='comics'&&finish==='photo'&&indices.some(j=>/Inferno/.test(items[j].name))&&i===0){
      box(point(u,.20),base+.93,.42,.13,.025,paint('#fdedb6'),yaw);
      sign(point(u-.18/length,.215),point(u+.18/length,.215),base+.93,.071,'INFERNO  /  BACK ISSUES',0);
     }
    }
-   if(stock.tradeIn&&side===1){
-    const top=.89;
-    span(.62,.45,.49,.24,paint('#33435a'),.06,.94);
-    span(top,.08,.54,.25,paint('#d6d2bf'),.055,.945);
-    sign(point(.5-.94/length,.50),point(.5+.94/length,.50),base+.67,.18,'USED GAME TRADE-IN',1);
-    // Loose jewel cases on the laminate within the existing shelf footprint.
-    for(let i=0;i<4;i++)box(point(.5+(.14+i*.006)/length,.33),base+top+.05+i*.022,.15,.022,.15,paint(i%2?'#e3d9c4':'#595b61'),yaw);
+   if(consoleWall){
+    // One prominent instance of each console sits at the front of a raised
+    // counter. Its entire 0.56 m depth stays inside the existing shelf collision.
+    span(.805,.71,.50,.30,paint(finish==='brick'?'#735849':'#33435a'),.5-1.15/length,.5+1.15/length);
+    span(1.19,.06,.52,.30,paint('#d6d2bf'),.5-1.21/length,.5+1.21/length);
+    indices.forEach((index,i)=>{
+     const item=items[index],u=.5+(i-(indices.length-1)/2)*1.10/length;
+     box(point(u,.30),base+1.245,.64,.05,.48,paint('#24313c'),yaw);
+     sample(item,rack,u,.30,base+1.27,1.4);
+     card(item,'tag',point(u,.552),base+1.06,yaw,.90,.16);
+    });
+    if(stock.tradeIn)sign(point(.5-.94/length,.553),point(.5+.94/length,.553),base+.67,.18,'USED GAME TRADE-IN',1);
    }
    span(2.80,.34,.16,.09,paint(trim));
    const headerHalf=Math.min(.43,1.58/length);
@@ -199,6 +206,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    }else sign(point(.5-headerHalf,.185),point(.5+headerHalf,.185),base+2.80,.252,headers[side],wood?0:1);
    span(2.60,.026,.048,.16,light,.035,.965);
    span(3.27,.11,.29,.15,paint(blank));
+   if(!consoleWall){
    const rows=2,columns=Math.max(Math.ceil(indices.length/rows),Math.floor((length-1.04)/.84),2);
    const inset=.48/length,step=(1-2*inset)/columns,tagWidth=Math.min(.60,step*length*.82);
    for(let row=0;row<rows;row++){
@@ -223,6 +231,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
       }
      }
     }
+   }
    }
    if(side===1){
     // Gameplay stills fill Software Etc.'s CRTs; other shops reuse their cover art.

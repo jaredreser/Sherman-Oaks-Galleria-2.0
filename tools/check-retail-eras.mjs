@@ -72,7 +72,8 @@ for(const era of eras){
    assert.equal(item.size.length,3,item.name+' must have three dimensions');
    assert(item.size.every(n=>Number.isFinite(n)&&n>0),item.name+' has invalid dimensions');
    if(datedKinds.has(stock.kind))assert(Number.isInteger(item.year),item.name+' needs a release year');
-   if(item.year!==undefined)assert(Number.isInteger(item.year)&&item.year>0&&item.year<era.cutoff,
+   const nesCollection=id==='238'&&era.finish==='brick'&&stock.nesGenerationCollection&&item.nesPhoto;
+   if(item.year!==undefined)assert(Number.isInteger(item.year)&&item.year>0&&(item.year<era.cutoff||nesCollection),
     era.label+' contains a future or invalid release: '+item.name+' ('+item.year+')');
    if(stock.kind==='comics'&&era.photo&&item.year<1990)assert(item.backIssue,item.name+' must be identified as a back issue');
    era.items.add(item);
@@ -273,7 +274,7 @@ for(let i=0;i<20;i++){
 assert.equal(geometryFingerprint(),fingerprint,'Switching periods modified merchandise positions or UVs in place');
 console.log('Production buildMall passed: merchandise UVs match each era; Software Etc. shows game covers, console labels and three gameplay stills.');
 console.log('Shared Comic City/Software Etc./KB Toys, original B. Dalton books/Licorice Pizza, and later Sam Goody passed.');
-console.log('Future-release cutoffs, complete shelf groups, Robinson’s endcap and era-specific shelf collisions passed.');
+console.log('Era selection, the explicit original-shop NES collection, complete shelf groups, Robinson’s endcap and shelf collisions passed.');
 console.log('Twenty era flips preserved scene, geometry, buffer, material, texture and canvas identities.');
 console.log(JSON.stringify({catalogueItems:allStockItems.length,visible1980s:earlyCount,visible1990s:lateCount,
  atlasSize:[atlas.image.width,atlas.image.height],merchandiseTriangles:triangles.length,shelfSamples,floorSamples,totalCanvases:canvasCount}));

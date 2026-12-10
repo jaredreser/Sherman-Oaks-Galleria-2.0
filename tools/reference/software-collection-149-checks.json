@@ -1,0 +1,479 @@
+{
+  "release": 149,
+  "feature": "Separate Software Etc. era collections, fifteen additional 1990s games and central console displays",
+  "sourceModuleDigest": "b8de20dd8281440c43e8f417a3d0fd5d878eb2ebe8faaa13d79abf365683fbb1",
+  "sourceModuleCount": 324,
+  "files": {
+    "dist/stock-games-1990s.mjs": "e98c720b7390fcfba2d00f0d0edc0f6f19712cc49472a523beb23dbd04ccc12d",
+    "dist/store-stock.mjs": "47b598e64de816ad9bab6f76adb1fdec71c0c67c591d22cfc3612deeda4c62e2",
+    "dist/store-windows.mjs": "faab1432d630671ab63f3045bec227bbce30ed5cc8fc376b3598f3d896351031",
+    "dist/game-art-data.mjs": "3241fe2f3f2c6ebe59d82079fee599d1562a02b7217d17d34d0e99751e49d68c",
+    "dist/retail-image-atlas.mjs": "9b1f9118855fb0aa6c148ee69eb3fcf2e8deca8e347c05b11923b47064a2e296",
+    "dist/software-game-art.mjs": "a202268be0314aa8d9ed430f00714eeecc377dbe13283b91e2c129f138510bd7",
+    "dist/nes-photo-boxes.mjs": "bae780db0ddd9b112982bad7853a7d8ef90b487d6b07139b42d0d9d807932f00",
+    "dist/game-art/nes-boxes.webp": "c4616f6033eb8182a580c279ff6a75e4eb222b9125ad3171eea08ff83c271f67",
+    "dist/game-art/game-covers.webp": "8865adba0407bac3cd4c8b051ee47d52b820b985386cc297c79b6fabf266fea7",
+    "dist/game-art/game-screens.webp": "1731d4f65b470049a82429069d7abecd3e1fceb86defe13ae25f5f4cfd24e20d",
+    "dist/walk.mjs": "93bc4beb3cb6c9150fa0a5a3d5fbb1c71fbf6bc78abfbd404c4e142e16e73f8b",
+    "tools/build-software-artwork.mjs": "d6a80620ec759330645c31698924b33af0a473a2cc1f99bd6a4b69268aae5040",
+    "tools/check-nes-photo-boxes.mjs": "24ae79f2d3367a6a7560803cc1a9de3efee8590d942666612da63da656992d7a",
+    "tools/check-retail-eras.mjs": "a39388280f1933d47adc54dbe47657a9f06b50247a9f8ba43b949e7e68e7968d",
+    "tools/reference/software-artwork-149-sources.json": "8203c299cbea942ae07993a1179e576927ca8d630c1d2d49df5393b5123e0715",
+    "tools/reference/software-artwork-149.json": "b521aabcd74384f5d07ce80336beb882b6fbb477f0716fbcd05bc1012db7e41d",
+    "tools/reference/software-collection-149-preview.jpg": "0b7205238dc2a366bb1ad0851979c7e39f8d0f506b235a8874441994f5b09d9e"
+  },
+  "artwork": {
+    "photographedNESCovers": 15,
+    "internetCovers": 44,
+    "new1990sCovers": 15,
+    "gameplayScreens": 6,
+    "sourceCropChecks": 65,
+    "addedCoverDownloadBytes": 211914,
+    "newCoverSourceBytes": 5030102,
+    "allThreeSheetBytes": 993622,
+    "atlases": {
+      "cover": {
+        "file": "dist/game-art/game-covers.webp",
+        "width": 1404,
+        "height": 2044,
+        "bytes": 618226,
+        "sha256": "8865adba0407bac3cd4c8b051ee47d52b820b985386cc297c79b6fabf266fea7",
+        "gutter": 2,
+        "encoding": "WebP quality80",
+        "entries": 44
+      },
+      "screen": {
+        "file": "dist/game-art/game-screens.webp",
+        "width": 260,
+        "height": 1242,
+        "bytes": 174844,
+        "sha256": "1731d4f65b470049a82429069d7abecd3e1fceb86defe13ae25f5f4cfd24e20d",
+        "gutter": 2,
+        "encoding": "lossless WebP",
+        "entries": 6
+      }
+    },
+    "unchangedSheets": [
+      "nes-boxes.webp",
+      "game-screens.webp"
+    ]
+  },
+  "catalogue": {
+    "originalProducts": 27,
+    "originalPhotoProducts": 15,
+    "laterProducts": 36,
+    "laterPhotoProducts": 0,
+    "groups": {
+      "brick": [
+        21,
+        2,
+        4
+      ],
+      "photo": [
+        19,
+        2,
+        15
+      ]
+    },
+    "catalogueItems": 194,
+    "uniqueSoftwareGames": 59,
+    "games1980s": 25,
+    "games1990s": 34,
+    "consolesPerEra": 2
+  },
+  "preservation": {
+    "status": "passed",
+    "preservedCatalogPositions": 179,
+    "appendedProducts": 15,
+    "otherStoreInventoriesUnchanged": 24,
+    "laterExistingNonPhotoOrderPreserved": true,
+    "originalExistingProductsPreserved": true,
+    "photoProducts": {
+      "original": 15,
+      "later": 0
+    },
+    "unchangedAssetBytes": [
+      "nes-boxes.webp",
+      "game-screens.webp"
+    ]
+  },
+  "checks": [
+    {
+      "name": "artwork-reader-console-layout",
+      "command": "node tools/check-nes-photo-boxes.mjs",
+      "status": "passed",
+      "metrics": {
+        "sourceImages": 3,
+        "gameCovers": 59,
+        "gameplayScreens": 6,
+        "photos1980s": 15,
+        "photos1990s": 0,
+        "catalogueItems": 194,
+        "atlasSize": [
+          2040,
+          1904
+        ],
+        "gpuTextures": 1
+      },
+      "stdout": "All 15 supplied photos, 44 further box covers and six gameplay crops passed with original aspect ratios.\nBoth eras show one prominent instance of each console, centered under the TVs with clear labels and unchanged collision bounds.\nThree delayed sources repainted the same shelf texture and open reader without changing the selection.\n{\"sourceImages\":3,\"gameCovers\":59,\"gameplayScreens\":6,\"photos1980s\":15,\"photos1990s\":0,\"catalogueItems\":194,\"atlasSize\":[2040,1904],\"gpuTextures\":1}\n",
+      "coverage": [
+        "65 exact source crop renders",
+        "Current release 149 source provenance",
+        "All 15 photo entries only in the original Software collection, with true release years",
+        "15 new 1990s products only in the later Software collection",
+        "One actual model invocation per central console",
+        "Console/controller primitive bounds inside the existing 0.57 m collision strip",
+        "Exactly two front name/date plates per era",
+        "No game boxes in the central console space",
+        "Side-shelf package widths fit",
+        "Three shared image loads and one existing GPU texture",
+        "Delayed source loading refreshes the actual reader without changing selection"
+      ]
+    },
+    {
+      "name": "production-retail-geometry",
+      "command": "node tools/check-retail-eras.mjs",
+      "status": "passed",
+      "metrics": {
+        "catalogueItems": 194,
+        "visible1980s": 100,
+        "visible1990s": 114,
+        "atlasSize": [
+          2040,
+          1904
+        ],
+        "merchandiseTriangles": 2360,
+        "shelfSamples": 216,
+        "floorSamples": 3060,
+        "totalCanvases": 310
+      },
+      "stdout": "Production buildMall passed: merchandise UVs match each era; Software Etc. shows game covers, console labels and three gameplay stills.\nShared Comic City/Software Etc./KB Toys, original B. Dalton books/Licorice Pizza, and later Sam Goody passed.\nEra selection, the explicit original-shop NES collection, complete shelf groups, Robinson\u2019s endcap and shelf collisions passed.\nTwenty era flips preserved scene, geometry, buffer, material, texture and canvas identities.\n{\"catalogueItems\":194,\"visible1980s\":100,\"visible1990s\":114,\"atlasSize\":[2040,1904],\"merchandiseTriangles\":2360,\"shelfSamples\":216,\"floorSamples\":3060,\"totalCanvases\":310}\nThis is a Node geometry/state regression check, not a GPU render or visual-appearance test.\n",
+      "coverage": [
+        "actual visible merchandise and screen UVs match each era",
+        "hardware-only Software tags and other store labels retained",
+        "all selected games physically displayed",
+        "existing doors/aisles and shelf collisions",
+        "20 era flips preserve scene/geometry/buffer/material/texture/canvas identities"
+      ]
+    }
+  ],
+  "offline": {
+    "status": "passed",
+    "command": "node tools/build-preview.mjs /tmp/galleria149-offline-preview.html",
+    "bytes": 68030715,
+    "sha256": "feef7ad392c1c9bc480676efb4719d2fbf920b7c378fb772801fc5589514c7ce",
+    "modules": 323,
+    "embeddedArtworkAtlases": 3,
+    "currentInventoryAndCentralConsoleLayout": true
+  },
+  "diffCheck": {
+    "command": "git diff --check",
+    "status": "passed"
+  },
+  "resources": {
+    "sourceImages": 3,
+    "merchandiseGpuTextures": 1,
+    "merchandiseAtlasSize": [
+      2040,
+      1904
+    ],
+    "newAnimations": 0
+  },
+  "consoleLayout": {
+    "modelsPerEra": 2,
+    "scale": 1.4,
+    "counterFrontDepthMetres": 0.56,
+    "existingCollisionDepthMetres": 0.57,
+    "frontNameDatePlatesPerEra": 2,
+    "gameBoxesOnCentralWall": 0
+  },
+  "newGames": [
+    {
+      "name": "Super Metroid",
+      "platform": "Super Nintendo",
+      "year": 1994
+    },
+    {
+      "name": "The Legend of Zelda: A Link to the Past",
+      "platform": "Super Nintendo",
+      "year": 1992
+    },
+    {
+      "name": "Donkey Kong Country",
+      "platform": "Super Nintendo",
+      "year": 1994
+    },
+    {
+      "name": "Chrono Trigger",
+      "platform": "Super Nintendo",
+      "year": 1995
+    },
+    {
+      "name": "Super Mario Kart",
+      "platform": "Super Nintendo",
+      "year": 1992
+    },
+    {
+      "name": "Sonic the Hedgehog 3",
+      "platform": "Sega Genesis",
+      "year": 1994
+    },
+    {
+      "name": "Mortal Kombat II",
+      "platform": "Sega Genesis",
+      "year": 1994
+    },
+    {
+      "name": "Mario Kart 64",
+      "platform": "Nintendo 64",
+      "year": 1997
+    },
+    {
+      "name": "Star Fox 64",
+      "platform": "Nintendo 64",
+      "year": 1997
+    },
+    {
+      "name": "Resident Evil",
+      "platform": "PlayStation",
+      "year": 1996
+    },
+    {
+      "name": "Tomb Raider",
+      "platform": "PlayStation",
+      "year": 1996
+    },
+    {
+      "name": "Metal Gear Solid",
+      "platform": "PlayStation",
+      "year": 1998
+    },
+    {
+      "name": "Spyro the Dragon",
+      "platform": "PlayStation",
+      "year": 1998
+    },
+    {
+      "name": "Panzer Dragoon",
+      "platform": "Sega Saturn",
+      "year": 1995
+    },
+    {
+      "name": "Quake",
+      "platform": "MS-DOS",
+      "year": 1996
+    }
+  ],
+  "nativeReview": [
+    {
+      "era": "brick",
+      "productionModuleHashesVerified": true,
+      "diagnostics": {
+        "records": 1553,
+        "vertices": 6054897,
+        "triangles": 2018299,
+        "lineSegments": 0,
+        "validBounds": true,
+        "boundsMetres": [
+          [
+            -1267.9000244140625,
+            -5.360000133514404,
+            -1548.449951171875
+          ],
+          [
+            1398.0999755859375,
+            172.57164001464844,
+            1391.9000244140625
+          ]
+        ],
+        "geometrySha256": "489c6570a8f609d0270217cd796c86629f421385331b8fdf07cfd5a0d5a3894e",
+        "sceneJsonSha256": "3cd1125ce66f04ae240d12919f4d14f452404540c0c96748027779fb7b1c8cb1",
+        "textures": 303
+      },
+      "manifest": {
+        "verified": true,
+        "manifestSha256": "aecda2b4dfd23cf18ca67e95e421af436c7052b7afa7f8284d62bc50a50a32e2",
+        "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+        "era": "brick",
+        "files": {
+          "modules": 324,
+          "assets": 18,
+          "outputs": 306
+        }
+      },
+      "frames": [
+        {
+          "id": "software-consoles-1980s",
+          "sha256": "224802a5381431072a501d1e2e22c3fbd1ff08e786692aa85538adfb6a5b4a3d",
+          "camera": {
+            "eye": [
+              -13.89265552962664,
+              6.83,
+              2.337662630078486
+            ],
+            "look": [
+              -15.977772814395813,
+              6.720000000000001,
+              3.039293522184047
+            ],
+            "fov": 62,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        },
+        {
+          "id": "software-nes-1980s",
+          "sha256": "161f6d50981e76b7796e3dbc5682ad71792fabc892aeac3b6422448de0731768",
+          "camera": {
+            "eye": [
+              -15.567369777536268,
+              6.83,
+              2.122379623530722
+            ],
+            "look": [
+              -14.041672370669623,
+              6.57,
+              3.9750121890116454
+            ],
+            "fov": 65,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        }
+      ]
+    },
+    {
+      "era": "photo",
+      "productionModuleHashesVerified": true,
+      "diagnostics": {
+        "records": 1594,
+        "vertices": 6247122,
+        "triangles": 2082374,
+        "lineSegments": 0,
+        "validBounds": true,
+        "boundsMetres": [
+          [
+            -1267.9000244140625,
+            -5.360000133514404,
+            -1548.449951171875
+          ],
+          [
+            1398.0999755859375,
+            172.57164001464844,
+            1391.9000244140625
+          ]
+        ],
+        "geometrySha256": "1a82c8670536986542fe0f92ffbd7d51e01b3fdbab63917a5dc0468c1c0ed780",
+        "sceneJsonSha256": "38b4f668577e7db12e2ce9947f78203635afa2925db046999c8e9550e2c04065",
+        "textures": 309
+      },
+      "manifest": {
+        "verified": true,
+        "manifestSha256": "dec909a600b692c1b5d6e94e1605ff115e357a6935ea3dd0d13991971bbf0f5b",
+        "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+        "era": "photo",
+        "files": {
+          "modules": 324,
+          "assets": 18,
+          "outputs": 312
+        }
+      },
+      "frames": [
+        {
+          "id": "software-consoles-1990s",
+          "sha256": "b406f5a04e0aae7a8cd99c0408aa3b7f39bf0b8eb866ae1d86c1d853c3f5aa53",
+          "camera": {
+            "eye": [
+              -13.89265552962664,
+              6.83,
+              2.337662630078486
+            ],
+            "look": [
+              -15.977772814395813,
+              6.720000000000001,
+              3.039293522184047
+            ],
+            "fov": 62,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        },
+        {
+          "id": "software-nintendo-1990s",
+          "sha256": "84572ffd697575482382a76c6d06ae869e1fbaf080ac54732fb08fb4d10410e6",
+          "camera": {
+            "eye": [
+              -15.567369777536268,
+              6.83,
+              2.122379623530722
+            ],
+            "look": [
+              -14.041672370669623,
+              6.57,
+              3.9750121890116454
+            ],
+            "fov": 65,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        },
+        {
+          "id": "software-playstation-1990s",
+          "sha256": "936f4d4b2d6feebd8a33ae24409f5ca6b2fa20f1f8d9e42d59c57524dc312dba",
+          "camera": {
+            "eye": [
+              -14.758205259965923,
+              6.83,
+              1.6891905383668009
+            ],
+            "look": [
+              -15.96604904040201,
+              6.57,
+              0.22252309069440257
+            ],
+            "fov": 65,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        }
+      ]
+    }
+  ],
+  "independentReview": {
+    "blockers": 0,
+    "verified": [
+      "Preserved 179 catalogue positions",
+      "All 24 other-store/era inventories unchanged",
+      "Photo collection exclusive to original Software Etc.",
+      "Wide and square package shelf spacing",
+      "One central console per model",
+      "Furniture inside existing collision strip"
+    ]
+  },
+  "limitations": [
+    "Native views use actual production geometry and artwork with approximate lighting.",
+    "Node geometry checks and native images do not measure physical-phone frame rate or memory.",
+    "The separate managed preview belongs to another active project and was left unchanged; live Site browser review follows publication."
+  ],
+  "eraGrouping": "The 15-photo NES set is grouped together in original Software Etc. at the user's request, including five early-1990s releases whose true dates remain visible. Other stores retain their existing inventory."
+}

@@ -40,12 +40,19 @@ const {nesPhotoAtlas,nesPhotoBoxes,onNESPhotoReady}=await import('../dist/nes-ph
 const {gameCoverAtlas,gameCovers,gameScreenAtlas,gameScreens}=await import('../dist/game-art-data.mjs');
 const {softwareDemoScreens}=await import('../dist/software-game-art.mjs');
 const {nesPhotoStock,gameStock,gameStock1980s,gameStock1990s}=await import('../dist/stock-games.mjs');
+const {gameStockExpansion1990s}=await import('../dist/stock-games-1990s.mjs');
 const {allStockItems,stockFor}=await import('../dist/store-stock.mjs');
 const {createFavoriteDisplays}=await import('../dist/store-windows.mjs');
-const {retailRooms}=await import('../dist/plan.mjs');
+const {retailRooms,SCALE}=await import('../dist/plan.mjs');
 const provenance=JSON.parse(readFileSync(new URL('./reference/nes-photo-boxes-147.json',import.meta.url),'utf8'));
+const sourcedArt=JSON.parse(readFileSync(new URL('./reference/software-artwork-149.json',import.meta.url),'utf8'));
 assert.equal(nesPhotoBoxes.length,15);assert.equal(nesPhotoStock.length,15);
-assert.equal(gameCovers.length,29);assert.equal(gameScreens.length,6);
+assert.equal(gameCovers.length,44);assert.equal(gameScreens.length,6);assert.equal(sourcedArt.release,149);
+for(const spec of [...gameCovers,...gameScreens]){
+ const source=sourcedArt.entries.find(entry=>entry.id===spec.id);
+ assert(source,'Every sourced artwork must have current provenance');
+ assert.equal(spec.name,source.name);assert.equal(spec.platform,source.platform);assert.deepEqual(spec.rect,source.rect);
+}
 assert.equal(nesPhotoAtlas.width,provenance.asset.width);assert.equal(nesPhotoAtlas.height,provenance.asset.height);
 for(const [i,spec] of nesPhotoBoxes.entries()){
  const source=provenance.entries[i],item=nesPhotoStock[i];
@@ -56,7 +63,7 @@ for(const [i,spec] of nesPhotoBoxes.entries()){
  assert.strictEqual(item.coverArt.atlas,nesPhotoAtlas,'The supplied photograph must remain the cover source');
 }
 const games=[...new Set([...stockFor(238,'brick').items,...stockFor(238,'photo').items])].filter(item=>!item.model);
-assert.equal(games.length,44);assert(games.every(item=>item.coverArt),'Every Software Etc. game needs a real cover');
+assert.equal(games.length,59);assert(games.every(item=>item.coverArt),'Every Software Etc. game needs a real cover');
 for(const spec of gameCovers){
  const item=games.find(item=>item.name===spec.name&&item.platform===spec.platform);
  assert(item&&!item.nesPhoto,'Internet art should cover each remaining game, not replace supplied photos');
@@ -70,13 +77,20 @@ for(const name of ['Tetris','Castlevania','Contra','Super Mario Bros. 3',"Kirby'
  assert.strictEqual(nesPhotoStock.find(item=>item.name===name),original);
 }
 const room=retailRooms.find(room=>room.id===238);
-for(const [finish,count] of [['brick',10],['photo',15]]){
+for(const item of gameStockExpansion1990s){
+ assert(stockFor(238,'photo').items.includes(item)&&!stockFor(238,'brick').items.includes(item));
+ assert(item.year>=1990&&item.year<2000);
+}
+assert.equal(stockFor(238,'photo').items[stockFor(238,'photo').featured].name,'Mortal Kombat Trilogy');
+for(const [finish,count] of [['brick',15],['photo',0]]){
  const stock=stockFor(238,finish),photos=stock.items.filter(item=>item.nesPhoto);
  assert.equal(photos.length,count);assert.equal(new Set(stock.items).size,stock.items.length);
- if(finish==='brick')assert(photos.every(item=>item.year<1990));
+ if(finish==='brick')assert(stock.nesGenerationCollection&&photos.every(item=>item.year===item.nesPhoto.year),
+  'The original-shop NES collection must retain every true release year');
  const displayed=new Set(stock.groups.flat().map(index=>stock.items[index]));
  for(const item of photos)assert(displayed.has(item),item.name+' needs a shelf position');
  stock.groups.forEach((indices,index)=>{
+  if(index===1){assert.equal(indices.length,2);assert(indices.every(i=>stock.items[i].model));return}
   const length=room.racks[index].length;
   const columns=Math.max(Math.ceil(indices.length/2),Math.floor((length-1.04)/.84),2);
   for(const itemIndex of indices)assert(stock.items[itemIndex].size[0]<(length-1.04)/columns,
@@ -84,24 +98,54 @@ for(const [finish,count] of [['brick',10],['photo',15]]){
  });
 }
 
-const textures=new Set(),surfaces=[],noop=()=>{};
+const textures=new Set(),surfaces=[],noop=()=>{},modelCalls=[],consoleShapes=[];
+let activeConsole=null,activeFinish=null;
+const models=new Map([...new Set([...stockFor(238,'brick').items,...stockFor(238,'photo').items])]
+ .filter(item=>item.model).map(item=>[item,item.model]));
+for(const [item,model] of models)item.model=helpers=>{
+ modelCalls.push({item,finish:activeFinish});activeConsole=item;
+ try{model(helpers)}finally{activeConsole=null}
+};
+function consoleShape(p,y,w,h,d){if(activeConsole)consoleShapes.push({item:activeConsole,finish:activeFinish,p,y,w,h,d})}
 const displays=createFavoriteDisplays({
- add(geometry,material,_position,_rotation,scale){if(material.map){textures.add(material.map);surfaces.push({geometry,scale,texture:material.map})}},
+ add(geometry,material,position,_rotation,scale){
+  if(material.map){textures.add(material.map);surfaces.push({geometry,scale,position,texture:material.map})}
+  else if(activeConsole)consoleShape([position.x,position.z],position.y,scale.x*2,scale.y*2,scale.z*2);
+ },
  at:(p,y)=>new T.Vector3(p[0],y,p[1]),
  material:(_name,color,options)=>new T.MeshStandardMaterial({color,...options}),
- box:noop,panel:noop,sign:noop,shape:noop,cylinder:noop,mountedLettering:noop
+ box:(p,y,w,h,d)=>consoleShape(p,y,w,h,d),
+ cylinder:(p,y,r,h)=>consoleShape(p,y,r*2,h,r*2),
+ panel:noop,sign:noop,shape:noop,mountedLettering:noop
 });
 displays.window(238,(u,depth=0)=>[u*10,depth],5,2,0,0,1,'photo');
+displays.window(238,(u,depth=0)=>[u*10,depth],5,2,0,0,1,'brick');
+assert.equal(modelCalls.length,0,'Software window products must not duplicate the central consoles');
 assert.equal(textures.size,1,'All shelf fronts must use one shared GPU texture');
 const texture=[...textures][0],atlasCanvas=texture.image,initialVersion=texture.version;
 assert(atlasCanvas.width<=2048&&atlasCanvas.height<=2048);
 for(const finish of ['brick','photo']){
- const start=surfaces.length;displays.interior(room,0,finish);
- const screens=[];
+ activeFinish=finish;const start=surfaces.length;displays.interior(room,0,finish);
+ const screens=[],labels=[];
+ const rack=room.racks[1],tx=(rack.b[0]-rack.a[0])*SCALE/rack.length,tz=(rack.b[1]-rack.a[1])*SCALE/rack.length;
+ const local=p=>{const x=(p[0]-rack.a[0])*SCALE,z=(p[1]-rack.a[1])*SCALE;return {along:x*tx+z*tz,depth:-x*tz+z*tx}};
+ const calls=modelCalls.filter(call=>call.finish===finish);
+ assert.equal(calls.length,2);assert.equal(new Set(calls.map(call=>call.item)).size,2,'Each console appears exactly once');
+ for(const shape of consoleShapes.filter(shape=>shape.finish===finish)){
+  const p=local(shape.p);
+  assert(p.depth-shape.d/2>=0&&p.depth+shape.d/2<.57,'Console and controller geometry must stay inside the existing collision strip');
+  assert(Math.abs(p.along-rack.length/2)+shape.w/2<1.21,'Console geometry must fit the centered counter');
+  assert(shape.y-shape.h/2>=1.27-1e-9&&shape.y+shape.h/2<1.50,'Console geometry must sit on its raised plinth');
+ }
  for(const surface of surfaces.slice(start)){
   const uv=surface.geometry.attributes.uv,columns=texture.userData.atlasColumns,cell=atlasCanvas.width/columns;
   const x=uv.getX(0)*atlasCanvas.width,y=(1-uv.getY(0))*atlasCanvas.height;
   const index=Math.floor(y/cell)*columns+Math.floor(x/cell);
+  const item=allStockItems[index],tag=item&&(y%cell)/cell*256>200;
+  const p=local([surface.position.x,surface.position.z]);
+  if(tag){labels.push(item);assert(item.model);assert(Math.abs(p.depth-.552)<1e-9);assert.equal(surface.position.y,1.06)}
+  if(item&&!tag)assert(!(Math.abs(p.along-rack.length/2)<1.21&&p.depth>=0&&p.depth<.57),
+   'Game boxes must not occupy the central console display');
   const screen=texture.userData.demoScreens[index-allStockItems.length];
   if(!screen)continue;
   screens.push(screen);assert.equal(screen.era,finish);
@@ -110,7 +154,9 @@ for(const finish of ['brick','photo']){
   assert(surface.scale.x<=.447&&surface.scale.y<=.29,'Gameplay art must fit inside the existing CRT');
  }
  assert.equal(screens.length,3);assert.equal(new Set(screens).size,3);
+ assert.equal(labels.length,2);assert.equal(new Set(labels).size,2,'Each central console needs one clear name/date plate');
 }
+for(const [item,model] of models)item.model=model;
 const initialAtlasHash=hash(pixels(atlasCanvas));
 assert.equal(requests,3,'Photos, remaining covers and screens must each share one image');
 for(const source of [nesPhotoAtlas,gameCoverAtlas,gameScreenAtlas])assert(pending.has(source.source));
@@ -126,8 +172,8 @@ const elements={
  'stock-detail':{},'stock-count':{},'stock-art':art
 };
 const context=vm.createContext({window:globalThis.window,$:id=>elements[id],stockFor,
- browsing:{id:238},finishChoice:{value:'photo'},panel:{open:true},dirty:false});
-const initialSelection=stockFor(238,'photo').items.indexOf(nesPhotoStock[0]);
+ browsing:{id:238},finishChoice:{value:'brick'},panel:{open:true},dirty:false});
+const initialSelection=stockFor(238,'brick').items.indexOf(nesPhotoStock[0]);
 vm.runInContext(showItem+'\n'+refresh+'\nshowItem('+initialSelection+');',context);
 const initialReaderHash=hash(pixels(art)),selectedName=elements['stock-name'].textContent;
 let readyCalls=0;onNESPhotoReady(()=>{readyCalls++});
@@ -170,7 +216,8 @@ for(const item of [...games,...softwareDemoScreens]){
 context.panel.open=false;context.dirty=false;const readerHash=hash(pixels(art));
 eventHandlers.get('galleria:stock-artwork')();
 assert(context.dirty);assert.equal(hash(pixels(art)),readerHash);
-console.log('All 15 supplied photos, 29 further box covers and six gameplay crops passed with original aspect ratios.');
+console.log('All 15 supplied photos, 44 further box covers and six gameplay crops passed with original aspect ratios.');
+console.log('Both eras show one prominent instance of each console, centered under the TVs with clear labels and unchanged collision bounds.');
 console.log('Three delayed sources repainted the same shelf texture and open reader without changing the selection.');
-console.log(JSON.stringify({sourceImages:requests,gameCovers:games.length,gameplayScreens:softwareDemoScreens.length,photos1980s:10,photos1990s:15,
+console.log(JSON.stringify({sourceImages:requests,gameCovers:games.length,gameplayScreens:softwareDemoScreens.length,photos1980s:15,photos1990s:0,
  catalogueItems:allStockItems.length,atlasSize:[atlasCanvas.width,atlasCanvas.height],gpuTextures:textures.size}));

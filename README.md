@@ -1,7 +1,30 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Original game covers and television screens (release 148)
+## Separate game collections and central console displays (release 149)
+
+Software Etc. now keeps Jared's complete **15-box photographed NES collection in the 1980s store** and removes those products from the 1990s store. The NES collection is grouped by console generation at Jared's request; the five early-1990s NES releases retain their actual dates in **Browse shelves**. The earlier store has **25 games and two consoles**. The later store has **34 games and two consoles**, replacing all fifteen photographed NES products with fifteen additional 1990s games.
+
+| Platform | New games in the 1990s store |
+| --- | --- |
+| Super Nintendo | Super Metroid; The Legend of Zelda: A Link to the Past; Donkey Kong Country; Chrono Trigger; Super Mario Kart |
+| Sega Genesis | Sonic the Hedgehog 3; Mortal Kombat II |
+| PlayStation | Resident Evil; Tomb Raider; Metal Gear Solid; Spyro the Dragon |
+| Nintendo 64 | Mario Kart 64; Star Fox 64 |
+| Sega Saturn | Panzer Dragoon |
+| MS-DOS | Quake |
+
+Each era has **one clearly featured model of each console on a central counter directly beneath the televisions**: NES and Sega Genesis in the 1980s, PlayStation and Sega Saturn in the 1990s. The models and controllers are larger, raised and brought toward the front of the counter. Their name and date plates remain. Game boxes occupy the two side walls, leaving the console display open; individual game signs remain omitted. The furniture stays within the existing shelf collision footprint, and the six TV gameplay frames are unchanged.
+
+The new fronts preserve the original package proportions, including wide SNES/N64 cartons, square PlayStation jewel cases, the Saturn longbox and the Quake PC box. The 44 Internet-sourced game fronts share one **1404 × 2044 WebP sheet of 618,226 bytes**. Adding fifteen games increases the image download by **211,914 bytes, about 207 KiB**, compared with release 148. The original photographed NES sheet and TV screenshot sheet remain byte-for-byte unchanged. All 59 distinct game covers and six TV frames still use three local image sheets and the existing shared merchandise GPU texture, with no new runtime image requests to external sites or animation task.
+
+The [source manifest](tools/reference/software-artwork-149-sources.json) records the original artwork, immutable image URLs, platform and release-date evidence. The [crop receipt](tools/reference/software-artwork-149.json) records exact crops, dimensions and hashes. `node tools/build-software-artwork.mjs <source-cache-directory>` reproduces release 149; supply an older source manifest as a second argument to reproduce earlier artwork. Full-resolution originals are not deployed.
+
+The [four-view preview](tools/reference/software-collection-149-preview.jpg) shows both central console counters and the new 1990s game shelves. The [verification receipt](tools/reference/software-collection-149-checks.json) records 65 source-crop checks, actual reader refresh behavior, console geometry and labels, 20 stable era switches, offline embedding and five reviewed production-scene views. All 179 previous catalogue positions and all 24 other-store/era inventories are preserved. Native review uses approximate lighting; it is not a physical-device performance benchmark.
+
+Open [1980s Software Etc.](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#inside-software-etc) or [1990s Software Etc.](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#inside-software-etc).
+
+## Previous update: Original game covers and television screens (release 148)
 
 Software Etc. now has original cover artwork for every game it stocks: the fifteen NES boxes photographed by Jared, plus **29 additional covers** sourced from the [Libretro thumbnail archive](https://github.com/libretro-thumbnails/libretro-thumbnails). These include Rambo, Super Mario Bros. and its sequel, Metroid, The Legend of Zelda, Mega Man 2, Phantasy Star, King's Quest IV, Space Quest, and the remaining PlayStation, Saturn, Genesis, Nintendo 64, Super Nintendo and PC titles already in the store. Each front retains its original aspect ratio, including square CD covers, tall longboxes and wider Nintendo cartons.
 
