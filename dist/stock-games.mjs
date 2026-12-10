@@ -1,4 +1,6 @@
-// North American releases. Original illustrations, not downloaded game covers.
+import {nesPhotoBoxes,applyNESPhoto} from './nes-photo-boxes.mjs';
+// North American releases. Most covers use original illustrations; the supplied
+// NES box photograph replaces the matching covers and adds its remaining titles.
 // These are representative period selections, not a claim about a tenant's inventory.
 const gameInventory = (() => {
  const ps='PlayStation',sat='Sega Saturn',nes='Nintendo Entertainment System',gen='Sega Genesis',n64='Nintendo 64',snes='Super Nintendo',sms='Sega Master System',pc='MS-DOS',atari='Atari 2600';
@@ -363,3 +365,15 @@ const gameInventory = (() => {
 export const gameStock=gameInventory.legacy;
 export const gameStock1980s=gameInventory.original;
 export const gameStock1990s=gameInventory.later;
+
+// Reuse existing product objects and legacy array order. The additional NES
+// titles are selected by Software Etc. without expanding Robinson's endcap.
+const existingGames=[...gameInventory.legacy,...gameInventory.original,...gameInventory.later];
+export const nesPhotoStock=Object.freeze(nesPhotoBoxes.map(spec=>{
+ const item=existingGames.find(item=>item.name===spec.name&&item.platform==='Nintendo Entertainment System')||{
+  name:spec.name,year:spec.year,releaseYear:spec.year,region:'North America',
+  platform:'Nintendo Entertainment System',format:'cartridge carton',
+  detail:'Nintendo Entertainment System · '+spec.year+' · cartridge carton',size:[.17,.23,.04]
+ };
+ return applyNESPhoto(item,spec);
+}));

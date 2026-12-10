@@ -1,7 +1,17 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Northwest houses and 7-Eleven billboard clearance (release 146)
+## Photographed NES boxes at Software Etc. (release 147)
+
+Software Etc. now stocks the fifteen photographed NES boxes supplied by Jared. Their fronts are individually cropped, perspective-corrected and reduced to 192 × 272 pixels, preserving the original printed artwork. A single 980 × 828 WebP sheet holds all fifteen with small edge gutters. At 200,552 bytes, the complete image sheet is about 81% smaller than the supplied 1,044,171-byte photograph. The full source photo is not downloaded by the game.
+
+The collection includes **Tetris, Donkey Kong Classics, Hogan's Alley, Blades of Steel, Back to the Future, Life Force, Castlevania, Super Mario Bros. / Duck Hunt, Teenage Mutant Ninja Turtles II: The Arcade Game, Dr. Mario, Super Mario Bros. 3, Contra, Bubble Bobble, Kirby's Adventure, and Batman: The Video Game**. All fifteen appear in the 1990s store and its **Browse shelves** collection. The ten North American releases before 1990 also appear in the 1980s store. The five later releases retain their correct dates; the Mario/Duck Hunt combination is the 1988 two-game package.
+
+The photo fronts reuse the store's shared merchandise texture. Matching games retain their existing catalogue entries; the ten new titles join Software Etc. without expanding the department-store display. [Crop provenance](tools/reference/nes-photo-boxes-147.json) records the source hash, exact photo quadrilaterals, image rectangles and compression. `tools/build-nes-photo-boxes.mjs` reproduces the sheet from the original supplied photograph. Release years follow [Nintendo of America's historical NES list, reproduced here](https://manuals.plus/m/d62202a4929c66dea73b90bfb2edc671cccc520797a777fdf7443b176675f27b.pdf).
+
+The [verification receipt](tools/reference/nes-photo-boxes-147-checks.json) records all fifteen source-pixel matches, both era inventories and shelf spacing, delayed image loading with the real browsing panel, stable shared graphics resources, offline export, and native review of the two interiors.
+
+## Previous update: Northwest houses and 7-Eleven billboard clearance (release 146)
 
 Eight familiar scattered-house designs return to the northwest corner in all three developed eras. The restored houses form a loose neighborhood north of Van Nuys Airport, with broad walking and driving gaps and a central strip of open grass. The existing 62 scattered homes keep their exact positions and identities. The airport, its access roads, and the recently added west-facing house with its detached back house stay in place.
 

@@ -1,7 +1,7 @@
 import {ramboBox} from './remembered-games.mjs';
 import {comicStock80,comicStock90} from './stock-comics.mjs';
 import {bookStock1980s} from './stock-books.mjs';
-import {gameStock1980s,gameStock1990s} from './stock-games.mjs';
+import {gameStock1980s,gameStock1990s,nesPhotoStock} from './stock-games.mjs';
 import {toyStock80,toyStock90} from './stock-toys.mjs';
 import {musicStock1980s,musicStock1990s} from './stock-music.mjs';
 import {shoeStock} from './stock-shoes.mjs';
@@ -85,3 +85,24 @@ export const allStockItems=[...new Set([
  ...Object.entries(storeStock).filter(([id])=>!['391','392'].includes(id)).map(([,store])=>store),
  ...Object.values(originalStock)
 ].filter(Boolean).flatMap(store=>store.items)),...sunglassStock,...engravedGiftStock];
+
+// Preserve the first 169 catalogue positions and each established product.
+// The complete photograph is a 1990s NES back catalogue; only releases before
+// 1990 join the original-era shop. Robinson's endcap keeps its compact stock.
+function addNESPhotos(stock,original){
+ const photos=nesPhotoStock.filter(item=>!original||item.year<1990);
+ const items=[...stock.items,...photos.filter(item=>!stock.items.includes(item))];
+ const groups=original?[
+  indices(items,item=>/Nintendo/.test(item.platform)&&!item.model),
+  indices(items,item=>Boolean(item.model)),
+  indices(items,item=>!/Nintendo/.test(item.platform)&&!item.model)
+ ]:[
+  indices(items,item=>/PlayStation|Saturn/.test(item.platform)&&!item.model),
+  indices(items,item=>/Nintendo|SNES/.test(item.platform)||item.model),
+  indices(items,item=>/Genesis|DOS|PC/.test(item.platform)&&!item.model)
+ ];
+ return {...stock,items,groups,period:original?stock.period:'1990s games · NES classics, PlayStation, Saturn, Nintendo and PC'};
+}
+storeStock[238]=addNESPhotos(storeStock[238],false);
+originalStock[238]=addNESPhotos(originalStock[238],true);
+for(const item of nesPhotoStock)if(!allStockItems.includes(item))allStockItems.push(item);

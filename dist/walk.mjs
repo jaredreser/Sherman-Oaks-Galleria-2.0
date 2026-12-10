@@ -570,6 +570,10 @@ $('gym-rope-action').onclick=useGymRope;
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,encinoOakModel,applyLighting,retrowaveEnvironment,model,lastArcadeFrame=-1,ready=false,first=true;
 let graphicsViewport=null,graphicsLifecycle=null,usingStillViews=false;
 window.addEventListener('galleria:billboard-texture',()=>{dirty=true});
+window.addEventListener('galleria:stock-artwork',()=>{
+ dirty=true;
+ if(panel.open&&!$('stock-content').hidden&&browsing)showItem($('stock-select').selectedIndex);
+});
 let rampModel=null,damageRevision=-1,pendingDamageShadow=false,nextDamageShadow=0;
 let walkFov=69,lensShift=0,leavingPhoto=false,nearVisit=null;
 let towerRide=null,towerLiftY=0,executiveLift=null;
@@ -1555,7 +1559,7 @@ function showItem(index){
  const art=$('stock-art');
  const ratio=stock.kind==='comics'?.72:['games','books'].includes(stock.kind)&&!item.model?item.size[0]/item.size[1]:1;
  art.width=Math.round(560*ratio);art.height=560;
- art.setAttribute('aria-label',item.name+' illustrated display card');
+ art.setAttribute('aria-label',item.name+(item.nesPhoto?' original NES box cover':' illustrated display card'));
  const ctx=art.getContext('2d');ctx.fillStyle='#f5ecd7';ctx.fillRect(0,0,art.width,art.height);
  ctx.save();item.art(ctx,art.width,art.height);ctx.restore();
 }

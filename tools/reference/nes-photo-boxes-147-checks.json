@@ -1,0 +1,230 @@
+{
+  "release": 147,
+  "feature": "Photographed NES box fronts in Software Etc.",
+  "sourceModuleDigest": "6d14d5828432005a81d668b15115839f66efcbd9fd2597eb073889a05df7cb50",
+  "sourceModuleCount": 320,
+  "files": {
+    "dist/nes-photo-boxes.mjs": "e9ea15e3b4d3d1258797942e2cedce11d8b3b99ed3c8eb4982da38551cdfb64b",
+    "dist/stock-games.mjs": "0ea8c34f7a4f947f55eaa1d4508888a550272c5f8f8b157bcfb29be0a8157c44",
+    "dist/store-stock.mjs": "da6e01d0110a2267419336363c0ac489a09811e6e78d85ea43bf8cd843a6cfa9",
+    "dist/store-windows.mjs": "7ca92076946aad4c1f58c7adac69656a7ed23d553cb506da25036e5db243f416",
+    "dist/walk.mjs": "6b56ea87d3d28e86cbcc141791b7e9e2766332ae4fdada56652363d27626c25b",
+    "dist/game-art/nes-boxes.webp": "c4616f6033eb8182a580c279ff6a75e4eb222b9125ad3171eea08ff83c271f67",
+    "tools/build-preview.mjs": "f8bf8e2b879fa6999d85053b4716a381c08892dd08fc79d5c06b8b80a5e82f6a",
+    "tools/build-nes-photo-boxes.mjs": "545d99b3d323036f6a2c571a2f09b49161ef111586f6f688df3b861cdb02f50e",
+    "tools/check-nes-photo-boxes.mjs": "5fa1c035b8ed9ed2e46a3fd771a7d242c51c81a504c356fb30e3e2461026ae1e",
+    "tools/check-retail-eras.mjs": "56c73ed0fc92f55cf174996857e0447883c355afdf0080b12818b09686da76fc"
+  },
+  "artwork": {
+    "sourceBytes": 1044171,
+    "atlasBytes": 200552,
+    "atlasSize": [
+      980,
+      828
+    ],
+    "cropSize": [
+      192,
+      272
+    ],
+    "cropCount": 15,
+    "edgeGutterPixels": 2,
+    "provenance": "nes-photo-boxes-147.json"
+  },
+  "catalogue": {
+    "originalPositionsPreserved": 169,
+    "newProductsAppended": 10,
+    "totalProducts": 179,
+    "softwareEtc1980s": {
+      "products": 22,
+      "photoProducts": 10
+    },
+    "softwareEtc1990s": {
+      "products": 36,
+      "photoProducts": 15
+    }
+  },
+  "checks": [
+    {
+      "command": "node tools/check-nes-photo-boxes.mjs",
+      "passed": true,
+      "coverage": [
+        "15 exact crop-pixel matches",
+        "10/15 era gates",
+        "Every photo box fits its shelf position",
+        "One photo request and one shared GPU texture",
+        "Delayed image loading repaints the existing atlas",
+        "Actual production reader refreshes an open selected cover without changing selection",
+        "Closed readers remain unchanged"
+      ]
+    },
+    {
+      "command": "node tools/check-retail-eras.mjs",
+      "passed": true,
+      "coverage": [
+        "Era stock and shelf-label UVs",
+        "Shelf walking clearance",
+        "20 era switches preserve resource identities"
+      ]
+    },
+    {
+      "command": "node tools/build-preview.mjs /tmp/nes147-offline-preview.html",
+      "passed": true,
+      "bundledModules": 319,
+      "bytes": 66598498,
+      "photoEmbeddedAsDataURL": true,
+      "unresolvedPhotoPath": false
+    },
+    {
+      "name": "Original catalogue comparison",
+      "passed": true,
+      "originalPositionsAndDetailsUnchanged": 169,
+      "newProducts": 10
+    }
+  ],
+  "resources": {
+    "photoRequests": 1,
+    "merchandiseTextures": 1,
+    "merchandiseAtlasBefore": [
+      2041,
+      2041
+    ],
+    "merchandiseAtlasAfter": [
+      2044,
+      1898
+    ],
+    "estimatedDecodedPhotoBytes": 3245760,
+    "merchandiseCanvasBytesSaved": 1144676,
+    "note": "Image backing estimates from dimensions; not browser process or GPU performance measurements."
+  },
+  "nativeReview": [
+    {
+      "era": "brick",
+      "productionModuleHashesVerified": true,
+      "diagnostics": {
+        "records": 1550,
+        "vertices": 6072993,
+        "triangles": 2024331,
+        "lineSegments": 0,
+        "validBounds": true,
+        "boundsMetres": [
+          [
+            -1267.9000244140625,
+            -5.360000133514404,
+            -1548.449951171875
+          ],
+          [
+            1398.0999755859375,
+            172.57164001464844,
+            1391.9000244140625
+          ]
+        ],
+        "geometrySha256": "07de3c99eb01db29e069d569e6e395e61282b490dab437d1ce4d853fe5f2f8df",
+        "sceneJsonSha256": "11ef8a6e43521d9bde5f2998c3e64d4ee6798319dee9062a86f9737523a99155",
+        "textures": 303
+      },
+      "manifest": {
+        "verified": true,
+        "manifestSha256": "bd00def39d0f98699dd5f20d7ee314fc401bea0dff0aca683f76dfa4347d7095",
+        "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+        "era": "brick",
+        "files": {
+          "modules": 320,
+          "assets": 16,
+          "outputs": 306
+        }
+      },
+      "frames": [
+        {
+          "id": "software-nes-1980s",
+          "sha256": "b4f13e7c3e7e6ec6bec08287091f7650c542a0e480d4e71b16569027eaa34673",
+          "camera": {
+            "eye": [
+              -15.630940502822376,
+              6.79,
+              2.045186599969021
+            ],
+            "look": [
+              -14.041672370669623,
+              6.565,
+              3.9750121890116454
+            ],
+            "fov": 65,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        }
+      ]
+    },
+    {
+      "era": "photo",
+      "productionModuleHashesVerified": true,
+      "diagnostics": {
+        "records": 1594,
+        "vertices": 6248184,
+        "triangles": 2082728,
+        "lineSegments": 0,
+        "validBounds": true,
+        "boundsMetres": [
+          [
+            -1267.9000244140625,
+            -5.360000133514404,
+            -1548.449951171875
+          ],
+          [
+            1398.0999755859375,
+            172.57164001464844,
+            1391.9000244140625
+          ]
+        ],
+        "geometrySha256": "484d44faf6bf2303f0c9673416206d41b1eceb0e4a6794b771ead387dfd52877",
+        "sceneJsonSha256": "f31628b34daef92c7bbc458fdacd776a6d9e119778213cf199d49aaed49b596c",
+        "textures": 309
+      },
+      "manifest": {
+        "verified": true,
+        "manifestSha256": "03236593946ebe13e00e547d9c97ea6e0549a56d33296cb0f30a78bb48358e61",
+        "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+        "era": "photo",
+        "files": {
+          "modules": 320,
+          "assets": 16,
+          "outputs": 312
+        }
+      },
+      "frames": [
+        {
+          "id": "software-nes-1990s",
+          "sha256": "21f9550a5442d4a1150f121113ad983c3b90265020bcef20e6bdbb421680c8bb",
+          "camera": {
+            "eye": [
+              -13.608321354430847,
+              6.79,
+              2.2419856902459108
+            ],
+            "look": [
+              -15.977772814395813,
+              6.565,
+              3.039293522184047
+            ],
+            "fov": 65,
+            "near": 0.14,
+            "far": 2250,
+            "area": "indoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "visuallyReviewed": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Native frames use the actual production geometry and artwork with approximate lighting.",
+    "The shared managed preview belongs to a separate active project and was left untouched. Browser UI review follows publication.",
+    "No physical-phone frame-rate or memory benchmark is claimed."
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "source": {
+    "name": "IMG_9934.jpeg",
+    "width": 1536,
+    "height": 1152,
+    "bytes": 1044171,
+    "sha256": "e4a019d381742f7db37a953adfa3ac2ee20c882d5388a01a29c5e3c8542d4dd7"
+  },
+  "asset": {
+    "path": "dist/game-art/nes-boxes.webp",
+    "width": 980,
+    "height": 828,
+    "bytes": 200552,
+    "sha256": "c4616f6033eb8182a580c279ff6a75e4eb222b9125ad3171eea08ff83c271f67",
+    "quality": 80,
+    "columns": 5,
+    "rows": 3,
+    "gutter": 2
+  },
+  "entries": [
+    {
+      "index": 0,
+      "id": "tetris",
+      "title": "Tetris",
+      "releaseYear": 1989,
+      "sourceQuad": [
+        [
+          138,
+          40
+        ],
+        [
+          359,
+          35
+        ],
+        [
+          346,
+          368
+        ],
+        [
+          116,
+          366
+        ]
+      ],
+      "rect": [
+        2,
+        2,
+        192,
+        272
+      ],
+      "rawCropSha256": "8b67565d7da45a9d7d5e4a4a4e32e2a4784f48f08583d2e1c19b10b9bafdf657"
+    },
+    {
+      "index": 1,
+      "id": "donkey-kong-classics",
+      "title": "Donkey Kong Classics",
+      "releaseYear": 1988,
+      "sourceQuad": [
+        [
+          363,
+          36
+        ],
+        [
+          592,
+          30
+        ],
+        [
+          588,
+          370
+        ],
+        [
+          349,
+          368
+        ]
+      ],
+      "rect": [
+        198,
+        2,
+        192,
+        272
+      ],
+      "rawCropSha256": "c0aa001d3098bb415b75261b6abd1d2bd0708f8f45e35309d0e070dc5fd12d74"
+    },
+    {
+      "index": 2,
+      "id": "hogans-alley",
+      "title": "Hogan's Alley",
+      "releaseYear": 1985,
+      "sourceQuad": [
+        [
+          598,
+          26
+        ],
+        [
+          839,
+          24
+        ],
+        [
+          833,
+          374
+        ],
+        [
+          592,
+          368
+        ]
+      ],
+      "rect": [
+        394,
+        2,
+        192,
+        272
+      ],
+      "rawCropSha256": "0f5d23ea9f7d994e70ef6ab6d2a580518a948cc1ff798c81217036945a6ded82"
+    },
+    {
+      "index": 3,
+      "id": "blades-of-steel",
+      "title": "Blades of Steel",
+      "releaseYear": 1988,
+      "sourceQuad": [
+        [
+          845,
+          27
+        ],
+        [
+          1088,
+          29
+        ],
+        [
+          1089,
+          377
+        ],
+        [
+          838,
+          376
+        ]
+      ],
+      "rect": [
+        590,
+        2,
+        192,
+        272
+      ],
+      "rawCropSha256": "53ce80a2d139f24079abae9661b3a4ed265c50c4ee78db745f144fe320990077"
+    },
+    {
+      "index": 4,
+      "id": "back-to-the-future",
+      "title": "Back to the Future",
+      "releaseYear": 1989,
+      "sourceQuad": [
+        [
+          1095,
+          38
+        ],
+        [
+          1346,
+          37
+        ],
+        [
+          1352,
+          387
+        ],
+        [
+          1093,
+          387
+        ]
+      ],
+      "rect": [
+        786,
+        2,
+        192,
+        272
+      ],
+      "rawCropSha256": "6f85b51d982c4c5ae6c4f067c157238217ebadd25dbedf94faea30b064160227"
+    },
+    {
+      "index": 5,
+      "id": "life-force",
+      "title": "Life Force",
+      "releaseYear": 1988,
+      "sourceQuad": [
+        [
+          114,
+          370
+        ],
+        [
+          343,
+          373
+        ],
+        [
+          330,
+          712
+        ],
+        [
+          98,
+          709
+        ]
+      ],
+      "rect": [
+        2,
+        278,
+        192,
+        272
+      ],
+      "rawCropSha256": "2428862da1da23c46f99af356f5baeb4b927984122f49d5dd32809377380de12"
+    },
+    {
+      "index": 6,
+      "id": "castlevania",
+      "title": "Castlevania",
+      "releaseYear": 1987,
+      "sourceQuad": [
+        [
+          348,
+          374
+        ],
+        [
+          587,
+          375
+        ],
+        [
+          577,
+          721
+        ],
+        [
+          336,
+          715
+        ]
+      ],
+      "rect": [
+        198,
+        278,
+        192,
+        272
+      ],
+      "rawCropSha256": "e6402a52fa163f2982cc9ecb1d7cf01b3d3c2af90fe8077d0b49b8738a5585ce"
+    },
+    {
+      "index": 7,
+      "id": "super-mario-bros-duck-hunt",
+      "title": "Super Mario Bros. / Duck Hunt",
+      "releaseYear": 1988,
+      "sourceQuad": [
+        [
+          592,
+          374
+        ],
+        [
+          833,
+          377
+        ],
+        [
+          828,
+          726
+        ],
+        [
+          584,
+          720
+        ]
+      ],
+      "rect": [
+        394,
+        278,
+        192,
+        272
+      ],
+      "rawCropSha256": "c00a46cfa1e43d023bc1baa3c915f8cfe0d1b35559d81c34386973896109c65e"
+    },
+    {
+      "index": 8,
+      "id": "tmnt-ii-the-arcade-game",
+      "title": "Teenage Mutant Ninja Turtles II: The Arcade Game",
+      "releaseYear": 1990,
+      "sourceQuad": [
+        [
+          840,
+          381
+        ],
+        [
+          1089,
+          381
+        ],
+        [
+          1089,
+          739
+        ],
+        [
+          835,
+          731
+        ]
+      ],
+      "rect": [
+        590,
+        278,
+        192,
+        272
+      ],
+      "rawCropSha256": "3cd7fd47f441e674a20cf514e9ec68b12837e7b6b4e4a20ace8b4500c71c7897"
+    },
+    {
+      "index": 9,
+      "id": "dr-mario",
+      "title": "Dr. Mario",
+      "releaseYear": 1990,
+      "sourceQuad": [
+        [
+          1094,
+          393
+        ],
+        [
+          1354,
+          394
+        ],
+        [
+          1357,
+          759
+        ],
+        [
+          1093,
+          750
+        ]
+      ],
+      "rect": [
+        786,
+        278,
+        192,
+        272
+      ],
+      "rawCropSha256": "85ff1ba0ca7e791def305f4627c6efc21ee834bcfa71f8afcdbbe2c4ef707fc5"
+    },
+    {
+      "index": 10,
+      "id": "super-mario-bros-3",
+      "title": "Super Mario Bros. 3",
+      "releaseYear": 1990,
+      "sourceQuad": [
+        [
+          96,
+          714
+        ],
+        [
+          330,
+          718
+        ],
+        [
+          321,
+          1075
+        ],
+        [
+          84,
+          1061
+        ]
+      ],
+      "rect": [
+        2,
+        554,
+        192,
+        272
+      ],
+      "rawCropSha256": "2dda6d28ff1e5018474cd89bc5511c477aacfe308d8e848623e9e7a3f5713981"
+    },
+    {
+      "index": 11,
+      "id": "contra",
+      "title": "Contra",
+      "releaseYear": 1988,
+      "sourceQuad": [
+        [
+          336,
+          722
+        ],
+        [
+          577,
+          725
+        ],
+        [
+          571,
+          1087
+        ],
+        [
+          328,
+          1079
+        ]
+      ],
+      "rect": [
+        198,
+        554,
+        192,
+        272
+      ],
+      "rawCropSha256": "ee99459a07a8cd2e50cc641a2ed806c4e671582c5b8a746ce5b40afc7bc031a0"
+    },
+    {
+      "index": 12,
+      "id": "bubble-bobble",
+      "title": "Bubble Bobble",
+      "releaseYear": 1988,
+      "sourceQuad": [
+        [
+          583,
+          730
+        ],
+        [
+          828,
+          731
+        ],
+        [
+          826,
+          1095
+        ],
+        [
+          575,
+          1088
+        ]
+      ],
+      "rect": [
+        394,
+        554,
+        192,
+        272
+      ],
+      "rawCropSha256": "328520dcff2cbc177de4c610eb25708d58d0d0f29bc1dbdfb7421391989ac478"
+    },
+    {
+      "index": 13,
+      "id": "kirbys-adventure",
+      "title": "Kirby's Adventure",
+      "releaseYear": 1993,
+      "sourceQuad": [
+        [
+          834,
+          742
+        ],
+        [
+          1089,
+          747
+        ],
+        [
+          1088,
+          1116
+        ],
+        [
+          829,
+          1104
+        ]
+      ],
+      "rect": [
+        590,
+        554,
+        192,
+        272
+      ],
+      "rawCropSha256": "d6ef46ea4486c9147e3eba8d8c622e723d2a7f4636289d9403d30fb709f99ed6"
+    },
+    {
+      "index": 14,
+      "id": "batman-the-video-game",
+      "title": "Batman: The Video Game",
+      "releaseYear": 1990,
+      "sourceQuad": [
+        [
+          1094,
+          768
+        ],
+        [
+          1355,
+          770
+        ],
+        [
+          1359,
+          1129
+        ],
+        [
+          1094,
+          1124
+        ]
+      ],
+      "rect": [
+        786,
+        554,
+        192,
+        272
+      ],
+      "rawCropSha256": "11aafd2edc5aee8a3cbbf63a93c4fba3648d65124dfcf757b88096e034209d55"
+    }
+  ],
+  "method": "Source-pixel projective crops, 2x bilinear sampling, Lanczos3 downsample, edge-extruded gutters, WebP compression. No generated cover art.",
+  "releaseSource": {
+    "publisher": "Nintendo of America",
+    "original": "https://www.nintendo.com/consumer/downloads/nes_games.pdf",
+    "reproduction": "https://manuals.plus/m/d62202a4929c66dea73b90bfb2edc671cccc520797a777fdf7443b176675f27b.pdf"
+  }
+}

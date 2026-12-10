@@ -3,8 +3,9 @@ import {SCALE} from './plan.mjs';
 import {createCameraWindow} from './camera-window.mjs';
 import {electronicsStop} from './district-plan.mjs';
 import {stockFor,allStockItems} from './store-stock.mjs';
+import {onNESPhotoReady} from './nes-photo-boxes.mjs';
 
-// Window merchandise, shelf fronts and close-up browsing share the same original artwork.
+// Window merchandise, shelf fronts and browsing share illustrations and supplied photos.
 export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering}){
  const colors=new Map();
  function paint(color){
@@ -26,10 +27,14 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   return face;
  }
  g.scale(tileScale,tileScale);
- items.forEach((item,index)=>{
+ function drawArtwork(item,index){
   const x=index%columns*256+2,y=Math.floor(index/columns)*256+2;
   g.save();g.translate(x,y);g.beginPath();g.rect(0,0,252,196);g.clip();g.fillStyle='#f4ecd6';g.fillRect(0,0,252,196);
   item.art(g,252,196);g.restore();
+ }
+ items.forEach((item,index)=>{
+  const x=index%columns*256+2,y=Math.floor(index/columns)*256+2;
+  drawArtwork(item,index);
   g.fillStyle='#fff6df';g.fillRect(x,y+199,252,52);
   g.fillStyle='#322f30';g.textAlign='center';g.textBaseline='middle';g.font='bold 21px Arial';g.fillText(item.name,x+126,y+214,244);
   g.fillStyle='#544c49';g.font='15px Arial';g.fillText(item.detail,x+126,y+238,242);
@@ -37,6 +42,10 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
  });
  const tex=new T.CanvasTexture(atlas);tex.name='Shop merchandise and shelf labels';tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
  tex.userData.stockItems=items;tex.userData.atlasColumns=columns;
+ onNESPhotoReady(()=>{
+  items.forEach((item,index)=>{if(item.nesPhoto)drawArtwork(item,index)});
+  tex.needsUpdate=true;
+ });
  const print=new T.MeshBasicMaterial({map:tex,toneMapped:false});
  function card(item,type,p,y,yaw,w,h){
   add(tiles.get(item)[type],print,at(p,y),rotation(yaw),new T.Vector3(w,h,1));
