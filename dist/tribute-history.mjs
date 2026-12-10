@@ -2,7 +2,7 @@ export const tributeHistories = {
   michael: {
     title: 'Michael Jackson',
     connection: 'Encino · Jackson family home and recording studio',
-    body: 'Michael Jackson lived at Hayvenhurst, the Jackson family home in Encino, where he worked on song demos in a home studio. Janet sang backup on an early version of “Billie Jean.” The glove evokes Michael’s stage performances, while the imagined signed cassette points to the music the family made at home.',
+    body: 'Michael Jackson lived at Hayvenhurst, the Jackson family home in Encino, where he worked on song demos in a home studio. Janet sang backup on an early version of “Billie Jean.” This jeweled glove evokes Michael’s stage performances. Its display beside the game’s Imperial Bank tower helipad is a commemorative placement; the home-studio connection belongs to Hayvenhurst in Encino.',
     source: {label: 'Vanity Fair · The “Thriller” Diaries', url: 'https://www.vanityfair.com/culture/2010/07/michael-jackson-thriller-201007'}
   },
   janet: {

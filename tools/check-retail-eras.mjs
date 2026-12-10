@@ -92,14 +92,14 @@ for(const era of eras){
   }
  }
 }
-for(const [id,finish] of [[125,'brick'],[121,'brick'],[375,'photo']]){
+for(const [id,finish] of [[125,'brick'],[121,'brick']]){
  const room=retailRooms.find(room=>room.id===id);assert(room,'Missing era-specific retail room '+id);
  for(const era of eras){
   assert.equal(retailRoomActive(room,era.finish),era.finish===finish,id+' room uses the wrong period');
   assert.equal(Boolean(stockFor(id,era.finish)),era.finish===finish,id+' stock uses the wrong period');
  }
 }
-for(const id of [106,144,238]){
+for(const id of [106,144,238,375]){
  const room=retailRooms.find(room=>room.id===id);assert(room,'Shared retail room must remain: '+id);
  for(const era of eras)assert(retailRoomActive(room,era.finish)&&stockFor(id,era.finish),id+' must exist in both classic eras');
 }
@@ -284,7 +284,7 @@ for(let i=0;i<20;i++){
 }
 assert.equal(geometryFingerprint(),fingerprint,'Switching periods modified merchandise positions or UVs in place');
 console.log('Production buildMall passed: merchandise UVs match each era; Comic City shows every comic cover; Software Etc. retains its covers, console labels and gameplay stills.');
-console.log('Shared Comic City/Software Etc./KB Toys, original B. Dalton books/Licorice Pizza, and later Sam Goody passed.');
+console.log('Shared Comic City/Software Etc./KB Toys/Sam Goody and original B. Dalton books/Licorice Pizza passed.');
 console.log('Era selection, the explicit original-shop NES collection, complete shelf groups, Robinson’s endcap and shelf collisions passed.');
 console.log('Twenty era flips preserved scene, geometry, buffer, material, texture and canvas identities.');
 console.log(JSON.stringify({catalogueItems:allStockItems.length,visible1980s:earlyCount,visible1990s:lateCount,

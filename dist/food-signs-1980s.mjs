@@ -4,7 +4,7 @@ import {paintFoodSigns80B,paintOptionalFoodSign80B} from './food-signs-1980s-b.m
 // Artwork only. The original Food Park's facade presentation chooses the
 // wordmark and menu mounts independently from the unchanged shop footprints.
 // ID 390 is the additional Belgian Waffle presentation, not a traced suite.
-export const foodSignSuites80=Object.freeze([331,333,335,341,343,353,355,357,359,361,363,365,367,369,371,375,390]);
+export const foodSignSuites80=Object.freeze([331,333,335,341,343,352,353,355,357,359,361,363,365,367,369,371,390]);
 
 export function paintFoodCourt80(g,w,id){
  if(id===390)return paintOptionalFoodCourt80(g,w,'belgian-waffle');

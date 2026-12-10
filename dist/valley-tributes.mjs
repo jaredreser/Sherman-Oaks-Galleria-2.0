@@ -82,6 +82,8 @@ export function createValleyTributes(parent,batch){
      }
     }
     if(pool&&/^Liberace .*?(pool|key|water)/i.test(mat.name))return t;
+    // Externally owned, batched landmarks can identify their story material.
+    if(t.external&&mat.userData?.tributeId===t.id)return t;
     for(let p=hit.object;p;p=p.parent)if(p.userData.tributeId===t.id)return t;
     break;
    }

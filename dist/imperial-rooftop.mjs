@@ -19,6 +19,8 @@ export function buildImperialRooftop({material,box,shape,add,at,canvasMap}){
  const white=material('Imperial rooftop Michael Jackson white glove',0xf8f6e9,{roughness:.38,metalness:.08,emissive:0x363d44,emissiveIntensity:.12});
  const silver=material('Imperial rooftop glove silver sequins',0xc3dbe1,{roughness:.19,metalness:.7});
  const sparkle=material('Imperial rooftop glove pearl highlights',0xffffff,{roughness:.15,metalness:.28,emissive:0xc8ebf3,emissiveIntensity:.16});
+ // The Valley story now belongs to this one glove, including after batching.
+ for(const mat of [white,silver,sparkle])mat.userData.tributeId='michael';
  const glass=material('Imperial rooftop display clear glass',0xc6e0e3,{transparent:true,opacity:.07,depthWrite:false,roughness:.12,metalness:.05});
 
  for(const guard of roof.parapets){
@@ -99,6 +101,7 @@ export function buildImperialRooftop({material,box,shape,add,at,canvasMap}){
  atlas.name='Imperial rooftop hidden glove plaque atlas';
  const ink=new T.MeshBasicMaterial({map:atlas,side:T.FrontSide,toneMapped:false});
  ink.name='Imperial rooftop hidden glove captions';
+ ink.userData.tributeId='michael';
  function artwork(y,v,width,h,top,bottom){
   const g=new T.PlaneGeometry(width,h),uv=g.attributes.uv;
   for(let i=0;i<uv.count;i++)uv.setY(i,1-(top+(1-uv.getY(i))*(bottom-top))/256);

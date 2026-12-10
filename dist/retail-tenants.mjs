@@ -12,14 +12,14 @@ const earlyTenants=Object.freeze({
  106:'Kay-Bee Toys',
  279:'Laury’s',
  238:'Software Etc.',
- 375:'The Chipyard',
  // Presentation-only identity on the original face vacated by Amir's.
- 390:'Belgian Waffle',
- 352:''
+ 390:'Belgian Waffle'
 });
 
 const laterTenants=Object.freeze({
  125:'',
+ // California Crisp's later bay now belongs to the enlarged Sam Goody.
+ 341:'',
  259:'Cartoon Junction',
  154:'Victoria’s Secret',
  142:'Footnotes',
@@ -35,7 +35,8 @@ const laterTenants=Object.freeze({
 // with Comic City and extends Software Etc. into its same later-era room.
 // These two early placements are creative choices, not recovered lease dates.
 // Other empty names preserve unidentified bays. Laury's early suite is also
-// interpretive; Sam Goody retains its approved later model bay.
+// interpretive. Sam Goody occupies the same enlarged bay in both decades;
+// The Chipyard uses suite 352 beside Donna's Hallmark in both decades.
 // Kay-Bee's presence by December 1989 is independently documented, so it stays
 // in both decade scenes with the early spelling used on its earlier sign.
 const changedIds=new Set([...Object.keys(earlyTenants),...Object.keys(laterTenants)].map(Number));

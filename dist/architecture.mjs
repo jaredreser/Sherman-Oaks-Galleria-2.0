@@ -43,7 +43,7 @@ import {buildBillboards} from './billboards.mjs';
 import {buildModernGalleria} from './modern-galleria.mjs';
 import {createDistantNeighborhood} from './distant-neighborhood.mjs';
 import {buildScatteredHouses} from './scattered-houses.mjs';
-import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,blocksForEra,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinetsForEra,arcadeForEra,isArcadeBlock,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
+import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,blocksForEra,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,nearNorthStairAccess,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinetsForEra,arcadeForEra,isArcadeBlock,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
 
 import {holidayTreePoint,santaPoint,santaYaw} from './holiday-court.mjs';
 import {buildHolidayTree} from './holiday-tree.mjs';
@@ -252,8 +252,8 @@ export function buildMall(worldScene) {
   const {finish}=storefrontTreatment(id,era);
   const woodwork=['wood','kaboby','fiesta'].includes(finish);
   const frame=finish==='italian-neon'?cream:woodwork?wood:finish==='fine'?brass:finish==='rivets'?trim:black;
-  const width=Math.min(w*.94,6.35);
-  const height=Math.min(.88,width/3.35),half=width/(2*w),y=base+3.84;
+  const width=Math.min(w*.94,id===375?9.6:6.35);
+  const height=Math.min(id===375?1.0:.88,width/3.35),half=width/(2*w),y=base+3.84;
   panel(point(.015,.02),point(.985,.02),y,1.06,.15,woodwork?wood:frame);
   const lo=.5-half,hi=.5+half;
   panel(point(lo,.151),point(hi,.151),y,height+.055,.21,frame);
@@ -471,7 +471,7 @@ export function buildMall(worldScene) {
     for(let k=0;k<=parts;k++){
      const middle=mix(a,b,(k+.5)/parts);
      // The panel extends half a segment to each side of its sample point.
-     const allowed=k<parts&&!isDeck(...middle,f)&&!nearEscalatorDock(...middle,f,.46/SCALE);
+     const allowed=k<parts&&!isDeck(...middle,f)&&!nearEscalatorDock(...middle,f,.46/SCALE)&&!nearNorthStairAccess(...middle,f,.46/SCALE);
      if(allowed&&start===null)start=k;
      if(!allowed&&start!==null){dressedBalcony(mix(a,b,start/parts),mix(a,b,k/parts),y);start=null}
     }
@@ -568,7 +568,7 @@ export function buildMall(worldScene) {
    const count=Math.floor(length/3.5),y=level*RISE;
    for(let i=0;i<count;i++){
     const edge=mix(a,b,(i+.5)/count);
-    if(isDeck(...edge,level)||nearEscalatorDock(...edge,level,.94/SCALE)||lookouts.some(q=>Math.hypot(q[0]-edge[0],q[1]-edge[1])<5))continue;
+    if(isDeck(...edge,level)||nearEscalatorDock(...edge,level,.94/SCALE)||nearNorthStairAccess(...edge,level,.94/SCALE)||lookouts.some(q=>Math.hypot(q[0]-edge[0],q[1]-edge[1])<5))continue;
     let nx=-Math.sin(angle),nz=Math.cos(angle);
     if(!inside(edge[0]+nx,edge[1]+nz,holes[level])){nx=-nx;nz=-nz}
     const p=[edge[0]+nx*.57,edge[1]+nz*.57],r=qYaw(-angle);

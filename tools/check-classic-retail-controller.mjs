@@ -1,4 +1,5 @@
-// Bounded production-controller coverage for the release 123 retail changes.
+// Bounded production-controller coverage for the shared classic shops,
+// including the release 152 Sam Goody expansion and its decade collections.
 // Reuse the established DOM/state harness without its world-route scenarios.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -29,7 +30,7 @@ assert(bindings.every(Boolean),'Production shelf controls must exist');
 vm.runInContext(controller('showItem')+'\n'+bindings.join('\n'),e);
 
 let dialogs=0,eraPairs=0;
-for(const finish of ['brick','photo'])for(const id of [144,238,106,380]){
+for(const finish of ['brick','photo'])for(const id of [144,238,106,380,375]){
  assert(f.changeFinish(finish));
  const room=retailRooms.find(room=>room.id===id),stock=stockFor(id,finish);
  assert(retailRoomActive(room,finish));
@@ -81,9 +82,12 @@ assert(f.changeFinish('brick'));
 const games=retailRooms.find(room=>room.id===238);assert(f.go(games.view));f.actualUpdateLabels();get('browse-stock').onclick();
 assert.equal(get('stock-name').textContent,'Rambo','The existing Rambo box is immediately browsable in early Software Etc.');
 assert.equal(get('panel-title').textContent,placeName(games.view,'brick').slice(7));
-assert.match(get('stock-period').textContent,/1980s games/);
-assert.equal(art.width,Math.round(560*.17/.23),'Rambo retains its cartridge-box proportions');
+assert.match(get('stock-period').textContent,/NES collection.*Nintendo.*Sega.*Atari/);
+const rambo=stockFor(238,'brick').items.find(item=>item.name==='Rambo');
+assert(rambo.coverArt?.rect,'Rambo retains its original photographed game-box front');
+assert.equal(art.width,Math.round(560*rambo.coverArt.rect[2]/rambo.coverArt.rect[3]),
+ 'Rambo retains the original scanned cover proportions');
 assert(record.draws>0&&record.text.length>0,'The actual selected-item artwork was painted');
-console.log('Classic retail controller passed: '+dialogs+' shop dialogs, '+eraPairs+' shared-room era transitions, B. Dalton books and early Software Etc. Rambo.');
+console.log('Classic retail controller passed: '+dialogs+' shop dialogs, '+eraPairs+' shared-room era transitions including Sam Goody, B. Dalton books and early Software Etc. Rambo.');
 console.log('Real physical shop detection, Browse/select/previous/next handlers, period labels, trade-counter gating, portrait covers and safe original-only doorway transition passed.');
 console.log('This is a bounded Node controller check, not a browser GPU test.');

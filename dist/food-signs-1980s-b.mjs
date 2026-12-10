@@ -171,7 +171,7 @@ function chipyard(g,w){
  line(g,[left+9,98],[right-9,98],'#b6483c',1.5);
 }
 
-const painters={367:newYorkDeli,361:yanagi,371:thai,333:potatoes,331:pretzels,341:sandwiches,353:swensens,375:chipyard};
+const painters={367:newYorkDeli,361:yanagi,371:thai,333:potatoes,331:pretzels,341:sandwiches,353:swensens,352:chipyard};
 export function paintFoodSigns80B(g,w,id){
  const paint=painters[Number(id)];if(!paint)return false;
  g.save();paint(g,w);g.restore();return true;
@@ -216,7 +216,7 @@ export const foodSign80BProvenance=Object.freeze([
  {id:331,name:'Pretzels with Cheese',page:9,confidence:'interpretive',design:'No securely identified sign. Original red/blue bakery board, golden pretzel, ivory title and cheese-gold script.'},
  {id:341,name:'Sandwiches Unlimited',page:9,confidence:'interpretive',design:'No securely identified sign. Original cream, tomato-red and teal deli treatment with illustrated sandwich.'},
  {id:353,name:"Swensen's Ice Cream",page:10,confidence:'period brand lettering',design:'Exact polygon trace of supplied 1982-ad ornamental lettering, orange-to-yellow infill. Dark green board echoes the Galleria treatment, whose letters were white.',source:'https://trademarks.justia.com/731/72/swensen-s-73172302.html'},
- {id:375,name:'The Chipyard',page:10,confidence:'period trademark shape',design:'Original 1979 trademark contours, cookie mascot and arched name. Red/brown/gold/blue/yellow are documented; color placement and descriptor arrangement are interpretive.',source:'https://furm.com/trademarks/the-chipyard-73240146'},
+ {id:352,name:'The Chipyard',page:10,confidence:'period trademark shape',design:'Original 1979 trademark contours, cookie mascot and arched name. Red/brown/gold/blue/yellow are documented; color placement and descriptor arrangement are interpretive. Reassigned to the shared Chipyard alcove when Sam Goody expanded.',source:'https://furm.com/trademarks/the-chipyard-73240146'},
  {key:'belgian-waffle',name:'Belgian Waffle',page:11,allocated:false,confidence:'partial period image',design:'Yellow-green rounded lettering, near-black board and warm marquee bulbs. Prepared optional art only.'},
  {key:'smooth-moves',name:'Smooth Moves Frozen Yogurt',page:11,allocated:false,confidence:'interpretive',design:'Original mint, pink and purple script treatment with a frozen-yogurt cone. No visual identification and no use of the separate Chill Factory lead.'},
  {key:'fast-natural',name:'Fast & Natural',page:12,allocated:false,confidence:'partial period image',design:'Golden connected script on dark plum-brown wood with the partial organic line emblem; obscured letters completed. Prepared optional art only.'}

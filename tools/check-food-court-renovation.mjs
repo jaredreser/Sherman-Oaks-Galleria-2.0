@@ -1,7 +1,7 @@
 // The remodel must improve 1990s circulation while preserving the original
-// Food Park. Structural baselines predate the remodel. Release 121's requested
-// retail swaps and sign-face choices are presentation changes, so keep those
-// separate from the frozen physical storefront edges and original food blocks.
+// Food Park outside explicitly requested revisions. Release 152 widens the
+// shared north-side Sam Goody row and clears the Level 2 stair opening. Those
+// bounded changes have focused checks; every other legacy edge stays frozen.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import * as plan from '../dist/plan.mjs';
@@ -14,27 +14,34 @@ const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex
 // Release 125 appends the two requested west-alcove shops. Preserve the
 // original nine level-three blocks rather than treating new infill as a loss.
 const originalBlocks=blocks.map((rows,level)=>level===2?rows.slice(0,9):rows);
-const shell=Object.fromEntries(['outer','mallWalls','holes','groundCourtOutline','flights','halfLandings','bridgeRims','landings','liftDock','escalatorEnds','lookouts'].map(key=>[key,plan[key]]));
-assert.equal(hash(shell),'b56093d98ecbcf3eb40f8f139b907eeee2419e3f00f489c1179df73e2e916b31','The shell, atrium, columns and original stairs must survive the interior remodel');
-assert.equal(hash(originalBlocks.map(rows=>rows.map(b=>({front:b.front,poly:b.poly})))),
- '1be101e8d0719afd4c736392c6ab3856ab10a30e78ffba8a06d74b4082235994','All original tenant-block shapes and frontage edges remain exact');
-assert.equal(hash(blocks[2].slice(3,8)),
- '533ba3eb9a55aae59b3024781b2fdbe6608c0a11759fd791cb12e8a4e5cdfd8d','The original Food Park and arcade geometry assignments remain exact');
+const shell=Object.fromEntries(['outer','mallWalls','groundCourtOutline','flights','halfLandings','bridgeRims','landings','liftDock','escalatorEnds','lookouts'].map(key=>[key,plan[key]]));
+assert.equal(hash(shell),'95e618942452c9fff6762a230e05cdcec725157384bd00f1a44b89071321cffe','The shell, columns and stair flight geometry remain exact');
+assert.equal(hash([holes[0],holes[1].slice(2),holes[2]]),'68fad646ca45b8f6b17f62d0a147a3bf60e8b2abedf2f5a70459985408dfa5ad',
+ 'Only the two Level 2 north stair-opening vertices may change');
+const untouchedBlocks=originalBlocks.map((rows,level)=>rows.filter((b,index)=>level!==2||index!==4));
+assert.equal(hash(untouchedBlocks.map(rows=>rows.map(b=>({front:b.front,poly:b.poly})))),
+ '36178921f05d2bf3e564f7b97ba32f70772ff1bb38e7cddace122394da25dfe9','All tenant-block shapes outside the expanded Sam Goody row remain exact');
+assert.equal(hash(blocks[2].slice(3,8).filter((b,index)=>index!==1)),
+ '1ab258fd3cffd5601c5fa165321bef39f2e6405c2b3966288a768aa49c5a5080','The other original Food Park and arcade assignments remain exact');
 assert.equal(blocksForEra('brick'),blocks,'The original mode uses its original plan');
-const faces=originalBlocks.map((rows,level)=>rows.map((b,row)=>b.ids.map((id,i)=>{
+const faces=originalBlocks.map((rows,level)=>rows.map((b,row)=>level===2&&row===4?null:b.ids.map((id,i)=>{
  // Filling the blind pocket closes only Donna's two secondary return doors.
  // Her retained signed public face and every other entrance stay unchanged.
  if(level===2&&row===1&&i<2)return null;
  const f=shopFace(b,i);return{open:f.open,w:f.w,windows:f.windows,
   points:[0,.25,.5,.75,1].flatMap(u=>[-1.45,-.82,-.12,0,.7,1.1].map(d=>f.point(u,d)))};
 })));
-assert.equal(hash(faces),'cb0061bd6c7b208bcd858e191d199d473e8570771b6700b7630a213dffcbbacf','All entrances outside the filled pocket retain their original serving faces');
+assert.equal(hash(faces),'f7a5ee3cbe92c8140b00102fe1ba330e4a295878c128d2f6f5a4062de8b896c2','Entrances outside the filled pocket and expanded Sam Goody row retain their serving faces');
 assert(shopFace(blocks[2][1],5).open,'Donna\'s signed main entrance remains usable');
 const originalSamples=[];
 // Film props may move independently, including the requested phone relocation.
-// This frozen release-124 digest protects every original food-area floor sample.
-for(let x=108;x<=282;x++)for(let z=88;z<=246;z++)originalSamples.push([x,z,heightAt(x,z,RISE*2,0,true)]);
-assert.equal(hash(originalSamples),'2b4d0a1bd1e36edc2b39ed90e360b4a8d4858c392952d0800443895e92a34734','All 27,825 original food-area floor samples must remain exact');
+// Preserve the established floor samples outside the bounded north retail row.
+// The shared room, door and former divider are checked by check-sam-goody-expansion.
+for(let x=108;x<=282;x++)for(let z=88;z<=246;z++){
+ if(x>=125&&x<=231&&z>=92&&z<=127)continue;
+ originalSamples.push([x,z,heightAt(x,z,RISE*2,0,true)]);
+}
+assert.equal(hash(originalSamples),'059bd5a9da20f565f8f318503591428891a54811cfec88f27bd48a7ff8f7b21c','All 23,973 unaffected original food-area floor samples remain exact');
 
 const renovated=blocksForEra('photo');
 assert.notEqual(renovated,blocks,'The renovated era requires a distinct food-court plan');
@@ -42,8 +49,8 @@ for(const floor of [0,1])assert.deepEqual(renovated[floor],blocks[floor],'The fo
 assert(renovated[2].includes(plan.cinema),'Pacific Four retains its architectural shell');
 assert(renovated[2].includes(plan.arcadeForEra('photo').block),'The north arcade uses the same plan as rendering and collision');
 assert(!renovated[2].includes(plan.arcade),'The old arcade footprint becomes part of the wider dining area');
-const tenantIds=[371,369,365,363,361,341,343,359,357,331,333,335];
-for(const id of [353,355,367]){
+const tenantIds=[371,369,365,363,361,343,359,357,331,333,335];
+for(const id of [341,353,355,367]){
  assert(foodCourtFace(id,'brick'),'The original Food Park retains restaurant '+id);
  assert.equal(foodCourtFace(id,'photo'),undefined,'The retired restaurant has no 1990s serving face: '+id);
  assert(!renovated[2].some(b=>b.ids.includes(id)),'The retired restaurant has no 1990s block: '+id);
@@ -56,7 +63,7 @@ for(const id of tenantIds){
  const f=foodCourtFace(id,'photo');assert(f,'Every food tenant has a principal serving frontage: '+id);
  if(f.open)openBays++;else closedCounters++;
 }
-assert.equal(openBays,12,'Every surviving full-width restaurant retains a usable entrance');
+assert.equal(openBays,11,'Every surviving full-width restaurant retains a usable entrance');
 assert.equal(closedCounters,0,'The narrow closed south stalls have been eliminated');
 assert.deepEqual([...new Set(renovatedFoodBanks.map(b=>b.bank))].sort(),['east','north','south'],
  'Restaurants occupy all three adjoining perimeter sides');

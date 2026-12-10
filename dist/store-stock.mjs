@@ -52,8 +52,8 @@ export const storeStock={
 };
 export const originalStock={
  electronics:{kind:'games',items:earlyGames,featured:0,period:'1980s games · cartridges and home computers'},
- // Sam Goody's later collection does not occupy the early Chipyard bay.
- 375:null,
+ 375:{kind:'music',featured:0,items:musicStock1980s,wall:'#4e3d43',trim:'#ad3c3b',floor:'#77665c',
+  headers:['R&B  /  SOUL','POP  /  ROCK','HIP-HOP'],groups:musicGroups(musicStock1980s),period:'1980s music · vinyl records'},
  144:{kind:'comics',featured:0,items:comicStock80,wall:'#463f46',trim:'#bb4937',floor:'#827969',
   period:'1980s comics · Comic City by the first-floor stairs'},
  121:{kind:'books',featured:0,items:bookStock1980s,wall:'#695140',trim:'#754433',floor:'#9a8266',

@@ -1,6 +1,10 @@
+import {imperialRooftop} from './imperial-rooftop-plan.mjs';
+
 // Each display faces local +Z. Heights are relative to the pavement or shop floor.
 export const mallDisplays=[
- {id:'michael',p:[149.7,113.25],y:10.30,yaw:0,aim:[-.20,1.63,.06],eras:['photo'],clue:'Look in the Sam Goody window from the upper mall walkway.'},
+ // Reuse the existing rooftop glove and retain the saved tribute identity.
+ {id:'michael',p:imperialRooftop.glove.p,y:imperialRooftop.height,yaw:Math.PI/2,aim:[-.10,1.66,-.015],
+  eras:imperialRooftop.discovery.eras,external:true,clue:'Look beside the helicopter landing pad on the Imperial Bank tower roof.'},
  {id:'janet',p:[61,-51.15],y:.015,yaw:Math.PI,aim:[-.34,1.10,.55],eras:['brick','photo'],clue:'Follow the loading drive between May Co. and the north garage.'},
  {id:'petty',p:[346.85,-982],y:.02,yaw:Math.PI/2,aim:[.20,2.30,.17],eras:['brick','photo','modern'],clue:'Walk along the apparatus bays at Fire Station 88, north of the river.'},
  {id:'aniston',p:[194,637.2],y:.015,yaw:Math.PI,aim:[.07,.98,.10],eras:['photo','modern'],clue:'A furniture shop on the south side of Ventura has moved some stock onto the sidewalk.'}
@@ -21,67 +25,6 @@ function printSurface(k,x,y,z,w,h,paint,opts={}){
  if(opts.inscription){part.name=opts.inscription;part.userData.inscription=opts.inscription}
  return part;
 }
-function velvetGlove(k){
- const velvet='#151820',brass='#9f8562',silver='#c5d2da';
- k.box(0,1.13,-.015,1.43,.61,.52,'#24232b');
- k.box(0,1.448,-.015,1.48,.052,.55,velvet);
- k.box(0,1.416,.248,1.48,.016,.012,brass);
- k.box(-.28,1.61,-.12,.44,.32,.13,velvet,{rz:-.06});
- // A continuous gloved hand in silhouette, including the separate thumb, a cuff,
- // and four generously separated fingers. The stage glove rests on its velvet form.
- const hand=new k.T.Shape();
- hand.moveTo(-.095,.015);hand.lineTo(.097,.015);hand.lineTo(.108,.157);
- hand.bezierCurveTo(.135,.205,.178,.266,.207,.327);
- hand.bezierCurveTo(.231,.373,.216,.394,.198,.396);
- hand.bezierCurveTo(.178,.399,.150,.343,.116,.302);
- hand.lineTo(.144,.489);hand.bezierCurveTo(.151,.534,.117,.545,.109,.505);
- hand.lineTo(.077,.368);hand.lineTo(.080,.558);hand.bezierCurveTo(.08,.601,.042,.608,.039,.562);
- hand.lineTo(.028,.374);hand.lineTo(.014,.574);hand.bezierCurveTo(.012,.618,-.028,.612,-.028,.572);
- hand.lineTo(-.032,.370);hand.lineTo(-.069,.528);hand.bezierCurveTo(-.078,.573,-.115,.558,-.108,.516);
- hand.lineTo(-.099,.378);hand.bezierCurveTo(-.144,.278,-.099,.199,-.095,.153);
- hand.closePath();
- emboss(k,hand,-.28,1.45,.001,.05,silver,.009);
- // One geometry carries all the faceted sequins. Regular rows catch the light
- // from different directions without hundreds of separate meshes or lights.
- const pts=[],colors=[];
- function sequin(x,y,r,seed){
-  const z=.062,shine=.012+(seed%3)*.002;
-  for(let j=0;j<6;j++){
-   const a=j*Math.PI/3,b=(j+1)*Math.PI/3;
-   pts.push(x,y,z+shine,x+r*Math.cos(a),y+r*Math.sin(a),z,x+r*Math.cos(b),y+r*Math.sin(b),z);
-   const c=new k.T.Color(['#fcfbf1','#8396a0','#eaf8ff','#aac6d0','#ffffff'][(j+seed)%5]);
-   for(let v=0;v<3;v++)colors.push(c.r,c.g,c.b);
-  }
- }
- const outline=hand.getPoints(24);
- function within(x,y){let on=false;for(let i=0,j=outline.length-1;i<outline.length;j=i++){
-  const a=outline[i],b=outline[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)on=!on;
- }return on}
- for(let row=0;row<25;row++)for(let col=0;col<15;col++){
-  const x=-.135+.025*col+.010*(row%2),y=.028+row*.023;
-  if(within(x,y))sequin(x,y,.0125,(row*17+col*11)%5);
- }
- const sequins=new k.T.BufferGeometry();sequins.setAttribute('position',new k.T.Float32BufferAttribute(pts,3));sequins.setAttribute('color',new k.T.Float32BufferAttribute(colors,3));sequins.computeVertexNormals();
- const gemMaterial=new k.T.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.36,metalness:.30,emissive:0x272c30});
- const gems=new k.T.Mesh(sequins,gemMaterial);gems.position.set(-.28,1.45,.001);k.root.add(gems);
- k.box(.38,1.635,-.015,.57,.35,.065,'#282d32',{rx:-.26});
- printSurface(k,.38,1.643,.031,.55,.324,g=>{
-  g.fillStyle='#282b30';g.fillRect(0,0,600,360);
-  g.fillStyle='#eee6d5';g.fillRect(13,13,574,208);
-  g.fillStyle='#a1444b';g.fillRect(13,18,574,10);
-  writing(g,'Havenhurst demos',300,79,56,'#263548',555,'italic cursive');
-  writing(g,'Michael Jackson',300,158,66,'#182c46',554,'italic cursive');
-  g.fillStyle='#161c20';g.fillRect(91,231,418,67);
-  for(const x of [171,430]){
-   g.fillStyle='#dedbd0';g.beginPath();g.arc(x,263,25,0,2*Math.PI);g.fill();
-   g.fillStyle='#32353b';g.beginPath();g.arc(x,263,12,0,2*Math.PI);g.fill();
-  }
-  g.fillStyle='#939397';g.fillRect(234,247,130,31);
-  g.fillStyle='#3e4044';g.fillRect(241,254,116,18);
-  for(const x of [24,576])for(const y of [21,337]){g.fillStyle='#989899';g.fillRect(x-3,y-3,6,6)}
- },{rx:-.26,inscription:'Havenhurst demos · Michael Jackson'});
-}
-
 function rhythmCase(k){
  const black='#222528',tin='#a9afb0',brass='#cab68b';
  // The May Co. north wall has a broad blank masonry bay west of the public
@@ -249,5 +192,5 @@ function coffeeCouch(k){
  },{rz:-.032,inscription:'The Rachel Special · Jennifer Aniston · Friends'});
 }
 
-const builders={michael:velvetGlove,janet:rhythmCase,petty:stationMemory,aniston:coffeeCouch};
+const builders={janet:rhythmCase,petty:stationMemory,aniston:coffeeCouch};
 export function buildMallDisplay(id,k){builders[id](k)}

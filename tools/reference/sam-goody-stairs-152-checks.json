@@ -1,0 +1,781 @@
+{
+  "release": 152,
+  "status": "PASS: targeted release checks",
+  "sourceModuleDigest": "b388e795477efcd3516f79b51e9d2d4083eb0c92b12979c518bd7eec22dfd3e2",
+  "sourceModules": 329,
+  "requestReferences": [
+    {
+      "name": "IMG_9935.jpeg",
+      "sha256": "0015554b40ae7e89786325d1173c6389f21e020dad4c68c73f457abe610f852a",
+      "dimensions": [
+        1536,
+        1152
+      ]
+    },
+    {
+      "name": "IMG_9936.jpeg",
+      "sha256": "1e56bb063f74ccf0fecf8a0264feea58fa5c7a32ee19abd482577d21b55bacc1",
+      "dimensions": [
+        1100,
+        734
+      ]
+    }
+  ],
+  "shop": {
+    "frontageMetres": 10.23,
+    "signMetres": [
+      9.6,
+      1.0
+    ],
+    "floorAreaSquareMetres": 33.39,
+    "previousFloorAreaSquareMetres": 18.4016,
+    "eras": [
+      "brick",
+      "photo"
+    ],
+    "musicItems": {
+      "brick": 16,
+      "photo": 19
+    },
+    "catalogueItems": 212,
+    "otherPreservedStoreEraInventories": 25,
+    "californiaCrispRemoved": true,
+    "licoricePizzaPreserved": true,
+    "chipyardSuiteBothEras": 352
+  },
+  "targetedChecks": {
+    "check-north-stair-clearance": {
+      "status": "PASS",
+      "actualTreadRays": 1200,
+      "actualApproachRays": 720,
+      "walkSamples": 8688,
+      "bidirectionalRoutes": 48
+    },
+    "check-sam-goody-expansion": {
+      "status": "PASS",
+      "walkSamples": 1254,
+      "formerDividerCrossing": true,
+      "plimsoulsPreserved": true
+    },
+    "check-retail-eras": {
+      "status": "PASS",
+      "shelfProbes": 216,
+      "floorProbes": 3434,
+      "eraFlips": 20,
+      "atlasDimensions": [
+        2040,
+        2040
+      ]
+    },
+    "check-classic-retail-controller": {
+      "status": "PASS",
+      "startupCases": 16,
+      "shopDialogs": 10,
+      "sharedRoomEraTransitions": 10
+    },
+    "check-food-court-renovation": {
+      "status": "PASS",
+      "unchangedFloorProbes": 23973,
+      "walkSamples": 8910,
+      "foodBays": 11
+    },
+    "check-time-out-relocation": {
+      "status": "PASS",
+      "walkSamples": 6478
+    },
+    "check-record-vinyl": {
+      "status": "PASS"
+    },
+    "check-retail-branding": {
+      "status": "PASS"
+    },
+    "check-sky-fallback": {
+      "status": "PASS"
+    },
+    "check-valley-tributes": {
+      "status": "PASS",
+      "portraitObservations": 188,
+      "storyCount": 34,
+      "staticDisplayMeshes": 128,
+      "oldShopPromptAbsent": true,
+      "savedKeysPreserved": [
+        "tribute-michael",
+        "imperial-rooftop-glove"
+      ]
+    },
+    "node-check": {
+      "status": "PASS",
+      "files": 24
+    },
+    "offline-export": {
+      "status": "PASS",
+      "bytes": 69662588,
+      "sha256": "f4d180cc53014db16adfe4bcb0ec9399b6f43a40df2f51ef14580e605cbe4398",
+      "newSignModuleIncluded": true,
+      "duplicateGloveBuilderAbsent": true
+    }
+  },
+  "signChecks": {
+    "sameSamGoodyPixelsAcrossEras": true,
+    "aspectHashes": {
+      "3.35": "3e31f0bead8a2d9c5fa79c91e3c8eef30de2f84eb9f7194d0d7b8aa06307623e",
+      "9.6": "65b53b562b55f992ff934855b183b5957bafdd1ab83a654007873c1f5a248faf"
+    },
+    "unchangedStorefrontComparisons": 16,
+    "redrawStable": true,
+    "newExternalAssets": 0,
+    "newLights": 0,
+    "newAnimations": 0
+  },
+  "nativeReview": {
+    "reviewedFrames": 15,
+    "mainViews": 6,
+    "renders": [
+      {
+        "schema": 1,
+        "scene": "/workspace/scratch/7fc1953ed0a1/galleria152-review/brick",
+        "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "glesVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+        "depthBits": 24,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "diagnostics": {
+          "records": 1558,
+          "vertices": 6057618,
+          "triangles": 2019206,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "7c57b8b565310ddd324997eea7614f706e9f7353018ea2924bb02273c2c51720",
+          "sceneJsonSha256": "8aafb1691f759b88864767b11a05d568a0d2b4ecc552d8c9f6781950749f4391",
+          "textures": 303
+        },
+        "manifest": {
+          "verified": true,
+          "manifestSha256": "89f74019cde90b12d09eab762ed4ced0687db50fc38f39b2b9019b5ff1923453",
+          "distRoot": "/workspace/scratch/7fc1953ed0a1/galleria152-review/dist",
+          "era": "brick",
+          "files": {
+            "modules": 329,
+            "assets": 19,
+            "outputs": 306
+          }
+        },
+        "frames": [
+          {
+            "id": "sam-goody",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/brick-sam-goody-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                -0.155,
+                11.940000000000001,
+                -18.91
+              ],
+              "look": [
+                -0.155,
+                14.090017834551201,
+                -24.8
+              ],
+              "fov": 82,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "96118af77040d16f72632bc96d98f0ab0fd6bce9629bd724278c6987c7cdbb38"
+          },
+          {
+            "id": "inside-sam-goody",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/brick-inside-sam-goody-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                -0.155,
+                11.940000000000001,
+                -25.88
+              ],
+              "look": [
+                -0.155,
+                11.689691028396952,
+                -29.45
+              ],
+              "fov": 82,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "825b5f66a2924542f1f9be9adbe27f59f872439fe51dfd22093b9e4d9597bfa0"
+          },
+          {
+            "id": "north-stairs-level2",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/brick-north-stairs-level2-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                -2.339555974145403,
+                6.779999999999999,
+                -11.871766047151052
+              ],
+              "look": [
+                -3.42518956744971,
+                8.895495446632749,
+                -5.357444539803632
+              ],
+              "fov": 70,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "d94fe2e514b0edb003f01e770bbcfa1ed67e94f3090d06e468fe50e6201e6bf4"
+          },
+          {
+            "id": "food",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/brick-food-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                12.4,
+                11.940000000000001,
+                -5.27
+              ],
+              "look": [
+                21.08,
+                11.46764312765163,
+                0.62
+              ],
+              "fov": 69,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "c09acf40badacaf539176b174ebbe70bfb6897118ff5ac1012cd58d5422bc89c"
+          },
+          {
+            "id": "food-court-signs",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/brick-food-court-signs-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                6.82,
+                11.940000000000001,
+                -15.81
+              ],
+              "look": [
+                14.879999999999999,
+                13.190970575422647,
+                -12.09
+              ],
+              "fov": 69,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "8da85c20ce9873558a0f6ab34985396e3201bbf53bda5ae53861580e28137951"
+          },
+          {
+            "id": "food-court-seating",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/brick-food-court-seating-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                12.4,
+                11.940000000000001,
+                -5.27
+              ],
+              "look": [
+                0,
+                11.290000000000001,
+                -15.19
+              ],
+              "fov": 75,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "8c6d98dded09adbd14f73dff5b9b3e8a74b404a825ff79c64fc99114c90cf4ad"
+          },
+          {
+            "id": "photo-north-stairs",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/brick-photo-north-stairs-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                3.7199999999999998,
+                1.64,
+                10.23
+              ],
+              "look": [
+                1.3848629999999982,
+                2.2539555767401604,
+                1.2279409999999962
+              ],
+              "fov": 109.64,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0.56
+            },
+            "sha256": "b30d0e9025b4de716f934714fc76232119ab8b57f8582e82b431b4c052a67f1f"
+          }
+        ],
+        "maskRegex": null,
+        "rendererSha256": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af",
+        "projection": "Separate float32 view/projection; production .14m near and2250m far unless camera overrides.",
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      },
+      {
+        "schema": 1,
+        "scene": "/workspace/scratch/7fc1953ed0a1/galleria152-review/photo",
+        "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "glesVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+        "depthBits": 24,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "diagnostics": {
+          "records": 1594,
+          "vertices": 6219807,
+          "triangles": 2073269,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "c9ce3ab3a80cdea80a5688a6975dbb715db60b341747116112d014158867b668",
+          "sceneJsonSha256": "b2af9b7a69ea1025f17f00b6559ccf1ea5a2b573da01c131fac437964c0a3c43",
+          "textures": 308
+        },
+        "manifest": {
+          "verified": true,
+          "manifestSha256": "b875ff4f0cd47140407bdfbdef9e2bea018c6dbb4bb5456636cdbffd026a127f",
+          "distRoot": "/workspace/scratch/7fc1953ed0a1/galleria152-review/dist",
+          "era": "photo",
+          "files": {
+            "modules": 329,
+            "assets": 19,
+            "outputs": 311
+          }
+        },
+        "frames": [
+          {
+            "id": "sam-goody",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/photo-sam-goody-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                -0.155,
+                11.940000000000001,
+                -18.91
+              ],
+              "look": [
+                -0.155,
+                14.090017834551201,
+                -24.8
+              ],
+              "fov": 82,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "7ab35722512459bf6e4a2750d01ee32949d293db5def0b1c759eb8992f7f54ed"
+          },
+          {
+            "id": "inside-sam-goody",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/photo-inside-sam-goody-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                -0.155,
+                11.940000000000001,
+                -25.88
+              ],
+              "look": [
+                -0.155,
+                11.689691028396952,
+                -29.45
+              ],
+              "fov": 82,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "f65a20af04d8fff5521973ad895d2c86cb89af5aaf22998655a934dac6d74eaa"
+          },
+          {
+            "id": "north-stairs-level2",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/photo-north-stairs-level2-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                -2.339555974145403,
+                6.779999999999999,
+                -11.871766047151052
+              ],
+              "look": [
+                -3.42518956744971,
+                8.895495446632749,
+                -5.357444539803632
+              ],
+              "fov": 70,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "dc5e1d3f729f089a5003fc9fb2bddf8a89cba3f25370d513fb7ff70f752ab0be"
+          },
+          {
+            "id": "food",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/photo-food-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                17.05,
+                11.940000000000001,
+                -3.7199999999999998
+              ],
+              "look": [
+                17.05,
+                13.868432397482362,
+                -22.94
+              ],
+              "fov": 90,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "f3153030310a0418091212a36959425501bfdbaf088897f3b20aa73ceb87d9a6"
+          },
+          {
+            "id": "food-court-signs",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/photo-food-court-signs-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                16.43,
+                11.940000000000001,
+                -3.41
+              ],
+              "look": [
+                28.83,
+                13.0627965361039,
+                -9.92
+              ],
+              "fov": 100,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "92846daab5ebe9928c06991f5ef4c5969ff41809c4394b9a3553f4081f39d2e6"
+          },
+          {
+            "id": "food-court-seating",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/photo-food-court-seating-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                14.26,
+                11.940000000000001,
+                3.1
+              ],
+              "look": [
+                1.55,
+                12.862188148483195,
+                -16.12
+              ],
+              "fov": 86,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "22c68584de896b133d5d6da731ade491b9356bd96c8258da8923c044fcbecc1c"
+          },
+          {
+            "id": "photo-north-stairs",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/frames/photo-photo-north-stairs-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                3.7199999999999998,
+                1.64,
+                10.23
+              ],
+              "look": [
+                1.3848629999999982,
+                2.2539555767401604,
+                1.2279409999999962
+              ],
+              "fov": 109.64,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0.56
+            },
+            "sha256": "14d65b0c8e9544d5834bf489217b59f5aa6a5139e43c12a623aa32d59d55f62e"
+          }
+        ],
+        "maskRegex": null,
+        "rendererSha256": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+        "projection": "Separate float32 view/projection; production .14m near and2250m far unless camera overrides.",
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      },
+      {
+        "schema": 1,
+        "scene": "/workspace/scratch/7fc1953ed0a1/galleria152-review/photo",
+        "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "glesVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+        "depthBits": 24,
+        "renderSize": [
+          1010,
+          1200
+        ],
+        "outputSize": [
+          505,
+          600
+        ],
+        "diagnostics": {
+          "records": 1594,
+          "vertices": 6219807,
+          "triangles": 2073269,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "c9ce3ab3a80cdea80a5688a6975dbb715db60b341747116112d014158867b668",
+          "sceneJsonSha256": "b2af9b7a69ea1025f17f00b6559ccf1ea5a2b573da01c131fac437964c0a3c43",
+          "textures": 308
+        },
+        "manifest": {
+          "verified": true,
+          "manifestSha256": "b875ff4f0cd47140407bdfbdef9e2bea018c6dbb4bb5456636cdbffd026a127f",
+          "distRoot": "/workspace/scratch/7fc1953ed0a1/galleria152-review/dist",
+          "era": "photo",
+          "files": {
+            "modules": 329,
+            "assets": 19,
+            "outputs": 311
+          }
+        },
+        "frames": [
+          {
+            "id": "photo-north-stairs",
+            "file": "/workspace/scratch/7fc1953ed0a1/galleria152-review/portrait/photo-photo-north-stairs-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "eye": [
+                3.7199999999999998,
+                1.64,
+                10.23
+              ],
+              "look": [
+                1.3848629999999982,
+                2.2539555767401604,
+                1.2279409999999962
+              ],
+              "fov": 109.64,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0.56
+            },
+            "sha256": "94e97bdb939de3147f85899647de40a10f0e2760df9cc9296f25e8ac6a1737d1"
+          }
+        ],
+        "maskRegex": null,
+        "rendererSha256": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57",
+        "projection": "Separate float32 view/projection; production .14m near and2250m far unless camera overrides.",
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      }
+    ]
+  },
+  "fallbackFiles": [
+    {
+      "file": "dist/photo-views/food-court-seating.avif",
+      "sha256": "42a967c5d6b58509887abd4a95a6d172355f36f54dbd676821ee3d790bd544ce",
+      "dimensions": [
+        480,
+        576
+      ]
+    },
+    {
+      "file": "dist/photo-views/food-court-seating.webp",
+      "sha256": "e1e9b50c2d0ba720b7a1ca3193a5c7bc815f2d36e68abbaf68c35f4d8ccfd68a",
+      "dimensions": [
+        960,
+        1152
+      ]
+    },
+    {
+      "file": "dist/photo-views/food-court-signs.avif",
+      "sha256": "f423ed9b5ce3b7e197c1212fc2504001e7e9f2b553b949858ab02195066cc83c",
+      "dimensions": [
+        480,
+        576
+      ]
+    },
+    {
+      "file": "dist/photo-views/food-court-signs.webp",
+      "sha256": "435ae2443c73faa6f54dcadeb476ced1b63c1a572707aa1e449edc4a3d0775aa",
+      "dimensions": [
+        960,
+        1152
+      ]
+    },
+    {
+      "file": "dist/photo-views/food.avif",
+      "sha256": "c9229cf25f5c7e8e8e63e679e78d987b4ad13fa4e58c3ced935021ea360ccd88",
+      "dimensions": [
+        480,
+        576
+      ]
+    },
+    {
+      "file": "dist/photo-views/food.webp",
+      "sha256": "a4f229cc5c1aff9e9fd8b06b85da4b05192851e5691f71012f98bc55af4aae15",
+      "dimensions": [
+        960,
+        1152
+      ]
+    },
+    {
+      "file": "dist/photo-views/north-stairs-model.avif",
+      "sha256": "f47c1454ecbdcbd4bf142bb1b3fbca53acdbe278fb1c9c4bd173f5f2f941b32b",
+      "dimensions": [
+        210,
+        250
+      ]
+    },
+    {
+      "file": "dist/photo-views/north-stairs-model.webp",
+      "sha256": "2c8b94ba2e3d71bc5352b0cf0cf98208f602405e15042bd25e2342d910e96305",
+      "dimensions": [
+        505,
+        600
+      ]
+    }
+  ],
+  "changedSources": {
+    "PROJECT_STATUS.md": "693c6d689edf5a08ced6b9d54fd5222eed6ed4330a6105378ee1f6c25d9fe3a9",
+    "README.md": "c602c46978c6d2089cc8873165da37bcf75f4a58bc795814b1e13e8f92490c7c",
+    "dist/architecture.mjs": "bc2bba53311906637536a2938be6c48cc985a22deba18425bb44679828bd39c5",
+    "dist/food-court-tenants-1990s.mjs": "2604a0501b1c02747798f6393fbfdc8317b196fb362efb1cb952457e463685b9",
+    "dist/food-signs-1980s-b.mjs": "50053d82a5226ce2ecef5b8ac2d86e8181a7daa88f9d9ec8c32a213bc4c347f4",
+    "dist/food-signs-1980s.mjs": "f7877dbe298ef063a5c183e3c4ea89740832db2c35b981a724b8a0496e92b6c0",
+    "dist/imperial-rooftop.mjs": "011829f1856a901cef47ac9d618a03d55ee3c270255bdbee07278d4b0d4ea5ab",
+    "dist/index.html": "bab0774b9eab4e501f23a4540548f98ec0083b8675d7e0cc89364fdfa5505354",
+    "dist/photo-views/food-court-seating.avif": "42a967c5d6b58509887abd4a95a6d172355f36f54dbd676821ee3d790bd544ce",
+    "dist/photo-views/food-court-seating.webp": "e1e9b50c2d0ba720b7a1ca3193a5c7bc815f2d36e68abbaf68c35f4d8ccfd68a",
+    "dist/photo-views/food-court-signs.avif": "f423ed9b5ce3b7e197c1212fc2504001e7e9f2b553b949858ab02195066cc83c",
+    "dist/photo-views/food-court-signs.webp": "435ae2443c73faa6f54dcadeb476ced1b63c1a572707aa1e449edc4a3d0775aa",
+    "dist/photo-views/food.avif": "c9229cf25f5c7e8e8e63e679e78d987b4ad13fa4e58c3ced935021ea360ccd88",
+    "dist/photo-views/food.webp": "a4f229cc5c1aff9e9fd8b06b85da4b05192851e5691f71012f98bc55af4aae15",
+    "dist/photo-views/north-stairs-model.avif": "f47c1454ecbdcbd4bf142bb1b3fbca53acdbe278fb1c9c4bd173f5f2f941b32b",
+    "dist/photo-views/north-stairs-model.webp": "2c8b94ba2e3d71bc5352b0cf0cf98208f602405e15042bd25e2342d910e96305",
+    "dist/plan.mjs": "eb920da22e38156c52f175ea945dbe4fdece416828e59e5165774b41bf742280",
+    "dist/renovated-food-court-plan.mjs": "bf9310fc16bcdadb1441baeeab00e9f0fcf166dcba376577bcb97ca49c24a853",
+    "dist/retail-tenants.mjs": "6f162269656eeb787547d7162dfec8a60353745c0a460a03cb0a635ecb993958",
+    "dist/sam-goody-sign.mjs": "6cd6eafecdd68f4b3c956f9aafdcebbbefa36491881cc62e1868ca643a73217d",
+    "dist/shop-signs.mjs": "fd16bf1c190a80d68d7295fedbdaa307a1cc552f4c1f81b099ed0bf1cd29a47e",
+    "dist/store-stock.mjs": "68d0c2c654629993fa7b09315f11cb97c62056c829d83f7322daccccdc7180a8",
+    "dist/tribute-history.mjs": "a37b3d763f404c566bb252602aee689c8f5f4942e49a1c787a2bf67de9d06e6c",
+    "dist/tribute-mall-and-service.mjs": "7487942289547fbcbf65a8c70660fded27d6e06fccbb579e6d2233f83eec99db",
+    "dist/valley-tributes.mjs": "95633bb0ff9f7f95b733e7ff56dc5e7c68fa695f0d36dcdf09b7f6d2da9e698f",
+    "tools/check-classic-retail-controller.mjs": "e89a0e52f529cb313566f8f5696291d8c0da47120be8d63ff2bdf58cb50e6ed5",
+    "tools/check-food-court-renovation.mjs": "a17dd602d9fa34a47c9d7fa8adc0e0346735339d66f027e048b06ee78214c6ec",
+    "tools/check-north-stair-clearance.mjs": "efaff440ed9fac52be6f8050f6ddc288c0bad35053274a6973b12bddbbadc3e1",
+    "tools/check-record-vinyl.mjs": "45927382ad8b239857524a698d2dad5c61baf5da96f787681dc2ab8750f69212",
+    "tools/check-retail-eras.mjs": "b084377e0142c0c23968203dd87e8a20ec7ddec3ab71f432a9d9bc55a901bd08",
+    "tools/check-sam-goody-expansion.mjs": "d5eee0ec10846b3efc0881f01e5a337655ad4b2cc68f41ae264a74ea14dbdad9",
+    "tools/check-time-out-relocation.mjs": "1805dd27346bd50243f198acdf8bfc9fb0560f48dffc2d6efa16237e18b15fc2",
+    "tools/check-time-travel-flow.mjs": "3ec0bfeebab9a2990df2607c942a0731b2f4e43008f54afeea52467e34161a2c",
+    "tools/check-valley-tributes.mjs": "90dfb990cd7d089903c770d34d7bea0196b79697fc36878cdd6f725bd044ff52",
+    "tools/native-review/pack.py": "4cd34a22599d33acb79433f3ec761919b70395bfad286229eadf84353280971c",
+    "tools/native-review/sam-goody-stairs-152-cameras.mjs": "dc3c9750dab490514cc3c376d38f194d6c004bf4e2026c73f0817410f2b66993",
+    "tools/reference/sam-goody-stairs-152-preview.jpg": "cb4e316834bbd27c0b24b8bd703d4036b71056c7052c80b595d4217d4655e8d6"
+  },
+  "knownUnrelatedCheckFailure": {
+    "check": "check-time-travel-flow",
+    "assertion": "Storefront arrival height: hayvenhurst-house",
+    "actual": -0.11,
+    "expected": 0,
+    "scope": "Preexisting broad world-route expectation; bounded production retail controller passes."
+  },
+  "limitations": [
+    "Native rendering uses actual production geometry and textures with approximate material lighting.",
+    "No physical-phone or browser GPU frame-rate measurement.",
+    "Reference photographs are identified by hash and are not published."
+  ]
+}

@@ -66,6 +66,11 @@ import {basinStops,basinLocationAt,basinDamCeiling} from '../dist/sepulveda-basi
 import {regionalAccessStops,regionalAccessRoadAt} from '../dist/regional-access-plan.mjs';
 import {genestaPark,genestaParkContains} from '../dist/genesta-park-plan.mjs';
 import {encinoOakGroundBlocked} from '../dist/encino-oak-plan.mjs';
+import {losEncinosPark,losEncinosParkContains,losEncinosGroundBlocked,losEncinosCeiling} from '../dist/los-encinos-plan.mjs';
+import {airportHouse,airportHouseCeiling} from '../dist/airport-house-plan.mjs';
+import {twentyVideoCeiling} from '../dist/twenty-video-plan.mjs';
+import {ranchCeiling} from '../dist/hayvenhurst-ranch-plan.mjs';
+import {endHouseCeiling} from '../dist/hayvenhurst-end-house-plan.mjs';
 import * as hayvenhurstReveal from '../dist/hayvenhurst-reveal.mjs';
 import {setHudProperty,setHudAttribute} from '../dist/hud-updates.mjs';
 import {createCompass} from '../dist/compass.mjs';
@@ -108,7 +113,7 @@ const names=['travelNotice','syncTimeControls','walkHeight','enterWilderness','l
  'rampOccupied','rampEnvironment','activateCurrentVehiclePower','settleRampForEra','restoreDamagedScenery','syncSceneryRepair',
  'openVisit','openPanel','closeArcadeGames','settleEraPose','legacyPlace','mapPlaces','recordDiscovery','recordInteraction',
  'atHayvenhurstMailbox','openHayvenhurstMailbox',
- 'onTowerRoof','inTowerLobby','setTowerCabin','syncViewChoice','updateTowerControls','useTowerLift','isOutside','streetLocation','nearestPlace','updateLift',
+ 'onTowerRoof','inTowerLobby','setTowerCabin','syncViewChoice','updateTowerControls','useTowerLift','isOutside','streetLocation','nearestPlace','nearbyBrowseShop','updateLift',
  'advanceTowerRide','arriveTower','stopTowerRide','chooseView',
  'syncBike','bikePose','leaveBike','updateBikePad','bikePrompt','useBike','atCastleArcade','linkedPlace','positionCarCamera',
  'graphicsContextLost','pauseGraphics','showGraphicsRecovery'];
@@ -207,7 +212,8 @@ function harness(){
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,explorationCatalog,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
-  encinoOakGroundBlocked,encinoOakModel:null,
+  encinoOakGroundBlocked,encinoOakModel:null,losEncinosPark,losEncinosParkContains,losEncinosGroundBlocked,losEncinosCeiling,
+  airportHouse,airportHouseCeiling,twentyVideoCeiling,ranchCeiling,endHouseCeiling,
   camera:new T.PerspectiveCamera(69,4/3,.14,2250),pointer:null,strafeMouse:false,lookGesture:createLookGesture(),lookDelta,touchLookSettings:{invertTouch:()=>false},
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,setHudProperty,setHudAttribute,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
@@ -1200,7 +1206,7 @@ for(const finish of ['brick','photo']){
  const names=activePlaces.filter(p=>!p.shopInterior||plan.retailRoomActive(plan.retailRooms.find(room=>room.view===p),finish))
   .map(p=>plan.placeName(p,finish)).join('\n');
  if(finish==='brick'){
-  assert(!/Metropolis|Sam Goody/.test(names));
+  assert(!/Metropolis/.test(names));assert(/Sam Goody/.test(names));
   assert(/Inside Licorice Pizza/.test(names));assert(/Inside B\. Dalton/.test(names));
   assert(/Comic City/.test(names));assert(/Software Etc\./.test(names));assert(/The Chipyard/.test(names));
   assert(!/Orofino Fine Jewelers/.test(names));

@@ -25,10 +25,10 @@ export const renovatedArcadePlacement=freeze({origin,anchor,rotation,yaw:-rotati
 export const renovatedNorthRetail=row('renovated-north-retail',
  [[126,61],[126,78],[126,91],[151,91],[173,91]],[[173,60]],[383,379,379,379]);
 
-// Sam Goody's original faces and record-shop room remain intact. Two food
-// tenants separate it from Time-Out; the existing era roster owns their names.
+// Sam Goody absorbs California Crisp's adjoining bay at Jared's request.
+// Both classic eras share the wider frontage and one continuous record room.
 export const renovatedSamGoody=row('renovated-sam-goody',
- [[126,97],[126,106],[133,115],[153,115]],[[153,97]],[375,375,375]);
+ [[126,97],[126,106],[133,115],[166,115]],[[166,97]],[375,375,375],{signFaces:freeze({375:2})});
 export const renovatedRestrooms=row('renovated-restrooms',
  [[175,87],[191,87]],[[191,65],[175,65]],[399]);
 
@@ -48,8 +48,8 @@ const eastBack=[[282-wallSetback,224],[282-wallSetback,192+cornerSlope*wallSetba
  [239-wallSetback,148+cornerSlope*wallSetback],[239-wallSetback,123.77],[224,123.77]];
 const southXs=Array.from({length:4},(_,i)=>201+(eastLowerX-201)*i/3);
 export const renovatedFoodBanks=freeze([
- row('renovated-north-food-bank',[[153,115],[166,115],[181,115]],[[181,97],[153,97]],
-  [341,343],{renovatedFoodBank:true,doorWidth:1.2,doorWidths:freeze({343:1}),bank:'north'}),
+ row('renovated-north-food-bank',[[166,115],[181,115]],[[181,97],[166,97]],
+  [343],{renovatedFoodBank:true,doorWidth:1.2,doorWidths:freeze({343:1}),bank:'north'}),
  row('renovated-east-food-bank',eastFront,eastBack,
   [357,371,369,359,365,363,361],{renovatedFoodBank:true,doorWidth:1.2,bank:'east'}),
  // Perry's and Swensen's belong to the original Food Park. The later south
@@ -81,7 +81,7 @@ export const renovatedFoodCourtViews=freeze({
  'food-court-signs':freeze({p:freeze([203,184]),target:freeze([243,163]),pitch:.08,fov:100}),
  'food-court-seating':freeze({p:freeze([196,205]),target:freeze([155,143]),pitch:.04,fov:86}),
  'orange-julius':freeze({p:freeze([173.5,122]),target:freeze([173.5,114]),pitch:-.12,fov:68}),
- 'sam-goody':freeze({p:freeze([143,120]),target:freeze([143,110]),pitch:.24})
+ 'sam-goody':freeze({p:freeze([149.5,134]),target:freeze([149.5,115]),pitch:.35,fov:82})
 });
 
 // Twenty-nine four-seat tables occupy the broad center and atrium terrace.

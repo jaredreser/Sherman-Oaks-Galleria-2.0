@@ -2,6 +2,7 @@ import * as T from './vendor/three.module.min.js';
 import {overlayDepth} from './render-depth.mjs';
 import {retailTenantName} from './retail-tenants.mjs';
 import {paintSimplyItalian} from './simply-italian-sign.mjs';
+import {paintSamGoody} from './sam-goody-sign.mjs';
 import {paintFoodCourt80} from './food-signs-1980s.mjs';
 import {paintFoodCourt90,paintFoodMenu90} from './food-signs-1990s.mjs';
 import {foodCourtTenants90} from './food-court-tenants-1990s.mjs';
@@ -39,7 +40,7 @@ const treatments={
  toys:     {ground:'#ffde56',ink:'#c42329',edge:'#2151a0',font:blockFace,finish:'train'},
  metro:    {ground:'#242b39',ink:'#f1ead8',edge:'#8fcec4',font:roundFace,finish:'deco'},
  software: {ground:'#292331',ink:'#efc5ff',edge:'#ab74de',font:serifFace,finish:'tube'},
- goody:    {ground:'#142f55',ink:'#f8cf37',edge:'#fff8d9',font:roundFace,finish:'groove'},
+ goody:    {ground:'#8e4661',ink:'#fffef8',edge:'#ff9cf0',font:scriptFace,finish:'goody-neon'},
  cinema:   {ground:'#ba362b',ink:'#173f88',edge:'#ffd065',font:blockFace,finish:'lightbox'},
  cookies:  {ground:'#59362c',ink:'#ffdfaa',edge:'#c28c59',font:scriptFace,finish:'wood'},
  sportswear:{ground:'#f8eee0',ink:'#bd3633',edge:'#282323',font:blockFace,finish:'keyline'},
@@ -85,13 +86,12 @@ const custom={
 // These select the tenant's visual language rather than inheriting the former
 // occupant's piano, nutrition or candy sign merely because the bay is shared.
 const eraTreatments={
- brick:{279:'velvet',375:'cookies'},
+ brick:{279:'velvet'},
  photo:{259:'comics',154:'velvet',142:'enamel',113:'ink',242:'ink',233:'brass',141:'brass',371:'cookies',363:'garden'}
 };
 const eraCustom={
  brick:{
-  279:['Laury’s','BOUTIQUE'],
-  375:['The Chipyard','CHOCOLATE CHIP COOKIES','cookie']
+  279:['Laury’s','BOUTIQUE']
  },
  photo:{
   259:['Cartoon Junction','','star'],
@@ -257,20 +257,11 @@ function comicCitySign(g,w,style){
  g.fillStyle=style.ink;g.fillText(label,0,0);g.restore();
 }
 
-function samGoodySign(g,w,style){
- const ground=g.createLinearGradient(0,0,0,128);ground.addColorStop(0,'#263e64');ground.addColorStop(.7,style.ground);ground.addColorStop(1,'#101b34');
- g.fillStyle=ground;g.fillRect(0,0,w,128);
- g.font='95px '+roundFace;const a=g.measureText('sam').width,b=g.measureText('goody').width,fit=Math.min(1,(w-42)/(a+b+6));
- g.save();g.translate((w-fit*(a+b+6))/2,75);g.scale(fit,fit);g.font='95px '+roundFace;g.textAlign='left';g.textBaseline='alphabetic';
- g.fillStyle='#090f1e';g.fillText('sam',1,4);g.fillText('goody',a+7,4);
- g.fillStyle=style.ink;g.fillText('sam',0,0);g.fillStyle=style.edge;g.fillText('goody',a+6,0);g.restore();
- lettering(g,'R E C O R D S',w/2,108,w-50,16,style,{font:plainFace,ink:'#e7d7a8',weight:'bold'});
-}
-
 function paintStore(g,width,id,name,style,era='photo'){
  const h=128,w=width,{finish,ground,edge,ink}=style;
  g.fillStyle=ground;g.fillRect(0,0,w,h);
  if(!name)return;
+ if(id===375){paintSamGoody(g,w);return}
  if(era==='brick'&&paintFoodCourt80(g,w,id))return;
  if(era==='photo'&&paintFoodCourt90(g,w,id))return;
  if(paintClassicRetail(g,w,id,era))return;
@@ -280,7 +271,6 @@ function paintStore(g,width,id,name,style,era='photo'){
   g.fillStyle='#ffffff';g.font='80px '+blockFace;g.textAlign='center';g.textBaseline='middle';
   g.fillText('COMIC CITY',w/2,65,w*.80);return;
  }
- if(id===375&&era!=='brick'){samGoodySign(g,w,style);return}
  if(id===353){
   g.fillStyle=edge;g.fillRect(0,0,w,h);
   g.fillStyle='#859283';g.fillRect(17,8,w-34,h-16);

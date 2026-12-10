@@ -11,7 +11,7 @@ assert.deepEqual(classicVinylAlbums.map(item=>[item.artist,item.name,item.year])
  ['Frank Zappa','Hot Rats',1969],
  ['Tom Petty & the Heartbreakers','Damn the Torpedoes',1979]
 ]);
-for(const [id,era] of [[125,'brick'],[375,'photo']])for(const item of classicVinylAlbums){
+for(const [id,era] of [[125,'brick'],[375,'brick'],[375,'photo']])for(const item of classicVinylAlbums){
  const stock=stockFor(id,era),index=stock.items.indexOf(item);
  assert(index>=0,`${era} record store must retain ${item.name}`);
  assert(stock.groups.some(group=>group.includes(index)),`${item.name} must have a shelf section`);

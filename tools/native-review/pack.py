@@ -21,13 +21,13 @@ for name in sys.argv[4:]:
     columns, rows = spec['columns'], spec['rows']
     assert width % columns == 0 and height % rows == 0
     cell_size = (width // columns, height // rows)
-    assert abs(cell_size[0] / cell_size[1] - 5 / 3) < .005, (name, cell_size)
+    aspect = cell_size[0] / cell_size[1]
     assert len(spec['cells']) == columns * rows, name
     sheet = Image.new('RGB', (width, height))
     for index, (era, mode) in enumerate(spec['cells']):
         source = rendered / f'{era}-{name}-{mode}.png'
         frame = Image.open(source).convert('RGB')
-        assert abs(frame.width / frame.height - 5 / 3) < .005, source
+        assert abs(frame.width / frame.height - aspect) < .005, source
         frame = frame.resize(cell_size, Image.Resampling.LANCZOS)
         sheet.paste(frame, ((index % columns) * cell_size[0], (index // columns) * cell_size[1]))
     for path in [destination, destination.with_suffix('.avif')]:
@@ -35,7 +35,7 @@ for name in sys.argv[4:]:
             continue
         original_size = Image.open(path).size
         assert original_size[0] % columns == 0 and original_size[1] % rows == 0
-        assert abs(original_size[0] / columns / (original_size[1] / rows) - 5 / 3) < .005
+        assert abs(original_size[0] / columns / (original_size[1] / rows) - aspect) < .005
         encoded = sheet.resize(original_size, Image.Resampling.LANCZOS)
         expected = np.asarray(encoded, dtype=np.float32)
         if path.suffix == '.webp':

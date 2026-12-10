@@ -32,9 +32,9 @@ for(const u of [0,.25,.5,.75,1])for(const depth of [-2,0,2])near(later.portal.po
 near(later.canyon.p,later.point(original.canyon.p),'The playable cabinet moves with the arcade');
 near(later.soundCenter,later.point(original.soundCenter),'The arcade ambience moves with the room');
 const gap=renovatedFoodBanks.find(b=>b.id==='renovated-north-food-bank');
-assert.deepEqual(gap.ids,[341,343],'Two separate food tenants stand between Sam Goody and Time-Out');
-assert.equal(gap.front[0][0],153);assert.equal(gap.front.at(-1)[0],181);
-assert(later.portal.point(.5)[0]>181&&later.portal.point(.5)[1]<130,'The arcade entrance stands to their east on the north side');
+assert.deepEqual(gap.ids,[343],'Orange Julius remains between the enlarged Sam Goody and Time-Out');
+assert.equal(gap.front[0][0],166);assert.equal(gap.front.at(-1)[0],181);
+assert(later.portal.point(.5)[0]>181&&later.portal.point(.5)[1]<130,'The arcade entrance remains to the east on the north side');
 
 const clear=(p,era)=>heightAt(...p,y,0,era==='brick')===y&&!filmObstacle(...p,y,era);
 let walkSamples=0,controls=0,widthProbes=0;

@@ -9,6 +9,7 @@ import {createTributeReader} from '../dist/tribute-reader.mjs';
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 import {explorationCatalog} from '../dist/exploration-catalog.mjs';
 import {createEncinoOak} from '../dist/encino-oak.mjs';
+import {imperialRooftop} from '../dist/imperial-rooftop-plan.mjs';
 
 const noop=()=>{},gradient=()=>({addColorStop:noop});
 function element(){return {ownerDocument:globalThis.document,children:[],hidden:false,addEventListener:noop,setAttribute:noop,
@@ -33,6 +34,12 @@ const journal=()=>createExplorationProgress({catalog:explorationCatalog,storage}
 const reader=createTributeReader($,progress,()=>reader.renderCard());
 reader.renderGuide();
 assert.equal(valleyTributes.length,34,'Sixteen original tributes plus nine discoveries in each expansion batch');
+const michael=valleyTributes.find(t=>t.id==='michael');
+assert(michael.external,'The existing helipad glove owns the Michael Jackson story');
+assert.deepEqual(michael.p,imperialRooftop.glove.p);
+assert.equal(michael.y,imperialRooftop.height);
+assert.deepEqual(michael.eras,['brick','photo','modern']);
+assert.equal(michael.discovery,'tribute-michael','Keep the previously saved Valley story identity');
 const heritageIds=['encino-oak','moses-sherman','fitzgerald','burroughs','wonderful-life','jaws','forty-year-old-virgin','encino-man','pta-valley-films'];
 const cultureIds=['sound-city','phil-hartman','wayne-gretzky','levar-burton','paula-abdul','sally-ride','haim','aviation-pioneers','the-office'];
 for(const id of [...heritageIds,...cultureIds]){const t=valleyTributes.find(t=>t.id===id);assert(t,id+' is included');for(const era of ['brick','photo','modern'])assert(t.eras.includes(era),id+' is available in '+era)}
@@ -43,11 +50,25 @@ $('tribute-list').children[valleyTributes.findIndex(t=>t.id==='liberace')].child
 const found=new Set();
 let sights=0,meshes=0;
 const props=scene.getObjectByName('Valley tributes');props.traverse(o=>{if(o.isMesh)meshes++});
+assert(!props.children.some(g=>g.userData.tributeId==='michael'),'No duplicate glove remains in Sam Goody');
+const gloveMaterials=new Set();
+scene.traverse(o=>{if(o.isMesh&&o.material?.userData?.tributeId==='michael'){
+ gloveMaterials.add(o.material);
+ assert(new T.Box3().setFromObject(o).min.y>=imperialRooftop.height,'Every readable glove surface is at the helipad');
+}});
+assert(gloveMaterials.size>=3,'The one rooftop glove retains its readable sequins and caption');
 assert.equal(props.children.length,valleyTributes.filter(t=>t.id!=='liberace'&&!t.external).length);assert(meshes<190,'Batch static solids and keep readable artwork');
 for(const era of ['brick','photo','modern','wilderness']){
  const wild=era==='wilderness';
  neighborhood.visible=!wild;mall.setFinish(era!=='brick');mall.setModern(era==='modern');motors.setWilderness(wild);oak.setEra(era);
  scene.updateMatrixWorld(true);
+ if(era==='brick'||era==='photo'){
+  const [oldX,oldZ]=world([149.7,113.25]);
+  camera.position.set(oldX-.20,10.30+1.62,oldZ+3);
+  camera.lookAt(oldX-.20,10.30+1.63,oldZ+.06);camera.updateMatrixWorld();
+  const oldShopPlayer=new T.Vector3(oldX-.20,10.30,oldZ+3);
+  assert.notEqual(mall.tributes.find(camera,era,oldShopPlayer,scene,null)?.id,'michael','The former shop window has no glove prompt');
+ }
  for(const t of valleyTributes){
   const [x,z]=world(t.p),aim=new T.Vector3(...t.aim).applyAxisAngle(up,t.yaw).add(new T.Vector3(x,t.y,z));
   const pool=t.id==='liberace',visible=t.eras.includes(era);
@@ -79,4 +100,8 @@ for(const [i,t] of valleyTributes.entries()){
  assert(journal().has('eggs',t.discovery));$('tribute-list').children[i].children[0].onclick();
  assert.equal($('panel-title').textContent,t.title);
 }
+const priorKeys=['tribute-michael','imperial-rooftop-glove'];
+const priorSave=JSON.stringify({version:1,discovered:{eggs:priorKeys}});
+const priorProgress=createExplorationProgress({catalog:explorationCatalog,storage:{getItem:()=>priorSave,setItem:noop}});
+for(const key of priorKeys)assert(priorProgress.has('eggs',key),'Previously earned glove/story credit survives relocation');
 console.log(sights+' portrait observations with parked vehicles, all '+valleyTributes.length+' sourced cards, legacy credit, saved return visits, all era gates and '+meshes+' static display meshes passed.');

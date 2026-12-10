@@ -195,7 +195,9 @@ export const blocks=[
  block([kayCorner,[157,258],[172,275],[172,285],[172,297],[172,309],[172,319],[172,331],[180,343],[180,355],[180,370]],[kayRear],[322,322,318,318,314,312,310,308,306,302]),
  block([[126,61],[126,78],[126,91],[151,91],[173,91],[201,91],[201,86],[219,86],[231,86]],[[212,60]],[383,379,379,379,379,379,379,379]),
  // The supplied east-up food-court plan orders this row from Chipyard to the restrooms.
- block([[126,97],[126,106],[133,115],[153,115],[161,124],[172,124],[185,124],[198,124],[209,114],[230,114]],[[230,92],[207,92],[207,97]],[375,375,375,371,369,367,365,363,399]),
+ // Sam Goody shares its enlarged north frontage with the later mall. The
+ // neighboring early Food Park tenants keep their identities in the remaining run.
+ block([[126,97],[126,106],[133,115],[166,115],[173,124],[184,124],[195,124],[206,124],[217,114],[230,114]],[[230,92],[207,92],[207,97]],[375,375,375,371,369,367,365,363,399],{375:2}),
  // Yanagi, Mexican Dan's, Kaboby, Perry's, Swensen's, Julius and Sandwiches share this cluster.
  // A wrapping frontage still has one principal sign, chosen on the public seating/passage side.
  block([[230,120],[211,120],[201,133],[201,140],[192,147],[192,159],[201,167],[201,178],[201,193],[224,193],[231,200],[238,196],[254,180]],[[226,149],[221,149],[221,135],[230,135]],[361,361,361,359,357,357,355,353,343,341,341,341],{361:1,357:4}),
@@ -305,7 +307,7 @@ const retailBays=[
  [133,'millers-outpost',3.12,-3.12,3.12,5.20,5.20],
  [238,'software-etc',2.36,-2.36,2.36,5.10,3.30],
  [279,'metropolis-clothing',2.04,-2.04,2.04,4.70,4.70],
- [375,'sam-goody',2.48,-2.48,2.48,4.65,4.65,'photo'],
+ [375,'sam-goody',4.50,-4.50,4.50,4.65,4.65],
  [380,'radio-shack',2.31,-2.31,2.31,4.65,4.65],
  [125,'licorice-pizza',2.55,-2.55,2.55,4.65,4.65,'brick'],
  [121,'b-dalton',2.55,-2.55,2.55,4.65,4.65,'brick'],
@@ -334,7 +336,7 @@ export const retailRooms=retailBays.map(([id,slug,half,left,right,ld,rd,finish])
  const racks=poly.slice(0,3).map((p,i)=>shelfEdge(p,poly[i+1]));
  const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]);
  const bounds=[Math.min(...xs)-2,Math.min(...zs)-2,Math.max(...xs)+2,Math.max(...zs)+2];
- const view={id:'inside-'+slug,name:'Inside '+suiteName(id,finish),suite:id,shopInterior:true,finish,level,p:pos(0,-1.08),target:pos((left+right)/2,-(ld+rd)/2),pitch:-.07};
+ const view={id:'inside-'+slug,name:'Inside '+suiteName(id,finish),suite:id,shopInterior:true,finish,level,p:pos(0,-1.08),target:pos((left+right)/2,-(ld+rd)/2),pitch:-.07,...(id===375?{fov:82}:{})};
  return {id,slug,level,finish,front,pos,poly,racks,bounds,view};
 });
 export const courtBenches=[
@@ -464,7 +466,11 @@ function atriumOpening(f,landingRim){
 // The edge follows both balustrades to the top tread so neither the fascia
 // nor the floor slab crosses a rider's path before the comb plate.
 const middleLandingRim=[[.85,-.83],[1,-.83],[1,.83],[.72,.83]].map(([t,s])=>escalatorPoint(t,s));
-export const holes=[[],atriumOpening(1,middleLandingRim),atriumOpening(2)];
+// Clear the full width of the upper north flight. The former straight edge
+// crossed its first four treads and carried balcony rails/planters through it.
+// Keep the original ground-court inset and the upper opening unchanged.
+const secondFloorNorthRim=[stairPoint(21,-17.2),stairPoint(9,-16.4)];
+export const holes=[[],[...secondFloorNorthRim,...atriumOpening(1,middleLandingRim).slice(2)],atriumOpening(2)];
 export const groundCourtOutline=atriumOpening(1,[[175,207]]);
 export const liftCenter=[175,232];
 export function inCabin(x,z){return x>=170.95&&x<=178.4&&Math.abs(z-232)<=3.44}
@@ -481,6 +487,17 @@ export function floorEscalatorDocks(f){return f===0?[escalatorDocks[0]]:f===2?[e
 const onPad=(x,z,poly,margin=.09)=>inside(x,z,poly)||poly.some((a,i)=>nearSegment(x,z,[a,poly[(i+1)%poly.length]],margin));
 export const nearEscalatorDock=(x,z,f,margin=.09)=>floorEscalatorDocks(f).some(p=>onPad(x,z,p,margin));
 export const isDeck=(x,z,f)=>landings[f].some(p=>onPad(x,z,p))||onPad(x,z,liftDock)||nearEscalatorDock(x,z,f)||lookouts.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.86);
+// Balcony decorations must clear both the treads and their approach aprons.
+// The margin is in plan-grid units, matching the other deck-clearance queries.
+export function nearNorthStairAccess(x,z,level,margin=0){
+ const dx=x-northPier[0],dz=z-northPier[1],t=dx*courtX+dz*courtZ,s=dx*courtZ-dz*courtX;
+ return flights.some(flight=>{
+  const floor=level*RISE;
+  if(Math.abs(floor-flight.base)>.001&&Math.abs(floor-flight.base-RISE/2)>.001)return false;
+  const r=t*flight.dt+s*flight.ds,across=s*flight.dt-t*flight.ds;
+  return Math.abs(across)<=flight.halfWidth+margin&&r>=Math.min(flight.start,flight.end)-margin&&r<=outsideEnd+8+margin;
+ });
+}
 
 export function heightAt(x,z,previous,liftY=0,openTunnel=false,modern=false) {
  const ramp=vehicleRamp.heightAt(x,z,previous);
@@ -606,9 +623,9 @@ export const places=[
   ['comic-city',144,0,[147,188],[159,178],.31],
   ['metropolis-clothing',279,1,[122,158],[134.5,148.5],.27],
   ['software-etc',238,1,[119,187],[108,196.5],.28],
-  ['sam-goody',375,2,[143,130],[143,115],.27],
+  ['sam-goody',375,2,[149.5,134],[149.5,115],.35,82],
   ['chipyard',352,2,[122,205],[109,204.5],.30]
- ].map(([id,suite,level,p,target,pitch])=>({id,suite,name:suiteName(suite),level,p,target,pitch})),
+ ].map(([id,suite,level,p,target,pitch,fov])=>({id,suite,name:suiteName(suite),level,p,target,pitch,...(fov?{fov}:{})})),
  ...[[114,.27,0],[106,.29,0],[133,.38,0],[380,.20,-.7]].map(([suite,pitch,offset])=>{
   const room=retailRooms.find(r=>r.id===suite);
   return {id:room.slug,suite,name:suiteName(suite),level:room.level,p:room.front.point(.5,3.6),target:room.front.point(.5,offset),pitch};

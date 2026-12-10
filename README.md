@@ -1,7 +1,21 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Mainstream comic collections and closed long boxes (release 151)
+## Larger Sam Goody in both eras and repaired north stairs (release 152)
+
+**Sam Goody now occupies the same Level 3 location in the 1980s and 1990s.** The former California Crisp bay joins its room, widening the principal frontage from 6.20 to 10.23 metres and increasing usable interior floor area from 18.40 to 33.39 square metres, approximately 81 percent. The combined shop has one central entrance, continuous windows and no dividing wall across the former boundary. Orange Julius remains next door in the later mall.
+
+The supplied sign photograph guides a **wide rose fascia, raised white Sam Goody script and two bright pink neon bands**. It uses the existing sign atlas, with no added image download, light or animation. The two decades share the architecture while keeping separate music collections: 16 early albums and 19 later albums. Licorice Pizza remains in the 1980s, and Chipyard remains in both decades at its west food-court alcove. The complete 212-item merchandise catalogue and the other 25 store/era inventories are unchanged.
+
+The **Level 2 north-stair opening is corrected**. Its former edge crossed the first four treads and brought a balcony rail and planter into the stair entrance. The opening now clears the flight, and rail/planter placement respects both the stairs and their approach aprons. Existing tread heights, landings and walking elevations remain intact.
+
+The duplicate Michael Jackson glove in Sam Goody is removed. The **single glove beside the Imperial Bank tower helipad** now opens the existing Michael Jackson Valley-history panel in all three developed eras. Both previously saved glove/story discovery identities remain valid, so collected progress is retained.
+
+The [four-view preview](tools/reference/sam-goody-stairs-152-preview.jpg) shows the new storefronts and cleared stairs. The [release receipt](tools/reference/sam-goody-stairs-152-checks.json) records actual mesh-clearance rays, walking routes, storefront and stock checks, saved discoveries, controller transitions and production-scene render hashes. The relevant tests pass, including 1,920 stair/apron rays, 48 bidirectional stair routes, 20 stable retail era changes and the actual Browse/select/previous/next controls. A broader legacy world-route check still reports its unrelated Hayvenhurst arrival-height expectation; the bounded retail controller passes. Native rendering approximates lighting and does not measure physical-device frame rate.
+
+Open [1980s Sam Goody](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#sam-goody) or [1990s Sam Goody](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#sam-goody).
+
+## Previous update: Mainstream comic collections and closed long boxes (release 151)
 
 Comic City replaces **Watchmen #1** and **The Dark Knight Returns #1** with more mainstream superhero comics. **Twelve new original cover fronts** bring the shop to **20 issues in the 1980s** and **24 in the 1990s**. The existing Spider-Man and X-Men selections, Justice League #1 (1987), and the remembered Inferno back issue remain.
 

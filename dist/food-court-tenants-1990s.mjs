@@ -9,7 +9,6 @@ export const foodCourtTenants90=Object.freeze({
  331:tenant('mrs-fields','Mrs. Fields Cookies','#fff7e6','#c62032','#b49453'),
  333:tenant('panda-express','Panda Express','#fff6dd','#b71924','#171b1b'),
  335:tenant('dairy-queen','Dairy Queen','#f9f5df','#d52131','#a8c9c8'),
- 341:tenant('california-crisp','California Crisp','#143c40','#edffff','#7ec8c0'),
  343:tenant('orange-julius','Orange Julius','#fff4d7','#ef6d16','#e7a347'),
  352:tenant('chipyard','The Chipyard','#153d49','#c7f1f5','#e4bb63'),
  357:tenant('sbarro','Sbarro','#fff6df','#b21c2b','#24814b'),
