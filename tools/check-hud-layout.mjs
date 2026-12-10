@@ -9,10 +9,10 @@ import {createHash} from 'node:crypto';
 const [fixturePath,outputPath,base='http://127.0.0.1:4173/']=process.argv.slice(2);
 assert(fixturePath&&outputPath,'Provide controller fixtures and a temporary HTML path');
 const fixtures=JSON.parse(await readFile(fixturePath,'utf8'));
-const files=Object.fromEntries(await Promise.all(['index.html','style.css','progress.css'].map(async name=>[name,await readFile(new URL('../dist/'+name,import.meta.url),'utf8')])));
+const files=Object.fromEntries(await Promise.all(['index.html','style.css','progress.css','graphics.css'].map(async name=>[name,await readFile(new URL('../dist/'+name,import.meta.url),'utf8')])));
 const hashes=Object.fromEntries(Object.entries(files).map(([name,text])=>[name,createHash('sha256').update(text).digest('hex')]));
 const body=files['index.html'].slice(files['index.html'].indexOf('<main'),files['index.html'].indexOf('<dialog'))+'</main>';
-const documentHTML='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+base+'"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./progress.css"></head><body>'+body+'</body></html>';
+const documentHTML='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+base+'"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./graphics.css"></head><body>'+body+'</body></html>';
 const sizes=[{width:1366,height:768},{width:1024,height:768},{width:768,height:1024},{width:390,height:844,narrow:true},{width:320,height:640,narrow:true},{width:844,height:390}];
 function runReview(fixtures,sizes,documentHTML,hashes){
  const state=document.getElementById('state'),viewport=document.getElementById('viewport'),stage=document.getElementById('stage'),results=document.getElementById('results');

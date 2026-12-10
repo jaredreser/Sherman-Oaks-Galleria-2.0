@@ -1,0 +1,1316 @@
+{
+  "release": 137,
+  "status": "PASS",
+  "changes": [
+    "Release consumed geometry construction arrays",
+    "Cache explicitly static local transforms",
+    "Skip unchanged HUD DOM mutations and indexed lookup",
+    "Precompute static raycast bounding boxes",
+    "Optional saved Graphics profiles with original quality default"
+  ],
+  "checks": {
+    "sourceComparison": {
+      "status": "PASS",
+      "githubCommit": "316869ec26ba95b41e4de22bb3ae06f40ab1450e",
+      "siteCommit": "e37b9527f49aea9d5eca4d5e17082e7c693b216a",
+      "sharedFiles": 830,
+      "siteOnly": [
+        ".openai/hosting.json"
+      ]
+    },
+    "staticScene": {
+      "status": "PASS",
+      "baselineSourceCommit": "e37b9527f49aea9d5eca4d5e17082e7c693b216a",
+      "baseline": {
+        "status": "PASS",
+        "optimized": false,
+        "sourceHashes": {
+          "architecture.mjs": "6eb34d16aa626715594d0f708ce5863667c52a2958134f333b92189bc671f43a",
+          "film-kit.mjs": "227c4c7b8181cf3bea69b3b542878c55cbf0264528f54c86646d82ab55628424",
+          "modern-galleria.mjs": "61d926fa45494d1317672400f61abdceb34a41bb03b260364c1467737b45c3c8",
+          "modern-holiday-court.mjs": "3ca2b8d568c9a817f6dc9f18e4e979e92637fea6c4b3f42f4a8a89161de68782"
+        },
+        "phases": [
+          {
+            "label": "1980s initial",
+            "nodes": 2519,
+            "meshes": 2402,
+            "triangles": 2366123,
+            "cached": 0,
+            "geometry": "88fba60530eb8b99da75c8f4696da5aeed7ec11695ffcce372bdbd231115a6c7",
+            "appearance": "652cdce3af51f6501ebe87119a0c1067efebe983e0c53799ab609c5582a1977e",
+            "transforms": "4c71f5f6c5416c0d71353d0800a2a6442e9492fb18b7433e168399c4be752524",
+            "heapUsed": 283134696,
+            "releasedArrayCount": 0,
+            "releasedNumbers": 0
+          },
+          {
+            "label": "1990s",
+            "nodes": 2519,
+            "meshes": 2402,
+            "triangles": 2366123,
+            "cached": 0,
+            "geometry": "a894647b19ac82063562cc89f01e024b82e69faa51f3f0f1b7da0a9fe4420e8a",
+            "appearance": "7b43e9b05236acc13f804966888ab17e7eaaee23e716a64d30d2f1d186908eba",
+            "transforms": "99fce6ffe5e5fea9c55888eb3cf61542ac9a987319a8a46ff63037cda341257d",
+            "heapUsed": 282251744,
+            "releasedArrayCount": 0,
+            "releasedNumbers": 0
+          },
+          {
+            "label": "1990s Christmas",
+            "nodes": 2534,
+            "meshes": 2413,
+            "triangles": 2456499,
+            "cached": 0,
+            "geometry": "4c89eedd30aff694189d4a001d0583fcb80449d7177277fc5b775dbbb7b445df",
+            "appearance": "272187cfdbd78c58036a75a7f2f9760333937389f68d7db3a376f90515dbe83b",
+            "transforms": "44fcc8152c9fedbb34565514fc7c03ad57f61879261f1d14ce94a81f8eeb2888",
+            "heapUsed": 282811072,
+            "releasedArrayCount": 0,
+            "releasedNumbers": 0
+          },
+          {
+            "label": "2000s",
+            "nodes": 2589,
+            "meshes": 2465,
+            "triangles": 2596241,
+            "cached": 0,
+            "geometry": "ab00bfd6b3cb495dc8f54bfc540de3d580de26b3c8b221f5cfe5841d6fdb324a",
+            "appearance": "171314956a56e4ee6722fd02c3c530380b7c715e8a4922db95e94e3452b2b18c",
+            "transforms": "0a0a9556f7f4fbe61f984e2879a88ac47cde0edeb9b4bbec914ef81fa163ad3e",
+            "heapUsed": 285803344,
+            "releasedArrayCount": 180,
+            "releasedNumbers": 3211891
+          },
+          {
+            "label": "2000s Christmas",
+            "nodes": 2595,
+            "meshes": 2471,
+            "triangles": 2634427,
+            "cached": 0,
+            "geometry": "463baf428efbb7c6497b27f1f812f70a9c004f10ba3c8c173664c5050060ff3a",
+            "appearance": "dd52813d07bb1d3fe1bb502d0355906962447977bdf9f987b58ecef3ea949069",
+            "transforms": "8e29249cf7f595a641d07cb4bdb9ca3d0decfb6e85d7cd62be6d4b1039b8570e",
+            "heapUsed": 285827856,
+            "releasedArrayCount": 210,
+            "releasedNumbers": 3953867
+          },
+          {
+            "label": "mailbox reveal",
+            "nodes": 2595,
+            "meshes": 2471,
+            "triangles": 2634427,
+            "cached": 0,
+            "geometry": "463baf428efbb7c6497b27f1f812f70a9c004f10ba3c8c173664c5050060ff3a",
+            "appearance": "dd52813d07bb1d3fe1bb502d0355906962447977bdf9f987b58ecef3ea949069",
+            "transforms": "8efc8b5370e4e7f7721fdee34f036eddb688a71169df0a93f65c420b54c59f00",
+            "heapUsed": 285767752,
+            "releasedArrayCount": 210,
+            "releasedNumbers": 3953867
+          },
+          {
+            "label": "world damage binding",
+            "nodes": 2595,
+            "meshes": 2471,
+            "triangles": 2634427,
+            "cached": 0,
+            "geometry": "463baf428efbb7c6497b27f1f812f70a9c004f10ba3c8c173664c5050060ff3a",
+            "appearance": "dd52813d07bb1d3fe1bb502d0355906962447977bdf9f987b58ecef3ea949069",
+            "transforms": "8efc8b5370e4e7f7721fdee34f036eddb688a71169df0a93f65c420b54c59f00",
+            "heapUsed": 290009928,
+            "releasedArrayCount": 210,
+            "releasedNumbers": 3953867
+          },
+          {
+            "label": "repeat era and holiday",
+            "nodes": 2595,
+            "meshes": 2471,
+            "triangles": 2634427,
+            "cached": 0,
+            "geometry": "463baf428efbb7c6497b27f1f812f70a9c004f10ba3c8c173664c5050060ff3a",
+            "appearance": "dd52813d07bb1d3fe1bb502d0355906962447977bdf9f987b58ecef3ea949069",
+            "transforms": "8efc8b5370e4e7f7721fdee34f036eddb688a71169df0a93f65c420b54c59f00",
+            "heapUsed": 290085008,
+            "releasedArrayCount": 210,
+            "releasedNumbers": 3953867
+          }
+        ],
+        "dynamicCases": [
+          "glass lift",
+          "express lift",
+          "fries bounce",
+          "arcade motion seat",
+          "Airwolf rotors",
+          "DeLorean flight and body"
+        ],
+        "matrixComparisons": 35655,
+        "matrixBenchmark": {
+          "frames": 1000,
+          "matrixCalls": 2519000,
+          "matrixMilliseconds": 503.131069,
+          "description": "Isolated CPU matrix update workload; not browser GPU or FPS."
+        }
+      },
+      "updated": {
+        "status": "PASS",
+        "optimized": true,
+        "sourceHashes": {
+          "architecture.mjs": "80a8017395ddf48e45043aaa48b049d2333333e97bd3f6eb21ece279ba6d88a9",
+          "film-kit.mjs": "0278cafde52d33592e00094678fb5f565d5d0cb6817d8ca0a27f6b69d73e51ad",
+          "modern-galleria.mjs": "afbf5c28bcb09703bb6aba64451df69b616aff8ba015cfd44cbe7c392d1d4a6d",
+          "modern-holiday-court.mjs": "343e1e9709c8f558275749e03ed10551ec8be5cff2733fa219dbb659e6aad8a5",
+          "static-transform.mjs": "c3e521bf45008b2df276f60d0d3d9830798eeaa2595b79a7ec959c423b771fbb",
+          "walk.mjs": "50dcd450ae262e70d55d21c0210c104df22a19e617b9312e84089bec6226f090"
+        },
+        "rootInitialization": {
+          "sceneMatrixAutoUpdate": false,
+          "worldMatrixAutoUpdate": false
+        },
+        "phases": [
+          {
+            "label": "1980s initial",
+            "nodes": 2519,
+            "meshes": 2402,
+            "triangles": 2366123,
+            "cached": 2140,
+            "geometry": "88fba60530eb8b99da75c8f4696da5aeed7ec11695ffcce372bdbd231115a6c7",
+            "appearance": "652cdce3af51f6501ebe87119a0c1067efebe983e0c53799ab609c5582a1977e",
+            "transforms": "4c71f5f6c5416c0d71353d0800a2a6442e9492fb18b7433e168399c4be752524",
+            "heapUsed": 64642048,
+            "releasedArrayCount": 6613,
+            "releasedNumbers": 46056795
+          },
+          {
+            "label": "1990s",
+            "nodes": 2519,
+            "meshes": 2402,
+            "triangles": 2366123,
+            "cached": 2140,
+            "geometry": "a894647b19ac82063562cc89f01e024b82e69faa51f3f0f1b7da0a9fe4420e8a",
+            "appearance": "7b43e9b05236acc13f804966888ab17e7eaaee23e716a64d30d2f1d186908eba",
+            "transforms": "99fce6ffe5e5fea9c55888eb3cf61542ac9a987319a8a46ff63037cda341257d",
+            "heapUsed": 63714752,
+            "releasedArrayCount": 6613,
+            "releasedNumbers": 46056795
+          },
+          {
+            "label": "1990s Christmas",
+            "nodes": 2534,
+            "meshes": 2413,
+            "triangles": 2456499,
+            "cached": 2141,
+            "geometry": "4c89eedd30aff694189d4a001d0583fcb80449d7177277fc5b775dbbb7b445df",
+            "appearance": "272187cfdbd78c58036a75a7f2f9760333937389f68d7db3a376f90515dbe83b",
+            "transforms": "44fcc8152c9fedbb34565514fc7c03ad57f61879261f1d14ce94a81f8eeb2888",
+            "heapUsed": 64285000,
+            "releasedArrayCount": 6613,
+            "releasedNumbers": 46056795
+          },
+          {
+            "label": "2000s",
+            "nodes": 2589,
+            "meshes": 2465,
+            "triangles": 2596241,
+            "cached": 2196,
+            "geometry": "ab00bfd6b3cb495dc8f54bfc540de3d580de26b3c8b221f5cfe5841d6fdb324a",
+            "appearance": "171314956a56e4ee6722fd02c3c530380b7c715e8a4922db95e94e3452b2b18c",
+            "transforms": "0a0a9556f7f4fbe61f984e2879a88ac47cde0edeb9b4bbec914ef81fa163ad3e",
+            "heapUsed": 67257224,
+            "releasedArrayCount": 6793,
+            "releasedNumbers": 49268686
+          },
+          {
+            "label": "2000s Christmas",
+            "nodes": 2595,
+            "meshes": 2471,
+            "triangles": 2634427,
+            "cached": 2202,
+            "geometry": "463baf428efbb7c6497b27f1f812f70a9c004f10ba3c8c173664c5050060ff3a",
+            "appearance": "dd52813d07bb1d3fe1bb502d0355906962447977bdf9f987b58ecef3ea949069",
+            "transforms": "8e29249cf7f595a641d07cb4bdb9ca3d0decfb6e85d7cd62be6d4b1039b8570e",
+            "heapUsed": 67285320,
+            "releasedArrayCount": 6823,
+            "releasedNumbers": 50010662
+          },
+          {
+            "label": "mailbox reveal",
+            "nodes": 2595,
+            "meshes": 2471,
+            "triangles": 2634427,
+            "cached": 2202,
+            "geometry": "463baf428efbb7c6497b27f1f812f70a9c004f10ba3c8c173664c5050060ff3a",
+            "appearance": "dd52813d07bb1d3fe1bb502d0355906962447977bdf9f987b58ecef3ea949069",
+            "transforms": "8efc8b5370e4e7f7721fdee34f036eddb688a71169df0a93f65c420b54c59f00",
+            "heapUsed": 67224840,
+            "releasedArrayCount": 6823,
+            "releasedNumbers": 50010662
+          },
+          {
+            "label": "world damage binding",
+            "nodes": 2595,
+            "meshes": 2471,
+            "triangles": 2634427,
+            "cached": 2202,
+            "geometry": "463baf428efbb7c6497b27f1f812f70a9c004f10ba3c8c173664c5050060ff3a",
+            "appearance": "dd52813d07bb1d3fe1bb502d0355906962447977bdf9f987b58ecef3ea949069",
+            "transforms": "8efc8b5370e4e7f7721fdee34f036eddb688a71169df0a93f65c420b54c59f00",
+            "heapUsed": 71472584,
+            "releasedArrayCount": 6823,
+            "releasedNumbers": 50010662
+          },
+          {
+            "label": "repeat era and holiday",
+            "nodes": 2595,
+            "meshes": 2471,
+            "triangles": 2634427,
+            "cached": 2202,
+            "geometry": "463baf428efbb7c6497b27f1f812f70a9c004f10ba3c8c173664c5050060ff3a",
+            "appearance": "dd52813d07bb1d3fe1bb502d0355906962447977bdf9f987b58ecef3ea949069",
+            "transforms": "8efc8b5370e4e7f7721fdee34f036eddb688a71169df0a93f65c420b54c59f00",
+            "heapUsed": 71534512,
+            "releasedArrayCount": 6823,
+            "releasedNumbers": 50010662
+          }
+        ],
+        "dynamicCases": [
+          "glass lift",
+          "express lift",
+          "fries bounce",
+          "arcade motion seat",
+          "Airwolf rotors",
+          "DeLorean flight and body"
+        ],
+        "matrixComparisons": 35655,
+        "matrixBenchmark": {
+          "frames": 1000,
+          "matrixCalls": 379000,
+          "matrixMilliseconds": 155.73508800000036,
+          "description": "Isolated CPU matrix update workload; not browser GPU or FPS."
+        }
+      },
+      "equality": {
+        "phases": 8,
+        "checks": [
+          "node counts",
+          "mesh counts",
+          "triangle counts",
+          "all geometry attributes and instance data",
+          "material appearance properties",
+          "visibility and world transforms"
+        ]
+      },
+      "heapDeltas": [
+        {
+          "phase": "1980s initial",
+          "beforeBytes": 283134696,
+          "afterBytes": 64642048,
+          "reducedBytes": 218492648
+        },
+        {
+          "phase": "1990s",
+          "beforeBytes": 282251744,
+          "afterBytes": 63714752,
+          "reducedBytes": 218536992
+        },
+        {
+          "phase": "1990s Christmas",
+          "beforeBytes": 282811072,
+          "afterBytes": 64285000,
+          "reducedBytes": 218526072
+        },
+        {
+          "phase": "2000s",
+          "beforeBytes": 285803344,
+          "afterBytes": 67257224,
+          "reducedBytes": 218546120
+        },
+        {
+          "phase": "2000s Christmas",
+          "beforeBytes": 285827856,
+          "afterBytes": 67285320,
+          "reducedBytes": 218542536
+        },
+        {
+          "phase": "mailbox reveal",
+          "beforeBytes": 285767752,
+          "afterBytes": 67224840,
+          "reducedBytes": 218542912
+        },
+        {
+          "phase": "world damage binding",
+          "beforeBytes": 290009928,
+          "afterBytes": 71472584,
+          "reducedBytes": 218537344
+        },
+        {
+          "phase": "repeat era and holiday",
+          "beforeBytes": 290085008,
+          "afterBytes": 71534512,
+          "reducedBytes": 218550496
+        }
+      ],
+      "limitations": [
+        "Node isolated JS heap after explicit GC; Canvas artwork is stubbed. This is not total browser, GPU, or native canvas memory.",
+        "CPU matrix timing is an isolated host workload, not a browser FPS measurement."
+      ],
+      "baselineTestSha256": "e59110dadde8c564ee57f756ca3dc89d4cc5cad223992b2243c372dc6f9710be",
+      "testSha256": "14d030555132f290be211f4717cb1d1d16631313f7ef3ac6d6123e7349bdef5b",
+      "baselineReuse": "Same frozen release136 process result. Final test only adds source hash guards and assertions that production walk.mjs root flags match the existing fixture. Scene workload is unchanged.",
+      "dynamicReview": "All cached builder containers change only visibility or materials after placement. The glass cabin parent, fries, motion seat, vehicles, hover parts, and rotors remain automatic. Film LOD origins are cached after placement; lazy modern and holiday additions finish placement before caching. No matrixWorldAutoUpdate changes."
+    },
+    "graphicsPreferences": {
+      "status": "PASS",
+      "cases": 38,
+      "profiles": [
+        {
+          "id": "original",
+          "label": "Original",
+          "pixelRatioCap": 1.65,
+          "shadows": true
+        },
+        {
+          "id": "balanced",
+          "label": "Balanced",
+          "pixelRatioCap": 1.25,
+          "shadows": true
+        },
+        {
+          "id": "performance",
+          "label": "Performance",
+          "pixelRatioCap": 1,
+          "shadows": false
+        }
+      ],
+      "checks": [
+        "Unchanged Original default",
+        "Safe saved preference restore",
+        "Actual native radio change listeners",
+        "Immediate single callback per change",
+        "No work for repeated/invalid selection",
+        "Selected-option focus",
+        "Storage absence, blocked getter and write failure",
+        "Still-view notice without changing preference",
+        "Valid device pixel-ratio caps",
+        "Single accessible existing dialog"
+      ],
+      "sourceHashes": {
+        "dist/graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+        "dist/graphics.css": "73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e",
+        "dist/index.html": "d35270d5619feeedbf196e0aaf2150d4ce99e65ad2f7053ddb9788b4e8d578c7"
+      }
+    },
+    "graphicsRenderer": {
+      "status": "PASS",
+      "cases": 18,
+      "checks": [
+        "original at DPR 1 is stable",
+        "original at DPR 1.5 is stable",
+        "original at DPR 2 is stable",
+        "original at DPR 3 is stable",
+        "balanced at DPR 1 is stable",
+        "balanced at DPR 1.5 is stable",
+        "balanced at DPR 2 is stable",
+        "balanced at DPR 3 is stable",
+        "performance at DPR 1 is stable",
+        "performance at DPR 1.5 is stable",
+        "performance at DPR 2 is stable",
+        "performance at DPR 3 is stable",
+        "All profiles round-trip and follow display density",
+        "Production initialization and resize preserve scene for original",
+        "Production initialization and resize preserve scene for balanced",
+        "Production initialization and resize preserve scene for performance",
+        "Production HUD open/change/close at 3D available=true",
+        "Production HUD open/change/close at 3D available=false"
+      ],
+      "sourceHashes": {
+        "dist/graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+        "dist/graphics-renderer.mjs": "281001527e06206c29e62dbd598a5e8fe71d7b879e84386c9a3d700df17cc350",
+        "dist/walk.mjs": "50dcd450ae262e70d55d21c0210c104df22a19e617b9312e84089bec6226f090",
+        "dist/render-depth.mjs": "4ca982b8fa3909e6398611d3551153bb24a557c81dac0ed7d7bdd80eb8034962"
+      },
+      "limits": [
+        "Renderer adapter tests state and avoided allocations, not actual GPU frame rate."
+      ]
+    },
+    "hud": {
+      "status": "PASS",
+      "frames": 1200,
+      "baselineCompared": true,
+      "runtimeSha256": "50dcd450ae262e70d55d21c0210c104df22a19e617b9312e84089bec6226f090",
+      "baselineSha256": "d5f2715d908eacb3ef56e957229180555b79695a7f9f06bea31931f275cf4ac2",
+      "beforeWrites": 32400,
+      "afterWrites": 0,
+      "results": [
+        {
+          "scenario": "atrium",
+          "frames": 120,
+          "before": {
+            "properties": 3000,
+            "attributes": 0,
+            "cssSelectors": 2640,
+            "idLookups": 0
+          },
+          "after": {
+            "properties": 0,
+            "attributes": 0,
+            "cssSelectors": 360,
+            "idLookups": 2160
+          }
+        },
+        {
+          "scenario": "street",
+          "frames": 120,
+          "before": {
+            "properties": 2880,
+            "attributes": 0,
+            "cssSelectors": 2640,
+            "idLookups": 0
+          },
+          "after": {
+            "properties": 0,
+            "attributes": 0,
+            "cssSelectors": 360,
+            "idLookups": 2160
+          }
+        },
+        {
+          "scenario": "renovated-atrium",
+          "frames": 120,
+          "before": {
+            "properties": 3000,
+            "attributes": 0,
+            "cssSelectors": 2640,
+            "idLookups": 0
+          },
+          "after": {
+            "properties": 0,
+            "attributes": 0,
+            "cssSelectors": 360,
+            "idLookups": 2160
+          }
+        },
+        {
+          "scenario": "gym",
+          "frames": 120,
+          "before": {
+            "properties": 2880,
+            "attributes": 0,
+            "cssSelectors": 2760,
+            "idLookups": 0
+          },
+          "after": {
+            "properties": 0,
+            "attributes": 0,
+            "cssSelectors": 360,
+            "idLookups": 2280
+          }
+        },
+        {
+          "scenario": "mailbox",
+          "frames": 120,
+          "before": {
+            "properties": 2880,
+            "attributes": 0,
+            "cssSelectors": 2640,
+            "idLookups": 0
+          },
+          "after": {
+            "properties": 0,
+            "attributes": 0,
+            "cssSelectors": 360,
+            "idLookups": 2160
+          }
+        },
+        {
+          "scenario": "tower-lobby",
+          "frames": 120,
+          "before": {
+            "properties": 3240,
+            "attributes": 0,
+            "cssSelectors": 3120,
+            "idLookups": 0
+          },
+          "after": {
+            "properties": 0,
+            "attributes": 0,
+            "cssSelectors": 360,
+            "idLookups": 2640
+          }
+        },
+        {
+          "scenario": "modern-plaza",
+          "frames": 120,
+          "before": {
+            "properties": 3000,
+            "attributes": 0,
+            "cssSelectors": 2880,
+            "idLookups": 0
+          },
+          "after": {
+            "properties": 0,
+            "attributes": 0,
+            "cssSelectors": 360,
+            "idLookups": 2400
+          }
+        },
+        {
+          "scenario": "car",
+          "frames": 120,
+          "before": {
+            "properties": 3360,
+            "attributes": 0,
+            "cssSelectors": 3240,
+            "idLookups": 0
+          },
+          "after": {
+            "properties": 0,
+            "attributes": 0,
+            "cssSelectors": 360,
+            "idLookups": 2760
+          }
+        },
+        {
+          "scenario": "ferrari",
+          "frames": 120,
+          "before": {
+            "properties": 3840,
+            "attributes": 240,
+            "cssSelectors": 3600,
+            "idLookups": 0
+          },
+          "after": {
+            "properties": 0,
+            "attributes": 0,
+            "cssSelectors": 360,
+            "idLookups": 3120
+          }
+        },
+        {
+          "scenario": "flight",
+          "frames": 120,
+          "before": {
+            "properties": 3960,
+            "attributes": 120,
+            "cssSelectors": 4080,
+            "idLookups": 0
+          },
+          "after": {
+            "properties": 0,
+            "attributes": 0,
+            "cssSelectors": 360,
+            "idLookups": 3600
+          }
+        }
+      ],
+      "limitations": [
+        "Counts measure controller and DOM work, not browser GPU frame rates."
+      ]
+    },
+    "tributeVisibility": {
+      "status": "PASS",
+      "observations": 74,
+      "awayChecks": 148,
+      "boundedGeometries": 2105,
+      "totalGeometries": 2186,
+      "geometrySha256": "33be3d87df4ed3362048967f788198571a916c9c8e79f6751ddcc72fc6d0ff55",
+      "architectureSha256": "80a8017395ddf48e45043aaa48b049d2333333e97bd3f6eb21ece279ba6d88a9",
+      "withoutBounds": 13225152,
+      "withBounds": 10862136,
+      "reduction": 0.17867590482135853,
+      "cases": [
+        {
+          "era": "brick",
+          "id": "janet",
+          "distance": 2.1,
+          "seen": "janet",
+          "triangleTests": 193406
+        },
+        {
+          "era": "brick",
+          "id": "janet",
+          "distance": 4,
+          "seen": "janet",
+          "triangleTests": 193406
+        },
+        {
+          "era": "brick",
+          "id": "petty",
+          "distance": 2.1,
+          "seen": "petty",
+          "triangleTests": 111724
+        },
+        {
+          "era": "brick",
+          "id": "petty",
+          "distance": 4,
+          "seen": "petty",
+          "triangleTests": 111712
+        },
+        {
+          "era": "brick",
+          "id": "eastwood",
+          "distance": 2.1,
+          "seen": "eastwood",
+          "triangleTests": 108696
+        },
+        {
+          "era": "brick",
+          "id": "eastwood",
+          "distance": 4,
+          "seen": "eastwood",
+          "triangleTests": 108696
+        },
+        {
+          "era": "brick",
+          "id": "monroe",
+          "distance": 2.1,
+          "seen": "monroe",
+          "triangleTests": 161751
+        },
+        {
+          "era": "brick",
+          "id": "monroe",
+          "distance": 4,
+          "seen": "monroe",
+          "triangleTests": 161751
+        },
+        {
+          "era": "brick",
+          "id": "dean",
+          "distance": 2.1,
+          "seen": "dean",
+          "triangleTests": 167881
+        },
+        {
+          "era": "brick",
+          "id": "dean",
+          "distance": 4,
+          "seen": "dean",
+          "triangleTests": 167881
+        },
+        {
+          "era": "brick",
+          "id": "cube",
+          "distance": 2.1,
+          "seen": "cube",
+          "triangleTests": 177323
+        },
+        {
+          "era": "brick",
+          "id": "cube",
+          "distance": 4,
+          "seen": "cube",
+          "triangleTests": 176363
+        },
+        {
+          "era": "brick",
+          "id": "gable",
+          "distance": 2.1,
+          "seen": "gable",
+          "triangleTests": 86674
+        },
+        {
+          "era": "brick",
+          "id": "gable",
+          "distance": 4,
+          "seen": "gable",
+          "triangleTests": 86674
+        },
+        {
+          "era": "brick",
+          "id": "jolson",
+          "distance": 2.1,
+          "seen": "jolson",
+          "triangleTests": 115785
+        },
+        {
+          "era": "brick",
+          "id": "jolson",
+          "distance": 4,
+          "seen": "jolson",
+          "triangleTests": 115793
+        },
+        {
+          "era": "brick",
+          "id": "redford",
+          "distance": 2.1,
+          "seen": "redford",
+          "triangleTests": 143562
+        },
+        {
+          "era": "brick",
+          "id": "redford",
+          "distance": 4,
+          "seen": "redford",
+          "triangleTests": 143562
+        },
+        {
+          "era": "brick",
+          "id": "liberace",
+          "distance": 14,
+          "seen": "liberace",
+          "triangleTests": 165061
+        },
+        {
+          "era": "brick",
+          "id": "liberace",
+          "distance": 28,
+          "seen": "liberace",
+          "triangleTests": 165061
+        },
+        {
+          "era": "photo",
+          "id": "michael",
+          "distance": 2.1,
+          "seen": "michael",
+          "triangleTests": 212972
+        },
+        {
+          "era": "photo",
+          "id": "michael",
+          "distance": 4,
+          "seen": "michael",
+          "triangleTests": 212972
+        },
+        {
+          "era": "photo",
+          "id": "janet",
+          "distance": 2.1,
+          "seen": "janet",
+          "triangleTests": 193406
+        },
+        {
+          "era": "photo",
+          "id": "janet",
+          "distance": 4,
+          "seen": "janet",
+          "triangleTests": 193406
+        },
+        {
+          "era": "photo",
+          "id": "petty",
+          "distance": 2.1,
+          "seen": "petty",
+          "triangleTests": 111724
+        },
+        {
+          "era": "photo",
+          "id": "petty",
+          "distance": 4,
+          "seen": "petty",
+          "triangleTests": 111712
+        },
+        {
+          "era": "photo",
+          "id": "aniston",
+          "distance": 2.1,
+          "seen": "aniston",
+          "triangleTests": 197803
+        },
+        {
+          "era": "photo",
+          "id": "aniston",
+          "distance": 4,
+          "seen": "aniston",
+          "triangleTests": 197805
+        },
+        {
+          "era": "photo",
+          "id": "shaq",
+          "distance": 2.1,
+          "seen": "shaq",
+          "triangleTests": 115008
+        },
+        {
+          "era": "photo",
+          "id": "shaq",
+          "distance": 4,
+          "seen": "shaq",
+          "triangleTests": 115008
+        },
+        {
+          "era": "photo",
+          "id": "eastwood",
+          "distance": 2.1,
+          "seen": "eastwood",
+          "triangleTests": 108696
+        },
+        {
+          "era": "photo",
+          "id": "eastwood",
+          "distance": 4,
+          "seen": "eastwood",
+          "triangleTests": 108696
+        },
+        {
+          "era": "photo",
+          "id": "monroe",
+          "distance": 2.1,
+          "seen": "monroe",
+          "triangleTests": 161751
+        },
+        {
+          "era": "photo",
+          "id": "monroe",
+          "distance": 4,
+          "seen": "monroe",
+          "triangleTests": 161751
+        },
+        {
+          "era": "photo",
+          "id": "dean",
+          "distance": 2.1,
+          "seen": "dean",
+          "triangleTests": 167881
+        },
+        {
+          "era": "photo",
+          "id": "dean",
+          "distance": 4,
+          "seen": "dean",
+          "triangleTests": 167881
+        },
+        {
+          "era": "photo",
+          "id": "cube",
+          "distance": 2.1,
+          "seen": "cube",
+          "triangleTests": 177323
+        },
+        {
+          "era": "photo",
+          "id": "cube",
+          "distance": 4,
+          "seen": "cube",
+          "triangleTests": 176363
+        },
+        {
+          "era": "photo",
+          "id": "gable",
+          "distance": 2.1,
+          "seen": "gable",
+          "triangleTests": 86674
+        },
+        {
+          "era": "photo",
+          "id": "gable",
+          "distance": 4,
+          "seen": "gable",
+          "triangleTests": 86674
+        },
+        {
+          "era": "photo",
+          "id": "jolson",
+          "distance": 2.1,
+          "seen": "jolson",
+          "triangleTests": 115785
+        },
+        {
+          "era": "photo",
+          "id": "jolson",
+          "distance": 4,
+          "seen": "jolson",
+          "triangleTests": 115793
+        },
+        {
+          "era": "photo",
+          "id": "levitt",
+          "distance": 2.1,
+          "seen": "levitt",
+          "triangleTests": 119737
+        },
+        {
+          "era": "photo",
+          "id": "levitt",
+          "distance": 4,
+          "seen": "levitt",
+          "triangleTests": 119737
+        },
+        {
+          "era": "photo",
+          "id": "redford",
+          "distance": 2.1,
+          "seen": "redford",
+          "triangleTests": 143562
+        },
+        {
+          "era": "photo",
+          "id": "redford",
+          "distance": 4,
+          "seen": "redford",
+          "triangleTests": 143562
+        },
+        {
+          "era": "photo",
+          "id": "liberace",
+          "distance": 14,
+          "seen": "liberace",
+          "triangleTests": 165061
+        },
+        {
+          "era": "photo",
+          "id": "liberace",
+          "distance": 28,
+          "seen": "liberace",
+          "triangleTests": 165061
+        },
+        {
+          "era": "modern",
+          "id": "petty",
+          "distance": 2.1,
+          "seen": "petty",
+          "triangleTests": 111724
+        },
+        {
+          "era": "modern",
+          "id": "petty",
+          "distance": 4,
+          "seen": "petty",
+          "triangleTests": 111712
+        },
+        {
+          "era": "modern",
+          "id": "aniston",
+          "distance": 2.1,
+          "seen": "aniston",
+          "triangleTests": 185539
+        },
+        {
+          "era": "modern",
+          "id": "aniston",
+          "distance": 4,
+          "seen": "aniston",
+          "triangleTests": 185541
+        },
+        {
+          "era": "modern",
+          "id": "shaq",
+          "distance": 2.1,
+          "seen": "shaq",
+          "triangleTests": 115008
+        },
+        {
+          "era": "modern",
+          "id": "shaq",
+          "distance": 4,
+          "seen": "shaq",
+          "triangleTests": 115008
+        },
+        {
+          "era": "modern",
+          "id": "eastwood",
+          "distance": 2.1,
+          "seen": "eastwood",
+          "triangleTests": 108696
+        },
+        {
+          "era": "modern",
+          "id": "eastwood",
+          "distance": 4,
+          "seen": "eastwood",
+          "triangleTests": 108696
+        },
+        {
+          "era": "modern",
+          "id": "monroe",
+          "distance": 2.1,
+          "seen": "monroe",
+          "triangleTests": 161751
+        },
+        {
+          "era": "modern",
+          "id": "monroe",
+          "distance": 4,
+          "seen": "monroe",
+          "triangleTests": 161751
+        },
+        {
+          "era": "modern",
+          "id": "dean",
+          "distance": 2.1,
+          "seen": "dean",
+          "triangleTests": 167881
+        },
+        {
+          "era": "modern",
+          "id": "dean",
+          "distance": 4,
+          "seen": "dean",
+          "triangleTests": 167881
+        },
+        {
+          "era": "modern",
+          "id": "dwayne",
+          "distance": 2.1,
+          "seen": "dwayne",
+          "triangleTests": 305423
+        },
+        {
+          "era": "modern",
+          "id": "dwayne",
+          "distance": 4,
+          "seen": "dwayne",
+          "triangleTests": 305695
+        },
+        {
+          "era": "modern",
+          "id": "jordan",
+          "distance": 2.1,
+          "seen": "jordan",
+          "triangleTests": 135809
+        },
+        {
+          "era": "modern",
+          "id": "jordan",
+          "distance": 4,
+          "seen": "jordan",
+          "triangleTests": 135809
+        },
+        {
+          "era": "modern",
+          "id": "gable",
+          "distance": 2.1,
+          "seen": "gable",
+          "triangleTests": 86674
+        },
+        {
+          "era": "modern",
+          "id": "gable",
+          "distance": 4,
+          "seen": "gable",
+          "triangleTests": 86674
+        },
+        {
+          "era": "modern",
+          "id": "jolson",
+          "distance": 2.1,
+          "seen": "jolson",
+          "triangleTests": 115785
+        },
+        {
+          "era": "modern",
+          "id": "jolson",
+          "distance": 4,
+          "seen": "jolson",
+          "triangleTests": 115793
+        },
+        {
+          "era": "modern",
+          "id": "levitt",
+          "distance": 2.1,
+          "seen": "levitt",
+          "triangleTests": 119737
+        },
+        {
+          "era": "modern",
+          "id": "levitt",
+          "distance": 4,
+          "seen": "levitt",
+          "triangleTests": 119737
+        },
+        {
+          "era": "modern",
+          "id": "redford",
+          "distance": 2.1,
+          "seen": "redford",
+          "triangleTests": 143562
+        },
+        {
+          "era": "modern",
+          "id": "redford",
+          "distance": 4,
+          "seen": "redford",
+          "triangleTests": 143562
+        },
+        {
+          "era": "modern",
+          "id": "liberace",
+          "distance": 14,
+          "seen": "liberace",
+          "triangleTests": 165061
+        },
+        {
+          "era": "modern",
+          "id": "liberace",
+          "distance": 28,
+          "seen": "liberace",
+          "triangleTests": 165061
+        }
+      ],
+      "limitations": [
+        "Same production scene compared with its bounds disabled and enabled; triangle counts are not GPU frame rates."
+      ]
+    },
+    "browser": {
+      "status": "PASS",
+      "scope": "Production HTML/CSS, native dialog/radios and Graphics module; production openPanel with unrelated game helpers stubbed. No renderer, GPU, mobile-device or FPS benchmark.",
+      "layoutCases": 18,
+      "interactionCases": 42,
+      "sourceHashes": {
+        "index.html": "d35270d5619feeedbf196e0aaf2150d4ce99e65ad2f7053ddb9788b4e8d578c7",
+        "style.css": "488f2e81241286b6493caf84ed9f3eb6271cb109306284b00525b3a9b8496910",
+        "progress.css": "117e874672d16600931273ca8ee11bc7210c14bf990991a02a68008f3169d516",
+        "graphics.css": "73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e",
+        "graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+        "walk.mjs": "50dcd450ae262e70d55d21c0210c104df22a19e617b9312e84089bec6226f090"
+      },
+      "viewports": [
+        {
+          "width": 1366,
+          "height": 768,
+          "headerHeight": 88,
+          "sceneHeight": 628.625,
+          "originalScrollable": false,
+          "stillNoticeScrollable": true
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "headerHeight": 127.71875,
+          "sceneHeight": 588.90625,
+          "originalScrollable": false,
+          "stillNoticeScrollable": true
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "headerHeight": 118.53125,
+          "sceneHeight": 807.09375,
+          "originalScrollable": false,
+          "stillNoticeScrollable": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "headerHeight": 166.03125,
+          "sceneHeight": 624.96875,
+          "originalScrollable": false,
+          "stillNoticeScrollable": true
+        },
+        {
+          "width": 320,
+          "height": 640,
+          "headerHeight": 178.171875,
+          "sceneHeight": 372.828125,
+          "originalScrollable": true,
+          "stillNoticeScrollable": true
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "headerHeight": 118.53125,
+          "sceneHeight": 173.09375,
+          "originalScrollable": true,
+          "stillNoticeScrollable": true
+        }
+      ],
+      "layoutStates": [
+        "hud",
+        "original",
+        "still-notice"
+      ],
+      "interactionStates": [
+        "initial-focus",
+        "select-balanced",
+        "select-performance",
+        "select-original",
+        "select-balanced",
+        "close-focus",
+        "reopen-focus"
+      ],
+      "errors": [],
+      "actualGame": {
+        "status": "PASS",
+        "checks": [
+          "Graphics opens existing modal with Original selected",
+          "Balanced selection updates checked state and save status",
+          "ArrowDown selects Performance",
+          "Escape closes dialog and focuses game canvas",
+          "Reload preserves Performance",
+          "Original can be restored"
+        ],
+        "environment": "Cloud Chrome, WebGL unavailable; actual app runs the still-view fallback."
+      }
+    },
+    "runtimeCost": {
+      "runtimeJSNetBytes": 7910,
+      "runtimeCSSHTMLNetBytes": 5344,
+      "runtimeChanged": [
+        "dist/modern-holiday-court.mjs",
+        "dist/graphics-renderer.mjs",
+        "dist/modern-galleria.mjs",
+        "dist/walk.mjs",
+        "dist/graphics.css",
+        "dist/film-kit.mjs",
+        "dist/graphics-settings.mjs",
+        "dist/index.html",
+        "dist/architecture.mjs",
+        "dist/hud-updates.mjs",
+        "dist/car-mixtape.mjs",
+        "dist/static-transform.mjs"
+      ],
+      "changedImagesFontsMusic": [],
+      "deleted": []
+    }
+  },
+  "regressions": {
+    "driving-hud-check.log": {
+      "sha256": "c2e59142e5b0344910e5969bc9c4d9b25d47312f3497b7d27cb24515f46cc1c2",
+      "output": "Startup passed: 16 actual bootstrap cases, 1980s default, explicit-era and embedded links, preserved lighting, safe 1880s gate and era-complete bookmarks.\n{\"status\":\"PASS\",\"brakeCases\":14,\"vehicleProfiles\":7,\"reverseTiers\":3,\"flightProfiles\":2,\"airbornePower\":true,\"realKeyboardAndTouchRelease\":true,\"paceLabels\":[\"On foot\",\"Walk 2\u00d7\",\"Walk 3\u00d7\"],\"hudStates\":4}\n"
+    },
+    "space-interaction-check.log": {
+      "sha256": "b6d117c052e09f39a98c80e48e44ec47a31e736014b9183b759e5779d4d9d061",
+      "output": "{\"release\":129,\"status\":\"PASS\",\"checks\":28,\"details\":[\"Space entry, exit, repeat guard and E compatibility\",\"Space separated from braking and retained moving/airborne/blocked exits\",\"ArrowDown brakes, holds, releases and reverses through real frames\",\"KeyS brakes, holds, releases and reverses through real frames\",\"Airwolf flight exit guard and B brake\",\"DeLorean flight exit guard and B brake\",\"Bike action and B brake use separate input paths\",\"Space routes tribute once\",\"Space routes elevator once\",\"Space routes seat once\",\"Space routes shop once\",\"Space routes visit once\",\"I retains vehicle trivia while Space exits\",\"button Space isolation\",\"a Space isolation\",\"summary Space isolation\",\"select Space isolation\",\"input Space isolation\",\"textarea Space isolation\",\"editable Space isolation\",\"panel Space isolation\",\"ctrlKey Space isolation\",\"altKey Space isolation\",\"metaKey Space isolation\",\"Empty-scene Space does not scroll\",\"Focused touch Brake button uses Space without world interaction\",\"Actual pinball Space launch and native launch button remain isolated\",\"Visible controls, accessible shortcuts and tribute prompts agree\"],\"actualInputAndFrameHandlers\":true,\"primaryInteract\":\"Space\",\"compatibilityInteract\":\"E\",\"keyboardBrake\":\"B\",\"groundForwardBrake\":[\"ArrowDown\",\"KeyS\"],\"sourceHashes\":{\"walk.mjs\":\"50dcd450ae262e70d55d21c0210c104df22a19e617b9312e84089bec6226f090\",\"index.html\":\"d35270d5619feeedbf196e0aaf2150d4ce99e65ad2f7053ddb9788b4e8d578c7\",\"controls-guide.mjs\":\"39965929365ad1cf264eea21909ba91fb150c069f4116dfc659e326ecf18912e\",\"tribute-reader.mjs\":\"41721057480d1c8e9cf8022a1be0b43d80667ee849d182336bc73e8fc6b589a0\",\"driving.mjs\":\"aac75102d6df8cb5d38b8888dae464ac54f999eceb89d0aa5a61d38e75dbf026\",\"bike-trip.mjs\":\"f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0\",\"felix-pinball.mjs\":\"a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241\"}}\n"
+    },
+    "car-mixtape-check.log": {
+      "sha256": "32021418ea5b6299f046117c8905d9a042f6d1bba26c4ba43eb63827d15d50d7",
+      "output": "{\"status\":\"PASS\",\"gateCases\":6,\"playbackCases\":10,\"tracks\":3,\"persistedCassetteGate\":true,\"jointTrailNotRequired\":true,\"pauseAndMutePreserved\":true,\"automaticTrackDisplay\":true,\"contextsPerPlayer\":1,\"mediaSourcesPerPlayer\":1,\"mutedBeforeLoadAllocations\":0}\n"
+    },
+    "hud-mailbox-check.log": {
+      "sha256": "fecaa6e1c11d666490ab339d62676a85dd06fa74c524a25d52ea3171a5e1f9c8",
+      "output": "{\"release\":135,\"status\":\"PASS\",\"checks\":43,\"actualControllers\":true,\"actualKeyAndButtonBindings\":true,\"actualFloorForSuccessfulInteractions\":true,\"actualSavedStateInitialization\":true,\"actualPropertyMap\":true,\"rendererGeometryCoverage\":\"tools/check-hayvenhurst-reveal-world.mjs\",\"fallbackCoverage\":\"tools/check-sky-fallback.mjs\",\"eras\":[\"brick\",\"photo\",\"modern\"],\"actionId\":\"open-hayvenhurst-mailbox\",\"hiddenHouseIds\":[\"hayvenhurst-house\",\"hayvenhurst-ranch\",\"hayvenhurst-end-house\"],\"details\":[\"brick proximity prompt appears on approach, hides out of reach, and does not reveal automatically\",\"photo proximity prompt appears on approach, hides out of reach, and does not reveal automatically\",\"modern proximity prompt appears on approach, hides out of reach, and does not reveal automatically\",\"Fresh journal remain locked without fabricated mailbox credit\",\"Older house visits and cassette remain locked without fabricated mailbox credit\",\"brick Space reveals once, saves once, clears motion and hides its prompt\",\"brick button reveals once, saves once, clears motion and hides its prompt\",\"photo Space reveals once, saves once, clears motion and hides its prompt\",\"photo button reveals once, saves once, clears motion and hides its prompt\",\"modern Space reveals once, saves once, clears motion and hides its prompt\",\"modern button reveals once, saves once, clears motion and hides its prompt\",\"The compatible E shortcut reaches the same mailbox controller\",\"A stale button rejects remote interaction\",\"A stale button rejects wrong-height interaction\",\"A stale button rejects no-support interaction\",\"A stale button rejects wrong-support interaction\",\"A stale button rejects not-ready interaction\",\"A stale button rejects hidden interaction\",\"A stale button rejects wilderness interaction\",\"A stale button rejects driving interaction\",\"A stale button rejects bicycle interaction\",\"A stale button rejects rope interaction\",\"A stale button rejects tower interaction\",\"A stale button rejects booth interaction\",\"A stale button rejects panel interaction\",\"button keeps native Space handling without opening the mailbox\",\"summary keeps native Space handling without opening the mailbox\",\"input keeps native Space handling without opening the mailbox\",\"editable keeps native Space handling without opening the mailbox\",\"panel keeps native Space handling without opening the mailbox\",\"ctrlKey keeps native Space handling without opening the mailbox\",\"altKey keeps native Space handling without opening the mailbox\",\"metaKey keeps native Space handling without opening the mailbox\",\"The physical mailbox takes Space before a nearby parked car or trivia\",\"brick house bookmarks and directory requests route to the mailbox while locked\",\"photo house bookmarks and directory requests route to the mailbox while locked\",\"modern house bookmarks and directory requests route to the mailbox while locked\",\"Real saved-state initialization restores reveal through reload, all eras and original house bookmarks\",\"Invisible home viewpoints grant no visits; actual mailbox use enables all three discoveries\",\"brick actual property map hides all three footprints until the mailbox opens\",\"photo actual property map hides all three footprints until the mailbox opens\",\"modern actual property map hides all three footprints until the mailbox opens\",\"The prominent mailbox control describes the result and advertises keyboard and touch actions\"],\"sourceHashes\":{\"walk.mjs\":\"50dcd450ae262e70d55d21c0210c104df22a19e617b9312e84089bec6226f090\",\"index.html\":\"d35270d5619feeedbf196e0aaf2150d4ce99e65ad2f7053ddb9788b4e8d578c7\",\"style.css\":\"488f2e81241286b6493caf84ed9f3eb6271cb109306284b00525b3a9b8496910\",\"hayvenhurst-reveal.mjs\":\"e755264e49235f9bbd7b6a79b5273aefac29c3f7941799c1de77b3719b791095\",\"exploration-catalog.mjs\":\"f02227721ef0a33ef2c027d7d3dbc7b89d3f3918aa31a8e313641ad55d5cf5d3\",\"exploration-progress.mjs\":\"f13a79a10596b8cd4f78e99cc659e7dceaaf49e3d54a3a4252a5f10921d06fa3\",\"progress-ui.mjs\":\"aefc8ee976833c38b3cb7931441858012f67587d501fd7e1964e3d7fad8066d0\"}}\n"
+    },
+    "hud-gym-rope-check.log": {
+      "sha256": "39213334056c0df47d5852ec24f8503944995da32858162a7014f1ed0c6693bc",
+      "output": "Startup passed: 16 actual bootstrap cases, 1980s default, explicit-era and embedded links, preserved lighting, safe 1880s gate and era-complete bookmarks.\n{\"status\":\"PASS\",\"checks\":11,\"details\":[\"fallback cannot start a climb\",\"nearby prompt and location\",\"actual Space handler and repeat guard\",\"frame excludes walking, jump and wheel motion\",\"height cap, hold and all-era interior lighting\",\"controlled lowering overrides climb and restores the mat\",\"actual touch binding\",\"travel cancellation order\",\"era cancellation order\",\"vehicle cancellation order\",\"1880s unavailable\"],\"ropes\":2,\"actualFrameAndInputHandlers\":true,\"interiorEras\":3,\"supportedMatHeight\":0.12}\n"
+    },
+    "fallback-check.log": {
+      "sha256": "9012b4d19275fa032052cca27bedf372e5ca9147f04411f18270fefd6da49a9f",
+      "output": "Neighborhood fallback passed: 51 current era crops for shared neighborhood, basin, airport and rooftop views.\nRoad-era fallback passed: 113 exact crops across 31 three-era views and 10 classic pairs, plus 20 retained suppression cases.\nSky fallback passed: 36 exact regular era/time crops, 12 Retrowave crops, 19 stale outdoor views suppressed, 75 locked mailbox/house cases, 48 surrounding-view state/crop cases, both indoor shops retained in 3 eras, and current Christmas views unchanged.\n"
+    }
+  },
+  "sourceHashes": {
+    "dist/architecture.mjs": "80a8017395ddf48e45043aaa48b049d2333333e97bd3f6eb21ece279ba6d88a9",
+    "dist/car-mixtape.mjs": "25c7045e8a587c04aabb2f5fea2ccf0c6eaa9b0fe90489f924b2161e73cd341e",
+    "dist/film-kit.mjs": "0278cafde52d33592e00094678fb5f565d5d0cb6817d8ca0a27f6b69d73e51ad",
+    "dist/graphics-renderer.mjs": "281001527e06206c29e62dbd598a5e8fe71d7b879e84386c9a3d700df17cc350",
+    "dist/graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+    "dist/graphics.css": "73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e",
+    "dist/hud-updates.mjs": "0b32ca7cbd8f4ed246dd8030d2f809c6abe61e808ea0aa517d276e1926cae425",
+    "dist/index.html": "d35270d5619feeedbf196e0aaf2150d4ce99e65ad2f7053ddb9788b4e8d578c7",
+    "dist/modern-galleria.mjs": "afbf5c28bcb09703bb6aba64451df69b616aff8ba015cfd44cbe7c392d1d4a6d",
+    "dist/modern-holiday-court.mjs": "343e1e9709c8f558275749e03ed10551ec8be5cff2733fa219dbb659e6aad8a5",
+    "dist/static-transform.mjs": "c3e521bf45008b2df276f60d0d3d9830798eeaa2595b79a7ec959c423b771fbb",
+    "dist/walk.mjs": "50dcd450ae262e70d55d21c0210c104df22a19e617b9312e84089bec6226f090",
+    "tools/check-graphics-layout.mjs": "542b64fe03be0d94a32237338d676e1848088ec71e273c6aecee3d9d35d88580",
+    "tools/check-graphics-renderer.mjs": "47606fd4b0308a469740d03d1530fb933328695352003d842ab105b906b6e402",
+    "tools/check-graphics-settings.mjs": "1c4b3746029d285798d6909cbc7db31c53d482790af537815a309b843d02d810",
+    "tools/check-hud-updates.mjs": "e5d4112b1554194f0a817979be7bf854e3d092101e6edc7154db6445fe17e9d3",
+    "tools/check-sky-fallback.mjs": "62c044734b2b9c2aa6a1c0c2b00d945ad5122e1fc63e0f5baa914e501f602ecb",
+    "tools/check-static-scene.mjs": "14d030555132f290be211f4717cb1d1d16631313f7ef3ac6d6123e7349bdef5b",
+    "tools/check-time-travel-flow.mjs": "187bc45a9fff67065d00a9a28d7c8a0889d10d5e118e6a264fb9978a0103b0c1",
+    "tools/check-tribute-ray-bounds.mjs": "4f633d82ab611258d69e1bafe3c589eea1fbf1c388d64b063e1fbd32b5ba9492",
+    "tools/check-hud-layout.mjs": "6a61a532d19a0548f0fd86ed082daa9675608184af5e47c6a76077897640fcd8"
+  },
+  "primaryReferences": [
+    "https://threejs.org/docs/pages/Object3D.html",
+    "https://threejs.org/docs/pages/WebGLRenderer.html"
+  ],
+  "limitations": [
+    "JavaScript heap tests use isolated Node processes, explicit GC and stubbed Canvas artwork; they are not total browser or GPU memory measurements.",
+    "Work counts are scoped to the tested workloads, not a browser FPS claim.",
+    "Cloud browser WebGL is unavailable; browser review covers real UI and fallback, while scene tests compare production geometry and transforms.",
+    "Unchanged scene geometry, artwork and default materials retain release136 fallback images without recompression."
+  ]
+}

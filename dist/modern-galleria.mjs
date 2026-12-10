@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import {cacheStaticTransform} from './static-transform.mjs';
 import {MODERN_SCALE,modernBuildings,modernCourtyards,modernSurfaces,modernStairs,modernRails,modernCanopies,modernRotunda,modernFountain,modernPalms,modernPlanters,modernTables,modernBenches,modernShopSigns,modernWayfinding,modernEntranceFacades} from './modern-galleria-plan.mjs';
 import {sepulvedaParking} from './sepulveda-parking-plan.mjs';
 import {towerDoorContains,towerDoorSpans} from './tower-records-plan.mjs';
@@ -48,7 +49,7 @@ function outsideParkingPortal(a,b){
 // Constructed once, when the 2000s is first selected. The neighborhood, both
 // parking areas and their vehicle models stay in their existing shared groups.
 export function buildModernGalleria(parent,makeCanvas=()=>document.createElement('canvas')){
- const group=new T.Group();group.name='2000s open-air Galleria';parent.add(group);
+ const group=cacheStaticTransform(new T.Group());group.name='2000s open-air Galleria';parent.add(group);
  const metre=MODERN_SCALE,up=new T.Vector3(0,1,0),batches=new Map(),materials=[];
  const at=([x,z],y=0)=>new T.Vector3((x-150)*metre,y,(z-195)*metre);
  const qYaw=a=>new T.Quaternion().setFromAxisAngle(up,a),unit=new T.Vector3(1,1,1);
@@ -559,7 +560,7 @@ export function buildModernGalleria(parent,makeCanvas=()=>document.createElement
    indices.push(vertices.get(key));
   }
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeBoundingSphere();
-  const mesh=new T.Mesh(g,material);mesh.name=material.name;mesh.castShadow=!material.transparent&&material!==signMat;mesh.receiveShadow=!material.transparent;group.add(mesh);
+  const mesh=cacheStaticTransform(new T.Mesh(g,material));mesh.name=material.name;mesh.castShadow=!material.transparent&&material!==signMat;mesh.receiveShadow=!material.transparent;group.add(mesh);
   triangles+=indices.length/3;bytes+=(p.length+n.length+uv.length)*4+g.index.array.byteLength;
  }
  batches.clear();

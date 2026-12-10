@@ -1,7 +1,25 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Roads through the decades, steadier surfaces and smoother movement (release 136)
+## Lower memory use and optional Graphics settings (release 137)
+
+The game keeps its current appearance by default and reduces avoidable work behind the scenes. The new **Graphics** button in the HUD offers three settings, applies changes without rebuilding the world, and remembers the player's choice on that browser when local storage is available.
+
+| Setting | Appearance and rendering |
+| --- | --- |
+| **Original**, default | Existing resolution cap of 1.65 device pixels per CSS pixel, with existing shadows and lighting. |
+| **Balanced** | Resolution cap of 1.25, retaining shadows. This reduces extra pixel work on high-density displays. |
+| **Performance** | Resolution cap of 1.0, with cast shadows disabled. All buildings, textures, signs, draw distances and activities remain. |
+
+No automatic quality downgrade is introduced. The settings panel uses native radio controls in the existing dialog, supports keyboard and touch, and releases held movement on opening. A blocked or full local-storage area leaves the choice active for the current visit. Still-view browsers can save a preference, with an explicit note that it applies to 3D rendering rather than the fallback images.
+
+**Consumed construction arrays are released after their data is copied into the finished meshes.** In isolated production-scene tests with explicit garbage collection, retained JavaScript heap fell from 283,134,696 to 64,642,048 bytes, approximately **218.5 MB less**. Similar savings persist after constructing the modern and Christmas scenes. These measurements stub Canvas drawing and do not represent total browser, artwork or GPU memory.
+
+Known static batches and fixed containers cache their local transforms. Local matrix recompositions fall from 2,519 to 379 per tested scene update, approximately **85% fewer**. Moving lift cabins, vehicles, rotors, arcade seating and the jumping fries keep normal updates. The game also skips unchanged HUD writes and uses indexed element lookup while retaining the original interaction sampling cadence. Static mesh bounding boxes let existing tribute visibility raycasts reject irrelevant geometry earlier; the focused comparison performs approximately **18% fewer triangle tests** with identical discovery results.
+
+The old and new scenes match exactly across eight tested states for geometry and instance data, material properties, visibility and world transforms. Checks include all developed eras, lazy holiday construction, mailbox reveal, damage binding, and repeated mode changes. Existing driving, Space interaction, mailbox, gymnastics-rope and car-song checks pass. These are memory, work-count and behavior measurements, not an FPS promise for every device. The [combined verification receipt](tools/reference/performance-graphics-137-checks.json) records the final source hashes, measurements, browser review and limitations.
+
+## Previous update: Roads through the decades, steadier surfaces and smoother movement (release 136)
 
 Street asphalt now changes with the selected era: **lighter and weathered in the 1980s**, the original finish in the **1990s**, and **darker, freshly repaved-looking pavement in the 2000s**. The treatment follows the existing asphalt across streets, freeways and outdoor paved areas, while lane markings, concrete and interior garage finishes retain their colors. These are visual era cues rather than claims about actual repaving dates.
 

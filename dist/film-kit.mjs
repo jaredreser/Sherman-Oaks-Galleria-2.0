@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import {cacheStaticTransform} from './static-transform.mjs';
 
 // Small props share local batches. A merchandise label on another floor never needs
 // its own frame update, and its room can be culled as a unit from across the mall.
@@ -74,9 +75,11 @@ export function createFilmKit({add,at,variant,material,reflections}){
    emit(combinePaints(chunk.batch),near);
    near.position.copy(chunk.origin).multiplyScalar(-1);
    lod.position.copy(chunk.origin);
-   lod.addLevel(near,0);lod.addLevel(new T.Group(),chunk.distance);
+   cacheStaticTransform(near);cacheStaticTransform(lod);
+   lod.addLevel(near,0);lod.addLevel(cacheStaticTransform(new T.Group()),chunk.distance);
    parents[chunk.finish].add(lod);
   }
+  chunks.clear();
   [cube,plane,sphere,...cylinders.values()].forEach(g=>g.dispose());
  }
  function build(draw,visibleDistance){distance=visibleDistance;draw({mat,print,reflections,mode,prop})}

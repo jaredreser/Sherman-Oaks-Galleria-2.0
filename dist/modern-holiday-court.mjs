@@ -1,12 +1,13 @@
 import * as T from './vendor/three.module.min.js';
+import {cacheStaticTransform} from './static-transform.mjs';
 import {pfChangsCourt as court,pfChangsSignCurve,modernChristmasDisplay as christmas,modernChristmasLayers} from './modern-holiday-court-plan.mjs';
 import {paintPfChangsSign} from './modern-store-signs.mjs';
 
 // The court is assembled into a small number of material batches. The tree,
 // gifts, sleigh and horse wreath have their own group for the Xmas selector.
 export function buildModernHolidayCourt(parent,makeCanvas=()=>document.createElement('canvas')){
- const group=new T.Group();group.name='2000s P.F. Chang’s northern court';parent.add(group);
- const seasonal=new T.Group();seasonal.name='2000s northern court Christmas';seasonal.visible=false;group.add(seasonal);
+ const group=cacheStaticTransform(new T.Group());group.name='2000s P.F. Chang’s northern court';parent.add(group);
+ const seasonal=cacheStaticTransform(new T.Group());seasonal.name='2000s northern court Christmas';seasonal.visible=false;group.add(seasonal);
  const buckets=new Map(),up=new T.Vector3(0,1,0),identity=new T.Quaternion(),one=new T.Vector3(1,1,1);
  const V=p=>new T.Vector3(...p),world=(p,y)=>new T.Vector3((p[0]-150)*.31,y,(p[1]-195)*.31);
  const box=new T.BoxGeometry(),sphere=new T.SphereGeometry(1,12,8),smallSphere=new T.SphereGeometry(1,8,5),tube=new T.CylinderGeometry(1,1,1,8);
@@ -218,7 +219,7 @@ export function buildModernHolidayCourt(parent,makeCanvas=()=>document.createEle
  for(const b of buckets.values()){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
   if(b.m.vertexColors)g.setAttribute('color',new T.Float32BufferAttribute(b.c,3));g.setIndex(b.indices);g.computeBoundingSphere();
-  const mesh=new T.Mesh(g,b.m);mesh.name=b.m.name;mesh.castShadow=!b.m.transparent;mesh.receiveShadow=true;b.dest.add(mesh);
+  const mesh=cacheStaticTransform(new T.Mesh(g,b.m));mesh.name=b.m.name;mesh.castShadow=!b.m.transparent;mesh.receiveShadow=true;b.dest.add(mesh);
   stats.meshes++;stats.triangles+=b.indices.length/3;stats.geometryBytes+=b.p.length*4+b.n.length*4+b.uv.length*4+(b.m.vertexColors?b.c.length*4:0)+g.index.array.byteLength;if(b.m.map)stats.textures++;
  }
  buckets.clear();

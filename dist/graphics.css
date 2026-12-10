@@ -1,0 +1,35 @@
+#galleria-window #graphics{min-height:40px;padding:8px 12px;border:1px solid var(--brand-green);border-radius:3px;font-size:14px;font-weight:600;white-space:nowrap}
+#galleria-window #graphics-content{font-size:16px;line-height:1.5}
+#galleria-window .graphics-intro{margin:0 0 18px}
+#galleria-window .graphics-presets{display:grid;gap:10px;min-width:0;margin:0;padding:0;border:0}
+#galleria-window .graphics-presets legend{margin:0 0 10px;padding:0;font-size:16px;font-weight:700}
+#galleria-window .graphics-option{display:flex;gap:12px;align-items:flex-start;min-width:0;min-height:74px;padding:14px;border:1px solid #adbba7;border-radius:5px;background:#f8f5e9;cursor:pointer}
+#galleria-window .graphics-option:has(input:checked){border-color:var(--brand-green);background:#e9eedf;box-shadow:inset 3px 0 var(--brand-orange)}
+#galleria-window .graphics-option:hover{border-color:var(--brand-green)}
+#galleria-window .graphics-option input{flex:none;width:19px;height:19px;margin:3px 0 0;accent-color:var(--brand-green)}
+#galleria-window .graphics-option-copy{display:grid;min-width:0;gap:4px}
+#galleria-window .graphics-option-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px}
+#galleria-window .graphics-option-title strong{font-size:16px}
+#galleria-window .graphics-option-title small{font-size:14px;color:#50635b}
+#galleria-window .graphics-option-detail{font-size:15px;line-height:1.45;color:#405b4c}
+#galleria-window .graphics-note{margin:16px 0 0;font-size:14px;color:#50635b}
+#galleria-window #graphics-availability{padding:12px;border:1px solid #c6b694;border-radius:4px;background:#f4ead7;color:var(--ink);font-size:15px}
+#galleria-window #graphics-status{min-height:1.5em}
+@media(max-width:1180px){
+ #galleria-window .mast:has(#graphics){display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-areas:"identity identity directory graphics help" "era era era street light";height:auto;min-height:0;padding:7px 12px;gap:6px 8px}
+ #galleria-window .mast:has(#graphics) nav{display:contents}
+ #galleria-window .mast:has(#graphics) .identity{grid-area:identity}
+ #galleria-window .mast:has(#graphics) .era-switch{grid-area:era;justify-self:start}
+ #galleria-window .mast:has(#graphics) #directory{grid-area:directory;justify-self:end}
+ #galleria-window #graphics{grid-area:graphics;justify-self:end}
+ #galleria-window .mast:has(#graphics) #help{grid-area:help;justify-self:end}
+ #galleria-window .mast:has(#graphics) #street-switch{grid-area:street;justify-self:end}
+ #galleria-window .mast:has(#graphics) #time-choice{grid-area:light;justify-self:end}
+}
+@media(max-width:535px){
+ #galleria-window .mast:has(#graphics){grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"identity identity directory help" "era era era era" "street graphics graphics light"}
+ #galleria-window .mast:has(#graphics) .era-switch{justify-self:stretch;display:flex}
+ #galleria-window .mast:has(#graphics) #street-switch{justify-self:start}
+ #galleria-window #graphics{justify-self:center;min-height:44px;padding:8px 11px}
+ #galleria-window .graphics-option{padding:12px;gap:10px}
+}

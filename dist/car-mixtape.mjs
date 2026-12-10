@@ -5,7 +5,9 @@ const names=['Galleria mix','Saxophone Sunshine','Neon Sunset Drive'];
 export function createCarMixtape({button,counter,status,sound,progress,isDriving,onSoundChange=()=>{},onActivate=()=>{}}){
  function update(){
   const visible=isDriving()&&progress.has('eggs','roof-mixtape');
-  button.hidden=status.hidden=!visible;
+  const hidden=!visible;
+  if(button.hidden!==hidden)button.hidden=hidden;
+  if(status.hidden!==hidden)status.hidden=hidden;
   if(!visible)return false;
   const index=sound.trackIndex,count=sound.trackCount;
   const state=!sound.enabled?'Sound off':sound.musicPlaying?'Playing':'Paused';

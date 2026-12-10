@@ -12,6 +12,7 @@ import {buildWindowBooth,isBoothWindow} from './window-booth.mjs';
 import {buildAuditorium} from './auditorium.mjs';
 import {pacificAuditorium} from './plan.mjs';
 import * as T from './vendor/three.module.min.js';
+import {cacheStaticTransform} from './static-transform.mjs';
 import {overlayDepth} from './render-depth.mjs';
 import {cabinetArtFor} from './arcade-art.mjs';
 import {castleArcadeBounds,castleArcadeFloor,castleArcadeCabinets,castleArcadeFeatures} from './castle-arcade-plan.mjs';
@@ -48,13 +49,13 @@ import {buildHolidayTrim} from './holiday-trim.mjs';
 import {buildSanta} from './holiday-santa.mjs';
 
 export function buildMall(worldScene) {
- const scene=new T.Group();scene.name='Original enclosed Galleria';worldScene.add(scene);
- const surroundings=new T.Group();surroundings.name='Shared neighborhood and parking';worldScene.add(surroundings);
- const hayvenhurstGroup=new T.Group();hayvenhurstGroup.name='Hidden Hayvenhurst houses';
+ const scene=cacheStaticTransform(new T.Group());scene.name='Original enclosed Galleria';worldScene.add(scene);
+ const surroundings=cacheStaticTransform(new T.Group());surroundings.name='Shared neighborhood and parking';worldScene.add(surroundings);
+ const hayvenhurstGroup=cacheStaticTransform(new T.Group());hayvenhurstGroup.name='Hidden Hayvenhurst houses';
  hayvenhurstGroup.visible=isHayvenhurstRevealed();surroundings.add(hayvenhurstGroup);
- const mailboxGroup=new T.Group();mailboxGroup.name='Hayvenhurst reveal mailbox';mailboxGroup.userData.noWorldDamage=true;surroundings.add(mailboxGroup);
+ const mailboxGroup=cacheStaticTransform(new T.Group());mailboxGroup.name='Hayvenhurst reveal mailbox';mailboxGroup.userData.noWorldDamage=true;surroundings.add(mailboxGroup);
  function setHayvenhurstRevealed(visible){setHayvenhurstRevealState(visible);hayvenhurstGroup.visible=isHayvenhurstRevealed()}
- const modernExterior=new T.Group();modernExterior.name='2000s neighborhood and parking details';modernExterior.visible=false;surroundings.add(modernExterior);
+ const modernExterior=cacheStaticTransform(new T.Group());modernExterior.name='2000s neighborhood and parking details';modernExterior.visible=false;surroundings.add(modernExterior);
  const distantNeighborhood=createDistantNeighborhood(surroundings);
  let redevelopment=null,snowEnabled=false,christmasEnabled=false,finishPhoto=true,modernEnabled=false;
  const snowGlazingMeshes=[],snowCapMeshes=[];
@@ -72,7 +73,7 @@ export function buildMall(worldScene) {
  function setChristmas(enabled){
   christmasEnabled=!!enabled;
   if(christmasEnabled&&!modernEnabled&&!holidayGroup){
-   const display=new T.Group();
+   const display=cacheStaticTransform(new T.Group());
    display.name='Christmas in the Galleria';
    const tree=buildHolidayTree(T),santa=buildSanta(T);
    tree.position.copy(at(holidayTreePoint,.016));
@@ -1062,7 +1063,7 @@ export function buildMall(worldScene) {
   castleArcadeCabinets.forEach(cabinet);
   // Geometry and textures are shared with the original machines. Only their
   // transforms and the batched upright vertex positions are new.
-  const games=new T.Group();games.name='Castle Park featured arcade games';surroundings.add(games);
+  const games=cacheStaticTransform(new T.Group());games.name='Castle Park featured arcade games';surroundings.add(games);
   const feature=castleArcadeFeatures.felix,felix=felixPinball.clone(true);
   felix.name='Castle Park Felix pinball';felix.position.copy(at(feature.p,feature.base));felix.rotation.y=feature.yaw;
   felix.userData={...felix.userData,era:'all-built',location:'castle-park'};games.add(felix);
@@ -1084,7 +1085,7 @@ export function buildMall(worldScene) {
  for(const [finish,group] of [['brick',original],['photo',renovated]])variant(group,()=>{
   timeOutRooms[finish]=buildTimeOutRoom({material,add,at,box,panel,cylinder,black,wood,trim,brass},{finish});
  });
- const freewayGroup=new T.Group(),openRoad=new T.Group(),closedRoad=new T.Group();
+ const freewayGroup=cacheStaticTransform(new T.Group()),openRoad=cacheStaticTransform(new T.Group()),closedRoad=cacheStaticTransform(new T.Group());
  freewayGroup.name='West freeway';freewayGroup.add(openRoad,closedRoad);surroundings.add(freewayGroup);
  const modernExteriorBatches=new Map(),exteriorBatches=new Map(),roadBatches=new Map(),openBatches=new Map(),closedBatches=new Map(),hayvenhurstBatches=new Map(),mailboxBatches=new Map();
  const billboards=buildBillboards(scene,world,{sharedParent:surroundings});
@@ -1114,7 +1115,7 @@ export function buildMall(worldScene) {
   sign([147.3,262.40],[160.7,262.40],-RISE+3.12,.66,'STREET EXIT VIA PARKING RAMP',1);
  });
  atlasTex.needsUpdate=true;
- const earlyGroup=new T.Group(),photoGroup=new T.Group();scene.add(earlyGroup,photoGroup);
+ const earlyGroup=cacheStaticTransform(new T.Group()),photoGroup=cacheStaticTransform(new T.Group());scene.add(earlyGroup,photoGroup);
  earlyGroup.name='1980s interiors and storefronts';photoGroup.name='1990s interiors and storefronts';
  earlyGroup.add(felixPinball);photoGroup.add(bankCanyonSeat.root);
  windowMerchandise.finish({brick:earlyGroup,photo:photoGroup});
@@ -1125,11 +1126,16 @@ export function buildMall(worldScene) {
   for(const [m,b] of source){
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
    if(b.colors)g.setAttribute('color',new T.Float32BufferAttribute(b.colors,3));
-   g.computeBoundingSphere();const mesh=new T.Mesh(g,m);mesh.castShadow=castShadows&&!m.transparent&&m!==signMat;mesh.receiveShadow=!m.transparent;
+   // Exact local bounds let nearby-story raycasts reject unrelated batches
+   // before testing their triangles. The rendered geometry stays unchanged.
+   g.computeBoundingBox();g.computeBoundingSphere();const mesh=cacheStaticTransform(new T.Mesh(g,m));mesh.castShadow=castShadows&&!m.transparent&&m!==signMat;mesh.receiveShadow=!m.transparent;
    if(m===skylightG||m===roofGlazing)snowGlazingMeshes.push(mesh);
    if(m===snowCaps){mesh.visible=snowEnabled;snowCapMeshes.push(mesh)}
    parent.add(mesh);
   }
+  // Typed attributes now own the geometry. Release the construction arrays
+  // even when an era/interaction closure keeps this builder's context alive.
+  source.clear();
  }
  const filmKit=createFilmKit({add,at,variant,material,reflections});
  // Each display keeps its own bounds for culling. Consolidate opaque paint

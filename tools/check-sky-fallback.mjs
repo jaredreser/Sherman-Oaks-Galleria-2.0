@@ -78,6 +78,7 @@ function flushImages(){
  }
 }
 const e={console,Image:ImageAdapter,ResizeObserver:class{observe(){}},$,
+ ready:true,graphicsSettings:{refresh(state){assert.equal(state.available,false)}},
  root:{dataset:{fallbackViews:'./photo-views/fallback.webp'}},canvas:{},redrawStill:null,
  finishChoice:{value:'photo'},timeChoice:{value:'day'},viewId:'intersection',x:0,z:0,y:0,
  places,modernPlaces,retailRooms,suiteName,grid,roofAccess,roofSkylight,roofServiceLanding,movieById,
@@ -89,6 +90,7 @@ e.inWilderness=()=>e.finishChoice.value==='wilderness';e.in2000s=()=>e.finishCho
 e.bikeAvailable=()=>e.finishChoice.value==='photo';e.lightingArea=()=>e.outside?'outdoor':'interior';
 vm.createContext(e);vm.runInContext(mailboxStopBinding+'\n'+controller+'\nglobalThis.openFallback=openStillViews;',e);
 e.openFallback();flushImages();
+assert.equal(e.ready,false,'Still view must not claim an active 3D renderer');
 function show(era,mode,id,outside=true){
  e.finishChoice.value=era;e.timeChoice.value=mode;e.viewId=id;e.outside=outside;
  const stop=placeForEra(id===retrowaveHorizon.id?retrowaveHorizon:places.find(place=>place.id===id)||modernPlaces.find(place=>place.id===id)||movieById.get(id),era);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174b3d"><title>Sherman Oaks Galleria | Walkthrough</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./progress.css"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174b3d"><title>Sherman Oaks Galleria | Walkthrough</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./progress.css"><link rel="stylesheet" href="./graphics.css"></head><body>
 <main id="galleria-window" data-start="elevator-court" data-fallback-views="./shop-views/court-and-shops.webp">
  <header class="mast">
   <h1 class="identity"><button id="galleria-logo" type="button" aria-label="Sherman Oaks Galleria"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33.5 33.5" fill="currentColor" class="mark" aria-hidden="true" focusable="false">
@@ -14,7 +14,7 @@
    <button type="button" data-finish="photo" aria-pressed="false"><span>1990s</span><small>Renovated</small></button>
    <button type="button" data-finish="modern" aria-pressed="false"><span>2000s</span><small>Open air</small></button>
   </div>
-  <nav aria-label="Explorer tools"><select id="street-switch" aria-label="Viewpoint" title="Choose a starting viewpoint"><option value="atrium">Atrium</option><option value="outside">Outside</option><option value="roof">Bird’s-eye view</option></select><select id="time-choice" aria-label="Time of day" title="Lighting, Christmas snow, and Retrowave"><option value="day">Day</option><option value="night">Night</option><option value="cloudy">Cloudy</option><option value="sunset">Sunset</option><option value="xmas">Xmas</option><option value="retrowave">Retrowave</option></select><button id="directory" aria-label="Open floor directory"><span class="map-glyph" aria-hidden="true">▥</span><span>Directory</span></button><button class="round" id="help" aria-label="Help and controls" aria-haspopup="dialog" title="Visitor guide and controls">?</button></nav>
+  <nav aria-label="Explorer tools"><select id="street-switch" aria-label="Viewpoint" title="Choose a starting viewpoint"><option value="atrium">Atrium</option><option value="outside">Outside</option><option value="roof">Bird’s-eye view</option></select><select id="time-choice" aria-label="Time of day" title="Lighting, Christmas snow, and Retrowave"><option value="day">Day</option><option value="night">Night</option><option value="cloudy">Cloudy</option><option value="sunset">Sunset</option><option value="xmas">Xmas</option><option value="retrowave">Retrowave</option></select><button id="directory" aria-label="Open floor directory"><span class="map-glyph" aria-hidden="true">▥</span><span>Directory</span></button><button type="button" id="graphics" aria-haspopup="dialog" aria-controls="panel" title="Graphics settings">Graphics</button><button class="round" id="help" aria-label="Help and controls" aria-haspopup="dialog" title="Visitor guide and controls">?</button></nav>
  </header>
  <section class="view" aria-label="Three-dimensional mall walkthrough">
   <canvas id="walk" tabindex="0" aria-label="Interactive mall. Move with W A S D or arrow keys and drag to look. Tap forward or backward twice or three times, holding the last press, to move faster. Hold right mouse with left or right arrow to strafe. Press Space to interact."></canvas>
@@ -43,6 +43,17 @@
   <section id="directory-content"><div class="level-tabs" aria-label="Choose directory level"><button data-floor="0">Level 1</button><button data-floor="1">Level 2</button><button data-floor="2">Level 3</button><button data-floor="-1">Lower Plaza</button><button data-floor="-2">Outside</button><button data-floor="-5">Region</button><button data-floor="-3">Roof</button></div><div class="map-layout" id="mall-map-layout"><canvas id="map" width="340" height="435" aria-label="Floor plan with viewpoint markers"></canvas><div class="place-list"><h3>10 places to start</h3><p class="directory-note">Choose a destination. Explore from there to find the rest.</p><div id="places"></div></div></div></section>
   <section id="tribute-content" hidden aria-label="Local history"><p id="tribute-story"></p><a id="tribute-source" target="_blank" rel="noopener noreferrer"></a></section>
   <section id="progress-content" hidden aria-label="Exploration progress"></section>
+  <section id="graphics-content" hidden aria-label="Graphics settings">
+   <p class="graphics-intro">Choose the setting that feels best on your device. Original keeps the current appearance. You can change this at any time.</p>
+   <fieldset class="graphics-presets"><legend>Rendering quality</legend>
+    <label class="graphics-option"><input type="radio" name="graphics-mode" id="graphics-original" value="original" aria-describedby="graphics-original-detail" checked><span class="graphics-option-copy"><span class="graphics-option-title"><strong>Original</strong><small>Default</small></span><span class="graphics-option-detail" id="graphics-original-detail">Full screen detail with the current shadows and lighting.</span></span></label>
+    <label class="graphics-option"><input type="radio" name="graphics-mode" id="graphics-balanced" value="balanced" aria-describedby="graphics-balanced-detail"><span class="graphics-option-copy"><span class="graphics-option-title"><strong>Balanced</strong></span><span class="graphics-option-detail" id="graphics-balanced-detail">Keeps shadows and reduces extra rendering resolution on high-density screens.</span></span></label>
+    <label class="graphics-option"><input type="radio" name="graphics-mode" id="graphics-performance" value="performance" aria-describedby="graphics-performance-detail"><span class="graphics-option-copy"><span class="graphics-option-title"><strong>Performance</strong></span><span class="graphics-option-detail" id="graphics-performance-detail">Uses standard screen resolution and turns off cast shadows. Try this if movement feels slow.</span></span></label>
+   </fieldset>
+   <p class="graphics-note">Every setting keeps all buildings, signs, textures, places and activities.</p>
+   <p class="graphics-note" id="graphics-availability" hidden>These settings apply to the 3D view. This browser is showing still images, which are not changed by this setting.</p>
+   <p class="graphics-note" id="graphics-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  </section>
   <section id="arcade-content" hidden aria-label="Arcade lineup and playable activities"></section>
   <section id="stock-content" hidden>
    <p id="stock-period" class="stock-period"></p>

@@ -66,6 +66,7 @@ import {basinStops,basinLocationAt,basinDamCeiling} from '../dist/sepulveda-basi
 import {regionalAccessStops,regionalAccessRoadAt} from '../dist/regional-access-plan.mjs';
 import {genestaPark,genestaParkContains} from '../dist/genesta-park-plan.mjs';
 import * as hayvenhurstReveal from '../dist/hayvenhurst-reveal.mjs';
+import {setHudProperty,setHudAttribute} from '../dist/hud-updates.mjs';
 
 const source=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
 const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
@@ -194,7 +195,7 @@ function harness(){
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
   camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
-  $:get,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
+  $:get,setHudProperty,setHudAttribute,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
   // Legacy flow scenarios explicitly begin in the renovated mall. The actual
   // production startup block is exercised separately below for new visits.
   timeTravel:travel.createTimeTravelState('photo'),modernReturn:null,noticeTimer:null,
