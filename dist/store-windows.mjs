@@ -67,7 +67,8 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    });
   }else{
    const [w,h,d]=item.size;
-   box(pos(0,0),y+h/2,w,h,d,paint(edge),angle);
+   const caseColor=item.musicPackage&&item.format!=='vinyl LP'?'#a4afb5':edge;
+   box(pos(0,0),y+h/2,w,h,d,paint(caseColor),angle);
    card(item,'art',pos(0,d/2+.002),y+h/2,angle,w,h);
   }
  }
@@ -134,7 +135,16 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
  function bins(id,kind,item,rack,u,y,k){
   const {point,yaw}=rack,p=(x,z)=>point(u+x/rack.length,z);
   const block=(x,h,z,w,ht,d,color)=>box(p(x,z),y+h,w,ht,d,paint(color),yaw);
-  if(kind==='comics'||kind==='music'){
+  if(id===375&&item.musicPackage){
+   // Low open trays respect each package's shape. The earlier cassette cases
+   // are enlarged deliberately; later bins contain CD jewel cases only.
+   const [iw,ih,d]=item.size,tw=Math.max(.31,iw+.08),caseColor=item.format==='vinyl LP'?'#b8a58d':'#a4afb5';
+   block(0,.025,.26,tw,.05,.36,'#9f7356');
+   block(0,.055,.43,tw,.06,.025,'#9f7356');
+   for(const x of [-tw/2,tw/2])block(x,.075,.26,.02,.10,.36,'#9f7356');
+   for(let copy=0;copy<3;copy++)block(0,.07+ih/2,.12+copy*.06,iw,ih,Math.max(.014,d),caseColor);
+   sample(item,rack,u,.34,y+.07);
+  }else if(kind==='comics'||kind==='music'){
    const record=kind==='music',w=record?.48:.38,h=record?.25:.20,color=record?'#9f7356':'#e7dfc9';
    block(0,.035,.26,w,.07,.36,color);block(0,h/2,.43,w,h,.028,color);
    for(const x of [-w/2,w/2])block(x,h/2,.26,.026,h,.36,color);
@@ -222,25 +232,33 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    span(2.60,.026,.048,.16,light,.035,.965);
    span(3.27,.11,.29,.15,paint(blank));
    if(!consoleWall){
-   const rows=2,columns=Math.max(Math.ceil(indices.length/rows),Math.floor((length-1.04)/.84),2);
-   const inset=.48/length,step=(1-2*inset)/columns,tagWidth=Math.min(.60,step*length*.82);
+   const rows=2,musicFeatureShelf=id===375&&side===0&&stock.musicPackages;
+   const regularColumns=Math.max(Math.ceil(indices.length/rows),Math.floor((length-1.04)/.84),2);
+   const inset=.48/length;
    for(let row=0;row<rows;row++){
+    // The preserved Plimsouls flyer and projecting single occupy the middle
+    // of Sam Goody's upper left shelf. Five lower and two outer upper faces
+    // keep all seven soul albums readable in both decades, without moving it.
+    const columns=musicFeatureShelf?(row?2:5):regularColumns;
+    const step=(1-2*inset)/columns,tagWidth=Math.min(.60,step*length*.82);
     const shelf=.96+row*.68;
     span(shelf-.045,.09,.46,.25,paint(wood?'#aa8060':'#e7dfcc'),inset*.54,1-inset*.54);
     span(shelf-.071,.047,.026,.48,paint(trim),inset*.54,1-inset*.54);
     for(let col=0;col<columns;col++){
-     const item=items[indices[(row*columns+col)%indices.length]],u=inset+step*(col+.5);
+     const itemIndex=musicFeatureShelf?(row?5+col:col):row*columns+col;
+     const item=items[indices[itemIndex%indices.length]];
+     const u=musicFeatureShelf&&row?inset+(1-2*inset)*(col?.9:.1):inset+step*(col+.5);
      sample(item,rack,u,.246,base+shelf);
      if(id===106){
       const w=Math.min(.32,step*length*.63),h=.39;
       box(point(u,.10),base+shelf+h/2,w,h,.075,paint(trim),yaw);
       card(item,'art',point(u,.14),base+shelf+h/2,yaw,w-.01,h-.01);
      }
-     if(id!==144&&(id!==238||item.model))card(item,'tag',point(u,.497),base+shelf-.062,yaw,tagWidth,.115);
+     if(id!==144&&id!==375&&(id!==238||item.model))card(item,'tag',point(u,.497),base+shelf-.062,yaw,tagWidth,.115);
      if(!item.model && ['comics','games','music','books'].includes(kind)){
       // A second facing and copies behind the featured cover fill out each bay.
       const [w,h,d]=item.size,additional=u+(w+.035)/length;
-      if((w*2+.08)<step*length){
+      if(!musicFeatureShelf&&(w*2+.08)<step*length){
        box(point(additional,.19),base+shelf+h/2,w,h,Math.max(.09,d),paint(edge),yaw);
        card(item,'art',point(additional,.19+Math.max(.09,d)/2+.002),base+shelf+h/2,yaw,w,h);
       }
@@ -250,7 +268,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    }
    if(side===1){
     // Gameplay stills fill Software Etc.'s CRTs; other shops reuse their cover art.
-    const featured=id===144?stock.featuredCovers:null;
+    const featured=id===144||id===375?stock.featuredCovers:null;
     const count=id===238?softwareScreensFor(finish).length:featured?.length||Math.min(3,indices.length);
     for(let i=0;i<count;i++){
      const item=items[featured?featured[i]:indices[Math.floor(i*indices.length/count)]],u=.5+(i-(count-1)/2)*.84/length;
@@ -266,7 +284,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
       }else card(item,'art',point(u,.394),base+2.32,yaw,.447,.29);
       box(point(u+.225/length,.395),base+2.13,.023,.012,.013,light,yaw);
      }else{
-      const h=.47,w=kind==='comics'?h*item.size[0]/item.size[1]:.58;
+      const h=.47,w=kind==='comics'||item.musicPackage?h*item.size[0]/item.size[1]:.58;
       box(point(u,.093),base+2.29,w+.04,h+.04,.056,paint(trim),yaw);
       card(item,'art',point(u,.124),base+2.29,yaw,w,h);
      }

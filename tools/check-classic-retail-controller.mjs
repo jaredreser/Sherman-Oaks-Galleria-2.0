@@ -29,7 +29,7 @@ const bindings=['stock-select','stock-prev','stock-next','browse-stock'].map(id=
 assert(bindings.every(Boolean),'Production shelf controls must exist');
 vm.runInContext(controller('showItem')+'\n'+bindings.join('\n'),e);
 
-let dialogs=0,eraPairs=0;
+let dialogs=0,eraPairs=0,musicCards=0;
 for(const finish of ['brick','photo'])for(const id of [144,238,106,380,375]){
  assert(f.changeFinish(finish));
  const room=retailRooms.find(room=>room.id===id),stock=stockFor(id,finish);
@@ -45,6 +45,17 @@ for(const finish of ['brick','photo'])for(const id of [144,238,106,380,375]){
  assert.equal(get('stock-period').textContent,stock.period||'A collection from this era');
  assert.equal(get('stock-name').textContent,stock.items[stock.featured??0].name);
  assert.equal(test.calls.tradeCounter,id===238&&finish==='photo','Only later Software Etc. exposes its trade counter');
+ if(id===375)for(let index=0;index<stock.items.length;index++){
+  const item=stock.items[index];
+  get('stock-select').selectedIndex=index;get('stock-select').onchange();
+  assert.equal(art.width,Math.round(560*item.size[0]/item.size[1]),
+   'Music browsing preserves '+item.format+' package proportions');
+  assert.equal(art.height,560);
+  assert.equal(art.getAttribute('aria-label'),item.name+' original album cover · '+item.format);
+  assert(get('stock-select').children[index].textContent.endsWith(' · '+item.format),
+   'Album options distinguish vinyl, cassette and CD formats');
+  assert.equal(get('stock-detail').textContent,item.detail);musicCards++;
+ }
  get('stock-select').selectedIndex=stock.items.length-1;get('stock-select').onchange();
  assert.equal(get('stock-name').textContent,stock.items.at(-1).name);
  get('stock-next').onclick();assert.equal(get('stock-name').textContent,stock.items[0].name);
@@ -90,4 +101,5 @@ assert.equal(art.width,Math.round(560*rambo.coverArt.rect[2]/rambo.coverArt.rect
 assert(record.draws>0&&record.text.length>0,'The actual selected-item artwork was painted');
 console.log('Classic retail controller passed: '+dialogs+' shop dialogs, '+eraPairs+' shared-room era transitions including Sam Goody, B. Dalton books and early Software Etc. Rambo.');
 console.log('Real physical shop detection, Browse/select/previous/next handlers, period labels, trade-counter gating, portrait covers and safe original-only doorway transition passed.');
+console.log(musicCards+' actual Sam Goody reader cards preserve their package aspect, format labels and original-album accessibility text.');
 console.log('This is a bounded Node controller check, not a browser GPU test.');

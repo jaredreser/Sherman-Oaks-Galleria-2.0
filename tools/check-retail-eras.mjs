@@ -65,7 +65,7 @@ for(const era of eras){
  for(const id of ids){
   const stock=stockFor(id,era.finish);if(!stock)continue;
   assert(stock.items.length>0,era.label+' '+id+' has empty stock');
-  assert.equal(new Set(stock.items.map(item=>item.name)).size,stock.items.length,era.label+' '+id+' duplicates product names');
+  assert.equal(new Set(stock.items.map(item=>item.name+(item.musicPackage?'|'+item.format:''))).size,stock.items.length,era.label+' '+id+' duplicates product identities');
   for(const item of stock.items){
    assert(allStockItems.includes(item),item.name+' is missing from the production atlas catalogue');
    assert.equal(typeof item.art,'function',item.name+' has no artwork');
@@ -221,13 +221,13 @@ function assertVisibleEra(era){
   const tags=visible.filter(record=>record.tag&&record.y>room.level*RISE+.4&&record.y<room.level*RISE+2.5&&inside(...record.p,room.poly));
   const displayedHere=new Set(tags.map(record=>record.item));
   const stock=stockFor(room.id,era.finish);
-  const labeled=room.id===144?[]:room.id===238?stock?.items.filter(item=>item.model):stock?.items;
+  const labeled=[144,375].includes(room.id)?[]:room.id===238?stock?.items.filter(item=>item.model):stock?.items;
   sameMembers(displayedHere,new Set(labeled||[]),era.label+' '+room.id+' actual shelf labels must match its intended products');
-  if([144,238].includes(room.id)&&stock){
+  if([144,238,375].includes(room.id)&&stock){
    const shelfArt=visible.filter(record=>record.item&&!record.tag&&!record.item.model&&
     record.y>room.level*RISE+.4&&record.y<room.level*RISE+2.5&&inside(...record.p,room.poly));
    sameMembers(new Set(shelfArt.map(record=>record.item)),new Set(stock.items.filter(item=>!item.model)),
-    era.label+' '+room.id+' must show every comic or game cover without redundant shelf tags');
+    era.label+' '+room.id+' must show every selected cover without redundant shelf tags');
    if(room.id===238){
     const screens=visible.filter(record=>record.screen&&inside(...record.p,room.poly));
     sameMembers(new Set(screens.map(record=>record.screen)),new Set(softwareScreensFor(era.finish)),

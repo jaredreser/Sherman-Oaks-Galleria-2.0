@@ -1,7 +1,64 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Larger Sam Goody in both eras and repaired north stairs (release 152)
+## Original album artwork, vinyl, cassettes and CDs at Sam Goody (release 153)
+
+Sam Goody now displays **actual album-front artwork for 37 selected titles**. The 1980s shop carries **18 vinyl LPs and 18 oversized cassettes**, with each album available in both formats. The 1990s shop carries **19 CDs only**. Album selection, years and formats appear in the existing Browse shelves panel, whose menu distinguishes the two early editions of each title.
+
+Vinyl sleeves remain square at 31.5 cm. The intentionally enlarged cassette displays measure 22 by 32 cm, with the complete original cover above a static artist strip and two-reel window. CD cases measure 21.8 by 19.2 cm and retain a distinct spine and jewel-case border. These are readable display models, not claims about the exact retail dimensions of every original release. Shelf and bin fronts preserve their package proportions; redundant individual title signs are omitted. The Plimsouls discovery remains on the left wall, with the selected stock arranged around its display.
+
+| 1980s artist | Album, available on vinyl and cassette |
+| --- | --- |
+| Michael Jackson | Thriller |
+| Prince and the Revolution | Purple Rain |
+| Madonna | Like a Virgin |
+| Whitney Houston | Whitney Houston |
+| Guns N' Roses | Appetite for Destruction |
+| Fleetwood Mac | Tango in the Night |
+| Janet Jackson | Rhythm Nation 1814 |
+| Sade | Diamond Life |
+| Luther Vandross | Never Too Much |
+| Public Enemy | It Takes a Nation of Millions to Hold Us Back |
+| Tears for Fears | Songs from the Big Chair |
+| Lionel Richie | Can't Slow Down |
+| Paul Simon | Graceland |
+| Daryl Hall & John Oates | Private Eyes |
+| Huey Lewis and the News | Sports |
+| Tom Petty | Full Moon Fever |
+| Chaka Khan | I Feel for You |
+| New Edition | Heart Break |
+
+| 1990s artist | Album, CD only |
+| --- | --- |
+| No Doubt | Tragic Kingdom |
+| Boyz II Men | II |
+| Mary J. Blige | My Life |
+| Snoop Doggy Dogg | Doggystyle |
+| Mobb Deep | The Infamous |
+| Usher | My Way |
+| Brandy | Never Say Never |
+| Jay-Z | Reasonable Doubt |
+| Dr. Dre | The Chronic |
+| 2Pac | All Eyez on Me |
+| The Notorious B.I.G. | Ready to Die |
+| Britney Spears | ...Baby One More Time |
+| Backstreet Boys | Millennium |
+| Spice Girls | Spice |
+| Nirvana | Nevermind |
+| Pearl Jam | Ten |
+| Mariah Carey | Music Box |
+| TLC | CrazySexyCool |
+| Aaliyah | One in a Million |
+
+The [source manifest](tools/reference/music-artwork-153-sources.json) records the original artist/label artwork pages, image URLs and hashes. The [crop receipt](tools/reference/music-artwork-153.json) records complete fronts reduced proportionally to 192-pixel squares with edge gutters. The original *Ready to Die* CD front is used without a later remaster subtitle, and *Appetite for Destruction* uses its familiar cross-and-skulls front. Original album years remain separate from digital reissue dates.
+
+All 37 fronts occupy one **1372 by 1176 WebP source sheet of 283,124 bytes**, about 0.28 MB. Vinyl and cassette editions share the same source crop. The source pixels are approximately 6.45 MB at four bytes per pixel, an estimate rather than a browser-memory measurement. The existing **single 2040 by 2040 merchandise graphics texture remains the same size**. There is no new animation, light, remote artwork request during play, or per-album GPU texture. The offline exporter embeds the new sheet, too.
+
+The 55 Sam Goody products append after all 212 established catalogue positions, giving 267 total. Licorice Pizza, Tower Records, other stores and saved merchandise identities remain intact. The [release receipt](tools/reference/sam-goody-music-153-checks.json) records catalogue preservation, real shelf visibility, existing discovery clearance, source reuse, reader behavior and era transitions. The [production preview](tools/reference/sam-goody-music-153-preview.jpg) shows the three formats in the actual shop. Native lighting is approximate; these checks do not measure physical-device frame rate.
+
+Open [1980s Sam Goody](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#inside-sam-goody) or [1990s Sam Goody](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#inside-sam-goody).
+
+## Previous update: Larger Sam Goody in both eras and repaired north stairs (release 152)
 
 **Sam Goody now occupies the same Level 3 location in the 1980s and 1990s.** The former California Crisp bay joins its room, widening the principal frontage from 6.20 to 10.23 metres and increasing usable interior floor area from 18.40 to 33.39 square metres, approximately 81 percent. The combined shop has one central entrance, continuous windows and no dividing wall across the former boundary. Orange Julius remains next door in the later mall.
 

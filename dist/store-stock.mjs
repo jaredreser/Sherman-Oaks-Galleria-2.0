@@ -13,6 +13,7 @@ import {specialtyStock} from './stock-specialty.mjs';
 import {laurysStock} from './stock-apparel.mjs';
 import {sunglassStock,engravedGiftStock} from './gap-shop-stock.mjs';
 import {applySoftwareGameCovers} from './software-game-art.mjs';
+import {samGoodyMusic1980s,samGoodyMusic1990s} from './stock-sam-goody.mjs';
 
 const indices=(items,predicate)=>items.flatMap((item,i)=>predicate(item)?[i]:[]);
 const partition=items=>[0,1,2].map(side=>items.flatMap((_,i)=>i%3===side?[i]:[]));
@@ -141,3 +142,22 @@ allStockItems.push(...comicExpansion80,...comicExpansion90);
 // ten append after all established catalogue positions.
 for(const item of [...comicMainstream80,...comicMainstream90])if(!allStockItems.includes(item))allStockItems.push(item);
 applyComicCovers([...originalStock[144].items,...storeStock[144].items]);
+
+// Replace only Sam Goody after the established catalogue has been assembled.
+// This preserves all old tile identities and every other store's collection.
+function samGoodyCollection(stock,original){
+ const items=original?samGoodyMusic1980s:samGoodyMusic1990s;
+ const groups=original?[
+  indices(items,item=>item.format==='vinyl LP'&&item.genre==='R&B / Soul'),
+  indices(items,item=>item.format==='cassette'),
+  indices(items,item=>item.format==='vinyl LP'&&item.genre!=='R&B / Soul')
+ ]:musicGroups(items);
+ return {...stock,items,groups,featured:0,musicPackages:true,
+  featuredCovers:original?[0,1,2]:[0,11,14],
+  headers:original?['VINYL  /  R&B & SOUL','CASSETTES','VINYL  /  POP, ROCK & RAP']:
+   ['CDs  /  R&B & SOUL','CDs  /  POP & ROCK','CDs  /  HIP-HOP'],
+  period:original?'1980s music · vinyl records and cassettes':'1990s music · compact discs'};
+}
+originalStock[375]=samGoodyCollection(originalStock[375],true);
+storeStock[375]=samGoodyCollection(storeStock[375],false);
+allStockItems.push(...samGoodyMusic1980s,...samGoodyMusic1990s);

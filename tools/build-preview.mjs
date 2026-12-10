@@ -17,7 +17,7 @@ async function collect(name){
  const references=/\bfrom\s+(['"])\.\/([^'"]+?\.(?:mjs|js))\1/g;
  for(const [, ,dependency] of source.matchAll(references))await collect(dependency);
  source=source.replace(references,(_match,_quote,dependency)=>'from '+JSON.stringify(specifier(dependency)));
- for(const [expression,path] of source.matchAll(/new URL\('\.\/((?:artwork|vehicle-art|valley-college-art|game-art|comic-art)\/[\w-]+\.(?:webp|jpeg|png))',\s*import\.meta\.url\)\.href/g)){
+ for(const [expression,path] of source.matchAll(/new URL\('\.\/((?:artwork|vehicle-art|valley-college-art|game-art|comic-art|music-art)\/[\w-]+\.(?:webp|jpeg|png))',\s*import\.meta\.url\)\.href/g)){
   const data=await readFile(new URL(path,dist)),mime=path.endsWith('.jpeg')?'jpeg':path.endsWith('.png')?'png':'webp';
   source=source.replace(expression,JSON.stringify('data:image/'+mime+';base64,'+data.toString('base64')));
  }

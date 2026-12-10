@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import {RISE,SCALE,blocks,blocksForEra,retailRooms,retailRoomActive,foodCourtFace,
  heightAt,inside,places,placeForEra,suiteName} from '../dist/plan.mjs';
 import {stockFor,allStockItems} from '../dist/store-stock.mjs';
-import {musicStock1980s,musicStock1990s} from '../dist/stock-music.mjs';
+import {musicStock1980s} from '../dist/stock-music.mjs';
+import {samGoodyMusic1980s,samGoodyMusic1990s} from '../dist/stock-sam-goody.mjs';
 import {renovatedFoodBanks} from '../dist/renovated-food-court-plan.mjs';
 import {foodCourtTenants90} from '../dist/food-court-tenants-1990s.mjs';
 import {foodSignSuites80,paintFoodCourt80} from '../dist/food-signs-1980s.mjs';
@@ -20,7 +21,8 @@ const area=Math.abs(room.poly.reduce((sum,a,i)=>{
  const b=room.poly[(i+1)%room.poly.length];return sum+a[0]*b[1]-a[1]*b[0];
 },0))*SCALE*SCALE/2;
 assert(area>=33.3&&area>4.96*3.71*1.8,'The combined store gains at least 80 percent usable floor area');
-assert.equal(allStockItems.length,212,'The enlargement reuses the existing artwork catalogue');
+assert.equal(allStockItems.length,212+samGoodyMusic1980s.length+samGoodyMusic1990s.length,
+ 'The photographed collections append after the established artwork catalogue');
 assert.strictEqual(stockFor(125,'brick').items,musicStock1980s,'Licorice Pizza retains its original collection');
 assert.equal(stockFor(125,'photo'),undefined,'Licorice Pizza keeps its existing era availability');
 assert(!foodSignSuites80.includes(375),'Sam Goody must not remain a cookie-counter identity');
@@ -47,8 +49,8 @@ for(const era of ['brick','photo']){
  assert.equal(suiteName(375,era),'Sam Goody Records');
  assert.equal(suiteName(352,era),'The Chipyard');
  assert(foodCourtFace(352,era),'The relocated early Chipyard retains a real shop face');
- const collection=stockFor(375,era),expected=era==='brick'?musicStock1980s:musicStock1990s;
- assert.strictEqual(collection.items,expected,'Each decade uses its own established music collection');
+ const collection=stockFor(375,era),expected=era==='brick'?samGoodyMusic1980s:samGoodyMusic1990s;
+ assert.strictEqual(collection.items,expected,'Each decade uses its selected Sam Goody music collection');
  assert(collection.items.every(item=>item.year<(era==='brick'?1990:2000)),
   'The shared Sam Goody must not import future albums into the earlier era');
  const face=foodCourtFace(375,era),bay=face.block;
@@ -93,4 +95,4 @@ assert.equal(suiteName(341,'photo'),'','Removed California Crisp does not revert
 assert(foodCourtFace(341,'brick'),'The separate original Sandwiches Unlimited remains intact');
 console.log(JSON.stringify({status:'passed',eras:2,walkSamples,windowChecks,
  frontageMetres:10.23,interiorSquareMetres:Math.round(area*100)/100,
- earlyAlbums:musicStock1980s.length,laterAlbums:musicStock1990s.length,catalogueItems:allStockItems.length}));
+ earlyAlbums:samGoodyMusic1980s.length,laterAlbums:samGoodyMusic1990s.length,catalogueItems:allStockItems.length}));

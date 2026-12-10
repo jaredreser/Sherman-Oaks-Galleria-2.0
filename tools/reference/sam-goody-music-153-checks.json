@@ -1,0 +1,391 @@
+{
+  "release": 153,
+  "feature": "Sam Goody original album fronts, oversized cassettes and decade-specific vinyl/CD collections",
+  "sourceModuleDigest": "fb5ea69ec7d58479687ef63828118e5ab9802a264ae0dcc30164cb84f327f896",
+  "sourceModuleCount": 331,
+  "selection": {
+    "albumTitles": 37,
+    "earlyAlbums": 18,
+    "earlyVinyl": 18,
+    "earlyCassettes": 18,
+    "laterCDs": 19,
+    "artistOnlyAlbumChoicesConfirmed": true
+  },
+  "artwork": {
+    "file": "dist/music-art/album-covers.webp",
+    "width": 1372,
+    "height": 1176,
+    "bytes": 283124,
+    "sha256": "0d630fc54b85f98b961625c1bfa257a232fb58a8f4336fe24f00cd8fd2cdb92f",
+    "gutter": 2,
+    "coverSize": 192,
+    "encoding": "WebP quality84",
+    "entries": 37
+  },
+  "sourceManifest": "music-artwork-153-sources.json",
+  "sourcePixelReceipt": "music-artwork-153.json",
+  "estimatedDecodedMusicSourceBytes": 6453888,
+  "merchandiseTexture": {
+    "count": 1,
+    "dimensions": [
+      2040,
+      2040
+    ],
+    "sameDimensionsAsRelease152": true
+  },
+  "catalogue": {
+    "previousSlotsPreserved": 212,
+    "appendedProducts": 55,
+    "total": 267,
+    "otherStoreEraCollectionsUnchanged": 22
+  },
+  "checks": {
+    "check-sam-goody-music": {
+      "status": "passed",
+      "preservedCatalogueSlots": 212,
+      "unchangedOtherStoreEraCollections": 22,
+      "earlyAlbums": 18,
+      "vinylPackages": 18,
+      "cassettePackages": 18,
+      "laterCDs": 19,
+      "sourceCovers": 37,
+      "packageFronts": 55,
+      "fullFrontSightlineRays": 495,
+      "samplesPerFront": 9,
+      "clearBrowsingPositions": 55,
+      "actualPlimsoulsGeometry": true,
+      "musicImageRequests": 1,
+      "readyRepaintedPackages": 55,
+      "merchandiseTextures": 1,
+      "atlasDimensions": [
+        2040,
+        2040
+      ],
+      "invariants": [
+        "All previous item metadata and indices remain unchanged.",
+        "Every other stock collection and shelf group remains unchanged.",
+        "Each early album has an LP and enlarged cassette using the same source rectangle.",
+        "Every later product is a 1990s CD.",
+        "One delayed source-image completion refreshes all 55 packages in the existing texture and emits the reader-ready event.",
+        "All 55 actual front surfaces have clear supported browsing positions and 495 unobstructed eye-height rays including top corners.",
+        "The ray scene includes the preserved Plimsouls flyer, board, projecting sleeve and label from the production film-shopping builder.",
+        "Sam Goody left racks reserve their upper central interval with five lower and two outer upper facings in both eras."
+      ]
+    },
+    "check-retail-eras": {
+      "status": "passed",
+      "catalogueItems": 267,
+      "visible1980s": 144,
+      "visible1990s": 124,
+      "atlasDimensions": [
+        2040,
+        2040
+      ],
+      "merchandiseTriangles": 2390,
+      "shelfProbes": 216,
+      "floorProbes": 3434,
+      "eraFlips": 20,
+      "resourceIdentitiesStable": true
+    },
+    "check-classic-retail-controller": {
+      "status": "passed",
+      "startupCases": 16,
+      "shopDialogs": 10,
+      "sharedRoomEraTransitions": 10,
+      "musicReaderCards": 55,
+      "packageAspectRatiosPreserved": true,
+      "formatOptionsDisambiguated": true,
+      "albumAccessibilityLabelsCorrect": true
+    },
+    "check-sam-goody-expansion": {
+      "status": "passed",
+      "eras": 2,
+      "walkSamples": 1254,
+      "windowChecks": 2,
+      "frontageMetres": 10.23,
+      "interiorSquareMetres": 33.39,
+      "earlyPackages": 36,
+      "laterCDs": 19,
+      "PlimsoulsDiscoveryPreserved": true
+    },
+    "check-record-vinyl": {
+      "status": "passed",
+      "TowerRecordFronts": 4,
+      "unobstructedTowerSightlines": 4,
+      "legacyLicoriceAlbumsPreserved": true,
+      "TowerAtlasDimensions": [
+        1024,
+        512
+      ]
+    }
+  },
+  "browserReview": {
+    "surface": "Actual preview Site UI",
+    "eras": [
+      "1980s",
+      "1990s"
+    ],
+    "earlyOptions": 36,
+    "lateOptions": 19,
+    "oversizedCassetteReviewed": "Public Enemy / It Takes a Nation of Millions to Hold Us Back",
+    "cdReviewed": "No Doubt / Tragic Kingdom",
+    "correctOriginalArtwork": true,
+    "correctPackageAspect": true,
+    "eraControlsAndBrowsePanelPassed": true,
+    "webglAvailable": false
+  },
+  "packageGallery": {
+    "sourceRequests": 1,
+    "artworkReady": true,
+    "sourceHashes": {
+      "stock-sam-goody.mjs": "ebd2c728e1312ed5f410010ff320310bbeec0b80599473ddbe1b03e81f459e67",
+      "music-art-data.mjs": "73363e0b6302ee488e4153a37d88deb4df7e0c0186458f34756b62c435895251",
+      "retail-image-atlas.mjs": "9b1f9118855fb0aa6c148ee69eb3fcf2e8deca8e347c05b11923b47064a2e296"
+    },
+    "galleries": [
+      {
+        "name": "1980s-vinyl.jpg",
+        "sha256": "a475092a3bde0c208a398b3e5f2a3ac05caabda4dcb3487672b5542de04a9ffd",
+        "products": 18
+      },
+      {
+        "name": "1980s-cassettes.jpg",
+        "sha256": "66ce5cbaffaa5df2e7ee618d308017b3babd4c91f32e7456c4dbaa8e68e63dcb",
+        "products": 18
+      },
+      {
+        "name": "1990s-cds.jpg",
+        "sha256": "753d9569ebb8a05c19abaea33d461b967bbdfcc575e45fe3510650fbc3d6be6d",
+        "products": 19
+      }
+    ]
+  },
+  "nativeReview": {
+    "release": 153,
+    "sourceModuleDigest": "fb5ea69ec7d58479687ef63828118e5ab9802a264ae0dcc30164cb84f327f896",
+    "sourceModuleCount": 331,
+    "albumArtworkSha256": "0d630fc54b85f98b961625c1bfa257a232fb58a8f4336fe24f00cd8fd2cdb92f",
+    "viewsReviewed": 7,
+    "landscapeViews": 6,
+    "portraitViews": 1,
+    "frames": [
+      {
+        "id": "inside-sam-goody",
+        "file": "brick-inside-sam-goody-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "eye": [
+            -0.155,
+            11.940000000000001,
+            -25.88
+          ],
+          "look": [
+            -0.155,
+            11.689691028396952,
+            -29.45
+          ],
+          "fov": 82,
+          "lensShift": 0
+        },
+        "sha256": "730566db9acf09d64e8a03e98ddf7d592d8d386a65f762966826e748150916da"
+      },
+      {
+        "id": "vinyl-shelf",
+        "file": "brick-vinyl-shelf-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "eye": [
+            -3.0550000000000055,
+            11.940000000000001,
+            -27.5208
+          ],
+          "look": [
+            -4.385000000000003,
+            11.74,
+            -27.5208
+          ],
+          "fov": 66,
+          "lensShift": 0
+        },
+        "sha256": "9443b80fefe86cfeb2da0598f1d1931041175034712dc6c8f3ac3eae70925412"
+      },
+      {
+        "id": "cassette-shelf",
+        "file": "brick-cassette-shelf-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "eye": [
+            -2.674999999999999,
+            11.940000000000001,
+            -27.85
+          ],
+          "look": [
+            -2.674999999999999,
+            11.75,
+            -29.18
+          ],
+          "fov": 66,
+          "lensShift": 0
+        },
+        "sha256": "a14e2a3438db1111b42ebe0365f23be4fde1f7c3fef8f2f7c26a3ca72404c290"
+      },
+      {
+        "id": "inside-sam-goody",
+        "file": "photo-inside-sam-goody-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "eye": [
+            -0.155,
+            11.940000000000001,
+            -25.88
+          ],
+          "look": [
+            -0.155,
+            11.689691028396952,
+            -29.45
+          ],
+          "fov": 82,
+          "lensShift": 0
+        },
+        "sha256": "b113deb549075d6a83ff4e56b618a0d4edcbfce7b9b7dc4b4e4ce108351b797c"
+      },
+      {
+        "id": "cd-shelf",
+        "file": "photo-cd-shelf-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "eye": [
+            2.845000000000003,
+            11.940000000000001,
+            -27.6692
+          ],
+          "look": [
+            4.075000000000003,
+            11.71,
+            -27.6692
+          ],
+          "fov": 66,
+          "lensShift": 0
+        },
+        "sha256": "63c52735ff02c9abc75aefa531c7e661ccff5607d8da78f34527d010066fd224"
+      },
+      {
+        "id": "cd-soul-shelf",
+        "file": "photo-cd-soul-shelf-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "eye": [
+            -3.0550000000000055,
+            11.940000000000001,
+            -27.5208
+          ],
+          "look": [
+            -4.385000000000003,
+            11.71,
+            -27.5208
+          ],
+          "fov": 66,
+          "lensShift": 0
+        },
+        "sha256": "6eec0047d98b55b0a9ecc545c2b259b4402606b21fae660001a727f79a4eda35"
+      },
+      {
+        "id": "cassette-portrait",
+        "file": "brick-portrait-cassette-portrait-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "eye": [
+            -2.674999999999999,
+            11.940000000000001,
+            -27.9
+          ],
+          "look": [
+            -2.674999999999999,
+            11.760000000000002,
+            -29.18
+          ],
+          "fov": 58,
+          "lensShift": 0
+        },
+        "sha256": "6d133fa5981f7e5dfd0af487235ef55cd76730e14d2155f017773bedbad314e9"
+      }
+    ],
+    "receipts": [
+      "brick-render-receipt.json",
+      "photo-render-receipt.json",
+      "brick-portrait-receipt.json"
+    ],
+    "findings": [
+      "Both exact inside-Sam arrivals show correct era stock.",
+      "All seven soul vinyl fronts clear the preserved Plimsouls display.",
+      "All seven soul CD fronts clear the preserved Plimsouls display.",
+      "Oversized cassette cases retain square original artwork and visible two-reel windows.",
+      "CD cases retain complete square artwork and gray jewel-case spines.",
+      "390 by 620 portrait cassette view retains recognizable front artwork and readable artist labels."
+    ],
+    "limitations": "Actual production geometry and source artwork rendered using software GLES 3 with approximate material lighting and no local shadows. This is visual verification, not a physical-device GPU performance measurement.",
+    "preview": "tools/reference/sam-goody-music-153-preview.jpg"
+  },
+  "offlineExport": {
+    "bytes": 70198547,
+    "bundledModules": 330,
+    "exactMusicSheetEmbedded": true,
+    "unresolvedMusicPath": false
+  },
+  "files": {
+    "PROJECT_STATUS.md": "bbad385a0bf992c490ac7acbcaa9ab42a49b2b5e0ef37d7c3f3dffb59a0a0d8c",
+    "README.md": "188d98ef9b88298c586df0b7c244d6814f2d10d724672c4a1e4164abfbbc4a57",
+    "dist/music-art-data.mjs": "73363e0b6302ee488e4153a37d88deb4df7e0c0186458f34756b62c435895251",
+    "dist/music-art/album-covers.webp": "0d630fc54b85f98b961625c1bfa257a232fb58a8f4336fe24f00cd8fd2cdb92f",
+    "dist/stock-sam-goody.mjs": "ebd2c728e1312ed5f410010ff320310bbeec0b80599473ddbe1b03e81f459e67",
+    "dist/store-stock.mjs": "6772e697743366c49e051a9845ccda099204d7e8771063ea283e8489bbbb55b9",
+    "dist/store-windows.mjs": "bc146e791653d66eefa12114a46886d12147663a0cf2ab7ff1fcc09d35bdefec",
+    "dist/walk.mjs": "7166b93bc002f7073fd5561662ac01fcf9ae8498c9c14778eea48dcee7f9b0e0",
+    "tools/build-music-artwork.mjs": "b17424c5b584062868566faaaaab197ae064c47392b3f0607512e2c198e3c741",
+    "tools/build-preview.mjs": "5d0ca8a457abb6360c7021d24472ea3845b3ea2fad56a2a0d75656bb20c68766",
+    "tools/check-classic-retail-controller.mjs": "f5d6faf2b400603dd09db16d14ed2f5e4b8ef73e606b1ad3d96337973b92fc14",
+    "tools/check-record-vinyl.mjs": "2b4d6c66897cec505a8194063766a3cebe64253f04d8e9858c726b82605ef1ef",
+    "tools/check-retail-eras.mjs": "ad3289e489aad7db19d706feb38a9aee804ae1dff31ee6249687e1fdfcb5304c",
+    "tools/check-sam-goody-expansion.mjs": "f31b87dd5bd1e2339eb1f73b03842953f1be6f55b30b15b91eaec408ad297b7c",
+    "tools/check-sam-goody-music.mjs": "1cb056635cb68596f109c44ff899be8908ced440db86e48e999802a400dd2474",
+    "tools/native-review/sam-goody-music-153-cameras.mjs": "92229d32106e7791491b08dac467b99792d939e4e9bbababd6954f0490a9a1a1",
+    "tools/reference/music-artwork-153-sources.json": "84df32d6774a2b1f3dcd170ef2287b3b59a80920d74c61b86c299d257ab3c746",
+    "tools/reference/music-artwork-153.json": "18c21541a6563516696d09077629e7177630c74dec7024a4cfd74157c29cf2a6",
+    "tools/reference/sam-goody-music-153-baseline.json": "f96fb9a7af6494c585310c164ff5162c4ef582fb5c1a8378fe1e850afb961926",
+    "tools/reference/sam-goody-music-153-preview.jpg": "a91c09beaa69497d8c19d7f94e3c488d888568d6c24acd9c77747fc38c27a0f8",
+    "tools/render-sam-goody-music-gallery.mjs": "a77f7d587bc0cc293c6f49e48c4ccad93b740f61ddb8fc685c4ec7391c41678a"
+  },
+  "limitations": [
+    "Memory figures are pixel-allocation estimates, not browser process measurements.",
+    "The browser review exercised real UI and artwork without WebGL. Native GLES renders actual production geometry with approximate lighting and no local shadows.",
+    "No physical-device frame-rate or sustained GPU-stability measurement is claimed."
+  ]
+}
