@@ -1,0 +1,866 @@
+{
+  "release": 138,
+  "status": "PASS",
+  "title": "Mobile controls, lower startup memory and graphics recovery",
+  "reportedDevice": "iPhone 16 Pro Max",
+  "direction": {
+    "default": "camera",
+    "rightSwipe": "view turns right; buildings move left",
+    "upSwipe": "view looks up",
+    "alternate": "drag scene on both axes",
+    "savedChoiceWins": true,
+    "userClarificationFollowed": true
+  },
+  "sourceComparison": {
+    "status": "PASS",
+    "siteCommit": "751d61a5737fb6b32037fbf29d937071f3b3405c",
+    "githubCommit": "b4dfcaa2d0dfdf22f245eb0d3d30188f2b0b6ceb",
+    "sharedFiles": 842,
+    "siteOnly": [
+      ".openai/hosting.json"
+    ]
+  },
+  "finalRuntimeSourceHashes": {
+    "dist/architecture.mjs": "0606975678af17943235ddaa10b5128be97f36dfa7560394683290fb28409b72",
+    "dist/film-kit.mjs": "adacc60b9d43b498ffd5667c9406a7ab3b69463d737e8333fb0a9237d73a0c99",
+    "dist/geometry-index.mjs": "cba86c505273232a4aadeb747372b97f7ce8355e3fe9fb5931feb1f8aaaa2dad",
+    "dist/geometry-buffers.mjs": "cef7efb58a7cd6411420db04d02c6169b916a04c4b32c5500d20ccb90568d573",
+    "dist/shop-signs.mjs": "fb52b4f2ac57d17ef0c0b80914dcd794ecce99d1e71242c678439a6f5663f745",
+    "dist/world-damage.mjs": "9aa8620c6e9272d7119ad3ad1e032b982ff53082d70688561748bfd2ffb8378c",
+    "dist/retrowave-environment.mjs": "68ec91397510d6b82e2daeb306faeaa12e5c6fb776652dc337011c2862393be6",
+    "dist/modern-galleria.mjs": "afbf5c28bcb09703bb6aba64451df69b616aff8ba015cfd44cbe7c392d1d4a6d",
+    "dist/modern-holiday-court.mjs": "343e1e9709c8f558275749e03ed10551ec8be5cff2733fa219dbb659e6aad8a5",
+    "dist/static-transform.mjs": "c3e521bf45008b2df276f60d0d3d9830798eeaa2595b79a7ec959c423b771fbb",
+    "dist/walk.mjs": "139d963bb5793cae5fc321bd1d379e6d1a056cb3b42e2e90d386f2913ad4cace",
+    "dist/touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+    "dist/touch-look-settings.mjs": "8d32e18e58f260bcddaabc0b2362d3079cf529c93925fc5a0069b0060c84f7e6",
+    "dist/mobile-controls.css": "0033369539cd6ab93b68ac79f764f1b9a1cd14a6ad804c3fdaa027f1760229c9",
+    "dist/controls-guide.mjs": "09b8695072b8b40c053505e7f2bd4a48d6ed0d22939585a7e3822f3406188974",
+    "dist/index.html": "40c25eaef977a67eead1434db8871652414d25e158e2ad90d00993eb399e0613",
+    "dist/graphics-lifecycle.mjs": "cc67605b7c0b92eede6b90762aac7e5b49e962e20675ceccec04d68296c48f8c",
+    "dist/graphics-renderer.mjs": "6f68870e48a253731c002f6021587da8ebaa231b785a190dae53edaa79cbc3a8",
+    "dist/graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+    "dist/vendor/three.module.min.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+    "dist/render-depth.mjs": "4ca982b8fa3909e6398611d3551153bb24a557c81dac0ed7d7bdd80eb8034962",
+    "dist/bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+    "dist/style.css": "488f2e81241286b6493caf84ed9f3eb6271cb109306284b00525b3a9b8496910",
+    "dist/progress.css": "117e874672d16600931273ca8ee11bc7210c14bf990991a02a68008f3169d516",
+    "dist/graphics.css": "73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e",
+    "dist/graphics-recovery.css": "b8510fc245e1ecd242e407fed55f05e39a03846736118e90958746115e4594b2",
+    "dist/tribute-reader.mjs": "41721057480d1c8e9cf8022a1be0b43d80667ee849d182336bc73e8fc6b589a0",
+    "dist/driving.mjs": "aac75102d6df8cb5d38b8888dae464ac54f999eceb89d0aa5a61d38e75dbf026",
+    "dist/felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241",
+    "dist/hayvenhurst-reveal.mjs": "e755264e49235f9bbd7b6a79b5273aefac29c3f7941799c1de77b3719b791095",
+    "dist/exploration-catalog.mjs": "f02227721ef0a33ef2c027d7d3dbc7b89d3f3918aa31a8e313641ad55d5cf5d3",
+    "dist/exploration-progress.mjs": "f13a79a10596b8cd4f78e99cc659e7dceaaf49e3d54a3a4252a5f10921d06fa3",
+    "dist/progress-ui.mjs": "aefc8ee976833c38b3cb7931441858012f67587d501fd7e1964e3d7fad8066d0"
+  },
+  "finalTestSourceHashes": {
+    "tools/check-bike-recovery-input.mjs": "6c2c3af1ed9f3e9149217feac065cef617a47463e036ef7994a2150ed244eca4",
+    "tools/check-driving-hud.mjs": "2e64fe81abba9b9e3a491d4835098542992c9de5738b396b97069abe8181f205",
+    "tools/check-geometry-memory.mjs": "44c11beb2267d2738f1d6b24637ca936f934c1baf1276cd9e11918d0f78bb9c2",
+    "tools/check-graphics-lifecycle.mjs": "a2d9d90ed088facd831179af6965607a744bbc5658243b2d9810afdbcc92bdf3",
+    "tools/check-graphics-renderer.mjs": "e351f43cd9cfad691f882861dcdbb4faad269a06afcd059b75308fd324db9101",
+    "tools/check-hayvenhurst-mailbox.mjs": "5fcdca4db1a42ea2615dfb3ee8ef011ba58dec12b0eb5c61c3193909f7c9631d",
+    "tools/check-mobile-layout.mjs": "17eeb1d4d2388efd4e82ad789d67067b12f61094f1b9ea59d6ec0e407d409377",
+    "tools/check-shop-atlas-memory.mjs": "78fd47362270155c7840f207546412f74ea5a2daea03c8bd9485ba6cf3fe955f",
+    "tools/check-sky-fallback.mjs": "12d673ad3740f97d0b9f02008e3ae6f41e075fa2488d00c98b74eac1beb0b810",
+    "tools/check-space-interaction.mjs": "6633c320dc8449e1bde707009ec724962854ab384a851074a89300ac1d241bb8",
+    "tools/check-static-scene.mjs": "e20f03b39fe16d96b6ebda9dcdbd8387b20d97fd7171da94d69b5d3bc6172ad7",
+    "tools/check-tap-speed-integration.mjs": "e34b900ee6526182df2a7f2998310d21011eb8f1050e7782226ba88ac05024a9",
+    "tools/check-time-travel-flow.mjs": "181d3f2e4403566860d2c679741e01c7e14a7913366b89df6cb864a34f92cd52",
+    "tools/check-touch-controls.mjs": "d281f685fbd2b2b8cba84880cfc5204470ec07b95d8b999d438e5bf952f6da9c",
+    "tools/check-touch-integration.mjs": "30b8ebb03f7119c8a59a2d5942f19ded5b274d73f8a7b9949e19385d7ac1d58b"
+  },
+  "runtimeFootprint": {
+    "newRuntimeFiles": [
+      "dist/geometry-buffers.mjs",
+      "dist/geometry-index.mjs",
+      "dist/graphics-lifecycle.mjs",
+      "dist/graphics-recovery.css",
+      "dist/mobile-controls.css",
+      "dist/touch-controls.mjs",
+      "dist/touch-look-settings.mjs"
+    ],
+    "changedRuntimeByteDelta": 25417,
+    "newImageFontAudioAssets": 0,
+    "automaticQualityDowngrade": false,
+    "originalGraphicsDefault": true,
+    "geometryDetailRemoved": false
+  },
+  "checks": {
+    "geometry": {
+      "status": "PASS",
+      "release": 138,
+      "baselineSourceCommit": "751d61a5737fb6b32037fbf29d937071f3b3405c",
+      "changes": [
+        "Static triangle attributes are deduplicated only when the exact raw Float32 values of all attributes match; original triangle order is retained by an index.",
+        "Static construction buffers use bounded typed chunks, drain directly into final Float32 BufferAttributes, and release each consumed material batch promptly.",
+        "Existing scene geometry, triangles, UV seams, normals, colors, world transforms, and dynamic behavior are preserved."
+      ],
+      "runtimeSourceHashes": {
+        "architecture.mjs": "0606975678af17943235ddaa10b5128be97f36dfa7560394683290fb28409b72",
+        "film-kit.mjs": "adacc60b9d43b498ffd5667c9406a7ab3b69463d737e8333fb0a9237d73a0c99",
+        "geometry-index.mjs": "cba86c505273232a4aadeb747372b97f7ce8355e3fe9fb5931feb1f8aaaa2dad",
+        "geometry-buffers.mjs": "cef7efb58a7cd6411420db04d02c6169b916a04c4b32c5500d20ccb90568d573",
+        "shop-signs.mjs": "fb52b4f2ac57d17ef0c0b80914dcd794ecce99d1e71242c678439a6f5663f745",
+        "world-damage.mjs": "9aa8620c6e9272d7119ad3ad1e032b982ff53082d70688561748bfd2ffb8378c",
+        "retrowave-environment.mjs": "68ec91397510d6b82e2daeb306faeaa12e5c6fb776652dc337011c2862393be6",
+        "modern-galleria.mjs": "afbf5c28bcb09703bb6aba64451df69b616aff8ba015cfd44cbe7c392d1d4a6d",
+        "modern-holiday-court.mjs": "343e1e9709c8f558275749e03ed10551ec8be5cff2733fa219dbb659e6aad8a5",
+        "static-transform.mjs": "c3e521bf45008b2df276f60d0d3d9830798eeaa2595b79a7ec959c423b771fbb",
+        "walk.mjs": "139d963bb5793cae5fc321bd1d379e6d1a056cb3b42e2e90d386f2913ad4cace"
+      },
+      "testSourceHashes": {
+        "tools/check-geometry-memory.mjs": "44c11beb2267d2738f1d6b24637ca936f934c1baf1276cd9e11918d0f78bb9c2",
+        "tools/check-static-scene.mjs": "e20f03b39fe16d96b6ebda9dcdbd8387b20d97fd7171da94d69b5d3bc6172ad7",
+        "resource-inventory.mjs": "9bf3d458149a3f9e0e91436976d05e97a00bdfe8630d93e8c2127931ac1b0fa8"
+      },
+      "geometry": {
+        "initialUniqueBufferBytes": {
+          "baseline": 186604948,
+          "updated": 102170510,
+          "reduced": 84434438,
+          "reductionPercent": 45.24769514686181
+        },
+        "phaseBuffers": [
+          {
+            "phase": "1980s",
+            "beforeBytes": 186604948,
+            "afterBytes": 102170510,
+            "reducedBytes": 84434438
+          },
+          {
+            "phase": "1990s",
+            "beforeBytes": 186604948,
+            "afterBytes": 102170510,
+            "reducedBytes": 84434438
+          },
+          {
+            "phase": "1990s Christmas",
+            "beforeBytes": 188631544,
+            "afterBytes": 104197106,
+            "reducedBytes": 84434438
+          },
+          {
+            "phase": "2000s",
+            "beforeBytes": 195993484,
+            "afterBytes": 111559046,
+            "reducedBytes": 84434438
+          },
+          {
+            "phase": "2000s Christmas and reveal",
+            "beforeBytes": 198708008,
+            "afterBytes": 114273570,
+            "reducedBytes": 84434438
+          },
+          {
+            "phase": "world damage",
+            "beforeBytes": 198708008,
+            "afterBytes": 114273570,
+            "reducedBytes": 84434438
+          },
+          {
+            "phase": "Retrowave",
+            "beforeBytes": 198929192,
+            "afterBytes": 114494754,
+            "reducedBytes": 84434438
+          },
+          {
+            "phase": "repeated eras and Retrowave",
+            "beforeBytes": 198929192,
+            "afterBytes": 114494754,
+            "reducedBytes": 84434438
+          }
+        ],
+        "equality": [
+          "all expanded triangle and line attributes bit-for-bit",
+          "original triangle order",
+          "node, mesh and triangle counts",
+          "material appearance properties",
+          "world transforms and visibility",
+          "actual destruction mask",
+          "repeated era/holiday/Retrowave state"
+        ],
+        "states": [
+          "1980s",
+          "1990s",
+          "1990s Christmas",
+          "2000s",
+          "2000s Christmas and reveal",
+          "world damage",
+          "Retrowave",
+          "repeated eras and Retrowave"
+        ],
+        "syntheticCases": 7,
+        "worldDamageMaskBefore": "aab509eb093aa2d6de618449f1f14ea1f7afea4cee243bc9433fee47b255a589",
+        "worldDamageMaskAfter": "de06e4fa86ed13824b5357700623f4662ee45b359c166f544156f90ff72c3a9d",
+        "comparisonReceipt": "geometry-memory-comparison.json"
+      },
+      "isolatedNodeStartupSample": {
+        "baselinePeakRssBytes": 835571712,
+        "updatedPeakRssBytes": 553709568,
+        "reducedPeakRssBytes": 281862144,
+        "reductionPercent": 33.73284901248548,
+        "baselineBuildMilliseconds": 6351.9908700000005,
+        "updatedBuildMilliseconds": 5663.859072,
+        "method": "Separate Node processes using the same production builders. Peak RSS captured immediately after initial construction, before expanded-geometry comparison snapshots. Canvas painting is stubbed."
+      },
+      "staticSceneRegression": {
+        "status": "PASS",
+        "matrixComparisons": 35655,
+        "dynamicCases": [
+          "glass lift",
+          "express lift",
+          "fries bounce",
+          "arcade motion seat",
+          "Airwolf rotors",
+          "DeLorean flight and body"
+        ],
+        "states": [
+          "1980s initial",
+          "1990s",
+          "1990s Christmas",
+          "2000s",
+          "2000s Christmas",
+          "mailbox reveal",
+          "world damage binding",
+          "repeat era and holiday"
+        ],
+        "rootInitialization": {
+          "sceneMatrixAutoUpdate": false,
+          "worldMatrixAutoUpdate": false
+        },
+        "cachedTransformsInitial": 2140,
+        "sceneNodesInitial": 2519,
+        "drainedFloat32Values": 45211371,
+        "receipt": "static-scene-final.json",
+        "walkBindingNote": "Rerun after final user correction to Camera look default, retaining paused-input guards and movement release on restoration. Geometry and peak-memory measurements remain bound to unchanged relevant sources."
+      },
+      "baseline137ResourceInventory": {
+        "sourceHashes": {
+          "architecture.mjs": "80a8017395ddf48e45043aaa48b049d2333333e97bd3f6eb21ece279ba6d88a9",
+          "film-kit.mjs": "0278cafde52d33592e00094678fb5f565d5d0cb6817d8ca0a27f6b69d73e51ad",
+          "modern-galleria.mjs": "afbf5c28bcb09703bb6aba64451df69b616aff8ba015cfd44cbe7c392d1d4a6d",
+          "modern-holiday-court.mjs": "343e1e9709c8f558275749e03ed10551ec8be5cff2733fa219dbb659e6aad8a5",
+          "static-transform.mjs": "c3e521bf45008b2df276f60d0d3d9830798eeaa2595b79a7ec959c423b771fbb",
+          "walk.mjs": "50dcd450ae262e70d55d21c0210c104df22a19e617b9312e84089bec6226f090"
+        },
+        "initial": {
+          "label": "initial1980s",
+          "canvases": 310,
+          "canvasBaseBytes": 343633652,
+          "allTextureBaseBytes": 379673572,
+          "allTextureGpuWithMips": 505573656,
+          "visibleTextureGpuWithMips": 477111384,
+          "uniqueGeometryBufferBytes": 187228896,
+          "textures": 323,
+          "geometries": 2205,
+          "materials": 1675
+        },
+        "expanded": {
+          "label": "modernChristmas-built",
+          "canvases": 315,
+          "canvasBaseBytes": 358870772,
+          "allTextureBaseBytes": 394648548,
+          "allTextureGpuWithMips": 525540292,
+          "visibleTextureGpuWithMips": 327282828,
+          "uniqueGeometryBufferBytes": 197305360,
+          "textures": 327,
+          "geometries": 2263,
+          "materials": 1733
+        },
+        "largestTextures": [
+          {
+            "names": [
+              "Fashion Square shared names and era anchor lettering"
+            ],
+            "width": 2048,
+            "height": 2176,
+            "baseRgbaBytes": 17825792,
+            "potentialGpuRgbaWithMips": 23767700
+          },
+          {
+            "names": [
+              "Wayfinding and counter labels"
+            ],
+            "width": 2048,
+            "height": 2048,
+            "baseRgbaBytes": 16777216,
+            "potentialGpuRgbaWithMips": 22369620
+          },
+          {
+            "names": [
+              "Storefront lettering"
+            ],
+            "width": 2048,
+            "height": 2048,
+            "baseRgbaBytes": 16777216,
+            "potentialGpuRgbaWithMips": 22369620
+          },
+          {
+            "names": [
+              "Storefront lettering"
+            ],
+            "width": 2048,
+            "height": 2048,
+            "baseRgbaBytes": 16777216,
+            "potentialGpuRgbaWithMips": 22369620
+          },
+          {
+            "names": [
+              "Storefront lettering"
+            ],
+            "width": 2048,
+            "height": 2048,
+            "baseRgbaBytes": 16777216,
+            "potentialGpuRgbaWithMips": 22369620
+          },
+          {
+            "names": [
+              "Shop merchandise and shelf labels"
+            ],
+            "width": 2041,
+            "height": 2041,
+            "baseRgbaBytes": 16662724,
+            "potentialGpuRgbaWithMips": 22210196
+          },
+          {
+            "names": [
+              "Valley College shared complete campus titles"
+            ],
+            "width": 2048,
+            "height": 1536,
+            "baseRgbaBytes": 12582912,
+            "potentialGpuRgbaWithMips": 16777212
+          },
+          {
+            "names": [
+              ""
+            ],
+            "width": 1536,
+            "height": 768,
+            "baseRgbaBytes": 4718592,
+            "potentialGpuRgbaWithMips": 6291448
+          }
+        ],
+        "receipt": "resource-inventory-baseline137.json",
+        "interpretation": "Inventory of production builders, allocated Canvas dimensions, and referenced textures. Referenced textures may not all be uploaded. Visibility is hierarchy visibility, not camera-frustum visibility."
+      },
+      "limitations": [
+        "This is not a measured Safari memory profile or proof of the cause of the reported reload/crash.",
+        "Node peak RSS and single build-time samples do not measure browser frame rate, GPU memory, or device performance.",
+        "Canvas drawing is stubbed in geometry/static tests. Native atlas pixel and UV checks are owned by the separate storefront-atlas receipt.",
+        "Resource inventory uses RGBA8 uncompressed base-size and mip estimates; shadow maps, render targets, framebuffers, shaders, and driver overhead are not included.",
+        "Do not add the inventory categories and claim that total as observed resident browser memory."
+      ]
+    },
+    "shopAtlas": {
+      "release": 138,
+      "productionAllocations": 146,
+      "sheets": 3,
+      "dimensionsBefore": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "dimensionsAfter": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          2048
+        ],
+        [
+          2048,
+          1024
+        ]
+      ],
+      "cellComparisons": 438,
+      "rgbaPixelsCompared": 28704768,
+      "uvSamples": 1314,
+      "redrawnCells": 146,
+      "canvasBackingBytes": {
+        "before": 50331648,
+        "after": 41943040,
+        "saved": 8388608
+      },
+      "estimatedRgbaGpuBytesWithMipmaps": {
+        "before": 67108860,
+        "after": 55924052,
+        "saved": 11184808
+      },
+      "checks": [
+        "All original painted RGBA pixels retained at full density",
+        "Identical geometry UVs address identical pixels",
+        "Same materials, texture count and quality settings",
+        "Power-of-two sheet dimensions",
+        "Bundled-font redraw and retained Canvas sources remain valid"
+      ],
+      "sourceHashes": {
+        "shop-signs.mjs": "fb52b4f2ac57d17ef0c0b80914dcd794ecce99d1e71242c678439a6f5663f745",
+        "baseline/shop-signs.mjs": "20df0b5ef12a6b0c3b2f6a6bd45c3ca30fa998cf91f4085e649038977dfaaf36"
+      },
+      "fonts": {
+        "court-block.woff": "3f8b11595264675e28bfd0b3ecefb3f3b51e4d4fc6ab4f8f098bf02945b1c4f5",
+        "court-script.woff": "882d7382d924b851aea4be70e088078f0899130c2802820154f294cae9c3ad18",
+        "court-geometric.woff": "a456244cab98f95aa504d5539fa478c7a2e0aede4b4f664115feffe1789f43db"
+      },
+      "limitation": "Native Canvas pixel and allocation validation, not a physical Safari memory or GPU benchmark",
+      "status": "PASS"
+    },
+    "touchHelpers": {
+      "status": "PASS",
+      "cases": 195,
+      "checks": [
+        "Secondary touch can own looking while movement is held",
+        "Owner-only movement, cancellation and end",
+        "No stale gesture after pointerup or global cancel",
+        "Tap discrimination with final pointerup coordinates",
+        "Camera look and Drag scene both axes through actual Three projection",
+        "Unchanged mouse/pen signs and sensitivity",
+        "Scoped cancelable contextmenu/selectstart/nonpassive touchstart guards",
+        "Action clicks, keyboard clicks and reader events preserved",
+        "Saved choice outranks later defaults",
+        "Invalid and blocked storage remains usable"
+      ],
+      "touchProjectionSamples": [
+        {
+          "mode": "camera",
+          "gesture": "right",
+          "sceneNDC": {
+            "x": -0.21544038446255268,
+            "y": 0
+          }
+        },
+        {
+          "mode": "camera",
+          "gesture": "left",
+          "sceneNDC": {
+            "x": 0.21544038446255268,
+            "y": 0
+          }
+        },
+        {
+          "mode": "camera",
+          "gesture": "up",
+          "sceneNDC": {
+            "x": 0,
+            "y": -0.18430752692474767
+          }
+        },
+        {
+          "mode": "camera",
+          "gesture": "down",
+          "sceneNDC": {
+            "x": 0,
+            "y": 0.18430752692474767
+          }
+        },
+        {
+          "mode": "camera",
+          "gesture": "up-right",
+          "sceneNDC": {
+            "x": -0.15396301615253152,
+            "y": -0.13130552910035712
+          }
+        },
+        {
+          "mode": "camera",
+          "gesture": "down-left",
+          "sceneNDC": {
+            "x": 0.15396301615253152,
+            "y": 0.13130552910035712
+          }
+        },
+        {
+          "mode": "drag",
+          "gesture": "right",
+          "sceneNDC": {
+            "x": 0.21544038446255268,
+            "y": 0
+          }
+        },
+        {
+          "mode": "drag",
+          "gesture": "left",
+          "sceneNDC": {
+            "x": -0.21544038446255268,
+            "y": 0
+          }
+        },
+        {
+          "mode": "drag",
+          "gesture": "up",
+          "sceneNDC": {
+            "x": 0,
+            "y": 0.18430752692474767
+          }
+        },
+        {
+          "mode": "drag",
+          "gesture": "down",
+          "sceneNDC": {
+            "x": 0,
+            "y": -0.18430752692474767
+          }
+        },
+        {
+          "mode": "drag",
+          "gesture": "up-right",
+          "sceneNDC": {
+            "x": 0.15396301615253152,
+            "y": 0.13130552910035712
+          }
+        },
+        {
+          "mode": "drag",
+          "gesture": "down-left",
+          "sceneNDC": {
+            "x": -0.15396301615253152,
+            "y": -0.13130552910035712
+          }
+        }
+      ],
+      "sourceHashes": {
+        "dist/touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+        "dist/touch-look-settings.mjs": "8d32e18e58f260bcddaabc0b2362d3079cf529c93925fc5a0069b0060c84f7e6",
+        "dist/mobile-controls.css": "0033369539cd6ab93b68ac79f764f1b9a1cd14a6ad804c3fdaa027f1760229c9",
+        "dist/controls-guide.mjs": "09b8695072b8b40c053505e7f2bd4a48d6ed0d22939585a7e3822f3406188974"
+      },
+      "limitations": [
+        "Synthetic event and production camera math checks do not prove iOS suppresses every native long-press menu.",
+        "Responsive and actual game input integration are checked separately."
+      ]
+    },
+    "touchIntegration": {
+      "release": 138,
+      "status": "PASS",
+      "checks": 45,
+      "scope": "Actual production pointer/hold/preference/cleanup bindings, motion branch and camera pose with real Three camera. DOM adapters only; does not emulate native Safari callout UI or WebGL performance.",
+      "details": [
+        "production Camera look default, invalid preference fallback and saved Drag scene priority",
+        "simultaneous movement and secondary touch look, independent release, fresh origin",
+        "same-action multi-touch ownership and nonowner cancellation isolation",
+        "production blur cleanup and clean new input",
+        "production visibility cleanup and clean new input",
+        "production dialog cleanup and clean new input",
+        "production recovery cleanup and clean new input",
+        "paused production KeyW input does not queue movement or change game state",
+        "paused production ArrowUp input does not queue movement or change game state",
+        "paused production ArrowRight input does not queue movement or change game state",
+        "paused production Space input does not queue movement or change game state",
+        "paused production KeyE input does not queue movement or change game state",
+        "paused production KeyF input does not queue movement or change game state",
+        "paused production KeyR input does not queue movement or change game state",
+        "still-view Directory shortcut remains available",
+        "camera right real camera at yaw 0",
+        "camera left real camera at yaw 0",
+        "camera up real camera at yaw 0",
+        "camera down real camera at yaw 0",
+        "camera right real camera at yaw 1.2",
+        "camera left real camera at yaw 1.2",
+        "camera up real camera at yaw 1.2",
+        "camera down real camera at yaw 1.2",
+        "camera right real camera at yaw -2.4",
+        "camera left real camera at yaw -2.4",
+        "camera up real camera at yaw -2.4",
+        "camera down real camera at yaw -2.4",
+        "drag right real camera at yaw 0",
+        "drag left real camera at yaw 0",
+        "drag up real camera at yaw 0",
+        "drag down real camera at yaw 0",
+        "drag right real camera at yaw 1.2",
+        "drag left real camera at yaw 1.2",
+        "drag up real camera at yaw 1.2",
+        "drag down real camera at yaw 1.2",
+        "drag right real camera at yaw -2.4",
+        "drag left real camera at yaw -2.4",
+        "drag up real camera at yaw -2.4",
+        "drag down real camera at yaw -2.4",
+        "native saved preference, reload, both-axis scope and unchanged mouse/pen",
+        "unchanged keyboard turning, secondary-mouse strafe and native hold-button Enter/Space",
+        "camera ladder camera projection and unchanged vehicle/mouse controls",
+        "drag ladder camera projection and unchanged vehicle/mouse controls",
+        "ordinary car and bicycle camera behavior unchanged",
+        "production long-press guard installation and reader/form/action isolation"
+      ],
+      "sourceHashes": {
+        "walk.mjs": "139d963bb5793cae5fc321bd1d379e6d1a056cb3b42e2e90d386f2913ad4cace",
+        "index.html": "40c25eaef977a67eead1434db8871652414d25e158e2ad90d00993eb399e0613",
+        "touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+        "touch-look-settings.mjs": "8d32e18e58f260bcddaabc0b2362d3079cf529c93925fc5a0069b0060c84f7e6",
+        "mobile-controls.css": "0033369539cd6ab93b68ac79f764f1b9a1cd14a6ad804c3fdaa027f1760229c9"
+      }
+    },
+    "graphicsLifecycle": {
+      "status": "PASS",
+      "cases": 28,
+      "checks": [
+        "Initial full-quality buffer uses one combined allocation",
+        "Repeated observer notifications do not reset an unchanged buffer",
+        "A 60-event mobile viewport burst allocates only its final size",
+        "Orientation changes retain the chosen resolution and correct dimensions",
+        "Density-only change resizes once",
+        "Profile shadow changes do not cause a second pixel-ratio allocation",
+        "Original profile restores shadows and full density in one allocation",
+        "An immediate profile/size change cancels stale queued work",
+        "Hidden or zero-sized canvas does not allocate",
+        "Context pause cancels and suppresses pending viewport work",
+        "Explicit recovery can force exactly one fresh buffer",
+        "Externally invalidated drawing buffer is repaired",
+        "Disposal prevents delayed or resumed allocations",
+        "Failed scheduled allocation is reported once without a retry loop",
+        "Existing three-argument graphics-profile behavior remains compatible",
+        "Loss pauses once, clears input and cancels resize, listener order true",
+        "Timeout offers a choice without reloading, rebuilding or automatic fallback, order true",
+        "Deferred restoration retains scene/vehicle identity after Three listener, order true",
+        "Repeated recoverable losses work; unsolicited restore events do not rerun recovery, order true",
+        "Loss pauses once, clears input and cancels resize, listener order false",
+        "Timeout offers a choice without reloading, rebuilding or automatic fallback, order false",
+        "Deferred restoration retains scene/vehicle identity after Three listener, order false",
+        "Repeated recoverable losses work; unsolicited restore events do not rerun recovery, order false",
+        "Recovery exception remains paused with explicit failure status",
+        "A restore event with a still-lost context cannot resume gameplay",
+        "New loss cancels a queued stale restoration",
+        "Manual still-view choice cancels pending restoration permanently and runs once",
+        "Lifecycle disposal cancels deferred recovery and loss handlers"
+      ],
+      "sourceHashes": {
+        "dist/graphics-lifecycle.mjs": "cc67605b7c0b92eede6b90762aac7e5b49e962e20675ceccec04d68296c48f8c",
+        "dist/graphics-renderer.mjs": "6f68870e48a253731c002f6021587da8ebaa231b785a190dae53edaa79cbc3a8",
+        "dist/graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+        "dist/vendor/three.module.min.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+      },
+      "limits": [
+        "Deterministic event and renderer adapters do not reproduce Safari process termination, physical GPU recovery or device memory limits."
+      ],
+      "references": [
+        "https://registry.khronos.org/webgl/specs/latest/1.0/",
+        "https://threejs.org/docs/pages/WebGLRenderer",
+        "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextrestored_event"
+      ]
+    },
+    "graphicsRenderer": {
+      "status": "PASS",
+      "cases": 24,
+      "checks": [
+        "original at DPR 1 is stable",
+        "original at DPR 1.5 is stable",
+        "original at DPR 2 is stable",
+        "original at DPR 3 is stable",
+        "balanced at DPR 1 is stable",
+        "balanced at DPR 1.5 is stable",
+        "balanced at DPR 2 is stable",
+        "balanced at DPR 3 is stable",
+        "performance at DPR 1 is stable",
+        "performance at DPR 1.5 is stable",
+        "performance at DPR 2 is stable",
+        "performance at DPR 3 is stable",
+        "All profiles round-trip and follow display density",
+        "Production initialization and resize preserve scene for original",
+        "Production context recovery preserves pose/world and resets time for original",
+        "Production manual fallback prevents late automatic recovery for original",
+        "Production initialization and resize preserve scene for balanced",
+        "Production context recovery preserves pose/world and resets time for balanced",
+        "Production manual fallback prevents late automatic recovery for balanced",
+        "Production initialization and resize preserve scene for performance",
+        "Production context recovery preserves pose/world and resets time for performance",
+        "Production manual fallback prevents late automatic recovery for performance",
+        "Production HUD open/change/close at 3D available=true",
+        "Production HUD open/change/close at 3D available=false"
+      ],
+      "sourceHashes": {
+        "dist/graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+        "dist/graphics-renderer.mjs": "6f68870e48a253731c002f6021587da8ebaa231b785a190dae53edaa79cbc3a8",
+        "dist/graphics-lifecycle.mjs": "cc67605b7c0b92eede6b90762aac7e5b49e962e20675ceccec04d68296c48f8c",
+        "dist/walk.mjs": "139d963bb5793cae5fc321bd1d379e6d1a056cb3b42e2e90d386f2913ad4cace",
+        "dist/render-depth.mjs": "4ca982b8fa3909e6398611d3551153bb24a557c81dac0ed7d7bdd80eb8034962"
+      },
+      "limits": [
+        "Renderer adapter tests state and avoided allocations, not actual GPU frame rate."
+      ]
+    },
+    "bikeRecovery": {
+      "status": "PASS",
+      "cases": 19,
+      "checks": [
+        "Recovery rejects direct mount tap",
+        "Recovery rejects direct push tap",
+        "Recovery rejects direct remount tap",
+        "Recovery rejects direct lock tap",
+        "Recovery rejects direct sample tap",
+        "Recovery rejects direct park tap",
+        "Still views rejects direct mount tap",
+        "Still views rejects direct push tap",
+        "Still views rejects direct remount tap",
+        "Still views rejects direct lock tap",
+        "Still views rejects direct sample tap",
+        "Still views rejects direct park tap",
+        "Ready renderer retains direct mount action",
+        "Ready renderer retains direct push action",
+        "Ready renderer retains direct remount action",
+        "Ready renderer retains direct lock action",
+        "Ready renderer retains direct sample action",
+        "Ready renderer retains direct park and safe dismount",
+        "A fresh post-recovery tap works without replaying a paused tap"
+      ],
+      "sourceHashes": {
+        "dist/walk.mjs": "139d963bb5793cae5fc321bd1d379e6d1a056cb3b42e2e90d386f2913ad4cace",
+        "dist/bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0"
+      },
+      "limits": [
+        "Exercises production direct button handlers and real trip state; no physical browser or GPU test."
+      ]
+    },
+    "inputRegressions": {
+      "status": "PASS",
+      "sourceHashes": {
+        "walk.mjs": "139d963bb5793cae5fc321bd1d379e6d1a056cb3b42e2e90d386f2913ad4cace",
+        "index.html": "40c25eaef977a67eead1434db8871652414d25e158e2ad90d00993eb399e0613",
+        "touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+        "touch-look-settings.mjs": "8d32e18e58f260bcddaabc0b2362d3079cf529c93925fc5a0069b0060c84f7e6",
+        "mobile-controls.css": "0033369539cd6ab93b68ac79f764f1b9a1cd14a6ad804c3fdaa027f1760229c9",
+        "controls-guide.mjs": "09b8695072b8b40c053505e7f2bd4a48d6ed0d22939585a7e3822f3406188974"
+      },
+      "results": [
+        {
+          "name": "space-interaction",
+          "status": "PASS",
+          "receipt": "space-interaction-check.json",
+          "log": "space-interaction-final.log",
+          "checks": 28
+        },
+        {
+          "name": "mailbox",
+          "status": "PASS",
+          "receipt": "mailbox-check.json",
+          "log": "mailbox-final.log",
+          "checks": 43
+        },
+        {
+          "name": "rope",
+          "status": "PASS",
+          "receipt": "rope-check.json",
+          "log": "rope-final.log",
+          "checks": 11,
+          "ropes": 2
+        },
+        {
+          "name": "driving-hud",
+          "status": "PASS",
+          "receipt": "driving-hud-check.json",
+          "log": "driving-hud-final.log",
+          "brakeCases": 14,
+          "vehicleProfiles": 7,
+          "hudStates": 4
+        },
+        {
+          "name": "tap-speed",
+          "status": "PASS",
+          "receipt": "tap-speed-check.json",
+          "log": "tap-speed-final.log"
+        }
+      ]
+    },
+    "browser": {
+      "release": 138,
+      "status": "PASS",
+      "layoutCases": 42,
+      "interactionCases": 5,
+      "scope": "Production HTML, all linked stylesheets, real Graphics/Controls/touch settings modules, actual openPanel/recovery/guard bindings and production-controller HUD fixtures. One sequential native iframe. Coarse-pointer media conditions explicitly simulated for phone sizes; production CSS declarations unchanged.",
+      "sourceHashes": {
+        "dist/index.html": "40c25eaef977a67eead1434db8871652414d25e158e2ad90d00993eb399e0613",
+        "dist/walk.mjs": "139d963bb5793cae5fc321bd1d379e6d1a056cb3b42e2e90d386f2913ad4cace",
+        "dist/graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+        "dist/touch-look-settings.mjs": "8d32e18e58f260bcddaabc0b2362d3079cf529c93925fc5a0069b0060c84f7e6",
+        "dist/touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+        "dist/controls-guide.mjs": "09b8695072b8b40c053505e7f2bd4a48d6ed0d22939585a7e3822f3406188974",
+        "dist/style.css": "488f2e81241286b6493caf84ed9f3eb6271cb109306284b00525b3a9b8496910",
+        "dist/progress.css": "117e874672d16600931273ca8ee11bc7210c14bf990991a02a68008f3169d516",
+        "dist/graphics.css": "73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e",
+        "dist/mobile-controls.css": "0033369539cd6ab93b68ac79f764f1b9a1cd14a6ad804c3fdaa027f1760229c9",
+        "dist/graphics-recovery.css": "b8510fc245e1ecd242e407fed55f05e39a03846736118e90958746115e4594b2"
+      },
+      "states": [
+        "ordinary",
+        "drive",
+        "flight",
+        "gym",
+        "graphics",
+        "controls",
+        "recovery"
+      ],
+      "viewports": [
+        {
+          "viewport": "1366x768",
+          "touch": false,
+          "minimumSceneHeight": 628.625
+        },
+        {
+          "viewport": "390x844",
+          "touch": true,
+          "minimumSceneHeight": 622
+        },
+        {
+          "viewport": "320x640",
+          "touch": true,
+          "minimumSceneHeight": 370
+        },
+        {
+          "viewport": "768x1024",
+          "touch": true,
+          "minimumSceneHeight": 842.46875
+        },
+        {
+          "viewport": "844x390",
+          "touch": true,
+          "minimumSceneHeight": 225
+        },
+        {
+          "viewport": "932x430",
+          "touch": true,
+          "minimumSceneHeight": 265
+        }
+      ],
+      "errors": [],
+      "visualReview": [
+        "320x640 ordinary: logo and Directory no longer overlap; movement pad and footer remain accessible",
+        "390x844 Controls: swipe preference is visible and readable",
+        "844x390 flight: touch pad, flight actions and header remain separated"
+      ],
+      "limitations": [
+        "No WebGL is available in the review browser.",
+        "Native iPhone callout menus, real device safe-area insets, sustained Safari stability and GPU performance are not emulated.",
+        "The contextual HUD uses production-controller fixtures; only the media conditions are explicitly simulated."
+      ],
+      "fixtureDataHashes": {
+        "driving": "f639bfae326d3e9e35beeb1df7e6be84a9f370138afb4c2d45910f49175be888",
+        "rope": "c09dbc7778f3d8d80c8d4c4c19d4531f7ed523f20c456c720dec0998ccb68396"
+      }
+    }
+  },
+  "fallbackRegression": {
+    "status": "PASS",
+    "summary": "51 neighborhood crops;113 road-era crops across31 three-era views and10 classic pairs;20 suppression cases;36 regular sky crops;12 Retrowave crops;19 stale views suppressed;75 locked mailbox/house and48 surrounding-view cases;both indoor shops in3 eras and Christmas unchanged."
+  },
+  "limitations": [
+    "No physical iPhone or Safari GPU test was available.",
+    "The screenshot does not prove the cause of browser process failure.",
+    "Isolated Node RSS with Canvas painting stubbed is not total browser or GPU memory.",
+    "Canvas and potential GPU estimates must not be added to RSS changes as one measured total.",
+    "Recoverable WebGL context loss is handled; whole browser/OS process termination cannot deliver recovery events.",
+    "The browser layout fixture simulates coarse-pointer media only; native iOS menus and safe-area insets remain device checks."
+  ]
+}

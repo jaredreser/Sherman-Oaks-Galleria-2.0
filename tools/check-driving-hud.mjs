@@ -55,6 +55,8 @@ const foundation=flowSource.slice(0,flowSource.indexOf(boundary))
  .replaceAll('import.meta.url',JSON.stringify(flowURL.href));
 const {harness,controller,source}=await import('data:text/javascript;base64,'+Buffer.from(foundation+'\nexport {harness,controller,source};').toString('base64'));
 const {ctx:e,get,flow:f}=harness();
+// Touch holds are available only after the renderer is ready in production.
+e.ready=true;
 e.moveLabels=vm.runInContext('('+source.match(/^const moveLabels=([^\n]+);$/m)[1]+')',e);
 let clock=1000;e.performance.now=()=>clock;
 const keyup=source.match(/^window\.addEventListener\('keyup',[^\n]+/m)?.[0];assert(keyup);

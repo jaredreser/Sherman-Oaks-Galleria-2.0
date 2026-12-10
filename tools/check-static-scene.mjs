@@ -11,7 +11,7 @@ const dist=resolve(process.argv[2]||fileURLToPath(new URL('../dist',import.meta.
 const mod=name=>import(pathToFileURL(resolve(dist,name)).href);
 const T=await mod('vendor/three.module.min.js');
 const optimized=existsSync(resolve(dist,'static-transform.mjs'));
-const sourceFiles=['architecture.mjs','film-kit.mjs','modern-galleria.mjs','modern-holiday-court.mjs','static-transform.mjs','walk.mjs'];
+const sourceFiles=['architecture.mjs','film-kit.mjs','modern-galleria.mjs','modern-holiday-court.mjs','static-transform.mjs','geometry-index.mjs','geometry-buffers.mjs','walk.mjs'];
 const sourceSnapshot=()=>Object.fromEntries(sourceFiles.filter(name=>existsSync(resolve(dist,name))).map(name=>[name,createHash('sha256').update(readFileSync(resolve(dist,name))).digest('hex')]));
 const sourceHashes=sourceSnapshot(),walkSource=readFileSync(resolve(dist,'walk.mjs'),'utf8');
 if(optimized){
@@ -30,6 +30,15 @@ globalThis.document={createElement(tag){
 // Observe consumed construction arrays without retaining them or changing
 // their lifetimes. Numbers count actual array slots, not inferred heap bytes.
 const releasedArrays=new WeakSet();let releasedNumbers=0,releasedArrayCount=0;
+let drainedNumbers=0,restoreDrain=()=>{};
+if(existsSync(resolve(dist,'geometry-buffers.mjs'))){
+ const {Float32Builder}=await mod('geometry-buffers.mjs'),drain=Float32Builder.prototype.drain;
+ Float32Builder.prototype.drain=function(){
+  const count=this.length,result=drain.call(this);drainedNumbers+=count;
+  assert.equal(this.chunks.length,0);assert.equal(this.tail,null);return result;
+ };
+ restoreDrain=()=>{Float32Builder.prototype.drain=drain};
+}
 function observeBatch(value){
  if(!value||typeof value!=='object')return;
  if(value.batch instanceof Map)for(const batch of value.batch.values())observeBatch(batch);
@@ -40,7 +49,9 @@ function observeBatch(value){
  }
 }
 const clear=Map.prototype.clear;
+const remove=Map.prototype.delete;
 Map.prototype.clear=function(){for(const value of this.values())observeBatch(value);return clear.call(this)};
+Map.prototype.delete=function(key){observeBatch(this.get(key));return remove.call(this,key)};
 const [{buildMall},{createMotorcars},{createExecutiveLift},{worldDamage},{fleetHomes}]=await Promise.all([
  mod('architecture.mjs'),mod('motorcars.mjs'),mod('valley-executive.mjs'),mod('world-damage.mjs'),mod('driving.mjs')
 ]);
@@ -89,7 +100,7 @@ const phases=[];
 function capture(label){
  verifyMatrices(label);globalThis.gc?.();
  phases.push({label,...snapshot(),heapUsed:globalThis.gc?process.memoryUsage().heapUsed:null,
-  releasedArrayCount,releasedNumbers});
+  releasedArrayCount,releasedNumbers,drainedNumbers});
 }
 capture('1980s initial');
 const initial=snapshot();
@@ -122,13 +133,16 @@ capture('repeat era and holiday');
 assert.equal(phases.at(-1).geometry,retained.geometry,'Repeated modes do not rebuild geometry or instanced data');
 assert.equal(phases.at(-1).nodes,retained.nodes,'Repeated modes do not accumulate scene nodes');
 assert.equal(phases.at(-1).releasedNumbers,phases.at(-2).releasedNumbers,'No consumed geometry batches are recreated on repeated modes');
+assert.equal(phases.at(-1).drainedNumbers,phases.at(-2).drainedNumbers,'No consumed typed chunks are recreated on repeated modes');
 assert.equal(initial.triangles,phases[0].triangles);
 if(optimized){
  assert(initial.cached>2000,'Known static batches should avoid repeat composition');
  assert(matrixCalls<500000,'Fewer than 500 local recompositions per camera redraw');
- assert(releasedNumbers>20000000,'Consumed numeric construction arrays should be released');
+ assert(releasedNumbers+drainedNumbers>20000000,'Consumed numeric construction arrays and typed chunks should be released');
 }
 Map.prototype.clear=clear;
+Map.prototype.delete=remove;
+restoreDrain();
 assert.deepEqual(sourceSnapshot(),sourceHashes,'Production source stayed unchanged during the audit');
 console.log(JSON.stringify({status:'PASS',optimized,sourceHashes,rootInitialization:{sceneMatrixAutoUpdate:!optimized,worldMatrixAutoUpdate:!optimized},phases,dynamicCases,matrixComparisons,
  matrixBenchmark:{frames:1000,matrixCalls,matrixMilliseconds,description:'Isolated CPU matrix update workload; not browser GPU or FPS.'}},null,2));

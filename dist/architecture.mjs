@@ -13,6 +13,8 @@ import {buildAuditorium} from './auditorium.mjs';
 import {pacificAuditorium} from './plan.mjs';
 import * as T from './vendor/three.module.min.js';
 import {cacheStaticTransform} from './static-transform.mjs';
+import {indexExactGeometry} from './geometry-index.mjs';
+import {Float32Builder,consumeFloat32} from './geometry-buffers.mjs';
 import {overlayDepth} from './render-depth.mjs';
 import {cabinetArtFor} from './arcade-art.mjs';
 import {castleArcadeBounds,castleArcadeFloor,castleArcadeCabinets,castleArcadeFeatures} from './castle-arcade-plan.mjs';
@@ -142,7 +144,7 @@ export function buildMall(worldScene) {
  const palette=[0x304842,0x744943,0x453c42,0x645343,0x506677,0x765343,0x3a4e58].map((c,i)=>material('interior'+i,c));
  const goods=[0xc88859,0x6a9391,0xccad7d,0xb35b54,0xeee0bd,0x809073,0x687c8e].map((c,i)=>material('goods'+i,c));
  function add(geo,mat,position=new T.Vector3(),rotation=new T.Quaternion(),scale=new T.Vector3(1,1,1)){
-  if(!batches.has(mat))batches.set(mat,{p:[],n:[],uv:[]});
+  if(!batches.has(mat))batches.set(mat,{p:new Float32Builder(),n:new Float32Builder(),uv:new Float32Builder()});
   const b=batches.get(mat), matrix=new T.Matrix4().compose(position,rotation,scale), normal=new T.Matrix3().getNormalMatrix(matrix);
   const {position:p,normal:n,uv}=geo.attributes, idx=geo.index, len=idx?idx.count:p.count,v=new T.Vector3();
   for(let i=0;i<len;i++){
@@ -1124,8 +1126,11 @@ export function buildMall(worldScene) {
  }
  function emit(source,parent,castShadows=true){
   for(const [m,b] of source){
-   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
-   if(b.colors)g.setAttribute('color',new T.Float32BufferAttribute(b.colors,3));
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(consumeFloat32(b.p),3));g.setAttribute('normal',new T.BufferAttribute(consumeFloat32(b.n),3));g.setAttribute('uv',new T.BufferAttribute(consumeFloat32(b.uv),2));
+   if(b.colors)g.setAttribute('color',new T.BufferAttribute(consumeFloat32(b.colors),3));
+   // This batch has its own typed copy now. Release its temporary arrays
+   // before indexing and processing the next material, reducing startup peak.
+   source.delete(m);indexExactGeometry(g);
    // Exact local bounds let nearby-story raycasts reject unrelated batches
    // before testing their triangles. The rendered geometry stays unchanged.
    g.computeBoundingBox();g.computeBoundingSphere();const mesh=cacheStaticTransform(new T.Mesh(g,m));mesh.castShadow=castShadows&&!m.transparent&&m!==signMat;mesh.receiveShadow=!m.transparent;

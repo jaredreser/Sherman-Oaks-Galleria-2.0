@@ -1,0 +1,6 @@
+#galleria-window #graphics-recovery{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(470px,calc(100% - 28px));max-height:calc(100% - 20px);overflow:auto;z-index:5;padding:18px;border:1px solid #f0c7a6;border-left:4px solid var(--brand-orange);border-radius:6px;background:#174b3df5;color:#fff8e9;box-shadow:0 8px 36px #10251c44;font:16px/1.45 Arial,sans-serif}
+#galleria-window #graphics-recovery-message{font-weight:700}
+#galleria-window #graphics-recovery-detail{margin-top:8px}
+#galleria-window .graphics-recovery-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#galleria-window .graphics-recovery-actions button{min-height:44px;padding:9px 12px;border:1px solid #fff8;border-radius:4px;background:#fcf8ec;color:var(--brand-green);font-weight:700}
+#galleria-window .graphics-recovery-actions button:hover{background:#e9eedf}

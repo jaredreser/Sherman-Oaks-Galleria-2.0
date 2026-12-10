@@ -448,13 +448,20 @@ export function createShopSigns(){
   id=Number(id);name=retailTenantName(id,name,era);
   const index=entries.length,slot=index%capacity;
   if(slot===0){
-   const c=document.createElement('canvas');c.width=c.height=sheetSize;
+   const c=document.createElement('canvas');c.width=sheetSize;c.height=cellH;
    const tex=new T.CanvasTexture(c);tex.name='Storefront lettering';tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
-   sheets.push({ctx:c.getContext('2d'),tex,mat:new T.MeshBasicMaterial({map:tex,toneMapped:false,...overlayDepth})});
+   sheets.push({canvas:c,entries:[],ctx:c.getContext('2d'),tex,mat:new T.MeshBasicMaterial({map:tex,toneMapped:false,...overlayDepth})});
   }
   const sheet=sheets[sheets.length-1],px=(slot%columns)*cellW,py=Math.floor(slot/columns)*cellH;
+  // Only retain the rows this sheet uses. Power-of-two growth keeps WebGL1
+  // uploads at the original pixel density, including on font redraw/restore.
+  const height=2**Math.ceil(Math.log2(py+cellH));
+  if(height!==sheet.canvas.height){sheet.canvas.height=height;sheet.entries.forEach(paint);}
+  // Existing geometry uses the full 2048px sheet coordinates. This transform
+  // maps those same pixels into the shorter backing canvas without new UVs.
+  sheet.tex.repeat.y=sheetSize/height;sheet.tex.offset.y=1-sheet.tex.repeat.y;
   const entry={id,name,face,era,width:cellH*aspect,style:storefrontTreatment(id,era),sheet,px,py};
-  entries.push(entry);paint(entry);sheet.tex.needsUpdate=true;
+  entries.push(entry);sheet.entries.push(entry);paint(entry);sheet.tex.needsUpdate=true;
   return {mat:sheet.mat,u:(px+1)/sheetSize,v:1-(py+cellH-1)/sheetSize,du:(cellW-2)/sheetSize,dv:(cellH-2)/sheetSize};
  }
  return {allocate,redraw(){entries.forEach(paint);for(const sheet of sheets)sheet.tex.needsUpdate=true}};

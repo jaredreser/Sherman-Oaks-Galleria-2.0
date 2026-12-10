@@ -1,0 +1,61 @@
+/* Hold/drag surfaces are game input. Readers and ordinary action buttons keep
+   their native selection, scrolling, and synthesized click behavior. */
+#galleria-window #walk,#galleria-window .touchpad,#galleria-window [data-flight],#galleria-window #canyon-left,#galleria-window #canyon-right,#galleria-window #pinball-left,#galleria-window #pinball-right,#galleria-window #photo-hold{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#galleria-window .touchpad button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#galleria-window #touch-look-hint,#galleria-window #touch-look-settings,#galleria-window .controls-touch-intro{display:none}
+#galleria-window #touch-look-settings{margin:0 0 18px;padding:14px;border:1px solid #adbba7;border-left:4px solid var(--brand-orange);border-radius:5px;background:#f1f0e3}
+#galleria-window #touch-look-settings legend{font-size:16px;font-weight:700;padding:0 6px}
+#galleria-window #touch-look-settings label{display:block;font-size:15px;font-weight:700;margin-bottom:7px}
+#galleria-window #touch-look-mode{appearance:none;min-height:44px;max-width:100%;padding:8px 34px 8px 12px;border:1px solid var(--brand-green);border-radius:4px;color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23174b3d' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;font:16px Arial,sans-serif}
+#galleria-window #touch-look-status{margin:9px 0 0;font-size:15px;line-height:1.45}
+@media(pointer:coarse),(max-width:620px){
+ #galleria-window .touchpad{right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:4px}
+ #galleria-window .touchpad button{font-size:17px}
+ #galleria-window .touchpad button:active{color:var(--ink);background:var(--brand-orange);border-color:#fff8e9}
+ #galleria-window .location{max-width:none;left:max(18px,env(safe-area-inset-left,0px));right:calc(176px + env(safe-area-inset-right,0px));bottom:max(17px,env(safe-area-inset-bottom,0px))}
+ #galleria-window .location button{min-height:44px}
+ #galleria-window #touch-look-settings{display:block}
+ #galleria-window .controls-touch-intro{display:inline}
+ #galleria-window .controls-desktop-intro{display:none}
+ #galleria-window #touch-look-hint{display:block;position:absolute;top:14px;left:max(14px,env(safe-area-inset-left,0px));max-width:calc(100% - 90px);padding:8px 11px;border:1px solid #ffffff70;border-radius:4px;background:#174b3de0;color:#fff8e9;font-size:14px;line-height:1.4;pointer-events:none;z-index:1}
+ #galleria-window .view:has(#loading:not([hidden]),#car-controls:not([hidden]),#bike-controls:not([hidden]),#gym-rope-controls:not([hidden]),#tower-controls:not([hidden]),#lift-controls:not([hidden]),#hayvenhurst-mailbox-action:not([hidden]),#screen-portal-hint:not([hidden]),#time-travel-notice:not([hidden])) #touch-look-hint{display:none}
+ #galleria-window #help,#galleria-window #directory,#galleria-window #graphics{min-height:44px}
+ #galleria-window #galleria-logo,#galleria-window #progress-meter,#galleria-window .footbutton{min-height:44px}
+ #galleria-window .mast:has(#graphics) #street-switch,#galleria-window .mast:has(#graphics) #time-choice,#galleria-window .mast:has(#graphics) .era-switch button{min-height:44px}
+ #galleria-window #help{min-width:44px}
+ #galleria-window .mast:has(#graphics){padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+ #galleria-window>footer{padding-bottom:max(4px,env(safe-area-inset-bottom,0px))}
+}
+#galleria-window.filming #touch-look-hint{display:none}
+/* Six small tracks let the three rows share space without squeezing the logo
+   beneath Directory when a narrower bottom-row select needs more width. */
+@media(max-width:535px){
+ #galleria-window .mast:has(#graphics){grid-template-columns:repeat(5,minmax(0,1fr)) 44px;grid-template-areas:"identity identity identity directory directory help" "era era era era era era" "street street graphics graphics light light"}
+}
+@media(max-width:360px){
+ #galleria-window .mast:has(#graphics) #directory{padding-inline:6px;gap:3px}
+ #galleria-window .mast:has(#graphics) #directory .map-glyph{font-size:18px}
+}
+/* Free more of a short landscape viewport without removing any HUD action. */
+@media(max-height:500px) and (min-width:600px) and (max-width:1180px){
+ #galleria-window{min-height:0}
+ #galleria-window .mast:has(#graphics){grid-template-columns:minmax(0,1fr) auto auto auto auto;grid-template-areas:"identity identity era era era" "street light directory graphics help";gap:4px 6px;padding:5px max(10px,env(safe-area-inset-right,0px)) 5px max(10px,env(safe-area-inset-left,0px))}
+ #galleria-window .mast:has(#graphics) .identity{gap:6px}
+ #galleria-window .mast:has(#graphics) h1{font-size:28px}
+ #galleria-window .mast:has(#graphics) .mark{width:29px;height:29px}
+ #galleria-window .mast:has(#graphics) .locality{font-size:9px}
+ #galleria-window .mast:has(#graphics) .era-switch{justify-self:end}
+ #galleria-window .mast:has(#graphics) .era-switch button{min-width:48px;min-height:44px;padding:3px 6px}
+ #galleria-window .mast:has(#graphics) .era-switch span{font-size:17px}
+ #galleria-window .mast:has(#graphics) #street-switch{justify-self:start;min-height:44px}
+ #galleria-window .mast:has(#graphics) #time-choice{justify-self:start;min-height:44px}
+ #galleria-window .mast:has(#graphics) #directory,#galleria-window .mast:has(#graphics) #graphics{min-height:44px;padding:7px 9px;font-size:14px}
+ #galleria-window .mast:has(#graphics) #help{min-width:44px;min-height:44px;width:44px;height:44px}
+ #galleria-window>footer:has(#progress-meter){min-height:47px;padding-block:3px}
+ #galleria-window>footer .hint,#galleria-window>footer .walk-status{display:none}
+ #galleria-window>footer .foot-actions{flex-wrap:nowrap;gap:12px}
+ #galleria-window #touch-look-hint{display:none}
+ #galleria-window .location{bottom:10px}
+ #galleria-window .location h2{font-size:27px}
+ #galleria-window #car-controls{max-width:min(500px,calc(100% - 184px))}
+}

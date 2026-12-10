@@ -78,7 +78,7 @@ function flushImages(){
  }
 }
 const e={console,Image:ImageAdapter,ResizeObserver:class{observe(){}},$,
- ready:true,graphicsSettings:{refresh(state){assert.equal(state.available,false)}},
+ ready:true,usingStillViews:false,graphicsViewport:null,graphicsLifecycle:null,graphicsSettings:{refresh(state){assert.equal(state.available,false)}},
  root:{dataset:{fallbackViews:'./photo-views/fallback.webp'}},canvas:{},redrawStill:null,
  finishChoice:{value:'photo'},timeChoice:{value:'day'},viewId:'intersection',x:0,z:0,y:0,
  places,modernPlaces,retailRooms,suiteName,grid,roofAccess,roofSkylight,roofServiceLanding,movieById,

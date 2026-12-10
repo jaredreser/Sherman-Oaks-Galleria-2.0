@@ -67,6 +67,7 @@ import {regionalAccessStops,regionalAccessRoadAt} from '../dist/regional-access-
 import {genestaPark,genestaParkContains} from '../dist/genesta-park-plan.mjs';
 import * as hayvenhurstReveal from '../dist/hayvenhurst-reveal.mjs';
 import {setHudProperty,setHudAttribute} from '../dist/hud-updates.mjs';
+import {createLookGesture,lookDelta} from '../dist/touch-controls.mjs';
 
 const source=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
 const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
@@ -79,7 +80,9 @@ function controller(name,arrow=false){
  assert(start>=0,'Missing production controller '+name);
  // Preserve complete production bodies, including one-line functions, nested
  // blocks, quoted text and comments. These controller bodies use no templates.
- const opening=source.indexOf('{',start);
+ // Named controllers may destructure their parameter (for example recovery
+ // status). Its brace is not the beginning of the function body.
+ const opening=source.indexOf('{',arrow?start:source.indexOf(')',start)+1);
  const semicolon=source.indexOf(';',start);
  if(arrow&&semicolon<opening)return source.slice(start,semicolon+1);
  let depth=0,quote=null,comment=null;
@@ -105,9 +108,14 @@ const names=['travelNotice','syncTimeControls','walkHeight','enterWilderness','l
  'atHayvenhurstMailbox','openHayvenhurstMailbox',
  'onTowerRoof','inTowerLobby','setTowerCabin','syncViewChoice','updateTowerControls','useTowerLift','isOutside','streetLocation','nearestPlace','updateLift',
  'advanceTowerRide','arriveTower','stopTowerRide','chooseView',
- 'syncBike','bikePose','leaveBike','updateBikePad','bikePrompt','useBike','atCastleArcade','linkedPlace','positionCarCamera'];
-const pointerBinding=source.match(/^canvas\.addEventListener\('pointermove',e=>\{[\s\S]+?^\}\);/m)?.[0];
-assert(pointerBinding,'The production look-drag handler must exist');
+ 'syncBike','bikePose','leaveBike','updateBikePad','bikePrompt','useBike','atCastleArcade','linkedPlace','positionCarCamera',
+ 'graphicsContextLost','pauseGraphics','showGraphicsRecovery'];
+const pointerStart=source.indexOf("canvas.addEventListener('mousedown'"),pointerEnd=source.indexOf('const clampPitch=',pointerStart);
+assert(pointerStart>=0&&pointerEnd>pointerStart,'The production pointer bindings must exist');
+const pointerBinding=source.slice(pointerStart,pointerEnd);
+assert(pointerBinding.includes("canvas.addEventListener('pointerup'")&&pointerBinding.includes('lookGesture.end(e)'),'Use complete production pointer ownership and release handlers');
+const cleanupBindings=[source.match(/^window\.addEventListener\('blur',releaseMovement\);/m)?.[0],source.match(/^document\.addEventListener\('visibilitychange',[^\n]*releaseMovement[^\n]+/m)?.[0]];
+assert(cleanupBindings.every(Boolean),'The production background cleanup bindings must exist');
 const eraBindings=[
  source.match(/^for\(const button of eraButtons\)button\.onclick=[^\n]+/m)?.[0],
  source.match(/^finishChoice\.onchange=[^\n]+/m)?.[0],
@@ -130,7 +138,7 @@ const mailboxStateBinding=source.match(/^setHayvenhurstRevealed\(progress\.has\(
 const mailboxActionBinding=source.match(/^\$\('hayvenhurst-mailbox-action'\)\.onclick=[^\n]+/m)?.[0];
 assert(mailboxStopBinding&&mailboxStateBinding&&mailboxActionBinding,'The production mailbox bookmark, saved-state initialization and button binding must exist');
 const controllerSource=inputHelpers+'\n'+mailboxStopBinding.replace('const hayvenhurstMailboxStop=','globalThis.hayvenhurstMailboxStop=')+'\n'+mailboxStateBinding+'\n'+visitBindings.join('\n')+'\n'+names.map(name=>controller(name)).join('\n')+'\n'+controller('bikeAvailable',true)+'\n'+controller('go',true)+'\n'+eraBindings.join('\n')+'\n'+mailboxActionBinding+
- '\n'+arcadeBindings.join('\n')+'\n'+pointerBinding+'\n'+controller('updateLabels').replace('function updateLabels(','function actualUpdateLabels(')+
+ '\n'+arcadeBindings.join('\n')+'\n'+pointerBinding+'\n'+cleanupBindings.join('\n')+'\n'+controller('updateLabels').replace('function updateLabels(','function actualUpdateLabels(')+
  '\nglobalThis.flow={'+[...names,'bikeAvailable','go','actualUpdateLabels'].join(',')+'};';
 
 function classes(){
@@ -145,7 +153,10 @@ function element(id=''){
  return {id,hidden:false,disabled:false,value:'',textContent:'',dataset:{},style:{},classList:classes(),
   setAttribute:(name,value)=>attributes.set(name,String(value)),getAttribute:name=>attributes.get(name),removeAttribute:name=>attributes.delete(name),
   addEventListener(type,listener){if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(listener)},
-  dispatchEvent(event){for(const listener of listeners.get(event.type)||[])listener(event);return true},
+  removeEventListener(type,listener){const list=listeners.get(type);if(list)listeners.set(type,list.filter(fn=>fn!==listener))},
+  dispatchEvent(event){this['on'+event.type]?.(event);for(const listener of listeners.get(event.type)||[])listener(event);return true},
+  setPointerCapture(id){(this.pointerCaptures??=new Set()).add(id)},
+  releasePointerCapture(id){this.pointerCaptures?.delete(id)},hasPointerCapture(id){return !!this.pointerCaptures?.has(id)},
   focus(){},querySelector(selector){
    const value=selector.match(/^\[value="([^"]+)"\]$/)?.[1];
    assert(value,'Unexpected selector in test adapter: '+selector);
@@ -181,7 +192,8 @@ function harness(){
  const motors={natural:false,driver:-1,positions:new Map(),
   setPlayer(x,z,y,yaw,pitch,slot){this.positions.set(slot,{x,z,y,yaw,pitch})},
   setDriver(slot){this.driver=slot},setWilderness(value){this.natural=value},setEra(value){this.era=value}};
- const window={matchMedia:()=>({matches:false})};window.self=window.top=window;
+ const window=element('window');window.matchMedia=()=>({matches:false});window.self=window.top=window;
+ const document=element('document');document.createElement=()=>element();document.hidden=false;document.activeElement=canvas;
  const location=new URL('https://example.test/');
  const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,...hayvenhurstReveal,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,montanaBank,montanaBankInside,executiveParking,executiveParkingStops,neighborhoodStop,vanNuysAirport,airportStops,airwolfHome,airwolfStop,insideCornerOffice,roofServiceLanding,
   movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,freewayPassageCeiling,
@@ -193,7 +205,7 @@ function harness(){
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,explorationCatalog,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
-  camera:new T.PerspectiveCamera(69,4/3,.065,2250),pointer:1,lx:0,ly:0,pointerTravel:0,
+  camera:new T.PerspectiveCamera(69,4/3,.14,2250),pointer:null,strafeMouse:false,lookGesture:createLookGesture(),lookDelta,touchLookSettings:{invertTouch:()=>false},
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,setHudProperty,setHudAttribute,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
   // Legacy flow scenarios explicitly begin in the renovated mall. The actual
@@ -211,6 +223,7 @@ function harness(){
    left:['Step left','Steer left'],right:['Step right','Steer right'],brake:['Brake','Brake']},
   model:{snow:false,setFinish(value){assertOrdinaryMaterials();this.photo=value},setModern(value){assertOrdinaryMaterials();this.modern=value},setChristmas(value){assertOrdinaryMaterials();this.christmas=value},setSnow(value){assertOrdinaryMaterials();this.snow=value},setHayvenhurstRevealed(value){hayvenhurstReveal.setHayvenhurstRevealed(value);this.hayvenhurstRevealed=!!value;(calls.houseVisibility??=[]).push(!!value)}},
   renderer:{shadowMap:{needsUpdate:false}},projectView(){},redrawStill:null,
+  graphicsLifecycle:null,graphicsViewport:null,usingStillViews:false,graphicsSettings:{refresh(){},focus(){}},
   updateLabels(){calls.labels++},visits:{setFinish(){},photo(){calls.photos++},cinema(){},reset(){}},
   window,location,URL,history:{state:null,replaceState(state,title,url){calls.bookmarks++;location.href=url}},
   setTimeout:()=>1,clearTimeout(){},performance:{now:()=>1000},
@@ -220,7 +233,7 @@ function harness(){
   createFelixPinball(selector,onPlay){calls.pinballOnPlay=onPlay;return ctx.pinball},
   showTape(){},renderHistory(){},arcadeEraLabel,
   renderArcadeLineup(container,finish){calls.arcadeReader=finish},
-  renderCastleArcadeLineup(container,handlers){calls.castleArcadeReader=handlers},document:{createElement:()=>element()},
+  renderCastleArcadeLineup(container,handlers){calls.castleArcadeReader=handlers},document,
   showTradeCounter(value){calls.tradeCounter=value},stockFor,showItem(index){calls.itemIndex=index},console};
  ctx.sound={trackIndex:0,trackCount:3,enabled:true,musicPlaying:true,playTrack(index){this.trackIndex=index;return true}};
  const keepsake=get('keepsake-content'),actions=get('tape-actions'),art=get('tape-art');
@@ -239,6 +252,7 @@ function harness(){
  ctx.in2000s=()=>ctx.timeTravel.era==='modern';
  ctx.roofPlaces=[roofAccess,roofSkylight];
  ctx.atLiftElevation=()=>!ctx.inWilderness()&&!ctx.in2000s()&&ctx.y>=-.05&&ctx.y<=2*plan.RISE+.05;
+ canvas.focus=()=>{document.activeElement=canvas};
  ctx.liftMoving=()=>ctx.liftY!==ctx.liftTarget;
  ctx.level=()=>Math.max(-1,Math.min(2,Math.round(ctx.y/plan.RISE)));
  vm.createContext(ctx);vm.runInContext(controllerSource,ctx,{filename:'walk-controller-flow.mjs'});
@@ -1519,6 +1533,7 @@ for(const era of ['brick','photo','modern']){
   assert.equal(e.y,0,'Ladder eye height must not become player ground height');
  }
  const original=e.camera.position.clone(),oldLook=e.ladderLookYaw;
+ eg('walk').dispatchEvent({type:'pointerdown',pointerId:1,clientX:0,clientY:0,pointerType:'mouse',button:0});
  eg('walk').dispatchEvent({type:'pointermove',pointerId:1,clientX:70,clientY:20,pointerType:'mouse',buttons:1});
  assert(e.ladderLookYaw>oldLook);assert(e.ladderLookPitch<truck.camera.pitch);
  ef.positionCarCamera(truck);assert(e.camera.position.distanceTo(original)<1e-10,'Drag rotates the gaze without orbiting the camera');

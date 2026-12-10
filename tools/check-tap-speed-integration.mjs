@@ -6,6 +6,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {createTapSpeed} from '../dist/tap-speed.mjs';
 import {createWheelWalk} from '../dist/wheel-walk.mjs';
+import {createLookGesture} from '../dist/touch-controls.mjs';
 
 const source=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
 function section(start,end){
@@ -64,7 +65,7 @@ function harness(){
   keys:new Set(),held:new Set(),buttonHolds:new Map(),tapSpeeds:createTapSpeed(),wheel:createWheelWalk(),
   performance:{now:()=>clock.now},console,
   ready:true,towerRide:null,boothReturn:null,driving:-1,bikeAction:'',carNearby:-1,currentShop:null,nearVisit:null,
-  strafeMouse:false,pointer:null,x:0,z:0,y:0,yaw:0,pitch:0,dirty:false,
+  strafeMouse:false,pointer:null,lookGesture:createLookGesture(),x:0,z:0,y:0,yaw:0,pitch:0,dirty:false,
   walkFov:69,leavingPhoto:false,lensShift:0,finishChoice:{value:'photo'},
   cars:[{x:0,z:0,y:0,yaw:0,pitch:0,roll:0,speed:0,canFly:true,flightMode:'drive',flightBlend:0}],
   bike:{on:false,active(){return this.on},advance(...args){calls.bike.push(args);return false}},

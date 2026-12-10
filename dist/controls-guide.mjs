@@ -2,7 +2,7 @@
 // Match the production walking, vehicle and contextual action handlers.
 export const controlsEssentials=[
  ['Move','W A S D or arrow keys','W / S or Up / Down walk forward and backward. A / D step sideways; Left / Right turn. “On foot” means the normal walking pace.'],
- ['Look','Left mouse + drag','Hold the left mouse button and drag across the scene.'],
+ ['Look','Left mouse + drag','Hold the left mouse button and drag across the scene. On a touchscreen, drag the scene while holding an arrow with your other finger.'],
  ['Use something','Space','Use the action shown near a shop, vehicle, or object. You can click its button instead.'],
  ['Open the directory','M','Jump to one of the main destinations.'],
  ['Move faster','Double-tap or triple-tap, then hold','Use W / Up for forward or S / Down for backward. Hold once for normal speed, tap twice and hold the second press for 2×, or tap three times and hold the third for 3×. Make the taps quickly.'],
@@ -16,7 +16,8 @@ export const controlsSections=[
   ['Look up or down','Page Up / Page Down','An alternative to dragging the view.'],
   ['Step with the wheel','Scroll up / down','Step forward or backward. While holding a movement key, scroll to change walking pace.'],
   ['Use stairs or escalators','Walk onto them','Move normally across the connected steps and landings.'],
-  ['Walk on a phone or tablet','Direction pad + drag','Hold a direction button to move. Double-tap or triple-tap the forward or backward button, holding the final press, for 2× or 3× speed. Drag elsewhere on the scene to look. Tap the displayed action button to interact.'],
+  ['Walk on a phone or tablet','Hold arrows + drag the scene','Hold a direction button to move. You can drag elsewhere on the scene with another finger at the same time. Camera look is the starting touch setting: swipe right to look right and swipe up to look up. Scenery moves in the opposite direction. Choose Drag scene above if you prefer the scenery to follow your finger on both axes. Your saved choice takes priority. Tap the displayed action button to interact.'],
+  ['Move faster on a touchscreen','Tap, release, then hold','Double-tap or triple-tap the forward or backward button, holding the final press, for 2× or 3× speed. Release to stop.'],
   ['Use a trackpad','W A S D + click-drag','A / D let you move sideways without holding a secondary click.']
  ]},
  {id:'vehicles',title:'Driving and cycling',rows:[
@@ -86,7 +87,8 @@ export function renderControlsGuide(container){
   const node=doc.createElement(tag);if(className)node.className=className;
   if(text!==undefined)node.textContent=text;return node;
  };
- const intro=make('p','controls-intro','Start with these six controls. On a phone or tablet, use the direction pad, drag to look, and tap the action buttons.');
+ const intro=make('p','controls-intro');
+ intro.append(make('span','controls-desktop-intro','Start with these six controls. On a phone or tablet, use the direction pad, drag to look, and tap the action buttons.'),make('span','controls-touch-intro','Hold the arrows to move, drag the scene with another finger to look, and tap an action button to use something. You can change the touch look direction here. Keyboard and mouse controls are below.'));
  intro.id='controls-intro';intro.tabIndex=-1;container.append(intro);
  const essentials=make('section','controls-essentials');
  const heading=make('h3','controls-heading','The essentials');heading.id='controls-essential-title';

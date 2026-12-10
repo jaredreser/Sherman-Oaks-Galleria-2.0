@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {cacheStaticTransform} from './static-transform.mjs';
+import {Float32Builder} from './geometry-buffers.mjs';
 
 // Small props share local batches. A merchandise label on another floor never needs
 // its own frame update, and its room can be culled as a unit from across the mall.
@@ -62,7 +63,7 @@ export function createFilmKit({add,at,variant,material,reflections}){
     vertexColors:true,side:m.side,roughness:metal ? .43 : .74,metalness:metal ? .36 : .035
    }));
    const paint=finishes.get(key);
-   if(!merged.has(paint))merged.set(paint,{p:[],n:[],uv:[],colors:[]});
+   if(!merged.has(paint))merged.set(paint,{p:new Float32Builder(),n:new Float32Builder(),uv:new Float32Builder(),colors:new Float32Builder()});
    const b=merged.get(paint);
    for(const field of ['p','n','uv'])for(const value of src[field])b[field].push(value);
    for(let i=0;i<src.p.length;i+=3)b.colors.push(m.color.r,m.color.g,m.color.b);

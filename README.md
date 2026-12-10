@@ -1,7 +1,31 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Lower memory use and optional Graphics settings (release 137)
+## Mobile controls and lower startup memory (release 138)
+
+Touchscreen looking defaults to **Camera look**: dragging right turns the view right while buildings move left, and dragging up looks up. This follows Jared's explicit direction clarification. **Help → Controls → Swipe direction** also offers **Drag scene**, which moves the scenery with the finger and reverses both touch axes. A valid saved choice takes precedence on later visits. Mouse and keyboard directions retain their existing behavior.
+
+Held movement controls and the game canvas suppress text selection, touch callouts and context menus. Those protections are scoped to gameplay controls so readers, links, menus and ordinary buttons keep their usual behavior. Looking tracks one finger independently of a finger holding a movement button, and releasing or cancelling a gesture clears its held state. Phone controls have larger targets, safe-area spacing and a more compact landscape HUD. Touch instructions explain holding the arrows while dragging the scene with another finger.
+
+The scene also uses substantially less memory while retaining its full visual detail:
+
+| Measured resource | Release 137 | Release 138 |
+| --- | ---: | ---: |
+| Initial geometry and instance buffers | 186,604,948 bytes | 102,170,510 bytes |
+| Isolated scene-construction peak process memory | 835,571,712 bytes | 553,709,568 bytes |
+| Three storefront-atlas Canvas backings | 50,331,648 bytes | 41,943,040 bytes |
+
+Geometry construction uses bounded typed chunks instead of large growing JavaScript number arrays. Exact vertex indexing removes duplicate complete vertices while retaining every triangle, attribute and draw order. Expanded geometry comparisons match across eight states, including repeated era changes, Christmas, Retrowave, the hidden-house reveal and actual damage carving. The geometry-buffer saving is **84.4 MB, about 45%**. The isolated construction test lowers peak process memory by **281.9 MB**. It stubs Canvas painting and is not a measurement of total Safari or GPU memory.
+
+The third storefront atlas keeps its original pixel density in a shorter backing canvas. Every production sign cell and transformed UV sample matches the previous release, including a complete redraw with the bundled fonts. This saves **8 MiB of Canvas backing** and an estimated **10.67 MiB of RGBA GPU storage including mipmaps**. These estimates must not be added to the process-memory comparison as one measured total. Canvas source images remain available for graphics recovery.
+
+Viewport changes now coalesce into one size-and-density allocation, and unchanged notifications do not reallocate the drawing buffer. If a recoverable WebGL interruption occurs, the game pauses movement, preserves its current scene and position, and resumes after the browser restores the context. If recovery does not arrive, a visible option lets the player switch to still views. A browser or operating-system process termination cannot be recovered by page event handlers, so the memory reduction addresses a different part of the reported mobile failure.
+
+**Original graphics remains the default**, with the same shadows, resolution cap, artwork, geometry and draw distances. Balanced and Performance remain explicit player choices. No automatic quality downgrade, page-reload loop or removal of game content is introduced.
+
+The [combined verification receipt](tools/reference/mobile-stability-138-checks.json) records exact scene and sign comparisons, production input and graphics-recovery checks, responsive layout review and source hashes. The review browser cannot create WebGL, and synthetic touch checks cannot establish native iPhone callout behavior or physical-device stability. A sustained Safari session on the affected phone remains the final device check.
+
+## Previous update: Lower memory use and optional Graphics settings (release 137)
 
 The game keeps its current appearance by default and reduces avoidable work behind the scenes. The new **Graphics** button in the HUD offers three settings, applies changes without rebuilding the world, and remembers the player's choice on that browser when local storage is available.
 
