@@ -12,7 +12,9 @@ import {buildFilmShopping} from '../dist/film-shopping.mjs';
 import {SCALE,RISE,retailRooms,inside,heightAt} from '../dist/plan.mjs';
 
 const baseline=JSON.parse(await readFile(new URL('./reference/sam-goody-music-153-baseline.json',import.meta.url),'utf8'));
-const detail=item=>Object.fromEntries(Object.entries(item).filter(([key,value])=>!['art','model','coverArt'].includes(key)&&typeof value!=='function'));
+// Release154 adds only toyPackage metadata to the preserved toy objects. The
+// toy-package check separately verifies every old field and model primitive.
+const detail=item=>Object.fromEntries(Object.entries(item).filter(([key,value])=>!['art','model','coverArt','toyPackage'].includes(key)&&typeof value!=='function'));
 assert.equal(baseline.catalogue.length,212);
 assert.deepEqual(JSON.parse(JSON.stringify(allStockItems.slice(0,212).map(detail))),baseline.catalogue,
  'Every preexisting merchandise slot and its metadata must stay unchanged');

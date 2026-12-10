@@ -1,5 +1,8 @@
-// Original shelf sculptures and illustrated package vignettes. The same piece
-// list supplies the physical toy and the three-quarter drawing on its package.
+import {TOY_ART_ATLAS,TOY_PACKAGE_COVERS} from './toy-art-data.mjs';
+import {drawRetailImage} from './retail-image-atlas.mjs';
+
+// Original shelf sculptures stay unchanged. Their illustrations remain a
+// loading fallback for the photographed, era-specific package fronts below.
 function toyPrime({box:b,oval:o}){
  const red='#c74539',blue='#294b80',steel='#acb8c1',dark='#354351';
  for(const s of [-1,1]){
@@ -343,3 +346,26 @@ export const toyStock90=[
 ];
 // Existing consumers default to the later mall; era-aware consumers select explicitly.
 export const toyStock=toyStock90;
+
+function attachToyPackageArtwork(item,id){
+ const spec=TOY_PACKAGE_COVERS[id];
+ if(!spec)throw new Error('Missing original toy package artwork: '+id);
+ const fallback=item.art;
+ item.toyPackage={...spec,id,atlas:TOY_ART_ATLAS,aspect:spec.rect[2]/spec.rect[3]};
+ item.art=(g,w,h)=>{
+  if(drawRetailImage(TOY_ART_ATLAS,spec.rect,g,w,h))return;
+  // The old portrait illustration remains proportionate while loading, even
+  // when the selected original package is a wide vehicle or dinosaur box.
+  const fw=Math.min(w,h*.8),fh=fw/.8;
+  g.save();g.fillStyle='#f4ecd6';g.fillRect(0,0,w,h);
+  g.translate((w-fw)/2,(h-fh)/2);fallback(g,fw,fh);g.restore();
+ };
+}
+
+const packageIds80=['optimus-prime','bumblebee','starscream','snake-eyes','duke','cobra-commander',
+ 'he-man','skeletor','she-ra','lion-o','luke-skywalker','egon-spengler','leonardo','cotton-candy'];
+const packageIds90=['muckman-joe-eyeball','storage-shell-donatello','red-ranger','dino-megazord',
+ 'tyrannosaurus-rex','batman-returns-batman','wolverine','cyclops','spider-man','optimus-primal',
+ 'goliath','buzz-lightyear','woody','spawn','iron-man'];
+toyStock80.forEach((item,index)=>attachToyPackageArtwork(item,packageIds80[index]));
+toyStock90.forEach((item,index)=>attachToyPackageArtwork(item,packageIds90[index]));

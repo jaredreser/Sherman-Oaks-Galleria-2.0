@@ -1,0 +1,763 @@
+{
+  "release": 154,
+  "recordedDate": "2026-12-10",
+  "purpose": "Original period package photographs for the existing 14 early and 15 later KB Toys products. Runtime debut years and loose model dimensions are preserved.",
+  "scope": "Source photographs retain their existing printed artwork, age, glare, and in-frame attribution. Recorded crops isolate package fronts. Specific edition, regional packaging and source-framing limitations are recorded per entry.",
+  "entries": [
+    {
+      "id": "optimus-prime",
+      "name": "Optimus Prime",
+      "year": 1984,
+      "era": "brick",
+      "filename": "optimus-prime.jpg",
+      "sourcePage": "https://auction.lcgauctions.com/bids/bidplace?itemid=613",
+      "downloadUrl": "https://auction.lcgauctions.com/images_items/item_613_1_3425.jpg",
+      "width": 3500,
+      "height": 2235,
+      "crop": [
+        253,
+        208,
+        3036,
+        2015
+      ],
+      "sha256": "663362aa00d088a1cd31f44de81103790c016255063cd4a11788f7b5944b8528",
+      "editionNotes": "Original Hasbro Generation 1 metal-plates variant, AFA 80q, LCG lot 122 from the 2022 Fall Premier Auction. Complete original front including display header; clear display-case margins cropped. Not a reissue.",
+      "packageYear": 1984,
+      "dateSources": [
+        "https://auction.lcgauctions.com/bids/bidplace?itemid=613",
+        "https://www.soundwavesoblivion.com/2016/09/optimus-prime-g1-1984.html"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "bumblebee",
+      "name": "Bumblebee",
+      "year": 1984,
+      "era": "brick",
+      "filename": "bumblebee.jpg",
+      "sourcePage": "https://collectorarchive.com/trf010",
+      "downloadUrl": "https://collectorarchive.com/pub/media/catalog/product/cache/d63e6485396f88d45d96b1908bbe8ac0/2/0/20222051_1_1.jpg",
+      "width": 700,
+      "height": 700,
+      "crop": [
+        123,
+        61,
+        445,
+        598
+      ],
+      "sha256": "d5a8b300f8a3407b8468f8f031bca8070d7f8f3127336d5f654e9a9ad1cacdcc",
+      "editionNotes": "Original Hasbro G1 yellow Mini Vehicle on vehicle-mode blister card. Collector Archive record TRF010 identifies the 1984 issue. Entire header and original blister are preserved; modern acrylic case margins cropped.",
+      "packageYear": 1984,
+      "dateSources": [
+        "https://collectorarchive.com/trf010",
+        "https://thetoycollectorsguide.com/transformers-1984/"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "starscream",
+      "name": "Starscream",
+      "year": 1984,
+      "era": "brick",
+      "filename": "starscream.jpg",
+      "sourcePage": "https://auction.lcgauctions.com/bids/bidplace?itemid=618",
+      "downloadUrl": "https://auction.lcgauctions.com/images_items/item_618_1_3461.jpg",
+      "width": 3500,
+      "height": 3025,
+      "crop": [
+        320,
+        350,
+        2882,
+        2654
+      ],
+      "sha256": "cf2d4182041e76dcce22a3850d54af37a8bd6efa09f5d1d26be77d1fce8ee189",
+      "editionNotes": "Original G1 Series One jet, rub-sign variant, AFA 80, LCG lot 127 in the 2022 Fall Premier Auction. LCG labels the toy 1984; rub-sign production is a period variant of the 1984 debut figure. Full box front and header retained, not a modern reissue.",
+      "dateSources": [
+        "https://auction.lcgauctions.com/bids/bidplace?itemid=618",
+        "https://tfscraps.blogspot.com/2016/11/"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible.",
+      "sourceListedYear": 1984,
+      "packagePeriod": "Original 1980s rub-sign issue of the 1984 debut figure; exact production year is not asserted."
+    },
+    {
+      "id": "snake-eyes",
+      "name": "Snake Eyes",
+      "year": 1982,
+      "era": "brick",
+      "filename": "snake-eyes.jpg",
+      "sourcePage": "https://www.3djoes.com/snake-eyes.html",
+      "downloadUrl": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1982-snake-eyes-moc-500x761_orig.jpg",
+      "width": 500,
+      "height": 761,
+      "crop": [
+        6,
+        7,
+        488,
+        746
+      ],
+      "sha256": "e339fc8736452f886a369fa341b164f65ee6dc93b41c5d0368aded8f66ede761",
+      "editionNotes": "Original 1982 straight-arm Commando v1 carded figure, not the 1985 visor-and-wolf version. Front package photograph from 3DJoes. Full card and blister retained.",
+      "packageYear": 1982,
+      "dateSources": [
+        "https://www.3djoes.com/snake-eyes.html"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "duke",
+      "name": "Duke",
+      "year": 1983,
+      "era": "brick",
+      "filename": "duke.jpg",
+      "sourcePage": "https://www.3djoes.com/duke2.html",
+      "downloadUrl": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1984-duke-moc-by-ch-500x761_orig.jpg",
+      "width": 500,
+      "height": 761,
+      "crop": [
+        6,
+        7,
+        488,
+        746
+      ],
+      "sha256": "b1e48b090b9e367ebf6d64aa6a5f4f23491ce8400dc73f720252fda93073ee5e",
+      "editionNotes": "1984 retail blister card for the original figure first offered as a mail-away in 1983. Runtime debut year remains 1983. 3DJoes distinguishes this carded package from the 1983 mail-order version.",
+      "packageYear": 1984,
+      "dateSources": [
+        "https://www.3djoes.com/duke2.html",
+        "https://www.3djoes.com/duke.html"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible.",
+      "displayNote": "Packaging shown: the 1984 retail card, following the original figure's 1983 mail-order introduction."
+    },
+    {
+      "id": "cobra-commander",
+      "name": "Cobra Commander",
+      "year": 1982,
+      "era": "brick",
+      "filename": "cobra-commander.jpg",
+      "sourcePage": "https://www.3djoes.com/cobra-commander-v15.html",
+      "downloadUrl": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1983-cobra-commander-moc-500x761_orig.jpg",
+      "width": 500,
+      "height": 761,
+      "crop": [
+        6,
+        7,
+        488,
+        746
+      ],
+      "sha256": "5c64d97495452f63b837d0e0b782b3d5ed9db2421ac427f94bb7e00154d5ef84",
+      "editionNotes": "1983 swivel-arm retail blister card of the original battle-helmet Cobra Commander design, first offered by mail in 1982. Runtime debut year remains 1982. This is the silver battle-helmet figure, not the later hooded version.",
+      "packageYear": 1983,
+      "dateSources": [
+        "https://www.3djoes.com/cobra-commander-v15.html",
+        "https://www.3djoes.com/cobra-commander.html"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible.",
+      "displayNote": "Packaging shown: the 1983 retail card, following the original figure's 1982 mail-order introduction."
+    },
+    {
+      "id": "he-man",
+      "name": "He-Man",
+      "year": 1982,
+      "era": "brick",
+      "filename": "he-man.jpg",
+      "sourcePage": "https://www.he-man.org/he-man-1982/",
+      "downloadUrl": "https://www.he-man.org/wp-content/uploads/2025/04/01-605x1024.jpg",
+      "width": 605,
+      "height": 1024,
+      "crop": [
+        75,
+        90,
+        460,
+        899
+      ],
+      "sha256": "dd7227610fa032196893dea1b72b20ab584a4f4e9a43e39d8d917738792762bc",
+      "editionNotes": "Original Mattel MOTU He-Man #5040 on the vintage individual card, with minicomic in the blister. Source is the He-Man.org 1982 toy archive packaging gallery. Complete card and blister retained; outer acrylic-case margins cropped. Not MOTU Origins.",
+      "packageYear": 1982,
+      "dateSources": [
+        "https://www.he-man.org/he-man-1982/"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "skeletor",
+      "name": "Skeletor",
+      "year": 1982,
+      "era": "brick",
+      "filename": "skeletor.jpg",
+      "sourcePage": "https://www.he-man.org/skeletor-1982/",
+      "downloadUrl": "https://www.he-man.org/wp-content/uploads/2025/05/01-4-539x1024.jpg",
+      "width": 539,
+      "height": 1024,
+      "crop": [
+        23,
+        22,
+        500,
+        982
+      ],
+      "sha256": "dd673ad05228418d614ca313bb58f467e8643925d4aa19a6c549ad9fae330f29",
+      "editionNotes": "Original Mattel MOTU Skeletor #5042 on the vintage individual card, including Havoc Staff and minicomic. Source is the He-Man.org 1982 toy archive packaging gallery. Complete card and blister retained; outer acrylic-case margins cropped. Not MOTU Origins.",
+      "packageYear": 1982,
+      "dateSources": [
+        "https://www.he-man.org/skeletor-1982/"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "she-ra",
+      "name": "She-Ra",
+      "year": 1985,
+      "era": "brick",
+      "filename": "she-ra.jpg",
+      "sourcePage": "https://www.etsy.com/listing/1430147046/vintage-1984-princess-of-power-she-ra",
+      "downloadUrl": "https://i.etsystatic.com/37005734/r/il/784bfc/7768688049/il_fullxfull.7768688049_7pjr.jpg",
+      "width": 2250,
+      "height": 3000,
+      "crop": [
+        418,
+        150,
+        1461,
+        2840
+      ],
+      "sha256": "de408a00ba2ff4bcde465893050aa59aa83e70bb670ff428bae9643531bd0f5c",
+      "editionNotes": "Vintage Mattel Princess of Power She-Ra #9182, assortment 9238, sealed original purple card. Seller title uses 1984, the copyright date; FigureRealm and the collector checklist document the 1985 retail debut. Entire card, header, and lower protruding blister retained.",
+      "packageYear": 1985,
+      "dateSources": [
+        "https://www.etsy.com/listing/1430147046/vintage-1984-princess-of-power-she-ra",
+        "https://www.figurerealm.com/actionfigure?action=actionfigure&id=12528",
+        "https://thetoycollectorsguide.com/princess-of-power-wave-1-1985/"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "lion-o",
+      "name": "Lion-O",
+      "year": 1985,
+      "era": "brick",
+      "filename": "lion-o.jpg",
+      "sourcePage": "https://thetoycollectorsguide.com/thundercats-1985/",
+      "downloadUrl": "https://thetoycollectorsguide.com/wp-content/uploads/2020/11/img_3276.jpg?w=553",
+      "width": 553,
+      "height": 830,
+      "crop": [
+        0,
+        0,
+        553,
+        830
+      ],
+      "sha256": "c5c2dab41a51792d71e2c61fc6c2880e00bd257986b3f389a84cd90c6bb72612",
+      "editionNotes": "Original LJN orange-hair Lion-O with Sword of Omens, claw shield, and light-up-eyes power ring. Complete black-backed first-wave card front from the 1985 collector guide. No modern reproduction branding.",
+      "packageYear": 1985,
+      "dateSources": [
+        "https://thetoycollectorsguide.com/thundercats-1985/",
+        "https://thundercats.org/toys/ljn-lion-o-series-1-orange/"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "luke-skywalker",
+      "name": "Luke Skywalker",
+      "year": 1983,
+      "era": "brick",
+      "filename": "luke-skywalker.jpg",
+      "sourcePage": "https://4thmoontoys.com/products/luke-jedi-65c-back-mint-on-card",
+      "downloadUrl": "https://4thmoontoys.com/cdn/shop/products/vintage-star-wars-kenner-toy-luke-jedi-65c-back-mint-on-card-31473949081732.jpg?v=1663944918&width=1946",
+      "width": 1946,
+      "height": 1946,
+      "crop": [
+        380,
+        95,
+        1178,
+        1775
+      ],
+      "sha256": "73b7718f80528b313703a9a2a5ff881eb9adfe1ec3f37c771fbd3a91601df5c8",
+      "editionNotes": "Original Kenner ROTJ Jedi Knight Outfit Luke, green-saber variant on 65C card with Free Emperor offer. Seller identifies a mint-on-card vintage original. Full card, title, figure, and promotion retained.",
+      "packageYear": 1983,
+      "dateSources": [
+        "https://4thmoontoys.com/products/luke-jedi-65c-back-mint-on-card",
+        "https://www.rebelscum.com/vintlukejedi.asp"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "egon-spengler",
+      "name": "Egon Spengler",
+      "year": 1986,
+      "era": "brick",
+      "filename": "egon-spengler.jpg",
+      "sourcePage": "https://collectorarchive.com/ghb002",
+      "downloadUrl": "https://collectorarchive.com/pub/media/catalog/product/2/0/20228514_1_1.jpg",
+      "width": 2567,
+      "height": 3331,
+      "crop": [
+        182,
+        178,
+        2155,
+        3055
+      ],
+      "sha256": "325d966c3117eb4b2ea1741449fe75f4d5cc76de378c0c9bca40cce9e39845e4",
+      "editionNotes": "Original Kenner The Real Ghostbusters Egon Spengler with Gulper Ghost, proton pack, Nutrona Blaster, and orange zapping ray. Collector Archive GHB002 identifies the original 1986 figure. Full card and blister retained, excluding external acrylic margins. Not the 2020 reissue or later Power Pack/Screaming Heroes figures.",
+      "packageYear": 1986,
+      "dateSources": [
+        "https://collectorarchive.com/ghb002",
+        "https://thetoycollectorsguide.com/real-ghostbusters-wave-1-1986/"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "leonardo",
+      "name": "Leonardo",
+      "year": 1988,
+      "era": "brick",
+      "filename": "leonardo.jpg",
+      "sourcePage": "https://retrotoyquest.com/action-figure-leonardo-teenage-mutant-ninja-turtles-1988/",
+      "downloadUrl": "https://retrotoyquest.com/wp-content/uploads/2022/06/TMNT-Card-Back-Front-1988-Leonardo-1-768x1005.jpg",
+      "width": 768,
+      "height": 1005,
+      "crop": [
+        0,
+        0,
+        768,
+        1005
+      ],
+      "sha256": "687a65a888b31fe43499b95df3dded12ba949f097ef6e05bece11add9c536f38",
+      "editionNotes": "Original Playmates Teenage Mutant Ninja Turtles Leonardo in the original illustrated card and blister with brown weapon sprue. Retro Toy Quest categorizes this as the 1988 original; the page describes fan-club and later packaging variations. Full package photo retained; no modern Nickelodeon/Classic Collection markings.",
+      "packageYear": 1988,
+      "dateSources": [
+        "https://retrotoyquest.com/action-figure-leonardo-teenage-mutant-ninja-turtles-1988/"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "cotton-candy",
+      "name": "Cotton Candy",
+      "year": 1983,
+      "era": "brick",
+      "filename": "cotton-candy.jpg",
+      "sourcePage": "https://www.mercari.com/us/item/m26575350187/",
+      "downloadUrl": "https://u-mercari-images.mercdn.net/photos/m26575350187_1.jpg",
+      "width": 1183,
+      "height": 1600,
+      "crop": [
+        157,
+        138,
+        874,
+        1354
+      ],
+      "sha256": "fb4e8bb1cdd9508c7b8e67b686ea880137ce050fdef865a30934b61a582dfb64",
+      "editionNotes": "Actual sealed vintage Hasbro G1 Cotton Candy Earth Pony card, seller dates it 1983 and documents yellowing of the original blister. Period Year Two (1983-1984) earth-pony card with brush, ribbon, and scented sticker. The pink pony appears warm/orange through the aged plastic; this is preserved faithfully, not recolored. Not the 2007/2018 anniversary reissues.",
+      "packageYear": 1983,
+      "dateSources": [
+        "https://www.mercari.com/us/item/m26575350187/",
+        "https://www.mylittlewiki.org/wiki/G1_Cotton_Candy",
+        "https://ghostofthedoll.co.uk/mylittlepony-2.php"
+      ],
+      "visuallyReviewed": true,
+      "cropPurpose": "Retain the complete period package front and label; remove only external case/background where possible."
+    },
+    {
+      "id": "muckman-joe-eyeball",
+      "name": "Muckman & Joe Eyeball",
+      "year": 1990,
+      "era": "photo",
+      "filename": "muckman-joe-eyeball.jpg",
+      "sourcePage": "https://thetoycollectorsguide.com/tmnt-1990/",
+      "downloadUrl": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2020/11/img_0448.jpg",
+      "width": 941,
+      "height": 1249,
+      "crop": [
+        0,
+        0,
+        941,
+        1249
+      ],
+      "sha256": "1c7697fa8d02c7db3b08aeaca18c1f6afeb22caf8d83ce9f8700ad94616c6ef2",
+      "editionNotes": "Original 1990 Playmates Muckman & Joe Eyeball carded release. Whole front card and figure blister retained.",
+      "dateSources": [
+        "https://thetoycollectorsguide.com/tmnt-1990/"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "storage-shell-donatello",
+      "name": "Storage Shell Donatello",
+      "year": 1990,
+      "era": "photo",
+      "filename": "storage-shell-donatello.jpg",
+      "sourcePage": "https://thetoycollectorsguide.com/tmnt-1990/",
+      "downloadUrl": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2020/11/img_0457.jpg",
+      "width": 517,
+      "height": 689,
+      "crop": [
+        0,
+        0,
+        517,
+        689
+      ],
+      "sha256": "9d4d5ce429d8be0d2623452eb158f77fca42afb99737c22366acd30094b62f5b",
+      "editionNotes": "Original 1990 Playmates Donatello with Storage Shell, with the original gold/brown torso and purple mask. Not the recent retro reissue. Donatello preceded the other three Storage Shell turtles.",
+      "dateSources": [
+        "https://thetoycollectorsguide.com/tmnt-1990/",
+        "https://www.thesewerlair.com/donatello-with-storage-shell"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "red-ranger",
+      "name": "Red Ranger",
+      "year": 1993,
+      "era": "photo",
+      "filename": "red-ranger.jpg",
+      "sourcePage": "https://wertoys.com/power-rangers-jason-red-ranger-8-5-action-figure-bandai-1993-no-2200-nrfb/",
+      "downloadUrl": "https://cdn11.bigcommerce.com/s-cy4lua1xoh/images/stencil/1280x1280/products/18443/808706/ac664654-ab64-5d04-83a6-84608408588e__85238.1788537156.jpg?c=1",
+      "width": 645,
+      "height": 1280,
+      "crop": [
+        13,
+        25,
+        619,
+        1240
+      ],
+      "sha256": "dc53759677194aef1f18304170374c9b659e42c86038972754e98e1741594519",
+      "editionNotes": "Original Bandai 1993 No.2200 Jason Red Ranger window box. The real box has a faceted front, so its shallow V shape and contiguous front artwork are preserved rather than forcibly rectifying two different planes.",
+      "dateSources": [
+        "https://wertoys.com/power-rangers-jason-red-ranger-8-5-action-figure-bandai-1993-no-2200-nrfb/"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "dino-megazord",
+      "name": "Dino Megazord",
+      "year": 1993,
+      "era": "photo",
+      "filename": "dino-megazord.jpg",
+      "sourcePage": "https://thetoycollectorsguide.com/1993-1995-mighty-morphin-power-rangers/",
+      "downloadUrl": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2022/08/img_4005-2.jpg",
+      "width": 434,
+      "height": 582,
+      "crop": [
+        0,
+        0,
+        434,
+        582
+      ],
+      "sha256": "7c8e408a31890615695b95192033238204e2ca5b01455486451de0166caeea30",
+      "editionNotes": "Original 1993 Bandai Deluxe Set Megazord box front, the transforming five-Dinozord set. Not the smaller nontransforming Megazord or a Legacy/reissue box.",
+      "dateSources": [
+        "https://thetoycollectorsguide.com/1993-1995-mighty-morphin-power-rangers/",
+        "https://www.angelgrovecollectables.com/products/bandai-1993-mighty-morphin-power-rangers-deluxe-megazord-boxed-4"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "tyrannosaurus-rex",
+      "name": "Tyrannosaurus Rex",
+      "year": 1993,
+      "era": "photo",
+      "filename": "tyrannosaurus-rex.jpg",
+      "sourcePage": "https://thatwasrad.com/product/jurassic-park-tyrannosaurus-rex-kenner-1993-boxed/",
+      "downloadUrl": "https://thatwasrad.com/wp-content/uploads/2025/11/IMG_4674-scaled.jpeg",
+      "width": 1600,
+      "height": 1600,
+      "crop": [
+        99,
+        422,
+        1384,
+        802
+      ],
+      "sha256": "19a61127fcb09ca96b89588e2928ba60c69cdd974fb4aba397c667ca847eaaf7",
+      "editionNotes": "Original 1993 Kenner red electronic Tyrannosaurus Rex JP09, photographed in its original wide red/yellow/black window box. Four-corner correction isolates the complete front from the surrounding shop.",
+      "dateSources": [
+        "https://thatwasrad.com/product/jurassic-park-tyrannosaurus-rex-kenner-1993-boxed/"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations.",
+      "sourceQuad": [
+        [
+          99,
+          422
+        ],
+        [
+          1482,
+          427
+        ],
+        [
+          1482,
+          1205
+        ],
+        [
+          100,
+          1223
+        ]
+      ],
+      "rectifiedSize": [
+        1382,
+        791
+      ]
+    },
+    {
+      "id": "batman-returns-batman",
+      "name": "Batman Returns Batman",
+      "year": 1992,
+      "era": "photo",
+      "filename": "batman-returns-batman.jpg",
+      "sourcePage": "https://thetoycollectorsguide.com/batman-returns-kenner-1992/",
+      "downloadUrl": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/11/img_3595.jpg",
+      "width": 888,
+      "height": 1497,
+      "crop": [
+        0,
+        0,
+        888,
+        1497
+      ],
+      "sha256": "1532f73959d056c22bf7528f53872f346ce05be570bdf6b0d70f00136b1f5e71",
+      "editionNotes": "Original 1992 Kenner Batman Returns Sky Winch Batman card. Movie-era black/dark gray suit and yellow chest emblem, not Batman: The Animated Series packaging.",
+      "dateSources": [
+        "https://thetoycollectorsguide.com/batman-returns-kenner-1992/"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "wolverine",
+      "name": "Wolverine",
+      "year": 1991,
+      "era": "photo",
+      "filename": "wolverine.jpg",
+      "sourcePage": "https://uncannytoybiz.com/toybiz-the-uncanny-x-men-series-1/",
+      "downloadUrl": "https://i0.wp.com/uncannytoybiz.com/wp-content/uploads/2025/10/s-l1600-9.webp?ssl=1",
+      "width": 1174,
+      "height": 1600,
+      "crop": [
+        10,
+        17,
+        1150,
+        1551
+      ],
+      "sha256": "7cfcae72de54cf1cfe7a2bd6cac7693089906b5f7b652cff20d96a575785986b",
+      "editionNotes": "Original 1991 Toy Biz Uncanny X-Men brown-and-yellow Wolverine, removable mask, snap-out claws and trading card, on the original red/yellow burst card.",
+      "dateSources": [
+        "https://uncannytoybiz.com/toybiz-the-uncanny-x-men-series-1/"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "cyclops",
+      "name": "Cyclops",
+      "year": 1991,
+      "era": "photo",
+      "filename": "cyclops.jpg",
+      "sourcePage": "https://uncannytoybiz.com/toybiz-the-uncanny-x-men-series-1/",
+      "downloadUrl": "https://i0.wp.com/uncannytoybiz.com/wp-content/uploads/2025/10/s-l1600-4.webp?ssl=1",
+      "width": 852,
+      "height": 1161,
+      "crop": [
+        0,
+        0,
+        852,
+        1161
+      ],
+      "sha256": "fd9d56a17eb1a6edb0fe95a3d2400c42d448064163789e681855b0e61f188e96",
+      "editionNotes": "Original 1991 Toy Biz Uncanny X-Men Series 1 blue-and-white Cyclops with laser-light visor on the original red/yellow burst card.",
+      "dateSources": [
+        "https://uncannytoybiz.com/toybiz-the-uncanny-x-men-series-1/"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "spider-man",
+      "name": "Spider-Man",
+      "year": 1994,
+      "era": "photo",
+      "filename": "spider-man.jpg",
+      "sourcePage": "https://collectibleentertainment.com/product/spider-man-the-animated-series-web-shooter-action-figure-toy-biz/",
+      "downloadUrl": "https://collectibleentertainment.com/wp-content/uploads/2023/10/1-6.jpg",
+      "width": 2464,
+      "height": 3128,
+      "crop": [
+        54,
+        17,
+        2372,
+        3065
+      ],
+      "sha256": "3a4c4c23bc92bf0cfaaa6346386b83d6fb1f68eaec7e64b998440eab93480740",
+      "editionNotes": "Original 1990s Toy Biz Spider-Man: The Animated Series Web Shooter figure, No.47102, on the blue web card with a bonus collector pin. The source dates the product to 1994; 1994 is the line/figure debut. The bonus-pin package variation is not independently dated more narrowly than its original 1990s production. No modern Marvel Legends reproduction.",
+      "dateSources": [
+        "https://collectibleentertainment.com/product/spider-man-the-animated-series-web-shooter-action-figure-toy-biz/",
+        "https://www.figuronomy.com/catalog/toy-biz/spider-man/series-1"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "optimus-primal",
+      "name": "Optimus Primal",
+      "year": 1996,
+      "era": "photo",
+      "filename": "optimus-primal.jpg",
+      "sourcePage": "https://wertoys.com/transformers-beast-wars-heroic-maximal-optimus-primal-fig-original-1996-release/",
+      "downloadUrl": "https://cdn11.bigcommerce.com/s-cy4lua1xoh/images/stencil/1280x1280/products/51845/550949/5fd7be13-2448-5e34-8124-e1fdf5536ab0__27863.1739813815.jpg?c=1",
+      "width": 1280,
+      "height": 1055,
+      "crop": [
+        13,
+        15,
+        1254,
+        1027
+      ],
+      "sha256": "e1e5ed9f21c26674650d9377cecef05a6e9f5bd6d95048aaa70a7e1f2f1c5059",
+      "editionNotes": "Original 1996 Kenner Beast Wars Ultra gorilla Optimus Primal, No.80357, in the first red/yellow window box. Seller explicitly identifies the 1996 original rather than 2021 reissue. Existing seller watermarks within the photograph are retained.",
+      "dateSources": [
+        "https://wertoys.com/transformers-beast-wars-heroic-maximal-optimus-primal-fig-original-1996-release/",
+        "https://www.transformerland.com/wiki/toy-info/transformers-beast-wars-ultra-class-optimus-primal/4665/"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "goliath",
+      "name": "Goliath",
+      "year": 1995,
+      "era": "photo",
+      "filename": "goliath.jpg",
+      "sourcePage": "https://castlecomicsuk.co.uk/products/gargoyles-power-wing-goliath-by-kenner-1995",
+      "downloadUrl": "https://castlecomicsuk.co.uk/cdn/shop/files/E81197D3-FB10-488B-9982-4A943FA4C4B6.jpg?v=1743008106",
+      "width": 3024,
+      "height": 4032,
+      "crop": [
+        190,
+        130,
+        2465,
+        3860
+      ],
+      "sha256": "2e0f1d4c30f7c1ec2bb8fd6e154453d4e086618c4f79d47612385d6964951d84",
+      "editionNotes": "Original 1995 Kenner Power Wing Goliath with purple fabric wings and sword, on its period multilingual European card. Regional package wording is visible and retained. The earlier blue Quick Strike candidate and loose Battle Goliath candidate were excluded.",
+      "dateSources": [
+        "https://castlecomicsuk.co.uk/products/gargoyles-power-wing-goliath-by-kenner-1995",
+        "https://www.reemandansie.com/auction/lot/lot-164---kenner-giochi-preziosi-c1995-gargoyles-deluxe-electronic-power-wing-goliath-with-wing-blast-action-not-tested-on-card-with-bubblepack-no65516-1/?lot=176775&sd=1"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations.",
+      "displayNote": "Packaging shown: an original 1995 European edition of Power Wing Goliath."
+    },
+    {
+      "id": "buzz-lightyear",
+      "name": "Buzz Lightyear",
+      "year": 1995,
+      "era": "photo",
+      "filename": "buzz-lightyear.jpg",
+      "sourcePage": "https://www.rainbo.net/item/original-talking-buzz-lightyear.html",
+      "downloadUrl": "https://www.rainbo.net/pics/products/fullsize/TS-62809a.jpg",
+      "width": 350,
+      "height": 513,
+      "crop": [
+        0,
+        18,
+        350,
+        495
+      ],
+      "sha256": "4f41b2f28e6db7f5fffaec9a12ae0dfc569d29494eef44d998d1ac667cdc5856",
+      "editionNotes": "Original 1995 Thinkway Ultimate Talking Buzz Lightyear No.62809 first-production yellow-stripe package. Seller states this yellow band was used for the first fall 1995 production run. Retail photograph retains original Rainbo attribution within the crop. Source photographed frontal package, slightly clipped at bottom edge; not a later Toy Story Collection spaceship box.",
+      "dateSources": [
+        "https://www.rainbo.net/item/original-talking-buzz-lightyear.html",
+        "https://groups.google.com/g/rec.collecting/c/ZQG5Wnq7fF0"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "woody",
+      "name": "Woody",
+      "year": 1995,
+      "era": "photo",
+      "filename": "woody.jpg",
+      "sourcePage": "https://wheeljackslab.com/toys/pricing-guide/236390-pull-string-talking-woody-disney-to",
+      "downloadUrl": "https://ebay.wheeljackslab.com/images/236390/0_$_32.JPG",
+      "width": 928,
+      "height": 1440,
+      "crop": [
+        225,
+        81,
+        523,
+        1226
+      ],
+      "sha256": "f02c9de5e1ce56869c6a440a70d0ff452e822e2f8060d0f3487cfc5f91a0c017",
+      "editionNotes": "Original 1995 Thinkway No.62810 Poseable Pull-String Talking Woody, in the open blue cloud box with the removable hat beside him. Product number and contemporaneous December 1995 sale notice corroborate the original release, not the later 62943 doll or Toy Story2 edition.",
+      "dateSources": [
+        "https://wheeljackslab.com/toys/pricing-guide/236390-pull-string-talking-woody-disney-to",
+        "https://groups.google.com/g/rec.collecting/c/ZQG5Wnq7fF0"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "spawn",
+      "name": "Spawn",
+      "year": 1994,
+      "era": "photo",
+      "filename": "spawn.jpg",
+      "sourcePage": "https://toywiz.com/spawn-action-figure-flying-cape-damaged-package/",
+      "downloadUrl": "https://tools.toywiz.com/_images/_webp/_products/lg/spawnspawndp.webp",
+      "width": 729,
+      "height": 1100,
+      "crop": [
+        12,
+        20,
+        705,
+        1075
+      ],
+      "sha256": "987641368118225d249849303d795feb2a71b9df7b23a7e6ee798a5754806643",
+      "editionNotes": "Original 1994 Todd Toys first-series Spawn with the swing-open red flying cape and included special-edition comic book, sealed clamshell. Todd Toys square logo and series1 comic are visible. Not the later hamburger-head or blue-cape variants.",
+      "dateSources": [
+        "https://toywiz.com/spawn-action-figure-flying-cape-damaged-package/"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    },
+    {
+      "id": "iron-man",
+      "name": "Iron Man",
+      "year": 1994,
+      "era": "photo",
+      "filename": "iron-man.jpg",
+      "sourcePage": "https://collectibleentertainment.com/product/iron-man-w-plasma-canon-missile-launcher-action-figure/",
+      "downloadUrl": "https://collectibleentertainment.com/wp-content/uploads/2024/05/1-9.jpg",
+      "width": 3189,
+      "height": 5136,
+      "crop": [
+        0,
+        0,
+        3189,
+        5136
+      ],
+      "sha256": "9e4363c21d7fa5c6abb35ab1d2ec13ff7c5e9105c67df5f822aafce795795e9d",
+      "editionNotes": "Original 1994 Toy Biz animated-series Iron Man with Plasma Cannon Missile Launcher, removable red/yellow armor and original purple illustrated card. Not the modern retro-card Marvel Legends reproduction.",
+      "dateSources": [
+        "https://collectibleentertainment.com/product/iron-man-w-plasma-canon-missile-launcher-action-figure/"
+      ],
+      "visuallyReviewed": true,
+      "cropPolicy": "Crop surrounding photographic background only; retain original printed branding, package shape, age labels, stickers and source watermarks within the selected front. No generative alterations."
+    }
+  ]
+}

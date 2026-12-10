@@ -47,14 +47,19 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
  });
  const tex=new T.CanvasTexture(atlas);tex.name='Shop merchandise and shelf labels';tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
  tex.userData.stockItems=items;tex.userData.demoScreens=softwareDemoScreens;tex.userData.atlasColumns=columns;
- const sources=new Set(artwork.map(item=>item.coverArt?.atlas||item.atlas).filter(Boolean));
+ const sourceFor=item=>item.toyPackage?.atlas||item.coverArt?.atlas||item.atlas;
+ const sources=new Set(artwork.map(sourceFor).filter(Boolean));
  for(const source of sources)onRetailImageReady(source,()=>{
-  artwork.forEach((item,index)=>{if((item.coverArt?.atlas||item.atlas)===source)drawArtwork(item,index)});
+  artwork.forEach((item,index)=>{if(sourceFor(item)===source)drawArtwork(item,index)});
   tex.needsUpdate=true;
  });
  const print=new T.MeshBasicMaterial({map:tex,toneMapped:false});
  function card(item,type,p,y,yaw,w,h){
   add(tiles.get(item)[type],print,at(p,y),rotation(yaw),new T.Vector3(w,h,1));
+ }
+ function packageDimensions(item,maxWidth,maxHeight){
+  const aspect=item.toyPackage?.aspect||.8,h=Math.min(maxHeight,maxWidth/aspect);
+  return [h*aspect,h];
  }
  function sample(item,rack,u,depth,y,scale=1){
   const pos=(x,z)=>rack.point(u+x*scale/rack.length,depth+z*scale),angle=rack.yaw;
@@ -162,10 +167,9 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
     block(x-.09,h+.053,z+.117,.088,.038,.008,'#f6e9cf');
    }
   }else if(id===106){
-   for(const x of [-.13,.13]){
-    block(x,.155,.25,.24,.31,.13,'#c99c73');
-    card(item,'art',p(x,.318),y+.155,yaw,.235,.306);
-   }
+   const [w,h]=packageDimensions(item,.46,.31);
+   block(0,h/2,.25,w+.006,h+.006,.13,'#c99c73');
+   card(item,'art',p(0,.318),y+h/2,yaw,w,h);
   }else if(id===279||id===133){
    for(let i=0;i<4;i++){
     block(i%2*.012,i*.052+.025,.26,.34,.05,.24,['#385071','#54758e','#627983','#425772'][i]);
@@ -248,12 +252,16 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
      const itemIndex=musicFeatureShelf?(row?5+col:col):row*columns+col;
      const item=items[indices[itemIndex%indices.length]];
      const u=musicFeatureShelf&&row?inset+(1-2*inset)*(col?.9:.1):inset+step*(col+.5);
-     sample(item,rack,u,.246,base+shelf);
      if(id===106){
-      const w=Math.min(.32,step*length*.63),h=.39;
-      box(point(u,.10),base+shelf+h/2,w,h,.075,paint(trim),yaw);
-      card(item,'art',point(u,.14),base+shelf+h/2,yaw,w-.01,h-.01);
-     }
+      // Original packaging and the unchanged loose model stand side by side,
+      // so a wide box is not squeezed into a portrait card or hidden by a toy.
+      const modelWidth=Math.max(.15,item.size[0]),gap=.065;
+      const [w,h]=packageDimensions(item,Math.min(.52,step*length-modelWidth-.14),.39);
+      const packageU=u-(modelWidth+gap)/(2*length),modelU=u+(w+gap)/(2*length);
+      sample(item,rack,modelU,.27,base+shelf);
+      box(point(packageU,.10),base+shelf+h/2,w+.006,h+.006,.075,paint(trim),yaw);
+      card(item,'art',point(packageU,.14),base+shelf+h/2,yaw,w,h);
+     }else sample(item,rack,u,.246,base+shelf);
      if(id!==144&&id!==375&&(id!==238||item.model))card(item,'tag',point(u,.497),base+shelf-.062,yaw,tagWidth,.115);
      if(!item.model && ['comics','games','music','books'].includes(kind)){
       // A second facing and copies behind the featured cover fill out each bay.
@@ -284,7 +292,8 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
       }else card(item,'art',point(u,.394),base+2.32,yaw,.447,.29);
       box(point(u+.225/length,.395),base+2.13,.023,.012,.013,light,yaw);
      }else{
-      const h=.47,w=kind==='comics'||item.musicPackage?h*item.size[0]/item.size[1]:.58;
+      const [w,h]=item.toyPackage?packageDimensions(item,.70,.47):
+       [(kind==='comics'||item.musicPackage) ? .47*item.size[0]/item.size[1] : .58,.47];
       box(point(u,.093),base+2.29,w+.04,h+.04,.056,paint(trim),yaw);
       card(item,'art',point(u,.124),base+2.29,yaw,w,h);
      }

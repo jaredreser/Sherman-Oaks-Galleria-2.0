@@ -1,7 +1,26 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Original album artwork, vinyl, cassettes and CDs at Sam Goody (release 153)
+## Original toy package photographs at Kay-Bee and KB Toys (release 154)
+
+Both classic toy shops now use **real photographs of the original retail packaging** for every existing selection: **14 toys in the 1980s** and **15 in the 1990s**. Package fronts retain their titles, printed illustrations and photographed blister or window contents. The existing loose toy models stand beside their packages on the shelves.
+
+| Era | Original packages |
+| --- | --- |
+| 1980s Kay-Bee | Optimus Prime, Bumblebee, Starscream, Snake Eyes, Duke, Cobra Commander, He-Man, Skeletor, She-Ra, Lion-O, Luke Skywalker, Egon Spengler, Leonardo and Cotton Candy |
+| 1990s KB Toys | Muckman & Joe Eyeball, Storage Shell Donatello, Red Ranger, Dino Megazord, Tyrannosaurus Rex, Batman Returns Batman, Wolverine, Cyclops, Spider-Man, Optimus Primal, Goliath, Buzz Lightyear, Woody, Spawn and Iron Man |
+
+Wide window boxes, tall action-figure cards and narrower doll packages keep their individual proportions on the upper shelves, lower displays, featured wall fronts and in the Browse shelves panel. Package dimensions are stored separately from the unchanged loose-model dimensions. The 1980s and 1990s inventories remain separate, and all **267 merchandise catalogue positions** are preserved, including the existing Muckman and Iron Man memories.
+
+The [source manifest](tools/reference/toy-artwork-154-sources.json) records original-package editions, photograph URLs, source hashes and exact crops. The [crop receipt](tools/reference/toy-artwork-154.json) records the reduced images and sheet coordinates. The photographed Duke card is the 1984 retail issue following his 1983 mail-order introduction; Cobra Commander uses the 1983 retail card following his 1982 introduction. Short reader notes explain those differences without changing the original product dates.
+
+Each package front is reduced proportionally to fit **192 by 272 pixels**, or **272 by 192 for landscape boxes**, and packed into one **1024 by 1549 WebP sheet of 447,310 bytes**, about 0.45 MB. This is approximately 98.5 percent smaller than the 29,717,636 bytes of source photographs. The existing single **2040 by 2040 merchandise GPU texture** is reused. The additional source sheet's nominal decoded RGBA pixels occupy 6,344,704 bytes, an estimate rather than a measurement of browser memory. Packaging is static, source images load once, and original full-resolution downloads are not shipped. The offline exporter embeds the same compact artwork.
+
+The [release checks](tools/reference/toy-packages-154-checks.json) cover catalogue and model preservation, separate era stock, full-front proportions, package visibility, shared image loading, reader refresh and walking access. The [production preview](tools/reference/toy-packages-154-preview.jpg) shows the new packages in the actual shops. Native rendering approximates lighting; it is not a physical-device performance benchmark.
+
+Open [1980s Kay-Bee Toys](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#inside-kb-toys) or [1990s KB Toys](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#inside-kb-toys).
+
+## Previous update: Original album artwork, vinyl, cassettes and CDs at Sam Goody (release 153)
 
 Sam Goody now displays **actual album-front artwork for 37 selected titles**. The 1980s shop carries **18 vinyl LPs and 18 oversized cassettes**, with each album available in both formats. The 1990s shop carries **19 CDs only**. Album selection, years and formats appear in the existing Browse shelves panel, whose menu distinguishes the two early editions of each title.
 
