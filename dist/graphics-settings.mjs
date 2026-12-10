@@ -1,8 +1,8 @@
 // A visit starts at the existing quality unless the player chose otherwise.
 export const graphicsProfiles=Object.freeze([
- Object.freeze({id:'original',label:'Original',pixelRatioCap:1.65,shadows:true}),
- Object.freeze({id:'balanced',label:'Balanced',pixelRatioCap:1.25,shadows:true}),
- Object.freeze({id:'performance',label:'Performance',pixelRatioCap:1,shadows:false})
+ Object.freeze({id:'original',label:'Original',pixelRatioCap:1.65,shadows:true,animateArcadeScreens:true}),
+ Object.freeze({id:'balanced',label:'Balanced',pixelRatioCap:1.25,shadows:true,animateArcadeScreens:true}),
+ Object.freeze({id:'performance',label:'Performance',pixelRatioCap:1,shadows:false,animateArcadeScreens:false})
 ]);
 export const graphicsStorageKey='galleria-graphics-v1';
 export const graphicsProfile=id=>graphicsProfiles.find(profile=>profile.id===id)||graphicsProfiles[0];

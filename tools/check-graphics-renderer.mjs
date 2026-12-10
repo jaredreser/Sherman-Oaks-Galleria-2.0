@@ -71,7 +71,7 @@ try{
   const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',complete:false,naturalWidth:0,addEventListener(){}});return nodes.get(id)};
   const classes=new Set();
   const e={T:{...T,WebGLRenderer:Renderer},canvas:{...target(),clientWidth:1024,clientHeight:620,width:300,height:150},window:{...target(),devicePixelRatio:2,visualViewport:target()},
-   renderer:null,scene:null,camera:null,modernWorld:null,bikeWorld:null,showBike:null,model:null,motors:null,rampModel:null,executiveLift:null,wilderness:null,retrowaveEnvironment:null,applyLighting:null,
+   renderer:null,scene:null,camera:null,modernWorld:null,bikeWorld:null,showBike:null,model:null,motors:null,rampModel:null,executiveLift:null,wilderness:null,encinoOakModel:null,retrowaveEnvironment:null,applyLighting:null,
    ready:false,dirty:false,finishChoice:{value:'brick'},timeChoice:{value:'day'},towerLiftY:0,cameraNear,cameraFar,
    graphicsSettings:{profile:()=>profile,refresh(state){graphicsAvailable=state.available}},applyGraphicsProfile,graphicsPixelRatio,
    graphicsViewport:null,graphicsLifecycle:null,usingStillViews:false,prevTime:0,performance:{now:()=>1234},
@@ -84,6 +84,7 @@ try{
    buildMall(){worldBuilds++;return {setHayvenhurstRevealed(){},setChristmas(){},setSnow(){},showProjection(){}}},isHayvenhurstRevealed:()=>false,
    createMotorcars:()=>({}),createRampModel:()=>({root:new T.Group()}),createExecutiveLift:()=>({setHeight(){}}),
    createWilderness:()=>({}),createRetrowaveEnvironment:()=>({}),
+   createLosEncinosPark:()=>({group:new T.Group()}),createEncinoOak:()=>({group:new T.Group()}),
    $:node,changeFinish(){},projectView(){},document:{},
    ResizeObserver:class{constructor(fn){resize=fn}observe(){}}};
   vm.createContext(e);vm.runInContext(['graphicsContextLost','pauseGraphics','showGraphicsRecovery','initialise'].map(name=>controller(name)).join('\n')+'\ninitialise();',e);

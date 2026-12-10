@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "release": 144,
+  "status": "PASS",
+  "scope": "Arcade cabinet animation only while inside actual arcade interiors; Original and Balanced enabled, Performance still",
+  "baseline": {
+    "siteSourceCommit": "0eeb58b1f6e3b2508255ec80c3a88c96e90b5a05",
+    "githubCommit": "ca91584557556ca42c68fec516f34668cf39c8aa",
+    "matchingProjectFiles": 899
+  },
+  "animation": {
+    "status": "PASS",
+    "release": 144,
+    "cases": 124,
+    "ticks": 146,
+    "refreshes": 56,
+    "renders": 56,
+    "seatBanks": 56,
+    "profileChanges": 21,
+    "uniqueScreens": 38,
+    "cycleFrames": 4,
+    "intervalMs": 300,
+    "playableBanks": 3,
+    "sourceHashes": {
+      "dist/walk.mjs": "5e437fa6d1e01da90051f4ee4ce79fca452f03202fcf89640531e16851c1d329",
+      "dist/graphics-settings.mjs": "884d1a28676c9be22158d2b4217c4b43388058e5e9c05b6d9ff6ed4b75c3e218",
+      "dist/architecture.mjs": "0606975678af17943235ddaa10b5128be97f36dfa7560394683290fb28409b72",
+      "dist/arcade-art.mjs": "ce92cc8f670fb4a333f2552284eba0f1a36255d9f6095dee5c4a8350534a725e",
+      "dist/plan.mjs": "a7392d2e1607d3c8f6ebd68f438a4485a88f69f7e3f4472579c1fcfcf0467f37",
+      "dist/castle-arcade-plan.mjs": "02cf78daa2bbdf50556e328cb8e42ae9170fc3eb26aca2b00eba00d82f5f382e"
+    },
+    "checks": [
+      "All actual arcade interiors and strict exterior probes",
+      "Correct era and floor, including relocated 1990s room",
+      "Original and Balanced animate; Performance freezes",
+      "Real preference changes take effect on the next eligible tick",
+      "Panels, hidden tabs, context pause and unready state suspend updates",
+      "Leaving stops animation-triggered redraws; reentry resumes once",
+      "Four-frame cycle keeps texture identity and image-upload versions",
+      "Playable Thunder Blade stays active in Performance"
+    ],
+    "limitations": [
+      "Actual production tick and refresh execute with idle-input, DOM and renderer adapters.",
+      "Existing geometry tests cover physical models separately; this is not a browser GPU render, physical-device battery measurement or frame-rate benchmark."
+    ]
+  },
+  "graphicsPreferences": {
+    "status": "PASS",
+    "cases": 38,
+    "profiles": [
+      {
+        "id": "original",
+        "label": "Original",
+        "pixelRatioCap": 1.65,
+        "shadows": true,
+        "animateArcadeScreens": true
+      },
+      {
+        "id": "balanced",
+        "label": "Balanced",
+        "pixelRatioCap": 1.25,
+        "shadows": true,
+        "animateArcadeScreens": true
+      },
+      {
+        "id": "performance",
+        "label": "Performance",
+        "pixelRatioCap": 1,
+        "shadows": false,
+        "animateArcadeScreens": false
+      }
+    ],
+    "checks": [
+      "Unchanged Original default",
+      "Safe saved preference restore",
+      "Actual native radio change listeners",
+      "Immediate single callback per change",
+      "No work for repeated/invalid selection",
+      "Selected-option focus",
+      "Storage absence, blocked getter and write failure",
+      "Still-view notice without changing preference",
+      "Valid device pixel-ratio caps",
+      "Single accessible existing dialog"
+    ],
+    "sourceHashes": {
+      "dist/graphics-settings.mjs": "884d1a28676c9be22158d2b4217c4b43388058e5e9c05b6d9ff6ed4b75c3e218",
+      "dist/graphics.css": "73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e",
+      "dist/index.html": "34d95519379f2ad8f1a0de05e8dca863378a3985d561a9390c676a54f573e71f"
+    }
+  },
+  "rendererState": {
+    "status": "PASS",
+    "cases": 24,
+    "checks": [
+      "original at DPR 1 is stable",
+      "original at DPR 1.5 is stable",
+      "original at DPR 2 is stable",
+      "original at DPR 3 is stable",
+      "balanced at DPR 1 is stable",
+      "balanced at DPR 1.5 is stable",
+      "balanced at DPR 2 is stable",
+      "balanced at DPR 3 is stable",
+      "performance at DPR 1 is stable",
+      "performance at DPR 1.5 is stable",
+      "performance at DPR 2 is stable",
+      "performance at DPR 3 is stable",
+      "All profiles round-trip and follow display density",
+      "Production initialization and resize preserve scene for original",
+      "Production context recovery preserves pose/world and resets time for original",
+      "Production manual fallback prevents late automatic recovery for original",
+      "Production initialization and resize preserve scene for balanced",
+      "Production context recovery preserves pose/world and resets time for balanced",
+      "Production manual fallback prevents late automatic recovery for balanced",
+      "Production initialization and resize preserve scene for performance",
+      "Production context recovery preserves pose/world and resets time for performance",
+      "Production manual fallback prevents late automatic recovery for performance",
+      "Production HUD open/change/close at 3D available=true",
+      "Production HUD open/change/close at 3D available=false"
+    ],
+    "sourceHashes": {
+      "dist/graphics-settings.mjs": "884d1a28676c9be22158d2b4217c4b43388058e5e9c05b6d9ff6ed4b75c3e218",
+      "dist/graphics-renderer.mjs": "6f68870e48a253731c002f6021587da8ebaa231b785a190dae53edaa79cbc3a8",
+      "dist/graphics-lifecycle.mjs": "cc67605b7c0b92eede6b90762aac7e5b49e962e20675ceccec04d68296c48f8c",
+      "dist/walk.mjs": "5e437fa6d1e01da90051f4ee4ce79fca452f03202fcf89640531e16851c1d329",
+      "dist/render-depth.mjs": "4ca982b8fa3909e6398611d3551153bb24a557c81dac0ed7d7bdd80eb8034962"
+    },
+    "limits": [
+      "Renderer adapter tests state and avoided allocations, not actual GPU frame rate."
+    ]
+  },
+  "browserUI": {
+    "status": "PASS",
+    "scope": "Production HTML/CSS, native dialog and radio controls, actual Graphics preferences module and openPanel with unrelated game helpers stubbed",
+    "viewports": [
+      [
+        1366,
+        768
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        640
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "layoutCases": 18,
+    "interactionCases": 42,
+    "sourceHashes": {
+      "index.html": "34d95519379f2ad8f1a0de05e8dca863378a3985d561a9390c676a54f573e71f",
+      "style.css": "e0bbfb16293e5a400d0656242e984ed3c8a1ed57f8e0b52acfd30fab10e61a15",
+      "progress.css": "a547477e01d01a9ee593fc4ed69550a3a4941255a9d0b99cddf6ec72cabc389e",
+      "graphics.css": "73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e",
+      "graphics-settings.mjs": "884d1a28676c9be22158d2b4217c4b43388058e5e9c05b6d9ff6ed4b75c3e218",
+      "walk.mjs": "5e437fa6d1e01da90051f4ee4ce79fca452f03202fcf89640531e16851c1d329"
+    },
+    "errors": [],
+    "manualReview": [
+      "Inspected320x640Performance dialog, scrolled to the full new description and inside-arcade note",
+      "Confirmed text fits without horizontal overflow; Close remains available"
+    ],
+    "limitations": [
+      "Responsive iframe dimensions do not emulate physical touch hardware or mobile safe areas.",
+      "No browser GPU frame-rate or sustained physical-device test."
+    ]
+  },
+  "productionSceneChecks": {
+    "timeOut": {
+      "status": "PASS",
+      "visibleUprightsPerEra": 20,
+      "uniqueUprightGames": 38,
+      "eraFlips": 20,
+      "checks": [
+        "Correct era art and featured cabinets",
+        "Shared artwork and material reuse",
+        "Hidden-era isolation",
+        "Stable geometry, material, texture and canvas identities"
+      ]
+    },
+    "castlePark": {
+      "status": "PASS",
+      "uprightCabinets": 38,
+      "developedEras": 3,
+      "checks": [
+        "Connected viewing aisles and clear doors",
+        "Shared art and geometry",
+        "Both featured-game approaches and lineup actions"
+      ]
+    }
+  },
+  "unchangedSourceHashes": {
+    "dist/architecture.mjs": "0606975678af17943235ddaa10b5128be97f36dfa7560394683290fb28409b72",
+    "dist/arcade-art.mjs": "ce92cc8f670fb4a333f2552284eba0f1a36255d9f6095dee5c4a8350534a725e",
+    "dist/arcade-era-art.mjs": "658fec94c3bde48b8e7796e9b23143d73cf1dfe7cda0f47b5d0957912d690d9e",
+    "dist/plan.mjs": "a7392d2e1607d3c8f6ebd68f438a4485a88f69f7e3f4472579c1fcfcf0467f37",
+    "dist/renovated-food-court-plan.mjs": "560c965b90c00ee968b87ec05e8c1c3ea2f65c1a8e8ca1fa3b6247eb8625de5c",
+    "dist/castle-arcade-plan.mjs": "02cf78daa2bbdf50556e328cb8e42ae9170fc3eb26aca2b00eba00d82f5f382e",
+    "dist/canyon-flight.mjs": "4c4633eb9caa99b18b0dd3dbaeff61934ab49fbcee0752ef0394d5af14f92358",
+    "dist/felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241",
+    "dist/graphics-renderer.mjs": "6f68870e48a253731c002f6021587da8ebaa231b785a190dae53edaa79cbc3a8",
+    "dist/graphics-lifecycle.mjs": "cc67605b7c0b92eede6b90762aac7e5b49e962e20675ceccec04d68296c48f8c"
+  },
+  "resourceChange": {
+    "newArtwork": 0,
+    "newTextures": 0,
+    "newGeometry": 0,
+    "newAnimationLoops": 0,
+    "frameIntervalMilliseconds": 300,
+    "screenFrames": 4,
+    "fallbackImagesChanged": 0
+  },
+  "testFixtureMaintenance": [
+    "Graphics renderer adapter now supplies the two current park/oak scene builders.",
+    "Graphics layout adapter now supplies the existing usingStillViews state to actual openPanel."
+  ],
+  "limitations": [
+    "Animation scheduling and resource reuse execute production code with bounded state adapters.",
+    "Physical-device frame rate, battery usage and sustained GPU stability were not measured."
+  ]
+}

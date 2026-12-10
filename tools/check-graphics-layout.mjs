@@ -42,8 +42,8 @@ async function frameBoot(id,moduleHash,openPanelSource){
   $('loading').hidden=true;
   const saved=new Map(),calls=[];let releases=0;
   const settings=createGraphicsSettings({content:$('graphics-content'),button:$('graphics'),storage:{getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)},onChange:(next,previous)=>calls.push({next:next.id,previous:previous.id})});
-  const makeController=new Function('root','$','panel','inWilderness','atCastleArcade','setFilming','releaseMovement','closeArcadeGames','ready','graphicsSettings',openPanelSource+';return {openPanel,setReady(value){ready=value}};');
-  const controls=makeController(root,$,panel,()=>false,()=>false,()=>{},()=>{releases++},()=>{},true,settings);
+  const makeController=new Function('root','$','panel','inWilderness','atCastleArcade','setFilming','releaseMovement','closeArcadeGames','ready','usingStillViews','graphicsSettings',openPanelSource+';return {openPanel,setReady(value){ready=value;usingStillViews=!value}};');
+  const controls=makeController(root,$,panel,()=>false,()=>false,()=>{},()=>{releases++},()=>{},true,false,settings);
   $('graphics').onclick=()=>controls.openPanel('graphics');$('close').onclick=()=>panel.close();
   panel.addEventListener('close',()=>{$('walk').focus({preventScroll:true})});
   window.graphicsReview={settings,calls,saved,panel,open:()=>{$('graphics').focus();$('graphics').click()},close:()=>$('close').click(),setReady:controls.setReady,releases:()=>releases};

@@ -2009,8 +2009,9 @@ function tick(time){
  }
  if(!inWilderness()&&!in2000s()&&model.windowBooth.advance(dt))dirty=true;
  const [gx,gz]=grid([x,z]),frame=Math.floor(time/300);
- if(!inWilderness()&&!panel.open&&frame!==lastArcadeFrame&&
-  (insideCastleArcade(gx,gz,y)||!in2000s()&&level()===2&&gx>190&&gz>176&&gz<262)){
+ // Follow the actual room in each era, including the relocated 1990s Time-Out.
+ if(!inWilderness()&&!panel.open&&graphicsSettings.profile().animateArcadeScreens&&frame!==lastArcadeFrame&&
+  (insideCastleArcade(gx,gz,y)||!in2000s()&&Math.abs(y-2*RISE)<.35&&inside(gx,gz,arcadeForEra(finishChoice.value).block.poly))){
   model.refreshScreens(frame);lastArcadeFrame=frame;dirty=true;
  }
  if(Math.abs(eyeY-y)>.001){eyeY+=(y-eyeY)*(1-Math.exp(-dt*16));dirty=true}

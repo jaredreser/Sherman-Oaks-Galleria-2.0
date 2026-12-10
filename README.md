@@ -1,7 +1,23 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Valley discoveries, Batch 2 (release 143)
+## Arcade screens animate inside the arcades (release 144)
+
+The cabinet screens cycle through their four existing illustrated frames while you are **inside the 1980s Time-Out, the relocated 1990s Time-Out, or Castle Park's arcade**. Castle Park supports this in all three developed eras. Animation stops when you leave the room; there is no activation area outside the entrance or across the surrounding food court.
+
+| Graphics setting | Arcade cabinet screens |
+| --- | --- |
+| Original | Animate while you are inside the arcade |
+| Balanced | Animate while you are inside the arcade |
+| Performance | Hold a still image |
+
+The update fixes an old location check that prevented the moved 1990s Time-Out from triggering its animation. The trigger now follows the same era-specific room footprint used by the model and also checks the player's floor. Switching back from Performance resumes the animation on the next eligible tick. The Graphics menu explains these choices, and the playable arcade games remain available in every graphics mode.
+
+The existing four-frame sequences advance every 300 ms. Their artwork is generated once and reused; changing frames does not redraw the source images or request a fresh texture upload. No new textures, geometry or animation loops are added. Leaving an arcade stops animation-triggered scene redraws, and reading panels, hidden tabs and paused graphics contexts also suspend the updates.
+
+The [verification receipt](tools/reference/arcade-animation-144-checks.json) records 124 activation/suspension scenarios through the actual game tick, four-frame resource checks, existing cabinet/era checks, graphics preference and renderer-state checks, and responsive menu review across six viewport sizes. These checks verify behavior and resource reuse; they do not measure frame rate or battery use on a physical device.
+
+## Previous update: Valley discoveries, Batch 2 (release 143)
 
 Nine more discoveries complete the planned expansion, bringing **Visitors Guide → Valley tributes** to **34 stories**. Every new display appears in the **1980s, 1990s, and 2000s**. Their information panels give the actual historical dates and local connections, including later productions presented as retrospective discoveries.
 
