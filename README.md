@@ -1,7 +1,31 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Valley discoveries, Batch 1 (release 142)
+## Valley discoveries, Batch 2 (release 143)
+
+Nine more discoveries complete the planned expansion, bringing **Visitors Guide → Valley tributes** to **34 stories**. Every new display appears in the **1980s, 1990s, and 2000s**. Their information panels give the actual historical dates and local connections, including later productions presented as retrospective discoveries.
+
+| Discovery | Recognizable display and game location |
+| --- | --- |
+| Sound City | Two silver tape reels and a mixing console outside Radio Repair on the northeast back streets |
+| Phil Hartman | An open sketchbook, oversized pencil and retro television beside K's Donuts and the Encino car wash |
+| Wayne Gretzky | A hanging black-and-silver 99 jersey, hockey stick and puck on the Monarch Athletic Center's west forecourt |
+| LeVar Burton | An open book beneath a colorful rainbow outside Valley Books, east of the Galleria |
+| Paula Abdul | A Straight Up record, dance shoes and purple-and-gold pom-poms beside the gymnastics building's south entrance |
+| Sally Ride | A space shuttle on an orbit-shaped base, labeled Sally Ride · 1983, at the LAVC science colonnade |
+| HAIM | An illustrated mural of three sisters walking along Ventura, beside Mulberry Street Pizza's patio |
+| Van Nuys aviation pioneers | A vintage biplane with separate Elinor Smith, Bobbi Trout and Pancho Barnes nameplates south of the airport terminal |
+| The Office | Dunder Mifflin paper boxes and a World's Best Boss mug in the office forecourt east of Sepulveda and north of Ventura |
+
+Approach and look toward a display to earn its named discovery. Press **Space** on foot, **I** while in a vehicle, or tap **Read about** to open the optional history. Reading pauses movement. Collected stories reopen from the guide and remain saved through reloads. The nine new cards contain 128 to 139 words each and provide 21 source links between them. The aviation pioneers share one discovery while retaining their individual achievements in the story.
+
+The prior 25 discoveries retain their exact metadata, locations, histories and saved identities. The Encino Oak still changes to a stump in the 2000s and remains a living tree in the 1880s. The new Batch 2 displays are hidden in the 1880s landscape.
+
+The nine new models add 42 static material batches and 14,700 triangles across the developed eras. All their artwork shares two atlases, one 2048 by 512 and one 1024 by 512, totaling 6 MiB of base RGBA texture data or approximately 8 MiB with mipmaps. These figures describe the added resources, not total GPU memory. The displays add no animation loops, lights or audio players and reuse their geometry when eras change.
+
+The [Batch 2 preview](tools/reference/valley-culture-143-preview.jpg) shows the nine models. The [historical source notes](tools/reference/valley-culture-143-research.md) document their real Valley connections. The [release verification receipt](tools/reference/valley-culture-143-checks.json) records production walking and discovery checks, compatibility with earlier saves, responsive reader layouts and the final visual review. Native rendering uses approximate lighting; these checks do not establish sustained physical iPhone performance.
+
+## Previous update: Valley discoveries, Batch 1 (release 142)
 
 Nine new discoveries join the existing **Visitors Guide → Valley tributes**, bringing the guide to **25 stories**. Every new display is available in the **1980s, 1990s, and 2000s**, including the retrospective film tributes. Actual historical and release dates remain in the sourced reading panels.
 

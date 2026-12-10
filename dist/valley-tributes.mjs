@@ -4,17 +4,21 @@ import {roadsideDisplays,buildRoadsideDisplay} from './tribute-residential-and-r
 import {plazaDisplays,buildPlazaDisplay} from './tribute-plaza-rooftop-and-ranch.mjs';
 import {recreationDisplays,buildRecreationDisplay} from './tribute-antiques-and-ballfields.mjs';
 import {heritageDisplays,buildHeritageDisplay} from './tribute-valley-heritage.mjs';
+import {cultureDisplays,buildCultureDisplay} from './tribute-valley-culture.mjs';
+import {pioneerDisplays,buildPioneerDisplay} from './tribute-valley-pioneers.mjs';
 import {tributeHistories} from './tribute-history.mjs';
 import {valleyHeritageHistories} from './valley-heritage-history.mjs';
+import {valleyCultureHistories} from './valley-culture-history.mjs';
 import {encinoOakTribute} from './encino-oak-plan.mjs';
 import {createTributeKit} from './tribute-kit.mjs';
 import {world,grid} from './plan.mjs';
 import {worldDamage,preservesDamageSupport} from './world-damage.mjs';
 import {liberaceHouse} from './liberace-house-plan.mjs';
 
-const histories={...tributeHistories,...valleyHeritageHistories};
+const histories={...tributeHistories,...valleyHeritageHistories,...valleyCultureHistories};
 const sets=[[mallDisplays,buildMallDisplay],[roadsideDisplays,buildRoadsideDisplay],[plazaDisplays,buildPlazaDisplay],[recreationDisplays,buildRecreationDisplay],
- [heritageDisplays,buildHeritageDisplay],[[encinoOakTribute],null]];
+ [heritageDisplays,buildHeritageDisplay],[[encinoOakTribute],null],
+ [cultureDisplays,buildCultureDisplay],[pioneerDisplays,buildPioneerDisplay]];
 export const valleyTributes=sets.flatMap(([locations,build])=>locations.map(location=>({
  ...location,...histories[location.id],build,
  discovery:location.id==='liberace'?liberaceHouse.discovery.id:'tribute-'+location.id

@@ -1,16 +1,20 @@
 // Generate a temporary, sequential browser review without launching a browser.
-// Usage: node tools/check-valley-heritage-ui.mjs OUTPUT_HTML [ASSET_BASE_URL]
+// Usage: node tools/check-valley-heritage-ui.mjs OUTPUT_HTML [ASSET_BASE_URL] [heritage|culture]
 // Serve beside dist/index.html and remove the generated page before publishing.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 
-const [outputPath,base='./']=process.argv.slice(2);
+const [outputPath,base='./',collection='heritage']=process.argv.slice(2);
 assert(outputPath,'Provide a temporary output HTML path');
+assert(['heritage','culture'].includes(collection),'Choose heritage or culture');
+const historyModule=collection==='culture'?'valley-culture-history.mjs':'valley-heritage-history.mjs';
+const historyExport=collection==='culture'?'valleyCultureHistories':'valleyHeritageHistories';
 const styles=['style.css','progress.css','graphics.css','mobile-controls.css','graphics-recovery.css'];
 const modules=['tribute-reader.mjs','tribute-history.mjs','valley-heritage-history.mjs','valley-tributes.mjs',
- 'tribute-valley-heritage.mjs','encino-oak-plan.mjs','exploration-progress.mjs','exploration-catalog.mjs'];
+ 'tribute-valley-heritage.mjs','encino-oak-plan.mjs','exploration-progress.mjs','exploration-catalog.mjs',
+ 'valley-culture-history.mjs','tribute-valley-culture.mjs','tribute-valley-pioneers.mjs'];
 const names=['index.html','walk.mjs',...styles,...modules];
 const files=Object.fromEntries(await Promise.all(names.map(async name=>[name,await readFile(new URL('../dist/'+name,import.meta.url),'utf8')])));
 const hashes=Object.fromEntries(names.map(name=>[name,createHash('sha256').update(files[name]).digest('hex')]));
@@ -37,7 +41,9 @@ const closeHandler=files['walk.mjs'].match(/panel\.addEventListener\('close',\(\
 const pauseGuard=files['walk.mjs'].match(/if\(panel\.open&&!\$\('tribute-content'\)\.hidden\)return;/)?.[0];
 assert(closeHandler,'Production close handler changed; review the fixture binding');
 assert(pauseGuard,'Production tribute pause guard changed; review the fixture binding');
-const ids=['encino-oak','moses-sherman','fitzgerald','burroughs','wonderful-life','jaws','forty-year-old-virgin','encino-man','pta-valley-films'];
+const ids=collection==='culture'
+ ?['sound-city','phil-hartman','wayne-gretzky','levar-burton','paula-abdul','sally-ride','haim','aviation-pioneers','the-office']
+ :['encino-oak','moses-sherman','fitzgerald','burroughs','wonderful-life','jaws','forty-year-old-virgin','encino-man','pta-valley-films'];
 const sizes=[{width:320,height:640},{width:390,height:844},{width:932,height:430},{width:1366,height:768}];
 
 async function bootFrame(config){
@@ -62,12 +68,13 @@ async function bootFrame(config){
     if(actualMain!==config.mainHash)throw Error('index.html production main changed after fixture generation: expected '+config.mainHash+', received '+actualMain);
    }else if(actual!==config.hashes[name])throw Error(name+' changed after fixture generation: expected '+config.hashes[name]+', received '+actual);
   }));
-  const [{createTributeReader},{valleyHeritageHistories:histories},{valleyTributes},
+  const [{createTributeReader},historyData,{valleyTributes},
    {createExplorationProgress},{explorationCatalog}]=await Promise.all([
-   import(new URL('tribute-reader.mjs',document.baseURI)),import(new URL('valley-heritage-history.mjs',document.baseURI)),
+   import(new URL('tribute-reader.mjs',document.baseURI)),import(new URL(config.historyModule,document.baseURI)),
    import(new URL('valley-tributes.mjs',document.baseURI)),import(new URL('exploration-progress.mjs',document.baseURI)),
    import(new URL('exploration-catalog.mjs',document.baseURI))
   ]);
+  const histories=historyData[config.historyExport];
   const root=document.getElementById('galleria-window'),$=id=>root.querySelector('#'+id),panel=$('panel'),canvas=$('walk');
   $('loading').hidden=true;
   const stories=config.ids.map(id=>{
@@ -120,7 +127,8 @@ function runReview(config,bootSource){
  const wrap=document.createElement('div'),frame=document.createElement('iframe');wrap.className='sample';
  frame.title='Production Valley heritage prompt and history reader';wrap.append(frame);stage.append(wrap);
  const baseURL=new URL(config.base,location.href).href;
- const payload={ids:config.ids,hashes:config.hashes,mainHash:config.mainHash,openPanel:config.openPanel,closeHandler:config.closeHandler,pauseGuard:config.pauseGuard};
+ const payload={ids:config.ids,hashes:config.hashes,mainHash:config.mainHash,openPanel:config.openPanel,closeHandler:config.closeHandler,pauseGuard:config.pauseGuard,
+  historyModule:config.historyModule,historyExport:config.historyExport};
  const boot='('+bootSource+')('+JSON.stringify(payload)+');';
  let initialized=false,phase='Initializing production components',receipt=null,sourceVerification=null,previewVersion=0,previewQueue=Promise.resolve();
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -226,11 +234,11 @@ function runReview(config,bootSource){
    }
   }
   const guide={kind:'saved-guide',...api.guide(),errors:[]};
-  check(guide,guide.total===25&&guide.rows===25,'Guide does not contain 25 integrated Valley tributes');
-  check(guide,guide.restored===25&&guide.label==='25 of 25 found','Restored guide did not preserve all 25 discoveries');
+  check(guide,guide.total===34&&guide.rows===34,'Guide does not contain 34 integrated Valley tributes');
+  check(guide,guide.restored===34&&guide.label==='34 of 34 found','Restored guide did not preserve all 34 discoveries');
   const firstTitle=api.stories[0].title,button=[...doc.querySelectorAll('#tribute-list button')].find(item=>item.textContent===firstTitle);
-  check(guide,Boolean(button),'Discovered oak lacks a reopen button');
-  if(button){button.click();check(guide,api.panel.open&&doc.getElementById('panel-title').textContent===firstTitle,'Guide could not reopen the saved oak story');await close(api)}
+  check(guide,Boolean(button),'First discovered story lacks a reopen button');
+  if(button){button.click();check(guide,api.panel.open&&doc.getElementById('panel-title').textContent===firstTitle,'Guide could not reopen the saved story');await close(api)}
   interactions.push(guide);
   const all=[...rows,...interactions];
   receipt={status:all.some(row=>row.errors.length)?'FAIL':'PASS',
@@ -249,7 +257,7 @@ function runReview(config,bootSource){
    ]};
   results.textContent=JSON.stringify(receipt,null,2);
   summary.textContent=receipt.status+' · 36 prompts · 36 readers · '+receipt.sourceLinkCases+' source links';
-  clearTimeout(deadline);viewport.value='1';subject.value='encino-oak';state.value='reader';
+  clearTimeout(deadline);viewport.value='1';subject.value=config.ids[0];state.value='reader';
   await show();viewport.disabled=subject.disabled=state.disabled=false;
  }
  function show(){
@@ -283,7 +291,7 @@ function runReview(config,bootSource){
  frame.srcdoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+baseURL+'"><style>'+config.css+'</style></head><body>'+config.body+'<script type="module">'+boot+'</'+'script></body></html>';
 }
 
-const config={sizes,ids,body,css:styles.map(name=>files[name]).join('\n'),base,hashes,mainHash,openPanel:controller('openPanel'),closeHandler,pauseGuard};
+const config={sizes,ids,body,css:styles.map(name=>files[name]).join('\n'),base,hashes,mainHash,openPanel:controller('openPanel'),closeHandler,pauseGuard,historyModule,historyExport};
 const script='('+runReview.toString()+')('+JSON.stringify(config)+','+JSON.stringify(bootFrame.toString())+');';
 const page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Valley heritage UI review</title><style>body{margin:16px;font:15px Arial,sans-serif;color:#174b3d;background:#dfe5df}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}h1{font-size:21px;margin:0}label{display:flex;align-items:center;gap:7px}select,button{font:inherit;padding:7px;max-width:100%}iframe{border:0;transform-origin:top left}.sample{overflow:hidden;margin-bottom:16px}p{max-width:100ch;line-height:1.5}pre{font:12px/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#fcf8ec;border:1px solid #adbba7}</style></head><body><header><h1 id="summary">Checking Valley heritage UI…</h1><label for="viewport">Viewport</label><select id="viewport" aria-label="Viewport" disabled></select><label for="subject">Subject</label><select id="subject" aria-label="Subject" disabled></select><label for="state">Preview</label><select id="state" aria-label="Preview" disabled><option value="prompt">Read prompt</option><option value="reader">History reader</option></select></header><p>This focused review uses production markup, all five stylesheets, the actual tribute reader and integrated history data, and the production panel-opening and close handlers. One iframe checks all nine subjects at four sizes, with 36 prompts and 36 readers. Source clicks prevent navigation. Wait for Preview ready after changing a selector. The preview is scaled only after measurement.</p><p id="preview-status" role="status" data-ready="false">Waiting for automatic review.</p><div id="stage"></div><h2>Visible verification receipt</h2><pre id="results">Waiting for production components.</pre><script>'+script.replaceAll('</script','<\\/script')+'</script></body></html>';
 await mkdir(dirname(outputPath),{recursive:true});await writeFile(outputPath,page);
