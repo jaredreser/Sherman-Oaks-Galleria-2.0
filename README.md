@@ -1,7 +1,15 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Airport neighborhood house (release 145)
+## Northwest houses and 7-Eleven billboard clearance (release 146)
+
+Eight familiar scattered-house designs return to the northwest corner in all three developed eras. The restored houses form a loose neighborhood north of Van Nuys Airport, with broad walking and driving gaps and a central strip of open grass. The existing 62 scattered homes keep their exact positions and identities. The airport, its access roads, and the recently added west-facing house with its detached back house stay in place.
+
+The Karate Kid billboard beside 7-Eleven moves 13.02 metres west. Its complete frame now clears the store frontage while leaving the Los Encinos park entrance open. Its artwork, orientation and shared support collision follow the same placement.
+
+The [verification receipt](tools/reference/northwest-houses-billboard-146-checks.json) records the house geometry and clearance checks, all-era movement and vehicle-power tests, saved damage behavior, airport approaches, and billboard/store/park clearance. Native scene review checks the restored neighborhood and unobstructed storefront; four nearby still-view strips refresh all three eras. Native lighting is approximate and does not measure physical-device performance.
+
+## Previous update: Airport neighborhood house (release 145)
 
 A small west-facing bungalow now sits just east of Van Nuys Airport, beside the existing Burbank street. It follows the supplied street and aerial photographs, with the construction finished: muted sage-gray walls, ivory trim, a broad multipane front window, paired diamond-pane windows under the projecting gable, a brick chimney and a gray shingled roof. A separate long, gray-roofed back house stands behind it. The concrete driveway runs along the south side into the rear courtyard, with lawns, low hedges, red-brown fences and slender cypress trees around the property.
 

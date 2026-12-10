@@ -12,7 +12,10 @@ const cases=[
  {id:'scattered-house-6-6',axis:'u',region:'north'},
  {id:'scattered-house-23-0',axis:'u',region:'west'},
  {id:'scattered-house-24-15',axis:'v',region:'east'},
- {id:'scattered-house-21-12',axis:'u',region:'legacy'}
+ {id:'scattered-house-21-12',axis:'u',region:'legacy'},
+ ...['5-0','7-2','7-3','5-5','7-0','9-2','7-4','7-5'].map(id=>({
+  id:'scattered-house-'+id,axis:'u',region:'restored northwest '+id
+ }))
 ].map(test=>{
  const h=scatteredHouses.find(h=>h.id===test.id);assert(h);
  assert(h.p[0]>WORLD_DAMAGE_BOUNDS[0]&&h.p[0]<WORLD_DAMAGE_BOUNDS[2]&&h.p[1]>WORLD_DAMAGE_BOUNDS[1]&&h.p[1]<WORLD_DAMAGE_BOUNDS[3]);

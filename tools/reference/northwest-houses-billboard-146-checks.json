@@ -1,0 +1,307 @@
+{
+  "release": 146,
+  "status": "PASS",
+  "scope": "Restore northwest homes and shift the Karate Kid billboard clear of 7-Eleven",
+  "preservation": {
+    "existingScatteredHousesUnchanged": 62,
+    "mapBoundsUnchanged": true,
+    "airportAndCustomHouseUnchanged": true,
+    "restoredDesignsRetainHistoricalIds": true
+  },
+  "houses": {
+    "total": 70,
+    "restored": [
+      {
+        "id": "scattered-house-5-0",
+        "p": [
+          -1334,
+          -2414
+        ],
+        "style": "craftsman"
+      },
+      {
+        "id": "scattered-house-7-2",
+        "p": [
+          -1115,
+          -2409
+        ],
+        "style": "craftsman"
+      },
+      {
+        "id": "scattered-house-7-3",
+        "p": [
+          -889,
+          -2416
+        ],
+        "style": "ranch"
+      },
+      {
+        "id": "scattered-house-5-5",
+        "p": [
+          -666,
+          -2408
+        ],
+        "style": "ranch"
+      },
+      {
+        "id": "scattered-house-7-0",
+        "p": [
+          -1338,
+          -2189
+        ],
+        "style": "spanish"
+      },
+      {
+        "id": "scattered-house-9-2",
+        "p": [
+          -1111,
+          -2197
+        ],
+        "style": "spanish"
+      },
+      {
+        "id": "scattered-house-7-4",
+        "p": [
+          -887,
+          -2186
+        ],
+        "style": "spanish"
+      },
+      {
+        "id": "scattered-house-7-5",
+        "p": [
+          -666,
+          -2192
+        ],
+        "style": "midcentury"
+      }
+    ],
+    "openFields": [
+      {
+        "id": "northwest-meadow",
+        "bounds": [
+          -1210,
+          -2340,
+          -760,
+          -2260
+        ]
+      },
+      {
+        "id": "southeast-meadow",
+        "bounds": [
+          810,
+          1135,
+          1190,
+          1470
+        ]
+      }
+    ]
+  },
+  "billboard": {
+    "id": "karate",
+    "from": [
+      -457,
+      445
+    ],
+    "to": [
+      -499,
+      445
+    ],
+    "westShiftMetres": 13.02,
+    "actualFrontageGapMetres": 0.672,
+    "conservativeFrontageGapMetres": 0.549,
+    "parkReservationGapMetres": 0.793
+  },
+  "checks": {
+    "scatteredHouses": {
+      "status": "PASS",
+      "placements": 70,
+      "roofRays": 1524,
+      "wallRays": 140,
+      "porchRays": 70,
+      "walkingSamples": 9788,
+      "truckRoutes": 48,
+      "controllerFrames": 15228,
+      "minimumCenterGapMetres": 57.4229,
+      "minimumBuildingEnvelopeGapMetres": 37.8059,
+      "triangles": 38380,
+      "materials": 20,
+      "textures": 0
+    },
+    "vehiclePowers": {
+      "status": "PASS",
+      "eras": 3,
+      "houses": 12,
+      "restoredHouses": 8,
+      "vehicleTrips": 144,
+      "controllerFrames": 48033,
+      "walkingProbes": 2358,
+      "saveReloadProbes": 2358
+    },
+    "billboard": {
+      "status": "PASS",
+      "sightlines": 40,
+      "walkingSamples": 1239,
+      "supportCollisionCases": 12,
+      "vertices": 1144,
+      "candidateTriangles": 236709
+    },
+    "park": {
+      "status": "PASS",
+      "routeSamples": 4251,
+      "standingSamples": 288,
+      "supportChecks": 37,
+      "roofChecks": 36
+    },
+    "sevenEleven": {
+      "status": "PASS",
+      "drivingRoutes": 30,
+      "eras": 3
+    },
+    "airportHouse": {
+      "release": 145,
+      "status": "PASS",
+      "scope": "Actual photo-house geometry, normal approaches, closed walls, full-body driving, roof landing and airport clearance",
+      "facing": "west",
+      "bounds": [
+        -492,
+        -2010,
+        -365,
+        -1918
+      ],
+      "roofRays": 75,
+      "wallRays": 6,
+      "surfaceRays": 6,
+      "walkSamples": 1356,
+      "driveFrames": 3489,
+      "driveTrips": 6,
+      "closedStops": 6,
+      "landings": 3,
+      "airportSamples": 5481,
+      "wildernessSamples": 2,
+      "discoveryCases": 9,
+      "meshes": 977,
+      "triangles": 16744,
+      "materials": 18,
+      "newTextures": 0,
+      "newLights": 0,
+      "stats": {
+        "buildings": 2,
+        "wallParts": 4,
+        "roofParts": 3,
+        "trees": 6,
+        "materials": 18,
+        "newTextures": 0,
+        "roofTop": 5.12
+      },
+      "sourceHashes": {
+        "dist/airport-house-plan.mjs": "d391ea97ee71c0870fd6bc24663f17d4c820a0ccbd3d2e55ebc33e21439cb9ec",
+        "dist/airport-house.mjs": "006aeb4b375ccd5622d7b99ba9f31feafdd4d9cc6174739d21a1669d1a52e0c9",
+        "dist/district-plan.mjs": "81d2f48e3bdaeb96b81283c6f225853d0d355e968a471a0a4dd8a0375f162078",
+        "dist/driving.mjs": "22c177b369be0a47949097f66e4affaaca0d603a9090777edaaa0289f890405d",
+        "dist/delorean-flight.mjs": "22c05079e7767bffe28f50e76b909b21e36a38255ad7f362c7f4cd1844f0b3cd",
+        "dist/car-camera-clearance.mjs": "ce476bd15e9e00598ea52e54715c3b33efab05f63f0d80622c2a391236e27f89"
+      }
+    },
+    "airport": {
+      "status": "PASS",
+      "pavedAccessSamples": 979,
+      "runwayColumns": 265,
+      "roofAircraftRays": 2360,
+      "approachTrips": 12,
+      "approachControllerFrames": 161415
+    }
+  },
+  "nativeReview": {
+    "sourceModuleDigest": "30cc87e6a78c2bdc6de64d75761d0571512f4db6e14d139edc599e0224e3be49",
+    "eras": [
+      "brick",
+      "photo",
+      "modern"
+    ],
+    "qaViews": [
+      "northwest-houses-overview",
+      "northwest-houses-ground",
+      "karate-seven-eleven"
+    ],
+    "cameraDefinitions": {
+      "northwest-houses-overview": {
+        "eye": [
+          -201.5,
+          140,
+          -624.65
+        ],
+        "look": [
+          -359.6,
+          1,
+          -773.45
+        ],
+        "fov": 70,
+        "near": 0.14,
+        "far": 2250,
+        "area": "outdoor",
+        "mode": "day",
+        "lensShift": 0
+      },
+      "northwest-houses-ground": {
+        "eye": [
+          -406.1,
+          2.3,
+          -708.35
+        ],
+        "look": [
+          -393.7,
+          1.8,
+          -788.95
+        ],
+        "fov": 72,
+        "near": 0.14,
+        "far": 2250,
+        "area": "outdoor",
+        "mode": "day",
+        "lensShift": 0
+      },
+      "karate-seven-eleven": {
+        "eye": [
+          -190.96,
+          3.4,
+          114.7
+        ],
+        "look": [
+          -190.65,
+          4.5,
+          66.65
+        ],
+        "fov": 69,
+        "near": 0.14,
+        "far": 2250,
+        "area": "outdoor",
+        "mode": "day",
+        "lensShift": 0
+      }
+    },
+    "qaFrames": {
+      "northwest-houses-overview": "3b83d14556ccb00f9523578f05f9c55f084c54bd7bfb2cda09a7628d05bab893",
+      "northwest-houses-ground": "c97c8dcf1709c6c9f865876ff0a6e26c69b136edbd1bb4efec772120cbcd854f",
+      "karate-seven-eleven": "7406b7796f58a534e01e6837afacbe023fc747f4adf1de95489949e71271b549"
+    },
+    "updatedFallbacks": [
+      "van-nuys-airport",
+      "airport-runway",
+      "airwolf",
+      "los-encinos"
+    ],
+    "fallbackEraCells": 12
+  },
+  "sourceHashes": {
+    "dist/scattered-houses-plan.mjs": "4816f4a823680735335d48376a974521c64519136151aff7101cd42a512c9868",
+    "dist/billboards.mjs": "6724cffdeb07da7353a5c1e4aadfba5cece22c2103f1524a4daaffa75c3d9989",
+    "tools/check-scattered-houses.mjs": "e508d1437ba6ac64d00cf4daa577c54dfc3f0d802913a27918fbd1ad6eff6cb4",
+    "tools/check-scattered-house-powers.mjs": "0c8ca728614b277083f59fcfc646e1bbad5dc9998057d6d2eb6f8ce72784bc44",
+    "tools/check-billboard-relocation-130.mjs": "4fd97cd5eeb480c0c37b8b86ac7ffd39cefc8a78215af6a3cf217eb617c44479",
+    "tools/check-los-encinos-plan.mjs": "a66757774ab66a1384f5fab5198e7d458906f994f76118b7b2d963c2b5ab5a9a"
+  },
+  "limitations": [
+    "Native scene review uses actual production geometry and artwork with approximate lighting. This is not a browser or physical-device performance benchmark."
+  ]
+}

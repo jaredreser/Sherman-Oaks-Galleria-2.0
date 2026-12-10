@@ -15,12 +15,13 @@ const T=await mod('vendor/three.module.min.js');
 const {world,grid,SCALE,heightAt}=await mod('plan.mjs');
 const {billboardSites,billboardVisible,billboardObstacle}=await mod('billboards.mjs');
 const {encinoIhop}=await mod('encino-ihop-plan.mjs');
-const {diningParcel}=await mod('ventura-dining-plan.mjs');
+const {sevenEleven}=await mod('seven-eleven-plan.mjs');
+const {losEncinosReservedAt}=await mod('los-encinos-plan.mjs');
 const {roadsideDisplays}=await mod('tribute-residential-and-roadside.mjs');
 const {backgroundBuildings}=await mod('district-scenery.mjs');
 const {districtPalms}=await mod('district-palms-plan.mjs');
 const {onBoulevard,venturaCenterZ}=await mod('road-grid.mjs');
-const northDining=diningParcel(-1),cleaners=roadsideDisplays.find(site=>site.id==='eastwood');
+const cleaners=roadsideDisplays.find(site=>site.id==='eastwood');
 const moved=billboardSites.filter(site=>['karate','cadillac'].includes(site.id));
 assert.equal(moved.length,2);assert.equal(billboardSites.length,7);
 
@@ -115,10 +116,10 @@ for(const era of ['brick','photo','modern']){
    }
   }
   if(site.id==='karate'){
-   const locals=points.map(p=>northDining.local(...p)),minimumU=Math.min(...locals.map(p=>p[0]));
-   assert(minimumU>encinoIhop.lotLocal[2]+1.5&&minimumU<encinoIhop.lotLocal[2]+3.0,
-    'The complete Karate billboard belongs immediately beyond the east edge of the IHOP lot');
-   placements[site.id]={p:site.p,yaw:site.yaw,clearanceFromIhopEastLotMetres:minimumU-encinoIhop.lotLocal[2]};
+   const east=Math.max(...points.map(p=>p[0])),gap=(sevenEleven.bounds[0]-east)*SCALE;
+   assert(gap>.5,'The complete Karate billboard stays west of the 7-Eleven frontage');
+   assert(points.every(p=>!losEncinosReservedAt(...p)),'The complete Karate billboard clears the Los Encinos entrance');
+   placements[site.id]={p:site.p,yaw:site.yaw,clearanceFromSevenElevenFrontageMetres:gap};
   }else{
    const east=Math.max(...points.map(p=>p[0])),cleanerWest=cleaners.p[0]-5.95/(2*SCALE),gap=(cleanerWest-east)*SCALE;
    assert(gap>3&&gap<6,'The Cadillac frame is immediately west of the complete Cleaners frontage');
@@ -164,9 +165,9 @@ if(baseline){
   assert.deepEqual(palm,oldPalm,palm.id+' retains its original position, shape and style');preservedPalms++;
  }
 }
-const receipt={release:130,status:'PASS',scope:'Karate billboard east of IHOP and Cadillac billboard west of Valley Cleaners',placements,
+const receipt={release:146,status:'PASS',scope:'Karate billboard west of the 7-Eleven frontage and Cadillac billboard west of Valley Cleaners',placements,
  vertices,clearanceTriangles,sightlines,walkingSamples,postChecks,preservedBillboardGeometry:preservedGeometry,preservedPalms,
- sourceHashes:Object.fromEntries(['billboards.mjs','road-grid.mjs','encino-ihop-plan.mjs','ventura-dining-plan.mjs',
+ sourceHashes:Object.fromEntries(['billboards.mjs','road-grid.mjs','encino-ihop-plan.mjs','ventura-dining-plan.mjs','seven-eleven-plan.mjs','los-encinos-plan.mjs',
   'tribute-residential-and-roadside.mjs','district-scenery.mjs','district-palms-plan.mjs','district-plan.mjs','architecture.mjs','plan.mjs']
   .map(name=>['dist/'+name,hash(readFileSync(resolve(dist,name)))])),
  limitations:['Canvas/image adapters do not rasterize artwork. Final native scene review supplies visual evidence.','Placement is user-directed schematic game geography, not a historical billboard tenancy claim.']};

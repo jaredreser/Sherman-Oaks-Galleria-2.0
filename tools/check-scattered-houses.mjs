@@ -13,6 +13,9 @@ import {worldDamage} from '../dist/world-damage.mjs';
 assert(houses.length>=55&&houses.length<=85,'Keep sparse acre-spaced homes inside the compact district');
 assert.equal(new Set(houses.map(h=>h.style)).size,4);
 assert(Math.abs(scatteredHouseSpacing-63.6149)<.01);
+const restoredIds=['5-0','7-2','7-3','5-5','7-0','9-2','7-4','7-5'].map(id=>'scattered-house-'+id);
+const restored=restoredIds.map(id=>{const h=houses.find(h=>h.id===id);assert(h,'Missing restored northwest house '+id);return h});
+assert.equal(new Set(houses.map(h=>h.id)).size,houses.length,'Restoring homes must not duplicate a saved house identity');
 const rect=b=>[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]];
 let minCentreGap=Infinity,minBuildingGap=Infinity,placementChecks=0;
 for(let i=0;i<houses.length;i++){
@@ -95,6 +98,12 @@ let carRoutes=0,controllerFrames=0;
 const examples=['ranch','spanish','midcentury','craftsman'].map(style=>houses.find(h=>h.style===style&&h.p[0]>-500&&h.p[0]<350&&h.p[1]<-1850));
 for(const era of ['brick','photo','modern']){
  worldDamage.setEra(era);
+ // Every restored building must participate in the production collision
+ // queries as well as the mesh/roof checks above, including both new rows.
+ for(const h of restored){
+  assert.equal(heightAt(...h.p,0,0,era==='brick',era==='modern'),null,era+': restored house wall is absent from walking');
+  assert(baseFlightSolidHeight(...h.p,era==='modern')>=scatteredHouseSolidHeight(...h.p)-.01,era+': restored house roof is absent from flight');
+ }
  for(const h of examples){
   const w=h.width/2,d=h.depth/2;
   assert.equal(heightAt(...h.p,0,0,era==='brick',era==='modern'),null,'Production walking omits house walls');
@@ -120,5 +129,5 @@ for(const era of ['brick','photo','modern']){
 }
 let triangles=0;const mats=new Set();scene.traverse(o=>{if(o.isLight)assert.fail('Homes add a GPU light');if(!o.isMesh)return;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;mats.add(o.material);assert(!o.material.map,'Homes should not add image downloads')});
 assert(triangles<65000,'Static houses exceed the geometry budget');assert(mats.size<=22,'Keep the houses in a small shared material set');
-console.log(JSON.stringify({houses:houses.length,styles:4,fields:fields.length,placementChecks,minCentreGap,minBuildingGap,roofRays,wallRays,porchRays,walkSamples,carRoutes,controllerFrames,maxRoofError,triangles,materials:mats.size,textures:0}));
+console.log(JSON.stringify({houses:houses.length,restoredNorthwest:restored.length,styles:4,fields:fields.length,placementChecks,minCentreGap,minBuildingGap,roofRays,wallRays,porchRays,walkSamples,carRoutes,controllerFrames,maxRoofError,triangles,materials:mats.size,textures:0}));
 console.log('Scattered homes passed: acre-spaced placement, full-lot landmark clearance, retained open fields, broad drivable gaps, exact production roof/porch/chimney geometry, shared three-era walking/driving/flight queries and static rendering budget.');

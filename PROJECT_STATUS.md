@@ -9,7 +9,14 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Airport neighborhood house (release 145)
+## Current update: Northwest houses and billboard clearance (release 146)
+
+- `scattered-houses-plan.mjs` restores eight previously removed house identities in a loose group north of Van Nuys Airport. The 62 retained homes remain exact. The northwest open-field reservation becomes a central green strip, keeping the current map limits, airport, public routes, existing palms and custom airport-house parcel clear. The shared model and walking/driving/flight queries consume the same authored positions in all three developed eras.
+- `billboards.mjs` moves only the `karate` site from `[-457,445]` to `[-499,445]`, 13.02 m west. The complete frame clears the west edge of the 7-Eleven frontage and the park entry. `check-los-encinos-plan.mjs` and `check-billboard-relocation-130.mjs` verify the current frontage and park constraints; the latter replaces its stale pre-park IHOP adjacency assertion.
+- The latest airport-house release did not delete scattered houses: the removed northern cells came from an earlier map-boundary reduction and airport relocation. This restoration fits familiar designs back inside the current map rather than expanding its boundaries.
+- [Release checks](tools/reference/northwest-houses-billboard-146-checks.json) cover all 70 house placements, eight restored IDs across three eras, 144 vehicle-power trips and saved passages, unchanged custom-house access, airport approach trips, and the billboard/store/park boundaries. Native review uses final production geometry with approximate lighting. Airport, runway, Airwolf and Los Encinos still-view strips refresh their 12 era cells.
+
+## Previous update: Airport neighborhood house (release 145)
 
 - `airport-house-plan.mjs` owns a west-facing bungalow and detached back house in parcel `[-492,-2010,-365,-1918]`, approximately 40 m east of the current airport boundary. Its local origin is `[-459,-1960]`; +u is east and +v is south in metres. The front walk and south driveway meet the existing level Burbank pavement at x=-498. No surrounding roads, airport fixtures, scattered homes or district palms move.
 - `airport-house.mjs` builds the supplied-photo architecture with completed sage-gray walls, ivory trim, multipane and diamond-pane front windows, projecting/scalloped front gable, brick chimney, two gray-roofed buildings, concrete approaches, lawns, hedges, fences and six cypress trees. It uses 18 static material batches and 16,744 triangles, with no new image textures, lights or animation. Raw reference screenshots, addresses and ownership information are not shipped.

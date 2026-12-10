@@ -104,10 +104,11 @@ assert.equal(height(...point(100,100),0),undefined);
 assert.equal(roofHeight(...point(0,15)),undefined);assert.equal(flightHeight(...point(0,15),{ignoreTrees:true}),undefined);
 
 const karate=billboardSites.find(s=>s.id==='karate');
-assert.deepEqual(karate.p,[-457,445]);
+assert.deepEqual(karate.p,[-499,445]);
 const billboardPoint=(u,v)=>[karate.p[0]+(Math.cos(karate.yaw)*u+Math.sin(karate.yaw)*v)/M,karate.p[1]+(-Math.sin(karate.yaw)*u+Math.cos(karate.yaw)*v)/M];
 const envelope=rect([-7.1,-1.9,7.1,.65]).map(p=>billboardPoint(...p));
 assert(!overlaps(envelope,rect(sevenEleven.bounds)),'Moved billboard clears the 7-Eleven shell');
+assert(Math.max(...envelope.map(p=>p[0]))<sevenEleven.bounds[0],'The complete billboard remains west of the 7-Eleven frontage');
 assert(envelope.every(p=>!onBoulevard(...p)&&!reserved(...p)),'Moved billboard clears Ventura and the entire park');
 assert(!overlaps(envelope,encinoIhop.lotOutline));
 for(const u of [-4.35,4.35])assert(billboardObstacle(...billboardPoint(u,-.7),false,false),'Moved billboard retains its support collision');

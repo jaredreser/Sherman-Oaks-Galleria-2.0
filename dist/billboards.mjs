@@ -11,8 +11,8 @@ const FACE_Y=9.15;
 const cleaners=roadsideDisplays.find(site=>site.id==='eastwood');
 export const billboardSites=Object.freeze([
   {id:'karate',name:'All Valley Karate Championship',image:'karate',pixels:[1536,704],
-   // Nearby on 7-Eleven's open west forecourt, clear of the Los Encinos trail.
-   p:[-457,445],yaw:venturaYaw,onlyRenovated:false,
+   // Immediately west of the 7-Eleven frontage, clear of the Los Encinos trail.
+   p:[-499,445],yaw:venturaYaw,onlyRenovated:false,
    plantingP:sepulvedaPoint([438,799])},
   {id:'angelyne',name:'Angelyne',image:'angelyne',pixels:[1536,668],
    p:[560,-650],yaw:-Math.PI/2,onlyRenovated:false},

@@ -11,7 +11,8 @@ const rect=b=>[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const hash=(row,col,salt=0)=>{const n=Math.sin(row*127.1+col*311.7+salt*74.7)*43758.5453;return n-Math.floor(n)};
 export const scatteredHouseFields=freeze([
- freeze({id:'northwest-meadow',bounds:freeze([-1200,-2480,-765,-2150])}),
+ // Keep a broad central green between the restored northwest homes.
+ freeze({id:'northwest-meadow',bounds:freeze([-1210,-2340,-760,-2260])}),
  freeze({id:'southeast-meadow',bounds:freeze([810,1135,1190,1470])})
 ]);
 
@@ -71,8 +72,9 @@ export function scatteredHouseSiteClear(house){
 }
 // The accepted cells are an authored, stable layout. Full-lot reservations are
 // checked in tools/check-scattered-houses.mjs, not rescanned during page load.
-// Trimming the north removes only out-of-bounds or airport-conflicting sites.
 // The original fixed lattice keeps every retained home and saved hole in place.
+// Eight homes displaced by the earlier map trim/airport move return on clear
+// northwest lots. Their original row/column IDs keep each house's design.
 // This preserves deterministic identities and avoids a costly browser startup.
 const acceptedCells=freeze([
  [6,0],[6,6],[6,7],[6,8],[6,9],[6,11],
@@ -88,12 +90,20 @@ const acceptedCells=freeze([
  [21,0],[21,3],[21,12],[21,13],[21,15],
  [22,0],[22,5],[22,6],[22,8],[22,9],[22,15],
  [23,0],[23,1],[23,2],[23,3],[23,5],[23,6],[23,8],[23,11],[23,14],[23,15],
- [24,0],[24,1],[24,4],[24,5],[24,8],[24,10],[24,11],[24,14],[24,15]
+ [24,0],[24,1],[24,4],[24,5],[24,8],[24,10],[24,11],[24,14],[24,15],
+ [5,0],[7,2],[7,3],[5,5],[7,0],[9,2],[7,4],[7,5]
 ]);
-// This one authored move opens Los Encinos' north lawn. Its original cell,
-// identity, style and proportions remain exact, as do every other home.
-const losEncinosHouseCenters=freeze({'18,5':freeze([-580,60])});
-const homes=acceptedCells.map(([row,col])=>makeHouse(row,col,losEncinosHouseCenters[row+','+col]??[
+// The park's existing authored move stays exact. Restored northwest homes
+// flank an open green, clear of the compact world edge and Burbank approach.
+// Every other home keeps its original coordinate, style and proportions.
+const authoredHouseCenters=freeze({
+ '18,5':freeze([-580,60]),
+ '5,0':freeze([-1334,-2414]),'7,2':freeze([-1115,-2409]),
+ '7,3':freeze([-889,-2416]),'5,5':freeze([-666,-2408]),
+ '7,0':freeze([-1338,-2189]),'9,2':freeze([-1111,-2197]),
+ '7,4':freeze([-887,-2186]),'7,5':freeze([-666,-2192])
+});
+const homes=acceptedCells.map(([row,col])=>makeHouse(row,col,authoredHouseCenters[row+','+col]??[
  -1650+100+col*step+(hash(row,col,0)-.5)*23,
  -3600+100+row*step+(hash(row,col,1)-.5)*23
 ]));
