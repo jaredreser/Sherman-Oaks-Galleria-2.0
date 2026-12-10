@@ -42,6 +42,7 @@ import {billboardSites} from './billboards.mjs';
 import {basinReservedAt,basinWorldBounds,basinInsideRect} from './sepulveda-basin-plan.mjs';
 import {genestaParkSeedContains} from './genesta-park-plan.mjs';
 import {regionalAccessReservedAt} from './regional-access-plan.mjs';
+import {losEncinosReservedAt,losEncinosParkPoint} from './los-encinos-plan.mjs';
 
 // One deterministic planting plan supplies rendering and every collision path.
 // The broad frontage rows alternate tall fan, arching feather and stout date
@@ -107,6 +108,7 @@ const estateRearReserved=(x,z)=>x>=-1453&&x<=-1399&&z>=717&&z<=1193;
 const originalPalmSiteClear=(x,z)=>clearRoad(x,z)&&!protectedParcels.some(poly=>near(x,z,poly,6))&&
  !genestaParkSeedContains(x,z,2.1)&&!regionalAccessReservedAt(x,z,11)&&!estateRearReserved(x,z);
 export const districtPalmSiteClear=(x,z)=>originalPalmSiteClear(x,z)&&
+ !losEncinosReservedAt(x,z,2.1)&&
  !neighborhoodBuildings.some(b=>b.plantingLotOutline&&near(x,z,b.lotOutline,6))&&
  !apartmentReservedAt(x,z,6)&&!southernHouseReservedAt(x,z,6)&&!ranchReservedAt(x,z,6)&&!endHouseReservedAt(x,z,6)&&!twentyVideoReservedAt(x,z,6);
 const candidates=[],seed=(p,zone,gelsons=false)=>{
@@ -154,7 +156,14 @@ for(const {p,zone,gelsons} of candidates){
 // Move the one trunk inside the north dam run-up to the open western verge
 // after seeding. Its identity and shape, and every other palm, stay exact.
 const clearNorthRunup=p=>p.id==='district-palm-303'?freeze({...p,p:freeze([-745,p.p[1]])}):p;
-export const districtPalms=freeze([...palms.filter(p=>!apartmentReservedAt(...p.p,6)&&!southernHouseReservedAt(...p.p,6)&&!ranchReservedAt(...p.p,6)&&!endHouseReservedAt(...p.p,6)&&!twentyVideoReservedAt(...p.p,6)).map(clearNorthRunup),...sepulvedaApartments.palms,...hayvenhurstHouse.palms]);
+// Relocate only these two existing trunks after deterministic generation. One
+// clears the park sign's standing area; the other clears its adobe promenade.
+// The original candidates remain the spacing seeds, so no other tree changes.
+const clearLosEncinos=p=>{
+ const local=p.id==='district-palm-20'?[12,5.5]:p.id==='district-palm-235'?[29.3,53]:undefined;
+ return local?freeze({...p,p:freeze(losEncinosParkPoint(...local))}):p;
+};
+export const districtPalms=freeze([...palms.filter(p=>!apartmentReservedAt(...p.p,6)&&!southernHouseReservedAt(...p.p,6)&&!ranchReservedAt(...p.p,6)&&!endHouseReservedAt(...p.p,6)&&!twentyVideoReservedAt(...p.p,6)).map(clearNorthRunup).map(clearLosEncinos),...sepulvedaApartments.palms,...hayvenhurstHouse.palms]);
 
 // Constant-time neighbourhood lookup. Cars and walkers only test nearby stems;
 // crowns are airy scenery, rather than invisible solid cylinders from the sky.

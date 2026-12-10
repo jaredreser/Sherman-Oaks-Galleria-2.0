@@ -1,10 +1,11 @@
 import * as T from './vendor/three.module.min.js';
 import {SCALE,world} from './plan.mjs';
 import {districtBounds,inRect} from './district-plan.mjs';
-import {venturaTrailZ,venturaTrailHalfWidth,trailSign,trailArrival,createVenturaTrail} from './ventura-trail.mjs';
+import {venturaTrailZ,venturaTrailHalfWidth,trailSign,trailArrival,createVenturaTrail,losEncinosTrailReservedAt} from './ventura-trail.mjs';
 import {wildernessBounds,wildernessGeneralStore,wildernessReservedArea,wildernessSettlementObstacle,wildernessSettlementSolidHeight} from './wilderness-plan.mjs';
 import {createWildernessSettlement} from './wilderness-settlement.mjs';
 import {ridgeVertex} from './distant-ridge-plan.mjs';
+import {losEncinosParkContains,losEncinosReservedAt,losEncinosParkHeight,losEncinosGroundBlocked,losEncinosFlightHeight} from './los-encinos-plan.mjs';
 // Keep the visitor beside the marker and DeLorean, while making the welcoming
 // general-store frontage the first view on arrival and Return to trail.
 export const wildernessArrival=Object.freeze({...trailArrival,target:wildernessGeneralStore.entrance,pitch:.02});
@@ -34,10 +35,17 @@ for(let attempt=0;trees.length<290&&attempt<12000;attempt++){
  if(inRect(x,z,[west-24,north-24,east+24,south+24]))continue;
  plant(x,z,true);
 }
+// Remove only trees that overlap the new historic grounds or connecting trail.
+// Filtering after generation preserves every other tree's seeded position/form.
+for(let i=trees.length-1;i>=0;i--){
+ const t=trees[i],canopy=6.5*t.size;
+ if(losEncinosReservedAt(t.x,t.z,canopy)||losEncinosTrailReservedAt(t.x,t.z,canopy))trees.splice(i,1);
+}
 export const wildernessTrees=Object.freeze(trees);
 
-export function wildernessHeightAt(gx,gz){
- return Number.isFinite(gx)&&Number.isFinite(gz)&&inRect(gx,gz,wildernessBounds)?0:null;
+export function wildernessHeightAt(gx,gz,previous=0,options={}){
+ if(!Number.isFinite(gx)||!Number.isFinite(gz)||!inRect(gx,gz,wildernessBounds))return null;
+ return losEncinosParkContains(gx,gz)?losEncinosParkHeight(gx,gz,previous,options)??null:0;
 }
 
 // Spatial buckets keep walking obstacle probes local, even with many trees.
@@ -49,6 +57,7 @@ for(const tree of trees){
  buckets.get(k).push(tree);
 }
 export function wildernessObstacle(gx,gz,height=0,margin=0){
+ if(losEncinosGroundBlocked(gx,gz,height,0,margin))return true;
  if(height<-.3||height>8||!Number.isFinite(gx)||!Number.isFinite(gz))return false;
  if(wildernessSettlementObstacle(gx,gz,height,margin))return true;
  const padding=.18+Math.max(0,margin),range=Math.max(1,Math.ceil((padding+.34)/(SCALE*cell)));
@@ -67,8 +76,8 @@ export function wildernessObstacle(gx,gz,height=0,margin=0){
 // Flight and its chase camera see only the structures of this era. Nearby
 // buckets also keep canopy probes local instead of scanning the whole forest.
 export function wildernessSolidHeight(gx,gz){
- if(wildernessHeightAt(gx,gz)===null)return Infinity;
- let top=wildernessSettlementSolidHeight(gx,gz);
+ if(!Number.isFinite(gx)||!Number.isFinite(gz)||!inRect(gx,gz,wildernessBounds))return Infinity;
+ let top=Math.max(wildernessSettlementSolidHeight(gx,gz),losEncinosFlightHeight(gx,gz)??0);
  if(Math.abs(gx-trailSign.x)*SCALE<=trailSign.width/2&&Math.abs(gz-trailSign.z)*SCALE<=trailSign.depth/2)top=Math.max(top,trailSign.y+trailSign.height/2);
  const cx=Math.floor(gx/cell),cz=Math.floor(gz/cell);
  for(let ix=cx-1;ix<=cx+1;ix++)for(let iz=cz-1;iz<=cz+1;iz++){

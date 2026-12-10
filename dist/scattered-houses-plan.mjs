@@ -90,7 +90,10 @@ const acceptedCells=freeze([
  [23,0],[23,1],[23,2],[23,3],[23,5],[23,6],[23,8],[23,11],[23,14],[23,15],
  [24,0],[24,1],[24,4],[24,5],[24,8],[24,10],[24,11],[24,14],[24,15]
 ]);
-const homes=acceptedCells.map(([row,col])=>makeHouse(row,col,[
+// This one authored move opens Los Encinos' north lawn. Its original cell,
+// identity, style and proportions remain exact, as do every other home.
+const losEncinosHouseCenters=freeze({'18,5':freeze([-580,60])});
+const homes=acceptedCells.map(([row,col])=>makeHouse(row,col,losEncinosHouseCenters[row+','+col]??[
  -1650+100+col*step+(hash(row,col,0)-.5)*23,
  -3600+100+row*step+(hash(row,col,1)-.5)*23
 ]));

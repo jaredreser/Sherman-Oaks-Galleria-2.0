@@ -1,7 +1,21 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Clearer headings, discovery names and traditional dwellings (release 140)
+## Los Encinos State Historic Park (release 141)
+
+**Los Encinos State Historic Park** now lies north of Ventura Boulevard, between IHOP and 7-Eleven. Follow the small entrance trail or choose the park in Directory. The adobe and historic grounds remain visible in the **1880s, 1980s, 1990s, and 2000s**. A connecting path joins the park entrance to the earlier Ventura dirt trail.
+
+The model uses Jared's three reference photographs and primary historical photographs: a long white adobe with red porch posts and trim, dark shingle roof and brick chimneys; the two-story Garnier building; an irregular spring-fed pond and stone edge; small stone service buildings; a north lawn, shade trees, benches, picnic tables, rustic entrance rails, agaves, and prickly pear. The relative arrangement follows the supplied aerial, compressed to fit the playable neighborhood. Buildings have closed doors and the grounds are open to explore.
+
+Approach either the brown entrance sign or the history board beside the pond and press **Space** on foot, or tap the history action. The panel explains Siutcanga, the spring, and Rancho Encino, with links to the Fernandeño Tataviam Band of Mission Indians, California's Office of Historic Preservation, and California State Parks. Visiting the grounds and deliberately reading the history are separate saved exploration goals. The directory has eleven public destinations, and the regional map labels the park.
+
+IHOP and 7-Eleven retain their positions and access. The nearby Karate Kid billboard moves about 31 metres east, one house moves north, and two palms shift aside. Other billboard, house and palm identities remain stable. The park is one shared static model across all eras, with 21 meshes, 26,358 triangles, 1,813,752 geometry-buffer bytes, one 1024 × 512 sign atlas, and no new lights or animation loops.
+
+The [park preview](tools/reference/los-encinos-141-preview.png) shows its placement in the surrounding neighborhood. The [historical and visual source notes](tools/reference/los-encinos-141-research.md) distinguish documented history from game layout choices. The adobe, Garnier building and pond predate the 1880s; the identical present-day park presentation across all four eras is the requested interpretation, rather than a claim that its restoration, signs and landscaping never changed.
+
+The [release verification receipt](tools/reference/los-encinos-141-checks.json) records shared geometry and collision checks, actual walking and driving, both history-sign interactions, saved exploration, responsive reader review, and native scene/fallback maintenance. Native lighting is approximate and the review browser cannot create WebGL; these checks do not measure sustained Safari performance or physical-device frame rates.
+
+## Previous update: Clearer headings, discovery names and traditional dwellings (release 140)
 
 The **20 / 20 Video** signs now have a red outline around each white letter on all four sides. The HUD compass plainly shows **Facing N**, **Facing SW**, or the other current direction, with a small degree bearing below it. It follows the player's view while walking, riding, driving or flying.
 

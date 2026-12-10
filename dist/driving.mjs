@@ -34,6 +34,7 @@ import {neighborhoodGroundBlocked} from './neighborhood-infill-plan.mjs';
 import {genestaParkVehicleBlocked} from './genesta-park-plan.mjs';
 import {northRetailHeight,northRetailCeiling} from './north-retail-plan.mjs';
 import {twentyVideoHeight,twentyVideoCeiling} from './twenty-video-plan.mjs';
+import {losEncinosParkContains,losEncinosParkHeight,losEncinosCeiling} from './los-encinos-plan.mjs';
 import {valleyCollegeHeight,valleyCollegeCeiling,valleyCollegeGroundBlocked,valleyCollegeBleacherAt,valleyCollegeBleacherFootprintHeight,valleyCollegeBleacherTransition} from './valley-college-plan.mjs';
 import {fashionSquareHeight,fashionSquareCeiling} from './fashion-square-plan.mjs';
 import {apartmentHeight,apartmentCeiling} from './sepulveda-apartments-plan.mjs';
@@ -159,6 +160,10 @@ function groundBuilding(x,z,modern){
 // x and z use the original tracing grid. Heights, velocities and car dimensions use metres.
 function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=false,bodyHeight=defaultBody.height,ignoreRamp=false,ignoreDamLaunch=false,ignoreBleacher=null){
  if(blocked(x,z,wilderness?0:previous))return null;
+ if(losEncinosParkContains(x,z)){
+  if(!wilderness&&districtPalmGroundBlocked(x,z,previous,bodyHeight,.04))return null;
+  return losEncinosParkHeight(x,z,previous,{vehicle:true,bodyHeight})??null;
+ }
  if(wilderness)return wildernessHeightAt(x,z);
  if(!inRect(x,z,regionalBounds))return null;
  if(hayvenhurstMailboxBlocked(x,z,previous,bodyHeight,.16))return null;
@@ -264,7 +269,7 @@ function launchHeight(x){
 // Match the existing rendered parking slabs, ramp undersides and low headers.
 // Only taller custom bodies use this extra gate; ordinary cars keep their routes.
 function parkingCeiling(x,z,floor){
- let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor),northRetailCeiling(x,z,floor),twentyVideoCeiling(x,z,floor),valleyCollegeCeiling(x,z,floor),fashionSquareCeiling(x,z,floor),apartmentCeiling(x,z,floor),easternHouseCeiling(x,z,floor),newcastleCeiling(x,z,floor),courtyardCeiling(x,z,floor));
+ let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor),northRetailCeiling(x,z,floor),twentyVideoCeiling(x,z,floor),losEncinosCeiling(x,z,floor),valleyCollegeCeiling(x,z,floor),fashionSquareCeiling(x,z,floor),apartmentCeiling(x,z,floor),easternHouseCeiling(x,z,floor),newcastleCeiling(x,z,floor),courtyardCeiling(x,z,floor));
  if(isHayvenhurstRevealed())ceiling=Math.min(ceiling,southernHouseCeiling(x,z,floor),ranchCeiling(x,z,floor),endHouseCeiling(x,z,floor));
  const damCeiling=basinDamCeiling(x,z);
  if(damCeiling>floor+.05)ceiling=Math.min(ceiling,damCeiling);
@@ -466,7 +471,7 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
  // Era transitions supply a safe ground pose. Flight must retain its altitude
  // in the landscape, whose ground and obstacles come from the natural scene.
  if(wilderness&&(!car.canFly||car.flightMode==='drive')){
-  car.y=wildernessHeightAt(car.x,car.z)??0;car.pitch=0;car.airborne=false;car.verticalSpeed=0;car.landedOffroad=false;car.damBoostActive=false;car.bleacherDeparture=null;
+  car.y=wildernessHeightAt(car.x,car.z,car.y,{vehicle:true,bodyHeight:carBody(car).height})??car.y;car.pitch=0;car.airborne=false;car.verticalSpeed=0;car.landedOffroad=false;car.damBoostActive=false;car.bleacherDeparture=null;
  }
  if(car.canFly&&car.flightMode!=='drive'){
   const body=carBody(car);
@@ -660,7 +665,7 @@ export function carExitPoint(car,openTunnel,blocked=clear,wilderness=false,moder
   for(let i=1;i<=6;i++){
    const px=car.x+dx*i/6,pz=car.z+dz*i/6;
    if(blocked(px,pz,h)){reachable=false;break}
-   const next=wilderness?wildernessHeightAt(px,pz):heightAt(px,pz,h,0,openTunnel,modern);
+   const next=wilderness?wildernessHeightAt(px,pz,h):heightAt(px,pz,h,0,openTunnel,modern);
    if(next===null||next===undefined||Math.abs(next-h)>.34){reachable=false;break}
    h=next;
   }

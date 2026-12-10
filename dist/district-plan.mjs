@@ -20,6 +20,7 @@ import {executiveParkingHeight,executiveParkingStops} from './executive-parking-
 import {neighborhoodGroundBlocked,neighborhoodStop,neighborhoodRetailStops} from './neighborhood-infill-plan.mjs';
 import {northRetailHeight,northRetailStops} from './north-retail-plan.mjs';
 import {twentyVideo,twentyVideoHeight} from './twenty-video-plan.mjs';
+import {losEncinosPark,losEncinosParkContains,losEncinosParkHeight} from './los-encinos-plan.mjs';
 import {valleyCollegeHeight,valleyCollegeStops} from './valley-college-plan.mjs';
 import {fashionSquareHeight,fashionSquareStops} from './fashion-square-plan.mjs';
 import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
@@ -163,7 +164,7 @@ export const regionalPlaces=[
  {...fireStationPlan.visitorStop,height:0,outdoor:true,regional:true},
  sepulvedaApartments.visitorStop,
  hayvenhurstHouse.visitorStop,
- hayvenhurstRanch.visitorStop,twentyVideo.visitorStop,
+ hayvenhurstRanch.visitorStop,twentyVideo.visitorStop,losEncinosPark.visitorStop,
  hayvenhurstEndHouse.visitorStop,
  easternHouse.visitorStop,
  newcastleTowers.visitorStop,newcastleTowers.courtyardStop,
@@ -227,6 +228,10 @@ export const anchorWalls=[
 ];
 export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(!inRect(x,z,regionalBounds))return null;
+ if(losEncinosParkContains(x,z)){
+  if(districtPalmGroundBlocked(x,z,previous))return null;
+  return losEncinosParkHeight(x,z,previous)??null;
+ }
  if(intersectionFurnitureBlocked(x,z,previous))return null;
  if(hayvenhurstMailboxBlocked(x,z,previous))return null;
  if(airportGroundBlocked(x,z,previous))return null;

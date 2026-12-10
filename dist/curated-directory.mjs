@@ -13,6 +13,7 @@ const classicEntries=[
  ['mall-roof-access','Galleria roof','North parking stairs'],
  ['north-parking','North parking structure','North side · Camarillo'],
  ['castle-park','Sherman Oaks Castle Park','North of the 101 · Mini golf & retro arcade'],
+ ['los-encinos','Los Encinos State Historic Park','North of Ventura · Adobe, pond & history trail'],
  ['tower-overlook','Bird’s-eye view','Executive Tower rooftop']
 ];
 const modernEntries=[
@@ -25,6 +26,7 @@ const modernEntries=[
  ['modern-lower-parking','Underground parking','Galleria Lane and Sepulveda entrances'],
  ['modern-north-parking','North parking structure','North garage connection'],
  ['castle-park','Sherman Oaks Castle Park','North of the 101 · Mini golf & retro arcade'],
+ ['los-encinos','Los Encinos State Historic Park','North of Ventura · Adobe, pond & history trail'],
  ['tower-overlook','Bird’s-eye view','Executive Tower rooftop']
 ];
 const catalog=new Map([...places,...modernPlaces].map(place=>[place.id,place]));

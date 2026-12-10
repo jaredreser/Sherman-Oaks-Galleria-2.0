@@ -38,6 +38,9 @@ import {neighborhoodBuildings,neighborhoodStop,neighborhoodRetailStores,neighbor
 import {scatteredHouses} from './scattered-houses-plan.mjs';
 import {northRetailSites,northRetailStops,northRetailCeiling} from './north-retail-plan.mjs';
 import {twentyVideo,twentyVideoCeiling} from './twenty-video-plan.mjs';
+import {losEncinosPark,losEncinosParkContains,losEncinosGroundBlocked,losEncinosCeiling} from './los-encinos-plan.mjs';
+import {createLosEncinosPark} from './los-encinos.mjs';
+import {nearbyLosEncinosStory} from './los-encinos-reader.mjs';
 import {hayvenhurstRanch,ranchCeiling} from './hayvenhurst-ranch-plan.mjs';
 import {hayvenhurstEndHouse,endHouseCeiling} from './hayvenhurst-end-house-plan.mjs';
 import {hayvenhurstRevealId,hayvenhurstHouseIds,hayvenhurstMailbox,isHayvenhurstRevealed,setHayvenhurstRevealed} from './hayvenhurst-reveal.mjs';
@@ -113,7 +116,8 @@ const discoveryObserver=createExplorationObserver(progress);
 const progressUI=createProgressUI({button:$('progress-meter'),content:$('progress-content'),catalog:explorationCatalog,regions:explorationRegions});
 progressUI.render(progress.snapshot());
 const tributeReader=createTributeReader($,progress,openPanel,tribute=>{
- if(progress.has('eggs',tribute.discovery))recordInteraction('read-valley-story');
+ if(tribute.id==='los-encinos-history')recordInteraction('read-los-encinos');
+ else if(progress.has('eggs',tribute.discovery))recordInteraction('read-valley-story');
 });
 $('tribute-action').onclick=activateNearbyTribute;
 $('hayvenhurst-mailbox-action').onclick=openHayvenhurstMailbox;
@@ -130,8 +134,8 @@ function updateTributePrompt(time){
  const pose=[timeTravel.era,x,y,z,driving,worldDamage.revision,...camera.matrixWorld.elements,...camera.projectionMatrix.elements].join(',');
  if(pose===lastTributeView)return;
  lastTributeView=pose;
- const t=model.tributes.find(camera,timeTravel.era,{x,y,z},scene,driving>=0?motors?.vehicleAt(driving):null);
- if(t)recordDiscovery('eggs',t.discovery);
+ const t=nearbyLosEncinosStory(...grid([x,z]),y)||model.tributes.find(camera,timeTravel.era,{x,y,z},scene,driving>=0?motors?.vehicleAt(driving):null);
+ if(t?.discovery)recordDiscovery('eggs',t.discovery);
  tributeReader.updatePrompt(t,driving>=0||bike.active());
 }
 let nextProgressSample=0,nextProgressPaint=0;
@@ -494,6 +498,7 @@ function toggleCar(){
  walkFov=69;lensShift=0;leavingPhoto=false;projectView();dirty=true;updateLabels();canvas.focus({preventScroll:true});
 }
 function otherObstacle(gx,gz,h,margin=0){
+ if(losEncinosGroundBlocked(gx,gz,h,0,margin))return true;
  if(inWilderness())return wildernessObstacle(gx,gz,h,margin)||(driving!==deloreanSlot&&carContains(cars[deloreanSlot],gx,gz,h,margin));
  // Airport buildings and static aircraft are handled by the shared plan.
  // Older city props are outside this reserved parcel; keep rotor probes cheap.
@@ -589,7 +594,7 @@ function projectView(){
  // Keep the Ventura landmarks framed in a portrait phone's opening shot. The same
  // transition that releases the bookmark returns to the regular walking lens.
  if(camera.aspect<1.6&&walkFov!==69){
-  const stop=boulevardViews.find(p=>p.id===viewId);
+ const stop=viewId===losEncinosPark.id?losEncinosPark.visitorStop:boulevardViews.find(p=>p.id===viewId);
   if(stop){
    const framed=T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(stop.fov/2))*1.6/camera.aspect));
    const weight=T.MathUtils.clamp((69-walkFov)/(69-stop.fov),0,1);
@@ -636,7 +641,7 @@ function syncTimeControls(){
 }
 function walkHeight(gx,gz,previous=y){
  if(in2000s()&&timeChoice.value==='xmas'&&modernHolidayObstacle(gx,gz,previous,.18))return null;
- return inWilderness()?wildernessHeightAt(gx,gz):heightAt(gx,gz,previous,liftY,timeTravel.era==='brick',in2000s());
+ return inWilderness()?wildernessHeightAt(gx,gz,previous):heightAt(gx,gz,previous,liftY,timeTravel.era==='brick',in2000s());
 }
 function onTowerRoof(gx,gz,h=y){
  return !inWilderness()&&Math.abs(h-executiveTower.roofHeight)<.34&&executiveTowerHeight(gx,gz,h)===executiveTower.roofHeight;
@@ -1015,6 +1020,7 @@ function isOutside(gx,gz){
 }
 const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,genestaPark,...boulevardParcels];
 function streetLocation(gx,gz){
+ if(losEncinosParkContains(gx,gz))return losEncinosPark.name;
  if(insideGymnasticsBuilding(gx,gz,y))return 'Gymnastics building';
  for(const site of retailLandmarks)if(inside(gx,gz,site.lotOutline))return site.name;
  if(valleyCollegeContains(gx,gz))return valleyCollegeAthleticsContains(gx,gz)?'Los Angeles Valley College · Monarch Stadium':valleyCollege.name;
@@ -1153,7 +1159,7 @@ function updateLabels(){
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])setHudProperty($(id),'hidden',true);
   const flying=driving>=0&&isFlying(cars[driving]);
   setHudProperty($('level'),'textContent',flying?'1880s · FLIGHT':'1880s');
-  setHudProperty($('location-name'),'textContent',flying?'DeLorean · Above the valley':'The valley before the Galleria');
+  setHudProperty($('location-name'),'textContent',losEncinosParkContains(towerX,towerZ)?losEncinosPark.name:flying?'DeLorean · Above the valley':'The valley before the Galleria');
   updateCarPrompt(...grid([x,z]));return;
  }
  if(driving>=0&&isFlying(cars[driving])){
@@ -1378,6 +1384,10 @@ function drawRegionalMap(g,draw,frame){
  for(const site of northRetailSites)draw(site.lotOutline,'#c1c4b8','#8c9585');
  draw(twentyVideo.lotOutline,'#bfc4c0','#8c9585');
  draw(rectOutline(twentyVideo.connection),'#bfc4c0','#8c9585');
+ draw(losEncinosPark.lotOutline,'#a8ba8b','#718b61');
+ draw(losEncinosPark.pond.bankOutline.map(p=>losEncinosPark.point(...p)),'#77a4a9','#72908a');
+ for(const building of [losEncinosPark.adobe,losEncinosPark.garnier,...losEncinosPark.serviceBuildings])draw(rectOutline(building.bounds).map(p=>losEncinosPark.point(...p)),'#ece0c3','#786554');
+ for(const path of losEncinosPark.paths)line(path.points.map(p=>losEncinosPark.point(...p)),path.width/.31,'#d6c6a2');
  if(isHayvenhurstRevealed()){
   draw(hayvenhurstEndHouse.driveway.outline,'#c5c4b9','#8c9585');
   draw(hayvenhurstEndHouse.approach.outline,'#c7aa91','#8c9585');
@@ -1434,6 +1444,7 @@ function drawRegionalMap(g,draw,frame){
  const costco=northRetailSites.find(site=>site.id==='costco').building;
  label('COSTCO',(costco[0]+costco[2])/2,(costco[1]+costco[3])/2);
  label('20 / 20 VIDEO',(twentyVideo.building[0]+twentyVideo.building[2])/2,(twentyVideo.building[1]+twentyVideo.building[3])/2);
+ label('LOS ENCINOS',...losEncinosPark.point(-4,54));
  const academic=valleyCollege.grounds[0],collegeLabelX=(academic[0]+academic[2])/2;
  label('LOS ANGELES',collegeLabelX,academic[1]-40);label('VALLEY COLLEGE',collegeLabelX,academic[1]-40+15*k);
  label('MONARCH STADIUM',...valleyCollege.track.center);
@@ -1818,6 +1829,7 @@ function initialise(){
  rampModel=createRampModel(scene);rampModel.root.userData.noWorldDamage=true;
  executiveLift=createExecutiveLift(modernWorld);executiveLift.setHeight(towerLiftY);
  wilderness=createWilderness(scene);
+ createLosEncinosPark(scene).group.userData.noWorldDamage=true;
  retrowaveEnvironment=createRetrowaveEnvironment(scene);
  const projection=$('projected-title');
  const lightScreen=()=>{model.showProjection(projection);dirty=true};
@@ -1879,9 +1891,10 @@ function positionCarCamera(car){
  }
  // Use a driver's-eye view under low ceilings. A tail camera would pass through the deck above.
  const underground=car.y<-.22&&(onParkingDrive(car.x,car.z)||inRect(car.x,car.z,lowerParking));
- const passageCeiling=Math.min(freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y),twentyVideoCeiling(car.x,car.z,car.y),isHayvenhurstRevealed()?ranchCeiling(car.x,car.z,car.y):Infinity,isHayvenhurstRevealed()?endHouseCeiling(car.x,car.z,car.y):Infinity,valleyCollegeCeiling(car.x,car.z,car.y,{ignoreTrees:true}),fashionSquareCeiling(car.x,car.z,car.y,{ignoreTrees:true,ignoreStreetFixtures:true}));
+ const historicCeiling=losEncinosCeiling(car.x,car.z,car.y);
+ const passageCeiling=inWilderness()?historicCeiling:Math.min(historicCeiling,freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y),twentyVideoCeiling(car.x,car.z,car.y),isHayvenhurstRevealed()?ranchCeiling(car.x,car.z,car.y):Infinity,isHayvenhurstRevealed()?endHouseCeiling(car.x,car.z,car.y):Infinity,valleyCollegeCeiling(car.x,car.z,car.y,{ignoreTrees:true}),fashionSquareCeiling(car.x,car.z,car.y,{ignoreTrees:true,ignoreStreetFixtures:true}));
  const underpass=Number.isFinite(passageCeiling)&&car.y+body.height<passageCeiling;
- const covered=!inWilderness()&&((garage&&car.y<northRoofLaunch.roof-.18)||underground||underpass);
+ const covered=underpass||(!inWilderness()&&((garage&&car.y<northRoofLaunch.roof-.18)||underground));
  if(covered){
   // The movie vehicles have solid lightweight cabins. In covered parking,
   // their forward view sits just beyond the body instead of inside its mesh.

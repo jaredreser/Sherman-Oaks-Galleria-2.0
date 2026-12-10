@@ -27,6 +27,7 @@ import {hayvenhurstRanch} from './hayvenhurst-ranch-plan.mjs';
 import {hayvenhurstEndHouse} from './hayvenhurst-end-house-plan.mjs';
 import {hayvenhurstHouseIds,hayvenhurstRevealId} from './hayvenhurst-reveal.mjs';
 import {twentyVideo} from './twenty-video-plan.mjs';
+import {losEncinosPark,losEncinosParkContains} from './los-encinos-plan.mjs';
 import {easternHouse} from './eastern-house-plan.mjs';
 import {newcastleTowers} from './newcastle-towers-plan.mjs';
 import {courtyardApartments} from './courtyard-apartments-plan.mjs';
@@ -94,6 +95,7 @@ const areas=[
  area(hayvenhurstRanch.id,hayvenhurstRanch.name,hayvenhurstRanch.discovery,developed,7),
  area(hayvenhurstEndHouse.id,hayvenhurstEndHouse.name,hayvenhurstEndHouse.discovery,developed,7),
  area(twentyVideo.id,twentyVideo.name,twentyVideo.visitorStop,developed,11),
+ {...area(losEncinosPark.id,losEncinosPark.name,{p:losEncinosPark.discoveryPoint,height:0},[...developed,'wilderness'],18),contains:(x,z)=>losEncinosParkContains(x,z)},
  area(easternHouse.id,easternHouse.name,easternHouse.discovery,developed,7),
  area(newcastleTowers.id,newcastleTowers.name,newcastleTowers.discovery,developed,5),
  area(courtyardApartments.id,courtyardApartments.name,courtyardApartments.discovery,developed,5),
@@ -127,7 +129,7 @@ const regionDefinitions=[
  {id:'campus',label:'College and Fashion Square',description:'Walk the campus, stadium, gymnastics hall and shopping center.',areas:[
   ...valleyCollegeStops.map(stop=>stop.id),...fashionSquareStops.map(stop=>stop.id)]},
  {id:'parks',label:'Parks and airport',description:'Visit the basin lakes, dam, park grounds and airport.',areas:[
-  'van-nuys-airport',...basinStops.map(stop=>stop.id),'genesta-park']},
+  'van-nuys-airport',...basinStops.map(stop=>stop.id),'genesta-park','los-encinos']},
  {id:'routes',label:'Roads, parking and rooftops',description:'Explore the river, road connections, garages and high viewpoints.',areas:[
   'ventura-sepulveda','galleria-lane','camarillo-underpass','underground-parking','north-garage','north-garage-roof',
   'tower-lobby','tower-roof','executive-parking','executive-parking-roof','imperial-rooftop','freeway-interchange','los-angeles-river']},
@@ -150,6 +152,7 @@ export const explorationCatalog=Object.freeze({
   interaction('browse-electronics','Browse Robinson’s electronics','At the electronics counter, choose Browse shelves.',classic,'shops'),
   interaction('read-galleria-history','Read the Galleria history','Find the history wall and open its story.',classic),
   interaction('read-valley-story','Read a Valley story','Find a tribute display and choose Read about its subject.',developed),
+  interaction('read-los-encinos','Read the Los Encinos history','Follow the trail north from Ventura and read either park sign.',[...developed,'wilderness']),
   interaction('greet-protector','Greet Protector 101','Approach the robot at Incredible Machine and choose Greet the bot.',classic),
   interaction('window-seat','Sit at the window booth','Find the McDonald’s window booth and choose Sit at window.',classic),
   interaction('ride-glass-lift','Ride the glass elevator','Step into the mall elevator and ride to another floor.',classic),

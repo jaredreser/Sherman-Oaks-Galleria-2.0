@@ -32,6 +32,11 @@ export function createTributeReader($,progress,open,onRead=()=>{}){
   $('panel-kicker').textContent=selected.connection;
   $('tribute-story').textContent=selected.body;
   const link=$('tribute-source');link.href=selected.source.url;link.textContent=selected.source.label;
+  const extras=$('tribute-extra-sources');
+  if(extras)extras.replaceChildren(...(selected.sources||[]).slice(1).map(source=>{
+   const a=extras.ownerDocument.createElement('a');a.href=source.url;a.textContent=source.label;
+   a.target='_blank';a.rel='noopener noreferrer';return a;
+  }));
  }
  return {updatePrompt,renderGuide,renderCard,openNearby,near:()=>near};
 }

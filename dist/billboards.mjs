@@ -3,7 +3,6 @@
 // The frame, cross-bracing and hardware are shared across every sign.
 import * as T from './vendor/three.module.min.js';
 import {sepulvedaPoint,venturaPoint,venturaYaw} from './road-grid.mjs';
-import {encinoIhop} from './encino-ihop-plan.mjs';
 import {roadsideDisplays} from './tribute-residential-and-roadside.mjs';
 
 const GRID_METRES=.31;
@@ -12,8 +11,8 @@ const FACE_Y=9.15;
 const cleaners=roadsideDisplays.find(site=>site.id==='eastwood');
 export const billboardSites=Object.freeze([
   {id:'karate',name:'All Valley Karate Championship',image:'karate',pixels:[1536,704],
-   // Beside the east edge of IHOP's lot, with its frame behind the curb palms.
-   p:encinoIhop.point(29,12),yaw:venturaYaw,onlyRenovated:false,
+   // Nearby on 7-Eleven's open west forecourt, clear of the Los Encinos trail.
+   p:[-457,445],yaw:venturaYaw,onlyRenovated:false,
    plantingP:sepulvedaPoint([438,799])},
   {id:'angelyne',name:'Angelyne',image:'angelyne',pixels:[1536,668],
    p:[560,-650],yaw:-Math.PI/2,onlyRenovated:false},

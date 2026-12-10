@@ -89,7 +89,7 @@ assert(Math.abs(ray.intersectObject(ground)[0].point.y)<1e-6,'Visible grass and 
 const path=landscape.root.getObjectByName('Approximate Ventura dirt path');
 const [tx,tz]=world([trailSign.x,venturaTrailZ(trailSign.x)]);
 ray.ray.origin.set(tx,10,tz);
-assert(Math.abs(ray.intersectObject(path)[0].point.y-.012)<1e-6,'The dirt ribbon faces upward just above the grass.');
+assert(Math.abs(ray.intersectObject(path)[0].point.y-.035)<1e-6,'The dirt ribbon faces upward at its depth-stable surface above the grass.');
 const [sx,sz]=world([trailSign.x,trailSign.z]);
 const signRay=new T.Raycaster(new T.Vector3(wx,1.64,wz),new T.Vector3(sx-wx,trailSign.y-1.64,sz-wz).normalize());
 const markerFace=landscape.root.getObjectByName('Trail marker south face');

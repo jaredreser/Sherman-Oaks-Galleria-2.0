@@ -55,6 +55,7 @@ import {courtyardFlightHeight,courtyardRoofHeight} from './courtyard-apartments-
 import {onBoulevard,hayvenhurstSignalHeight} from './road-grid.mjs';
 import {modernBuildings,modernCanopies,modernEntranceCanopyHeight,modernEntranceOverhangHeight,modernRotunda,modernSurfaces,modernStairs,modernInside} from './modern-galleria-plan.mjs';
 import {wildernessHeightAt,wildernessSolidHeight} from './wilderness.mjs';
+import {losEncinosFlightHeight,losEncinosRoofHeight} from './los-encinos-plan.mjs';
 import {vehicleRamp} from './vehicle-ramp-plan.mjs';
 import {worldDamage} from './world-damage.mjs';
 
@@ -128,6 +129,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  if(!inRect(x,z,regionalBounds))return Infinity;
  let top=onBoulevard(x,z)?-.11:0;
  const lift=h=>{if(Number.isFinite(h))top=Math.max(top,h)};
+ lift(losEncinosFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
  lift(basinSolidHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
  lift(regionalAccessSolidHeight(x,z));
  lift(genestaParkFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
@@ -326,6 +328,7 @@ function airClear(car,x,z,y,yaw,blocked,modern,body,allowance=.025,wilderness=fa
  return rotorClear(car,x,z,y,yaw,blocked,modern,body,wilderness,allowance);
 }
 function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
+ const historicRoof=losEncinosRoofHeight(car.x,car.z);
  const roof=wilderness?undefined:imperialRooftopHeight(car.x,car.z,imperialRooftop.height,{bodyHeight:body.height,margin:0});
  const basin=wilderness?undefined:basinHeightAt(car.x,car.z,basinSolidHeight(car.x,car.z)??0,{vehicle:true,bodyHeight:body.height});
  const access=wilderness?undefined:regionalAccessHeight(car.x,car.z,0,{vehicle:true,bodyHeight:body.height});
@@ -343,7 +346,7 @@ function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  const easternHome=wilderness?undefined:easternHouseRoofHeight(car.x,car.z);
  const newcastle=wilderness?undefined:newcastleRoofHeight(car.x,car.z);
  const courtyard=wilderness?undefined:courtyardRoofHeight(car.x,car.z);
- const candidates=(wilderness?[wildernessHeightAt(car.x,car.z)]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,retail,video,college,fashion,residence,apartments,southernHouse,ranch,endHouse,easternHome,newcastle,courtyard,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
+ const candidates=(wilderness?[wildernessHeightAt(car.x,car.z),historicRoof]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,retail,video,historicRoof,college,fashion,residence,apartments,southernHouse,ranch,endHouse,easternHome,newcastle,courtyard,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
   .filter(h=>Number.isFinite(h)&&h<=car.y+.3).sort((a,b)=>b-a);
  const solid=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
  if(!Number.isFinite(solid)||!wilderness&&pointNearRiver(car.x,car.z)&&!roadHeights(car.x,car.z).length&&!Number.isFinite(basin)&&!Number.isFinite(access))return null;
