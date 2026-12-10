@@ -1,7 +1,42 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Original toy package photographs at Kay-Bee and KB Toys (release 154)
+## White Hot Dog sign, clear Sam Goody windows and original album/movie artwork (release 155)
+
+**Hot Dog on a Stick now has a white sign background in both the 1980s and 1990s**, with the existing colored logo and lettering. **Sam Goody's windows are clear in both eras**: the full-height opaque backing panels are removed from all three frontage sections. The glass, frames, low album displays and open entrance remain, revealing the space behind the windows.
+
+**Licorice Pizza's 16 existing records now show actual album artwork.** The shelves, lower bins, featured displays and Browse shelves reader use the original fronts, with square LP proportions:
+
+| Artist | Album |
+| --- | --- |
+| Michael Jackson | Thriller |
+| Prince and the Revolution | Purple Rain |
+| Daryl Hall & John Oates | H2O |
+| Luther Vandross | Never Too Much |
+| Huey Lewis and the News | Sports |
+| René & Angela | Street Called Desire |
+| Whitney Houston | Whitney (1987) |
+| Janet Jackson | Control |
+| Lionel Richie | Can't Slow Down |
+| Keith Sweat | Make It Last Forever |
+| Anita Baker | Rapture |
+| Sade | Diamond Life |
+| Run-D.M.C. | Raising Hell |
+| De La Soul | 3 Feet High and Rising |
+| Frank Zappa | Hot Rats |
+| Tom Petty & the Heartbreakers | Damn the Torpedoes |
+
+Six fronts reuse the same images already used by Sam Goody. Ten newly sourced fronts are reduced to 192 by 192 pixels and packed into one **82,520-byte WebP sheet**. Their [source records](tools/reference/licorice-artwork-155-sources.json) and [crop receipt](tools/reference/licorice-artwork-155.json) document the artwork and file hashes. All existing album names, dates, stock positions and formats remain. The two classic LPs shared with Tower Records use the same updated fronts there.
+
+**Pacific Four features real original theatrical posters**: The Empire Strikes Back (1980) in the earlier mall, and Jurassic Park (1993) in the later mall. Jurassic Park replaces Groundhog Day in the default exterior display and box-office reader. Groundhog Day remains available in the six-film selector. The original poster proportions are retained, and the reader keeps an issued ticket and selected showtime when artwork finishes loading. The [poster sources](tools/reference/cinema-artwork-155-sources.json) and [crop receipt](tools/reference/cinema-artwork-155.json) identify the original 1980 Style A artwork and the 1993 U.S. one-sheet.
+
+The two posters share one **70,420-byte image**, so the new music and poster artwork together add **152,940 image bytes**, about 0.15 MB. Existing GPU textures are reused, full-resolution source downloads stay outside the game, and the same compact images are included in offline exports.
+
+The [verification receipt](tools/reference/retail-art-155-checks.json) records tests of all Sam Goody window panes, original-artwork loading, stock preservation, reader and era controls, production scene views, and updated food-court/theater fallback images. The [preview](tools/reference/retail-art-155-preview.jpg) shows the updated displays. Cloud Chrome verifies the actual readers but cannot render WebGL; native scene review uses approximate lighting and does not measure physical-device frame rate.
+
+Open [Licorice Pizza](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#inside-licorice-pizza), [1980s Pacific Four](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#theatre), or [1990s Pacific Four](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#theatre).
+
+## Previous update: Original toy package photographs at Kay-Bee and KB Toys (release 154)
 
 Both classic toy shops now use **real photographs of the original retail packaging** for every existing selection: **14 toys in the 1980s** and **15 in the 1990s**. Package fronts retain their titles, printed illustrations and photographed blister or window contents. The existing loose toy models stand beside their packages on the shelves.
 

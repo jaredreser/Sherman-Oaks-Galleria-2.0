@@ -155,7 +155,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    for(const x of [-w/2,w/2])block(x,h/2,.26,.026,h,.36,color);
    for(let j=0;j<9;j++)block(0,h*.86,.10+j*.031,w-.045,h+.042-j*.002,.02,
     ['#d9cbb2','#baaa8c','#e4d9c0','#716b79'][j%4]);
-   const ih=record?.32:.28,iw=record?w-.07:ih*item.size[0]/item.size[1];
+   const ih=record?.32:.28,iw=record&&!(item.coverArt&&item.format==='vinyl LP')?w-.07:ih*item.size[0]/item.size[1];
    block(0,ih/2+.06,.39,iw+.003,ih,.016,edge);
    card(item,'art',p(0,.402),y+ih/2+.06,yaw,iw,ih);
    block(0,h*.58,.45,.11,.027,.006,edge);
@@ -293,7 +293,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
       box(point(u+.225/length,.395),base+2.13,.023,.012,.013,light,yaw);
      }else{
       const [w,h]=item.toyPackage?packageDimensions(item,.70,.47):
-       [(kind==='comics'||item.musicPackage) ? .47*item.size[0]/item.size[1] : .58,.47];
+       [(kind==='comics'||item.musicPackage||(kind==='music'&&item.coverArt)) ? .47*item.size[0]/item.size[1] : .58,.47];
       box(point(u,.093),base+2.29,w+.04,h+.04,.056,paint(trim),yaw);
       card(item,'art',point(u,.124),base+2.29,yaw,w,h);
      }

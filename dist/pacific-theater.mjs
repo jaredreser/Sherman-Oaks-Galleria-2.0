@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {cinemaPrograms,drawCinemaPoster,drawCinemaListings} from './cinema-programs.mjs';
+import {onCinemaPosterReady} from './cinema-poster-art.mjs';
 import {cinemaBooth} from './plan.mjs';
 
 // The 1985 entrance photograph shows vermilion paneling, amber fanlights,
@@ -110,7 +111,8 @@ export function buildPacificTheater({point,w,base,windows,panel,box,cylinder,at,
   const lo=u-width/(2*w),hi=u+width/(2*w),centerY=1.63;
   slab(lo-.006,hi+.006,.012,centerY,h+.12,.15,black);
   slab(lo,hi,.088,centerY,h+.04,.052,railGold);
-  const art=print(540,648,(g,x,y)=>{
+  // Match the case plane's aspect so original poster artwork is not widened.
+  const art=print(index===0?540:Math.round(648*(width-.06)/(h-.08)),648,(g,x,y)=>{
    if(index===0)drawCinemaListings(g,x,y,initial);
    else drawCinemaPoster(g,x,y,initial.films[0]);
   });
@@ -137,6 +139,9 @@ export function buildPacificTheater({point,w,base,windows,panel,box,cylinder,at,
  function redrawCase(texture,paint,item){
   const c=texture.image;paint(c.getContext('2d'),c.width,c.height,item);texture.needsUpdate=true;
  }
+ // Read the current selection when the shared image arrives, including after
+ // an era change during loading. The existing texture is repainted only once.
+ onCinemaPosterReady(()=>redrawCase(posterMaps[1],drawCinemaPoster,displayedFilm));
  return (program,film)=>{
   if(program!==displayedProgram)redrawCase(posterMaps[0],drawCinemaListings,program);
   if(film!==displayedFilm)redrawCase(posterMaps[1],drawCinemaPoster,film);

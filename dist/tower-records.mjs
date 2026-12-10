@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.min.js';
 import {towerRecordsInterior as room} from './tower-records-plan.mjs';
 import {classicVinylAlbums} from './stock-music.mjs';
+import {onRetailImageReady} from './retail-image-atlas.mjs';
 
 // One small print atlas supplies all the repeated CD / DVD cases and posters.
 // No audio, animation, extra lights or independent model loads are required.
@@ -42,6 +43,17 @@ export function buildTowerRecords({box,panel,floor,mat,sign,add,at,makeCanvas}){
  }
  const map=new T.CanvasTexture(atlas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
  map.userData.featuredVinyl=classicVinylAlbums;map.userData.atlasColumns=4;
+ // The two classic LPs share Licorice Pizza's original cover source. Refresh
+ // only their existing cells when that source arrives; keep the same texture.
+ const sources=new Set(classicVinylAlbums.map(item=>item.coverArt?.atlas).filter(Boolean));
+ for(const source of sources)onRetailImageReady(source,()=>{
+  classicVinylAlbums.forEach((item,i)=>{
+   if(item.coverArt?.atlas!==source)return;
+   ctx.save();ctx.translate(i%4*256,Math.floor(i/4)*256);
+   item.art(ctx,256,256);ctx.restore();
+  });
+  map.needsUpdate=true;
+ });
  const prints=mat('Tower Records shared album atlas',0xffffff,{map,roughness:.8,emissive:0xffffff,emissiveIntensity:.15,side:T.DoubleSide});
  function art(a,b,y,h,index){
   const a3=at(a,y),b3=at(b,y),g=new T.PlaneGeometry(a3.distanceTo(b3),h),uv=g.attributes.uv;

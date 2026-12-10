@@ -1,0 +1,42 @@
+{
+  "release": 155,
+  "recordedDate": "2026-12-10",
+  "purpose": "Original theatrical posters for the two default Pacific Four displays. Full original photographs are proportionally reduced, without redrawing the art or removing printed credits.",
+  "entries": [
+    {
+      "id": "empire",
+      "name": "The Empire Strikes Back",
+      "year": 1980,
+      "era": "brick",
+      "filename": "empire-source.webp",
+      "sourcePage": "https://www.originalfilmart.com/products/empire-strikes-back-1980-a",
+      "downloadUrl": "https://www.originalfilmart.com/cdn/shop/files/empire_strikes_back_1980_kastel_original_film_art.webp?v=1744843251&width=1200",
+      "width": 1200,
+      "height": 1802,
+      "crop": [0, 0, 1200, 1802],
+      "sha256": "52897b0885a8e2ee313eb17dc38fa592677b97dec51e8b35b23ac410b7926871",
+      "editionNotes": "Original 1980 U.S. National Screen Service Style A one-sheet with Roger Kastel artwork. Full photographed poster including white border and printed credits retained. Natural folds and small photographic corner supports remain. Not a 1997 Special Edition, anniversary design, or newly generated artwork.",
+      "dateSources": [
+        "https://www.originalfilmart.com/products/empire-strikes-back-1980-a",
+        "https://theforce.net/collecting/posters/esb/style-a.asp"
+      ],
+      "visuallyReviewed": true
+    },
+    {
+      "id": "jurassic",
+      "name": "Jurassic Park",
+      "year": 1993,
+      "era": "photo",
+      "filename": "jurassic-source.jpg",
+      "sourcePage": "https://www.originalfilmart.com/products/jurassic-park-1993",
+      "downloadUrl": "https://www.originalfilmart.com/cdn/shop/products/jurassic_park_1993_advance_original_film_art_c8730d32-751d-407f-ac10-85757b22b3e0.jpg?v=1598313257&width=1200",
+      "width": 1019,
+      "height": 1500,
+      "crop": [0, 0, 1019, 1500],
+      "sha256": "ce6f60113841d618739aba9886f67ec7c7173f4d4bf41eebf52a72997af5138b",
+      "editionNotes": "Original 1993 U.S. advance one-sheet for the June theatrical release, with the red/yellow Tyrannosaurus logo, original billing block, and Opens June 11th text. Full photographed front retained. This is the original Jurassic Park campaign, not a sequel or 3D re-release.",
+      "dateSources": ["https://www.originalfilmart.com/products/jurassic-park-1993"],
+      "visuallyReviewed": true
+    }
+  ]
+}

@@ -2,8 +2,9 @@
 // routes cross the old room wall and tenant divider, so a renamed sign alone
 // cannot satisfy the checks. The larger store keeps one clear entrance.
 import assert from 'node:assert/strict';
+import * as T from '../dist/vendor/three.module.min.js';
 import {RISE,SCALE,blocks,blocksForEra,retailRooms,retailRoomActive,foodCourtFace,
- heightAt,inside,places,placeForEra,suiteName} from '../dist/plan.mjs';
+ heightAt,inside,places,placeForEra,suiteName,shopFace,world} from '../dist/plan.mjs';
 import {stockFor,allStockItems} from '../dist/store-stock.mjs';
 import {musicStock1980s} from '../dist/stock-music.mjs';
 import {samGoodyMusic1980s,samGoodyMusic1990s} from '../dist/stock-sam-goody.mjs';
@@ -93,6 +94,80 @@ for(const era of ['brick','photo']){
 assert.equal(foodCourtFace(341,'photo'),undefined,'The removed restaurant has no later storefront');
 assert.equal(suiteName(341,'photo'),'','Removed California Crisp does not revert to an unrelated older name');
 assert(foodCourtFace(341,'brick'),'The separate original Sandwiches Unlimited remains intact');
+
+// A clear glass material is insufficient if a display-box backing wall still
+// sits behind it. Trace the actual scene through every window pane in both
+// directions, including the west and angled return frontages. End just past
+// the former display-box back, before the genuine interior shelf fixtures.
+const noop=()=>{};
+globalThis.document={
+ createElement(tag){
+  assert.equal(tag,'canvas');
+  const canvas={width:0,height:0},state={canvas,
+   createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop}),
+   createImageData:(w,h)=>({width:w,height:h,data:new Uint8ClampedArray(w*h*4)}),
+   measureText:text=>({width:String(text).length*(parseFloat(String(state.font).match(/([\d.]+)px/)?.[1])||16)*.55,
+    actualBoundingBoxAscent:73,actualBoundingBoxDescent:0})};
+  const context=new Proxy(state,{get:(o,k)=>k in o?o[k]:noop,set:(o,k,v)=>(o[k]=v,true)});
+  canvas.getContext=()=>context;return canvas;
+ },
+ createElementNS:(_namespace,tag)=>{assert.equal(tag,'img');return {addEventListener(){},removeEventListener(){}}}
+};
+const {buildMall}=await import('../dist/architecture.mjs');
+const scene=new T.Group(),model=buildMall(scene);
+const enclosed=scene.getObjectByName('Original enclosed Galleria'),ray=new T.Raycaster();
+const at=(p,h)=>{const [x,z]=world(p);return new T.Vector3(x,h,z)};
+const windowBounds=new T.Box3();
+for(const p of [[120,94],[170,122]])for(const h of [y+1.25,y+2.2])windowBounds.expandByPoint(at(p,h));
+const subsets=new Map();
+function localMesh(node){
+ if(subsets.has(node))return subsets.get(node);
+ const geometry=node.geometry,p=geometry.attributes.position,index=geometry.index,vertices=[];
+ const count=index?index.count:p.count,v=[new T.Vector3(),new T.Vector3(),new T.Vector3()],bounds=new T.Box3();
+ for(let i=0;i<count;i+=3){
+  bounds.makeEmpty();
+  for(let j=0;j<3;j++){v[j].fromBufferAttribute(p,index?index.getX(i+j):i+j).applyMatrix4(node.matrixWorld);bounds.expandByPoint(v[j])}
+  if(bounds.intersectsBox(windowBounds))for(const point of v)vertices.push(point.x,point.y,point.z);
+ }
+ const mesh=vertices.length?new T.Mesh(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(vertices,3)),node.material):null;
+ mesh?.updateMatrixWorld();subsets.set(node,mesh);return mesh;
+}
+let clearWindowRays=0,clearWindowPanes=0,clearWindowFrontages=0;
+for(const era of ['brick','photo']){
+ model.setFinish(era==='photo');scene.updateMatrixWorld(true);
+ const opaque=[],glazing=[];
+ enclosed.traverseVisible(node=>{
+  if(!node.isMesh)return;
+  const glass=node.material.name==='display glass';
+  if(node.material.transparent&&!glass)return;
+  const mesh=localMesh(node);if(!mesh)return;
+  if(glass){assert(node.material.opacity<=.13&&!node.material.depthWrite);glazing.push(mesh)}else opaque.push(mesh);
+ });
+ for(const block of blocksForEra(era)[2])for(const [i,id] of block.ids.entries()){
+  if(id!==375)continue;
+  const face=shopFace(block,i);clearWindowFrontages++;
+  for(const [lo,hi] of face.windows){
+   const spans=Math.max(1,Math.ceil(face.w*(hi-lo)/2.5));
+   for(let pane=0;pane<spans;pane++){
+    clearWindowPanes++;
+    // Aim through the center of each pane; adjacent corner mullions remain
+    // legitimate obstructions when looking obliquely through a pane's edge.
+    const u=lo+(hi-lo)*(pane+.5)/spans;
+    for(const height of [1.4,1.65,2.1])for(const reverse of [false,true]){
+     const ends=[at(face.point(u,.60),y+height),at(face.point(u,-.93),y+height)];
+     if(reverse)ends.reverse();
+     const direction=ends[1].clone().sub(ends[0]);ray.near=.002;ray.far=direction.length();ray.set(ends[0],direction.normalize());
+     assert(ray.intersectObjects(glazing,false).length,`${era} Sam Goody pane retains its actual clear glass`);
+     const hit=ray.intersectObjects(opaque,false)[0];
+     assert(!hit,`${era} Sam Goody frontage ${i}, pane ${pane}, height ${height} remains blocked by ${hit?.object.material.name} at ${hit?.point.toArray()}`);
+     clearWindowRays++;
+    }
+   }
+  }
+ }
+}
+assert.equal(clearWindowFrontages,6);assert.equal(clearWindowPanes,16);
 console.log(JSON.stringify({status:'passed',eras:2,walkSamples,windowChecks,
+ clearWindowFrontages,clearWindowPanes,clearWindowRays,
  frontageMetres:10.23,interiorSquareMetres:Math.round(area*100)/100,
  earlyAlbums:samGoodyMusic1980s.length,laterAlbums:samGoodyMusic1990s.length,catalogueItems:allStockItems.length}));

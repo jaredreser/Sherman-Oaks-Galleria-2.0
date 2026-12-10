@@ -1,4 +1,5 @@
 import {cinemaPrograms,drawCinemaPoster} from './cinema-programs.mjs';
+import {cinemaPosterFor,onCinemaPosterReady} from './cinema-poster-art.mjs';
 
 export const archiveViews={
  'photo-north-stairs':{finish:'brick',label:'North stairs, 1981',note:'Look at the split stair, the round pier and the stacked balcony edges. The viewpoint is aligned to these landmarks.',alt:'The 1981 north court, with a split staircase, rounded white balconies and a glass roof.'},
@@ -32,13 +33,17 @@ export function createVisits($,setShowboards){
   ink($('ticket-time').textContent,755,162,32,'Georgia, serif',182);ink('SOUVENIR',755,232,19,'sans-serif',183);
   const a=document.createElement('a');a.href=card.toDataURL('image/png');a.download='Pacific-Four-'+selected.id+'.png';a.click();
  };
+ function paintPoster(){
+  const selected=film();
+  drawCinemaPoster(poster.getContext('2d'),poster.width,poster.height,selected);
+  poster.setAttribute('aria-label',(cinemaPosterFor(selected)?'Original theatrical poster':'Illustrated feature poster')+' for '+selected.name+' ('+selected.year+')');
+ }
  function chooseFilm(){
   const selected=film();
   ticket.hidden=true;$('save-ticket').hidden=true;
   $('program-film-note').textContent=selected.blurb;
   $('showtimes-label').textContent='Simulated showtimes · Screen '+selected.screen;
-  drawCinemaPoster(poster.getContext('2d'),poster.width,poster.height,selected);
-  poster.setAttribute('aria-label','Illustrated feature poster for '+selected.name+' ('+selected.year+')');
+  paintPoster();
   times.replaceChildren(...selected.times.map(time=>{
    const button=document.createElement('button');button.type='button';button.textContent=time;button.dataset.time=time;
    button.setAttribute('aria-pressed','false');button.onclick=()=>issue(time);return button;
@@ -57,6 +62,9 @@ export function createVisits($,setShowboards){
   films.selectedIndex=0;chooseFilm();
  }
  films.onchange=chooseFilm;
+ // Refresh only the art when loading finishes, preserving an issued ticket,
+ // selected time and whichever film the player chose while the image loaded.
+ onCinemaPosterReady(()=>{if(program)paintPoster()});
  let pinned=false,pressing=false;
  const hold=$('photo-hold'),pin=$('photo-toggle');
  function showPhoto(){

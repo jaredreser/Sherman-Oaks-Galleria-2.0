@@ -1,3 +1,5 @@
+import {drawOriginalCinemaPoster} from './cinema-poster-art.mjs';
+
 // The two bills are curated retrospective programs. Performances belong to the simulation.
 function cinemaFilm(id,name,year,blurb,lines,colors,screen,times){
  return {id,name,year,blurb,lines,colors,screen,times};
@@ -12,8 +14,8 @@ export const cinemaPrograms={
   cinemaFilm('stand','Stand by Me',1986,'A nostalgic coming-of-age journey for four friends.',['Stand by Me'],['#283931','#c58b46','#f4e3ae','#6b836a'],2,['4:30 pm','10:30 pm'])
  ]},
  photo:{era:'1990s',films:[
-  cinemaFilm('groundhog','Groundhog Day',1993,'A smart, funny comedy built around a time loop.',['Groundhog Day'],['#23354d','#e68159','#fff0bf','#839eb2'],1,['1:00 pm','7:00 pm']),
   cinemaFilm('jurassic','Jurassic Park',1993,'Groundbreaking visual effects paired with a suspenseful theme-park thriller.',['Jurassic Park'],['#25372e','#e08e30','#ffdea2','#6e7750'],2,['1:30 pm','7:30 pm']),
+  cinemaFilm('groundhog','Groundhog Day',1993,'A smart, funny comedy built around a time loop.',['Groundhog Day'],['#23354d','#e68159','#fff0bf','#839eb2'],1,['1:00 pm','7:00 pm']),
   cinemaFilm('pulp','Pulp Fiction',1994,'Non-linear crime storytelling with sharp dialogue and dark humor.',['Pulp Fiction'],['#241f31','#da5440','#f7c960','#755851'],3,['2:00 pm','8:00 pm']),
   cinemaFilm('toy','Toy Story',1995,'The landmark computer-animated buddy comedy that kicked off a new era.',['Toy Story'],['#23435c','#ea9243','#fff0bd','#6db2bf'],4,['2:30 pm','8:30 pm']),
   cinemaFilm('fargo','Fargo',1996,'Deadpan Midwest crime comedy with a chilly atmosphere.',['Fargo'],['#263b48','#c85043','#e9eee0','#81a1ad'],1,['4:00 pm','10:00 pm']),
@@ -22,6 +24,7 @@ export const cinemaPrograms={
 };
 
 export function drawCinemaPoster(g,width,height,film){
+ if(drawOriginalCinemaPoster(g,width,height,film))return;
  const [dark,accent,paper,mid]=film.colors;
  const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
  const ellipse=(x,y,a,b,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,Math.PI*2);g.fill()};

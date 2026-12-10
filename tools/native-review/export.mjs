@@ -138,6 +138,12 @@ if(era==='wilderness'){
  else if(hayvenhurstState==='revealed')throw new Error('This production source does not expose the Hayvenhurst reveal state');
  capturedHayvenhurstState=hasHayvenhurstReveal?hayvenhurstState:'legacy-visible';
  model.setFinish(era!=='brick');model.setModern(era==='modern');
+ // The live visit controller selects the era's feature independently of the
+ // mall finish. Capture that same choice before the poster artwork settles.
+ if((era==='brick'||era==='photo')&&typeof model.setCinemaProgram==='function'){
+  const {cinemaPrograms}=await mod('cinema-programs.mjs'),program=cinemaPrograms[era];
+  model.setCinemaProgram(program,program.films[0]);
+ }
  model.setChristmas(environment==='xmas');model.setSnow(environment==='xmas');model.setFreewayVisible(true);
 }
 const motors=createMotorcars(root);motors.setEra(era);

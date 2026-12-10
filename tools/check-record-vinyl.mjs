@@ -20,10 +20,11 @@ for(const [id,era] of [[125,'brick']])for(const item of classicVinylAlbums){
  assert.equal(item.format,'vinyl LP');assert.deepEqual(item.size,[.315,.315,.009]);
 }
 
-const texts=[],canvases=[],scene=new T.Group(),scale=.31;
+const texts=[],canvases=[],draws=[],requested=[],scene=new T.Group(),scale=.31;
+globalThis.Image=class{set src(value){this.url=value;requested.push(this)}};
 function makeCanvas(){
  const canvas={width:0,height:0},noop=()=>{};
- const ctx=new Proxy({canvas,fillText:text=>texts.push(String(text)),
+ const ctx=new Proxy({canvas,fillText:text=>texts.push(String(text)),drawImage:(...args)=>draws.push(args),
   createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>k in o?o[k]:noop});
  canvas.getContext=()=>ctx;canvases.push(canvas);return canvas;
 }
@@ -42,6 +43,22 @@ const textures=new Set(prints.map(n=>n.material.map));assert.equal(textures.size
 const [texture]=textures;assert.equal(texture.image.width,1024);assert.equal(texture.image.height,512);
 assert.strictEqual(texture.userData.featuredVinyl,classicVinylAlbums);
 for(const text of ['FRANK ZAPPA','HOT RATS','TOM PETTY','Damn the Torpedoes'])assert(texts.includes(text),'Missing drawn sleeve title '+text);
+// The same two catalogue objects now have original fronts. Their delayed
+// source must repaint Tower's existing print atlas, not remain on fallback.
+const sourceAtlas=classicVinylAlbums[0].coverArt.atlas;
+assert(classicVinylAlbums.every(item=>item.coverArt.atlas===sourceAtlas));
+assert.equal(requested.length,1,'Both LPs reuse one shared source request');
+assert.equal(requested[0].url,sourceAtlas.source);
+assert.equal(draws.length,0,'Illustrated fallback remains available before image completion');
+const version=texture.version,source=requested[0];
+source.width=sourceAtlas.width;source.height=sourceAtlas.height;source.onload();
+assert.equal(draws.length,2,'Only the two existing LP cells redraw on image completion');
+assert.equal(texture.version,version+1,'The existing Tower texture uploads once after the source arrives');
+for(const [index,call] of draws.entries()){
+ assert.strictEqual(call[0],source);
+ assert.deepEqual(call.slice(1,5),classicVinylAlbums[index].coverArt.rect);
+ assert.deepEqual(call.slice(5),[0,0,256,256]);
+}
 
 let faces=0,sightlines=0;
 const ray=new T.Raycaster();
@@ -67,4 +84,4 @@ for(let index=0;index<classicVinylAlbums.length;index++){
   faces++;sightlines++;
  }
 }
-console.log(`Record vinyl passed: both albums in both legacy shelf groups, ${faces} actual full-size Tower LP faces, ${sightlines} unobstructed eye-height sightlines, and one unchanged-size atlas.`);
+console.log(`Record vinyl passed: both albums in the preserved legacy shelf group, ${faces} actual full-size Tower LP faces, ${sightlines} unobstructed eye-height sightlines, two delayed source-cell refreshes, and one unchanged-size atlas.`);

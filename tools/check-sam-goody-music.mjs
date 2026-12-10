@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import * as T from '../dist/vendor/three.module.min.js';
 import {musicAtlas,musicCoverArt} from '../dist/music-art-data.mjs';
+import {licoriceAtlas} from '../dist/licorice-art-data.mjs';
 import {samGoodyAlbums1980s,samGoodyAlbums1990s,samGoodyMusic1980s,samGoodyMusic1990s} from '../dist/stock-sam-goody.mjs';
 import {allStockItems,stockFor,storeStock,originalStock} from '../dist/store-stock.mjs';
 import {createFavoriteDisplays} from '../dist/store-windows.mjs';
@@ -52,6 +53,17 @@ for(const item of selected){
  assert.equal(item.coverArt.rect[2],192);assert.equal(item.coverArt.rect[3],192);
  assert(item.coverArt.sourceUrl&&item.coverArt.sourceImageUrl,item.name+' needs documented original-cover sources');
 }
+const licorice=stockFor(125,'brick').items;
+assert.equal(licorice.length,16);
+assert.deepEqual(licorice.filter(item=>item.coverArt.atlas===musicAtlas).map(item=>item.name),
+ ['Thriller','Purple Rain','Never Too Much','Sports','Can’t Slow Down','Diamond Life'],
+ 'Exactly six existing Licorice Pizza LPs reuse the original Sam Goody fronts');
+assert.equal(licorice.filter(item=>item.coverArt.atlas===licoriceAtlas).length,10);
+for(const item of licorice){
+ assert.equal(item.format,'vinyl LP');assert.deepEqual(item.size,[.315,.315,.009]);
+ assert.deepEqual(item.coverArt.rect.slice(2),[192,192]);
+ assert(item.coverArt.sourceUrl&&item.coverArt.sourceImageUrl);
+}
 
 const requested=[],events=[],canvases=[];
 globalThis.Image=class{
@@ -95,9 +107,16 @@ const source=requested.find(image=>image.url===musicAtlas.source),before=texture
 assert.equal(texture.image.calls.images.length,0,'Loading fallback should not require any decoded photograph');
 source.width=musicAtlas.width;source.height=musicAtlas.height;source.onload();
 assert.equal(texture.version,before+1,'One source completion repaints the existing texture once');
-assert.equal(texture.image.calls.images.length,55,'One shared source paints all55package fronts');
+assert.equal(texture.image.calls.images.length,61,'One source paints55Sam Goody packages and six reused Licorice Pizza LPs');
 assert(texture.image.calls.images.every(call=>call[0]===source),'No separate per-album source image is created');
 assert.deepEqual(events,['galleria:stock-artwork'],'Ready artwork refreshes the existing reader');
+const licoriceSource=requested.find(image=>image.url===licoriceAtlas.source),afterShared=texture.version;
+assert.equal(requested.filter(image=>image.url===licoriceAtlas.source).length,1,'Ten further LP fronts use one additional source request');
+licoriceSource.width=licoriceAtlas.width;licoriceSource.height=licoriceAtlas.height;licoriceSource.onload();
+assert.equal(texture.version,afterShared+1,'The Licorice source refreshes the same merchandise texture once');
+assert.equal(texture.image.calls.images.filter(call=>call[0]===licoriceSource).length,10);
+assert.equal(texture.image.calls.images.length,71,'All original album sources repaint their existing cells');
+assert.deepEqual(events,['galleria:stock-artwork','galleria:stock-artwork']);
 const browse=makeCanvas();browse.width=385;browse.height=560;
 samGoodyMusic1980s[18].art(browse.getContext('2d'),385,560);
 assert.equal(browse.calls.images.length,1,'Browsing reuses the decoded album source');
@@ -148,4 +167,6 @@ console.log(JSON.stringify({status:'passed',originalCatalogueSlots:212,unchanged
  earlyAlbums:18,earlyVinyl:18,earlyCassettes:18,laterCDs:19,actualAlbumCrops:37,
  packageFronts:faces,unobstructedSightlines:sightlines,clearBrowsingPositions:walkingPositions,
  sharedMerchandiseTextures:textures.size,merchandiseAtlas:[texture.image.width,texture.image.height],
- musicImageRequests:requested.filter(image=>image.url===musicAtlas.source).length,sourceCompletionPaints:55}));
+ musicImageRequests:requested.filter(image=>image.url===musicAtlas.source).length,sourceCompletionPaints:61,
+ licoriceAlbums:16,reusedLicoriceFronts:6,newLicoriceFronts:10,
+ licoriceImageRequests:requested.filter(image=>image.url===licoriceAtlas.source).length}));

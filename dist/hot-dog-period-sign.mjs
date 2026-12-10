@@ -23,11 +23,7 @@ const CORE = { red: '#ffd5bc', yellow: '#fff6ba', blue: '#a8ddff' };
 export function paintHotDogPeriodSign(g, w, h = 128) {
   const trace = HOT_DOG_PERIOD_TRACE;
   g.save();
-  const backdrop = g.createLinearGradient(0, 0, 0, h);
-  backdrop.addColorStop(0, '#182335');
-  backdrop.addColorStop(0.5, '#101520');
-  backdrop.addColorStop(1, '#242233');
-  g.fillStyle = backdrop;
+  g.fillStyle = '#ffffff';
   g.fillRect(0, 0, w, h);
 
   // Thin fascia trim echoes the brand's colors without crowding the wordmark.

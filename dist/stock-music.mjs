@@ -1,7 +1,9 @@
 import {specialtyStock} from './stock-specialty.mjs';
+import {applyLicoriceAlbumCovers} from './licorice-album-art.mjs';
 
 // Representative era collections. Tenant identity is supplied by store-stock.mjs.
-// Existing illustrated jackets are reused; new covers are small original drawings.
+// Original LP fronts replace the early illustrated jackets, which remain useful
+// loading fallbacks. Later CD artwork stays with its existing collection.
 const LP=[.315,.315,.009],CD=[.142,.125,.010];
 const soul='R&B / Soul',rock='Pop / Rock',rap='Hip-hop';
 
@@ -70,10 +72,10 @@ const threeFeet=album('De La Soul','3 Feet High and Rising',1989,rap,({rect,path
  type('DE LA SOUL',60,14,20,'#344648');rect('#e8df78',8,102,104,15);type('3 FEET HIGH AND RISING',60,110,10,'#3d5350');
 },{format:'vinyl LP'});
 
-// Shared, face-out LPs for Licorice Pizza / Sam Goody and modern Tower Records.
+// Shared, face-out LPs for Licorice Pizza and modern Tower Records.
 // Dates and cover references: https://www.zappa.com/releases-archive/hot-rats/
 // https://store.tompetty.com/products/damn-the-torpedoes-remastered
-// These are small original illustrations, following the other modeled jackets.
+// These illustrations remain as the loading fallback for the original fronts.
 const hotRats=album('Frank Zappa','Hot Rats',1969,rock,({g,rect,path,oval,line,type})=>{
  rect('#eec5c6',0,0,120,120);
  // Infrared pink foliage above the pale lip of an empty concrete pool.
@@ -133,6 +135,9 @@ export const musicStock1980s=[
  existing('Diamond Life',1984,soul),
  raisingHell,threeFeet,...classicVinylAlbums
 ];
+// Hot Rats and Damn the Torpedoes intentionally retain their existing shared
+// objects in Tower Records; their two original fronts are reused there too.
+applyLicoriceAlbumCovers(musicStock1980s);
 
 const loveAlways=album('K-Ci & JoJo','Love Always',1997,soul,({g,rect,oval,line,type,person})=>{
  const warm=g.createLinearGradient(0,0,120,120);warm.addColorStop(0,'#e0c7aa');warm.addColorStop(1,'#877862');rect(warm,0,0,120,120);

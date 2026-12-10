@@ -378,7 +378,9 @@ export function buildMall(worldScene) {
     }
    }else if(!drawFoodCounter(id,point,w,base,windows))for(const [lo,hi] of windows){
     const pt=(u,depth)=>point(lo+(hi-lo)*u,depth);
-    panel(pt(0,-.82),pt(1,-.82),base+1.96,3.91,.14,wall);
+    // Sam Goody's windows look into the full shop in both decades. The other
+    // storefront vignettes keep their enclosed display-box backing panels.
+    if(id!==375)panel(pt(0,-.82),pt(1,-.82),base+1.96,3.91,.14,wall);
     panel(pt(0,-.04),pt(1,-.04),base+.28,.45,.13,stairMat);
     const nw=w*(hi-lo),spans=Math.max(1,Math.ceil(nw/2.5));
     const ang=-Math.atan2(c[1]-a[1],c[0]-a[0]);

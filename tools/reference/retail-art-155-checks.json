@@ -1,0 +1,851 @@
+{
+  "release": 155,
+  "recordedAt": "2026-12-10T23:35:22.625700+00:00",
+  "sourceReconciliation": {
+    "siteBase": "f88463f1a665ecad21c7295d5ba2b6b82ea783c8",
+    "githubBase": "6635cabec3d99867e5457d2722086b74b27cd3a9",
+    "matchingFiles": 974,
+    "baselineDifferences": []
+  },
+  "sourceModuleDigest": "813f40b2579c0af2d91d8f700b6af90ca9b08a5398a5128ed9a74d69bbd14b82",
+  "sourceModuleCount": 336,
+  "changes": {
+    "hotDogWhiteBackgroundEras": [
+      "1980s",
+      "1990s"
+    ],
+    "samGoodyClearedWindowFrontagesPerEra": 3,
+    "licoriceOriginalAlbums": 16,
+    "reusedAlbumFronts": 6,
+    "newAlbumFronts": 10,
+    "defaultPacificPosters": {
+      "1980s": "The Empire Strikes Back (1980)",
+      "1990s": "Jurassic Park (1993)"
+    },
+    "retainedOptionalGroundhogDay": true
+  },
+  "artwork": {
+    "licorice": {
+      "file": "dist/music-art/licorice-albums.webp",
+      "width": 784,
+      "height": 588,
+      "bytes": 82520,
+      "sha256": "2515cbe6bbd02a76e9b6269b3159ea6d6b3ead091ec62e680dc25e355c79a23e",
+      "gutter": 2,
+      "coverSize": 192,
+      "encoding": "WebP quality84",
+      "entries": 10
+    },
+    "cinema": {
+      "file": "dist/cinema-art/posters.webp",
+      "width": 776,
+      "height": 580,
+      "bytes": 70420,
+      "sha256": "54ade7fee08c4de7c848f64ce8c7929a23b71ad87a63cc8a64fcd2cedb64d5fd",
+      "gutter": 2,
+      "entries": 2
+    }
+  },
+  "newImageBytes": 152940,
+  "checks": {
+    "check-sam-goody-expansion": {
+      "status": "passed",
+      "eras": 2,
+      "walkSamples": 1254,
+      "clearWindowFrontages": 6,
+      "clearWindowPanes": 16,
+      "clearWindowRays": 96,
+      "frontageMetres": 10.23,
+      "interiorSquareMetres": 33.39
+    },
+    "check-cinema-posters": {
+      "status": "passed",
+      "filmEraSelections": 12,
+      "originalPosters": 2,
+      "oneSourceRequest": true,
+      "caseTextureReused": true,
+      "completeFrontAspectPreserved": true,
+      "lateImageAfterEraSwitchCorrect": true,
+      "issuedTicketAndSelectedTimePreserved": true
+    },
+    "check-sam-goody-music": {
+      "status": "passed",
+      "samGoodyPackages": 55,
+      "samGoodySightlines": 495,
+      "preservedCatalogueAndOtherCollections": true,
+      "licoriceAlbums": 16,
+      "reusedImageCells": 6,
+      "newImageCells": 10,
+      "sharedAtlasDimensions": [
+        2040,
+        2040
+      ]
+    },
+    "check-record-vinyl": {
+      "status": "passed",
+      "TowerLPFaces": 4,
+      "clearSightlines": 4,
+      "sharedClassicLPs": 2,
+      "lateImageCellsRefreshed": 2,
+      "existingTextureReused": true
+    },
+    "check-retail-eras": {
+      "status": "passed",
+      "catalogueItems": 267,
+      "visible1980s": 144,
+      "visible1990s": 124,
+      "merchandiseTriangles": 2342,
+      "shelfSamples": 216,
+      "floorSamples": 3434,
+      "eraFlips": 20,
+      "resourceIdentitiesStable": true
+    },
+    "check-classic-retail-controller": {
+      "status": "passed",
+      "bootstrapCases": 16,
+      "shopDialogs": 10,
+      "sharedRoomEraTransitions": 10,
+      "samGoodyReaderCards": 55,
+      "toyReaderCards": 29
+    },
+    "check-toy-packages": {
+      "status": "passed",
+      "preservedModels": 29,
+      "proportionatePackageFronts": 64,
+      "clearFrontRays": 261,
+      "oneSourceRequest": true
+    },
+    "check-sky-fallback": {
+      "status": "passed",
+      "updatedClassicFallbackPairs": 4,
+      "retainedEraAndSkyLayouts": true
+    },
+    "git-diff-check": {
+      "status": "passed"
+    }
+  },
+  "browserReview": {
+    "surface": "Actual managed preview UI in cloud Chrome",
+    "licoriceOptions": 16,
+    "originalAlbumImagesViewed": [
+      "Whitney",
+      "Hot Rats"
+    ],
+    "posterImagesViewed": [
+      "Jurassic Park",
+      "The Empire Strikes Back"
+    ],
+    "eraSwitchVerified": true,
+    "originalArtAccessibilityLabelsVerified": true,
+    "webglAvailable": false
+  },
+  "nativeReview": {
+    "sourceModuleDigest": "813f40b2579c0af2d91d8f700b6af90ca9b08a5398a5128ed9a74d69bbd14b82",
+    "framesReviewed": 24,
+    "frames": [
+      {
+        "id": "food",
+        "file": "brick-food-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            12.4,
+            11.940000000000001,
+            -5.27
+          ],
+          "look": [
+            21.08,
+            11.46764312765163,
+            0.62
+          ],
+          "fov": 69
+        },
+        "sha256": "c09acf40badacaf539176b174ebbe70bfb6897118ff5ac1012cd58d5422bc89c",
+        "era": "brick"
+      },
+      {
+        "id": "food-court-signs",
+        "file": "brick-food-court-signs-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            6.82,
+            11.940000000000001,
+            -15.81
+          ],
+          "look": [
+            14.879999999999999,
+            13.190970575422647,
+            -12.09
+          ],
+          "fov": 69
+        },
+        "sha256": "8da85c20ce9873558a0f6ab34985396e3201bbf53bda5ae53861580e28137951",
+        "era": "brick"
+      },
+      {
+        "id": "food-court-seating",
+        "file": "brick-food-court-seating-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            12.4,
+            11.940000000000001,
+            -5.27
+          ],
+          "look": [
+            0,
+            11.290000000000001,
+            -15.19
+          ],
+          "fov": 75
+        },
+        "sha256": "68fd69c28e3d8fb64d21648476d14ca0bb33c68ed2ddf1e3331e7764a7bd254a",
+        "era": "brick"
+      },
+      {
+        "id": "theatre",
+        "file": "brick-theatre-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -8.37,
+            11.940000000000001,
+            6.5719999999999965
+          ],
+          "look": [
+            -8.215,
+            12.583905873066408,
+            12.4
+          ],
+          "fov": 69
+        },
+        "sha256": "678560cd5a80cc225828f7bfb313108619174990fd9e3ca907ca651573b2f10a",
+        "era": "brick"
+      },
+      {
+        "id": "sam-goody",
+        "file": "brick-sam-goody-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -0.155,
+            11.940000000000001,
+            -18.91
+          ],
+          "look": [
+            -0.155,
+            14.090017834551201,
+            -24.8
+          ],
+          "fov": 82
+        },
+        "sha256": "ee179114b0a468067d6c0a72d29b11d9d6bb5337be586a13503ebea9965051b0",
+        "era": "brick"
+      },
+      {
+        "id": "hotdog-white",
+        "file": "brick-hotdog-white-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            8.834999999999999,
+            11.940000000000001,
+            -19.009999999999998
+          ],
+          "look": [
+            8.834999999999999,
+            14.14,
+            -21.74
+          ],
+          "fov": 54
+        },
+        "sha256": "5e49b6141884787503e253820c2328c408e51d1f722a604e9928c3cdd1000d99",
+        "era": "brick"
+      },
+      {
+        "id": "original-poster",
+        "file": "brick-original-poster-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -10.78151685440434,
+            11.940000000000001,
+            9.254217347215725
+          ],
+          "look": [
+            -11.371879230243644,
+            11.93,
+            11.394280959633209
+          ],
+          "fov": 54
+        },
+        "sha256": "3db475752b34537e6d9537d026e1c13764687153e8fce2beeb4fc816d2024b4f",
+        "era": "brick"
+      },
+      {
+        "id": "sam-window-0",
+        "file": "brick-sam-window-0-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -9.090000000000002,
+            11.940000000000001,
+            -29.822
+          ],
+          "look": [
+            -6.1400000000000015,
+            11.8,
+            -29.822
+          ],
+          "fov": 68
+        },
+        "sha256": "6117934c49b0c14c144310814d9a9a43ea3d43c459347ab78ef68f5f1a670e14",
+        "era": "brick"
+      },
+      {
+        "id": "sam-window-1",
+        "file": "brick-sam-window-1-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -8.308431158670937,
+            11.940000000000001,
+            -26.01899798770038
+          ],
+          "look": [
+            -5.97984211741077,
+            11.8,
+            -27.8301227975694
+          ],
+          "fov": 68
+        },
+        "sha256": "3318b7507715b5a2ee66e3115c21a77a614c3e7efbdfb8ca0370d8643a107a4d",
+        "era": "brick"
+      },
+      {
+        "id": "sam-window-2",
+        "file": "brick-sam-window-2-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -3.2240000000000015,
+            11.940000000000001,
+            -23.15
+          ],
+          "look": [
+            -3.2240000000000015,
+            11.8,
+            -26.099999999999998
+          ],
+          "fov": 68
+        },
+        "sha256": "44d38a02d8303ba4f29674b456adc8042ba5fc814988c46c19d841ea5b3f25b5",
+        "era": "brick"
+      },
+      {
+        "id": "inside-licorice-pizza",
+        "file": "brick-inside-licorice-pizza-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            19.060000000000006,
+            1.64,
+            16.43
+          ],
+          "look": [
+            22.63,
+            1.3896910283969506,
+            16.43
+          ],
+          "fov": 69
+        },
+        "sha256": "a2cca2a2762d0c13a58571be4b05823521eb2c92d52492ea99040e8fd7a0d7b9",
+        "era": "brick"
+      },
+      {
+        "id": "licorice-shelf-0",
+        "file": "brick-licorice-shelf-0-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            20.774999999999995,
+            1.64,
+            15.430000000000001
+          ],
+          "look": [
+            20.774999999999995,
+            1.44,
+            14.150000000000004
+          ],
+          "fov": 70
+        },
+        "sha256": "455d65b11e34d97aa3a9d74eaa6137dd8347a914d0a61f854ade7eaa941d39f3",
+        "era": "brick"
+      },
+      {
+        "id": "licorice-shelf-1",
+        "file": "brick-licorice-shelf-1-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            21.08,
+            1.64,
+            16.43
+          ],
+          "look": [
+            22.36,
+            1.44,
+            16.43
+          ],
+          "fov": 70
+        },
+        "sha256": "0a8b36b4bc1ce8fb30b9af54e71f879773b2e9bdf8d9c852221668addef2b758",
+        "era": "brick"
+      },
+      {
+        "id": "licorice-shelf-2",
+        "file": "brick-licorice-shelf-2-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            20.774999999999995,
+            1.64,
+            17.430000000000007
+          ],
+          "look": [
+            20.774999999999995,
+            1.44,
+            18.710000000000004
+          ],
+          "fov": 70
+        },
+        "sha256": "d9b34ca7725307edb74e9fe0b1d1bf78c0b4e144f442461b97742491b4ee1463",
+        "era": "brick"
+      },
+      {
+        "id": "food",
+        "file": "photo-food-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            17.05,
+            11.940000000000001,
+            -3.7199999999999998
+          ],
+          "look": [
+            17.05,
+            13.868432397482362,
+            -22.94
+          ],
+          "fov": 90
+        },
+        "sha256": "0bb60d6a700cfd27d873e43e3cd0578aea0e50d229bcb04a854951dd17d69b66",
+        "era": "photo"
+      },
+      {
+        "id": "food-court-signs",
+        "file": "photo-food-court-signs-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            16.43,
+            11.940000000000001,
+            -3.41
+          ],
+          "look": [
+            28.83,
+            13.0627965361039,
+            -9.92
+          ],
+          "fov": 100
+        },
+        "sha256": "2ccf9ce6977403a49c7dc111c5ea10a055dc03988a9f99476cf3f8951db44fc7",
+        "era": "photo"
+      },
+      {
+        "id": "food-court-seating",
+        "file": "photo-food-court-seating-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            14.26,
+            11.940000000000001,
+            3.1
+          ],
+          "look": [
+            1.55,
+            12.862188148483195,
+            -16.12
+          ],
+          "fov": 86
+        },
+        "sha256": "1d054c26bf1dd2a32bdabba9f2ebdd2bd14fa156e3cfa4521ff61945c04c560a",
+        "era": "photo"
+      },
+      {
+        "id": "theatre",
+        "file": "photo-theatre-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -8.37,
+            11.940000000000001,
+            6.5719999999999965
+          ],
+          "look": [
+            -8.215,
+            12.583905873066408,
+            12.4
+          ],
+          "fov": 69
+        },
+        "sha256": "47cb136f502e9887c8b98da5a1445e3dd5da1bfe7d42a65e59d8ec4cf099969c",
+        "era": "photo"
+      },
+      {
+        "id": "sam-goody",
+        "file": "photo-sam-goody-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -0.155,
+            11.940000000000001,
+            -18.91
+          ],
+          "look": [
+            -0.155,
+            14.090017834551201,
+            -24.8
+          ],
+          "fov": 82
+        },
+        "sha256": "827a436e18b5218cde571dda49693b65617cebd10fc9b68891d6f6eb6918a1f5",
+        "era": "photo"
+      },
+      {
+        "id": "hotdog-white",
+        "file": "photo-hotdog-white-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            22.84996279839191,
+            11.940000000000001,
+            -7.996022145882683
+          ],
+          "look": [
+            25.18869665185527,
+            14.14,
+            -9.404291993129437
+          ],
+          "fov": 54
+        },
+        "sha256": "27ee60716f1846263ca76609c656445404f1b5e34b7ad691bf96165425c1c0d5",
+        "era": "photo"
+      },
+      {
+        "id": "original-poster",
+        "file": "photo-original-poster-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -10.78151685440434,
+            11.940000000000001,
+            9.254217347215725
+          ],
+          "look": [
+            -11.371879230243644,
+            11.93,
+            11.394280959633209
+          ],
+          "fov": 54
+        },
+        "sha256": "b4478875f17920a89b645a84a8b65bd121a3f2cb33118c232a43531df97ce54b",
+        "era": "photo"
+      },
+      {
+        "id": "sam-window-0",
+        "file": "photo-sam-window-0-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -9.090000000000002,
+            11.940000000000001,
+            -29.822
+          ],
+          "look": [
+            -6.1400000000000015,
+            11.8,
+            -29.822
+          ],
+          "fov": 68
+        },
+        "sha256": "b5d3c20d4ec26652f5c225505a55056575dc834029b3813e4d5d2d84e957530b",
+        "era": "photo"
+      },
+      {
+        "id": "sam-window-1",
+        "file": "photo-sam-window-1-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -8.308431158670937,
+            11.940000000000001,
+            -26.01899798770038
+          ],
+          "look": [
+            -5.97984211741077,
+            11.8,
+            -27.8301227975694
+          ],
+          "fov": 68
+        },
+        "sha256": "05370bcd25d8d8004eba130aabfe56503cf4ae4ec8bf18602f7516d76aa8b17e",
+        "era": "photo"
+      },
+      {
+        "id": "sam-window-2",
+        "file": "photo-sam-window-2-day.png",
+        "lighting": "indoor-day",
+        "camera": {
+          "near": 0.14,
+          "far": 2250,
+          "area": "indoor",
+          "mode": "day",
+          "lensShift": 0,
+          "eye": [
+            -3.2240000000000015,
+            11.940000000000001,
+            -23.15
+          ],
+          "look": [
+            -3.2240000000000015,
+            11.8,
+            -26.099999999999998
+          ],
+          "fov": 68
+        },
+        "sha256": "39c4a7f52d7cf790cae4b5fa0daafc9754727fbaa904587a1d7846265b6d737f",
+        "era": "photo"
+      }
+    ],
+    "findings": [
+      "Both Hot Dog on a Stick signs use a clean white field with complete readable colored lettering.",
+      "All three Sam Goody frontage sections in both eras have clear glazing; legitimate deeper merchandise shelves remain.",
+      "Licorice Pizza upright shelves, lower bins and featured fronts display the original album crops with square proportions.",
+      "The two theater cases show the complete requested original posters with correct proportions and era selection.",
+      "The eight public food-court/theater frames are refreshed into their matching fallback cells."
+    ],
+    "preview": "tools/reference/retail-art-155-preview.jpg",
+    "previewSha256": "ba9c5901ed0a326eecdacebd4c4fb0f8cdd4a792f39941d6b5bc41147f937821"
+  },
+  "fallbacks": [
+    {
+      "file": "photo-views/food.webp",
+      "size": [
+        960,
+        1152
+      ],
+      "rms": 3.6563,
+      "sha256": "d9c4bf7a6e2de486fd4c46f42ace60a517f278f11e83a944941602021e3e0bbb"
+    },
+    {
+      "file": "photo-views/food.avif",
+      "size": [
+        480,
+        576
+      ],
+      "rms": 4.6326,
+      "sha256": "99e57c9b1ce75c69d60491016079950ca279160327497241c49e53e6bbb75fff"
+    },
+    {
+      "file": "photo-views/food-court-signs.webp",
+      "size": [
+        960,
+        1152
+      ],
+      "rms": 3.6118,
+      "sha256": "22e0a4d90c02d4a19aa3f59a1b6aa83d03fc1f08fd0d2ddd1be8aaf355cc2232"
+    },
+    {
+      "file": "photo-views/food-court-signs.avif",
+      "size": [
+        480,
+        576
+      ],
+      "rms": 4.4671,
+      "sha256": "5db6ee5471b9a0626627807d1c72c9ff9f628f13191ee2e4828b658091b4e777"
+    },
+    {
+      "file": "photo-views/food-court-seating.webp",
+      "size": [
+        960,
+        1152
+      ],
+      "rms": 4.2048,
+      "sha256": "b65b2a1af2e097c36b3a2fa72ba7fdb29048f472a6ec803ffb70d814fa53d0fd"
+    },
+    {
+      "file": "photo-views/food-court-seating.avif",
+      "size": [
+        480,
+        576
+      ],
+      "rms": 5.1853,
+      "sha256": "055e91acb6f54fe548bbce958c0fe858780bb12460394de689e8f9c424c364b3"
+    },
+    {
+      "file": "photo-views/theatre-eras.webp",
+      "size": [
+        960,
+        1152
+      ],
+      "rms": 4.1263,
+      "sha256": "bde7c304949a1fe04de82050614c79356d538498441d8ab61c8dc984c06954f7"
+    },
+    {
+      "file": "photo-views/theatre-eras.avif",
+      "size": [
+        320,
+        384
+      ],
+      "rms": 5.9388,
+      "sha256": "574af71c3b5459df7281fcdb8e092c650a170dad3d6a4c2cdf6c8520572cc205"
+    }
+  ],
+  "offlineExport": {
+    "bytes": 71313069,
+    "modules": 335,
+    "images": {
+      "dist/music-art/licorice-albums.webp": {
+        "bytes": 82520,
+        "sha256": "2515cbe6bbd02a76e9b6269b3159ea6d6b3ead091ec62e680dc25e355c79a23e",
+        "embeddedExactly": true
+      },
+      "dist/cinema-art/posters.webp": {
+        "bytes": 70420,
+        "sha256": "54ade7fee08c4de7c848f64ce8c7929a23b71ad87a63cc8a64fcd2cedb64d5fd",
+        "embeddedExactly": true
+      }
+    }
+  },
+  "verificationLimits": [
+    "Cloud Chrome cannot render WebGL. Reader controls were exercised in the browser; scene geometry and image placement were reviewed with native GLES.",
+    "Native lighting is approximate. No physical-device frame-rate or total browser/GPU-memory measurement is claimed."
+  ]
+}
