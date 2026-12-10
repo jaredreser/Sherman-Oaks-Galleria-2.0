@@ -40,6 +40,7 @@ import {regionalBounds,regionalRoads,pointNearRiver} from './regional-roads-plan
 import {basinSolidHeight,basinHeightAt} from './sepulveda-basin-plan.mjs';
 import {regionalAccessSolidHeight,regionalAccessHeight} from './regional-access-plan.mjs';
 import {genestaParkFlightHeight} from './genesta-park-plan.mjs';
+import {encinoOakFlightHeight} from './encino-oak-plan.mjs';
 import {northRetailFlightHeight,northRetailRoofHeight} from './north-retail-plan.mjs';
 import {twentyVideoFlightHeight,twentyVideoRoofHeight} from './twenty-video-plan.mjs';
 import {valleyCollegeFlightHeight,valleyCollegeRoofHeight} from './valley-college-plan.mjs';
@@ -133,6 +134,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  lift(basinSolidHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
  lift(regionalAccessSolidHeight(x,z));
  lift(genestaParkFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
+ lift(encinoOakFlightHeight(x,z,{era:modern?'modern':'brick',ignoreTrees:ignoreStreetFixtures}));
  lift(northRetailFlightHeight(x,z));
  lift(twentyVideoFlightHeight(x,z));
  lift(valleyCollegeFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));

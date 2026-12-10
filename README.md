@@ -1,7 +1,35 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Los Encinos State Historic Park (release 141)
+## Valley discoveries, Batch 1 (release 142)
+
+Nine new discoveries join the existing **Visitors Guide → Valley tributes**, bringing the guide to **25 stories**. Every new display is available in the **1980s, 1990s, and 2000s**, including the retrospective film tributes. Actual historical and release dates remain in the sourced reading panels.
+
+| Discovery | Recognizable display and game location |
+| --- | --- |
+| The Encino Oak | A huge spreading oak across Ventura from Genesta Park; a broad surviving trunk and stump in the 2000s |
+| Moses Hazeltine Sherman | An old neighborhood map and miniature streetcar beside the Ventura bus stop west of the Galleria entrance |
+| F. Scott Fitzgerald | A typewriter, manuscript and book in the western garden at Los Encinos |
+| Edgar Rice Burroughs and Tarzana | A jungle-green Tarzan book and curling vine in the CVS forecourt on western Ventura |
+| It's a Wonderful Life | A silver bell, Bedford Falls sign and RKO clapperboard in La Reina's forecourt |
+| Jaws | A shark fin in a tiny blue pool outside Blockbuster Video |
+| The 40-Year-Old Virgin | A red bicycle and Smart Tech electronics display beside FedEx on western Ventura |
+| Encino Man | An ice block, caveman silhouette and skateboard in the Marshalls forecourt |
+| Paul Thomas Anderson's Valley films | A clapperboard and three illustrated title cards on the west side of 20 / 20 Video, north of Costco |
+
+Approach a display and look at it to earn its named discovery. Press **Space** on foot, **I** while in a vehicle, or tap **Read about** to open its short history and source links. Reading pauses movement and closing returns to the same position. Discovered stories reopen from the guide and stay saved under the existing journal key. The Anderson display counts as one discovery covering *Boogie Nights*, *Magnolia*, and *Licorice Pizza*.
+
+The oak is approximately 21 metres high and 27 metres wide in the classic eras. Switching to the 2000s removes the canopy and tall branches, leaving a weathered stump about 1.8 metres high. Its collision changes with the visible model. The tree also remains in the 1880s landscape with its modern marker hidden. The other eight displays are hidden in the 1880s. Both tree forms share the same discovery, so changing era does not earn duplicate credit.
+
+The additions reuse the existing reader, visibility checks, exploration feedback and static geometry batching. Eight displays share one 2048 × 512 artwork atlas; the oak marker uses one 512 × 256 atlas for both era faces. There are no new animation loops, audio players or lights, and era switching reuses existing geometry and textures. The compact displays sit in forecourts and gardens with clear approaches; the oak stands back from Ventura's road and sidewalk.
+
+The eight displays use 22 static material batches and 9,980 triangles. The living oak uses five visible batches and 4,610 triangles, while the modern stump uses four and 1,094. Together, the two new atlases use 4.5 MiB of base RGBA texture data, approximately 6 MiB with mipmaps. One palm moves west along its existing verge to clear the oak's view; its identity and appearance remain intact, and all 342 other district palms and 289 wilderness trees stay exact.
+
+The Close button and history source links now have at least 44 px tap targets. Browser review passes 36 prompt layouts, 36 reader layouts, 37 interaction/save cases and 44 source-link activations at four viewport sizes. Production checks cover 130 portrait discovery observations, actual walking and driving near the oak, startup and repeated era changes, and named discovery feedback. Native review includes the tree/stump and all eight displays; eight fallback sheets refresh 22 cells in 16 image files.
+
+The [Batch 1 preview](tools/reference/valley-heritage-142-preview.jpg) shows all nine additions. The [historical source notes](tools/reference/valley-heritage-142-research.md) distinguish each documented local connection from its commemorative game placement. The real Encino Oak stood on Louise Avenue; the game places it opposite Genesta Park as requested. Later films deliberately remain discoverable in the earlier developed eras. The [release verification receipt](tools/reference/valley-heritage-142-checks.json) records the focused scene, movement, reader, save and responsive layout checks. Native scene rendering uses approximate lighting and does not establish sustained physical iPhone performance.
+
+## Previous update: Los Encinos State Historic Park (release 141)
 
 **Los Encinos State Historic Park** now lies north of Ventura Boulevard, between IHOP and 7-Eleven. Follow the small entrance trail or choose the park in Directory. The adobe and historic grounds remain visible in the **1880s, 1980s, 1990s, and 2000s**. A connecting path joins the park entrance to the earlier Ventura dirt trail.
 
@@ -638,7 +666,7 @@ Validation includes actual-mesh floor/headroom and furniture-clearance probes, e
 
 A first-person Three.js reconstruction of the original three-level mall. The floor plan follows the early-1980s directory. The default view faces the elevator court in its later white-tile finish. Use **1980s Original** and **1990s Renovated** at the top of the walkthrough to switch finishes in place. The original version has white tubular rails, rust-red carpet, and brick paving edged with pale tile. Open `?finish=1980s#court-overlook` for the third-floor view across the elevator court. The north staircase turns around a central column. Four short flights connect the three concourses, with rounded lookouts between floors and bridges at Levels 2 and 3. Open `#north-stairs` for the ground-floor approach. Time-Out in suite 337 has a walk-in arcade interior.
 
-The **Visitors Guide → Valley tributes** has clues to 16 local celebrity discoveries, with the decades when each can be found. Approach a prop and look at it to add it to your exploration journal. Tap **Read about** or press **E** on foot and **I** in a vehicle to open its short history and historical source. Close the card to resume in place. Once found, you can reopen a story from the guide in any era. The existing piano-pool discovery carries over from earlier saves and can also be spotted from a flying DeLorean.
+The **Visitors Guide → Valley tributes** has clues to 25 local people, landmarks and film discoveries, with the eras when each can be found. Approach a prop and look at it to add it to your exploration journal. Tap **Read about** or press **Space** on foot and **I** in a vehicle to open its short history and historical sources. Close the card to resume in place. Once found, you can reopen a story from the guide in any era. The existing piano-pool discovery carries over from earlier saves and can also be spotted from a flying DeLorean.
 
 For a close-up, visit `#ritz-camera` on Level 1 to see the 35 mm cameras, film and original window prints. At `#glass-lift`, the amber numerals inside the car and above each landing follow the elevator. From `#court-overlook`, the skylight trusses frame a view across the planted central court. The shop merchandise and fittings are period interpretations.
 

@@ -15,6 +15,8 @@ import {regionalBounds,regionalRoads,regionalRoadNameAt,riverBankNorth,riverBank
 import {basinLawnPlots,basinLakes,basinCreek,basinRoads,basinTrails,basinDam,basinDamCeiling,basinStops,basinLocationAt,futureAirportParcel} from './sepulveda-basin-plan.mjs';
 import {regionalAccessRoads,regionalRiverBridges,regionalAccessStops,regionalAccessRoadAt} from './regional-access-plan.mjs';
 import {genestaPark,genestaParkContains,genestaParkPoint} from './genesta-park-plan.mjs';
+import {encinoOakGroundBlocked} from './encino-oak-plan.mjs';
+import {createEncinoOak} from './encino-oak.mjs';
 import {venturaOutline,sepulvedaOutline,venturaCenterZ,hayvenhurstRoad,hayvenhurstAsphalt,hayvenhurstNorthAsphalt,onHayvenhurst} from './road-grid.mjs';
 import {onParkingDrive,parkingDrive,lowerBounds,lowerOutline,lowerOpening,lowerRestaurant,lowerParking,lowerWalls,boothBlocks,tableCenters} from './lower-plaza-plan.mjs';
 import {sepulvedaParking,sepulvedaParkingCut,onSepulvedaParking} from './sepulveda-parking-plan.mjs';
@@ -498,6 +500,7 @@ function toggleCar(){
  walkFov=69;lensShift=0;leavingPhoto=false;projectView();dirty=true;updateLabels();canvas.focus({preventScroll:true});
 }
 function otherObstacle(gx,gz,h,margin=0){
+ if(encinoOakGroundBlocked(gx,gz,h,0,timeTravel.era,margin))return true;
  if(losEncinosGroundBlocked(gx,gz,h,0,margin))return true;
  if(inWilderness())return wildernessObstacle(gx,gz,h,margin)||(driving!==deloreanSlot&&carContains(cars[deloreanSlot],gx,gz,h,margin));
  // Airport buildings and static aircraft are handled by the shared plan.
@@ -563,7 +566,7 @@ function advanceGymRope(dt){
  return true;
 }
 $('gym-rope-action').onclick=useGymRope;
-let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,applyLighting,retrowaveEnvironment,model,lastArcadeFrame=-1,ready=false,first=true;
+let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,encinoOakModel,applyLighting,retrowaveEnvironment,model,lastArcadeFrame=-1,ready=false,first=true;
 let graphicsViewport=null,graphicsLifecycle=null,usingStillViews=false;
 window.addEventListener('galleria:billboard-texture',()=>{dirty=true});
 let rampModel=null,damageRevision=-1,pendingDamageShadow=false,nextDamageShadow=0;
@@ -793,6 +796,7 @@ function changeFinish(finish,bookmark=false){
   if(driving>=0){const car=cars[driving];car.speed=0;car.steer=0;car.driftAngle=0;car.driftActive=false;resetAirwolfMotion(car)}
  }
  timeTravel=transition.state;
+ encinoOakModel?.setEra(timeTravel.era);
  worldDamage.setEra(timeTravel.era);vehicleRamp.setEra(timeTravel.era);
  if(wasWilderness&&!inWilderness())leaveWilderness();
  else if(!wasWilderness&&inWilderness())enterWilderness(previous);
@@ -1830,6 +1834,7 @@ function initialise(){
  executiveLift=createExecutiveLift(modernWorld);executiveLift.setHeight(towerLiftY);
  wilderness=createWilderness(scene);
  createLosEncinosPark(scene).group.userData.noWorldDamage=true;
+ encinoOakModel=createEncinoOak(scene);encinoOakModel.group.userData.noWorldDamage=true;
  retrowaveEnvironment=createRetrowaveEnvironment(scene);
  const projection=$('projected-title');
  const lightScreen=()=>{model.showProjection(projection);dirty=true};

@@ -8,6 +8,7 @@ import {buildMall} from '../dist/architecture.mjs';
 import {createMotorcars} from '../dist/motorcars.mjs';
 import {world} from '../dist/plan.mjs';
 import {valleyTributes} from '../dist/valley-tributes.mjs';
+import {createEncinoOak} from '../dist/encino-oak.mjs';
 
 const noop=()=>{},gradient=()=>({addColorStop:noop});
 globalThis.document={createElement(tag){
@@ -19,7 +20,7 @@ globalThis.document={createElement(tag){
  canvas.getContext=()=>context;return canvas;
 },createElementNS:()=>({addEventListener:noop,removeEventListener:noop})};
 const scene=new T.Scene(),neighborhood=new T.Group();scene.add(neighborhood);
-const mall=buildMall(neighborhood);createMotorcars(scene);
+const mall=buildMall(neighborhood),oak=createEncinoOak(scene);createMotorcars(scene);
 const camera=new T.PerspectiveCamera(69,390/844,.14,2250),up=new T.Vector3(0,1,0);
 const geometries=new Set();scene.traverse(o=>{if(o.isMesh&&o.geometry)geometries.add(o.geometry)});
 const bounds=new Map([...geometries].filter(g=>g.boundingBox).map(g=>[g,g.boundingBox]));
@@ -42,7 +43,7 @@ function measure(enabled){
  for(const [g,box] of bounds)g.boundingBox=enabled?box:null;
  triangleTests=0;const observations=[];
  for(const era of ['brick','photo','modern']){
-  mall.setFinish(era!=='brick');mall.setModern(era==='modern');scene.updateMatrixWorld(true);
+  mall.setFinish(era!=='brick');mall.setModern(era==='modern');oak.setEra(era);scene.updateMatrixWorld(true);
   for(const t of valleyTributes){
    if(!t.eras.includes(era))continue;
    const [x,z]=world(t.p),aim=new T.Vector3(...t.aim).applyAxisAngle(up,t.yaw).add(new T.Vector3(x,t.y,z));

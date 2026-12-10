@@ -1,0 +1,2239 @@
+{
+  "release": 142,
+  "status": "PASS",
+  "date": "2026-12-09",
+  "scope": "Nine Valley heritage discoveries, all three developed eras; living oak also retained in the 1880s",
+  "discoveries": [
+    "encino-oak",
+    "moses-sherman",
+    "fitzgerald",
+    "burroughs",
+    "wonderful-life",
+    "jaws",
+    "forty-year-old-virgin",
+    "encino-man",
+    "pta-valley-films"
+  ],
+  "guideEntries": 25,
+  "source": {
+    "moduleDigest": "ba38182075e4958ea8684ac15cb571a7c5dedafa13c84574327644c6415cf276",
+    "moduleCount": 314,
+    "modules": {
+      "airwolf-plan.mjs": "011264173e330a622e4cde3890103010b46b20fe9aa3e1692ca812e6cf5f3375",
+      "airwolf.mjs": "6065f15a023c9fbe583deaac68d9efdc9a8aeb74b079c16ae2f056bb171bedb8",
+      "anchor-store-sign-traces.mjs": "09c692f800cdeca03c1acb9b5f10fd864e34dd9b435ddd42c58599247ed0db29",
+      "anchor-store-signs.mjs": "8cf3df198d38cac56bab7d261ad8e52e78e69d87f307bbae6b84b7d9bd074188",
+      "angelyne-corvette-plan.mjs": "10b1546dd25d97e8d499fafe1c02176dfbeded3c35eaa0a496a03e0c5a296090",
+      "angelyne-corvette.mjs": "e56488aff2256df3a10866c12bc9072799b0fb7c510dbfbbb8571fe01c7d7c96",
+      "animation-studio-art.mjs": "4949c64a223aeccea7d204fb30c171ffc6435f02183427b058c1680be19bea8a",
+      "animation-studio-plan.mjs": "5285a386f9924f45afced2f76ee25f9d304d42d2329b9ac191502e1c053424fe",
+      "animation-studio.mjs": "ddf6596b0e30dc96f3148ec72969aa9d826becf6ade52a1d880cea4f72952962",
+      "apartment-lettering-traces.mjs": "260895247b0d9bc3379f3bd91a06c942cbae60c206329ec85f5f70886d8b0e0a",
+      "apartment-lettering.mjs": "bd3a98ecf14e04eebbb9b91d1bdca39fa6a1137da74c991494681e752b2d5b63",
+      "arcade-art.mjs": "ce92cc8f670fb4a333f2552284eba0f1a36255d9f6095dee5c4a8350534a725e",
+      "arcade-era-art.mjs": "658fec94c3bde48b8e7796e9b23143d73cf1dfe7cda0f47b5d0957912d690d9e",
+      "arcade-lineup.mjs": "14c1ccc148053abe407852ff8f2cbe8265b87a75a2d4f2e01a508a4e4f546f75",
+      "architecture.mjs": "0606975678af17943235ddaa10b5128be97f36dfa7560394683290fb28409b72",
+      "atmosphere-sky.mjs": "9886f393d1ec6c7832ff613a9e365b7392d05f501c7693004d3d14fe18c29135",
+      "atrium-finishes.mjs": "4cf3f2a4b68a44e54cceeb8d86ac0f3cab31ac1928f97dd34e674568838db666",
+      "auditorium.mjs": "0e7888507fffa09478eab33944c887bfef5a20476dc33a7975e249e71cc27c27",
+      "bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+      "billboards.mjs": "91261f0b1184bcdeb85cf78b02d4d5f4e8f12704bcc4f7f353b4a4d5e049825c",
+      "blockbuster-video-plan.mjs": "60728f45ca5e87b8e19fe84867e1ab65c15816257b09ea334da328dbc3f18ce9",
+      "blockbuster-video.mjs": "680cccff04f3fb2d4e98e0dc076254c89cd1a992866cb2f659f49dfdac30e68d",
+      "bus-stops.mjs": "66dc021b19048e09619cf9d5cd0f4fc1a7c6a2296c1a3e21280d8fa4bd831d48",
+      "cadillac-display-cars.mjs": "396bc3c80a665e9fd9d79249f9fda01bf90b2a2ccd51ee984e86b0b96799f1c3",
+      "camera-window.mjs": "b4428b9204e6bbecf96fb8d58b65fcea4b1ee90839b66bebb91e54b6e48b3a29",
+      "canyon-cabinet.mjs": "4736c0ceaf9bec7e1343f878146a69f3885fdb1bd46c2b44a245fe479733da13",
+      "canyon-flight.mjs": "4c4633eb9caa99b18b0dd3dbaeff61934ab49fbcee0752ef0394d5af14f92358",
+      "car-camera-clearance.mjs": "ddee67be9567cda758fb83cee7ede00ca4616838342d5cdf084035147d818baa",
+      "car-mixtape.mjs": "1d67220cb2cf2d1f451ea97661f75dd2cd4f25228aabcf9e3e277a5f613acb9b",
+      "casa-de-cadillac-plan.mjs": "be9d70c46dcfc0b63ef7ea4d2ef106684476c605acd8708e90cbf483ee863dc1",
+      "casa-de-cadillac.mjs": "0d5bada136901016333a2be00a0a97fb371c37b1587057ebe59ec9bc96693d1f",
+      "castle-arcade-plan.mjs": "02cf78daa2bbdf50556e328cb8e42ae9170fc3eb26aca2b00eba00d82f5f382e",
+      "castle-park-plan.mjs": "d1b2043e2d9faba76dd284735e7c680239592c408e817216836ebc8146379e32",
+      "castle-park-prop-specs.mjs": "94490d15d61e691c6b4798eba169372b254060634e02055106c3ee33b948ea12",
+      "castle-park-props.mjs": "1954bf32db2d62ed57020bd9fd998186c1b23f3c542024209e70cfe90cb1a075",
+      "castle-park.mjs": "0c673557655137fb9ab014f9d483151c7bf0e11e48eb18f75ca3e0a8a9048d6f",
+      "cinema-programs.mjs": "71862abe01475746770acefe5e395bcdf4f6bd0a683abf8aabe34f251322e578",
+      "classic-retail-sign-traces.mjs": "88944319b75a07d3d63e75b9948caf036b66a051b8960e8ce62f6549151cc28e",
+      "classic-retail-signs.mjs": "1419b8fc81fb69e9e8fc08a295b2948a3a01cfcda68cc64217ed8a73c2d0897d",
+      "compass.mjs": "47af37a7992852ac72f2cf2866113433c5a638ef400111ddbff7d235f9ebc8b4",
+      "controls-guide.mjs": "94f49ccd6509ff12c675af7c2c70a8a3df280b8a540598bbdf451f7d7594b13d",
+      "corner-office-plan.mjs": "54cd8251494905d6813b17c6418e21a846e813a068fa9f1659f298e8f3ab53b7",
+      "corner-office.mjs": "6e7eb3f32209172e0f802240e5eeeb8bb88add9cc1a323704bd9899d52894b20",
+      "courtyard-apartments-plan.mjs": "fbeb2b25755391979fd4579ec3a64f70d1d9ba9c8906add4c400568bbf86a252",
+      "courtyard-apartments.mjs": "01823873551c4091b4a5239a7b8877ad046248ff30b6f0bd38abc3c66049dacf",
+      "courtyard-marriott-plan.mjs": "880b67c6ebf4bab3ca016351109f1b810e495c890e9d86af460a5ca202736674",
+      "courtyard-marriott.mjs": "c4377367fd143ab6c275d4059b1fe7e0a940d4ab337af49ce04e5f17f9902225",
+      "curated-directory.mjs": "1b565b0d72e07d474425d0d6f02dbad5306552986f968eedd58788e6af83f591",
+      "delorean-flight.mjs": "651dfc0bd72c3aed31dea30ec37c5d0473ff5842a738be2537c2a3b5622a30fb",
+      "delorean.mjs": "4202d84b9181ce4aba3c6ed6622b3d460ea0a0121afecc73d86c40833c00214f",
+      "discovery-reward.mjs": "6ab7f98fb7779076f138a00f232240d5eb89855fcd10a6cc9618b243779a14d9",
+      "distant-landmarks.mjs": "56009d04a2b610b6f30c4a531cbf2d5978711d87481a017f56e4c7a7b81cc11b",
+      "distant-neighborhood.mjs": "f6b10623e8758b4b9aaf64052a8a79749f369821d39faefb7947d612c19c3545",
+      "distant-ridge-plan.mjs": "21532b9e2d7ec335f8d36a22499ff15cd36cc05d89ae60f357f174d410d3abae",
+      "district-palms-plan.mjs": "31f2ca021f186bb4fcd5c4fb619b248fc9d861826f9b1bb49210e60496f4a55a",
+      "district-palms.mjs": "ec1453ae46435f1285dce9ab48bf746f8aba45c4276dd21f9f4b5836e706fc89",
+      "district-plan.mjs": "d2c86cef5098d00ae908f654a8503f574e03a1ab66914ba2b4e060daf1dd46ec",
+      "district-scenery.mjs": "fd20e841ff1df82042be20ee0e775b2088d8cf2f063605beca7aae35a791b4cb",
+      "driving.mjs": "27a6b24d8a087c50f7e9824942b1b2d00028afa0944518a0569163316b00cad3",
+      "eastern-house-plan.mjs": "3318e095e5441a1b54ea8a165c4cb9c408d3e192b7109ff0f22f14887bfa101d",
+      "eastern-house.mjs": "62d84c0a623d0d1d74a6e0d99d723279745f572648a5376ed92cbf3f7116e0b3",
+      "encino-car-wash-plan.mjs": "e2f29d36c57aa1b78f2181090b4e111c95e96d41d3e0176a8288f0a7f074b0be",
+      "encino-car-wash.mjs": "460c608d5d16b8de5b73237917d39f1085d7c2c6d208e5d0b301fd90bf7ef35e",
+      "encino-ihop-plan.mjs": "3399c515dd2e8212003250037750bd9965db9d32ad009c45dab1429de2c85454",
+      "encino-ihop.mjs": "34f41457374a58955ba8cf219cf5292bae02b3c0019a92640222b702f01eeaca",
+      "encino-mcdonalds-plan.mjs": "68fb982fb9b28d22dfa0cc38a0e8e50765adef2b07579b4a191efc919b264a08",
+      "encino-mcdonalds.mjs": "7974380037c571cd764d7997911c6d4ee937d23e13ee3dd6ad80875008f185d2",
+      "encino-oak-plan.mjs": "4bc26a8f6ac8e7bd363b89587242cc10562a1f36967435c45e36dc038911ca0c",
+      "encino-oak.mjs": "83defb93def466b192c0553539f735e8a03c15b234836913fc698bfd85e087a4",
+      "executive-parking-plan.mjs": "e5061d9ed02e689e87fa6c814c04dd0fe362d326ff5324e3546283c8c3ab11e5",
+      "executive-parking.mjs": "6a87d9e520404a11ce83ab47b28aa3a79ae92f73800ff075d415bfcd2f7bed87",
+      "executive-tower-plan.mjs": "e60c1322b33d7bcefcf873134e85d89e6d458f9aa6b8f2c5ddd82d7d5b961ddb",
+      "exploration-activity.mjs": "3dd9377ac9dba2cff04d715d1e48342260c5bd885f8a3a0400f58a1c664c42e1",
+      "exploration-catalog.mjs": "4274a94d18915470d5b207b97713a3b2723c40d06e201aa144b7086d506d6b77",
+      "exploration-progress.mjs": "f13a79a10596b8cd4f78e99cc659e7dceaaf49e3d54a3a4252a5f10921d06fa3",
+      "exterior-tree-growth.mjs": "053ebac30d2ef00cc7bd13bdd78f76a9b2adbd6890246a5e3290b2af846ab570",
+      "exterior.mjs": "c08efb938816d3da345ff338cacb204a034d1860be1b33d705aff250208f2cfd",
+      "fashion-square-plan.mjs": "8c2f9b02cf02ec4dcfa90f9bbc490a16c0e2da15f4e10ec2510d1149e01eec14",
+      "fashion-square.mjs": "1c4b483160822adc4a4cdec467635e3a0e4d0853ffd729e95e6ab9c0dcc0c08e",
+      "felix-pinball-art.mjs": "13ebf768680bd9be5ab418c126b19ec54a5de101ca019bfaf8d955d95c054670",
+      "felix-pinball-cabinet.mjs": "e4d8dce407108ac503d28d3531caca0429ac9b4242eb42661476f09a57a1c19e",
+      "felix-pinball-plan.mjs": "633a29c9bcb6a85edac22ce87f3d1faa6aacd0260568274f292c969e1f422613",
+      "felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241",
+      "film-curios.mjs": "eb33232e823c5340e91122ee61fe96674620f03f29082040efc5e178f5897e41",
+      "film-kit.mjs": "adacc60b9d43b498ffd5667c9406a7ab3b69463d737e8333fb0a9237d73a0c99",
+      "film-phones.mjs": "616eef7455895b7af5c6f370e72d0532cea9b3ac2f714c78a397c6b1ba406c07",
+      "film-reflections.mjs": "0654b5effa992bbee1102493c8dcea82737afae048dd5ca288e8ddf4441d8cc8",
+      "film-shopping.mjs": "7436c9025eca9510c8b01537d6634feb97019c8c6fc7164ac2e209803dbb072a",
+      "film-tempest.mjs": "cac75d511dc0f59d84683f3bdac24983e3ee8b9a4978345e286691c777416cef",
+      "fire-station-plan.mjs": "7c8d76a413576dd02b8956dedb0085428d85538a5969e03347a829c2f1d5a2ca",
+      "fire-station.mjs": "838b65c95a226667fb24125d4ac367f92bea4da253ff612cd45be59bc2c8b008",
+      "fire-truck-camera.mjs": "66797c958d6d6889acc4374e172ec1a12a8119a5d21e984751edd368a8cb8aa3",
+      "fire-truck-plan.mjs": "874ee7e69bc36ec9b0382fc9c505e87f116e026423cf0c0b9a6c1128f95d4585",
+      "fire-truck.mjs": "5af5d924d740358eea7f525b67e2a510ef9bb23c2911c610f061dbb6427c7967",
+      "food-counter-details.mjs": "cc6df07712724527ff4d85061f6442b6d2d17d6b37979297e2c097b15190d9d1",
+      "food-court-plan.mjs": "74311c5bdf3ead22640abb4ec95fd6b9dc2b53884c80ce08e39517c1621be44d",
+      "food-court-tenants-1990s.mjs": "7681fa904dbacc94ca842ca2f20d3507bd2091d13b9c242494dfce4b7e94df4b",
+      "food-signs-1980s-a-traces.mjs": "2df1f8d463bd1cc5ece1710ecb0789eaedcf9ce739fc54427b89dd149d46b8f0",
+      "food-signs-1980s-a.mjs": "09c7d9dec30ce89178c1fc3df41c4904a806550b023517d1d5103eea04a3e665",
+      "food-signs-1980s-b-traces.mjs": "f6fdad81e8e97e55ba31e4eb112f1c2f579da426d59a5c057a2731e3b474c74d",
+      "food-signs-1980s-b.mjs": "b58d76f9afc2954f53e525ccc730245ef53b7ab240eca0be5acdc40e1f4ad9ab",
+      "food-signs-1980s.mjs": "98a961e25bd675a5e1f1a10d51c30ab2aa9cd0ab0acbdfd56b3ebae4edafae22",
+      "food-signs-1990s-a-traces.mjs": "27552a9465ba88b6669d437a78226efa7f2edd85ae78b9c5453cbc03d47abf3d",
+      "food-signs-1990s-a.mjs": "ea62ee5c056bf8004f1228023ae5f850cb921b2c4b6439ff0a7fbefcd46d781c",
+      "food-signs-1990s-b-traces.mjs": "8656f974fc0d8f902a8bb3ebe524c9829365a76d5e1f355eb76876a6005f9111",
+      "food-signs-1990s-b.mjs": "45005558e12ec2d11d307de5f02e3f820500e19e0d703df2fde1378e664b9236",
+      "food-signs-1990s-classic.mjs": "e225ac8054eae5eceaca2ae448a081923addebd865a736d6eea45a63371b6374",
+      "food-signs-1990s.mjs": "5eba6ff5306fb409eee7bd8a3603546e767d0a0a62e1e773c2f16ed59b4c1bea",
+      "freeway-passages-plan.mjs": "2fe737931e5478c3f27649ed2cf261dc52804ceca27208f8b8efc3d94e0a1193",
+      "freeway-plan.mjs": "322124ee66c52a16cf218014466a1d0d63fe96766eedfe565d5851e78508c2fe",
+      "freeway.mjs": "cdb26ac4f5f536e49bac4bb9deef5455d55e3624ccda514b723478763e577550",
+      "galleria-branding.mjs": "bf8695ea9404d3a0213a050a1cd362381a66a9fcd016380f3c10b43761adc1aa",
+      "galleria-history.mjs": "dce6bde9c022669ac5d89787e70382d56360820a5b17346f829007df236c1cd1",
+      "gap-shop-stock.mjs": "4a46a693626c66a33e4215768206f19fab725c9fc59451d6c8ba0f7571a6c590",
+      "gelsons-groceries.mjs": "ff443a0ef0c764af2be5ccb4f3bb1b494c06d011aed823093842b42bac9076e5",
+      "gelsons-market-plan.mjs": "2fa9384cff4971a1b0bb58af3ca34b8ef046ecdc6ab35432d400440481deb8be",
+      "gelsons-market.mjs": "255ae02df47f8295227cc8551bc1f3e9850b7b8e2986500ed302458c25611fe1",
+      "genesta-park-plan.mjs": "1330b93b995c41e4436fe87e21db84053b6e7021700386d04309ecfd723b236a",
+      "genesta-park.mjs": "2c0b16d7308b320e16db1e8dff5dbf7b4989cb0f0d49c67be8aacf9acefb997c",
+      "geometry-buffers.mjs": "cef7efb58a7cd6411420db04d02c6169b916a04c4b32c5500d20ccb90568d573",
+      "geometry-index.mjs": "cba86c505273232a4aadeb747372b97f7ce8355e3fe9fb5931feb1f8aaaa2dad",
+      "graphics-lifecycle.mjs": "cc67605b7c0b92eede6b90762aac7e5b49e962e20675ceccec04d68296c48f8c",
+      "graphics-renderer.mjs": "6f68870e48a253731c002f6021587da8ebaa231b785a190dae53edaa79cbc3a8",
+      "graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+      "gymnastics-plan.mjs": "d62afcca60f02282013723ee8b7ce5fa58f2254ab5c391556ae85dac78203e8e",
+      "gymnastics-rope.mjs": "37c3d7aec8052c5aa446e5124a2eef34dd81aa45c65039f81feab0cd9e426a6d",
+      "gymnastics.mjs": "9196b1a54e3f64c81e577c9c73855c44c793f15e7826b079cd7fe809683311b5",
+      "hayvenhurst-corners-plan.mjs": "604bf1a3830e24e3033bf350331b72e4052cf7ae432f32d04747159d5130252c",
+      "hayvenhurst-corners.mjs": "5d2fce008c3f61934b63440e5c748693c56e91b712cd7a35d458ee0248afcb58",
+      "hayvenhurst-end-house-plan.mjs": "a99754b3ca454faf72e7084fcbc0274437a2e27695c7e9be5ecc718194e0bbc7",
+      "hayvenhurst-end-house.mjs": "b7972b0c32b08036cf72bf6162a4b13a59e6ae37709219582ae2fe76f5231d36",
+      "hayvenhurst-estate-plan.mjs": "af70aa2757042ec3830a60c0096efe207a3a679b941cd9821d59950d52c1d0e7",
+      "hayvenhurst-estate.mjs": "6f1a11915e4b79bd6b72ad49f8ca68eeba4072176b246a1e381a6f8a4a188a74",
+      "hayvenhurst-house-plan.mjs": "124da03adb826440a8b57dc46d14a7d020eafe8ac3c0e24d7b0651587362dfc6",
+      "hayvenhurst-house.mjs": "e876d9f95f13865e555c5f9c7a2cdde42380a1cde2d85d8198687bd9c7a4bb04",
+      "hayvenhurst-mailbox.mjs": "c66e01c64c4ee3369d2ce0785cb00d5a969e1fa21324129b477a0885306e0eb1",
+      "hayvenhurst-memorabilia.mjs": "6311970a65cfd1184d8c144cb9e375531b29dd38c7e403147768ba64871514bd",
+      "hayvenhurst-ranch-plan.mjs": "879d3614f9e5dff41643799326b356590e093d8e86996315069e60aef0ad15e8",
+      "hayvenhurst-ranch.mjs": "3b83fb4955e6dd7d1de6f3668506232ff57ae1f33f1aaaec2492ffe1c46ecd02",
+      "hayvenhurst-reveal.mjs": "e755264e49235f9bbd7b6a79b5273aefac29c3f7941799c1de77b3719b791095",
+      "hayvenhurst-road.mjs": "352ec5fe7c9bf4deba07d21cfb4cad59f95a0cefa7e405b763058df2f2a10b5a",
+      "hidden-film-vehicles.mjs": "ed516166c2e01251c86840bd4667c89c91d130572b30c2a24a0a8dd8a7e07efd",
+      "hidden-tv-vehicles.mjs": "a928a4916daca4e0c73b95cc17342fdc4f248887f6645f59551d3979dbfecf7f",
+      "hidden-vehicles-plan.mjs": "de9aed3d7a2180fab189b07403fdf5123fd1d2e248f13d5c9d6a298f461f9ddf",
+      "history-reader.mjs": "4eed75ffa898d40506b3223ebd151eff6b82f4c8e15b1cda394b7d820bb7e5fc",
+      "history-wall.mjs": "42b4c6471e88acfea5bc867eb1260e02a2d565407e4c8edf43dd96fb6bbfce5f",
+      "holiday-court.mjs": "a852d3aa77eac58097a54137aa638190d08b007b161f1daf48d1f600d1e149b2",
+      "holiday-santa.mjs": "b1825040826f4aaee598b1379a3988958a83ce2eec38315447edd9eb8448aef2",
+      "holiday-tree.mjs": "65017bd5210cdb3fff2a4e9057cd5bd62ba0630d61b21878fd70be8e88bdef38",
+      "holiday-trim.mjs": "e9bad44e9954bf9945470403e8e12a8f15791dca5a7c45d0f8ef68dd196a6c22",
+      "hot-dog-period-sign.mjs": "665e7e3397d81f68db425d94b7202cddc216afbb4b73c3cabe9b8c6ef36fb23d",
+      "hot-dog-period-traces.mjs": "ac08eca25212ac0445ce7b0e1b1f68f9ae062c7e88c99f679f3777a779c716f3",
+      "house-of-billiards-plan.mjs": "925d45d282f59e552d6d2ff4597cce7dd2ad3f97c6d6d4493ce1013e8d92b1b7",
+      "house-of-billiards.mjs": "7620ab1c494cc1b18a4d245d2399680b6508d256c311ca403b834853c2224154",
+      "hud-updates.mjs": "0b32ca7cbd8f4ed246dd8030d2f809c6abe61e808ea0aa517d276e1926cae425",
+      "imperial-rooftop-plan.mjs": "8a4f1bbc82defcd493a9ccea286b15fc53ba50977843bf2da66c167f41385ecc",
+      "imperial-rooftop.mjs": "5cd1fd62084c88eb958c907de44ca4e8b3d9fb9a2ad4e17f8ea601da853bbb8f",
+      "intersection-furniture-plan.mjs": "b9fd6025e9adaa55562efff6e5e12266c183ed77c1feb38dc8a99b8e746fc5cf",
+      "intersection-furniture.mjs": "822553d1e6b5a38733414549bbf540d2c2eb16d07298e2b1c6f4b38212f85532",
+      "la-reina-plan.mjs": "b917bf82790ee013e705f41e7cd7639865d03331c397f8e44ee7e7bc6573cb1e",
+      "la-reina-program-art.mjs": "1a048350af99eabae25515ab4cf95878f9fd7a6bf42b40e544269a8652372335",
+      "la-reina.mjs": "68156068f7e6adeef2030efefe1fdff82fa5ce2428eb44fa3a6dd35e7d2fe4ea",
+      "liberace-house-plan.mjs": "6b07d8d28929d8f8ff52b035b0beecdb63a15335c01dfffab6aac2cddad83763",
+      "liberace-house.mjs": "8e37b8b34f8fc93cf0af1ac1c590309e0c4ad536afc0b97af0eff09bb0470fbb",
+      "local-street-paving.mjs": "9bcee2e36660c31094c263895177de6c7d940d1b34473b05146ad0f34322c426",
+      "los-encinos-history.mjs": "51bce902fd246de53c77a269786f0edc9dac1116c9131de8607baa9d24931dc9",
+      "los-encinos-plan.mjs": "eb0838efeaa331443ff4ba31e8331c65ac7e5db9b7692c9c3e32e6078ab8b6c9",
+      "los-encinos-reader.mjs": "28fea26978f88b66a140b0cd6c2789344fb601d79941e27284c803c95828aa87",
+      "los-encinos.mjs": "b94e54ffb0622efb0913caca68d4b27f1a451f1204cf53ec7c191cf0908131b5",
+      "lower-plaza-plan.mjs": "4f122d62c01a6ae5e12c509625d7377fa88340a78a57490c5b16431f4ccb5209",
+      "lower-plaza.mjs": "1588bb2e614c6ee770b682dd96bb5b3bcb63549fd823e8687454b92b049f0be5",
+      "mall-lighting.mjs": "bc3592e2258dd02fac3c62be14e7c8f7dd115c9eb84bf07eae33db8dcdaded08",
+      "mall-sound.mjs": "e85dbc62754b493f2f97c3ec62a8a2714981ea77ab608c14f99346e4cb3b6e43",
+      "marriott-logo.mjs": "f029c04116163a4784704043bdab703488fd962d78e23d458b10e1e6be22070a",
+      "mcgees-storage-plan.mjs": "807287099b6ddffc375e0760e3dd7a15793e5bd477ac350cc83fe1556199b3f3",
+      "mcgees-storage.mjs": "8beb7f99cb3f1e0cc57c591c9eee82bbe669e5a8b0cf3a1ad93e55082d2e3569",
+      "mobil-station-plan.mjs": "fb154da90ff30769775d0e9535d30e10c11ca33d53388d3f452e76dd51d665a2",
+      "mobil-station.mjs": "e29283f326e42e6d65475d12ca4aaf963696cd16b48ce74eeae1314aee7327f3",
+      "modern-circulation.mjs": "0facce0e07d900f99de6bc665fc1e42dd583f4fde33bcd92b366b8f2955f26d5",
+      "modern-footprints.mjs": "8233966b48a269233ada4e850c484b9f19e1f8af69e2aa4a0dd8b11562f0e16c",
+      "modern-galleria-entrance.mjs": "90c36d762433696ca3695e04c6ea432e4ffdf22f905ca36d302d2cb39cf5e359",
+      "modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111",
+      "modern-galleria.mjs": "afbf5c28bcb09703bb6aba64451df69b616aff8ba015cfd44cbe7c392d1d4a6d",
+      "modern-holiday-court-plan.mjs": "d5f7e79ed21f690b9d04d03e1f59dbe943c17d3117f876b9424f9a9d94d5370e",
+      "modern-holiday-court.mjs": "343e1e9709c8f558275749e03ed10551ec8be5cff2733fa219dbb659e6aad8a5",
+      "modern-plaza-outline.mjs": "dba4424deb43d8db378c36eedb40ae3d436a9341bbf440c5fd02e5827fe862b3",
+      "modern-store-sign-traces.mjs": "c517e42dca0af959dd3f6e2fa5fce3bce970c31da3a329ff0453d6eb9c378876",
+      "modern-store-signs.mjs": "4022a8899daf8e814592751742e6d37df2aae22ee0268494d1e1c95422ea6f9e",
+      "montana-bank-plan.mjs": "d8f40ec760ba8456c5fdc05bb828371637436f236b7e49d0e27a561a5ed60939",
+      "montana-bank.mjs": "77470300772edc4ab3b091113bbf82d6965abae77fdf7d82a8bc9c973921c4aa",
+      "montana-realty-van.mjs": "1caff68e9b83b5e2afdbd2aef63b87dafc91122af465951fc315e8c68c2c20f8",
+      "motor-inn.mjs": "b3e8cbd067c53df201562d3cfafb7b27abfaf46acda8ab43b87f1571f56cb44e",
+      "motorcars.mjs": "29b39b5434c1be7c85ffbd27bace86822c90d68ec99da674a82381ae98045444",
+      "movie-locations.mjs": "50a47a76e18b9f0150796970de75b8f200bbffbbd7e7b67680401d5c4ce417ee",
+      "movie-vehicles-plan.mjs": "a5fb7c889d66e4b6339084b38d6c5e47622c557bae1e715f1e98882a83d076ce",
+      "movie-vehicles.mjs": "cdd8dc0c3457d42a86d31879d892a95fefb1595a616dd9af7f1d53ed0ae0e27e",
+      "mulberry-pizza-plan.mjs": "9f4afd60305c570eb9e232c594510cdb177a09091d12465feb6fe2d5828a1bfd",
+      "mulberry-pizza.mjs": "2f3e7b70a49fa3847bf1038728b376af43c4acf2c0537374dd00fea50dbbe5ff",
+      "neighborhood-infill-plan.mjs": "ce05fe5191af4afdaaba84519dfa1501a9d460051b40ecdc228a06c4106a85f0",
+      "neighborhood-infill.mjs": "0f8848e0a861e2ff43b0294494c14e574c715f2365f9fc7160e9ad48a88cd0ea",
+      "newcastle-towers-plan.mjs": "51f44934d8100651c814fb8bdd0e1e6612f57df0da562c7187df5f36653b14b2",
+      "newcastle-towers.mjs": "02e0b2fcb277eaa74cf7cff301ad3604a1ca19673ca334436613484e475d564f",
+      "north-garage-stairs.mjs": "f32227eb74f4b948060b4af3c3e627a78f9ef8d42a8a92e49b21b392fccf11cb",
+      "north-parking.mjs": "cbdc01f841028e78d62ef0a2671d2d8d6bc5f29f864fb62bff03958000901ab0",
+      "north-retail-plan.mjs": "56521af8149bff74e5864e94d0fd88d9a8ec1b7c8c009e0e9840ffba13038042",
+      "north-retail.mjs": "52651bdee466203a15539e6eeca9146ed45a59e4d7412dceaf82869ba054f8c3",
+      "optimus-prime.mjs": "cd46608daf4f92f1df4e15bd87553c261e990312ce8e5f60abbcc8c9d4119c17",
+      "outdoor-payphone.mjs": "35b26bcb70cdfca1c05fc7fabd85479c39038492c792aaf3fdd3278df43f387e",
+      "pacific-theater.mjs": "f32a876984eceac1ca92f7d3f605898a6105dfb7acc097cb1f66f2fa13ae8549",
+      "parking-mural-art.mjs": "508215fcdafdf4277cd35a66ee287947774d5c94f07c536d5095df4d51f97670",
+      "pioneer-chicken-plan.mjs": "4d54e03412038b543d6e945ba169db988b81f28b55b65ceb888bdc7d072e7684",
+      "pioneer-chicken.mjs": "fdf75e07333ba6e55b760612ace2aacf4a3c721524a801f1e80c5ea3022ffdcc",
+      "plan.mjs": "a7392d2e1607d3c8f6ebd68f438a4485a88f69f7e3f4472579c1fcfcf0467f37",
+      "progress-ui.mjs": "f34b210162783d5bb5313b5d526131cb81078318b579c4824f62e3954156878d",
+      "protector-display.mjs": "b3fcd8003ffccf3c5a3d2ec3a0a492d2c966eeb59bb6e5a00e0290c581e941e9",
+      "regional-access-plan.mjs": "ce137b6d8bb8afe6c8d3ac6bf3ee9071e9ee9a06f90dabb0fb5eb4c17130614d",
+      "regional-access.mjs": "e2c67463f6ba5685585d1e41050e1e1fa923e1edebbe27bc0af5d8cedc81db02",
+      "regional-roads-plan.mjs": "81efd0ab348e2abf7e3e88386e00d762343916b7fcb7d7be03b93e4e4281e6e0",
+      "regional-roads.mjs": "b1fc47fd04bb6dcd9082490b8bc9b329d9338b5b03d7b40c5890235af421edba",
+      "remembered-games.mjs": "6ee28f73c84cbb925cc7dc7704b903b62446e0dcd714c06b35ef39b0300e373b",
+      "render-depth.mjs": "4ca982b8fa3909e6398611d3551153bb24a557c81dac0ed7d7bdd80eb8034962",
+      "renovated-food-court-plan.mjs": "560c965b90c00ee968b87ec05e8c1c3ea2f65c1a8e8ca1fa3b6247eb8625de5c",
+      "renovated-food-court.mjs": "8ed3be049832491913e66439ece78c457c28b799b50a98b2f21d9ff23cfc787c",
+      "retail-branding-data.mjs": "f27add44453d8258771235ee088f5e9a06991c69c09c0f410b676f02e33f57d3",
+      "retail-branding.mjs": "72ca23bf54a599ef56d80697ba2ae49657416cf2543effe75ad90cdbfd511417",
+      "retail-tenants.mjs": "f306ba9e7c468bf40c73054cb480bc7c111ea4820b59cf2ba401a17898513c26",
+      "retrowave-environment.mjs": "68ec91397510d6b82e2daeb306faeaa12e5c6fb776652dc337011c2862393be6",
+      "retrowave-sky.mjs": "f8cba4bce22fff726d8cb6c29718fe4d7fbbd8496fc27759865ccb81131557d3",
+      "road-era-finish.mjs": "b3131b4da85d2d935ff97f200cafd10f92053f62c0a16cf26af9a45d08219880",
+      "road-grid.mjs": "01ff208e4216cd9245465c91a33ae619e824be6cb360fb99a5f61c6dc16b3022",
+      "robinsons-front.mjs": "a535a15277add6f81e439b1c7ce4ac4b1438d3a958fb46f60736e66fd07a5765",
+      "roof-keepsake.mjs": "29dcae0a5c6f29933ad529e1de65d3c760c9456e5ec7f17afa56c3f54bb6de18",
+      "roof-mixtape-player.mjs": "a90135c4e4a3abcee9656808e6e8e1ac3d733aaf09007e03ebef927bb10c5148",
+      "roof-walk.mjs": "9aa7bcc37c0900c39e123585d37da08b164ce7ef5c6cde10016431e18f6ee08b",
+      "scattered-houses-plan.mjs": "ca5ae01592f9d140995f27ad817ddb5d9068dc08ac066c4d46872b3383f80f41",
+      "scattered-houses.mjs": "359abf884412d76b84fa27255c9d89b7fb779ffd7f1e2ed1c738f5058e748572",
+      "security-bot.mjs": "272cd465c7e1f914d86e1527023bf13a3627a6791fb9a5511b1a64e30285066b",
+      "security-showroom.mjs": "6e7f8f209e10fbc891049120cfacd5469e2f4fed2747ea3a8df911cfe5b3a42f",
+      "sepulveda-apartments-plan.mjs": "03ddd84b6eee2169e013dbc7cca6e4bd3a9fb238bd7983d3f79f5b986d29418d",
+      "sepulveda-apartments.mjs": "afe93424dc930a058187d26d58bb1cc045fe4b35e46bae9c1f6a4040c2ac7e6c",
+      "sepulveda-basin-plan.mjs": "950c8e7295ff421dcbe089d34b4c4a27db8edf3a80c76a06974ef80c1209acc0",
+      "sepulveda-basin.mjs": "93bc179e21a450b8e737b041455727166bda6bf5fcbd1aae35afa06c831042da",
+      "sepulveda-parking-plan.mjs": "98d759299f5e2be6b6bfa8e82cc2891b2b82cb3e2f446a4c483b9ca7b90a5497",
+      "seven-eleven-plan.mjs": "2d0677aa8a47d93aa2ce4a91fe26d4d8aba758e2db7ae6235710d81e162b0a7d",
+      "seven-eleven.mjs": "7f8c39bd1af4b1b4a4aee4154365ecb6b829c5b703eaf98541566ab05f7011fc",
+      "shop-signs.mjs": "fb52b4f2ac57d17ef0c0b80914dcd794ecce99d1e71242c678439a6f5663f745",
+      "simply-italian-sign.mjs": "4741ee246d068a759d4362a5d3953a90e19cf951d6dc918e2ad92f1bab5c5017",
+      "sky-celestial.mjs": "52afb9b17b57d1b033f3e7a6d2732598b5b44a80d3e2e1e46f4eac38906a8294",
+      "skylight-plan.mjs": "c8cd8564ed6ae6feb3df73fd6832560cf99d7093cd6894cbd9f990f5cf16347d",
+      "st-cyril-plan.mjs": "1ff485dccaea07e07d393592fff6ac66dde39922938f3c58feefca6066533f92",
+      "st-cyril.mjs": "1f783abdca4a1658f759e90fc26d79906e7c5886a03ccaa940295b33b1d09370",
+      "static-transform.mjs": "c3e521bf45008b2df276f60d0d3d9830798eeaa2595b79a7ec959c423b771fbb",
+      "stock-apparel.mjs": "55b55be92ab78d3b5e3179c144acdc976551afc289a36a3f8c12a08688166d02",
+      "stock-books.mjs": "2b64b2013ce031c0335d9e9552db6a2caf2b2c1873cab760d6553b835ccccc4f",
+      "stock-comics.mjs": "81e5350866f416e4690e3a7a8247f85061dcbe52af8765feadcc5b1115200195",
+      "stock-games.mjs": "edf31208ab89d8bba85681e8b2abed2489d39e3c27fbc6e7c258b07126baf1ef",
+      "stock-music.mjs": "4c82e8b39fbdde7ae8984142e4d48507d8c5220cdafb70454b0b300c99f0691d",
+      "stock-shoes.mjs": "074c7e6c51f6b0eabc68fefa0bf19df96dc00fbe90d8b16ae3aa26fadedf9d89",
+      "stock-specialty.mjs": "34bce4d332325d4f0b54a4ced920c65dba7f4a7a29a19e94deb5c019317505b1",
+      "stock-toys.mjs": "2f69a26d1a713a9209b8382b6679ca73882b2afd5c8f8d7644271a1c6d2543d4",
+      "store-stock.mjs": "0b1c557461c4c1cb43efe866be2def77e587235380e84c58b45c5c209e09e8a2",
+      "store-windows.mjs": "99ce6fcbe4c6b7da4ba2376a8e611712470b48520f326c9f541b8b3bd896e4a7",
+      "storefront-floor-trim.mjs": "77b5fd11659801a8313609ffd1282371642a045d8734504290f5049b4ccc0fcb",
+      "storefront-sign-placement.mjs": "731f34a6b15feba634ba01130bfdea93a6fb13761c661f965d4d73c720786edf",
+      "street-geometry.mjs": "333e8eaa50855a40971bc1c9b18cb9fd6cdeaa4dbe9926a66ab66206f3ce0226",
+      "surface-streets-plan.mjs": "2e814fa71921f8e2ba19ad74deb1f575e6ae19927e320425c7ed513b1bee087b",
+      "surface-streets.mjs": "8de212d3076d00ea8373e9a8acdc4a19f1fe1a28fbc166a1ddd6a0ad0c7c657e",
+      "tap-speed.mjs": "f20060e739607390e2bd476946c8f9e7518297543c05e6064cf5e02562f13e25",
+      "time-out-room.mjs": "ce0ab608a930eca3249e6bbccd66dd5657603e3ee09dd1d9fc604014563da316",
+      "time-travel.mjs": "b45a7d60df22b49a66f91aac2b660075c067f01468600898ce9012c734060510",
+      "touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+      "touch-look-settings.mjs": "8d32e18e58f260bcddaabc0b2362d3079cf529c93925fc5a0069b0060c84f7e6",
+      "tower-records-plan.mjs": "48d95016b9d3dc7283b85f85a71c5518bd529a3630ed75d36ce3df7e23126a6d",
+      "tower-records.mjs": "9930a644b424e0a94152450336e12489abd28fc5dc67bca19a745b54cb734555",
+      "trade-counter.mjs": "2b194849b2774545fa66914eb2b5410507875ddf76e1bdce3ce3751cb224f8ea",
+      "tribute-antiques-and-ballfields.mjs": "0f91f13b28b80ea7f452a51a4b76437bd8a2c87e3738bab9a0b9d2323c01be42",
+      "tribute-history.mjs": "63acf8c068906aba08b724decc71066b7c6865c6bb22dbf3c132e45c4b67f6c6",
+      "tribute-kit.mjs": "785a970627b8a2cb5e08352c41cae06f0e104194f0c2e94a1f8f79e5dbd7c940",
+      "tribute-mall-and-service.mjs": "18af44a85c84748ebc3951046a77962b04ef5e38c93ff497a3f779abbcbbccb5",
+      "tribute-plaza-rooftop-and-ranch.mjs": "caae2453b1c0d0cca6271f530c6c7ed51636ade4c1c0e50763144b4f882252f2",
+      "tribute-reader.mjs": "3238cf125f9065b04a9c10ca28f880d7c2ee0741384a38ce7810fee6ae27e6f7",
+      "tribute-residential-and-roadside.mjs": "7d2b7209a7cc77f182d30965eb3346303349217fe13adf48aad6a6ed1fef5b2f",
+      "tribute-valley-heritage.mjs": "f08d3b3f2a924d88bd330a06226fac1646f23a0436f36b5cc028078264bd2326",
+      "twenty-video-plan.mjs": "8549f91b2e5b4afa79b9843733ab38bac9833e285c732f53dd1b62ce6959a7cb",
+      "twenty-video.mjs": "72c1d78deba35698fda8d97331d644560180ad5fe6623d8840702d0d59d7e1c1",
+      "valley-college-plan.mjs": "868e4cfd3fd3c592cfe9fcc1143316a2f24b4ab7ef6e7114ca3d361a0145c221",
+      "valley-college.mjs": "410db4c01e063685a5b3a1caf03e7c80d8f3203a0164b0d8dac82720ee77e5ed",
+      "valley-executive.mjs": "7216f74cfa9ddd1de9b6db64e508b030053a8a7b022d235b23c1fe644aa749dd",
+      "valley-heritage-history.mjs": "9c32ba9e0f4056d4a1cf765ebd26a1e09dc53657aa792aa3a2b5e9ef6b1632a7",
+      "valley-tributes.mjs": "5830260e1a642c38036661b1a4dbd7591a70f5fd5e5c0f79d10a21a741656acf",
+      "van-nuys-airport-plan.mjs": "ddc6d4cf9a5f07489f6596336689db793043a71b6691857f425c53a757147ad5",
+      "van-nuys-airport.mjs": "cd594c8a70c6495e9fb2b7ecc56fb3c9b89936956faf5a91ed8a5a430adf80d3",
+      "vehicle-powers.mjs": "d01b7ab5638314065cd21e31082d83473b95bbeb838c8429254178eef5faa595",
+      "vehicle-ramp-plan.mjs": "35efdf731744e59683d15a19ff1d1afc982fcecd67feed3db28dd98a6118ba98",
+      "vehicle-ramp.mjs": "6c85b48ecd2dbadfcd1e63e05103574a102137737b49f0f4c350c6a845b761b3",
+      "vendor/three.module.min.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+      "ventura-76-plan.mjs": "6e3c5238f026019aa557d15edac0076f3c12dbd058f3e93f6cc6b4ba8002ddd0",
+      "ventura-76.mjs": "f2725f0f9fa67f2c5e481b9914ffc7d3ab790e18f21cfabd04193546fa778a92",
+      "ventura-dining-plan.mjs": "9df78668a9ed830e7eaa3faac36805e6e8747e8f4334a76eb27fe330f3748d75",
+      "ventura-frontage.mjs": "a25047d0ce8d348be16895aefad340ed79a5f608ad19e29c0f87f264535aa468",
+      "ventura-junction-plan.mjs": "c2a3973a0ca41a1bd0159e686f441e426c5526d30c8f3e3844ab1c1ba2c6d351",
+      "ventura-junction.mjs": "0131beaee26fc72981339429443f3f2fe645ceefa43c3799e751a0570783ce8b",
+      "ventura-office-corners-plan.mjs": "184b3dd5750cbbdbc3c4c985068ee94c2f9772c3040892702fa4f3cbb514fd90",
+      "ventura-office-corners.mjs": "b7e23cb2f20efc4ca4914f03c589f47ea3ebf9fb7463faaf9a3de011dfaf0534",
+      "ventura-trail.mjs": "832247ceaef803ec7dd941f43ba8da3090fe0774d99c24ac8955d8269a3090d4",
+      "visits.mjs": "986c16d1ed1bc1d63370b33ee60cb7b18950b7d6465f9f6d99a4f18faff38d6f",
+      "walk.mjs": "d5c1840d0b9c8b5f7bcb062c358c89d10aee12e70c529a328107aa36f990ffc1",
+      "wheel-walk.mjs": "3e5c49151f855905965f599419ab39aabd4aa17e7d0d3f9c04086424a6618c38",
+      "wilderness-plan.mjs": "32f5d12824d829a8c358b1ad822f682f76e11725b191ff250a3c048208b1ba25",
+      "wilderness-settlement.mjs": "5bddd52e6d7597586958348a57c9cb5a4f8672eef35f861bb8ade6162f8afed1",
+      "wilderness.mjs": "df31dc7f25859c65e549791b211ca84dfb865c197a77ce51ed8bdb7de688de51",
+      "window-booth.mjs": "0fb1a2ca239efee8de2d77eeb6bd8f0046a4bc5d3622d8e599c3cfc3f6342712",
+      "window-merchandise.mjs": "1bc7f2a25e845d18405c519996bd327d9a7e2ffe264a593f412166875c639c54",
+      "world-damage.mjs": "9aa8620c6e9272d7119ad3ad1e032b982ff53082d70688561748bfd2ffb8378c"
+    },
+    "browserSources": {
+      "index.html": "f18d76780d95572ee0fcb88b0681ee96db008c03d0713dd887508899e4b79075",
+      "walk.mjs": "d5c1840d0b9c8b5f7bcb062c358c89d10aee12e70c529a328107aa36f990ffc1",
+      "style.css": "e0bbfb16293e5a400d0656242e984ed3c8a1ed57f8e0b52acfd30fab10e61a15",
+      "progress.css": "a547477e01d01a9ee593fc4ed69550a3a4941255a9d0b99cddf6ec72cabc389e",
+      "graphics.css": "73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e",
+      "mobile-controls.css": "0033369539cd6ab93b68ac79f764f1b9a1cd14a6ad804c3fdaa027f1760229c9",
+      "graphics-recovery.css": "b8510fc245e1ecd242e407fed55f05e39a03846736118e90958746115e4594b2",
+      "tribute-reader.mjs": "3238cf125f9065b04a9c10ca28f880d7c2ee0741384a38ce7810fee6ae27e6f7",
+      "tribute-history.mjs": "63acf8c068906aba08b724decc71066b7c6865c6bb22dbf3c132e45c4b67f6c6",
+      "valley-heritage-history.mjs": "9c32ba9e0f4056d4a1cf765ebd26a1e09dc53657aa792aa3a2b5e9ef6b1632a7",
+      "valley-tributes.mjs": "5830260e1a642c38036661b1a4dbd7591a70f5fd5e5c0f79d10a21a741656acf",
+      "tribute-valley-heritage.mjs": "f08d3b3f2a924d88bd330a06226fac1646f23a0436f36b5cc028078264bd2326",
+      "encino-oak-plan.mjs": "4bc26a8f6ac8e7bd363b89587242cc10562a1f36967435c45e36dc038911ca0c",
+      "exploration-progress.mjs": "f13a79a10596b8cd4f78e99cc659e7dceaaf49e3d54a3a4252a5f10921d06fa3",
+      "exploration-catalog.mjs": "4274a94d18915470d5b207b97713a3b2723c40d06e201aa144b7086d506d6b77"
+    }
+  },
+  "oakPlan": {
+    "ok": true,
+    "routeSamples": 213,
+    "laneSamples": 240,
+    "eraSamples": 28,
+    "rayChecks": 14,
+    "palmClearanceSamples": 936,
+    "stats": {
+      "meshes": 7,
+      "triangles": 5236,
+      "geometryBytes": 405168,
+      "textureBytes": 524288
+    },
+    "anchor": [
+      -1430.967687218384,
+      549.0410692994989
+    ]
+  },
+  "integration": {
+    "ok": true,
+    "scope": "Focused Valley heritage production integration",
+    "eras": [
+      "brick",
+      "photo",
+      "modern",
+      "wilderness"
+    ],
+    "checks": [
+      "Actual step controller reaches the oak, circles it and rejects trunk entry in all four eras",
+      "Production vehicle support and moving full car bodies stop at the trunk while crossing beneath the open crown",
+      "Actual flight-height aggregation retains living crowns in three eras and only the stump in the 2000s",
+      "Deterministic wilderness trees outside the oak reservation are preserved exactly",
+      "Only the foreground oak palm moves; every other district palm remains exactly unchanged",
+      "All eight new display reader approaches are reachable with the actual walker in every developed era",
+      "Real URL bootstrap and initial finish application select the correct oak, and repeated controller era changes switch existing geometry"
+    ],
+    "counts": {
+      "walkingSteps": 1512,
+      "blockedWalkingSteps": 120,
+      "vehicleFrames": 1652,
+      "vehicleCases": 20,
+      "flightCases": 16,
+      "displayApproaches": 24,
+      "startupCases": 3,
+      "eraApplications": 18,
+      "retainedTrees": 289,
+      "retainedPalms": 342
+    },
+    "measurements": {
+      "brickVehicleStopLocal": [
+        -4.44006944444484,
+        2.2937207688755734e-13
+      ],
+      "photoVehicleStopLocal": [
+        -4.44006944444484,
+        2.2937207688755734e-13
+      ],
+      "modernVehicleStopLocal": [
+        -4.44006944444484,
+        2.2937207688755734e-13
+      ],
+      "wildernessVehicleStopLocal": [
+        -4.44006944444484,
+        2.2937207688755734e-13
+      ],
+      "brickFlight0,0": 21.12574589549912,
+      "brickFlight9,0": 18.058415821998985,
+      "brickFlight-9,0": 18.054809009928743,
+      "brickFlight0,9": 17.140928319015252,
+      "photoFlight0,0": 21.12574589549912,
+      "photoFlight9,0": 18.058415821998985,
+      "photoFlight-9,0": 18.054809009928743,
+      "photoFlight0,9": 17.140928319015252,
+      "modernFlight0,0": 1.72,
+      "modernFlight9,0": 0,
+      "modernFlight-9,0": 0,
+      "modernFlight0,9": 0,
+      "wildernessFlight0,0": 21.12574589549912,
+      "wildernessFlight9,0": 18.058415821998985,
+      "wildernessFlight-9,0": 18.054809009928743,
+      "wildernessFlight0,9": 17.140928319015252,
+      "reservedTreesRemoved": 0
+    },
+    "hashes": {
+      "dist/encino-oak-plan.mjs": "4bc26a8f6ac8e7bd363b89587242cc10562a1f36967435c45e36dc038911ca0c",
+      "dist/encino-oak.mjs": "83defb93def466b192c0553539f735e8a03c15b234836913fc698bfd85e087a4",
+      "dist/tribute-valley-heritage.mjs": "f08d3b3f2a924d88bd330a06226fac1646f23a0436f36b5cc028078264bd2326",
+      "dist/walk.mjs": "d5c1840d0b9c8b5f7bcb062c358c89d10aee12e70c529a328107aa36f990ffc1",
+      "dist/district-plan.mjs": "d2c86cef5098d00ae908f654a8503f574e03a1ab66914ba2b4e060daf1dd46ec",
+      "dist/district-palms-plan.mjs": "31f2ca021f186bb4fcd5c4fb619b248fc9d861826f9b1bb49210e60496f4a55a",
+      "dist/driving.mjs": "27a6b24d8a087c50f7e9824942b1b2d00028afa0944518a0569163316b00cad3",
+      "dist/delorean-flight.mjs": "651dfc0bd72c3aed31dea30ec37c5d0473ff5842a738be2537c2a3b5622a30fb",
+      "dist/wilderness.mjs": "df31dc7f25859c65e549791b211ca84dfb865c197a77ce51ed8bdb7de688de51",
+      "tools/check-time-travel-flow.mjs": "e31dd92b591f571fc5a946a693b6d08153bcc86fe6c1c60b3d86ba80041368c9",
+      "tools/check-valley-heritage-integration.mjs": "b20e6cd4beda8adb63c1f3d37f3a59495df311668257e32d9b1ae8d2a939d683"
+    },
+    "limitations": [
+      "DOM, canvas and renderer adapters run without a browser or GPU.",
+      "Only the bounded foundation of the older time-travel harness is imported.",
+      "Movement cases select era state directly; separate startup and repeat-change cases use the actual controllers.",
+      "This receipt measures behavioral correctness, not frame rate, pixels or physical-device performance."
+    ]
+  },
+  "tributeScene": {
+    "status": "PASS",
+    "portraitObservations": 130,
+    "sourcedCards": 25,
+    "staticDisplayMeshes": 89,
+    "checks": [
+      "Exact nine new IDs and all developed-era availability",
+      "Actual production first-visible-mesh recognition with parked fleet",
+      "Oak target and model state in all four eras",
+      "Unique saved discovery credit and restored guide reopening",
+      "Complete title, body and source rendering without changing the camera"
+    ]
+  },
+  "rayBounds": {
+    "status": "PASS",
+    "observations": 128,
+    "awayChecks": 256,
+    "boundedGeometries": 2126,
+    "totalGeometries": 2215,
+    "geometrySHA256": "4bfc2d7c21944f526735ddf2fefcbcab1de9ad532367c09cb5df1ab1df1976cd",
+    "withoutBounds": 21875458,
+    "withBounds": 17752372,
+    "reduction": 0.1884799851961957
+  },
+  "browser": {
+    "status": "PASS",
+    "engine": "Cloud Chromium, actual production DOM/CSS/components in sequential iframe",
+    "promptCases": 36,
+    "readerCases": 36,
+    "interactionCases": 37,
+    "sourceLinkCases": 44,
+    "manualChecks": [
+      "Closed and reopened Paul Thomas Anderson reader through visible controls at390x844",
+      "Visually inspected long reader, title wrapping and scrolling"
+    ],
+    "viewports": [
+      [
+        320,
+        640
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        932,
+        430
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "minimumCloseTarget": [
+      44,
+      44
+    ],
+    "minimumSourceTarget": [
+      233,
+      44
+    ],
+    "sourceIntegrity": {
+      "mainFragmentSHA256": "9c054a3abfd3fdfed40c64e500dac9cba52ebb70673bd3b6805f09e33e316194",
+      "mainMatches": true,
+      "previewInjectionOutsideMain": true
+    },
+    "savedGuide": {
+      "total": 25,
+      "restored": 25,
+      "reopenedOak": true
+    },
+    "sourceNavigationPrevented": true,
+    "limitations": [
+      "Responsive iframe sizes retain the native browser pointer media; they do not emulate an iPhone or physical touchscreen.",
+      "A memory storage adapter leaves real user saves untouched.",
+      "Proximity, physics and keyboard behavior are covered separately by production controller checks."
+    ]
+  },
+  "regressions": {
+    "namedDiscoveryLabels": 215,
+    "losEncinos": {
+      "status": "PASS",
+      "walkingSteps": 6440,
+      "vehicleFrames": 3600,
+      "readerCases": 18
+    },
+    "scatteredHouses": {
+      "status": "PASS",
+      "houses": 62,
+      "walkingSamples": 8668,
+      "vehicleFrames": 15228
+    },
+    "fallbackCropGate": "PASS"
+  },
+  "native": {
+    "status": "PASS",
+    "moduleDigest": "ba38182075e4958ea8684ac15cb571a7c5dedafa13c84574327644c6415cf276",
+    "scenes": {
+      "brick": {
+        "manifestSHA256": "de867b106c2faf214baf1fc01d18b118ec4d58219ba289915dc568acd1a1dcbf",
+        "moduleDigest": "ba38182075e4958ea8684ac15cb571a7c5dedafa13c84574327644c6415cf276",
+        "statistics": {
+          "meshes": 1996,
+          "instances": 7217,
+          "lineObjects": 0,
+          "draws": 9170,
+          "records": 1521,
+          "vertices": 5964657,
+          "triangles": 1988219,
+          "lineSegments": 0,
+          "textures": 301,
+          "artworkLoads": 12
+        }
+      },
+      "photo": {
+        "manifestSHA256": "3f43227f12bca87dc59f002dc6f2bb7eb54d5fb50c196c9d78c442a5af957474",
+        "moduleDigest": "ba38182075e4958ea8684ac15cb571a7c5dedafa13c84574327644c6415cf276",
+        "statistics": {
+          "meshes": 2034,
+          "instances": 6973,
+          "lineObjects": 0,
+          "draws": 8963,
+          "records": 1565,
+          "vertices": 6139296,
+          "triangles": 2046432,
+          "lineSegments": 0,
+          "textures": 307,
+          "artworkLoads": 12
+        }
+      },
+      "modern": {
+        "manifestSHA256": "c8eb75136fe0e693635f245141c0af779ec3f5fcb55545c874727bba6db85387",
+        "moduleDigest": "ba38182075e4958ea8684ac15cb571a7c5dedafa13c84574327644c6415cf276",
+        "statistics": {
+          "meshes": 1366,
+          "instances": 3220,
+          "lineObjects": 0,
+          "draws": 4572,
+          "records": 1206,
+          "vertices": 4477689,
+          "triangles": 1492563,
+          "lineSegments": 0,
+          "textures": 243,
+          "artworkLoads": 12
+        }
+      },
+      "wilderness": {
+        "manifestSHA256": "7e2f33b6436e65e356803d80b2b0e78ff32ea4e005ca4bb6c209400f750843be",
+        "moduleDigest": "ba38182075e4958ea8684ac15cb571a7c5dedafa13c84574327644c6415cf276",
+        "statistics": {
+          "meshes": 52,
+          "instances": 3381,
+          "lineObjects": 0,
+          "draws": 3426,
+          "records": 27,
+          "vertices": 789357,
+          "triangles": 263119,
+          "lineSegments": 0,
+          "textures": 5,
+          "artworkLoads": 1
+        }
+      }
+    },
+    "receipts": [
+      {
+        "name": "receipt-qa-brick.json",
+        "sha256": "8110a8ee15761cf3530b8ca48e70a39060aae158f9a08af7e092272317733d25",
+        "manifest": "de867b106c2faf214baf1fc01d18b118ec4d58219ba289915dc568acd1a1dcbf",
+        "frames": [
+          {
+            "id": "heritage-moses-sherman",
+            "file": "brick-heritage-moses-sherman-day.png",
+            "sha256": "f32fb829e1c12228b7c307c5851026ce5351b9f3c46275420f7b7a89c8b8400a",
+            "camera": {
+              "eye": [
+                -5.469359016392208,
+                1.64,
+                95.58404773132571
+              ],
+              "look": [
+                -1.4765396345290935,
+                1.32,
+                95.8236168942375
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-fitzgerald",
+            "file": "brick-heritage-fitzgerald-day.png",
+            "sha256": "0357b3df78b8b33f675acc6387ca29899412433974f971017e7d0caaa09f36c1",
+            "camera": {
+              "eye": [
+                -236.66463545567584,
+                1.64,
+                27.712610812639383
+              ],
+              "look": [
+                -236.42506629276406,
+                1.32,
+                23.71979143077627
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-burroughs",
+            "file": "brick-heritage-burroughs-day.png",
+            "sha256": "9631d6f5826a457d296fd9862c6bc63f9bb6806b4278ff0468ac1cea7d0cbb39",
+            "camera": {
+              "eye": [
+                -356.2085866053203,
+                1.64,
+                75.238165450517
+              ],
+              "look": [
+                -355.96901744240853,
+                1.32,
+                71.24534606865389
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-wonderful-life",
+            "file": "brick-heritage-wonderful-life-day.png",
+            "sha256": "5318b7837deffb8e198aff0be8648313f184a44dedf1cbb0683a0e0a01c1dfb2",
+            "camera": {
+              "eye": [
+                372.95178329543813,
+                1.5299999999999998,
+                144.18014451719733
+              ],
+              "look": [
+                372.71221413252636,
+                1.32,
+                148.17296389906045
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-jaws",
+            "file": "brick-heritage-jaws-day.png",
+            "sha256": "50a0d1c1c7c18d0c74e57a8b59799312c8620ff2c64e4bf8db3432c2e101841f",
+            "camera": {
+              "eye": [
+                259.8615433382772,
+                1.5299999999999998,
+                135.64994543020512
+              ],
+              "look": [
+                259.62197417536544,
+                1.32,
+                139.64276481206824
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-forty-year-old-virgin",
+            "file": "brick-heritage-forty-year-old-virgin-day.png",
+            "sha256": "22c8f26e9cb5d8291161945300828cd66277bce2aca749a3d41b4969c7434c34",
+            "camera": {
+              "eye": [
+                -322.0770407939321,
+                1.64,
+                77.28605819920028
+              ],
+              "look": [
+                -321.8374716310203,
+                1.32,
+                73.29323881733717
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-encino-man",
+            "file": "brick-heritage-encino-man-day.png",
+            "sha256": "e99711b3a0293970d258f9b9d9283a34e50d80afff325d79bb31d903968d26ee",
+            "camera": {
+              "eye": [
+                -297.7549962962519,
+                1.64,
+                75.22523402535805
+              ],
+              "look": [
+                -297.5154271333401,
+                1.44,
+                71.23241464349493
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-pta-valley-films",
+            "file": "brick-heritage-pta-valley-films-day.png",
+            "sha256": "b84ae0e2fcd120324cfccc0ec23732da1188b0ef8a8915a402bca05f267d620f",
+            "camera": {
+              "eye": [
+                192.54,
+                1.64,
+                -670.685
+              ],
+              "look": [
+                196.54,
+                1.32,
+                -670.685
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-overview",
+            "file": "brick-heritage-oak-overview-day.png",
+            "sha256": "52634a8ff336a31a8a4036cd33478bd27c963c1f9e38c471dc96a9d1e89a7d33",
+            "camera": {
+              "eye": [
+                -488.0636451529488,
+                1.64,
+                75.81376673700817
+              ],
+              "look": [
+                -490.0999830376991,
+                9.5,
+                109.75273148284465
+              ],
+              "fov": 56,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-trunk",
+            "file": "brick-heritage-oak-trunk-day.png",
+            "sha256": "d8d2749b47b295601046afbe47a58afd923958cbcc9c995f65bedbfd61a5360a",
+            "camera": {
+              "eye": [
+                -489.692715460749,
+                1.64,
+                102.96493853367734
+              ],
+              "look": [
+                -490.0999830376991,
+                1.1,
+                109.75273148284465
+              ],
+              "fov": 56,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-marker",
+            "file": "brick-heritage-oak-marker-day.png",
+            "sha256": "6408654b8fb539fb074db5be487ca92c40f6a67e3611684ba6cd39a27199ef54",
+            "camera": {
+              "eye": [
+                -486.2139715743008,
+                1.64,
+                100.91961680531797
+              ],
+              "look": [
+                -486.45354073721256,
+                1.24,
+                104.91243618718107
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "receipt-qa-modern.json",
+        "sha256": "1bcc4da1fa6adb696f2da79035aac7438d9cfa95296a09dc4cc326586c0447f2",
+        "manifest": "c8eb75136fe0e693635f245141c0af779ec3f5fcb55545c874727bba6db85387",
+        "frames": [
+          {
+            "id": "heritage-moses-sherman",
+            "file": "modern-heritage-moses-sherman-day.png",
+            "sha256": "3866e119e1f6826913a22e8580efed39dadb2693dc5c95dc845f9bc2cefc3d23",
+            "camera": {
+              "eye": [
+                -5.469359016392208,
+                1.64,
+                95.58404773132571
+              ],
+              "look": [
+                -1.4765396345290935,
+                1.32,
+                95.8236168942375
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-fitzgerald",
+            "file": "modern-heritage-fitzgerald-day.png",
+            "sha256": "0357b3df78b8b33f675acc6387ca29899412433974f971017e7d0caaa09f36c1",
+            "camera": {
+              "eye": [
+                -236.66463545567584,
+                1.64,
+                27.712610812639383
+              ],
+              "look": [
+                -236.42506629276406,
+                1.32,
+                23.71979143077627
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-burroughs",
+            "file": "modern-heritage-burroughs-day.png",
+            "sha256": "aec8379edaaafc50f2e49376eeb08493504b80728e0ad696d618df76edc5cabc",
+            "camera": {
+              "eye": [
+                -356.2085866053203,
+                1.64,
+                75.238165450517
+              ],
+              "look": [
+                -355.96901744240853,
+                1.32,
+                71.24534606865389
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-wonderful-life",
+            "file": "modern-heritage-wonderful-life-day.png",
+            "sha256": "25203d50a011f7d05349b1592dcf6f8e317e8d4f35e247ba15378ff28fce3f2d",
+            "camera": {
+              "eye": [
+                372.95178329543813,
+                1.5299999999999998,
+                144.18014451719733
+              ],
+              "look": [
+                372.71221413252636,
+                1.32,
+                148.17296389906045
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-jaws",
+            "file": "modern-heritage-jaws-day.png",
+            "sha256": "ff19c7b2dd9b30d6ba3d4977a7cc8e4d327ea017268276979bd9c85f43dd3562",
+            "camera": {
+              "eye": [
+                259.8615433382772,
+                1.5299999999999998,
+                135.64994543020512
+              ],
+              "look": [
+                259.62197417536544,
+                1.32,
+                139.64276481206824
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-forty-year-old-virgin",
+            "file": "modern-heritage-forty-year-old-virgin-day.png",
+            "sha256": "22c8f26e9cb5d8291161945300828cd66277bce2aca749a3d41b4969c7434c34",
+            "camera": {
+              "eye": [
+                -322.0770407939321,
+                1.64,
+                77.28605819920028
+              ],
+              "look": [
+                -321.8374716310203,
+                1.32,
+                73.29323881733717
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-encino-man",
+            "file": "modern-heritage-encino-man-day.png",
+            "sha256": "e99711b3a0293970d258f9b9d9283a34e50d80afff325d79bb31d903968d26ee",
+            "camera": {
+              "eye": [
+                -297.7549962962519,
+                1.64,
+                75.22523402535805
+              ],
+              "look": [
+                -297.5154271333401,
+                1.44,
+                71.23241464349493
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-pta-valley-films",
+            "file": "modern-heritage-pta-valley-films-day.png",
+            "sha256": "ccc81ae42840a33f7c8c3f5492e80d3c885ee2f4a556f2dd9a87e6a61d0857f2",
+            "camera": {
+              "eye": [
+                192.54,
+                1.64,
+                -670.685
+              ],
+              "look": [
+                196.54,
+                1.32,
+                -670.685
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-overview",
+            "file": "modern-heritage-oak-overview-day.png",
+            "sha256": "5b526a614e2d508664705a25d6639eb3280995aad6ee7b05277ba812dc7782dd",
+            "camera": {
+              "eye": [
+                -488.0636451529488,
+                1.64,
+                75.81376673700817
+              ],
+              "look": [
+                -490.0999830376991,
+                9.5,
+                109.75273148284465
+              ],
+              "fov": 56,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-trunk",
+            "file": "modern-heritage-oak-trunk-day.png",
+            "sha256": "194a11f72be77716af0608fa7630a256c61e3db0d8aaf142aa4657e85a70b38d",
+            "camera": {
+              "eye": [
+                -489.692715460749,
+                1.64,
+                102.96493853367734
+              ],
+              "look": [
+                -490.0999830376991,
+                1.1,
+                109.75273148284465
+              ],
+              "fov": 56,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-marker",
+            "file": "modern-heritage-oak-marker-day.png",
+            "sha256": "4e53229b8d6261de5b1b44e441f3b99f33f47b7356fabcf62f84cae0ff5cae84",
+            "camera": {
+              "eye": [
+                -486.2139715743008,
+                1.64,
+                100.91961680531797
+              ],
+              "look": [
+                -486.45354073721256,
+                1.24,
+                104.91243618718107
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-stump",
+            "file": "modern-heritage-oak-stump-day.png",
+            "sha256": "aebbd6ad35f0a8a0e6a965cab8be1e0eac314c9dc187b73cb454a97579c94d87",
+            "camera": {
+              "eye": [
+                -486.2269482372919,
+                2.15,
+                101.97072650759343
+              ],
+              "look": [
+                -490.0999830376991,
+                0.95,
+                109.75273148284465
+              ],
+              "fov": 48,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "receipt-qa-photo.json",
+        "sha256": "68541cad6593eb2bc6e6ad89d61cafd59b48379fb2bc77ffc486de74689b84d3",
+        "manifest": "3f43227f12bca87dc59f002dc6f2bb7eb54d5fb50c196c9d78c442a5af957474",
+        "frames": [
+          {
+            "id": "heritage-moses-sherman",
+            "file": "photo-heritage-moses-sherman-day.png",
+            "sha256": "17b4d893e11ce5b17e5176e047bada4916ca05defbbd9fcdc3e80251bc78bc32",
+            "camera": {
+              "eye": [
+                -5.469359016392208,
+                1.64,
+                95.58404773132571
+              ],
+              "look": [
+                -1.4765396345290935,
+                1.32,
+                95.8236168942375
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-fitzgerald",
+            "file": "photo-heritage-fitzgerald-day.png",
+            "sha256": "0357b3df78b8b33f675acc6387ca29899412433974f971017e7d0caaa09f36c1",
+            "camera": {
+              "eye": [
+                -236.66463545567584,
+                1.64,
+                27.712610812639383
+              ],
+              "look": [
+                -236.42506629276406,
+                1.32,
+                23.71979143077627
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-burroughs",
+            "file": "photo-heritage-burroughs-day.png",
+            "sha256": "9198cd3d929ec05e2bfef66e3b19e441502777a00069499b9230445c9f885a87",
+            "camera": {
+              "eye": [
+                -356.2085866053203,
+                1.64,
+                75.238165450517
+              ],
+              "look": [
+                -355.96901744240853,
+                1.32,
+                71.24534606865389
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-wonderful-life",
+            "file": "photo-heritage-wonderful-life-day.png",
+            "sha256": "cef398fe73a74c8c7e4170caf82892e6f853dca5b7f6ed6f6e8271dfe0e222c6",
+            "camera": {
+              "eye": [
+                372.95178329543813,
+                1.5299999999999998,
+                144.18014451719733
+              ],
+              "look": [
+                372.71221413252636,
+                1.32,
+                148.17296389906045
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-jaws",
+            "file": "photo-heritage-jaws-day.png",
+            "sha256": "50a0d1c1c7c18d0c74e57a8b59799312c8620ff2c64e4bf8db3432c2e101841f",
+            "camera": {
+              "eye": [
+                259.8615433382772,
+                1.5299999999999998,
+                135.64994543020512
+              ],
+              "look": [
+                259.62197417536544,
+                1.32,
+                139.64276481206824
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-forty-year-old-virgin",
+            "file": "photo-heritage-forty-year-old-virgin-day.png",
+            "sha256": "22c8f26e9cb5d8291161945300828cd66277bce2aca749a3d41b4969c7434c34",
+            "camera": {
+              "eye": [
+                -322.0770407939321,
+                1.64,
+                77.28605819920028
+              ],
+              "look": [
+                -321.8374716310203,
+                1.32,
+                73.29323881733717
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-encino-man",
+            "file": "photo-heritage-encino-man-day.png",
+            "sha256": "e99711b3a0293970d258f9b9d9283a34e50d80afff325d79bb31d903968d26ee",
+            "camera": {
+              "eye": [
+                -297.7549962962519,
+                1.64,
+                75.22523402535805
+              ],
+              "look": [
+                -297.5154271333401,
+                1.44,
+                71.23241464349493
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-pta-valley-films",
+            "file": "photo-heritage-pta-valley-films-day.png",
+            "sha256": "f10de28ed7eeab547aa143bb98545beef2182046b02167a29613d0874e29c8ad",
+            "camera": {
+              "eye": [
+                192.54,
+                1.64,
+                -670.685
+              ],
+              "look": [
+                196.54,
+                1.32,
+                -670.685
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-overview",
+            "file": "photo-heritage-oak-overview-day.png",
+            "sha256": "c67ceeeeb11625c1bd05a543d4fac5918205a9642b7921ed9cf81d95dfcf7de4",
+            "camera": {
+              "eye": [
+                -488.0636451529488,
+                1.64,
+                75.81376673700817
+              ],
+              "look": [
+                -490.0999830376991,
+                9.5,
+                109.75273148284465
+              ],
+              "fov": 56,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-trunk",
+            "file": "photo-heritage-oak-trunk-day.png",
+            "sha256": "d8d2749b47b295601046afbe47a58afd923958cbcc9c995f65bedbfd61a5360a",
+            "camera": {
+              "eye": [
+                -489.692715460749,
+                1.64,
+                102.96493853367734
+              ],
+              "look": [
+                -490.0999830376991,
+                1.1,
+                109.75273148284465
+              ],
+              "fov": 56,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-marker",
+            "file": "photo-heritage-oak-marker-day.png",
+            "sha256": "6408654b8fb539fb074db5be487ca92c40f6a67e3611684ba6cd39a27199ef54",
+            "camera": {
+              "eye": [
+                -486.2139715743008,
+                1.64,
+                100.91961680531797
+              ],
+              "look": [
+                -486.45354073721256,
+                1.24,
+                104.91243618718107
+              ],
+              "fov": 46,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "receipt-qa-wilderness.json",
+        "sha256": "6bc2726615a69c8715d514cf067e609cd81297141230dc83146dd2f55feafe13",
+        "manifest": "7e2f33b6436e65e356803d80b2b0e78ff32ea4e005ca4bb6c209400f750843be",
+        "frames": [
+          {
+            "id": "heritage-oak-overview",
+            "file": "wilderness-heritage-oak-overview-day.png",
+            "sha256": "9d97a8b84b60002d6dc9dc9d2745eaa531556fef42afbd2f8e351432f2de3e67",
+            "camera": {
+              "eye": [
+                -488.0636451529488,
+                1.64,
+                75.81376673700817
+              ],
+              "look": [
+                -490.0999830376991,
+                9.5,
+                109.75273148284465
+              ],
+              "fov": 56,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "heritage-oak-trunk",
+            "file": "wilderness-heritage-oak-trunk-day.png",
+            "sha256": "82e2b4a11d7635830b4586564a08b3a87a5b4b9f8eea160e48e23fff5c820653",
+            "camera": {
+              "eye": [
+                -489.692715460749,
+                1.64,
+                102.96493853367734
+              ],
+              "look": [
+                -490.0999830376991,
+                1.1,
+                109.75273148284465
+              ],
+              "fov": 56,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "receipt-fallback-brick.json",
+        "sha256": "a97b727b664bf776b675a51b543d38cd10215be19be18befc9a441f4c332eb31",
+        "manifest": "de867b106c2faf214baf1fc01d18b118ec4d58219ba289915dc568acd1a1dcbf",
+        "frames": [
+          {
+            "id": "la-reina-theatre",
+            "file": "brick-la-reina-theatre-day.png",
+            "sha256": "9a440ab9e2a217788eefe33a3cae188630725189e678d2c85d8a45599208de50",
+            "camera": {
+              "eye": [
+                377.5045955956076,
+                1.5299999999999998,
+                125.06851454590951
+              ],
+              "look": [
+                379.9402154185441,
+                5.505746856022105,
+                151.26140969093154
+              ],
+              "fov": 66,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "blockbuster-video",
+            "file": "brick-blockbuster-video-day.png",
+            "sha256": "cedc6a60d21fa9781948ca840d861341f6f3764de89543384bb5d85b5b7ed179",
+            "camera": {
+              "eye": [
+                266.1272751532659,
+                1.5299999999999998,
+                120.54810432315335
+              ],
+              "look": [
+                263.1885600882147,
+                4.465977122458162,
+                142.81206519642205
+              ],
+              "fov": 55,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "hayvenhurst-corners",
+            "file": "brick-hayvenhurst-corners-day.png",
+            "sha256": "19b7ae57389867c428d405bdd30ae959ce831ab2d2dfaac84f7f4481424108d7",
+            "camera": {
+              "eye": [
+                -350.1,
+                1.64,
+                101.0554
+              ],
+              "look": [
+                -401.1,
+                7.651466405119994,
+                71.3454
+              ],
+              "fov": 55,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "los-encinos",
+            "file": "brick-los-encinos-day.png",
+            "sha256": "8d5d7874e68049e60345d2d9b5b5e433395a1d97103437d9e366ad481fff07e6",
+            "camera": {
+              "eye": [
+                -222.37034206860588,
+                1.64,
+                56.62062313732834
+              ],
+              "look": [
+                -212.86743193977168,
+                4.411561333363908,
+                15.115265662861262
+              ],
+              "fov": 73,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "cvs",
+            "file": "brick-cvs-day.png",
+            "sha256": "f410a2e5cac972085c8a8e3eddff66a444c305f2bbad4f67286cddebf169d11a",
+            "camera": {
+              "eye": [
+                -349.88795352383096,
+                1.64,
+                78.42243890755283
+              ],
+              "look": [
+                -349.3489229072795,
+                2.908297054987626,
+                69.43859529836084
+              ],
+              "fov": 78,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "marshalls",
+            "file": "brick-marshalls-day.png",
+            "sha256": "4406a16d7aeca68c235fdf9ea29261e043b3f5dbbc7d6cf8a08facb8fdfb0e83",
+            "camera": {
+              "eye": [
+                -289.49784581455896,
+                1.64,
+                79.52749690931559
+              ],
+              "look": [
+                -288.8989229072795,
+                3.0492189499862556,
+                69.54544845465779
+              ],
+              "fov": 84,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "twenty-video",
+            "file": "brick-twenty-video-day.png",
+            "sha256": "3ae5d10439544d074d4b0c79a34ed1d7616bb583b9259cf97b244c09a8b81723",
+            "camera": {
+              "eye": [
+                178.25,
+                1.64,
+                -664.95
+              ],
+              "look": [
+                198.4,
+                3.7635598243845925,
+                -664.95
+              ],
+              "fov": 72,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "receipt-fallback-modern.json",
+        "sha256": "e2ea7d5be403f0df8f8f8e9db8d5dcc2499498bb73ebbf312e5cdef75e3bc48c",
+        "manifest": "c8eb75136fe0e693635f245141c0af779ec3f5fcb55545c874727bba6db85387",
+        "frames": [
+          {
+            "id": "la-reina-theatre",
+            "file": "modern-la-reina-theatre-day.png",
+            "sha256": "88c118d007a419562df94e5fed5327f498c2c3a2a802d504aed4137589eca9b7",
+            "camera": {
+              "eye": [
+                377.5045955956076,
+                1.5299999999999998,
+                125.06851454590951
+              ],
+              "look": [
+                379.9402154185441,
+                5.505746856022105,
+                151.26140969093154
+              ],
+              "fov": 66,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "blockbuster-video",
+            "file": "modern-blockbuster-video-day.png",
+            "sha256": "57c2dfb431ce3b7decbd5b13ef44d5ab8a582c0a654ead6bb2430abe31e2dd8f",
+            "camera": {
+              "eye": [
+                266.1272751532659,
+                1.5299999999999998,
+                120.54810432315335
+              ],
+              "look": [
+                263.1885600882147,
+                4.465977122458162,
+                142.81206519642205
+              ],
+              "fov": 55,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "hayvenhurst-corners",
+            "file": "modern-hayvenhurst-corners-day.png",
+            "sha256": "67517e76c1674a7f401552702fed61019171087e8273dfaa0e671c4d47e05907",
+            "camera": {
+              "eye": [
+                -350.1,
+                1.64,
+                101.0554
+              ],
+              "look": [
+                -401.1,
+                7.651466405119994,
+                71.3454
+              ],
+              "fov": 55,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "los-encinos",
+            "file": "modern-los-encinos-day.png",
+            "sha256": "ab3d26f7d5b4a8fcb06af69598a3d019890b2cf6266fb797eb9b953368889e28",
+            "camera": {
+              "eye": [
+                -222.37034206860588,
+                1.64,
+                56.62062313732834
+              ],
+              "look": [
+                -212.86743193977168,
+                4.411561333363908,
+                15.115265662861262
+              ],
+              "fov": 73,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "cvs",
+            "file": "modern-cvs-day.png",
+            "sha256": "43258630ccd5f7039815fb72d80bba55de72935d9706d23fe07e88a2437e3fe3",
+            "camera": {
+              "eye": [
+                -349.88795352383096,
+                1.64,
+                78.42243890755283
+              ],
+              "look": [
+                -349.3489229072795,
+                2.908297054987626,
+                69.43859529836084
+              ],
+              "fov": 78,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "marshalls",
+            "file": "modern-marshalls-day.png",
+            "sha256": "1e441f92d534179dd1a965bb3446c4efff32ec63ee9b47d78de58563c9cc14ed",
+            "camera": {
+              "eye": [
+                -289.49784581455896,
+                1.64,
+                79.52749690931559
+              ],
+              "look": [
+                -288.8989229072795,
+                3.0492189499862556,
+                69.54544845465779
+              ],
+              "fov": 84,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "twenty-video",
+            "file": "modern-twenty-video-day.png",
+            "sha256": "f44c1380cc769640f28ca8e276bd4f3e75153aeb4253199f04742f743e3a7e00",
+            "camera": {
+              "eye": [
+                178.25,
+                1.64,
+                -664.95
+              ],
+              "look": [
+                198.4,
+                3.7635598243845925,
+                -664.95
+              ],
+              "fov": 72,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "receipt-fallback-photo.json",
+        "sha256": "ee0a737f296e41b85478f836eec82410bf0caff7a930da6a6381a36d22bd8e43",
+        "manifest": "3f43227f12bca87dc59f002dc6f2bb7eb54d5fb50c196c9d78c442a5af957474",
+        "frames": [
+          {
+            "id": "la-reina-theatre",
+            "file": "photo-la-reina-theatre-day.png",
+            "sha256": "82b5f5aa86f55840916358e76cbf2566d4515e6bf6b91f627706b0cea1d8ec25",
+            "camera": {
+              "eye": [
+                377.5045955956076,
+                1.5299999999999998,
+                125.06851454590951
+              ],
+              "look": [
+                379.9402154185441,
+                5.505746856022105,
+                151.26140969093154
+              ],
+              "fov": 66,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "blockbuster-video",
+            "file": "photo-blockbuster-video-day.png",
+            "sha256": "2065ec384bcd169b66bf8b5fc91a8b38370a90632abef3075443a08a6fedce13",
+            "camera": {
+              "eye": [
+                266.1272751532659,
+                1.5299999999999998,
+                120.54810432315335
+              ],
+              "look": [
+                263.1885600882147,
+                4.465977122458162,
+                142.81206519642205
+              ],
+              "fov": 55,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "hayvenhurst-corners",
+            "file": "photo-hayvenhurst-corners-day.png",
+            "sha256": "d0e1858571f3502247839160a6324b261c06c4082fb265fb8212b96499f48716",
+            "camera": {
+              "eye": [
+                -350.1,
+                1.64,
+                101.0554
+              ],
+              "look": [
+                -401.1,
+                7.651466405119994,
+                71.3454
+              ],
+              "fov": 55,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "los-encinos",
+            "file": "photo-los-encinos-day.png",
+            "sha256": "c22f65588dbe54d3117ab14d1a55cac821788c8ec673b710826db2315902f8cd",
+            "camera": {
+              "eye": [
+                -222.37034206860588,
+                1.64,
+                56.62062313732834
+              ],
+              "look": [
+                -212.86743193977168,
+                4.411561333363908,
+                15.115265662861262
+              ],
+              "fov": 73,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "cvs",
+            "file": "photo-cvs-day.png",
+            "sha256": "842a20d5e0da94770e516e53baeb2278069984564f7f0632bf4695eebde7d7e0",
+            "camera": {
+              "eye": [
+                -349.88795352383096,
+                1.64,
+                78.42243890755283
+              ],
+              "look": [
+                -349.3489229072795,
+                2.908297054987626,
+                69.43859529836084
+              ],
+              "fov": 78,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "marshalls",
+            "file": "photo-marshalls-day.png",
+            "sha256": "69b5ad39fe211983cb4a014cc653ca98e3abe42d6e9868586c830ccfb47a7eee",
+            "camera": {
+              "eye": [
+                -289.49784581455896,
+                1.64,
+                79.52749690931559
+              ],
+              "look": [
+                -288.8989229072795,
+                3.0492189499862556,
+                69.54544845465779
+              ],
+              "fov": 84,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "twenty-video",
+            "file": "photo-twenty-video-day.png",
+            "sha256": "3cd4e651137aad7815e62baaaf631256dda6b3b716fea151f22fbf34147eec38",
+            "camera": {
+              "eye": [
+                178.25,
+                1.64,
+                -664.95
+              ],
+              "look": [
+                198.4,
+                3.7635598243845925,
+                -664.95
+              ],
+              "fov": 72,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "fedex",
+            "file": "photo-fedex-day.png",
+            "sha256": "013d5a4018dd04efa2b5a587aea0407debd63bb97dae0ec944309165e7921f46",
+            "camera": {
+              "eye": [
+                -325.83827665164716,
+                1.64,
+                79.86541951988387
+              ],
+              "look": [
+                -325.2992460350956,
+                2.9082970549876306,
+                70.88157591069185
+              ],
+              "fov": 68,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "receipt-detail-modern.json",
+        "sha256": "5b6d78290a9d2ef87d9d84765445d6fc2fd2c1d185050c27e04815f0daa8390d",
+        "manifest": "c8eb75136fe0e693635f245141c0af779ec3f5fcb55545c874727bba6db85387",
+        "frames": [
+          {
+            "id": "heritage-oak-stump",
+            "file": "detail-modern-heritage-oak-stump-day.png",
+            "sha256": "c6a367790df4f31d6207a07b585d6730f1118eac24e2087dc80bdf1d3aff384c",
+            "camera": {
+              "eye": [
+                -493.0147411864591,
+                2.15,
+                101.56345893064339
+              ],
+              "look": [
+                -490.0999830376991,
+                0.95,
+                109.75273148284465
+              ],
+              "fov": 48,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          }
+        ]
+      }
+    ],
+    "frameCount": 59,
+    "resources": {
+      "eightDisplays": {
+        "triangles": 9980,
+        "productionMeshes": 22,
+        "atlas": [
+          2048,
+          512
+        ]
+      },
+      "oak": {
+        "residentMeshes": 7,
+        "residentTriangles": 5236,
+        "geometryBytes": 405168,
+        "atlas": [
+          512,
+          256
+        ],
+        "visibleBrickPhoto": {
+          "meshes": 5,
+          "triangles": 4610
+        },
+        "visibleModern": {
+          "meshes": 4,
+          "triangles": 1094
+        },
+        "visibleWilderness": {
+          "meshes": 3,
+          "triangles": 4532
+        }
+      },
+      "combinedTextureBaseBytes": 4718592,
+      "combinedTextureWithMipmapsApproxMiB": 6
+    },
+    "observations": [
+      "Eight displays visible with readable main labels in brick, photo, and modern.",
+      "No wall or walking-route intersections observed in the close views.",
+      "Moses display shifted 1.2m west to put the streetlight behind its face.",
+      "district-palm-1 retained and moved west to clear the oak trunk and canopy.",
+      "Living oak present in brick, photo, and wilderness; modern shows the surviving trunk and roots.",
+      "Exact public bookmark poses used for every fallback cell."
+    ]
+  },
+  "fallback": {
+    "sheets": 8,
+    "cells": 22,
+    "files": [
+      {
+        "file": "photo-views/la-reina-theatre.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "rms": 3.5699,
+        "sha256": "fbbbb9f369767007d55a8abb07080d53772fa64dc9a27dd75613449a05ae11ef"
+      },
+      {
+        "file": "photo-views/la-reina-theatre.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "rms": 4.5839,
+        "sha256": "bc6380e4ced14edf11b38ee47dc70908c4c192aff4203b0e9d5dc1b38bd33629"
+      },
+      {
+        "file": "photo-views/blockbuster-video.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "rms": 5.5038,
+        "sha256": "2d75b7b789683e811890beb4c6388df8d306e66f9ad65a500b953c5433b921bc"
+      },
+      {
+        "file": "photo-views/blockbuster-video.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "rms": 7.8944,
+        "sha256": "f98dcd093ca6079fd476002a32cd7e58a7753cdd038dd172b87dbbd7725458f6"
+      },
+      {
+        "file": "photo-views/hayvenhurst-corners.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "rms": 2.9915,
+        "sha256": "b15c15cb9d712120f7c176a61aaeea0fbf261748555ef4f676c7f22272836b1c"
+      },
+      {
+        "file": "photo-views/hayvenhurst-corners.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "rms": 3.6296,
+        "sha256": "bcf7f39d374f6aa955eca3bb7f33ea8aecd1df64902b21e0e470aa3d97906743"
+      },
+      {
+        "file": "photo-views/los-encinos.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "rms": 2.6139,
+        "sha256": "5ebde8bae4fb3ea61d72f89a7c48565e44bd356df808bb4a8bd87d407ca4e4f7"
+      },
+      {
+        "file": "photo-views/los-encinos.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "rms": 3.2435,
+        "sha256": "af6c954279faf5081e9e511a2df390a7cb04c088943da444b9af2e94d08fff63"
+      },
+      {
+        "file": "photo-views/cvs.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "rms": 3.2681,
+        "sha256": "cd0c9cb2689f4929bad0069a5f9a2b4bb81ca78117d747a68da4d2b69ab34e58"
+      },
+      {
+        "file": "photo-views/cvs.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "rms": 4.456,
+        "sha256": "5f8fff2cbd9a840bdd5aa8f72489649269fbaf370e6b1f392531a65c86ba8f8e"
+      },
+      {
+        "file": "photo-views/fedex.webp",
+        "size": [
+          960,
+          576
+        ],
+        "rms": 2.947,
+        "sha256": "114eba2cf53cb0dbae5718a4456e91e41cb2d1e6c6b5161af63319e24ffdcb8d"
+      },
+      {
+        "file": "photo-views/fedex.avif",
+        "size": [
+          480,
+          288
+        ],
+        "rms": 3.696,
+        "sha256": "404fe69c32d530d17c7f520ec96b188d18086d6ec28e8adc94bfae1d0afa068a"
+      },
+      {
+        "file": "photo-views/marshalls.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "rms": 2.2954,
+        "sha256": "f3fd59e77b672b4df1280b8a6f998cc24311cafb866e8f0587ce9a79313f6f31"
+      },
+      {
+        "file": "photo-views/marshalls.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "rms": 3.1805,
+        "sha256": "1828e3bcc382b4463afed38f95d554248161552e370dc7b3cbc5859b588c12db"
+      },
+      {
+        "file": "photo-views/twenty-video.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "rms": 3.6411,
+        "sha256": "07af9223d017296905609e5bb216d08fd6bde62690b7576e78df808a257b358b"
+      },
+      {
+        "file": "photo-views/twenty-video.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "rms": 4.4456,
+        "sha256": "c7bd10bf5da22cc78280c6a1cccf3828d9ff1ad0e509a6aa8f87ccb926d1bc2e"
+      }
+    ],
+    "unchangedFiles": 280
+  },
+  "preview": {
+    "path": "tools/reference/valley-heritage-142-preview.jpg",
+    "sha256": "4360ed7615d2fc7173ce9d5cc9dab9e8ba04f24f0a80bd16089c3a9e4121724f"
+  },
+  "limitations": [
+    "Native GLES rendering uses approximate lighting without local shadows.",
+    "No claim of physical iPhone stability, GPU memory totals or sustained browser frame rate is made.",
+    "Only the bounded production-controller foundation of the legacy time-travel harness is used; the full historical suite is not claimed as passing."
+  ]
+}

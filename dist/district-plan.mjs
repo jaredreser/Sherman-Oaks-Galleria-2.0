@@ -57,6 +57,7 @@ import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads
 import {basinHeightAt,basinDamRaisedHeight,basinStops} from './sepulveda-basin-plan.mjs';
 import {regionalAccessHeight,regionalAccessStops} from './regional-access-plan.mjs';
 import {genestaPark,genestaParkGroundBlocked} from './genesta-park-plan.mjs';
+import {encinoOakGroundBlocked} from './encino-oak-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
 import {animationStudioHeight,animationStudioStop} from './animation-studio-plan.mjs';
 import {imperialRooftopHeight,imperialRooftopStop,imperialGloveStop} from './imperial-rooftop-plan.mjs';
@@ -228,6 +229,7 @@ export const anchorWalls=[
 ];
 export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(!inRect(x,z,regionalBounds))return null;
+ if(encinoOakGroundBlocked(x,z,previous,1.64,modern?'modern':'brick'))return null;
  if(losEncinosParkContains(x,z)){
   if(districtPalmGroundBlocked(x,z,previous))return null;
   return losEncinosParkHeight(x,z,previous)??null;

@@ -121,7 +121,9 @@ if(baseline){
  assert.deepEqual(plain(encinoIhop),plain(oldIhop));assert.deepEqual(plain(sevenEleven),plain(oldSeven));baselineComparisons+=2;
  assert.equal(billboardSites.length,oldBoards.length);assert.equal(districtPalms.length,oldPalms.length);assert.equal(scatteredHouses.length,oldHouses.length);
  for(const old of oldBoards){const now=billboardSites.find(b=>b.id===old.id);assert.deepEqual(plain({...now,p:old.p}),plain(old));if(old.id!=='karate')assert.deepEqual(now.p,old.p);baselineComparisons++}
- for(const old of oldPalms){const now=districtPalms.find(p=>p.id===old.id);assert(now);assert.deepEqual(plain({...now,p:old.p}),plain(old));if(!['district-palm-20','district-palm-235'].includes(old.id))assert.deepEqual(now.p,old.p);baselineComparisons++}
+ // Release 142 also shifts palm 1 along its verge to clear the Encino Oak.
+ // Its exact location and all other palm identities are checked with the oak.
+ for(const old of oldPalms){const now=districtPalms.find(p=>p.id===old.id);assert(now);assert.deepEqual(plain({...now,p:old.p}),plain(old));if(!['district-palm-1','district-palm-20','district-palm-235'].includes(old.id))assert.deepEqual(now.p,old.p);baselineComparisons++}
  for(const old of oldHouses){const now=scatteredHouses.find(h=>h.id===old.id);assert(now);if(old.id!=='scattered-house-18-5')assert.deepEqual(plain(now),plain(old));else{
   const derived=['p','outline','lotOutline','bounds'];for(const key of Object.keys(old).filter(k=>!derived.includes(k)))assert.deepEqual(plain(now[key]),plain(old[key]),'Moved house changed '+key);
  }baselineComparisons++}

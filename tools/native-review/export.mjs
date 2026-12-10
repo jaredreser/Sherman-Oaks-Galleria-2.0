@@ -126,6 +126,7 @@ const [{createMotorcars},{createMallLighting}]=await Promise.all([mod('motorcars
 const root=new T.Scene();root.name='Production Galleria world';
 // Like the live controller, mount the historic park outside era-specific worlds.
 if(existsSync(resolve(dist,'los-encinos.mjs')))(await mod('los-encinos.mjs')).createLosEncinosPark(root);
+if(existsSync(resolve(dist,'encino-oak.mjs')))(await mod('encino-oak.mjs')).createEncinoOak(root).setEra(era);
 let capturedHayvenhurstState='not-applicable';
 if(era==='wilderness'){
  const {createWilderness}=await mod('wilderness.mjs');

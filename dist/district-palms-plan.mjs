@@ -43,6 +43,7 @@ import {basinReservedAt,basinWorldBounds,basinInsideRect} from './sepulveda-basi
 import {genestaParkSeedContains} from './genesta-park-plan.mjs';
 import {regionalAccessReservedAt} from './regional-access-plan.mjs';
 import {losEncinosReservedAt,losEncinosParkPoint} from './los-encinos-plan.mjs';
+import {encinoOakPoint,encinoOakLocal} from './encino-oak-plan.mjs';
 
 // One deterministic planting plan supplies rendering and every collision path.
 // The broad frontage rows alternate tall fan, arching feather and stout date
@@ -163,7 +164,10 @@ const clearLosEncinos=p=>{
  const local=p.id==='district-palm-20'?[12,5.5]:p.id==='district-palm-235'?[29.3,53]:undefined;
  return local?freeze({...p,p:freeze(losEncinosParkPoint(...local))}):p;
 };
-export const districtPalms=freeze([...palms.filter(p=>!apartmentReservedAt(...p.p,6)&&!southernHouseReservedAt(...p.p,6)&&!ranchReservedAt(...p.p,6)&&!endHouseReservedAt(...p.p,6)&&!twentyVideoReservedAt(...p.p,6)).map(clearNorthRunup).map(clearLosEncinos),...sepulvedaApartments.palms,...hayvenhurstHouse.palms]);
+// Keep the feather palm on the same verge, west of the oak's spreading crown.
+// Moving it after generation preserves every palm's identity and appearance.
+const clearEncinoOak=p=>p.id==='district-palm-1'?freeze({...p,p:freeze(encinoOakPoint(-18,encinoOakLocal(...p.p)[1]))}):p;
+export const districtPalms=freeze([...palms.filter(p=>!apartmentReservedAt(...p.p,6)&&!southernHouseReservedAt(...p.p,6)&&!ranchReservedAt(...p.p,6)&&!endHouseReservedAt(...p.p,6)&&!twentyVideoReservedAt(...p.p,6)).map(clearNorthRunup).map(clearLosEncinos).map(clearEncinoOak),...sepulvedaApartments.palms,...hayvenhurstHouse.palms]);
 
 // Constant-time neighbourhood lookup. Cars and walkers only test nearby stems;
 // crowns are airy scenery, rather than invisible solid cylinders from the sky.

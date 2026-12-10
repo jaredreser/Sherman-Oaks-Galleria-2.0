@@ -6,6 +6,7 @@ import {wildernessBounds,wildernessGeneralStore,wildernessReservedArea,wildernes
 import {createWildernessSettlement} from './wilderness-settlement.mjs';
 import {ridgeVertex} from './distant-ridge-plan.mjs';
 import {losEncinosParkContains,losEncinosReservedAt,losEncinosParkHeight,losEncinosGroundBlocked,losEncinosFlightHeight} from './los-encinos-plan.mjs';
+import {encinoOakReservedAt,encinoOakGroundBlocked,encinoOakFlightHeight} from './encino-oak-plan.mjs';
 // Keep the visitor beside the marker and DeLorean, while making the welcoming
 // general-store frontage the first view on arrival and Return to trail.
 export const wildernessArrival=Object.freeze({...trailArrival,target:wildernessGeneralStore.entrance,pitch:.02});
@@ -39,12 +40,13 @@ for(let attempt=0;trees.length<290&&attempt<12000;attempt++){
 // Filtering after generation preserves every other tree's seeded position/form.
 for(let i=trees.length-1;i>=0;i--){
  const t=trees[i],canopy=6.5*t.size;
- if(losEncinosReservedAt(t.x,t.z,canopy)||losEncinosTrailReservedAt(t.x,t.z,canopy))trees.splice(i,1);
+ if(losEncinosReservedAt(t.x,t.z,canopy)||losEncinosTrailReservedAt(t.x,t.z,canopy)||encinoOakReservedAt(t.x,t.z,canopy))trees.splice(i,1);
 }
 export const wildernessTrees=Object.freeze(trees);
 
 export function wildernessHeightAt(gx,gz,previous=0,options={}){
  if(!Number.isFinite(gx)||!Number.isFinite(gz)||!inRect(gx,gz,wildernessBounds))return null;
+ if(encinoOakGroundBlocked(gx,gz,previous,options.bodyHeight??1.64,'wilderness'))return null;
  return losEncinosParkContains(gx,gz)?losEncinosParkHeight(gx,gz,previous,options)??null:0;
 }
 
@@ -57,6 +59,7 @@ for(const tree of trees){
  buckets.get(k).push(tree);
 }
 export function wildernessObstacle(gx,gz,height=0,margin=0){
+ if(encinoOakGroundBlocked(gx,gz,height,0,'wilderness',margin))return true;
  if(losEncinosGroundBlocked(gx,gz,height,0,margin))return true;
  if(height<-.3||height>8||!Number.isFinite(gx)||!Number.isFinite(gz))return false;
  if(wildernessSettlementObstacle(gx,gz,height,margin))return true;
@@ -77,7 +80,7 @@ export function wildernessObstacle(gx,gz,height=0,margin=0){
 // buckets also keep canopy probes local instead of scanning the whole forest.
 export function wildernessSolidHeight(gx,gz){
  if(!Number.isFinite(gx)||!Number.isFinite(gz)||!inRect(gx,gz,wildernessBounds))return Infinity;
- let top=Math.max(wildernessSettlementSolidHeight(gx,gz),losEncinosFlightHeight(gx,gz)??0);
+ let top=Math.max(wildernessSettlementSolidHeight(gx,gz),losEncinosFlightHeight(gx,gz)??0,encinoOakFlightHeight(gx,gz,{era:'wilderness'})??0);
  if(Math.abs(gx-trailSign.x)*SCALE<=trailSign.width/2&&Math.abs(gz-trailSign.z)*SCALE<=trailSign.depth/2)top=Math.max(top,trailSign.y+trailSign.height/2);
  const cx=Math.floor(gx/cell),cz=Math.floor(gz/cell);
  for(let ix=cx-1;ix<=cx+1;ix++)for(let iz=cz-1;iz<=cz+1;iz++){

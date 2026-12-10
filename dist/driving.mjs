@@ -32,6 +32,7 @@ import {montanaVanSpec,montanaBankVehicleBlocked} from './montana-bank-plan.mjs'
 import {executiveParkingHeight,executiveParkingCeiling,executiveParkedCars} from './executive-parking-plan.mjs';
 import {neighborhoodGroundBlocked} from './neighborhood-infill-plan.mjs';
 import {genestaParkVehicleBlocked} from './genesta-park-plan.mjs';
+import {encinoOakVehicleBlocked} from './encino-oak-plan.mjs';
 import {northRetailHeight,northRetailCeiling} from './north-retail-plan.mjs';
 import {twentyVideoHeight,twentyVideoCeiling} from './twenty-video-plan.mjs';
 import {losEncinosParkContains,losEncinosParkHeight,losEncinosCeiling} from './los-encinos-plan.mjs';
@@ -160,6 +161,7 @@ function groundBuilding(x,z,modern){
 // x and z use the original tracing grid. Heights, velocities and car dimensions use metres.
 function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=false,bodyHeight=defaultBody.height,ignoreRamp=false,ignoreDamLaunch=false,ignoreBleacher=null){
  if(blocked(x,z,wilderness?0:previous))return null;
+ if(encinoOakVehicleBlocked(x,z,previous,bodyHeight,wilderness?'wilderness':modern?'modern':'brick'))return null;
  if(losEncinosParkContains(x,z)){
   if(!wilderness&&districtPalmGroundBlocked(x,z,previous,bodyHeight,.04))return null;
   return losEncinosParkHeight(x,z,previous,{vehicle:true,bodyHeight})??null;

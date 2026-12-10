@@ -1,6 +1,6 @@
 import {valleyTributes} from './valley-tributes.mjs';
 
-const eraLabels={brick:'1980s',photo:'1990s',modern:'2000s'};
+const eraLabels={brick:'1980s',photo:'1990s',modern:'2000s',wilderness:'1880s'};
 export function createTributeReader($,progress,open,onRead=()=>{}){
  const guide=$('tribute-list'),button=$('tribute-action');
  let near=null,selected=null;

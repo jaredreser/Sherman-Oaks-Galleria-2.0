@@ -151,7 +151,7 @@ export const explorationCatalog=Object.freeze({
   ...shopInteractions,
   interaction('browse-electronics','Browse Robinson’s electronics','At the electronics counter, choose Browse shelves.',classic,'shops'),
   interaction('read-galleria-history','Read the Galleria history','Find the history wall and open its story.',classic),
-  interaction('read-valley-story','Read a Valley story','Find a tribute display and choose Read about its subject.',developed),
+  interaction('read-valley-story','Read a Valley story','Find a tribute display and choose Read about its subject.',[...developed,'wilderness']),
   interaction('read-los-encinos','Read the Los Encinos history','Follow the trail north from Ventura and read either park sign.',[...developed,'wilderness']),
   interaction('greet-protector','Greet Protector 101','Approach the robot at Incredible Machine and choose Greet the bot.',classic),
   interaction('window-seat','Sit at the window booth','Find the McDonald’s window booth and choose Sit at window.',classic),

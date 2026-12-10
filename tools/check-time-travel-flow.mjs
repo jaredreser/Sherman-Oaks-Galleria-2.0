@@ -65,6 +65,7 @@ import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 import {basinStops,basinLocationAt,basinDamCeiling} from '../dist/sepulveda-basin-plan.mjs';
 import {regionalAccessStops,regionalAccessRoadAt} from '../dist/regional-access-plan.mjs';
 import {genestaPark,genestaParkContains} from '../dist/genesta-park-plan.mjs';
+import {encinoOakGroundBlocked} from '../dist/encino-oak-plan.mjs';
 import * as hayvenhurstReveal from '../dist/hayvenhurst-reveal.mjs';
 import {setHudProperty,setHudAttribute} from '../dist/hud-updates.mjs';
 import {createCompass} from '../dist/compass.mjs';
@@ -206,6 +207,7 @@ function harness(){
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,explorationCatalog,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
+  encinoOakGroundBlocked,encinoOakModel:null,
   camera:new T.PerspectiveCamera(69,4/3,.14,2250),pointer:null,strafeMouse:false,lookGesture:createLookGesture(),lookDelta,touchLookSettings:{invertTouch:()=>false},
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,setHudProperty,setHudAttribute,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,

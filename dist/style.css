@@ -85,6 +85,7 @@ html,body{margin:0;height:100%}
 #galleria-window dialog::backdrop{background:#102a24a1}
 #galleria-window .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 #galleria-window .panel-head h2{font:italic 36px/1.1 Georgia,serif;letter-spacing:-.045em}
+#galleria-window .panel-head #close{flex:none;min-width:44px;min-height:44px}
 #galleria-window .eyebrow{font-size:10px;font-weight:700;color:var(--ink);letter-spacing:.16em;margin-bottom:5px}
 #galleria-window .level-tabs{display:flex;border-bottom:1px solid #98a292;gap:5px;padding-bottom:8px}
 #galleria-window .level-tabs button{padding:7px 13px;font-size:14px;border-radius:2px}
@@ -470,6 +471,6 @@ html,body{margin:0;height:100%}
 #galleria-window #tribute-guide li small{flex-shrink:0;font-size:13px;color:#48594f}
 #galleria-window #tribute-content{max-width:57ch;font-size:17px;line-height:1.6}
 #galleria-window #tribute-story{margin:0 0 1em}
-#galleria-window #tribute-source{color:#315447;text-decoration:underline;text-underline-offset:3px;font-size:15px}
-#galleria-window #tribute-extra-sources a{display:block;margin-top:.6em;color:#315447;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+#galleria-window #tribute-source{display:flex;align-items:center;min-height:44px;color:#315447;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+#galleria-window #tribute-extra-sources a{display:flex;align-items:center;min-height:44px;margin-top:.6em;color:#315447;text-decoration:underline;text-underline-offset:3px;font-size:15px}
 @media(max-width:535px){#galleria-window #tribute-guide li{display:block}#galleria-window #tribute-guide li small{display:block;margin-top:3px}}

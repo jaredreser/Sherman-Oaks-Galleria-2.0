@@ -3,15 +3,20 @@ import {mallDisplays,buildMallDisplay} from './tribute-mall-and-service.mjs';
 import {roadsideDisplays,buildRoadsideDisplay} from './tribute-residential-and-roadside.mjs';
 import {plazaDisplays,buildPlazaDisplay} from './tribute-plaza-rooftop-and-ranch.mjs';
 import {recreationDisplays,buildRecreationDisplay} from './tribute-antiques-and-ballfields.mjs';
+import {heritageDisplays,buildHeritageDisplay} from './tribute-valley-heritage.mjs';
 import {tributeHistories} from './tribute-history.mjs';
+import {valleyHeritageHistories} from './valley-heritage-history.mjs';
+import {encinoOakTribute} from './encino-oak-plan.mjs';
 import {createTributeKit} from './tribute-kit.mjs';
 import {world,grid} from './plan.mjs';
 import {worldDamage,preservesDamageSupport} from './world-damage.mjs';
 import {liberaceHouse} from './liberace-house-plan.mjs';
 
-const sets=[[mallDisplays,buildMallDisplay],[roadsideDisplays,buildRoadsideDisplay],[plazaDisplays,buildPlazaDisplay],[recreationDisplays,buildRecreationDisplay]];
+const histories={...tributeHistories,...valleyHeritageHistories};
+const sets=[[mallDisplays,buildMallDisplay],[roadsideDisplays,buildRoadsideDisplay],[plazaDisplays,buildPlazaDisplay],[recreationDisplays,buildRecreationDisplay],
+ [heritageDisplays,buildHeritageDisplay],[[encinoOakTribute],null]];
 export const valleyTributes=sets.flatMap(([locations,build])=>locations.map(location=>({
- ...location,...tributeHistories[location.id],build,
+ ...location,...histories[location.id],build,
  discovery:location.id==='liberace'?liberaceHouse.discovery.id:'tribute-'+location.id
 })));
 
@@ -23,7 +28,7 @@ export function createValleyTributes(parent,batch){
   const [x,z]=world(t.p),origin=new T.Vector3(x,t.y,z);
   const aim=new T.Vector3(...t.aim).applyAxisAngle(up,t.yaw).add(origin);
   targets.set(t.id,aim);
-  if(t.id==='liberace')continue; // The pool and keyboard are already part of the house.
+  if(t.id==='liberace'||t.external)continue; // Existing landmarks own their geometry and era state.
   const group=new T.Group();group.name='Valley tribute · '+t.title;group.userData.tributeId=t.id;
   group.position.copy(origin);group.rotation.y=t.yaw;objects.add(group);roots.set(t.id,group);
   t.build(t.id,createTributeKit(group));
@@ -35,7 +40,6 @@ export function createValleyTributes(parent,batch){
  // Run only near a candidate and only while the player can actually see the set.
  // Ignore clear glazing, but allow closed walls, vehicles and shrubs to hide a prop.
  function find(camera,era,player,scene,ownCar){
-  if(era==='wilderness')return null;
   camera.updateMatrixWorld();
   for(const t of valleyTributes){
    if(!t.eras.includes(era))continue;
