@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
 import {SCALE,world} from '../dist/plan.mjs';
 import {createWilderness,wildernessTrees,wildernessHeightAt,wildernessObstacle,wildernessArrival,wildernessBounds,wildernessCarHome,wildernessSolidHeight} from '../dist/wilderness.mjs';
-import {wildernessCabins,wildernessTipis,wildernessGeneralStore,wildernessCreek,wildernessRiver,distanceToWildernessPath,wildernessLocal,wildernessPoint,wildernessStoreBoxes} from '../dist/wilderness-plan.mjs';
+import {wildernessCabins,wildernessTipis,wildernessTuleDwellings,wildernessGeneralStore,wildernessCreek,wildernessRiver,distanceToWildernessPath,wildernessLocal,wildernessPoint,wildernessStoreBoxes} from '../dist/wilderness-plan.mjs';
 import {createDriveState,carContains,carExitPoint,canEnterCar} from '../dist/driving.mjs';
 import {venturaTrailZ,venturaTrailHalfWidth,trailSign} from '../dist/ventura-trail.mjs';
 import {createMallLighting} from '../dist/mall-lighting.mjs';
@@ -12,7 +12,8 @@ for(const point of [[west,north],[east,south],[200,200],wildernessArrival.p])ass
 for(const point of [[west-.01,north],[east,south+.01],[NaN,0]])assert.equal(wildernessHeightAt(...point),null);
 assert(wildernessTrees.length>100&&wildernessTrees.length<400,'The expanded landscape retains oak groves with substantially fewer than the previous 570 trees.');
 assert.equal(wildernessCabins.length,10,'Exactly ten cabins populate the landscape');
-assert.equal(wildernessTipis.length,10,'Exactly ten teepees populate the landscape');
+assert.equal(wildernessTipis.length,4,'Four of the existing teepees remain');
+assert.equal(wildernessTuleDwellings.length,6,'Six traditional tule domes join the landscape');
 assert.equal(distanceToWildernessPath(...wildernessCreek.points.at(-1),wildernessRiver.points),0,'The tributary joins the natural LA River');
 assert(distanceToWildernessPath(...wildernessArrival.p,wildernessCreek.points)<20,'The creek passes near the arrival');
 // The natural arrival is on the trail, three metres south of the readable sign.
@@ -31,7 +32,7 @@ assert(door,'The 1800s DeLorean has a clear door and exit');
 assert(canEnterCar(timeMachine,...door.p,door.height));
 assert(Math.hypot(timeMachine.x-arrivalX,timeMachine.z-arrivalZ)*SCALE<5,'The time machine is visibly beside the arrival');
 assert(!carContains(timeMachine,arrivalX,arrivalZ,0,.3),'The visitor never spawns inside the car');
-for(const object of [...wildernessCabins,...wildernessTipis]){
+for(const object of [...wildernessCabins,...wildernessTipis,...wildernessTuleDwellings]){
  assert(wildernessObstacle(...object.p,0),'The visible '+object.id+' blocks ground movement');
  assert(!wildernessObstacle(...object.p,(object.poleHeight??object.height)+1),'No invisible wall extends above '+object.id);
  assert(wildernessSolidHeight(...object.p)>2,'Flight sees the visible '+object.id);
@@ -111,7 +112,7 @@ assert(Math.abs(screen.x)<.1&&Math.abs(screen.y)<.5&&screen.z<1,'The store sign 
 // A building counts as visible if any upper-body sample is unobstructed from
 // the arrival. Turning in place is allowed; no map movement is needed.
 const viewRay=new T.Raycaster(),eye=new T.Vector3(wx,1.64,wz);
-let visibleCabins=0,visibleTipis=0;
+let visibleCabins=0,visibleTipis=0,visibleTuleDwellings=0;
 function canSee(object){
  const samples=[[0,0,object.wallHeight?3.15:object.height*.65],[object.width?object.width*.30:object.radius*.45,0,object.wallHeight?2.45:object.height*.45],[-(object.width?object.width*.30:object.radius*.45),0,object.wallHeight?2.45:object.height*.45]];
  return samples.some(([dx,dz,h])=>{
@@ -124,8 +125,9 @@ function canSee(object){
 }
 for(const cabin of wildernessCabins)if(canSee(cabin))visibleCabins++;
 for(const tipi of wildernessTipis)if(canSee(tipi))visibleTipis++;
-assert(visibleCabins+visibleTipis>=14,'Most cabins and teepees are visible from the arrival: '+visibleCabins+' cabins and '+visibleTipis+' teepees');
-console.log('Arrival sightlines:',visibleCabins,'of 10 cabins and',visibleTipis,'of 10 teepees visible without moving.');
+for(const dwelling of wildernessTuleDwellings)if(canSee(dwelling))visibleTuleDwellings++;
+assert(visibleCabins+visibleTipis+visibleTuleDwellings>=14,'Most cabins and shelters are visible from the arrival: '+visibleCabins+' cabins, '+visibleTipis+' teepees and '+visibleTuleDwellings+' tule dwellings');
+console.log('Arrival sightlines:',visibleCabins,'of 10 cabins,',visibleTipis,'of 4 teepees and',visibleTuleDwellings,'of 6 tule dwellings visible without moving.');
 
 const litScene=new T.Scene(),renderer={shadowMap:{}},apply=createMallLighting(litScene,renderer);
 const [hemi,sun,,fill,sky]=litScene.children;
@@ -155,4 +157,4 @@ assert.equal(fill.intensity,modern.fill);assert.equal(hemi.groundColor.getHex(),
 assert(sun.target.position.equals(modern.target),'Returning to the modern era restores its shadow coverage.');
 assert.equal(sky.material,dayAtmosphere);
 assert.equal(sky.material.uniforms.night.value,0);
-console.log('Verified sparse oak landscape, ten cabins, ten teepees, connected creek, nearby DeLorean, walkable general store, clear dirt path, trail-side arrival, visible collisions, natural sunlight and modern lighting restoration.');
+console.log('Verified sparse oak landscape, ten cabins, four teepees, six tule dwellings, connected creek, nearby DeLorean, walkable general store, clear dirt path, trail-side arrival, visible collisions, natural sunlight and modern lighting restoration.');

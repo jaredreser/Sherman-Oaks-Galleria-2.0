@@ -41,7 +41,7 @@ export function createProgressUI({button,content,catalog={},regions=[]}){
  button.setAttribute('aria-controls','panel');
  const buttonText=element('span','progress-meter-label'),buttonBar=bar();
  button.replaceChildren(buttonText,buttonBar.track);
- const reward=createDiscoveryReward({button});
+ const reward=createDiscoveryReward({button,catalog});
 
  const overview=element('div','progress-overview');
  const heading=element('h3','progress-summary');

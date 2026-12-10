@@ -4,15 +4,19 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {explorationCatalog,explorationRegions} from '../dist/exploration-catalog.mjs';
 const [outputPath,base='./',drivingPath,ropePath]=process.argv.slice(2);
 assert(outputPath&&drivingPath&&ropePath,'Provide output, base URL, driving fixture and rope fixture paths');
 const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
 const styles=[...html.matchAll(/<link\s+rel="stylesheet"\s+href="\.\/([^"]+)"/g)].map(m=>m[1]);
 assert(styles.includes('mobile-controls.css')&&styles.includes('graphics-recovery.css'),'Review all current production styles');
-const paths=['index.html','walk.mjs','graphics-settings.mjs','touch-look-settings.mjs','touch-controls.mjs','controls-guide.mjs',...styles];
+const paths=['index.html','walk.mjs','graphics-settings.mjs','touch-look-settings.mjs','touch-controls.mjs','controls-guide.mjs','compass.mjs','hud-updates.mjs','discovery-reward.mjs','progress-ui.mjs','exploration-progress.mjs','exploration-catalog.mjs',...styles];
 const files=Object.fromEntries(await Promise.all(paths.map(async name=>[name,await readFile(new URL('../dist/'+name,import.meta.url),'utf8')])));
 const drivingText=await readFile(drivingPath,'utf8'),ropeText=await readFile(ropePath,'utf8');
 const fixtures={driving:JSON.parse(drivingText),rope:JSON.parse(ropeText)};
+const samples=Object.entries(explorationCatalog).filter(([group])=>['areas','props','eggs','interactions'].includes(group)).flatMap(([group,entries])=>entries.map(item=>({group,id:item.id,label:item.label})));
+fixtures.catalog=explorationCatalog;fixtures.regions=explorationRegions;
+fixtures.discovery={single:samples.find(item=>item.id==='classic-atrium'),long:[...samples].sort((a,b)=>b.label.length-a.label.length).slice(0,2),burst:['classic-atrium','food-court','van-nuys-airport'].map(id=>samples.find(item=>item.id===id))};
 const hashes=Object.fromEntries(Object.entries({...files,'fixture:driving':drivingText,'fixture:rope':ropeText}).map(([name,text])=>[name,createHash('sha256').update(text).digest('hex')]));
 function controller(name){
  const source=files['walk.mjs'],start=source.indexOf('function '+name+'(');assert(start>=0,'Missing '+name);
@@ -38,17 +42,22 @@ const production={openPanel:controller('openPanel'),recovery:controller('showGra
 const body=html.slice(html.indexOf('<main'),html.indexOf('</main>')+7);assert(body.endsWith('</main>'));
 const css=styles.map(name=>files[name]).join('\n');
 const sizes=[{width:1366,height:768,touch:false},{width:390,height:844,touch:true},{width:320,height:640,touch:true},{width:768,height:1024,touch:true},{width:844,height:390,touch:true},{width:932,height:430,touch:true}];
-const states=['ordinary','drive','flight','gym','graphics','controls','recovery'];
+const states=['ordinary','drive','flight','gym','discovery','discovery-long','graphics','controls','recovery'];
 
 async function frameBoot(hashes,production,fixtures){
  try{
   const loaded={};
-  for(const name of ['graphics-settings.mjs','touch-look-settings.mjs','touch-controls.mjs','controls-guide.mjs']){
+  for(const name of ['graphics-settings.mjs','touch-look-settings.mjs','touch-controls.mjs','controls-guide.mjs','compass.mjs','discovery-reward.mjs','progress-ui.mjs','exploration-progress.mjs']){
    const url=new URL('./'+name,document.baseURI).href,response=await fetch(url);if(!response.ok)throw Error(name+' returned '+response.status);
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
    if(digest!==hashes[name])throw Error(name+' changed after fixture generation');loaded[name]=await import(url);
   }
   const root=document.getElementById('galleria-window'),$=id=>root.querySelector('#'+id),panel=$('panel'),canvas=$('walk');
+  const compass=loaded['compass.mjs'].createCompass({element:$('compass'),direction:$('compass-direction'),bearing:$('compass-bearing')});
+  const journal=loaded['exploration-progress.mjs'].createExplorationProgress({catalog:fixtures.catalog,storage:null});
+  const progressUI=loaded['progress-ui.mjs'].createProgressUI({button:$('progress-meter'),content:$('progress-content'),catalog:fixtures.catalog,regions:fixtures.regions});
+  progressUI.render(journal.snapshot());
+  const discover=entries=>{for(const item of entries){journal.discover(item.group,item.id);progressUI.render(journal.snapshot())}};
   const saved=new Map(),storage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)};
   const graphicsSettings=loaded['graphics-settings.mjs'].createGraphicsSettings({content:$('graphics-content'),button:$('graphics'),storage,onChange(){}});
   const createTouchLookSettings=options=>loaded['touch-look-settings.mjs'].createTouchLookSettings({...options,storage});
@@ -62,6 +71,7 @@ async function frameBoot(hashes,production,fixtures){
   }
   const initialMoves=[...root.querySelectorAll('[data-move]')].map(node=>({node,hidden:node.hidden,label:node.getAttribute('aria-label'),title:node.title,text:node.textContent}));
   const reset=()=>{
+   journal.reset();progressUI.render(journal.snapshot());compass.update(0);
    for(const name of ['driving','driving-flight','climbing','graphics-paused'])root.classList.remove(name);
    for(const [id,props] of initialProperties)for(const [key,value] of Object.entries(props))$(id)[key]=value;
    for(const id of ['loading','graphics-recovery','car-controls','flight-controls','vehicle-power-controls','gym-rope-controls','bike-controls','tower-controls','lift-controls'])$(id).hidden=true;
@@ -76,11 +86,15 @@ async function frameBoot(hashes,production,fixtures){
    reset();
    if(name==='drive'||name==='flight')apply(fixtures.driving.find(row=>row.id===(name==='flight'?'airwolf':'ferrari')));
    if(name==='gym')apply(fixtures.rope.find(row=>row.id==='rope-climbing'));
+   if(name==='drive')compass.update(Math.PI/2);
+   if(name==='flight')compass.update(Math.PI*1.25);
+   if(name==='discovery')discover([fixtures.discovery.single]);
+   if(name==='discovery-long')discover(fixtures.discovery.long);
    if(name==='graphics')api.openPanel('graphics');
    if(name==='controls')api.openPanel('controls');
    if(name==='recovery')api.showGraphicsRecovery({phase:'unavailable'});
   }
-  reset();window.mobileReview={...api,root,$,panel,canvas,graphicsSettings,state,saved,releases:()=>releases,reloadTouchChoice:()=>createTouchLookSettings({select:$('touch-look-mode').cloneNode(true),status:document.createElement('p'),defaultMode:'camera'}).mode()};
+  reset();window.mobileReview={...api,root,$,panel,canvas,graphicsSettings,state,saved,compass,discover,discoverySamples:fixtures.discovery,rewardDuration:loaded['discovery-reward.mjs'].DISCOVERY_REWARD_MS,releases:()=>releases,reloadTouchChoice:()=>createTouchLookSettings({select:$('touch-look-mode').cloneNode(true),status:document.createElement('p'),defaultMode:'camera'}).mode()};
   await document.fonts.ready;parent.postMessage({type:'mobile-review-ready',modules:Object.keys(loaded)},'*');
  }catch(error){parent.postMessage({type:'mobile-review-ready',error:String(error.stack||error)},'*')}
 }
@@ -123,6 +137,22 @@ function runReview(sizes,states,body,css,base,hashes,production,fixtures,bootSou
    for(let j=i+1;j<headerNodes.length;j++)check(!overlap(rect(node),rect(headerNodes[j])),label(node)+' overlaps '+label(headerNodes[j]));
   }
   const modal=api.panel.open;
+  const compass=$('compass');
+  if(!modal){
+   check(visible(compass),'Facing compass is hidden');check(contains(viewRect,rect(compass)),'Facing compass outside scene');
+   check($('compass-direction').scrollWidth<=$('compass-direction').clientWidth+1,'Compass direction clips');
+   check(compass.getAttribute('role')==='img'&&!compass.hasAttribute('aria-live'),'Heading must have a readable, non-live accessible label');
+   for(const id of ['car-controls','gym-rope-controls','touch-look-hint'])if(visible($(id)))check(!overlap(rect(compass),rect($(id))),'Facing compass overlaps '+id);
+  }
+  if(state.startsWith('discovery')){
+   const badge=root.querySelector('.discovery-reward'),expected=state==='discovery-long'?api.discoverySamples.long:[api.discoverySamples.single];
+   check(visible(badge),'Named discovery badge hidden');check(contains(win,rect(badge)),'Named discovery outside viewport');
+   check(badge.scrollWidth<=badge.clientWidth+1,'Named discovery horizontal overflow');
+   const names=[...badge.querySelectorAll('.discovery-names>span')].map(node=>node.textContent);
+   check(JSON.stringify(names)===JSON.stringify(expected.map(item=>item.label)),'Badge does not show the exact earned catalog names');
+   check(badge.getAttribute('aria-hidden')==='true'&&root.querySelector('.discovery-announcement').getAttribute('role')==='status','Discovery has one accessible announcement');
+   if(visible(pad))check(!overlap(rect(pad),rect(badge)),'Named discovery overlaps movement buttons');
+  }
   const targetNodes=modal?[...api.panel.querySelectorAll('button,select,summary,.graphics-option')].filter(visible):[...mast.querySelectorAll('button,select'),...root.querySelectorAll('footer button'),...view.querySelectorAll('button')].filter(visible);
   const targets=targetNodes.map(node=>({id:label(node),...rect(node)}));
   for(const target of targets){
@@ -171,11 +201,23 @@ function runReview(sizes,states,body,css,base,hashes,production,fixtures,bootSou
    }
   }
   await closePanel();
-  const receipt={status:[...rows,...interactions].some(row=>row.errors.length)?'FAIL':'PASS',scope:'Production HTML, all linked stylesheets, real Graphics/Controls/touch settings modules, actual openPanel/recovery/guard bindings and production-controller HUD fixtures. One sequential native iframe. Coarse-pointer media conditions explicitly simulated for phone sizes; production CSS declarations unchanged. No WebGL, native iPhone menus, device safe-area inset or performance measurement.',stylesheets:styles,viewports:sizes.length,layoutCases:rows.length,interactionCases:interactions.length,sourceHashes:hashes,rows,interactions};
+  resize(sizes[1]);
+  const api=frame.contentWindow.mobileReview,errors=[];api.state('ordinary');
+  const directions=['N','NE','E','SE','S','SW','W','NW'];
+  for(let i=0;i<directions.length;i++){api.compass.update(i*Math.PI/4);if(api.$('compass-direction').textContent!==directions[i])errors.push('Live heading '+directions[i]+' missing')}
+  api.discover(api.discoverySamples.burst.slice(0,2));await settle();
+  const shown=()=>[...api.root.querySelectorAll('.discovery-names>span')].map(node=>node.textContent);
+  const first=shown();api.discover(api.discoverySamples.burst.slice(2));await settle();
+  if(JSON.stringify(shown())!==JSON.stringify(first))errors.push('A new discovery replaced a still-readable badge');
+  await new Promise(resolve=>setTimeout(resolve,api.rewardDuration+80));
+  if(JSON.stringify(shown())!==JSON.stringify(api.discoverySamples.burst.slice(2).map(item=>item.label)))errors.push('Queued discovery name did not appear after the first badge');
+  if(!api.root.querySelector('.discovery-announcement').textContent.includes(api.discoverySamples.burst[2].label))errors.push('Queued discovery was not announced');
+  interactions.push({...sizes[1],state:'live-compass-and-queued-discoveries',errors});completed++;
+  const receipt={status:[...rows,...interactions].some(row=>row.errors.length)?'FAIL':'PASS',scope:'Production HTML, all linked stylesheets, real Graphics/Controls/touch settings, compass, exploration progress UI and discovery reward modules, actual openPanel/recovery/guard bindings and production-controller HUD fixtures. Exact discovered catalog labels, named completion and queued-burst logic are also checked by check-discovery-reward.mjs. One sequential native iframe. Coarse-pointer media conditions explicitly simulated for phone sizes; production CSS declarations unchanged. No WebGL, native iPhone menus, device safe-area inset or performance measurement.',stylesheets:styles,viewports:sizes.length,layoutCases:rows.length,interactionCases:interactions.length,sourceHashes:hashes,rows,interactions};
   clearTimeout(deadline);clearTimeout(startup);finished=true;results.textContent=JSON.stringify(receipt,null,2);summary.textContent=receipt.status+' · '+rows.length+' layouts · '+interactions.length+' native input checks';
   const show=async()=>{await closePanel();resize(sizes[Number(viewport.value)]);frame.contentWindow.mobileReview.state(stateSelect.value)};
   viewport.onchange=()=>show().catch(fail);stateSelect.onchange=()=>show().catch(fail);window.addEventListener('resize',()=>resize(sizes[Number(viewport.value)]));
-  viewport.value='1';stateSelect.value='ordinary';await show();
+  viewport.value='1';stateSelect.value='discovery-long';await show();
  }
  function fail(error){clearTimeout(deadline);clearTimeout(startup);finished=true;summary.textContent='FAIL · '+phase;results.textContent=JSON.stringify({status:'FAIL',phase,error:String(error.stack||error),completed,sourceHashes:hashes},null,2)}
  window.addEventListener('message',event=>{if(event.source!==frame.contentWindow||event.data?.type!=='mobile-review-ready'||ready)return;ready=true;if(event.data.error)fail(event.data.error);else review().catch(fail)});

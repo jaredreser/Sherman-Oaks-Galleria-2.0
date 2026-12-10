@@ -1,0 +1,1204 @@
+{
+  "release": 140,
+  "status": "PASS",
+  "title": "Clear headings, named discoveries, car exits, video lettering and traditional tule dwellings",
+  "sourceComparison": {
+    "siteCommit": "f9341668b59433e1e7bb1ff7e8ab63c968fdb15f",
+    "githubCommit": "1d4d6d44906436af60a437e924f56f7f1617b76a",
+    "githubTree": "a85c409f44deea01e300b2271ed0cd41635088ce",
+    "siteFiles": 860,
+    "githubFiles": 859,
+    "differences": [],
+    "onlySite": [
+      ".openai/hosting.json"
+    ],
+    "onlyGitHub": []
+  },
+  "checks": {
+    "carExit": {
+      "release": 140,
+      "status": "PASS",
+      "successfulExits": 345,
+      "profiles": [
+        "coupe",
+        "sedan",
+        "wagon",
+        "DeLorean",
+        "Ecto-1",
+        "A-Team van",
+        "Turtle van",
+        "Ferris Ferrari",
+        "KITT",
+        "1989 Batmobile",
+        "Optimus Prime",
+        "Ladder Truck 88",
+        "Pink Corvette",
+        "Montana Realty van",
+        "Airwolf"
+      ],
+      "headings": 5,
+      "routes": [
+        "left",
+        "right",
+        "rear",
+        "front",
+        "diagonal"
+      ],
+      "rejected": [
+        "moving",
+        "reversing",
+        "airborne",
+        "hover",
+        "landing",
+        "blocked",
+        "late-obstruction",
+        "not-ready"
+      ],
+      "actualSpaceBinding": true,
+      "actualExitButton": true,
+      "actualSafeExitSelector": true,
+      "actualThreeCamera": true,
+      "actualWalkingFrame": true,
+      "toggleCarSha256": "9be080723e40f745b79bfc71b5ee50eb9277c6dbb4315d40f046afaff24b8d6d",
+      "sourceHashes": {
+        "dist/walk.mjs": "1ab1d5f7c70c5a1d0e9aa23fbb7477d70118c30d2ae64be95b19211aef2eaa67",
+        "dist/driving.mjs": "aac75102d6df8cb5d38b8888dae464ac54f999eceb89d0aa5a61d38e75dbf026",
+        "dist/plan.mjs": "a7392d2e1607d3c8f6ebd68f438a4485a88f69f7e3f4472579c1fcfcf0467f37"
+      }
+    },
+    "compass": {
+      "status": "PASS",
+      "headingCases": 120,
+      "unchangedFrames": 1200,
+      "walkSha256": "1ab1d5f7c70c5a1d0e9aa23fbb7477d70118c30d2ae64be95b19211aef2eaa67",
+      "results": [
+        {
+          "scenario": "walking",
+          "headings": 12,
+          "cameraMatches": 12,
+          "unchangedFrames": 120
+        },
+        {
+          "scenario": "bicycle",
+          "headings": 12,
+          "cameraMatches": 12,
+          "unchangedFrames": 120
+        },
+        {
+          "scenario": "2000s",
+          "headings": 12,
+          "cameraMatches": 12,
+          "unchangedFrames": 120
+        },
+        {
+          "scenario": "1880s",
+          "headings": 12,
+          "cameraMatches": 12,
+          "unchangedFrames": 120
+        },
+        {
+          "scenario": "ordinary-car",
+          "headings": 12,
+          "cameraMatches": 12,
+          "unchangedFrames": 120
+        },
+        {
+          "scenario": "ghost-car",
+          "headings": 12,
+          "cameraMatches": 12,
+          "unchangedFrames": 120
+        },
+        {
+          "scenario": "DeLorean-flight",
+          "headings": 12,
+          "cameraMatches": 12,
+          "unchangedFrames": 120
+        },
+        {
+          "scenario": "Airwolf-flight",
+          "headings": 12,
+          "cameraMatches": 12,
+          "unchangedFrames": 120
+        },
+        {
+          "scenario": "ladder-look",
+          "headings": 12,
+          "cameraMatches": 12,
+          "unchangedFrames": 120
+        },
+        {
+          "scenario": "still-view-bookmark",
+          "headings": 12,
+          "cameraMatches": 12,
+          "unchangedFrames": 120
+        }
+      ],
+      "limitations": [
+        "Camera vectors and HUD state are verified without a browser GPU. Responsive native DOM layout is covered separately by check-mobile-layout.mjs."
+      ]
+    },
+    "traditionalDwellings": {
+      "title": "Traditional tule dwellings: production geometry and collision checks",
+      "shelters": {
+        "tuleDwellings": 6,
+        "retainedTeepees": 4,
+        "timberCabins": 10
+      },
+      "geometry": {
+        "triangles": 3664,
+        "geometryBytes": 305772,
+        "instanceMatrixBytes": 384,
+        "newTextures": 0,
+        "newLights": 0
+      },
+      "roofSamples": 504,
+      "collisionSamples": 768,
+      "reservationSamples": 72,
+      "maxRoofUnderestimate": 0.005757550237783349,
+      "maxRoofOverestimate": 0.19508683421978823,
+      "visibility": "Six hide/show cycles reuse the same mesh, geometry and instance allocation",
+      "sources": {
+        "dist/wilderness-plan.mjs": "32f5d12824d829a8c358b1ad822f682f76e11725b191ff250a3c048208b1ba25",
+        "dist/wilderness-settlement.mjs": "5bddd52e6d7597586958348a57c9cb5a4f8672eef35f861bb8ade6162f8afed1",
+        "dist/wilderness.mjs": "88504cb1af71930377cc9e7132d9e8dd27dd686f0328056d18ac234c1989ad1e",
+        "tools/check-traditional-dwellings.mjs": "1ae924765652e85dcf2ac23ad2e9f636775c61872c3482f90f43d36d6b261a58"
+      }
+    },
+    "videoStore": {
+      "release": 130,
+      "status": "PASS",
+      "scope": "Closed four-sided video shop north of Costco",
+      "integrated": true,
+      "building": [
+        790,
+        -1985,
+        860,
+        -1915
+      ],
+      "lotOutline": [
+        [
+          625,
+          -2010
+        ],
+        [
+          890,
+          -2010
+        ],
+        [
+          890,
+          -1882
+        ],
+        [
+          790,
+          -1882
+        ],
+        [
+          790,
+          -1935
+        ],
+        [
+          625,
+          -1935
+        ]
+      ],
+      "connection": [
+        635,
+        -1935,
+        675,
+        -1870
+      ],
+      "walkingSamples": 312,
+      "driveRoutes": 12,
+      "closedDoorStops": 6,
+      "geometryRays": 290,
+      "signRays": 36,
+      "triangles": 816,
+      "materials": 10,
+      "textures": 1,
+      "signFaces": 4,
+      "stats": {
+        "id": "twenty-video",
+        "closed": true,
+        "signFaces": 4,
+        "artworkMaps": 1
+      },
+      "sourceHashes": {
+        "dist/twenty-video-plan.mjs": "8549f91b2e5b4afa79b9843733ab38bac9833e285c732f53dd1b62ce6959a7cb",
+        "dist/twenty-video.mjs": "72c1d78deba35698fda8d97331d644560180ad5fe6623d8840702d0d59d7e1c1",
+        "tools/check-twenty-video.mjs": "a9e6e5462a9209b4c0a9224215c9df85f527c049bf643fa4594accc110e7b030"
+      }
+    },
+    "responsiveHud": {
+      "status": "PASS",
+      "observedThrough": "Cloud browser production HTML/CSS/module review fixture",
+      "viewports": [
+        [
+          1366,
+          768
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          932,
+          430
+        ]
+      ],
+      "layoutCases": 54,
+      "interactionCases": 6,
+      "layoutFailures": [],
+      "interactionFailures": [],
+      "sourceHashes": {
+        "index.html": "2a9549bd5032ba426ce50860a2e60e9877e6476b513a864bb4bffab06f463afc",
+        "walk.mjs": "1ab1d5f7c70c5a1d0e9aa23fbb7477d70118c30d2ae64be95b19211aef2eaa67",
+        "graphics-settings.mjs": "e6b2287eb2af3e44cb5a11e3cd26cbd41bccbd469584312fd70513ab86527b3b",
+        "touch-look-settings.mjs": "8d32e18e58f260bcddaabc0b2362d3079cf529c93925fc5a0069b0060c84f7e6",
+        "touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+        "controls-guide.mjs": "94f49ccd6509ff12c675af7c2c70a8a3df280b8a540598bbdf451f7d7594b13d",
+        "compass.mjs": "47af37a7992852ac72f2cf2866113433c5a638ef400111ddbff7d235f9ebc8b4",
+        "hud-updates.mjs": "0b32ca7cbd8f4ed246dd8030d2f809c6abe61e808ea0aa517d276e1926cae425",
+        "discovery-reward.mjs": "6ab7f98fb7779076f138a00f232240d5eb89855fcd10a6cc9618b243779a14d9",
+        "progress-ui.mjs": "f34b210162783d5bb5313b5d526131cb81078318b579c4824f62e3954156878d",
+        "exploration-progress.mjs": "f13a79a10596b8cd4f78e99cc659e7dceaaf49e3d54a3a4252a5f10921d06fa3",
+        "exploration-catalog.mjs": "f02227721ef0a33ef2c027d7d3dbc7b89d3f3918aa31a8e313641ad55d5cf5d3",
+        "style.css": "9dd22d50256ea75a207471a71efce689cd0c2519e6b6f0c7a07045bfe2f2e14c",
+        "progress.css": "a547477e01d01a9ee593fc4ed69550a3a4941255a9d0b99cddf6ec72cabc389e",
+        "graphics.css": "73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e",
+        "mobile-controls.css": "0033369539cd6ab93b68ac79f764f1b9a1cd14a6ad804c3fdaa027f1760229c9",
+        "graphics-recovery.css": "b8510fc245e1ecd242e407fed55f05e39a03846736118e90958746115e4594b2",
+        "fixture:driving": "525844f8447536c68513ff0f106ac4a26c733f1f90c6ef64c336cc1123425b01",
+        "fixture:rope": "c09dbc7778f3d8d80c8d4c4c19d4531f7ed523f20c456c720dec0998ccb68396"
+      },
+      "visualReview": [
+        "320x640 long discovery: both names readable, movement pad clear",
+        "Production startup: elevator-court Facing SE 140 degrees",
+        "Production outside bookmark: Facing N 343 degrees"
+      ],
+      "limitations": [
+        "Coarse-pointer media conditions explicitly simulated in native iframe",
+        "Review browser cannot create WebGL",
+        "No physical iPhone, sustained Safari or GPU performance measurement"
+      ],
+      "resolvedDuringReview": "Raised portrait discovery clearance after detecting two long-label overlaps"
+    },
+    "discoveryReward": {
+      "command": "node tools/check-discovery-reward.mjs",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"catalogLabels\":204,\"rewardMilliseconds\":3600,\"burstBatches\":2}\nDiscovery rewards passed: exact catalog names, separate specialty milestones, readable queued bursts, duplicate portal-label coalescing, named completion, quiet restore, fractional gains, modal deferral, background/filming suppression, reset cleanup, repeated-action silence, and no elapsed-time awards.\n"
+    },
+    "explorationUi": {
+      "command": "node tools/check-exploration-ui.mjs",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"areas\":68,\"interactions\":22,\"checklists\":9,\"aggregateCategories\":5,\"totalGoals\":216,\"checks\":[\"real production UI\",\"all objectives and era hints\",\"no manual completion or travel controls\",\"hidden discovery names protected\",\"save/session notices\",\"partial and complete counts\",\"retained old house visits remain hidden until mailbox use\",\"reset\",\"stable disclosures, focus and DOM\",\"quiet unchanged renders\",\"no time-goal language\"],\"browserLayoutVerified\":false}\n"
+    },
+    "skyFallback": {
+      "command": "node tools/check-sky-fallback.mjs",
+      "exitCode": 0,
+      "results": [
+        "51 current neighborhood era crops",
+        "113 exact road-era crops and 20 retained suppression cases",
+        "36 regular era/time crops",
+        "12 Retrowave crops",
+        "19 stale outdoor views suppressed",
+        "75 locked mailbox/house cases",
+        "48 surrounding-view state/crop cases",
+        "Both indoor shops retained in three eras; Christmas views unchanged"
+      ]
+    }
+  },
+  "nativeVisualReview": {
+    "scenes": [
+      {
+        "era": "brick",
+        "sourceModuleDigest": "97efb3380a357f95faed57626f9937e9cdbce8e49a9f6ca88e261b00926229a6",
+        "exporterSha256": "69cee9c3beaa2b1a60f0cf7273059714e2253c26b53e1baf464b7adac663283b",
+        "verifiedSourceModules": 306,
+        "verifiedAssets": 15,
+        "statistics": {
+          "meshes": 1948,
+          "instances": 7217,
+          "lineObjects": 0,
+          "draws": 9122,
+          "records": 1512,
+          "vertices": 5841813,
+          "triangles": 1947271,
+          "lineSegments": 0,
+          "textures": 298,
+          "artworkLoads": 12
+        },
+        "geometrySha256": "1a5f1f3e16e7306e066f3be201b95e9f29edc915541924884d40236148ef6741",
+        "sceneJsonSha256": "fc5c0c2d540f45d1c3cd9fba496fe32473632dc92b8e69d8d057e9828c537f9b",
+        "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af"
+      },
+      {
+        "era": "photo",
+        "sourceModuleDigest": "97efb3380a357f95faed57626f9937e9cdbce8e49a9f6ca88e261b00926229a6",
+        "exporterSha256": "69cee9c3beaa2b1a60f0cf7273059714e2253c26b53e1baf464b7adac663283b",
+        "verifiedSourceModules": 306,
+        "verifiedAssets": 15,
+        "statistics": {
+          "meshes": 1986,
+          "instances": 6973,
+          "lineObjects": 0,
+          "draws": 8915,
+          "records": 1556,
+          "vertices": 6016452,
+          "triangles": 2005484,
+          "lineSegments": 0,
+          "textures": 304,
+          "artworkLoads": 12
+        },
+        "geometrySha256": "b0a0f6e27bc45681794ac0f2ad1a44d427d1107f6e61b42c619f53fcb7c4fc1d",
+        "sceneJsonSha256": "7f465bed36cb48d0cb54560779fc26bef5b4cc1845663a3614a4cd0332a1b709",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57"
+      },
+      {
+        "era": "modern",
+        "sourceModuleDigest": "97efb3380a357f95faed57626f9937e9cdbce8e49a9f6ca88e261b00926229a6",
+        "exporterSha256": "69cee9c3beaa2b1a60f0cf7273059714e2253c26b53e1baf464b7adac663283b",
+        "verifiedSourceModules": 306,
+        "verifiedAssets": 15,
+        "statistics": {
+          "meshes": 1319,
+          "instances": 3220,
+          "lineObjects": 0,
+          "draws": 4525,
+          "records": 1198,
+          "vertices": 4365393,
+          "triangles": 1455131,
+          "lineSegments": 0,
+          "textures": 240,
+          "artworkLoads": 12
+        },
+        "geometrySha256": "25d1e4fb45ea2eb96c4ace445f93da3219c710363d43dd82e8c1345d2e78dbe0",
+        "sceneJsonSha256": "972ab1e5911d4bd2d363581d6303cf6190662f8c28aee3a70d8a7212570b8bd0",
+        "lightingSha256": "e593ee885ba95d8e7a7192e5119f9b42a2b5356e99323f86c00614692012bd57"
+      },
+      {
+        "era": "wilderness",
+        "sourceModuleDigest": "97efb3380a357f95faed57626f9937e9cdbce8e49a9f6ca88e261b00926229a6",
+        "exporterSha256": "69cee9c3beaa2b1a60f0cf7273059714e2253c26b53e1baf464b7adac663283b",
+        "verifiedSourceModules": 306,
+        "verifiedAssets": 4,
+        "statistics": {
+          "meshes": 28,
+          "instances": 3391,
+          "lineObjects": 0,
+          "draws": 3412,
+          "records": 21,
+          "vertices": 698298,
+          "triangles": 232766,
+          "lineSegments": 0,
+          "textures": 4,
+          "artworkLoads": 1
+        },
+        "geometrySha256": "fc630a9a9065c087bce964799bb484d675390c69a6c1eb756e2a949fd785c7d2",
+        "sceneJsonSha256": "79a80dd73e85c6e0001a2010c3bd2b25f1a85bd0c634bd2bcaf81fb97fb5d5d4",
+        "lightingSha256": "d8ea5525e39259f62a42afd20144942f5e8858eda3376ab548e35e8ab3391f17"
+      }
+    ],
+    "frames": [
+      {
+        "id": "twenty-video",
+        "file": "brick-twenty-video-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            178.25,
+            1.64,
+            -664.95
+          ],
+          "look": [
+            198.4,
+            3.7635598243845925,
+            -664.95
+          ],
+          "fov": 72,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "2b72b09c3c5959f2eb0e06e16ec61bc9421a7cbaeafac3fb5c1c73726df9dd22",
+        "era": "brick"
+      },
+      {
+        "id": "costco",
+        "file": "brick-costco-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            136.4,
+            1.64,
+            -559.55
+          ],
+          "look": [
+            176.7,
+            6.004569866399801,
+            -591.17
+          ],
+          "fov": 76,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "acccd2a9704a5a1bc226510fe602754dc8b3ba1382d512b4729c5e302edfbf25",
+        "era": "brick"
+      },
+      {
+        "id": "monarch-stadium",
+        "file": "brick-monarch-stadium-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            399.28,
+            4.6,
+            -709.9
+          ],
+          "look": [
+            331.7,
+            1.0000198745480282,
+            -683.55
+          ],
+          "fov": 76,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "9f8e3d8ef018df29f667843c7a1badbd0c8f3b3a840eb6d1ea57fb8fe8a1abad",
+        "era": "brick"
+      },
+      {
+        "id": "twenty-video",
+        "file": "photo-twenty-video-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            178.25,
+            1.64,
+            -664.95
+          ],
+          "look": [
+            198.4,
+            3.7635598243845925,
+            -664.95
+          ],
+          "fov": 72,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "a77c37599f04106886dc095ca096cffc165e955dad007eafd0288e2de01d6cd3",
+        "era": "photo"
+      },
+      {
+        "id": "costco",
+        "file": "photo-costco-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            136.4,
+            1.64,
+            -559.55
+          ],
+          "look": [
+            176.7,
+            6.004569866399801,
+            -591.17
+          ],
+          "fov": 76,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "1746e6aa42c783ea9de6a35d21349d142ba4672f3257845589585b58a17a665c",
+        "era": "photo"
+      },
+      {
+        "id": "monarch-stadium",
+        "file": "photo-monarch-stadium-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            399.28,
+            4.6,
+            -709.9
+          ],
+          "look": [
+            331.7,
+            1.0000198745480282,
+            -683.55
+          ],
+          "fov": 76,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "8b919d993b045f96eec4c370c3197aee36ab032099ced6fb6290a42034898365",
+        "era": "photo"
+      },
+      {
+        "id": "twenty-video-west-close-140",
+        "file": "photo-twenty-video-west-close-140-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            186.20299999999995,
+            1.64,
+            -664.95
+          ],
+          "look": [
+            198.20299999999997,
+            4.089,
+            -664.95
+          ],
+          "fov": 46,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0,
+          "qa": {
+            "kind": "ground QA close-up",
+            "era": "brick/photo/modern",
+            "source": "twentyVideo.signs.west",
+            "grid": [
+              750.6548387096773,
+              -1950
+            ],
+            "ground": 0,
+            "eyeAboveGround": 1.64,
+            "metresFromArtwork": 12,
+            "outwardNormal": [
+              -1,
+              0
+            ],
+            "purpose": "Complete red-outline/white-center sign with the surrounding facade."
+          }
+        },
+        "sha256": "a0a28691e06ac8bd578b44a725ea55da6c6107d68e13569ad6a98fc045f9529f",
+        "era": "photo"
+      },
+      {
+        "id": "twenty-video-north-close-140",
+        "file": "photo-twenty-video-north-close-140-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            209.25,
+            1.64,
+            -687.9970000000001
+          ],
+          "look": [
+            209.25,
+            4.089,
+            -675.997
+          ],
+          "fov": 46,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0,
+          "qa": {
+            "kind": "ground QA close-up",
+            "era": "brick/photo/modern",
+            "source": "twentyVideo.signs.north",
+            "grid": [
+              825,
+              -2024.3451612903225
+            ],
+            "ground": 0,
+            "eyeAboveGround": 1.64,
+            "metresFromArtwork": 12,
+            "outwardNormal": [
+              0,
+              -1
+            ],
+            "purpose": "Complete red-outline/white-center sign with the surrounding facade."
+          }
+        },
+        "sha256": "04dfe5fbabb7684ffa24893ed242143d97424a731edc4dd9bea733c5ecabd718",
+        "era": "photo"
+      },
+      {
+        "id": "twenty-video-east-close-140",
+        "file": "photo-twenty-video-east-close-140-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            232.29700000000005,
+            1.64,
+            -664.95
+          ],
+          "look": [
+            220.29700000000003,
+            4.089,
+            -664.95
+          ],
+          "fov": 46,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0,
+          "qa": {
+            "kind": "ground QA close-up",
+            "era": "brick/photo/modern",
+            "source": "twentyVideo.signs.east",
+            "grid": [
+              899.3451612903227,
+              -1950
+            ],
+            "ground": 0,
+            "eyeAboveGround": 1.64,
+            "metresFromArtwork": 12,
+            "outwardNormal": [
+              1,
+              0
+            ],
+            "purpose": "Complete red-outline/white-center sign with the surrounding facade."
+          }
+        },
+        "sha256": "cd654016207ba94fc9eff0af29181ae6f309fb911ce3c00d9f52d8e7e24c6ddf",
+        "era": "photo"
+      },
+      {
+        "id": "twenty-video-south-close-140",
+        "file": "photo-twenty-video-south-close-140-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            209.25,
+            1.64,
+            -641.9029999999999
+          ],
+          "look": [
+            209.25,
+            4.089,
+            -653.903
+          ],
+          "fov": 46,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0,
+          "qa": {
+            "kind": "ground QA close-up",
+            "era": "brick/photo/modern",
+            "source": "twentyVideo.signs.south",
+            "grid": [
+              825,
+              -1875.6548387096775
+            ],
+            "ground": 0,
+            "eyeAboveGround": 1.64,
+            "metresFromArtwork": 12,
+            "outwardNormal": [
+              0,
+              1
+            ],
+            "purpose": "Complete red-outline/white-center sign with the surrounding facade."
+          }
+        },
+        "sha256": "883a44d6ae95f54b2a7871f2b8f1abb8ec6a32ad608ff1a56b554905f99978ad",
+        "era": "photo"
+      },
+      {
+        "id": "twenty-video",
+        "file": "modern-twenty-video-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            178.25,
+            1.64,
+            -664.95
+          ],
+          "look": [
+            198.4,
+            3.7635598243845925,
+            -664.95
+          ],
+          "fov": 72,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "ebe15ae3a9bff139b3ae1370365ef0476484a6e0b213888ab61b9715c1f907a8",
+        "era": "modern"
+      },
+      {
+        "id": "costco",
+        "file": "modern-costco-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            136.4,
+            1.64,
+            -559.55
+          ],
+          "look": [
+            176.7,
+            6.004569866399801,
+            -591.17
+          ],
+          "fov": 76,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "a6eba1327e4df63769ae0c4497686fdf6ed23e9c942ef124f5fcccab11cd6d60",
+        "era": "modern"
+      },
+      {
+        "id": "monarch-stadium",
+        "file": "modern-monarch-stadium-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            399.28,
+            4.6,
+            -709.9
+          ],
+          "look": [
+            331.7,
+            1.0000198745480282,
+            -683.55
+          ],
+          "fov": 76,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "c5f993a7a124394467dbb2d51016660d2227d49d337f4aa273fdca2e46389151",
+        "era": "modern"
+      },
+      {
+        "id": "wilderness-arrival-140",
+        "file": "wilderness-wilderness-arrival-140-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -54.87,
+            1.64,
+            115.98989934874182
+          ],
+          "look": [
+            14.031251656969303,
+            3.024638131768561,
+            109.32684354850765
+          ],
+          "fov": 69,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0,
+          "qa": {
+            "kind": "exact production arrival",
+            "era": "wilderness",
+            "source": "wildernessArrival",
+            "grid": [
+              -27,
+              569.1609656411026
+            ],
+            "eyeAboveGround": 1.64,
+            "purpose": "The actual player arrival view in the 1880s, preserving the production target and pitch."
+          }
+        },
+        "sha256": "d9763a7aa066ae2f9b0055cacd2c41782a13de0f6d01b5344b57eb59117e42d1",
+        "era": "wilderness"
+      },
+      {
+        "id": "wilderness-tule-close-140",
+        "file": "wilderness-wilderness-tule-close-140-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -66.85648571702247,
+            1.64,
+            91.12668242617536
+          ],
+          "look": [
+            -71.3,
+            1.058,
+            86.8
+          ],
+          "fov": 44,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0,
+          "qa": {
+            "kind": "ground QA close-up",
+            "era": "wilderness",
+            "source": "valley-tule-dwelling-1",
+            "grid": [
+              -65.66608295813698,
+              488.95704008443664
+            ],
+            "eyeAboveGround": 1.64,
+            "purpose": "Front three-quarter view of the thatched dome, entrance and exterior construction."
+          }
+        },
+        "sha256": "63f3839629178c13a9f0eda52a66ff868be90bd416b07acba6f155e6eb1376c6",
+        "era": "wilderness"
+      },
+      {
+        "id": "wilderness-retained-teepee-close-140",
+        "file": "wilderness-wilderness-retained-teepee-close-140-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -46.07159938247221,
+            1.64,
+            -5.044042841395325
+          ],
+          "look": [
+            -46.5,
+            2.4288000000000003,
+            -13.95
+          ],
+          "fov": 50,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0,
+          "qa": {
+            "kind": "ground QA close-up",
+            "era": "wilderness",
+            "source": "valley-teepee-6",
+            "grid": [
+              1.3819374758961087,
+              178.72889406001508
+            ],
+            "eyeAboveGround": 1.64,
+            "purpose": "One of the retained stylized teepees, including its complete pole silhouette."
+          }
+        },
+        "sha256": "062a291214d46a2bacb1fb2aa13e6b6480f0cc79e792059a2c726c185b05b74c",
+        "era": "wilderness"
+      },
+      {
+        "id": "wilderness-shelter-overview-140",
+        "file": "wilderness-wilderness-shelter-overview-140-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            3.8500000000000014,
+            22,
+            21.4
+          ],
+          "look": [
+            -51.15,
+            2,
+            12.4
+          ],
+          "fov": 48,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0,
+          "qa": {
+            "kind": "elevated QA overview",
+            "era": "wilderness",
+            "source": [
+              "valley-tule-dwelling-5",
+              "valley-teepee-6"
+            ],
+            "eyeAboveGround": 22,
+            "purpose": "Review a new dome and a retained teepee together above low trees and cabins; not a playable bookmark."
+          }
+        },
+        "sha256": "45101f7fb67e81012f06c8ae04d70a01ba8fc4b9829ccfc4bab2ad58da97d195",
+        "era": "wilderness"
+      }
+    ],
+    "renderSize": [
+      1920,
+      1152
+    ],
+    "outputSize": [
+      960,
+      576
+    ],
+    "maskCandidateCount": 14,
+    "maskVisibility": [
+      {
+        "id": "casa-de-cadillac",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      },
+      {
+        "id": "north-coupe",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      },
+      {
+        "id": "motor-inn-777",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      },
+      {
+        "id": "costco",
+        "pixels": 113,
+        "brightPixels": 113,
+        "coverage": 0.00020435474537037037,
+        "boundsPixels": [
+          321,
+          304,
+          337,
+          320
+        ],
+        "sha256": "bb1483b27eca8a57b593c0a6d5afb35c3435d3a3038c4887011000474c33fa5b"
+      },
+      {
+        "id": "valley-college",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      },
+      {
+        "id": "gymnastics-building",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      },
+      {
+        "id": "gymnastics-interior",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      },
+      {
+        "id": "gymnastics-ropes",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      },
+      {
+        "id": "twenty-video",
+        "pixels": 14322,
+        "brightPixels": 14322,
+        "coverage": 0.02590060763888889,
+        "boundsPixels": [
+          322,
+          240,
+          637,
+          339
+        ],
+        "sha256": "424049ff560334a5f9b21e90e963b45443f2902865f985eb2e386ba24eb193f1"
+      },
+      {
+        "id": "courtyard-apartments",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      },
+      {
+        "id": "courtyard-apartments-court",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      },
+      {
+        "id": "monarch-stadium",
+        "pixels": 125,
+        "brightPixels": 125,
+        "coverage": 0.00022605613425925926,
+        "boundsPixels": [
+          513,
+          266,
+          554,
+          270
+        ],
+        "sha256": "76e111c71ababd1f0290a9b0deaeb8c258a895101f17ed25d7bcd6ef3ade8e9a"
+      },
+      {
+        "id": "castle-river-bridge",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      },
+      {
+        "id": "imperial-rooftop",
+        "pixels": 0,
+        "brightPixels": 0,
+        "coverage": 0.0,
+        "boundsPixels": null,
+        "sha256": "c7fca63bc952d68083141717a9395ed87e931faa46040b90778999753dc0c5c8"
+      }
+    ],
+    "refreshedFallbackViews": [
+      "twenty-video",
+      "costco",
+      "monarch-stadium"
+    ],
+    "refreshedFallbackCells": 9,
+    "packedFiles": [
+      {
+        "file": "photo-views/twenty-video.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "rms": 3.6568,
+        "sha256": "4eaba6e4c920caac4db9e397889b56aa9abee2abc5292ef029d32ca8df5ab17b",
+        "bytes": 109250
+      },
+      {
+        "file": "photo-views/twenty-video.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "rms": 4.4421,
+        "sha256": "3ec58eae1a162aa603106520102d8db078b8792f977875cab2ac47987fa61b6a",
+        "bytes": 41742
+      },
+      {
+        "file": "photo-views/costco.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "rms": 2.4873,
+        "sha256": "02660a2b9998e874f99e83a98584f5e5f48fe43ba67602a998a88305da73f0d0",
+        "bytes": 112302
+      },
+      {
+        "file": "photo-views/costco.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "rms": 3.3975,
+        "sha256": "f1b0a125915616c52fdb7a7c6c3e83cc49285716e55f64c0a3c9cc97d1c838fd",
+        "bytes": 41952
+      },
+      {
+        "file": "photo-views/monarch-stadium.webp",
+        "size": [
+          2880,
+          576
+        ],
+        "rms": 2.6853,
+        "sha256": "b41b678f8584211c61b7f5e1ecc7285065b6a3a1711380a89c14edabb4f0b24f",
+        "bytes": 172886
+      },
+      {
+        "file": "photo-views/monarch-stadium.avif",
+        "size": [
+          1440,
+          288
+        ],
+        "rms": 3.1328,
+        "sha256": "43e903b5b4cce2292251cc0491568c66b6ba6f10cc762b5fc1fa05895039816d",
+        "bytes": 54103
+      }
+    ],
+    "reviewed": [
+      "Four video-store sign faces show red outlines around white letters",
+      "Tule close-up: broad dome, layered reed color, curved doorway and closed mat",
+      "Wilderness overview: six domes and four retained teepees",
+      "Unchanged wilderness arrival keeps the general-store path and sign clear"
+    ]
+  },
+  "independentReview": {
+    "status": "No blocker",
+    "scope": "Final read-only diff review of all five requests, runtime references and accessibility"
+  },
+  "sourceHashes": {
+    "dist/compass.mjs": "47af37a7992852ac72f2cf2866113433c5a638ef400111ddbff7d235f9ebc8b4",
+    "dist/discovery-reward.mjs": "6ab7f98fb7779076f138a00f232240d5eb89855fcd10a6cc9618b243779a14d9",
+    "dist/index.html": "2a9549bd5032ba426ce50860a2e60e9877e6476b513a864bb4bffab06f463afc",
+    "dist/photo-views/costco.avif": "f1b0a125915616c52fdb7a7c6c3e83cc49285716e55f64c0a3c9cc97d1c838fd",
+    "dist/photo-views/costco.webp": "02660a2b9998e874f99e83a98584f5e5f48fe43ba67602a998a88305da73f0d0",
+    "dist/photo-views/monarch-stadium.avif": "43e903b5b4cce2292251cc0491568c66b6ba6f10cc762b5fc1fa05895039816d",
+    "dist/photo-views/monarch-stadium.webp": "b41b678f8584211c61b7f5e1ecc7285065b6a3a1711380a89c14edabb4f0b24f",
+    "dist/photo-views/twenty-video.avif": "3ec58eae1a162aa603106520102d8db078b8792f977875cab2ac47987fa61b6a",
+    "dist/photo-views/twenty-video.webp": "4eaba6e4c920caac4db9e397889b56aa9abee2abc5292ef029d32ca8df5ab17b",
+    "dist/progress-ui.mjs": "f34b210162783d5bb5313b5d526131cb81078318b579c4824f62e3954156878d",
+    "dist/progress.css": "a547477e01d01a9ee593fc4ed69550a3a4941255a9d0b99cddf6ec72cabc389e",
+    "dist/style.css": "9dd22d50256ea75a207471a71efce689cd0c2519e6b6f0c7a07045bfe2f2e14c",
+    "dist/twenty-video.mjs": "72c1d78deba35698fda8d97331d644560180ad5fe6623d8840702d0d59d7e1c1",
+    "dist/walk.mjs": "1ab1d5f7c70c5a1d0e9aa23fbb7477d70118c30d2ae64be95b19211aef2eaa67",
+    "dist/wilderness-plan.mjs": "32f5d12824d829a8c358b1ad822f682f76e11725b191ff250a3c048208b1ba25",
+    "dist/wilderness-settlement.mjs": "5bddd52e6d7597586958348a57c9cb5a4f8672eef35f861bb8ade6162f8afed1",
+    "tools/check-car-exit-facing.mjs": "f82c85b3ac853ba39a544a24868536aa7fe0b59085580cd1d0e5a82923b7c62e",
+    "tools/check-compass.mjs": "ab48e0916b9d1507af6d4ac84addbb8b44e7388cbcde992ac0085815014c20cb",
+    "tools/check-discovery-reward.mjs": "587e042c3387cee81dabf4b10e1186e1f17d4976ffedf3af4f99ed2e17ffc585",
+    "tools/check-exploration-ui.mjs": "a1015071534a80356164144931286639960277b6e8777274d86a362e3688ce94",
+    "tools/check-mobile-layout.mjs": "549ab4419b7b8c186e8a3ca01fba7efeacac22cd4740816417d5c8801feba534",
+    "tools/check-time-travel-flow.mjs": "2f3391060286eb98683bfc9b903f8c4ff96629b759c24283f00192028cc8b732",
+    "tools/check-traditional-dwellings.mjs": "1ae924765652e85dcf2ac23ad2e9f636775c61872c3482f90f43d36d6b261a58",
+    "tools/check-wilderness.mjs": "bd752e9dd2e008d0940332e3890f7b555a77da3a49eb18a04fb05146768281f9",
+    "tools/native-review/README.md": "fe7446add7b60eed55cfe5ebc54332aa6e6dbda281f6ada45c293daa8851818e",
+    "tools/native-review/export.mjs": "69cee9c3beaa2b1a60f0cf7273059714e2253c26b53e1baf464b7adac663283b",
+    "tools/reference/traditional-dwellings-140.md": "f711f2a3b62add8974d207d18712f3fb217c5c3594fd8da00c932917adf123c2"
+  },
+  "limitations": [
+    "Browser review cannot create WebGL. Production fallback UI and responsive HTML/CSS/module behavior were reviewed; native scene rendering uses software GLES.",
+    "Native material lighting is approximate and omits local shadows. Native geometry review is not browser GPU performance measurement.",
+    "Coarse-pointer media is simulated in responsive fixtures. No physical iPhone, sustained Safari stability or GPU FPS result is claimed.",
+    "The full inherited time-travel test harness still has its earlier missing-helper issue. Focused runtime behavior tests are recorded separately.",
+    "The 1880s scene is an imagined game landscape. Tribal and museum references inform the shelter models, not exact historical placement."
+  ]
+}

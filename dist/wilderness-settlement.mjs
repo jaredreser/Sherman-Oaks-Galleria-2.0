@@ -1,9 +1,10 @@
 import * as T from './vendor/three.module.min.js';
 import {SCALE,world} from './plan.mjs';
 import {venturaTrailZ} from './ventura-trail.mjs';
-import {wildernessCabins,wildernessTipis,wildernessGeneralStore,wildernessStoreBoxes,wildernessWaterways} from './wilderness-plan.mjs';
+import {indexExactGeometry} from './geometry-index.mjs';
+import {wildernessCabins,wildernessTipis,wildernessTuleDwellings,wildernessTuleProfile,wildernessGeneralStore,wildernessStoreBoxes,wildernessWaterways} from './wilderness-plan.mjs';
 
-// Repeated buildings share two small colored geometries. All water, furniture,
+// Repeated buildings share three small colored geometries. All water, furniture,
 // and signage is static; this scene adds no lights, particles or animation loop.
 function builder(){
  const vertices=[],colors=[],palette=new Map();
@@ -74,6 +75,63 @@ function tipiGeometry(){
  b.triangle([-.58,.06,2.13],[.58,.06,2.13],[0,2.16,1.19],0x9b805c);
  b.rod([0,.08,2.14],[0,2.16,1.20],.018,0x735839,4);
  return b.finish();
+}
+function tuleDwellingGeometry(){
+ const b=builder(),radius=2.5,height=2.4,segments=64,courses=11,base=wildernessTuleProfile.base;
+ const ventAngle=Math.asin(wildernessTuleProfile.ventRatio),span=Math.PI/2-ventAngle;
+ const straw=[0xb59a65,0xbda16b,0xc3a874,0xb49a68,0xab905e,0xc0a572];
+ const reed=[0xcab180,0xd0b78a,0xc3a873,0xbba16e];
+ const point=(a,t,offset=0)=>[(radius*Math.sin(t)+offset)*Math.sin(a),base+height*Math.cos(t),(radius*Math.sin(t)+offset)*Math.cos(a)];
+ // Short overlapping courses give the half-orange dome a thatched surface.
+ // Fine reed strips use real vertex colors, with no Canvas or GPU texture.
+ for(let row=0;row<courses;row++){
+  const bottom=Math.PI/2-span*row/courses,top=Math.PI/2-span*(row+1)/courses;
+  for(let i=0;i<segments;i++){
+   const a=i*Math.PI*2/segments,c=(i+1)*Math.PI*2/segments;
+   const lowerA=point(a,bottom,.018),lowerC=point(c,bottom,.018);
+   if(row){lowerA[1]-=.018;lowerC[1]-=.018}
+   b.quad(lowerA,lowerC,point(c,top),point(a,top),straw[(i*7+row*3)%straw.length]);
+   const stripeA=a+(c-a)*.22,stripeC=a+(c-a)*.32;
+   const stripeBottom=bottom+(top-bottom)*.09,stripeTop=bottom+(top-bottom)*.91;
+   b.quad(point(stripeA,stripeBottom,.027),point(stripeC,stripeBottom,.027),point(stripeC,stripeTop,.027),point(stripeA,stripeTop,.027),reed[(i+row)%reed.length]);
+  }
+ }
+ // A small recessed roof vent, without the projecting poles of a teepee.
+ const ventY=base+height*Math.cos(ventAngle),ventRadius=radius*wildernessTuleProfile.ventRatio;
+ for(let i=0;i<segments;i++){
+  const a=i*Math.PI*2/segments,c=(i+1)*Math.PI*2/segments;
+  const rimA=[Math.sin(a)*ventRadius,ventY,Math.cos(a)*ventRadius],rimC=[Math.sin(c)*ventRadius,ventY,Math.cos(c)*ventRadius];
+  const lowA=[rimA[0],ventY-wildernessTuleProfile.ventDepth,rimA[2]],lowC=[rimC[0],ventY-wildernessTuleProfile.ventDepth,rimC[2]];
+  b.quad(rimA,rimC,lowC,lowA,0x746247);b.triangle([0,lowA[1],0],lowA,lowC,0x474230);
+ }
+ // A low woven mat is closed across the front. Its curved frame follows the
+ // dome instead of implying a walk-through doorway in a solid scenic model.
+ const front=(x,y,offset=.047)=>[x,base+y,Math.sqrt(Math.max(0,radius*radius-x*x-(y/height*radius)**2))+offset];
+ const halfWidth=y=>y<=1.38?.47:.47*Math.sqrt(Math.max(0,1-((y-1.38)/.25)**2));
+ const matRows=12,matColumns=18;
+ for(let row=0;row<matRows;row++){
+  const y=.04+row*1.58/matRows,top=.04+(row+1)*1.58/matRows;
+  for(let col=0;col<matColumns;col++){
+   const u=col/matColumns*2-1,v=(col+1)/matColumns*2-1;
+   b.quad(front(u*halfWidth(y),y),front(v*halfWidth(y),y),front(v*halfWidth(top),top),front(u*halfWidth(top),top),[0x8e774e,0x9c8356,0xa18a60,0x927b51][(col+row%2)%4]);
+  }
+ }
+ for(const side of [-1,1])for(let j=0;j<5;j++){
+  b.rod(front(side*.51,.03+j*1.35/5,.075),front(side*.51,.03+(j+1)*1.35/5,.075),.033,0x786146,5);
+ }
+ for(let i=0;i<10;i++){
+  const a=i*Math.PI/10,c=(i+1)*Math.PI/10;
+  b.rod(front(Math.cos(a)*.51,1.38+Math.sin(a)*.29,.075),front(Math.cos(c)*.51,1.38+Math.sin(c)*.29,.075),.033,0x786146,5);
+ }
+ for(const y of [.31,.74,1.15])b.rod(front(-.45,y,.065),front(.45,y,.065),.014,0x715e41,4);
+ const geometry=b.finish(),positions=geometry.attributes.position,normals=geometry.attributes.normal,normal=new T.Vector3();
+ // Smooth the round shell while leaving the little door frame and vent crisp.
+ // Matching normals also let shared corners compact into one indexed mesh.
+ for(let i=0;i<courses*segments*12;i++){
+  normal.set(positions.getX(i)/(radius*radius),(positions.getY(i)-base)/(height*height),positions.getZ(i)/(radius*radius)).normalize();
+  normals.setXYZ(i,normal.x,normal.y,normal.z);
+ }
+ indexExactGeometry(geometry);geometry.computeBoundingBox();return geometry;
 }
 function addInstances(root,name,geometry,material,objects,scaleOf=()=>[1,1,1]){
  const mesh=new T.InstancedMesh(geometry,material,objects.length),matrix=new T.Matrix4(),q=new T.Quaternion(),p=new T.Vector3(),s=new T.Vector3();
@@ -170,7 +228,8 @@ export function createWildernessSettlement(root,makeCanvas=()=>document.createEl
  const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.93,side:T.DoubleSide});
  addWater(group);
  addInstances(group,'Ten timber cabins',cabinGeometry(),material,wildernessCabins);
- addInstances(group,'Ten canvas teepees',tipiGeometry(),material,wildernessTipis,t=>[t.radius/2.1,t.height/4.7,t.radius/2.1]);
+ addInstances(group,'Four canvas teepees',tipiGeometry(),material,wildernessTipis,t=>[t.radius/2.1,t.height/4.7,t.radius/2.1]);
+ addInstances(group,'Six traditional tule dwellings',tuleDwellingGeometry(),material,wildernessTuleDwellings,d=>[d.radius/2.5,d.height/2.4,d.radius/2.5]);
  addStore(group,material,makeCanvas);
  return group;
 }

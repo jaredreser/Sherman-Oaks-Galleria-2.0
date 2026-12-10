@@ -9,7 +9,7 @@ import {hayvenhurstRevealId,hayvenhurstHouseIds} from '../dist/hayvenhurst-revea
 class Element{
  constructor(doc,tag){
   this.ownerDocument=doc;this.tagName=tag.toUpperCase();this.children=[];this.parentNode=null;
-  this.className='';this.attributes=new Map();this.listeners=new Map();this.style={};this.hidden=false;this.open=false;
+  this.className='';this.attributes=new Map();this.listeners=new Map();this.style={setProperty(name,value){this[name]=String(value)}};this.hidden=false;this.open=false;
   this.id='';this._text='';
   this.classList={contains:name=>this.className.split(/\s+/).includes(name)};
  }

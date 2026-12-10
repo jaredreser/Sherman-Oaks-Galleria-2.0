@@ -47,6 +47,12 @@ mountains and hidden distant scenery. Christmas captures the production holiday
 and snow geometry. Select the matching lighting mode when rendering each one.
 An ordinary capture cannot stand in for either environment.
 
+Use `wilderness` to capture the actual 1880s landscape with its arrival DeLorean
+and wilderness lighting. This era accepts only `ordinary` and `locked`; the
+developed mall, other cars and mailbox houses are absent. The public bookmark
+extractor covers developed eras, so supply separate QA camera poses from the
+wilderness plan for this scene.
+
 The optional final argument selects the actual Hayvenhurst mailbox state:
 `locked` (the default) or `revealed`. The exporter calls the production model's
 reveal setter and records the selected state in both `scene.json` and

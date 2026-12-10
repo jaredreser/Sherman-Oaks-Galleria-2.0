@@ -67,6 +67,7 @@ import {regionalAccessStops,regionalAccessRoadAt} from '../dist/regional-access-
 import {genestaPark,genestaParkContains} from '../dist/genesta-park-plan.mjs';
 import * as hayvenhurstReveal from '../dist/hayvenhurst-reveal.mjs';
 import {setHudProperty,setHudAttribute} from '../dist/hud-updates.mjs';
+import {createCompass} from '../dist/compass.mjs';
 import {createLookGesture,lookDelta} from '../dist/touch-controls.mjs';
 
 const source=await readFile(new URL('../dist/walk.mjs',import.meta.url),'utf8');
@@ -247,6 +248,7 @@ function harness(){
    discover:(group,id)=>ctx.flow.recordDiscovery(group,id)});
  }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument}
  ctx.carMixtape=createCarMixtape({button:get('car-song-next'),counter:get('car-song-index'),status:get('car-song-status'),sound:ctx.sound,progress,isDriving:()=>ctx.driving>=0});
+ ctx.compass=createCompass({element:get('compass'),direction:get('compass-direction'),bearing:get('compass-bearing')});
  ctx.pressed=(...codes)=>codes.some(code=>ctx.keys.has(code));
  ctx.inWilderness=()=>ctx.timeTravel.era==='wilderness';
  ctx.in2000s=()=>ctx.timeTravel.era==='modern';

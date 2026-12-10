@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Export the actual production scene, Canvas artwork, and sky/light state for
 // offline GLES review. This does not modify the game or imitate its geometry.
-// Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern] [DIST] [ordinary|retrowave|xmas] [locked|revealed]
+// Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern|wilderness] [DIST] [ordinary|retrowave|xmas] [locked|revealed]
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {readdirSync,readFileSync,writeFileSync,mkdirSync,existsSync,openSync,writeSync,closeSync} from 'node:fs';
@@ -10,8 +10,8 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {endianness} from 'node:os';
 
 const [outputArg,era='photo',distArg,environment='ordinary',hayvenhurstState='locked']=process.argv.slice(2);
-if(!outputArg||!['photo','brick','modern'].includes(era)||!['ordinary','retrowave','xmas'].includes(environment)||!['locked','revealed'].includes(hayvenhurstState)){
- console.error('Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern] [DIST] [ordinary|retrowave|xmas] [locked|revealed]');
+if(!outputArg||!['photo','brick','modern','wilderness'].includes(era)||!['ordinary','retrowave','xmas'].includes(environment)||!['locked','revealed'].includes(hayvenhurstState)||era==='wilderness'&&(environment!=='ordinary'||hayvenhurstState!=='locked')){
+ console.error('Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern|wilderness] [DIST] [ordinary|retrowave|xmas] [locked|revealed]. Wilderness uses ordinary/locked.');
  process.exit(2);
 }
 const output=resolve(outputArg),dist=resolve(distArg||fileURLToPath(new URL('../../dist',import.meta.url)));
@@ -122,16 +122,28 @@ async function settleImages(){
 }
 
 log('build',{distRoot:dist,sourceModules:Object.keys(modules).length});
-const [{buildMall},{createMotorcars},{createMallLighting}]=await Promise.all([mod('architecture.mjs'),mod('motorcars.mjs'),mod('mall-lighting.mjs')]);
+const [{createMotorcars},{createMallLighting}]=await Promise.all([mod('motorcars.mjs'),mod('mall-lighting.mjs')]);
 const root=new T.Scene();root.name='Production Galleria world';
-const model=buildMall(root);
-const hasHayvenhurstReveal=typeof model.setHayvenhurstRevealed==='function';
-if(hasHayvenhurstReveal)model.setHayvenhurstRevealed(hayvenhurstState==='revealed');
-else if(hayvenhurstState==='revealed')throw new Error('This production source does not expose the Hayvenhurst reveal state');
-const capturedHayvenhurstState=hasHayvenhurstReveal?hayvenhurstState:'legacy-visible';
-model.setFinish(era!=='brick');model.setModern(era==='modern');
-model.setChristmas(environment==='xmas');model.setSnow(environment==='xmas');model.setFreewayVisible(true);
+let capturedHayvenhurstState='not-applicable';
+if(era==='wilderness'){
+ const {createWilderness}=await mod('wilderness.mjs');
+ createWilderness(root).setVisible(true);
+}else{
+ const {buildMall}=await mod('architecture.mjs'),model=buildMall(root);
+ const hasHayvenhurstReveal=typeof model.setHayvenhurstRevealed==='function';
+ if(hasHayvenhurstReveal)model.setHayvenhurstRevealed(hayvenhurstState==='revealed');
+ else if(hayvenhurstState==='revealed')throw new Error('This production source does not expose the Hayvenhurst reveal state');
+ capturedHayvenhurstState=hasHayvenhurstReveal?hayvenhurstState:'legacy-visible';
+ model.setFinish(era!=='brick');model.setModern(era==='modern');
+ model.setChristmas(environment==='xmas');model.setSnow(environment==='xmas');model.setFreewayVisible(true);
+}
 const motors=createMotorcars(root);motors.setEra(era);
+if(era==='wilderness'){
+ const [{wildernessCarHome},{fleetHomes}]=await Promise.all([mod('wilderness-plan.mjs'),mod('driving.mjs')]);
+ const slot=fleetHomes.findIndex(home=>home.profile==='DeLorean');
+ if(slot<0)throw new Error('Wilderness capture requires the production DeLorean');
+ motors.setWilderness(true);motors.setPlayer(...wildernessCarHome.p,wildernessCarHome.y??0,wildernessCarHome.yaw,0,slot);
+}
 let retrowaveShader=null;
 if(environment==='retrowave'){
  const {createRetrowaveEnvironment,retrowaveGroundGLSL}=await mod('retrowave-environment.mjs');
@@ -299,7 +311,7 @@ log('geometry-ready',{records:records.length,vertices:total,triangles,lineSegmen
 const lightScene=new T.Scene(),renderer={shadowMap:{needsUpdate:false},toneMappingExposure:1};
 const applyLighting=createMallLighting(lightScene,renderer),lighting={};
 for(const area of ['outdoor','indoor'])for(const mode of ['day','night','cloudy','sunset','xmas','retrowave']){
- applyLighting(mode,area,era!=='brick',false);lightScene.updateMatrixWorld(true);
+ applyLighting(mode,area,era==='wilderness'?false:era!=='brick',era==='wilderness');lightScene.updateMatrixWorld(true);
  const sky=lightScene.getObjectByName('Galleria sky').material;
  const uniforms=Object.fromEntries(Object.entries(sky.uniforms).map(([key,entry])=>{
   const value=entry.value;

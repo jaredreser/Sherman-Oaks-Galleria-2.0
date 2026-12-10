@@ -11,16 +11,33 @@ export const wildernessCarHome=Object.freeze({
 });
 const cabinPoints=[[-135,450],[155,440],[-220,315],[225,300],[-90,225],
  [170,90],[350,200],[290,-30],[-240,80],[610,390]];
-const tipiPoints=[[-80,475],[95,495],[-155,375],[125,350],[-30,320],
+const shelterPoints=[[-80,475],[95,495],[-155,375],[125,350],[-30,320],
  [0,150],[-165,155],[205,165],[360,365],[520,230]];
 export const wildernessCabins=Object.freeze(cabinPoints.map((p,i)=>Object.freeze({
  id:'valley-cabin-'+(i+1),p:Object.freeze(p),angle:Math.atan2(trailArrival.p[0]-p[0],trailArrival.p[1]-p[1]),
  width:5.8,depth:6.3,wallHeight:2.7,roofHeight:4.15,height:4.85
 })));
-export const wildernessTipis=Object.freeze(tipiPoints.map((p,i)=>Object.freeze({
+const retainedTipiIndices=new Set([5,6,8,9]);
+export const wildernessTipis=Object.freeze(shelterPoints.flatMap((p,i)=>retainedTipiIndices.has(i)?[Object.freeze({
  id:'valley-teepee-'+(i+1),p:Object.freeze(p),angle:Math.atan2(trailArrival.p[0]-p[0],trailArrival.p[1]-p[1]),
  radius:2.10+(i%3)*.13,height:4.7+(i%3)*.18,poleHeight:5.8*(4.7+(i%3)*.18)/4.7+.025
+})]:[]));
+// Willow-framed, tule-thatched domes draw on local tribal reconstructions and
+// regional museum references. The placements in this imagined landscape are
+// not a reconstruction of a particular village. See the release source notes.
+export const wildernessTuleDwellings=Object.freeze(shelterPoints.filter((_,i)=>!retainedTipiIndices.has(i)).map((p,i)=>Object.freeze({
+ id:'valley-tule-dwelling-'+(i+1),p:Object.freeze(p),angle:Math.atan2(trailArrival.p[0]-p[0],trailArrival.p[1]-p[1]),
+ radius:2.35+(i%3)*.15,height:2.30+(i%3)*.12
 })));
+// These normalized dimensions also shape the shared rendered dome. A shallow
+// inset dark vent and a closed woven mat keep the shelters visibly nonenterable.
+export const wildernessTuleProfile=Object.freeze({base:.025,ventRatio:.09,ventDepth:.07,thatchOffset:.035,
+ doorHalfWidthRatio:.22,doorHeightRatio:.71,doorProjectionRatio:.044});
+export function wildernessTuleRoofHeight(dwelling,radius){
+ if(radius>dwelling.radius+wildernessTuleProfile.thatchOffset)return 0;
+ const r=Math.min(1,Math.max(wildernessTuleProfile.ventRatio,radius/dwelling.radius));
+ return wildernessTuleProfile.base+dwelling.height*Math.sqrt(1-r*r);
+}
 // Local dimensions are metres; the plan coordinates retain the shared grid.
 export function wildernessPoint(object,u,v){
  const c=Math.cos(object.angle||0),s=Math.sin(object.angle||0);
@@ -113,6 +130,12 @@ export function wildernessSettlementObstacle(x,z,height=0,margin=0){
   const radius=height<tipi.height?tipi.radius*Math.max(.08,1-Math.max(0,height)/tipi.height):.23;
   if(Math.hypot(x-tipi.p[0],z-tipi.p[1])*SCALE<radius+pad)return true;
  }
+ for(const dwelling of wildernessTuleDwellings){
+  if(height<-.3||height>wildernessTuleRoofHeight(dwelling,0)+.025)continue;
+  const y=Math.max(0,height-wildernessTuleProfile.base)/dwelling.height;
+  const radius=dwelling.radius*Math.sqrt(Math.max(0,1-y*y));
+  if(Math.hypot(x-dwelling.p[0],z-dwelling.p[1])*SCALE<radius+wildernessTuleProfile.thatchOffset+pad)return true;
+ }
  const [u,v]=wildernessLocal(store,x,z);
  if(height>=-.3&&height<=store.height){
   for(const box of wildernessStoreBoxes){
@@ -138,6 +161,17 @@ export function wildernessSettlementSolidHeight(x,z){
   if(r<tipi.radius+.12)top=Math.max(top,tipi.height*Math.max(0,1-r/tipi.radius));
   if(r<.43)top=Math.max(top,tipi.poleHeight);
  }
+ for(const dwelling of wildernessTuleDwellings){
+  const [u,v]=wildernessLocal(dwelling,x,z),r=Math.hypot(u,v);
+  top=Math.max(top,wildernessTuleRoofHeight(dwelling,r));
+  // The closed mat and its willow frame sit slightly proud of the thatch.
+  // Include that small front projection in the otherwise round flight solid.
+  if(Math.abs(u)<dwelling.radius*wildernessTuleProfile.doorHalfWidthRatio&&v>0){
+   const projectedV=Math.max(0,v-dwelling.radius*wildernessTuleProfile.doorProjectionRatio);
+   const fraction=(u*u+projectedV*projectedV)/(dwelling.radius*dwelling.radius);
+   if(fraction<1)top=Math.max(top,wildernessTuleProfile.base+dwelling.height*Math.min(wildernessTuleProfile.doorHeightRatio,Math.sqrt(1-fraction)));
+  }
+ }
  const [u,v]=wildernessLocal(store,x,z);
  if(Math.abs(u)<w/2+.3&&Math.abs(v)<d/2+.3)top=Math.max(top,store.roofHeight+.12);
  if(Math.abs(u)<4.50&&v>3.72&&v<4.02)top=Math.max(top,store.height);
@@ -152,8 +186,9 @@ export function wildernessReservedArea(x,z){
   if(Math.abs(u)<cabin.width/2+5&&Math.abs(v)<cabin.depth/2+5)return true;
  }
  for(const tipi of wildernessTipis)if(Math.hypot(x-tipi.p[0],z-tipi.p[1])*SCALE<tipi.radius+5)return true;
+ for(const dwelling of wildernessTuleDwellings)if(Math.hypot(x-dwelling.p[0],z-dwelling.p[1])*SCALE<dwelling.radius+5)return true;
  // Reserve a fan of open views from the original arrival to each settlement.
- for(const object of [...wildernessCabins,...wildernessTipis,wildernessGeneralStore]){
+ for(const object of [...wildernessCabins,...wildernessTipis,...wildernessTuleDwellings,wildernessGeneralStore]){
   if(distanceToWildernessPath(x,z,[trailArrival.p,object.p])<5.8)return true;
  }
  if(distanceToWildernessPath(x,z,store.accessPath)<3.4)return true;

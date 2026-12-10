@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
-import {createDiscoveryFeedback,DISCOVERY_REWARD_MS} from '../dist/discovery-reward.mjs';
+import {createDiscoveryFeedback,createDiscoveryNameLookup,DISCOVERY_REWARD_MS} from '../dist/discovery-reward.mjs';
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
+import {explorationCatalog} from '../dist/exploration-catalog.mjs';
 
-function harness(){
+function harness(catalog=explorationCatalog){
  let time=0,id=0,allowed=true,blocked=false;
  const tasks=new Map(),microtasks=[],shows=[],hides=[];
  const feedback=createDiscoveryFeedback({
   show:(reward,restart)=>shows.push({reward,restart,time}),hide:()=>hides.push(time),
+  nameFor:createDiscoveryNameLookup(catalog),
   isAllowed:()=>allowed,isBlocked:()=>blocked,
   defer:task=>microtasks.push(task),
   schedule:(task,delay)=>{tasks.set(++id,{task,at:time+delay});return id},
@@ -19,7 +21,15 @@ function harness(){
  };
 }
 const snapshot=(percent,discovered={})=>({percent,discovered});
-assert(DISCOVERY_REWARD_MS<1000);
+assert(DISCOVERY_REWARD_MS>=3000,'Named discoveries must remain long enough to read');
+const names=reward=>[...new Set(reward.items.map(item=>item.label))];
+const lookup=createDiscoveryNameLookup(explorationCatalog);
+let catalogLabels=0;
+for(const [group,entries] of Object.entries(explorationCatalog))for(const item of entries){
+ if(group==='specials')for(const milestone of ['specialFound','specialDriven'])assert.equal(lookup(milestone,item.id),item.label);
+ else assert.equal(lookup(group,item.id),item.label);
+ catalogLabels++;
+}
 
 // Empty placeholder and restored progress must not celebrate old discoveries.
 const restored=harness();
@@ -34,17 +44,22 @@ restored.feedback.update(snapshot(41,{...saved.discovered,specialFound:['delorea
 restored.flush();
 assert.equal(restored.shows.length,1);
 assert.equal(restored.shows[0].reward.discoveries,1);
+assert.deepEqual(names(restored.shows[0].reward),[explorationCatalog.specials.find(item=>item.id==='delorean').label]);
 assert.equal(restored.shows[0].restart,true);
 restored.advance(500);
 restored.feedback.update(snapshot(41,{...saved.discovered,specialFound:['delorean'],specialDriven:['delorean']}));
 restored.flush();
-assert.equal(restored.shows.at(-1).reward.discoveries,2);
-assert.equal(restored.shows.at(-1).restart,false,'Bursts update one badge without extending it');
+assert.equal(restored.shows.length,1,'A later milestone cannot replace a still-readable name');
 assert.equal(restored.tasks.size,1);
 restored.advance(DISCOVERY_REWARD_MS-501);
 assert.equal(restored.hides.length,0);
 restored.advance(1);
-assert.equal(restored.hides.length,1,'The original deadline remains under one second');
+assert.equal(restored.hides.length,1,'The first name keeps its full readable lifetime');
+restored.flush();
+assert.equal(restored.shows.length,2,'The later milestone is displayed next');
+assert.equal(restored.shows.at(-1).reward.discoveries,1);
+assert.equal(restored.shows.at(-1).reward.items[0].group,'specialDriven');
+restored.advance(DISCOVERY_REWARD_MS);restored.flush();
 restored.feedback.update(snapshot(42,{...saved.discovered,specialFound:['delorean'],specialDriven:['delorean']}));
 restored.flush();
 assert.equal(restored.shows.at(-1).restart,true,'A later reward can replay');
@@ -63,6 +78,24 @@ assert.equal(portal.shows[0].reward.discoveries,2);
 portal.advance(DISCOVERY_REWARD_MS);
 portal.feedback.resume();portal.flush();
 assert.equal(portal.shows.length,1,'Repeated dialog closes cannot repeat an award');
+
+// Rapid events never hide an earned name behind a generic count. Duplicate
+// portal categories may share their exact catalog label in the same badge.
+const burst=harness();burst.feedback.update(snapshot(0));
+const gained={areas:['classic-atrium','food-court','van-nuys-airport'],eggs:['theater-portal'],portals:['cinema-screen']};
+burst.feedback.update(snapshot(5,gained));burst.flush();
+assert.deepEqual(names(burst.shows[0].reward),['Classic atrium','Third-floor food court']);
+burst.advance(DISCOVERY_REWARD_MS);burst.flush();
+assert.deepEqual(names(burst.shows[1].reward),['Van Nuys Airport','Theater screen portal']);
+assert.equal(burst.shows[1].reward.discoveries,3,'Both portal milestones retain their scoring identity');
+burst.advance(DISCOVERY_REWARD_MS);burst.flush();
+assert.equal(burst.shows.length,2,'Every unique name appeared exactly once in this burst');
+const done=harness();done.feedback.update(snapshot(99));
+done.feedback.update(snapshot(100,{areas:['classic-atrium']}));done.flush();
+assert.equal(done.shows[0].reward.percent,100);
+assert.deepEqual(names(done.shows[0].reward),['Classic atrium'],'Completion still identifies the last discovery');
+done.feedback.update(snapshot(0));done.flush();
+assert.equal(done.tasks.size,0,'Reset clears an obsolete completion badge and its queue');
 
 // Background tabs and hidden controls never accumulate a reward backlog.
 const hidden=harness();hidden.feedback.update(snapshot(0));hidden.block(true);
@@ -111,4 +144,5 @@ assert.equal(real.shows.length,3);
 assert.equal(real.shows.at(-1).reward.discoveries,1);
 assert.equal(real.shows.at(-1).reward.percent,10,'Another fractional discovery is rewarded without a percentage jump');
 
-console.log('Discovery rewards passed: quiet restore, fractional discoveries, group-qualified IDs, coalesced portal/vehicle awards, fixed sub-second lifetime, modal deferral, background/filming suppression, unique interaction rewards, repeated-action silence, and no elapsed-time awards.');
+console.log(JSON.stringify({status:'PASS',catalogLabels,rewardMilliseconds:DISCOVERY_REWARD_MS,burstBatches:burst.shows.length}));
+console.log('Discovery rewards passed: exact catalog names, separate specialty milestones, readable queued bursts, duplicate portal-label coalescing, named completion, quiet restore, fractional gains, modal deferral, background/filming suppression, reset cleanup, repeated-action silence, and no elapsed-time awards.');

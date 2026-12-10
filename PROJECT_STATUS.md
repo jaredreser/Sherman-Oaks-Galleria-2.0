@@ -9,7 +9,18 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Four Valley songs (release 139)
+## Current update: Clearer headings, discoveries and traditional dwellings (release 140)
+
+- `twenty-video.mjs` paints red outlines beneath white letter interiors on the shared 20 / 20 Video name atlas. All four outward-facing signs use the same artwork; the closed shop, geometry and single texture allocation are retained.
+- `compass.mjs` displays a large eight-direction heading and a numeric clockwise bearing from north. `walk.mjs` updates it before proximity-label early returns, including the ladder truck's independent view offset. The accessible description states the full direction without a constantly updating live announcement. Unchanged headings avoid DOM writes.
+- `discovery-reward.mjs` resolves each newly earned catalog ID to its actual name. Notifications show at most two different names at a time for 3.6 seconds, queue later discoveries and resume after a reader closes. Saved discoveries form the initial baseline; ordinary refreshes do not celebrate them again. Exploration weights, persistence and the hidden-goal checklist remain unchanged.
+- The car-exit branch in `toggleCar()` now computes the view direction from the vehicle toward the actual safe exit point. Collision selection and stop/flight guards remain intact. Pressing forward after a successful exit moves away from the parked vehicle.
+- `wilderness-plan.mjs` and `wilderness-settlement.mjs` replace six of the ten teepees with low, broad willow-and-tule domes and retain four teepees. Shared instanced geometry adds layered straw-colored thatch, a crown vent and a closed reed-mat entrance. Collision, flight heights and tree reservations follow the rounded form. The general store remains the only enterable wilderness building. The scene is an imagined 1880s landscape; [traditional-dwelling source notes](tools/reference/traditional-dwellings-140.md) distinguish tribal and museum references from game placement choices.
+- The visitor guide names the tule dwellings and links to primary references. `tools/native-review/export.mjs` can now capture the actual wilderness world, its arrival DeLorean and its lighting for geometry review. Review rendering remains an approximation without local shadows, not a physical iPhone or browser GPU benchmark.
+
+- Final verification covers 345 successful car exits and eight guarded refusals, 120 compass/camera cases, all 204 discovery labels, 54 responsive HUD layouts and six browser interactions. Native review checks all four video sign faces and the wilderness models. Three fallback sheets refresh nine era cells in six image files. The [release 140 verification receipt](tools/reference/galleria-140-checks.json) binds final sources, geometry checks, render hashes and limitations.
+
+## Previous update: Four Valley songs (release 139)
 
 - The `index.html` soundtrack order is now Northridge (`music/galleria-1.mp3`), Reseda (`music/galleria-reseda.mp3`), Tarzana (`music/saxophone-sunshine.mp3`), Van Nuys (`music/neon-sunset-drive.mp3`). The new Reseda MP3 is an exact byte copy of Jared's upload, 6,014,304 bytes, SHA256 `2a28428bd4ecb9d2c4350801ea8157ab0463f4dff999090f6d6cabb3e691937d`.
 - `car-mixtape.mjs` and `roof-mixtape-player.mjs` use the four city labels. The car's existing counter now visibly includes the title, for example `Northridge · 1/4`; the accessible label still includes playback/mute state. Help and the cassette unlock text describe four songs.

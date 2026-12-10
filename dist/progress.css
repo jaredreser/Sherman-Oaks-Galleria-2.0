@@ -5,11 +5,15 @@
 #galleria-window .progress-fill{display:block;width:0;height:100%;background:var(--ink,#174b3d);border-radius:inherit}
 #galleria-window #progress-meter .progress-track{height:3px;background:#d1d8c8}
 #galleria-window .discovery-meter{position:relative;flex:0 0 auto}
-#galleria-window .discovery-reward{position:absolute;bottom:calc(100% + 10px);left:0;z-index:4;display:flex;align-items:center;gap:9px;width:max-content;max-width:200px;padding:10px 13px 10px 10px;border:1px solid #e0b37d;border-radius:7px;background:#fff9eaf5;color:#174b3d;box-shadow:0 4px 16px #142d3433;pointer-events:none;font:700 13px/1.2 Arial,sans-serif;white-space:nowrap;transform-origin:32px 100%;animation:discovery-melt 820ms ease-out both}
+#galleria-window .discovery-reward{position:absolute;bottom:calc(100% + 10px);left:0;z-index:4;display:flex;align-items:center;gap:9px;width:max-content;max-width:min(340px,calc(100vw - 44px));padding:10px 13px 10px 10px;border:1px solid #e0b37d;border-radius:7px;background:#fff9eaf5;color:#174b3d;box-shadow:0 4px 16px #142d3433;pointer-events:none;font:700 13px/1.3 Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;transform-origin:32px 100%;animation:discovery-melt var(--discovery-duration,3600ms) ease-out both}
+#galleria-window .discovery-copy{display:block;min-width:0}
+#galleria-window .discovery-label{display:block;font-size:11px;letter-spacing:.03em;color:#795130}
+#galleria-window .discovery-names{display:grid;gap:4px;margin-top:3px}
+#galleria-window .discovery-names>span{display:block}
 #galleria-window .discovery-mark{display:block;flex:none;width:31px;height:31px;fill:var(--brand-orange,#ed863b)}
 #galleria-window .discovery-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@keyframes discovery-melt{0%{opacity:0;transform:translateY(7px) scale(.9)}18%{opacity:1;transform:translateY(0) scale(1.025)}32%,62%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(8px) scale(.97,.91)}}
-@keyframes discovery-fade{0%,100%{opacity:0}18%,62%{opacity:1}}
+@keyframes discovery-melt{0%{opacity:0;transform:translateY(7px) scale(.9)}6%{opacity:1;transform:translateY(0) scale(1.025)}12%,90%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(8px) scale(.97,.91)}}
+@keyframes discovery-fade{0%,100%{opacity:0}6%,90%{opacity:1}}
 @media(prefers-reduced-motion:reduce){#galleria-window .discovery-reward{animation-name:discovery-fade}}
 #galleria-window #progress-content{max-width:100%;min-width:0;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #galleria-window .progress-overview{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin:2px 0 13px}
@@ -54,6 +58,7 @@
 #galleria-window .progress-save{margin:0;padding-top:14px;border-top:1px solid #c9d0bf;font-size:14px;line-height:1.5;font-weight:700;color:var(--ink,#174b3d)}
 #galleria-window footer:has(#progress-meter){height:auto;min-height:51px;flex-wrap:wrap;padding-block:5px}
 #galleria-window footer:has(#progress-meter) .foot-actions{min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px}
+@media(max-width:620px) and (orientation:portrait){#galleria-window .discovery-reward{bottom:calc(100% + 152px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:620px){
  #galleria-window #progress-meter{width:112px;max-width:120px;min-height:44px}
  #galleria-window footer:has(#progress-meter){gap:4px 8px;padding-block:4px}

@@ -18,10 +18,14 @@ export function buildTwentyVideo({material,box,panel,shape,add,at,canvasMap,snow
  for(const m of [asphalt,paving,paint])m.userData.worldDamageSupportSurface=true;
  const atlas=canvasMap(1024,512,(g,w,h)=>{
   g.fillStyle='#143f68';g.fillRect(0,0,w,h);
-  g.fillStyle='#66cad0';g.fillRect(0,0,w,6);
-  g.fillStyle='#d56857';g.fillRect(0,138,w,6);
-  g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#fff8e8';
-  g.font='bold 94px Arial';g.fillText('20 / 20 Video',w/2,103,w-46);
+  g.fillStyle='#d52e33';g.fillRect(0,0,w,6);g.fillRect(0,138,w,6);
+  g.textAlign='center';g.textBaseline='alphabetic';
+  // Paint the red outline first so each letter retains a crisp white center.
+  // All four outward-facing signs use this same printed atlas cell.
+  g.font='bold 94px Arial';g.lineJoin='round';g.lineWidth=12;g.strokeStyle='#d52e33';
+  g.strokeText('20 / 20 Video',w/2,103,w-46);
+  g.fillStyle='#ffffff';g.fillText('20 / 20 Video',w/2,103,w-46);
+  g.fillStyle='#fff8e8';
   g.font='bold 18px Arial';g.fillText('VIDEO RENTALS  ·  MOVIES & GAMES',w/2,128,w-64);
   const colors=['#c06b45','#496c9c','#bf9e45','#62896a'];
   const names=['NEW RELEASES','ACTION','COMEDY','FAMILY'];

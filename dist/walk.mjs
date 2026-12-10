@@ -101,8 +101,10 @@ import {insideAnimationStudio} from './animation-studio-plan.mjs';
 import {insideCornerOffice} from './corner-office-plan.mjs';
 import {insideTowerRecords} from './tower-records-plan.mjs';
 import {createHudLookup,setHudProperty,setHudAttribute} from './hud-updates.mjs';
+import {createCompass} from './compass.mjs';
 const root=document.getElementById('galleria-window');
 const $=createHudLookup(root);
+const compass=createCompass({element:$('compass'),direction:$('compass-direction'),bearing:$('compass-bearing')});
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
 const tapSpeeds=createTapSpeed(),buttonHolds=new Map();
 const progress=createExplorationProgress({catalog:explorationCatalog});
@@ -478,7 +480,8 @@ function toggleCar(){
   const car=cars[driving],exit=carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s());
   if(!exit||otherObstacle(...exit.p,exit.height))return;
   [x,z]=world(exit.p);eyeY=y=exit.height;
-  yaw=Math.atan2(car.x-exit.p[0],exit.p[1]-car.z);pitch=-.19;park();
+  // Face outward from the selected safe exit, including opposite-side or end exits.
+  yaw=Math.atan2(exit.p[0]-car.x,car.z-exit.p[1]);pitch=-.19;park();
  }else{
   const nearby=nearbyCar(...grid([x,z]));if(nearby<0)return;
   const car=cars[nearby];driveMode(nearby);[x,z]=world([car.x,car.z]);eyeY=y=car.y;yaw=car.yaw;
@@ -1141,6 +1144,7 @@ for(const b of $('lift-levels').querySelectorAll('button'))b.onclick=()=>{
  liftTarget=Number(b.value)*RISE;dirty=true;canvas.focus({preventScroll:true});
 };
 function updateLabels(){
+ compass.update(driving>=0&&cars[driving].camera?.type==='ladder'?cars[driving].yaw+ladderLookYaw:yaw);
  setHudProperty($('hayvenhurst-mailbox-action'),'hidden',!atHayvenhurstMailbox());
  syncViewChoice();
  const [towerX,towerZ]=grid([x,z]);updateTowerControls(towerX,towerZ);updateGymRopeControls(towerX,towerZ);
@@ -1150,28 +1154,28 @@ function updateLabels(){
   const flying=driving>=0&&isFlying(cars[driving]);
   setHudProperty($('level'),'textContent',flying?'1880s · FLIGHT':'1880s');
   setHudProperty($('location-name'),'textContent',flying?'DeLorean · Above the valley':'The valley before the Galleria');
-  updateCarPrompt(...grid([x,z]));setHudProperty($('needle').style,'transform','rotate('+(-yaw)+'rad)');return;
+  updateCarPrompt(...grid([x,z]));return;
  }
  if(driving>=0&&isFlying(cars[driving])){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','tower-controls','screen-portal-hint'])setHudProperty($(id),'hidden',true);
   setHudProperty($('level'),'textContent',(in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s')+' · FLIGHT');
   setHudProperty($('location-name'),'textContent',fleetHomes[driving].profile+' · Above Sherman Oaks');
-  updateCarPrompt(towerX,towerZ);setHudProperty($('needle').style,'transform','rotate('+(-yaw)+'rad)');return;
+  updateCarPrompt(towerX,towerZ);return;
  }
  if(imperialRooftopHeight(towerX,towerZ,y)===imperialRooftop.height){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','tower-controls','screen-portal-hint'])setHudProperty($(id),'hidden',true);
   setHudProperty($('level'),'textContent',(in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s')+' · ROOFTOP');
   setHudProperty($('location-name'),'textContent','Imperial Bank · Rooftop helipad');
-  updateCarPrompt(towerX,towerZ);setHudProperty($('needle').style,'transform','rotate('+(-yaw)+'rad)');return;
+  updateCarPrompt(towerX,towerZ);return;
  }
  if(towerRide||onTowerRoof(towerX,towerZ)||inTowerLobby(towerX,towerZ)){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])setHudProperty($(id),'hidden',true);
   setHudProperty($('level'),'textContent',towerRide?'EXPRESS ELEVATOR':onTowerRoof(towerX,towerZ)?'TOWER ROOF · 92 M':'TOWER LOBBY');
   setHudProperty($('location-name'),'textContent',towerRide?'Valley Executive Tower':onTowerRoof(towerX,towerZ)?'Bird’s-eye view':'Valley Executive · Lobby');
-  updateCarPrompt(towerX,towerZ);setHudProperty($('needle').style,'transform','rotate('+(-yaw)+'rad)');return;
+  updateCarPrompt(towerX,towerZ);return;
  }
  if(insideCastlePark(towerX,towerZ,y)){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
@@ -1182,7 +1186,7 @@ function updateLabels(){
   setHudProperty($('arcade-lineup'),'hidden',!arcadeHere);
   setHudProperty($('visit-action'),'hidden',!feature);
   if(feature){nearVisit=feature.stop;$('visit-action').textContent=feature.game==='pinball'?'Play Felix pinball · Space':'Play Thunder Blade · Space'}
-  updateCarPrompt(towerX,towerZ);bikePrompt(towerX,towerZ);setHudProperty($('needle').style,'transform','rotate('+(-yaw)+'rad)');return;
+  updateCarPrompt(towerX,towerZ);bikePrompt(towerX,towerZ);return;
  }
  const inMarket=gelsonsInside(towerX,towerZ,y),inBilliards=insideHouseOfBilliards(towerX,towerZ,y),inBlockbuster=insideBlockbusterVideo(towerX,towerZ,y),inBank=montanaBankInside(towerX,towerZ,y),inExecutiveParking=inside(towerX,towerZ,executiveParking.outline)&&y>=-.34&&y<=executiveParking.roof+.34,inFashion=fashionSquareInside(towerX,towerZ,y),inGym=insideGymnasticsBuilding(towerX,towerZ,y);
  if(inMarket||inBilliards||inBlockbuster||inBank||inExecutiveParking||inFashion||inGym||(Math.abs(y)<.34&&insideAnimationStudio(towerX,towerZ))){
@@ -1191,7 +1195,7 @@ function updateLabels(){
   const era=in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s';
   setHudProperty($('level'),'textContent',era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':inBlockbuster?' · VIDEO STORE':inBank?' · BANK LOBBY':inExecutiveParking?' · PARKING GARAGE':inFashion?' · FASHION SQUARE':inGym?' · GYMNASIUM':' · ANIMATION STUDIO'));
   setHudProperty($('location-name'),'textContent',inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':inBlockbuster?'Blockbuster Video · VHS shelves':inBank?'Valley Bank · Montana Realty Co. van outside':inExecutiveParking?streetLocation(towerX,towerZ):inFashion?'Sherman Oaks Fashion Square · Center court':inGym?(gymRope.active()?'Gymnastics building · Northwest ropes':'Gymnastics building · Training floor'):'Imperial Bank · Warner Bros. animation studio');
-  updateCarPrompt(towerX,towerZ);setHudProperty($('needle').style,'transform','rotate('+(-yaw)+'rad)');return;
+  updateCarPrompt(towerX,towerZ);return;
  }
  if(in2000s()){
   currentShop=null;nearVisit=null;bikeAction='';botGreeted=false;
@@ -1204,7 +1208,7 @@ function updateLabels(){
   setHudProperty($('holiday-visit'),'hidden',timeChoice.value!=='xmas'||viewId===modernChristmasCourt.id&&nearChristmas);
   setHudProperty($('level'),'textContent',recordShop?'2000s · TOWER RECORDS':y<-.18?'2000s · LOWER PARKING':map===1?'2000s · UPPER WALK':map===2?'2000s · CINEMA LEVEL':'2000s · OPEN AIR');
   setHudProperty($('location-name'),'textContent',recordShop?'Tower Records · Music, movies & browsing':atNorthernCourt?(nearChristmas?modernChristmasCourt.name:modernNorthernCourt.name):y<-.05&&onSepulvedaParking(gx,gz)?'Sepulveda parking entrance':namedStop?.name||site?.name||(y<-.18?'Underground parking':streetLocation(gx,gz)));
-  updateCarPrompt(gx,gz);setHudProperty($('needle').style,'transform','rotate('+(-yaw)+'rad)');return;
+  updateCarPrompt(gx,gz);return;
  }
  const f=level(),[gx,gz]=grid([x,z]),outside=isOutside(gx,gz);
  const onRoof=isOnMallRoof(gx,gz,y);
@@ -1258,7 +1262,6 @@ function updateLabels(){
  setHudProperty($('pop-fries'),'hidden',!boothReturn);
  setHudProperty($('screen-portal-hint'),'hidden',!ready||f!==2||driving>=0||Math.hypot(gx-pacificAuditorium.view.p[0],gz-pacificAuditorium.view.p[1])>38);
  updateLift(gx,gz);updateCarPrompt(gx,gz);bikePrompt(gx,gz);
- setHudProperty($('needle').style,'transform','rotate('+(-yaw)+'rad)');
 }
 function mapFrame(f){
  if(in2000s()&&f>=0)return {x:29,y:63,s:.61};

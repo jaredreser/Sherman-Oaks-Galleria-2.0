@@ -1,7 +1,21 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Four Valley songs (release 139)
+## Clearer headings, discovery names and traditional dwellings (release 140)
+
+The **20 / 20 Video** signs now have a red outline around each white letter on all four sides. The HUD compass plainly shows **Facing N**, **Facing SW**, or the other current direction, with a small degree bearing below it. It follows the player's view while walking, riding, driving or flying.
+
+The discovery notification beside **Explored** now names the place, object or activity just discovered. Each notification remains readable for 3.6 seconds. Multiple discoveries appear in a short queue with at most two different names per notification. Previously saved discoveries do not replay on loading, and exploration scoring is unchanged.
+
+Exiting a car points the player away from it, using the safe exit position actually selected. Forward movement therefore takes the player away from the vehicle without first backing up. The existing checks for an obstructed exit, a moving car or a flying vehicle remain.
+
+The **1880s landscape** now has six rounded tule dwellings alongside four retained teepees. The new homes have broad domes, layered reed-colored thatch, visible crown vents and closed woven-mat entrances. Their willow-and-tule design draws on tribal reconstruction references and regional museum descriptions. The arrangement is an imagined game landscape. The [research notes](tools/reference/traditional-dwellings-140.md) include the Fernandeño Tataviam Band's documentation of tule houses in San Fernando during the 1880s, with the cultural names kept distinct. Primary reference links are also available in the visitor guide.
+
+The shelters reuse one instanced geometry and the existing material, with no new texture, lighting or animation workload. The video-store signs still share one atlas. The compass writes to the HUD only when the displayed bearing changes.
+
+The [release verification receipt](tools/reference/galleria-140-checks.json) records 345 successful car exits, 120 compass/camera cases, all 204 discovery labels, shelter geometry and collision checks, and 54 responsive HUD layouts with six browser interactions. Native scene review covers all four video-store signs and the new shelters; three fallback sheets refresh nine era cells. The review browser cannot create WebGL, and these checks are not a physical iPhone or GPU performance test.
+
+## Previous update: Four Valley songs (release 139)
 
 The soundtrack now contains four songs: **Northridge**, **Reseda**, **Tarzana**, and **Van Nuys**, in that order. Reseda is Jared's newly supplied `Galleria Reseda.mp3`, included without changing its audio. The other three songs retain their recordings with the new Valley names.
 
