@@ -1557,9 +1557,9 @@ function showItem(index){
  $('stock-detail').textContent=item.detail;
  $('stock-count').textContent=(i+1)+' of '+list.length;
  const art=$('stock-art');
- const ratio=stock.kind==='comics'?.72:['games','books'].includes(stock.kind)&&!item.model?item.size[0]/item.size[1]:1;
+ const ratio=['comics','games','books'].includes(stock.kind)&&!item.model?item.size[0]/item.size[1]:1;
  art.width=Math.round(560*ratio);art.height=560;
- art.setAttribute('aria-label',item.name+(item.nesPhoto?' original NES box cover':item.coverArt?' original game box cover':' illustrated display card'));
+ art.setAttribute('aria-label',item.name+(item.nesPhoto?' original NES box cover':item.coverArt?(stock.kind==='comics'?' original comic cover':' original game box cover'):' illustrated display card'));
  const ctx=art.getContext('2d');ctx.fillStyle='#f5ecd7';ctx.fillRect(0,0,art.width,art.height);
  ctx.save();item.art(ctx,art.width,art.height);ctx.restore();
 }

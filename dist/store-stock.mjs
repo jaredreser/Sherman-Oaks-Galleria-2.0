@@ -1,5 +1,7 @@
 import {ramboBox} from './remembered-games.mjs';
 import {comicStock80,comicStock90} from './stock-comics.mjs';
+import {comicExpansion80,comicExpansion90} from './stock-comics-expanded.mjs';
+import {applyComicCovers} from './comic-cover-art.mjs';
 import {bookStock1980s} from './stock-books.mjs';
 import {gameStock1980s,gameStock1990s,nesPhotoStock} from './stock-games.mjs';
 import {gameStockExpansion1990s} from './stock-games-1990s.mjs';
@@ -115,3 +117,23 @@ originalStock[238]=softwareCollection(originalStock[238],true);
 for(const item of nesPhotoStock)if(!allStockItems.includes(item))allStockItems.push(item);
 for(const item of gameStockExpansion1990s)allStockItems.push(item);
 applySoftwareGameCovers(allStockItems);
+
+// Expand Comic City only after establishing all previous catalogue positions.
+// Existing issues keep their identities, order, dates and remembered stories.
+function comicCollection(stock,extra,original){
+ const items=[...stock.items,...extra];
+ const groups=original?[
+  indices(items,item=>/X-Men|Spider|Secret Wars|G.I.|Transformers/.test(item.name)),
+  indices(items,item=>/Watchmen|Dark Knight|Turtles|TMNT/.test(item.name)),
+  indices(items,item=>!/X-Men|Spider|Secret Wars|G.I.|Transformers|Watchmen|Dark Knight|Turtles|TMNT/.test(item.name))
+ ]:[
+  indices(items,item=>item.year>=1990&&/X-Men|X-Force|Spider|Marvel/.test(item.name)),
+  indices(items,item=>item.year>=1990&&!/X-Men|X-Force|Spider|Marvel/.test(item.name)),
+  indices(items,item=>item.year<1990)
+ ];
+ return {...stock,items,groups};
+}
+originalStock[144]=comicCollection(originalStock[144],comicExpansion80,true);
+storeStock[144]=comicCollection(storeStock[144],comicExpansion90,false);
+allStockItems.push(...comicExpansion80,...comicExpansion90);
+applyComicCovers([...originalStock[144].items,...storeStock[144].items]);

@@ -1,7 +1,28 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Separate game collections and central console displays (release 149)
+## Actual comic covers and an expanded Comic City collection (release 150)
+
+Comic City now uses **actual published cover artwork for all 34 issues**. The 26 existing illustrated fronts are replaced with source scans, and eight additional issues expand the Amazing Spider-Man and Uncanny X-Men selections. The original issue identities, release dates, stories and era placements are retained, including **Uncanny X-Men #241: Inferno** in the later store's collector back issues.
+
+| Collection | Added Amazing Spider-Man issues | Added Uncanny X-Men issues | Total comics |
+| --- | --- | --- | ---: |
+| 1980s Comic City | #238, #300 | #141, #213 | 16 |
+| 1990s Comic City | #361, #375 | #266, #268 | 18 |
+
+The replacements include the existing Wolverine, Secret Wars, Spider-Man, X-Men, G.I. Joe, Transformers, Batman, Watchmen, The Dark Knight Returns, Teenage Mutant Ninja Turtles, Crisis on Infinite Earths, Justice League, Spawn, Superman, Marvels, Bone, Gen 13, Sandman and collector back issues. Each scan is matched to its specific series and issue. The source records distinguish print editions and cover dates from on-sale dates when they differ.
+
+Cover images keep their original proportions on the shelves, in the lower bins, in the framed displays and in **Browse shelves**. Redundant individual comic shelf signs are removed; category headings and the **Inferno / Back Issues** marker remain. The reader preserves the issue name, publisher and date details. A delayed image load refreshes the existing reader without changing the selected issue, and the previous illustration remains available as a loading fallback.
+
+One **1280 × 1380 WebP sheet of 686,040 bytes (about 670 KiB)** stores the fronts, each reduced to fit **192 × 272 pixels** with small edge gutters. This is about **97.8% smaller** than the combined 31,493,296-byte source scans. It uses the existing shared merchandise GPU texture. The eight additions fit within the same **2040 × 1904** merchandise atlas dimensions used by release 149. Source scans remain outside the deployed game; the game makes no runtime image requests to publisher or retailer websites.
+
+The [source manifest](tools/reference/comic-artwork-150-sources.json) credits the source pages and images and records the exact edition, crop and source hash. The [crop receipt](tools/reference/comic-artwork-150.json) records the reduced output and shared-sheet rectangles. Reproduce the artwork with `node tools/build-comic-artwork.mjs <source-cache-directory>`; a second argument can select another source manifest.
+
+The [four-view preview](tools/reference/comic-collection-150-preview.jpg) shows the expanded Marvel shelves, early featured covers and later collector back issues. The [verification receipt](tools/reference/comic-collection-150-checks.json) records all 99 artwork crops, reader refreshes, correct cover proportions, 3,060 walking samples, 216 shelf samples, 20 stable era switches, the self-contained offline export and six reviewed production-scene views. All 194 existing catalogue positions and all 24 other store/era inventories are preserved. Native rendering uses approximate lighting and does not measure physical-device performance.
+
+Open [1980s Comic City](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#inside-comic-city) or [1990s Comic City](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1990s#inside-comic-city).
+
+## Previous update: Separate game collections and central console displays (release 149)
 
 Software Etc. now keeps Jared's complete **15-box photographed NES collection in the 1980s store** and removes those products from the 1990s store. The NES collection is grouped by console generation at Jared's request; the five early-1990s NES releases retain their actual dates in **Browse shelves**. The earlier store has **25 games and two consoles**. The later store has **34 games and two consoles**, replacing all fifteen photographed NES products with fifteen additional 1990s games.
 

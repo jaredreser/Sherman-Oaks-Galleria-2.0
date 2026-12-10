@@ -38,6 +38,8 @@ globalThis.window={
 };
 const {nesPhotoAtlas,nesPhotoBoxes,onNESPhotoReady}=await import('../dist/nes-photo-boxes.mjs');
 const {gameCoverAtlas,gameCovers,gameScreenAtlas,gameScreens}=await import('../dist/game-art-data.mjs');
+const {comicCoverAtlas,comicCovers}=await import('../dist/comic-art-data.mjs');
+const {comicExpansion80,comicExpansion90}=await import('../dist/stock-comics-expanded.mjs');
 const {softwareDemoScreens}=await import('../dist/software-game-art.mjs');
 const {nesPhotoStock,gameStock,gameStock1980s,gameStock1990s}=await import('../dist/stock-games.mjs');
 const {gameStockExpansion1990s}=await import('../dist/stock-games-1990s.mjs');
@@ -46,8 +48,18 @@ const {createFavoriteDisplays}=await import('../dist/store-windows.mjs');
 const {retailRooms,SCALE}=await import('../dist/plan.mjs');
 const provenance=JSON.parse(readFileSync(new URL('./reference/nes-photo-boxes-147.json',import.meta.url),'utf8'));
 const sourcedArt=JSON.parse(readFileSync(new URL('./reference/software-artwork-149.json',import.meta.url),'utf8'));
+const comicArt=JSON.parse(readFileSync(new URL('./reference/comic-artwork-150.json',import.meta.url),'utf8'));
 assert.equal(nesPhotoBoxes.length,15);assert.equal(nesPhotoStock.length,15);
 assert.equal(gameCovers.length,44);assert.equal(gameScreens.length,6);assert.equal(sourcedArt.release,149);
+assert.equal(comicCovers.length,34);assert.equal(comicArt.release,150);
+assert.equal(new Set(comicCovers.map(spec=>spec.name)).size,34,'Each original comic front needs one issue identity');
+assert.equal(comicCoverAtlas.width,comicArt.atlas.width);assert.equal(comicCoverAtlas.height,comicArt.atlas.height);
+assert.equal(hash(readFileSync(fileURLToPath(comicCoverAtlas.source))),comicArt.atlas.sha256);
+for(const spec of comicCovers){
+ const source=comicArt.entries.find(entry=>entry.id===spec.id);
+ assert(source,'Every original comic cover must have source provenance');
+ assert.equal(spec.name,source.name);assert.deepEqual(spec.rect,source.rect);
+}
 for(const spec of [...gameCovers,...gameScreens]){
  const source=sourcedArt.entries.find(entry=>entry.id===spec.id);
  assert(source,'Every sourced artwork must have current provenance');
@@ -70,7 +82,26 @@ for(const spec of gameCovers){
  assert.strictEqual(item.coverArt.atlas,gameCoverAtlas);assert.deepEqual(item.coverArt.rect,spec.rect);
  assert(Math.abs(item.size[0]/item.size[1]-spec.rect[2]/spec.rect[3])<1e-12);
 }
-for(const source of [nesPhotoAtlas,gameCoverAtlas,gameScreenAtlas])assert(source.width<=2048&&source.height<=2048);
+const comics=[...stockFor(144,'brick').items,...stockFor(144,'photo').items];
+assert.equal(comics.length,34);assert.equal(new Set(comics).size,34);
+assert(comics.every(item=>item.coverArt),'Every Comic City issue needs an original cover scan');
+for(const spec of comicCovers){
+ const item=comics.find(item=>item.name===spec.name);assert(item,'Every sourced issue must be in Comic City');
+ assert.strictEqual(item.coverArt.atlas,comicCoverAtlas);assert.deepEqual(item.coverArt.rect,spec.rect);
+ assert(Math.abs(item.size[0]/item.size[1]-spec.rect[2]/spec.rect[3])<1e-12);
+}
+for(const [finish,additions,count] of [['brick',comicExpansion80,16],['photo',comicExpansion90,18]]){
+ const stock=stockFor(144,finish);assert.equal(stock.items.length,count);
+ for(const item of additions){assert(stock.items.includes(item));assert.equal(item.era,finish==='brick'?'1980s':'1990s')}
+ const comicRoom=retailRooms.find(room=>room.id===144);
+ for(const [side,indices] of stock.groups.entries()){
+  const length=comicRoom.racks[side].length,columns=Math.max(Math.ceil(indices.length/2),Math.floor((length-1.04)/.84),2);
+  for(const i of indices)assert(stock.items[i].size[0]<(length-1.04)/columns,stock.items[i].name+' must fit its comic shelf slot');
+ }
+}
+const inferno=stockFor(144,'photo').items.find(item=>item.name==='Uncanny X-Men #241 · Inferno');
+assert(inferno?.backIssue&&inferno.year===1988&&inferno.coverYear===1989&&inferno.detail.includes('Jared remembers'));
+for(const source of [nesPhotoAtlas,gameCoverAtlas,gameScreenAtlas,comicCoverAtlas])assert(source.width<=2048&&source.height<=2048);
 // Existing products remain the same inventory objects, with their saved order intact.
 for(const name of ['Tetris','Castlevania','Contra','Super Mario Bros. 3',"Kirby's Adventure"]){
  const original=[...gameStock,...gameStock1980s,...gameStock1990s].find(item=>item.name===name);
@@ -98,7 +129,7 @@ for(const [finish,count] of [['brick',15],['photo',0]]){
  });
 }
 
-const textures=new Set(),surfaces=[],noop=()=>{},modelCalls=[],consoleShapes=[];
+const textures=new Set(),surfaces=[],noop=()=>{},modelCalls=[],consoleShapes=[],signs=[];
 let activeConsole=null,activeFinish=null;
 const models=new Map([...new Set([...stockFor(238,'brick').items,...stockFor(238,'photo').items])]
  .filter(item=>item.model).map(item=>[item,item.model]));
@@ -116,7 +147,7 @@ const displays=createFavoriteDisplays({
  material:(_name,color,options)=>new T.MeshStandardMaterial({color,...options}),
  box:(p,y,w,h,d)=>consoleShape(p,y,w,h,d),
  cylinder:(p,y,r,h)=>consoleShape(p,y,r*2,h,r*2),
- panel:noop,sign:noop,shape:noop,mountedLettering:noop
+ panel:noop,sign:(...args)=>signs.push({text:args[4],finish:activeFinish}),shape:noop,mountedLettering:noop
 });
 displays.window(238,(u,depth=0)=>[u*10,depth],5,2,0,0,1,'photo');
 displays.window(238,(u,depth=0)=>[u*10,depth],5,2,0,0,1,'brick');
@@ -157,9 +188,30 @@ for(const finish of ['brick','photo']){
  assert.equal(labels.length,2);assert.equal(new Set(labels).size,2,'Each central console needs one clear name/date plate');
 }
 for(const [item,model] of models)item.model=model;
+// Original comic proportions must also survive the lower bins and upper
+// framed displays, which previously used generic near-square artwork areas.
+const comicRoom=retailRooms.find(room=>room.id===144);
+for(const finish of ['brick','photo']){
+ activeFinish=finish;const start=surfaces.length;displays.interior(comicRoom,0,finish);
+ const shown=new Set();
+ for(const surface of surfaces.slice(start)){
+  const uv=surface.geometry.attributes.uv,columns=texture.userData.atlasColumns,cell=atlasCanvas.width/columns;
+  const x=uv.getX(0)*atlasCanvas.width,y=(1-uv.getY(0))*atlasCanvas.height;
+  const index=Math.floor(y/cell)*columns+Math.floor(x/cell),item=allStockItems[index];
+  assert(comics.includes(item),'Comic City must display only its comic issues');
+  assert((y%cell)/cell*256<200,'Comic City should not have redundant product tags');
+  assert(stockFor(144,finish).items.includes(item),'Comic cover belongs to the current era');
+  assert(Math.abs(surface.scale.x/surface.scale.y-item.size[0]/item.size[1])<1e-12,
+   item.name+' must retain its original aspect on every visible comic surface');
+  shown.add(item);
+ }
+ assert.equal(shown.size,stockFor(144,finish).items.length,'Every comic issue needs a visible cover');
+}
+assert.equal(signs.filter(sign=>sign.text==='INFERNO  /  BACK ISSUES').length,1);
+assert.equal(signs.find(sign=>sign.text==='INFERNO  /  BACK ISSUES').finish,'photo');
 const initialAtlasHash=hash(pixels(atlasCanvas));
-assert.equal(requests,3,'Photos, remaining covers and screens must each share one image');
-for(const source of [nesPhotoAtlas,gameCoverAtlas,gameScreenAtlas])assert(pending.has(source.source));
+assert.equal(requests,4,'Photos, games, screens and comics must each share one image');
+for(const source of [nesPhotoAtlas,gameCoverAtlas,gameScreenAtlas,comicCoverAtlas])assert(pending.has(source.source));
 
 // Execute the production reader and its event listener in a small DOM adapter.
 const walk=readFileSync(new URL('../dist/walk.mjs',import.meta.url),'utf8');
@@ -180,14 +232,14 @@ let readyCalls=0;onNESPhotoReady(()=>{readyCalls++});
 const photoLoad=pending.get(nesPhotoAtlas.source);photoLoad.start();await photoLoad.ready;
 const loadedImage=photoLoad.image;
 assert.equal(loadedImage.width,980);assert.equal(loadedImage.height,828);
-assert.equal(requests,3);assert.equal(readyCalls,1);
+assert.equal(requests,4);assert.equal(readyCalls,1);
 assert.equal(artworkEvents,1);assert(context.dirty);
 assert.strictEqual(texture.image,atlasCanvas);assert.equal(texture.version,initialVersion+1);
 assert.notEqual(hash(pixels(atlasCanvas)),initialAtlasHash,'The original shelf texture must repaint');
 assert.notEqual(hash(pixels(art)),initialReaderHash,'An already-open reader must repaint after decoding');
 assert.equal(elements['stock-name'].textContent,selectedName,'Loading must preserve the selected title');
 assert.equal(attributes['aria-label'],selectedName+' original NES box cover');
-onNESPhotoReady(()=>{readyCalls++});assert.equal(readyCalls,2);assert.equal(requests,3);
+onNESPhotoReady(()=>{readyCalls++});assert.equal(readyCalls,2);assert.equal(requests,4);
 
 // The same reader refreshes a newly sourced cover without losing its metadata.
 context.finishChoice.value='brick';vm.runInContext('showItem(0);',context);
@@ -201,9 +253,25 @@ const loadedReaderHash=hash(pixels(art));
 const screenLoad=pending.get(gameScreenAtlas.source);screenLoad.start();await screenLoad.ready;
 assert.equal(hash(pixels(art)),loadedReaderHash,'Loading a TV image must not change the selected cover');
 assert.equal(artworkEvents,3);assert.equal(texture.version,initialVersion+3);
-assert.strictEqual(texture.image,atlasCanvas);assert.equal(requests,3);
+assert.strictEqual(texture.image,atlasCanvas);assert.equal(requests,4);
 
-for(const item of [...games,...softwareDemoScreens]){
+// A remembered back issue in the real reader refreshes from its local comic
+// scan without losing its title, dates or place in the later collection.
+context.browsing.id=144;context.finishChoice.value='photo';
+const infernoIndex=stockFor(144,'photo').items.indexOf(inferno);
+vm.runInContext('showItem('+infernoIndex+');',context);
+const pendingComicHash=hash(pixels(art)),comicDetail=elements['stock-detail'].textContent;
+const comicLoad=pending.get(comicCoverAtlas.source);comicLoad.start();await comicLoad.ready;
+assert.notEqual(hash(pixels(art)),pendingComicHash);
+assert.equal(elements['stock-name'].textContent,inferno.name);
+assert.equal(elements['stock-detail'].textContent,comicDetail);
+assert.equal(elements['stock-select'].selectedIndex,infernoIndex);
+assert.equal(attributes['aria-label'],inferno.name+' original comic cover');
+assert.equal(art.width,Math.round(560*inferno.size[0]/inferno.size[1]));assert.equal(art.height,560);
+assert.equal(artworkEvents,4);assert.equal(texture.version,initialVersion+4);
+assert.strictEqual(texture.image,atlasCanvas);assert.equal(requests,4);
+
+for(const item of [...games,...comics,...softwareDemoScreens]){
  const spec=item.coverArt||item,source=pending.get(spec.atlas.source).image;
  const [x,y,w,h]=spec.rect;
  assert(x>=2&&y>=2&&x+w<=source.width-2&&y+h<=source.height-2,'Every artwork crop needs its edge gutter');
@@ -216,8 +284,9 @@ for(const item of [...games,...softwareDemoScreens]){
 context.panel.open=false;context.dirty=false;const readerHash=hash(pixels(art));
 eventHandlers.get('galleria:stock-artwork')();
 assert(context.dirty);assert.equal(hash(pixels(art)),readerHash);
-console.log('All 15 supplied photos, 44 further box covers and six gameplay crops passed with original aspect ratios.');
+console.log('All 15 supplied photos, 44 further game covers, 34 original comic covers and six gameplay crops passed with original aspect ratios.');
 console.log('Both eras show one prominent instance of each console, centered under the TVs with clear labels and unchanged collision bounds.');
-console.log('Three delayed sources repainted the same shelf texture and open reader without changing the selection.');
-console.log(JSON.stringify({sourceImages:requests,gameCovers:games.length,gameplayScreens:softwareDemoScreens.length,photos1980s:15,photos1990s:0,
+console.log('Comic shelves, bins and framed covers preserve source proportions; redundant comic tags are absent and the Inferno marker remains.');
+console.log('Four delayed sources repainted the same shelf texture and open reader without changing the selection.');
+console.log(JSON.stringify({sourceImages:requests,gameCovers:games.length,comicCovers:comics.length,gameplayScreens:softwareDemoScreens.length,photos1980s:15,photos1990s:0,
  catalogueItems:allStockItems.length,atlasSize:[atlasCanvas.width,atlasCanvas.height],gpuTextures:textures.size}));

@@ -1,0 +1,1765 @@
+{
+  "release": 150,
+  "method": "Original source-pixel comic fronts; explicit rectangles or recorded four-corner perspective correction; proportional downsizing to fit192×272; two-pixel edge-extruded gutters; one shared WebP sheet.",
+  "sourceManifest": "comic-artwork-150-sources.json",
+  "atlas": {
+    "file": "dist/comic-art/comic-covers.webp",
+    "width": 1280,
+    "height": 1380,
+    "bytes": 686040,
+    "sha256": "9024142ceea32ec0d649108c235cf92880df5443ddfb2d9e613343a0766af4af",
+    "gutter": 2,
+    "encoding": "WebP quality82",
+    "entries": 34
+  },
+  "entries": [
+    {
+      "id": "cover-batman-404",
+      "name": "Batman #404",
+      "kind": "comic-cover",
+      "series": "Batman (1940 series)",
+      "issue": "404",
+      "publisher": "DC Comics",
+      "runtimeYear": 1986,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "1987-02",
+      "filename": "cover-batman-404.jpg",
+      "downloadUrl": "https://i.ebayimg.com/images/g/8j0AAOSwjXFjBSCk/s-l1200.jpg",
+      "sourcePage": "https://www.ebay.com/itm/115503057317",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "d975641300b3542f27830fb8780a6e8156e73aa80a5f166575cc9368aa490d51",
+      "sourceBytes": 253620,
+      "width": 707,
+      "height": 1069,
+      "crop": [
+        14,
+        24,
+        674,
+        1023
+      ],
+      "editionNotes": "Original 75-cent February 1987 front. Existing runtime year 1986 is retained; cover date and on-sale year are separate.",
+      "dateSources": [
+        {
+          "url": "https://www.dcuguide.com/Batman_404",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        14,
+        24,
+        674,
+        1023
+      ],
+      "rect": [
+        743,
+        278,
+        179,
+        272
+      ],
+      "rawCropSha256": "f57e1d6dc4ee5c2c36300c5a48d4fcbcd3c84df7ad44aa50f1c26c8c8736fd14"
+    },
+    {
+      "id": "cover-wolverine-1-1982",
+      "name": "Wolverine #1",
+      "kind": "comic-cover",
+      "series": "Wolverine (1982 limited series)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1982,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "September 1982",
+      "filename": "cover-wolverine-1-1982.jpg",
+      "downloadUrl": "https://media.mycomicshop.com/n_ii/originalimage/8372577.jpg",
+      "sourcePage": "https://www.mycomicshop.com/search?ItemID=64504981",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "2ee1ab736dbb7e6793c346930a7d01b34c094b0bb9bed2c10719dd4dd34f7ab8",
+      "sourceBytes": 1987122,
+      "width": 2200,
+      "height": 3272,
+      "crop": [
+        103,
+        101,
+        1999,
+        3079
+      ],
+      "editionNotes": "Original 1982 limited-series issue, September cover, 60-cent direct-edition front with Spider-Man box. Frank Miller cover. Not the later ongoing series or facsimile.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/issue/36689/",
+          "evidence": "September 1982 cover; on-sale 1982-06-01."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        103,
+        101,
+        1999,
+        3079
+      ],
+      "rect": [
+        550,
+        830,
+        177,
+        272
+      ],
+      "rawCropSha256": "0ae5b259d37bd2da3c02913e4aef2fe98f90932d712497a972062e66a0921fe2"
+    },
+    {
+      "id": "cover-uncanny-x-men-142",
+      "name": "Uncanny X-Men #142",
+      "kind": "comic-cover",
+      "series": "Uncanny X-Men (1981 continuation of X-Men 1963)",
+      "issue": "142",
+      "publisher": "Marvel",
+      "runtimeYear": 1980,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "February 1981",
+      "filename": "cover-uncanny-x-men-142.jpg",
+      "downloadUrl": "https://dygtyjqp7pi0m.cloudfront.net/i/54427/44491971_1.jpg?v=8DA00A8E405AF30",
+      "sourcePage": "https://www.icollector.com/MARVEL-COMICS-THE-UNCANNY-X-MEN-NO-142_i44491971",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "64e998c4389c2291c0f251d9eeec65ad8144c4494ac6aeafb88f2254d31f8671",
+      "sourceBytes": 411548,
+      "width": 1350,
+      "height": 1800,
+      "crop": [
+        126,
+        41,
+        1119,
+        1675
+      ],
+      "editionNotes": "Original February 1981 newsstand front, 50 cents, Days of Future Past. Full cover retained within the slightly angled archival photograph.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/issue/35133/",
+          "evidence": "February 1981 cover; on-sale 1980-10-28."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        126,
+        41,
+        1119,
+        1675
+      ],
+      "rect": [
+        2,
+        278,
+        182,
+        272
+      ],
+      "rawCropSha256": "84d0a2b92967fe61a8f51168d0b0eb20d6456b7687b4ee7de1676cd9f2b26141"
+    },
+    {
+      "id": "cover-watchmen-1",
+      "name": "Watchmen #1",
+      "kind": "comic-cover",
+      "series": "Watchmen (1986 series)",
+      "issue": "1",
+      "publisher": "DC Comics",
+      "runtimeYear": 1986,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "1986-09",
+      "filename": "cover-watchmen-1.jpg",
+      "downloadUrl": "https://media.mycomicshop.com/n_ii/originalimage/8242514.jpg",
+      "sourcePage": "https://www.mycomicshop.com/search?ItemID=63967673",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "a0b2f0203ccaf06fd8bbf118f607c5de929fec6f9bf89e172a8f6fb60eaf19d4",
+      "sourceBytes": 1785017,
+      "width": 2192,
+      "height": 3264,
+      "crop": [
+        99,
+        99,
+        1998,
+        3067
+      ],
+      "editionNotes": "Original first-issue smiley-button front, $1.50 and September 1986 visible. Rejected the publisher digital preview because it shows a later variant.",
+      "dateSources": [
+        {
+          "url": "https://www.midtowncomics.com/p/590610-watchmen-1-cover-a-1st-ptg/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        },
+        {
+          "url": "https://www.comics.org/issue/41815/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        99,
+        99,
+        1998,
+        3067
+      ],
+      "rect": [
+        731,
+        830,
+        177,
+        272
+      ],
+      "rawCropSha256": "9c592bfc23e6be673c6346723701197bf7b7722a8da01440987ed49afb619390"
+    },
+    {
+      "id": "cover-dark-knight-returns-1",
+      "name": "The Dark Knight Returns #1",
+      "kind": "comic-cover",
+      "series": "Batman: The Dark Knight Returns (1986 series)",
+      "issue": "1",
+      "publisher": "DC Comics",
+      "runtimeYear": 1986,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "1986-03",
+      "filename": "cover-dark-knight-returns-1.jpg",
+      "downloadUrl": "https://secondstorybooks.cdn.bibliopolis.com/pictures/1341432.jpg?auto=webp&v=1634342693",
+      "sourcePage": "https://www.secondstorybooks.com/pages/books/1341432/frank-miller-klaus-johnson-lynn-varley/the-dark-knight-returns-1?soldItem=true",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "b8dd0eb05c5b776e6d82bee698f975d70838ee96aeb4e331dfe294d79c88d580",
+      "sourceBytes": 369664,
+      "width": 1346,
+      "height": 2000,
+      "crop": [
+        9,
+        5,
+        1307,
+        1990
+      ],
+      "editionNotes": "Seller explicitly identifies first edition, first printing. Original Book One, $2.95 and $4.50 Canada appear on front, unlike stripped digital reproduction.",
+      "dateSources": [
+        {
+          "url": "https://www.dcuniverseinfinite.com/comics/book/batman-the-dark-knight-returns-1986-1/1ef201a2-81a2-4339-b5ee-669de432618f",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        9,
+        5,
+        1307,
+        1990
+      ],
+      "rect": [
+        926,
+        278,
+        179,
+        272
+      ],
+      "rawCropSha256": "eba417a7f56e7b580034e6704768f5280c7ba1c746ee1f0bc6f3a52abb847123"
+    },
+    {
+      "id": "cover-secret-wars-1",
+      "name": "Secret Wars #1",
+      "kind": "comic-cover",
+      "series": "Marvel Super Heroes Secret Wars (1984)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1984,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "May 1984",
+      "filename": "cover-secret-wars-1.jpg",
+      "downloadUrl": "https://i5.walmartimages.com/asr/e4c7339f-0803-41a2-a8fd-8b0eb7b0a37a.8c9f861500c903ac34809883ac1f95f9.jpeg",
+      "sourcePage": "https://www.walmart.com/ip/19188817534",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "ecfb04fa54a4b176cb0ce107218b3b4408a641a4f8979f48536e9f19a926c066",
+      "sourceBytes": 406749,
+      "width": 1000,
+      "height": 1333,
+      "crop": [
+        56,
+        8,
+        893,
+        1318
+      ],
+      "editionNotes": "Original May 1984 Marvel Super Heroes Secret Wars #1 front, 75 cents, Spider-Man direct-edition box. Not a modern facsimile. Slight source-photo skew retained.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/series/2880/details/timeline/",
+          "evidence": "May 1984 cover; on-sale 1984-01-24."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        56,
+        8,
+        893,
+        1318
+      ],
+      "rect": [
+        773,
+        2,
+        184,
+        272
+      ],
+      "rawCropSha256": "6f2e707cc11e25076495d7742f348e2ea432df6c3d27ab39d2923855116b3e95"
+    },
+    {
+      "id": "cover-amazing-spider-man-252",
+      "name": "Amazing Spider-Man #252",
+      "kind": "comic-cover",
+      "series": "The Amazing Spider-Man (1963)",
+      "issue": "252",
+      "publisher": "Marvel",
+      "runtimeYear": 1984,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "May 1984",
+      "filename": "cover-amazing-spider-man-252.jpg",
+      "downloadUrl": "https://media.mycomicshop.com/n_ii/originalimage/8373720.jpg",
+      "sourcePage": "https://www.mycomicshop.com/search?ItemID=64545427",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "d8764a068e0ba5185420979375fb100116ef2d11953c78db0484c77360094882",
+      "sourceBytes": 2246235,
+      "width": 2208,
+      "height": 3264,
+      "crop": [
+        99,
+        86,
+        2013,
+        3093
+      ],
+      "editionNotes": "Original May 1984 direct-edition front, 60 cents, Ron Frenz black-costume cover. Full original printed border preserved.",
+      "dateSources": [
+        {
+          "url": "https://www.comicrecord.com/series/marvel-amazing-spider-man-1963/252/",
+          "evidence": "May 1984 cover; on-sale 1984-01-31; underlying GCD record 38665."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        99,
+        86,
+        2013,
+        3093
+      ],
+      "rect": [
+        912,
+        830,
+        177,
+        272
+      ],
+      "rawCropSha256": "c03b8aabb540daabc46e139c546f78e5957c90c134c99c2b6bcce27ff5836ce0"
+    },
+    {
+      "id": "cover-tmnt-1",
+      "name": "Teenage Mutant Ninja Turtles #1",
+      "kind": "comic-cover",
+      "series": "Teenage Mutant Ninja Turtles (Mirage 1984 series)",
+      "issue": "1",
+      "publisher": "Mirage Studios",
+      "runtimeYear": 1984,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "1984-05",
+      "filename": "cover-tmnt-1.jpg",
+      "downloadUrl": "https://www.miragelicensing.com/comics/mirage/volume01/01/01cover.jpg",
+      "sourcePage": "https://www.miragelicensing.com/comics/mirage/volume01/01/01.html",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "4d798d611ce3cd5e6876843f625439ff9abbd6e4e10e0abff4e798432dfbcdc3",
+      "sourceBytes": 34661,
+      "width": 243,
+      "height": 360,
+      "crop": [
+        0,
+        0,
+        243,
+        360
+      ],
+      "editionNotes": "Official Mirage cover image explicitly labeled first print. Publisher dates first printing May 1984. First three printings shared the same front artwork; publisher labeling establishes this selection, not a claim that the front alone distinguishes printing.",
+      "dateSources": [
+        {
+          "url": "https://www.miragelicensing.com/comics/mirage/volume01/01/01.html",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        0,
+        0,
+        243,
+        360
+      ],
+      "rect": [
+        961,
+        2,
+        184,
+        272
+      ],
+      "rawCropSha256": "a5e5f2d335efa67405caed18b5ea4a09304d0d47520bfee250843a6a1e06a068"
+    },
+    {
+      "id": "cover-gi-joe-1",
+      "name": "G.I. Joe #1",
+      "kind": "comic-cover",
+      "series": "G.I. Joe: A Real American Hero (1982)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1982,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "June 1982",
+      "filename": "cover-gi-joe-1.jpg",
+      "downloadUrl": "https://images.pristineauction.com/320/3208055/1721408221-1982-GI-Joe-A-Real-American-Hero-Issue-1-Marvel-Comic-Book-PristineAuction.com.jpg",
+      "sourcePage": "https://www.pristineauction.com/a9257444-1982-GI-Joe-A-Real-American-Hero-Issue-1-Marvel-Comic-Book",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "0508bd32362d5ffba9401b9cf107abc822995eeae996f6fa68ae332f3b09e76f",
+      "sourceBytes": 2341661,
+      "width": 2170,
+      "height": 2604,
+      "crop": [
+        308,
+        128,
+        1558,
+        2348
+      ],
+      "editionNotes": "Original June 1982 G.I. Joe: A Real American Hero #1 front, $1.50, direct edition with Spider-Man box.",
+      "dateSources": [
+        {
+          "url": "https://www.pristineauction.com/a9257444-1982-GI-Joe-A-Real-American-Hero-Issue-1-Marvel-Comic-Book",
+          "evidence": "Original issue identity and printed cover date corroborated by the source page and selected front image. Existing runtime year intentionally unchanged."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        308,
+        128,
+        1558,
+        2348
+      ],
+      "rect": [
+        559,
+        278,
+        180,
+        272
+      ],
+      "rawCropSha256": "6ed9a111be84b9212754d71fc13c69e523b1be306070719fc4965f07ec449d3b"
+    },
+    {
+      "id": "cover-transformers-1",
+      "name": "The Transformers #1",
+      "kind": "comic-cover",
+      "series": "The Transformers (1984 Marvel)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1984,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "September 1984",
+      "filename": "cover-transformers-1.png",
+      "downloadUrl": "https://i.ebayimg.com/images/g/F84AAeSwgxxojJTp/s-l1200.png",
+      "sourcePage": "https://www.ebay.com/itm/297510493366",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "ab3fdb0e04198a6350c1a391fa254223f9ae29bf3bfe0ce1c43b55d58a0b3bf5",
+      "sourceBytes": 2938437,
+      "width": 900,
+      "height": 1200,
+      "crop": [
+        70,
+        41,
+        782,
+        1120
+      ],
+      "editionNotes": "Original September 1984 Marvel four-issue limited-series #1 front, 75 cents, direct edition with black Spider-Man box. Slight photographic perspective retained.",
+      "dateSources": [
+        {
+          "url": "https://www.ebay.com/itm/297510493366",
+          "evidence": "Original issue identity and printed cover date corroborated by the source page and selected front image. Existing runtime year intentionally unchanged."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        70,
+        41,
+        782,
+        1120
+      ],
+      "rect": [
+        2,
+        2,
+        190,
+        272
+      ],
+      "rawCropSha256": "570a8d3007af51b23e88cc852f001d0dcd3428ec0e33db9d28120c1be49152cb"
+    },
+    {
+      "id": "cover-crisis-1",
+      "name": "Crisis on Infinite Earths #1",
+      "kind": "comic-cover",
+      "series": "Crisis on Infinite Earths (1985 series)",
+      "issue": "1",
+      "publisher": "DC Comics",
+      "runtimeYear": 1985,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "1985-04",
+      "filename": "cover-crisis-1.jpg",
+      "downloadUrl": "https://di2ponv0v5otw.cloudfront.net/posts/2021/06/20/60cfcad660fded0fb15755c2/l_60cfcaeac693bd0e294ae562.jpg",
+      "sourcePage": "https://gem.app/product/dc-crisis-on-infinite-earths-1-2-vintage",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "76423c4d3c6a2a53f9c84f29627cacb0954954f216922943a31ea0e9b39f8877",
+      "sourceBytes": 333493,
+      "width": 1000,
+      "height": 1000,
+      "crop": [
+        120,
+        32,
+        792,
+        906
+      ],
+      "editionNotes": "Original direct-market 75-cent April 1985 front, DC 50th-anniversary logo. Actual issue has a wraparound cover; this is only the front. The raw photograph has perspective taper; the recorded source corners correct it before reduction.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/issue/39844/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        },
+        {
+          "url": "https://www.midtowncomics.com/p/174401-crisis-on-infinite-earths-1-cover-a/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Four recorded front corners rectify the photographed cover with source-pixel projective sampling; all printed front content is retained.",
+      "sourceQuad": [
+        [
+          238,
+          32
+        ],
+        [
+          800,
+          35
+        ],
+        [
+          911,
+          934
+        ],
+        [
+          120,
+          927
+        ]
+      ],
+      "rectifiedSize": [
+        720,
+        1104
+      ],
+      "sourceCrop": [
+        120,
+        32,
+        792,
+        906
+      ],
+      "rect": [
+        1093,
+        830,
+        177,
+        272
+      ],
+      "rawCropSha256": "266229572e283931220f4cbc848983b1d346bf0a3eeed491faefa64228054651"
+    },
+    {
+      "id": "cover-justice-league-1",
+      "name": "Justice League #1",
+      "kind": "comic-cover",
+      "series": "Justice League (1987 series)",
+      "issue": "1",
+      "publisher": "DC Comics",
+      "runtimeYear": 1987,
+      "era": "brick",
+      "selection": "existing",
+      "coverDate": "1987-05",
+      "filename": "cover-justice-league-1.jpg",
+      "downloadUrl": "https://media.mycomicshop.com/n_ii/originalimage/7993751.jpg",
+      "sourcePage": "https://www.mycomicshop.com/search?ivitems=3942301",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "3156c043e48b11d46025397e6c4cd79c4a51f94a3421ddd03d2e41d1305e009a",
+      "sourceBytes": 1782059,
+      "width": 2208,
+      "height": 3248,
+      "crop": [
+        101,
+        88,
+        2018,
+        3070
+      ],
+      "editionNotes": "Original 1987 direct-market first-issue front scan, issue 1, 75 cents, May 1987 and History of the DC Universe ad box visible. MyComicShop Item 63067317, VF8.0, front scan linked by source page. Supplied and visually checked by Marvel research agent, and final crop reviewed here.",
+      "dateSources": [
+        {
+          "url": "https://www.dc.com/blog/2024/11/21/five-covers-that-changed-how-we-see-the-justice-league",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        101,
+        88,
+        2018,
+        3070
+      ],
+      "rect": [
+        2,
+        554,
+        179,
+        272
+      ],
+      "rawCropSha256": "9b311d413ca11f3f14d747c1c4ff6b74b6db39da32c00a0f6bc53b27fe021467"
+    },
+    {
+      "id": "cover-spawn-1",
+      "name": "Spawn #1",
+      "kind": "comic-cover",
+      "series": "Spawn (1992 series)",
+      "issue": "1",
+      "publisher": "Image Comics",
+      "runtimeYear": 1992,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "1992-05",
+      "filename": "cover-spawn-1.jpg",
+      "downloadUrl": "https://www.midtowncomics.com/images/PRODUCT/XL/490666_xl.jpg",
+      "sourcePage": "https://www.midtowncomics.com/p/490666-spawn-1-cover-a-1st-ptg/",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "342b3249307ef6b6e0ff03b548473c379e5f6700e287d031244dc9166512158c",
+      "sourceBytes": 265197,
+      "width": 900,
+      "height": 1463,
+      "crop": [
+        0,
+        0,
+        900,
+        1463
+      ],
+      "editionNotes": "Midtown original first-print issue scan, May 1992 and $1.95 visible. Standard original cover, not a modern facsimile.",
+      "dateSources": [
+        {
+          "url": "https://www.midtowncomics.com/p/490666-spawn-1-cover-a-1st-ptg/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        0,
+        0,
+        900,
+        1463
+      ],
+      "rect": [
+        1077,
+        1106,
+        167,
+        272
+      ],
+      "rawCropSha256": "00d916b8c90123c3d6e20fd58a0b67b50e21507f4eb044a3212911dea12d0573"
+    },
+    {
+      "id": "cover-spider-man-1-1990",
+      "name": "Spider-Man #1",
+      "kind": "comic-cover",
+      "series": "Spider-Man (1990)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1990,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "August 1990",
+      "filename": "cover-spider-man-1-1990.jpg",
+      "downloadUrl": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1696972823i/152057207.jpg",
+      "sourcePage": "https://www.goodreads.com/book/show/152057207-spiderman-1-green-cover-torment-part-1-of-5",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "eee1c19ab49102f716897533f2b343f44dad9bbc029115844581df2090a7e97b",
+      "sourceBytes": 517940,
+      "width": 989,
+      "height": 1500,
+      "crop": [
+        0,
+        0,
+        989,
+        1500
+      ],
+      "editionNotes": "Original Todd McFarlane green/color Torment front, August 1990, $1.75, direct edition. Not silver, gold, later reprint or facsimile.",
+      "dateSources": [
+        {
+          "url": "https://www.goodreads.com/book/show/152057207-spiderman-1-green-cover-torment-part-1-of-5",
+          "evidence": "Original issue identity and printed cover date corroborated by the source page and selected front image. Existing runtime year intentionally unchanged."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        0,
+        0,
+        989,
+        1500
+      ],
+      "rect": [
+        185,
+        554,
+        179,
+        272
+      ],
+      "rawCropSha256": "3fdfd81fbb7063fc82ca8f35b05d91d3d2a7f48bdf0fc69aa741741412c1818d"
+    },
+    {
+      "id": "cover-x-men-1-1991",
+      "name": "X-Men #1",
+      "kind": "comic-cover",
+      "series": "X-Men (1991)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1991,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "October 1991",
+      "filename": "cover-x-men-1-1991.jpg",
+      "downloadUrl": "https://i.ebayimg.com/00/s/MTYwMFgxMDQz/z/HlcAAOSwVKJmxpE0/%24_57.JPG?set_id=880000500F",
+      "sourcePage": "https://www.ebay.com/itm/226307108545",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "76b531702a89c25ec13620826cb123575c04c47a7f4308e624d3e420084cd728",
+      "sourceBytes": 832947,
+      "width": 1043,
+      "height": 1600,
+      "crop": [
+        3,
+        0,
+        1040,
+        1600
+      ],
+      "editionNotes": "Original Jim Lee October 1991 $1.50 single front showing Cyclops, Wolverine and Iceman. No gatefold montage, later reprint or facsimile.",
+      "dateSources": [
+        {
+          "url": "https://www.ebay.com/itm/226307108545",
+          "evidence": "Original issue identity and printed cover date corroborated by the source page and selected front image. Existing runtime year intentionally unchanged."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        3,
+        0,
+        1040,
+        1600
+      ],
+      "rect": [
+        2,
+        1106,
+        177,
+        272
+      ],
+      "rawCropSha256": "6e3ab85cc1ea34211a4f1e5f2a4434e849a2467fd76de05601c78a60e294e18a"
+    },
+    {
+      "id": "cover-x-force-1",
+      "name": "X-Force #1",
+      "kind": "comic-cover",
+      "series": "X-Force (1991)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1991,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "August 1991",
+      "filename": "cover-x-force-1.jpg",
+      "downloadUrl": "https://images.pristineauction.com/280/2809450/main_1690473499-1991-X-Force-Issue-1-Wraparound-Cover-Marvel-Comic-Book-with-Cable-Card-PristineAuction.com.jpg",
+      "sourcePage": "https://www.pristineauction.com/a7918877-1991-X-Force-Issue-1-Wraparound-Cover-Marvel-Comic-Book-with-Cable-Card",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "26739f982ff32f319cb0fab2272b718d305e574afdbb5ebc65d8797cd659fd89",
+      "sourceBytes": 788399,
+      "width": 1000,
+      "height": 1000,
+      "crop": [
+        205,
+        50,
+        591,
+        900
+      ],
+      "editionNotes": "Original August 1991 $1.50 first-issue front with Cable and team. Only the front portion is displayed; no packaging or collector card obscures it.",
+      "dateSources": [
+        {
+          "url": "https://www.pristineauction.com/a7918877-1991-X-Force-Issue-1-Wraparound-Cover-Marvel-Comic-Book-with-Cable-Card",
+          "evidence": "Original issue identity and printed cover date corroborated by the source page and selected front image. Existing runtime year intentionally unchanged."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        205,
+        50,
+        591,
+        900
+      ],
+      "rect": [
+        368,
+        554,
+        179,
+        272
+      ],
+      "rawCropSha256": "42f0b3665b4e5af0bc8a8591bd25886592d1bdbb1ce579358c7812eea74fed44"
+    },
+    {
+      "id": "cover-superman-75",
+      "name": "Superman #75",
+      "kind": "comic-cover",
+      "series": "Superman (1987 series)",
+      "issue": "75",
+      "publisher": "DC Comics",
+      "runtimeYear": 1992,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "1993-01",
+      "filename": "cover-superman-75.jpg",
+      "downloadUrl": "https://crazychickencomics.com/cdn/shop/files/0F84B284-16C8-41E0-92E1-1DD19C7496A5.jpg?v=1765830673&width=1946",
+      "sourcePage": "https://crazychickencomics.com/products/superman-75-dc-1992",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "906c952b6085777ff3109bb9da74a0778d5f7ad676ed4eec594475ea3432158d",
+      "sourceBytes": 1058899,
+      "width": 1946,
+      "height": 2595,
+      "crop": [
+        201,
+        122,
+        1563,
+        2373
+      ],
+      "editionNotes": "Original newsstand torn-cape front with yellow title, $1.25, January 1993, and UPC visible. Standard comic front, not black polybag or later printing. DC identifies the original issue release as November 17, 1992.",
+      "dateSources": [
+        {
+          "url": "https://www.dcuniverseinfinite.com/comics/book/superman-1986-75/256f6e9a-7e16-4e10-8288-ecdcf47f2864",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        201,
+        122,
+        1563,
+        2373
+      ],
+      "rect": [
+        551,
+        554,
+        179,
+        272
+      ],
+      "rawCropSha256": "f43b8fe8f2859cfcc1ba942e1f5e5e68e6a6c57b033775380eafe4b169df1238"
+    },
+    {
+      "id": "cover-batman-497",
+      "name": "Batman #497",
+      "kind": "comic-cover",
+      "series": "Batman (1940 series)",
+      "issue": "497",
+      "publisher": "DC Comics",
+      "runtimeYear": 1993,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "1993-07",
+      "filename": "cover-batman-497.jpg",
+      "downloadUrl": "https://www.midtowncomics.com/images/PRODUCT/XL/106815_xl.jpg",
+      "sourcePage": "https://www.midtowncomics.com/product/106815",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "e044128aa23224a3bba6907da29f1d29130fe2039234e99bb166c69efad4e453",
+      "sourceBytes": 272096,
+      "width": 900,
+      "height": 1460,
+      "crop": [
+        0,
+        0,
+        900,
+        1460
+      ],
+      "editionNotes": "Original newsstand regular color cover, Bane breaking Batman. This is the printed front without the separate black outer flap of another edition.",
+      "dateSources": [
+        {
+          "url": "https://www.midtowncomics.com/product/106815",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        0,
+        0,
+        900,
+        1460
+      ],
+      "rect": [
+        905,
+        1106,
+        168,
+        272
+      ],
+      "rawCropSha256": "b8bd3c8089cbe9a18cc83e5a8fcc21157ebd8220f2f19faf5ffd0a72168b6246"
+    },
+    {
+      "id": "cover-marvels-1",
+      "name": "Marvels #1",
+      "kind": "comic-cover",
+      "series": "Marvels (1994 limited series)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1993,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "January 1994",
+      "filename": "cover-marvels-1.jpg",
+      "downloadUrl": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/e0/56fbd199dad73/clean.jpg",
+      "sourcePage": "https://www.marvel.com/comics/issue/10280/marvels_1994_1",
+      "sourceKind": "publisher digital original front",
+      "sha256": "567b116e8bf82c5d22b7f797f6f30be8ee530b07f7aeb323746789a1d541b113",
+      "sourceBytes": 356084,
+      "width": 976,
+      "height": 1500,
+      "crop": [
+        0,
+        0,
+        976,
+        1500
+      ],
+      "editionNotes": "Publisher-hosted digital front of original Marvels (1994) #1, Alex Ross Human Torch art. Full dark cover retained; automatic white-border trimming must not be used.",
+      "dateSources": [
+        {
+          "url": "https://www.marvel.com/comics/issue/10280/marvels_1994_1",
+          "evidence": "Original issue identity and printed cover date corroborated by the source page and selected front image. Existing runtime year intentionally unchanged."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        0,
+        0,
+        976,
+        1500
+      ],
+      "rect": [
+        183,
+        1106,
+        177,
+        272
+      ],
+      "rawCropSha256": "d23054599cb0cf9bff56bf1a0bf596a5899b32f14dd2e91bc441e7ad98347c47"
+    },
+    {
+      "id": "cover-bone-1",
+      "name": "Bone #1",
+      "kind": "comic-cover",
+      "series": "Bone (Cartoon Books 1991 series)",
+      "issue": "1",
+      "publisher": "Cartoon Books",
+      "runtimeYear": 1991,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "1991-07",
+      "filename": "cover-bone-1.jpg",
+      "downloadUrl": "https://www.midtowncomics.com/images/PRODUCT/XL/130539_xl.jpg",
+      "sourcePage": "https://www.midtowncomics.com/p/130539-bone-1-cover-a-1st-ptg/",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "dd398d3d127c0855624355c36ce3c64f47e0cea9d3dcecb5e335aa1128334d0b",
+      "sourceBytes": 127133,
+      "width": 900,
+      "height": 1450,
+      "crop": [
+        0,
+        0,
+        900,
+        1450
+      ],
+      "editionNotes": "Midtown explicitly labels first printing. Original Cartoon Books red BONE logo and $2.95, No. 1 on front. Not Image reprint or later printing.",
+      "dateSources": [
+        {
+          "url": "https://www.midtowncomics.com/p/130539-bone-1-cover-a-1st-ptg/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        },
+        {
+          "url": "https://www.comics.org/issue/49773/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        },
+        {
+          "url": "https://recalledcomics.com/Bone1.php",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        0,
+        0,
+        900,
+        1450
+      ],
+      "rect": [
+        1109,
+        278,
+        169,
+        272
+      ],
+      "rawCropSha256": "63bd815b9c2e58fd5632b3a1950aec11492deb35d49baecdd4b72e4e2708927c"
+    },
+    {
+      "id": "cover-gen-13-1",
+      "name": "Gen 13 #1",
+      "kind": "comic-cover",
+      "series": "Gen 13 (Image 1994 miniseries)",
+      "issue": "1",
+      "publisher": "Image Comics / WildStorm",
+      "runtimeYear": 1994,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "1994-02",
+      "filename": "cover-gen-13-1.jpg",
+      "downloadUrl": "https://i.ebayimg.com/images/g/F9QAAeSw6lloESAS/s-l1200.jpg",
+      "sourcePage": "https://www.ebay.com/itm/306104608573",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "a62b3800720674bdcac3fa84d5c39a9cc0987f056b517b97c661d33e7a149251",
+      "sourceBytes": 435307,
+      "width": 1200,
+      "height": 1200,
+      "crop": [
+        222,
+        24,
+        763,
+        1142
+      ],
+      "editionNotes": "Original 1994 miniseries cover A, not 1995 ongoing #1. February, issue 1, $2.50 US and $3.40 Canada visible. First-series cover matches archive and Midtown regular original listing.",
+      "dateSources": [
+        {
+          "url": "https://www.midtowncomics.com/p/258385-gen-13-1-cover-a/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        },
+        {
+          "url": "https://www.keycollectorcomics.com/issue/gen13-1-1-12,28909/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        222,
+        24,
+        763,
+        1142
+      ],
+      "rect": [
+        188,
+        278,
+        182,
+        272
+      ],
+      "rawCropSha256": "74583e7bc372d2f2ea16facca3ab2f71d47f8f8b132b1ed8ff9260d3e22b115a"
+    },
+    {
+      "id": "cover-sandman-50",
+      "name": "The Sandman #50",
+      "kind": "comic-cover",
+      "series": "The Sandman (1989 series)",
+      "issue": "50",
+      "publisher": "DC Comics / Vertigo",
+      "runtimeYear": 1993,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "1993-06",
+      "filename": "cover-sandman-50.jpg",
+      "downloadUrl": "https://i.ebayimg.com/images/g/7PYAAOSwICpjEQTR/s-l1200.jpg",
+      "sourcePage": "https://www.ebay.com/itm/275443188705",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "f39f2c79e71d7712f833ef2beec8aebcc95aac7a9707798b1ab433dfaeac8f05",
+      "sourceBytes": 365085,
+      "width": 806,
+      "height": 1200,
+      "crop": [
+        22,
+        18,
+        744,
+        1154
+      ],
+      "editionNotes": "Original June 1993 Ramadan cover, no. 50 with $2.95 US, $3.95 Canada, and 1.50 pounds UK visible. Original Vertigo trade dress and photographic Dave McKean cover retained.",
+      "dateSources": [
+        {
+          "url": "https://www.dcuniverseinfinite.com/comics/book/the-sandman-1988-1996-50/f209daa0-8b46-4b0c-a8ad-21836e2668eb",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        22,
+        18,
+        744,
+        1154
+      ],
+      "rect": [
+        726,
+        1106,
+        175,
+        272
+      ],
+      "rawCropSha256": "3bc5d856422d3b27ec7163808560fd3c8ea64e38e9db7a468690231921eecfb2"
+    },
+    {
+      "id": "cover-uncanny-x-men-241",
+      "name": "Uncanny X-Men #241 · Inferno",
+      "kind": "comic-cover",
+      "series": "Uncanny X-Men (1981 continuation of X-Men 1963)",
+      "issue": "241",
+      "publisher": "Marvel",
+      "runtimeYear": 1988,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "February 1989",
+      "filename": "cover-uncanny-x-men-241.jpg",
+      "downloadUrl": "https://cdn.marvel.com/content/2x/uncanny-x-men-241-1963_0.jpg",
+      "sourcePage": "https://www.marvel.com/articles/comics/6-times-magic-nearly-destroyed-or-saved-the-marvel-universe",
+      "sourceKind": "publisher digital original front",
+      "sha256": "6690105dfb4e2bd5637e47061f0948f8c5d9024c93705ab9a0cd53c14e7b4390",
+      "sourceBytes": 611128,
+      "width": 1795,
+      "height": 2756,
+      "crop": [
+        0,
+        0,
+        1795,
+        2756
+      ],
+      "editionNotes": "Publisher-hosted original Inferno front, February 1989, $1.00, Madelyne Pryor/Goblin Queen. Exact runtime name retains the Inferno qualifier.",
+      "dateSources": [
+        {
+          "url": "https://www.marvel.com/articles/comics/6-times-magic-nearly-destroyed-or-saved-the-marvel-universe",
+          "evidence": "Original issue identity and printed cover date corroborated by the source page and selected front image. Existing runtime year intentionally unchanged."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        0,
+        0,
+        1795,
+        2756
+      ],
+      "rect": [
+        364,
+        1106,
+        177,
+        272
+      ],
+      "rawCropSha256": "0644ce0567aea9f1937aea1059dbc532afd5ad14d5f65074aef8cecb792d7390"
+    },
+    {
+      "id": "cover-iron-man-1",
+      "name": "Iron Man #1",
+      "kind": "comic-cover",
+      "series": "Iron Man (1968)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1968,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "May 1968",
+      "filename": "cover-iron-man-1.jpg",
+      "downloadUrl": "https://i.annihil.us/u/prod/marvel/i/mg/e/c0/51b5f6dacc2d1/clean.jpg",
+      "sourcePage": "https://www.marvel.com/comics/issue/9327/iron_man_1968_1",
+      "sourceKind": "publisher digital original front",
+      "sha256": "4d7ad29e437e88d8981015272e7efb9d772afa16e56a77548160accb4f46ad2f",
+      "sourceBytes": 1395550,
+      "width": 750,
+      "height": 1139,
+      "crop": [
+        0,
+        0,
+        750,
+        1139
+      ],
+      "editionNotes": "Publisher-hosted digital front of original 1968 Iron Man #1, 12 cents, May cover. Not a modern reprint.",
+      "dateSources": [
+        {
+          "url": "https://www.marvel.com/comics/issue/9327/iron_man_1968_1",
+          "evidence": "Original issue identity and printed cover date corroborated by the source page and selected front image. Existing runtime year intentionally unchanged."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "sourceCrop": [
+        0,
+        0,
+        750,
+        1139
+      ],
+      "rect": [
+        734,
+        554,
+        179,
+        272
+      ],
+      "rawCropSha256": "60039b5e56e20efbc34a98e513ecf5bd05d95ea6f630b0ad41fea3c73a3ac2ca"
+    },
+    {
+      "id": "cover-action-252",
+      "name": "Action Comics #252",
+      "kind": "comic-cover",
+      "series": "Action Comics (1938 series)",
+      "issue": "252",
+      "publisher": "DC Comics",
+      "runtimeYear": 1959,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "1959-05",
+      "filename": "cover-action-252.jpg",
+      "downloadUrl": "https://i.ebayimg.com/images/g/ZbkAAOSwLZVoAU09/s-l1200.jpg",
+      "sourcePage": "https://www.ebay.com/itm/116564840116",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "370be0d0bb36b363262769d5e22cc5b2af10cac58af620ccf657be30c1aa50a7",
+      "sourceBytes": 268824,
+      "width": 1200,
+      "height": 1200,
+      "crop": [
+        400,
+        132,
+        633,
+        912
+      ],
+      "editionNotes": "Original ten-cent May 1959 printed front, not Millennium Edition or facsimile. Photograph retains visible age wear and a small old handwritten notation at the top. Price and original trade dress retained; no digital repainting.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/issue/14999/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        },
+        {
+          "url": "https://dcuguide.com/Action_Comics_252",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        400,
+        132,
+        633,
+        912
+      ],
+      "rect": [
+        196,
+        2,
+        189,
+        272
+      ],
+      "rawCropSha256": "50136bab62045bb4ee0018ce2842bef75aed284a1dcca7e648df8443ca0c1485"
+    },
+    {
+      "id": "cover-detective-359",
+      "name": "Detective Comics #359",
+      "kind": "comic-cover",
+      "series": "Detective Comics (1937 series)",
+      "issue": "359",
+      "publisher": "DC Comics",
+      "runtimeYear": 1966,
+      "era": "photo",
+      "selection": "existing",
+      "coverDate": "1967-01",
+      "filename": "cover-detective-359.jpg",
+      "downloadUrl": "https://bampowcomics.org/cdn/shop/files/TEC359_1116x.webp?v=1722280901",
+      "sourcePage": "https://bampowcomics.org/products/detective-comics-359-dc-1967-1st-batgirl-appearance",
+      "sourceKind": "publisher image or original-issue scan/photograph",
+      "sha256": "3c2b2d50d1a843e8d72675cfb27621671a93ca5d7ad9785d447095531eb64fe5",
+      "sourceBytes": 643662,
+      "width": 1116,
+      "height": 1600,
+      "crop": [
+        10,
+        19,
+        1090,
+        1568
+      ],
+      "editionNotes": "Original twelve-cent January 1967 printed front with checkerboard header, DC roundel and Comics Code seal. Retains period scan wear. Existing runtime year 1966 is retained; cover date is January 1967.",
+      "dateSources": [
+        {
+          "url": "https://www.midtowncomics.com/p/195325-detective-comics-359-cover-a-1st-ptg/",
+          "notes": "Edition and cover date corroboration; runtime metadata is preserved."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Retain the entire printed front; remove only surrounding photo/scan background.",
+      "sourceCrop": [
+        10,
+        19,
+        1090,
+        1568
+      ],
+      "rect": [
+        389,
+        2,
+        189,
+        272
+      ],
+      "rawCropSha256": "24a880d4d97ba951c7e553ca72fa3497cc2eead79210b9874ca3e4774999da2a"
+    },
+    {
+      "id": "cover-amazing-spider-man-238",
+      "name": "Amazing Spider-Man #238",
+      "kind": "comic-cover",
+      "series": "The Amazing Spider-Man (1963)",
+      "issue": "238",
+      "publisher": "Marvel",
+      "runtimeYear": 1982,
+      "era": "brick",
+      "selection": "addition",
+      "coverDate": "March 1983",
+      "filename": "cover-amazing-spider-man-238.jpg",
+      "downloadUrl": "https://media.mycomicshop.com/n_ii/originalimage/6507293.jpg",
+      "sourcePage": "https://www.mycomicshop.com/search?ItemID=57146643",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "8a13ace58e48efb3327b51109d88d37be504de4bea39adfe86c3fe00637cea66",
+      "sourceBytes": 1758509,
+      "width": 2280,
+      "height": 3336,
+      "crop": [
+        144,
+        141,
+        2019,
+        3071
+      ],
+      "editionNotes": "Original March 1983 60-cent newsstand front with the Tattooz promotion and Hobgoblin cover. Source is a handled physical copy, not a redraw or modern facsimile.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/issue/37214/",
+          "evidence": "GCD original issue record lists on-sale date 1982-11-30 and cover date March 1983."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "onSaleDate": "1982-11-30",
+      "yearBasis": "original on-sale year",
+      "sourceCrop": [
+        144,
+        141,
+        2019,
+        3071
+      ],
+      "rect": [
+        917,
+        554,
+        179,
+        272
+      ],
+      "rawCropSha256": "a26661716b26695dfe6d5afcee5f78c36ec4cdca21074bbb6a8914ef12035d6c"
+    },
+    {
+      "id": "cover-amazing-spider-man-300",
+      "name": "Amazing Spider-Man #300",
+      "kind": "comic-cover",
+      "series": "The Amazing Spider-Man (1963)",
+      "issue": "300",
+      "publisher": "Marvel",
+      "runtimeYear": 1988,
+      "era": "brick",
+      "selection": "addition",
+      "coverDate": "May 1988",
+      "filename": "cover-amazing-spider-man-300.jpg",
+      "downloadUrl": "https://images.pristineauction.com/105/1056257/share_1541605115-1988-The-Amazing-Spider-Man-Issue-300-Marvel-Comic-Book-PristineAuction.com.jpg",
+      "sourcePage": "https://www.pristineauction.com/a1921310-1988-The-Amazing-Spider-Man-Issue-300-Marvel-Comic-Book",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "1502882853fc2df108b3601afb22d8a9a29930881e58b5689e53fe5ebb2747b2",
+      "sourceBytes": 1154063,
+      "width": 1000,
+      "height": 1000,
+      "crop": [
+        173,
+        0,
+        653,
+        1000
+      ],
+      "editionNotes": "Original May 1988 $1.50 newsstand front, Todd McFarlane black-costume Spider-Man and repeated red 300 background. Full scan retained vertically.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/issue/44451/",
+          "evidence": "GCD original issue record lists on-sale date 1988-01-12 and cover date May 1988."
+        },
+        {
+          "url": "https://www.comics.org/issue/1266237/",
+          "evidence": "GCD newsstand-edition record corroborates 1988 and cites Amazing Heroes #134 for on-sale date."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "onSaleDate": "1988-01-12",
+      "yearBasis": "original on-sale year",
+      "sourceCrop": [
+        173,
+        0,
+        653,
+        1000
+      ],
+      "rect": [
+        1100,
+        554,
+        178,
+        272
+      ],
+      "rawCropSha256": "b2892d0c760f31c6a2681e100d1ee4765041ce7d7b59a316219e993fbd4e74fd"
+    },
+    {
+      "id": "cover-uncanny-x-men-141",
+      "name": "Uncanny X-Men #141",
+      "kind": "comic-cover",
+      "series": "X-Men (1963)",
+      "issue": "141",
+      "publisher": "Marvel",
+      "runtimeYear": 1980,
+      "era": "brick",
+      "selection": "addition",
+      "coverDate": "January 1981",
+      "filename": "cover-uncanny-x-men-141.jpg",
+      "downloadUrl": "https://i.ebayimg.com/images/g/zOsAAOSwh-xnQ~Ax/s-l1200.jpg",
+      "sourcePage": "https://www.ebay.com/itm/186806399777",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "4897d8812e5f6c124dd660ecf8e8138b23ca10fc1ccbebe5ee6ce786bbc18b3c",
+      "sourceBytes": 407208,
+      "width": 1200,
+      "height": 1200,
+      "crop": [
+        220,
+        34,
+        780,
+        1135
+      ],
+      "editionNotes": "Original January 1981 50-cent newsstand front, Wolverine and Kitty against the wanted posters. Slight source-photo perspective retained.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/issue/35059/",
+          "evidence": "GCD original issue record identifies January 1981 cover date."
+        },
+        {
+          "url": "https://my.comics.org/issue/870523/",
+          "evidence": "GCD newsstand-edition record gives on-sale year 1980."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "onSaleDate": null,
+      "yearBasis": "original on-sale year",
+      "sourceCrop": [
+        220,
+        34,
+        780,
+        1135
+      ],
+      "rect": [
+        582,
+        2,
+        187,
+        272
+      ],
+      "rawCropSha256": "cf6f98ee2f941ca1953f4bec8e645f28a5720d03538265a40610cecf1f686d92"
+    },
+    {
+      "id": "cover-uncanny-x-men-213",
+      "name": "Uncanny X-Men #213",
+      "kind": "comic-cover",
+      "series": "Uncanny X-Men (1981 continuation of X-Men 1963)",
+      "issue": "213",
+      "publisher": "Marvel",
+      "runtimeYear": 1986,
+      "era": "brick",
+      "selection": "addition",
+      "coverDate": "January 1987",
+      "filename": "cover-uncanny-x-men-213.jpg",
+      "downloadUrl": "https://momandpopculture.com/cdn/shop/files/IMG_57513.heic?v=1729577512",
+      "sourcePage": "https://momandpopculture.com/products/uncanny-x-men-213-newsstand-edition-psylocke-1986-marvel",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "07d33276a02089da771687ab23daa96c8f7c5aa8c1ca03787c24fa5c3e20921e",
+      "sourceBytes": 1484912,
+      "width": 3024,
+      "height": 3024,
+      "crop": [
+        590,
+        89,
+        1850,
+        2826
+      ],
+      "editionNotes": "Original January 1987 75-cent newsstand front, Wolverine and Sabretooth, Marvel anniversary border. Not a later facsimile.",
+      "dateSources": [
+        {
+          "url": "https://my.comics.org/issue/1130859/",
+          "evidence": "GCD newsstand-edition record gives on-sale date 1986-10-09 and January 1987 cover date."
+        },
+        {
+          "url": "https://www.comics.org/issue/42401/",
+          "evidence": "GCD direct-edition record gives on-sale date 1986-09-16. The selected photograph is the newsstand edition; both distribution dates support release year 1986."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "onSaleDate": "1986-10-09",
+      "yearBasis": "original on-sale year",
+      "sourceCrop": [
+        590,
+        89,
+        1850,
+        2826
+      ],
+      "rect": [
+        368,
+        830,
+        178,
+        272
+      ],
+      "rawCropSha256": "4f4ea50f17038828161c477899358c4d7525625b0fb5089abb637c56bffeb585"
+    },
+    {
+      "id": "cover-amazing-spider-man-361",
+      "name": "Amazing Spider-Man #361",
+      "kind": "comic-cover",
+      "series": "The Amazing Spider-Man (1963)",
+      "issue": "361",
+      "publisher": "Marvel",
+      "runtimeYear": 1992,
+      "era": "photo",
+      "selection": "addition",
+      "coverDate": "April 1992",
+      "filename": "cover-amazing-spider-man-361.jpg",
+      "downloadUrl": "https://images.pristineauction.com/349/3495545/1742408703-1992-The-Amazing-Spider-Man-Issue-361-Marvel-Comic-Book-PristineAuction.com.jpg",
+      "sourcePage": "https://www.pristineauction.com/a10359783-1992-The-Amazing-Spider-Man-Issue-361-Marvel-Comic-Book",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "9afb3508e375eb10d03fdd9aa567f099771efde59fd9bb17d7d2e4fc014abf11",
+      "sourceBytes": 1239869,
+      "width": 1469,
+      "height": 1763,
+      "crop": [
+        237,
+        88,
+        996,
+        1500
+      ],
+      "editionNotes": "Original April 1992 $1.25 newsstand front, white-background first printing, Carnage Part One. Not the gray-background second printing.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/issue/83435/",
+          "evidence": "GCD direct-edition record lists 1992-02-11 on sale and April 1992 cover date."
+        },
+        {
+          "url": "https://www.comics.org/issue/1094005/",
+          "evidence": "GCD newsstand-edition record gives on-sale year 1992. The selected scan is newsstand; exact on-sale date for this edition is not asserted."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "onSaleDate": null,
+      "yearBasis": "original on-sale year",
+      "sourceCrop": [
+        237,
+        88,
+        996,
+        1500
+      ],
+      "rect": [
+        374,
+        278,
+        181,
+        272
+      ],
+      "rawCropSha256": "9c7ce5429e8c93dc189b32ec7e46a7f15f6a3e0e0926bbc9cf845515d8f5e51f"
+    },
+    {
+      "id": "cover-amazing-spider-man-375",
+      "name": "Amazing Spider-Man #375",
+      "kind": "comic-cover",
+      "series": "The Amazing Spider-Man (1963)",
+      "issue": "375",
+      "publisher": "Marvel",
+      "runtimeYear": 1993,
+      "era": "photo",
+      "selection": "addition",
+      "coverDate": "March 1993",
+      "filename": "cover-amazing-spider-man-375.jpg",
+      "downloadUrl": "https://images.pristineauction.com/343/3436052/share_1738339829-1993-The-Amazing-Spider-Man-Issue-375-Marvel-Comic-Book-PristineAuction.com.jpg",
+      "sourcePage": "https://www.pristineauction.com/a10145040-1993-The-Amazing-Spider-Man-Issue-375-Marvel-Comic-Book",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "7c3f8dc09044ce82817bd21b6e168006abbc96567a1099b320cdc17871cada67",
+      "sourceBytes": 1368520,
+      "width": 1000,
+      "height": 1000,
+      "crop": [
+        185,
+        20,
+        625,
+        960
+      ],
+      "editionNotes": "Original March 1993 $3.95 anniversary issue with gold-foil front, Spider-Man and Venom. The photograph retains the foil appearance.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/issue/83564/",
+          "evidence": "GCD original issue record lists on-sale date 1993-01-12 and March 1993 cover date. Release year is 1993, not 1992."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "onSaleDate": "1993-01-12",
+      "yearBasis": "original on-sale year",
+      "sourceCrop": [
+        185,
+        20,
+        625,
+        960
+      ],
+      "rect": [
+        545,
+        1106,
+        177,
+        272
+      ],
+      "rawCropSha256": "e536efd6ff9bb9cb6f0aee7c1ac9fa2c850997a137f88d8e4f9ca2d739499f45"
+    },
+    {
+      "id": "cover-uncanny-x-men-266",
+      "name": "Uncanny X-Men #266",
+      "kind": "comic-cover",
+      "series": "Uncanny X-Men (1981 continuation of X-Men 1963)",
+      "issue": "266",
+      "publisher": "Marvel",
+      "runtimeYear": 1990,
+      "era": "photo",
+      "selection": "addition",
+      "coverDate": "Late August 1990",
+      "filename": "cover-uncanny-x-men-266.jpg",
+      "downloadUrl": "https://i.ebayimg.com/images/g/CH0AAeSwSL1qufsO/s-l1600.jpg",
+      "sourcePage": "https://www.ebay.com/itm/267797639988",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "0110664840eb62156dc5c605f0aa1eecad7fc62cf17fa45419db35d3512b4655",
+      "sourceBytes": 591114,
+      "width": 1200,
+      "height": 1600,
+      "crop": [
+        107,
+        77,
+        958,
+        1457
+      ],
+      "editionNotes": "Original late August 1990 $1.00 direct-edition front, Gambit carrying Storm. Andy Kubert cover, not the later facsimile.",
+      "dateSources": [
+        {
+          "url": "https://www.comics.org/issue/48391/",
+          "evidence": "GCD original issue record lists July 1990 on sale and Late August 1990 cover date. Date is recorded at month precision."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "onSaleDate": "1990-07",
+      "yearBasis": "original on-sale year",
+      "sourceCrop": [
+        107,
+        77,
+        958,
+        1457
+      ],
+      "rect": [
+        2,
+        830,
+        179,
+        272
+      ],
+      "rawCropSha256": "44f4cbc4d75d9e9f400d38341ac8006bd1bfe4c59fa9d93193cefc05e47fe5d0"
+    },
+    {
+      "id": "cover-uncanny-x-men-268",
+      "name": "Uncanny X-Men #268",
+      "kind": "comic-cover",
+      "series": "Uncanny X-Men (1981 continuation of X-Men 1963)",
+      "issue": "268",
+      "publisher": "Marvel",
+      "runtimeYear": 1990,
+      "era": "photo",
+      "selection": "addition",
+      "coverDate": "Late September 1990",
+      "filename": "cover-uncanny-x-men-268.jpg",
+      "downloadUrl": "https://i.ebayimg.com/images/g/OIwAAeSwHthpjiRa/s-l1600.jpg",
+      "sourcePage": "https://www.ebay.com/itm/147172944248",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "540c9fc051d790685f6d30ccdbf9376bede61d956e08788c475d66a758b5592b",
+      "sourceBytes": 660584,
+      "width": 1069,
+      "height": 1600,
+      "crop": [
+        18,
+        20,
+        1022,
+        1550
+      ],
+      "editionNotes": "Original late September 1990 $1.00 direct-edition front, Jim Lee Captain America, Black Widow and Wolverine. Not a facsimile.",
+      "dateSources": [
+        {
+          "url": "https://www.xowcomics.com/issue_stories.htm?issue_id=48529",
+          "evidence": "Original issue archive identifies the 1990 issue; on-sale date is not provided."
+        },
+        {
+          "url": "https://www.comics.org/issue/2612530/",
+          "evidence": "The facsimile record explicitly identifies its source as the original Late September 1990 issue. This record is used only to corroborate the original cover date; the downloaded art is the original $1.00 front, not the facsimile."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "onSaleDate": null,
+      "yearBasis": "cover date; exact on-sale date not independently verified",
+      "sourceCrop": [
+        18,
+        20,
+        1022,
+        1550
+      ],
+      "rect": [
+        185,
+        830,
+        179,
+        272
+      ],
+      "rawCropSha256": "ed23c4728d92c3de96da0365f4c56199660f2ef26f69b7bc5320f52a4faa7a42"
+    }
+  ]
+}

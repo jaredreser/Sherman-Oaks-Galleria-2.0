@@ -103,8 +103,9 @@ for(const id of [106,144,238]){
  const room=retailRooms.find(room=>room.id===id);assert(room,'Shared retail room must remain: '+id);
  for(const era of eras)assert(retailRoomActive(room,era.finish)&&stockFor(id,era.finish),id+' must exist in both classic eras');
 }
-assert.strictEqual(stockFor(144,'brick').items,comicStock80,'Original Comic City must retain the existing early comic artwork');
-assert.strictEqual(stockFor(144,'photo').items,comicStock90,'Later Comic City must retain the existing later comic artwork');
+assert.deepEqual(stockFor(144,'brick').items.slice(0,comicStock80.length),comicStock80,'Original Comic City must retain every established early issue');
+assert.deepEqual(stockFor(144,'photo').items.slice(0,comicStock90.length),comicStock90,'Later Comic City must retain every established later issue');
+assert.equal(stockFor(144,'brick').items.length,16);assert.equal(stockFor(144,'photo').items.length,18);
 assert.equal(stockFor(121,'brick').kind,'books','B. Dalton must sell ordinary books');
 assert.strictEqual(stockFor(121,'brick').items,bookStock1980s,'B. Dalton must use the period bookseller collection');
 assert(bookStock1980s.length>=12&&bookStock1980s.every(item=>item.author&&item.year<1990),'Period books need authors and valid publication dates');
@@ -212,16 +213,18 @@ function assertVisibleEra(era){
   const tags=visible.filter(record=>record.tag&&record.y>room.level*RISE+.4&&record.y<room.level*RISE+2.5&&inside(...record.p,room.poly));
   const displayedHere=new Set(tags.map(record=>record.item));
   const stock=stockFor(room.id,era.finish);
-  const labeled=room.id===238?stock?.items.filter(item=>item.model):stock?.items;
+  const labeled=room.id===144?[]:room.id===238?stock?.items.filter(item=>item.model):stock?.items;
   sameMembers(displayedHere,new Set(labeled||[]),era.label+' '+room.id+' actual shelf labels must match its intended products');
-  if(room.id===238&&stock){
+  if([144,238].includes(room.id)&&stock){
    const shelfArt=visible.filter(record=>record.item&&!record.tag&&!record.item.model&&
     record.y>room.level*RISE+.4&&record.y<room.level*RISE+2.5&&inside(...record.p,room.poly));
    sameMembers(new Set(shelfArt.map(record=>record.item)),new Set(stock.items.filter(item=>!item.model)),
-    era.label+' Software Etc. must show every game cover without individual game tags');
-   const screens=visible.filter(record=>record.screen&&inside(...record.p,room.poly));
-   sameMembers(new Set(screens.map(record=>record.screen)),new Set(softwareScreensFor(era.finish)),
-    era.label+' Software Etc. CRTs must show the correct three gameplay stills');
+    era.label+' '+room.id+' must show every comic or game cover without redundant shelf tags');
+   if(room.id===238){
+    const screens=visible.filter(record=>record.screen&&inside(...record.p,room.poly));
+    sameMembers(new Set(screens.map(record=>record.screen)),new Set(softwareScreensFor(era.finish)),
+     era.label+' Software Etc. CRTs must show the correct three gameplay stills');
+   }
   }
  }
  const [cx,cz]=electronicsStop.target;
@@ -272,7 +275,7 @@ for(let i=0;i<20;i++){
  assert.equal(canvases.length,canvasCount,'Retail era switch allocated a new canvas');
 }
 assert.equal(geometryFingerprint(),fingerprint,'Switching periods modified merchandise positions or UVs in place');
-console.log('Production buildMall passed: merchandise UVs match each era; Software Etc. shows game covers, console labels and three gameplay stills.');
+console.log('Production buildMall passed: merchandise UVs match each era; Comic City shows every comic cover; Software Etc. retains its covers, console labels and gameplay stills.');
 console.log('Shared Comic City/Software Etc./KB Toys, original B. Dalton books/Licorice Pizza, and later Sam Goody passed.');
 console.log('Era selection, the explicit original-shop NES collection, complete shelf groups, Robinson’s endcap and shelf collisions passed.');
 console.log('Twenty era flips preserved scene, geometry, buffer, material, texture and canvas identities.');
