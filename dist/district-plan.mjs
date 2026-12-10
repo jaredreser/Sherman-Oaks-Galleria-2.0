@@ -44,6 +44,7 @@ import {hayvenhurstRanch,ranchHeight} from './hayvenhurst-ranch-plan.mjs';
 import {hayvenhurstEndHouse,endHouseHeight} from './hayvenhurst-end-house-plan.mjs';
 import {isHayvenhurstRevealed,hayvenhurstHouseIds,hayvenhurstMailboxBlocked} from './hayvenhurst-reveal.mjs';
 import {easternHouse,easternHouseHeight} from './eastern-house-plan.mjs';
+import {airportHouse,airportHouseHeight} from './airport-house-plan.mjs';
 import {newcastleTowers,newcastleHeight} from './newcastle-towers-plan.mjs';
 import {courtyardApartments,courtyardHeight} from './courtyard-apartments-plan.mjs';
 // Shared plan-grid measurements for the street scene and pedestrian collision.
@@ -114,6 +115,7 @@ export const districtBuildings = [
  {id:hayvenhurstEndHouse.id,label:hayvenhurstEndHouse.name,bounds:hayvenhurstEndHouse.building,outline:hayvenhurstEndHouse.outline,floors:1},
  {id:twentyVideo.id,label:twentyVideo.name,bounds:twentyVideo.building,outline:twentyVideo.buildingOutline,floors:1},
  {id:easternHouse.id,label:easternHouse.name,bounds:easternHouse.building,outline:easternHouse.outline,floors:2},
+ ...airportHouse.buildings.map(b=>({id:b.id,label:b.name,bounds:b.bounds,outline:b.outline,floors:1})),
  {id:newcastleTowers.id,label:newcastleTowers.name,bounds:newcastleTowers.building,outline:newcastleTowers.outline,floors:3},
  {id:courtyardApartments.id,label:courtyardApartments.name,bounds:courtyardApartments.building,outline:courtyardApartments.outline,floors:2},
  officeFootprint('valley-executive','Valley Executive Tower',executiveOutline,21),
@@ -168,6 +170,7 @@ export const regionalPlaces=[
  hayvenhurstRanch.visitorStop,twentyVideo.visitorStop,losEncinosPark.visitorStop,
  hayvenhurstEndHouse.visitorStop,
  easternHouse.visitorStop,
+ airportHouse.visitorStop,
  newcastleTowers.visitorStop,newcastleTowers.courtyardStop,
  courtyardApartments.visitorStop,courtyardApartments.courtyardStop,
  {id:'interchange-overlook',name:'101 / 405 interchange',directoryName:'101 / 405 interchange · north view',level:0,p:[449,-387],target:[-230,-650],pitch:.075,fov:70,outdoor:true,regional:true},
@@ -261,6 +264,8 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  }
  const easternHome=easternHouseHeight(x,z,previous);
  if(easternHome!==undefined)return easternHome;
+ const airportHome=airportHouseHeight(x,z,previous);
+ if(airportHome!==undefined)return airportHome;
  const newcastle=newcastleHeight(x,z,previous);
  if(newcastle!==undefined)return newcastle;
  const courtyard=courtyardHeight(x,z,previous);

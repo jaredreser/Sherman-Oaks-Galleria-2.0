@@ -1,7 +1,17 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Arcade screens animate inside the arcades (release 144)
+## Airport neighborhood house (release 145)
+
+A small west-facing bungalow now sits just east of Van Nuys Airport, beside the existing Burbank street. It follows the supplied street and aerial photographs, with the construction finished: muted sage-gray walls, ivory trim, a broad multipane front window, paired diamond-pane windows under the projecting gable, a brick chimney and a gray shingled roof. A separate long, gray-roofed back house stands behind it. The concrete driveway runs along the south side into the rear courtyard, with lawns, low hedges, red-brown fences and slender cypress trees around the property.
+
+Both buildings appear in the 1980s, 1990s and 2000s. The property has one saved visit in **Visitors Guide → Valley neighborhoods**, and the [house bookmark](https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/?finish=1980s#airport-house) opens the west-facing front. This is an architectural interpretation placed in the compressed game map. The supplied screenshots and street addresses are not published as game assets.
+
+The house joins the shared static exterior in 18 material batches with 16,744 triangles and no new image textures, lights or animation. The same plan owns its visible roofs, finished walls, small entry steps, fences, driveway and tree stems. Walking, full-body driving, camera clearance and DeLorean roof landings use those dimensions. The two building footprints remain separate on the map, keeping the intervening yard open. Existing airport roads, runway, Airwolf and nearby homes and palms stay in their established positions.
+
+The [visual preview](tools/reference/airport-house-145-preview.jpg) shows the front, aerial arrangement, driveway and rear garden. The [verification receipt](tools/reference/airport-house-145-checks.json) records the actual mesh and movement checks, all-era scene review, saved-discovery checks and affected still-view updates. Checks include 75 roof/chimney rays, 1,356 walking samples, six driveway trips, six wall stops and reversals, three roof landings and the existing airport access suite. The previous arcade-animation checks also pass. Native review uses approximate lighting and is not a physical-device frame-rate test.
+
+## Previous update: Arcade screens animate inside the arcades (release 144)
 
 The cabinet screens cycle through their four existing illustrated frames while you are **inside the 1980s Time-Out, the relocated 1990s Time-Out, or Castle Park's arcade**. Castle Park supports this in all three developed eras. Animation stops when you leave the room; there is no activation area outside the entrance or across the surrounding food court.
 

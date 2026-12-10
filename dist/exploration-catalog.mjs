@@ -29,6 +29,7 @@ import {hayvenhurstHouseIds,hayvenhurstRevealId} from './hayvenhurst-reveal.mjs'
 import {twentyVideo} from './twenty-video-plan.mjs';
 import {losEncinosPark,losEncinosParkContains} from './los-encinos-plan.mjs';
 import {easternHouse} from './eastern-house-plan.mjs';
+import {airportHouse} from './airport-house-plan.mjs';
 import {newcastleTowers} from './newcastle-towers-plan.mjs';
 import {courtyardApartments} from './courtyard-apartments-plan.mjs';
 import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
@@ -97,6 +98,7 @@ const areas=[
  area(twentyVideo.id,twentyVideo.name,twentyVideo.visitorStop,developed,11),
  {...area(losEncinosPark.id,losEncinosPark.name,{p:losEncinosPark.discoveryPoint,height:0},[...developed,'wilderness'],18),contains:(x,z)=>losEncinosParkContains(x,z)},
  area(easternHouse.id,easternHouse.name,easternHouse.discovery,developed,7),
+ area(airportHouse.id,airportHouse.name,airportHouse.discovery,developed,7),
  area(newcastleTowers.id,newcastleTowers.name,newcastleTowers.discovery,developed,5),
  area(courtyardApartments.id,courtyardApartments.name,courtyardApartments.discovery,developed,5),
  {...area('van-nuys-airport','Van Nuys Airport',vanNuysAirport.discovery,developed,vanNuysAirport.discovery.radius),contains:(x,z)=>{const [w,n,e,s]=vanNuysAirport.bounds;return x>=w&&x<=e&&z>=n&&z<=s}},
@@ -121,7 +123,7 @@ const regionDefinitions=[
   'tower-records-interior','fountain-plaza','glass-promenade','retail-court','cinema-gallery','garden-court','pf-changs-horse']},
  {id:'neighborhoods',label:'Valley neighborhoods',description:'Follow the residential approaches, gardens and neighborhood landmarks.',areas:[
   'courtyard-marriott','fire-station-88','sepulveda-apartments','hayvenhurst-house','hayvenhurst-ranch','hayvenhurst-end-house',
-  'eastern-house','newcastle-towers','courtyard-apartments']},
+  'eastern-house','airport-house','newcastle-towers','courtyard-apartments']},
  {id:'shops',label:'Shops and attractions',description:'Visit local storefronts, entertainment spots and the animation studio.',areas:[
   'animation-studio','castle-park-entrance','castle-park-golf','castle-park-arcade','gelsons-market','house-of-billiards',
   'blockbuster-video','mulberry-pizza','ventura-bank-interior','la-reina-theatre','twenty-video',

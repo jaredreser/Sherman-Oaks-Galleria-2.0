@@ -51,6 +51,7 @@ import {insideGymnasticsBuilding} from './gymnastics-plan.mjs';
 import {createGymRopeClimb} from './gymnastics-rope.mjs';
 import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling} from './fashion-square-plan.mjs';
 import {vanNuysAirport,airportStops} from './van-nuys-airport-plan.mjs';
+import {airportHouse,airportHouseCeiling} from './airport-house-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
 import {stCyril} from './st-cyril-plan.mjs';
@@ -590,7 +591,7 @@ const hayvenhurstMailboxStop={id:'hayvenhurst-mailbox',name:'Hayvenhurst mailbox
  height:-.11,level:0,pitch:-.06,fov:64,outdoor:true,regional:true,shared:true};
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
- modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...fashionSquareStops,...airportStops,...basinStops,...regionalAccessStops,genestaPark.visitorStop,airwolfStop,twentyVideo.visitorStop,hayvenhurstRanch.visitorStop,hayvenhurstEndHouse.visitorStop,hayvenhurstMailboxStop];
+ modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...fashionSquareStops,...airportStops,...basinStops,...regionalAccessStops,genestaPark.visitorStop,airwolfStop,twentyVideo.visitorStop,hayvenhurstRanch.visitorStop,hayvenhurstEndHouse.visitorStop,hayvenhurstMailboxStop,airportHouse.visitorStop];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -1025,6 +1026,7 @@ function isOutside(gx,gz){
 const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorners,genestaPark,...boulevardParcels];
 function streetLocation(gx,gz){
  if(losEncinosParkContains(gx,gz))return losEncinosPark.name;
+ if(inRect(gx,gz,airportHouse.bounds))return airportHouse.name;
  if(insideGymnasticsBuilding(gx,gz,y))return 'Gymnastics building';
  for(const site of retailLandmarks)if(inside(gx,gz,site.lotOutline))return site.name;
  if(valleyCollegeContains(gx,gz))return valleyCollegeAthleticsContains(gx,gz)?'Los Angeles Valley College · Monarch Stadium':valleyCollege.name;
@@ -1312,6 +1314,7 @@ function drawLowerMap(g,draw,frame){
  g.font='11px Arial';g.fillText('Both ramps connect to the same garage.',17,415);g.textAlign='right';g.fillText('N ↑',322,42);g.restore();
 }
 function drawPropertyMap(draw){
+ draw(airportHouse.driveway.outline,'#c7c9bd','#8c9585');
  for(const house of scatteredHouses)draw(house.outline,house.style==='spanish'?'#c7a383':'#c7baa1','#8c907b');
  for(const b of vanNuysAirport.buildings)draw(b.outline,'#c4cccf','#667e86');
  for(const b of northRetailSites)draw(b.buildingOutline,b.id==='wendys'?'#c59680':'#c9c2b2','#8e7f75');
@@ -1897,7 +1900,7 @@ function positionCarCamera(car){
  // Use a driver's-eye view under low ceilings. A tail camera would pass through the deck above.
  const underground=car.y<-.22&&(onParkingDrive(car.x,car.z)||inRect(car.x,car.z,lowerParking));
  const historicCeiling=losEncinosCeiling(car.x,car.z,car.y);
- const passageCeiling=inWilderness()?historicCeiling:Math.min(historicCeiling,freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y),twentyVideoCeiling(car.x,car.z,car.y),isHayvenhurstRevealed()?ranchCeiling(car.x,car.z,car.y):Infinity,isHayvenhurstRevealed()?endHouseCeiling(car.x,car.z,car.y):Infinity,valleyCollegeCeiling(car.x,car.z,car.y,{ignoreTrees:true}),fashionSquareCeiling(car.x,car.z,car.y,{ignoreTrees:true,ignoreStreetFixtures:true}));
+ const passageCeiling=inWilderness()?historicCeiling:Math.min(historicCeiling,freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y),twentyVideoCeiling(car.x,car.z,car.y),airportHouseCeiling(car.x,car.z,car.y),isHayvenhurstRevealed()?ranchCeiling(car.x,car.z,car.y):Infinity,isHayvenhurstRevealed()?endHouseCeiling(car.x,car.z,car.y):Infinity,valleyCollegeCeiling(car.x,car.z,car.y,{ignoreTrees:true}),fashionSquareCeiling(car.x,car.z,car.y,{ignoreTrees:true,ignoreStreetFixtures:true}));
  const underpass=Number.isFinite(passageCeiling)&&car.y+body.height<passageCeiling;
  const covered=underpass||(!inWilderness()&&((garage&&car.y<northRoofLaunch.roof-.18)||underground));
  if(covered){

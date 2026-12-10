@@ -1,0 +1,516 @@
+{
+  "release": 145,
+  "status": "PASS",
+  "scope": "Actual photo-house geometry, normal approaches, closed walls, full-body driving, roof landing and airport clearance",
+  "facing": "west",
+  "bounds": [
+    -492,
+    -2010,
+    -365,
+    -1918
+  ],
+  "roofRays": 75,
+  "wallRays": 6,
+  "surfaceRays": 6,
+  "walkSamples": 1356,
+  "driveFrames": 3489,
+  "driveTrips": 6,
+  "closedStops": 6,
+  "landings": 3,
+  "airportSamples": 5481,
+  "wildernessSamples": 2,
+  "discoveryCases": 9,
+  "meshes": 977,
+  "triangles": 16744,
+  "materials": 18,
+  "newTextures": 0,
+  "newLights": 0,
+  "stats": {
+    "buildings": 2,
+    "wallParts": 4,
+    "roofParts": 3,
+    "trees": 6,
+    "materials": 18,
+    "newTextures": 0,
+    "roofTop": 5.12
+  },
+  "sourceHashes": {
+    "dist/airport-house-plan.mjs": "d391ea97ee71c0870fd6bc24663f17d4c820a0ccbd3d2e55ebc33e21439cb9ec",
+    "dist/airport-house.mjs": "006aeb4b375ccd5622d7b99ba9f31feafdd4d9cc6174739d21a1669d1a52e0c9",
+    "dist/exterior.mjs": "da5e22b290e3ab60208d19c9cff13d5d997c0aea2e080a4ad5019617e9d9eb35",
+    "dist/district-plan.mjs": "81d2f48e3bdaeb96b81283c6f225853d0d355e968a471a0a4dd8a0375f162078",
+    "dist/driving.mjs": "22c177b369be0a47949097f66e4affaaca0d603a9090777edaaa0289f890405d",
+    "dist/delorean-flight.mjs": "22c05079e7767bffe28f50e76b909b21e36a38255ad7f362c7f4cd1844f0b3cd",
+    "dist/car-camera-clearance.mjs": "ce476bd15e9e00598ea52e54715c3b33efab05f63f0d80622c2a391236e27f89",
+    "dist/walk.mjs": "1591372a5e95b7bf12d1ba3318b3cb1ed56124b3be7e3bb437aaf1ef9718b124",
+    "dist/exploration-catalog.mjs": "428f53496af1cc66a072a3db6e92200b83f2cb5bd61ca89f00627a12cae0e7f8",
+    "dist/index.html": "173e062d3abf20afa6eec837ce38b271c88ae78a9ae11cbfa750f2200e6dd784",
+    "tools/check-airport-house.mjs": "49e02fb502cc4ea00a5a0af46c80926eaa852fa8d95e4e2bc54e580799124595",
+    "tools/check-exploration-progress.mjs": "fb037e3999f60664d5dc613df753d14a21fab56f04a309e87aeec9f33ed7bf4c",
+    "tools/check-sky-fallback.mjs": "e72abeb13deb5a7467a695b8fb4e4dc435e2784f8e6c73576cb361c02020a6e4",
+    "tools/native-review/airport-house-145-cameras.mjs": "338a583792a5dbe655ccadadfc9ecfbf301bd64f98ddde25605404e50d96adba"
+  },
+  "verificationCommands": [
+    "node tools/check-airport-house.mjs OUTPUT.json",
+    "node tools/check-van-nuys-airport.mjs",
+    "node tools/check-exploration-progress.mjs",
+    "node tools/check-arcade-animation.mjs",
+    "node tools/check-sky-fallback.mjs",
+    "git diff --check",
+    "node --check dist/walk.mjs"
+  ],
+  "additionalChecks": {
+    "airport": {
+      "status": "PASS",
+      "pavedAccessSamples": 979,
+      "runwayColumns": 265,
+      "modelCollisionRays": 2360,
+      "coupeTruckApproachTrips": 12,
+      "drivingFrames": 161415
+    },
+    "arcadeAnimation": {
+      "status": "PASS",
+      "cases": 124,
+      "ticks": 146,
+      "refreshes": 56,
+      "uniqueScreens": 38,
+      "newTextures": 0
+    },
+    "savedProgress": {
+      "status": "PASS",
+      "fixtureUpdate": "Replace stale fixed goal total with before/after mailbox milestone comparison."
+    },
+    "fallbackController": {
+      "status": "PASS",
+      "sharedEraCrops": 54,
+      "roadEraCrops": 113,
+      "regularSkyCrops": 36,
+      "retrowaveCrops": 12,
+      "lockedMailboxCases": 75,
+      "houseEraCrops": 3
+    }
+  },
+  "nativeReview": {
+    "exports": [
+      {
+        "era": "brick",
+        "sourceModuleDigest": "00c2fbc6b58a55791fdb43cc85239d8d47bc5695f653e70b438b6e781d32e82a",
+        "houseBatches": 18,
+        "houseTriangles": 16744,
+        "sceneGeometrySha256": "09a790c1121f18b332faa9460194d694d32c829fa4204aff65f7ebcfa8c1d0f6",
+        "sceneManifestSha256": "95c09af3512f39c35134b1a1a8926d2ba4677297b0419ac144fe9b91b5e3f56f"
+      },
+      {
+        "era": "photo",
+        "sourceModuleDigest": "00c2fbc6b58a55791fdb43cc85239d8d47bc5695f653e70b438b6e781d32e82a",
+        "houseBatches": 18,
+        "houseTriangles": 16744,
+        "sceneGeometrySha256": "6527dfb297a1de51a124de2c0d6591cb7b50738d95b9bbea9b6669aab9318c2f",
+        "sceneManifestSha256": "db7f4c849b19737005811d4fc8d775e62d9f8e5ce1832e53c9cd78f9ea3a4d63"
+      },
+      {
+        "era": "modern",
+        "sourceModuleDigest": "00c2fbc6b58a55791fdb43cc85239d8d47bc5695f653e70b438b6e781d32e82a",
+        "houseBatches": 18,
+        "houseTriangles": 16744,
+        "sceneGeometrySha256": "cfcf3c9da45f91f5ae1098074c195518d4fee186f44a67dd76506aa38ff5c313",
+        "sceneManifestSha256": "44347d24d8c428043f832d40f4b24d154fef7d36a07109d6750beb6830f901f7"
+      }
+    ],
+    "qaFrames": [
+      {
+        "id": "airport-house-front",
+        "sha256": "fc0f4e17b67921131a0e0207c89933d5a247ba235ed10048c844a6b7f9b9133f"
+      },
+      {
+        "id": "airport-house-aerial",
+        "sha256": "ba0fe17c8253e5e4cd065a7b0624ff4322c0737d451b3c28ea9b8dde528e5548"
+      },
+      {
+        "id": "airport-house-drive",
+        "sha256": "d910adc2e9d88b4dcc9bc28633e920c8ad03f7d42f73254e878e4611766dc576"
+      },
+      {
+        "id": "airport-house-rear",
+        "sha256": "5563562b98deabdc07cf85f14de879f86f424f7f913a9f7f3926e76e85578aaf"
+      }
+    ],
+    "fallbackFrames": [
+      {
+        "era": "brick",
+        "id": "time-machine",
+        "sha256": "d1e832ed3258521256ee51dcadc0159f35e9ca3721094190ab07c137d7407ff8"
+      },
+      {
+        "era": "brick",
+        "id": "north-coupe",
+        "sha256": "20ff1985ba79f996e47ced530a1f04d9c2aa54de43a11b9a48b03f1148ee4b40"
+      },
+      {
+        "era": "brick",
+        "id": "freeway-ramps",
+        "sha256": "ae1a7ef59a470a6db1e39667e16b5df878fae7b90e5a5ef7412ba040e562a56c"
+      },
+      {
+        "era": "brick",
+        "id": "lake-balboa",
+        "sha256": "d4b8f6a8b01d5982bd55119aa43c05452c20a0b83174f715082cda62df77ba72"
+      },
+      {
+        "era": "brick",
+        "id": "wildlife-lake",
+        "sha256": "b256294931e7c6e3663adf678ff3c2b2036754837757c1bab56006f55cd2e786"
+      },
+      {
+        "era": "brick",
+        "id": "monarch-stadium",
+        "sha256": "fcdade629997e727ec35434dfc84c4e14b8830f4554ee0af93c4f8fdea54333a"
+      },
+      {
+        "era": "brick",
+        "id": "castle-river-bridge",
+        "sha256": "a6c1ed3215b6cf35d1c4a7efc7e14bf92262399a0bf5c33fd25a6c7eceb99e7b"
+      },
+      {
+        "era": "brick",
+        "id": "airport-runway",
+        "sha256": "02dcd19d7dae197d430f1321ccfe859687a8f47c1a3d1fbc927474c600117489"
+      },
+      {
+        "era": "brick",
+        "id": "airport-house",
+        "sha256": "dba56a94815dbc36125e03bc8fa131a756423e9071dbbb0566563c5dc88dc256"
+      },
+      {
+        "era": "photo",
+        "id": "time-machine",
+        "sha256": "f920d179b6584f79d8e6e43d1416cc9ac40de9ce01e618a87ec0bc4eb26972d9"
+      },
+      {
+        "era": "photo",
+        "id": "north-coupe",
+        "sha256": "b7e55fe754a7397e47de4b6545336bcf8e074e11e396c70644e2b6230e71d42f"
+      },
+      {
+        "era": "photo",
+        "id": "freeway-ramps",
+        "sha256": "b3b4b624056d9031a112f23c1206c48dbdc4a1da7507b864e090874d20b03858"
+      },
+      {
+        "era": "photo",
+        "id": "lake-balboa",
+        "sha256": "932d5842107692ec3cd1b4ae7bc0582041781fe93fc86ba274756ece56529596"
+      },
+      {
+        "era": "photo",
+        "id": "wildlife-lake",
+        "sha256": "10dec71e06a937641b3a921c2e9b92b7477288784e853ae8d015f3f21613c1cc"
+      },
+      {
+        "era": "photo",
+        "id": "monarch-stadium",
+        "sha256": "b099039d865447edfa2abe0e9b9ce1f044af5cf3fa7833083ca593ebb7b0870f"
+      },
+      {
+        "era": "photo",
+        "id": "castle-river-bridge",
+        "sha256": "1d99c159b780b3c40b616170cf60e6a3f0d10a973aef43752cd85b1194a4e865"
+      },
+      {
+        "era": "photo",
+        "id": "airport-runway",
+        "sha256": "6efbd010bf0fa1f0a71d693ab2f158d50aa2da596169f83c5288cacf24966fa9"
+      },
+      {
+        "era": "photo",
+        "id": "airport-house",
+        "sha256": "af723fe33a9675fb7ddeea4f9be787bed03f40834356b64e31487849b316394d"
+      },
+      {
+        "era": "modern",
+        "id": "lake-balboa",
+        "sha256": "cedde2bd9e327ac07a2bdf9018a5abfd1e1690597c39541a47a6d2163eecce4a"
+      },
+      {
+        "era": "modern",
+        "id": "wildlife-lake",
+        "sha256": "e3fd70d5de2bb69e8ebcedf159ab4cafecdee63e84063a699b0b13fb67c7a987"
+      },
+      {
+        "era": "modern",
+        "id": "monarch-stadium",
+        "sha256": "8930feaba649c18a876363d688a6bb69e6d7bdd3c3c7363feeef571694988aa0"
+      },
+      {
+        "era": "modern",
+        "id": "castle-river-bridge",
+        "sha256": "37bbeaa7e4712cc3e37176ffe3ec323889e5d8f052d23e04d19bdf3a2f466740"
+      },
+      {
+        "era": "modern",
+        "id": "airport-runway",
+        "sha256": "58fe21e91d0fdec1ca61453c38529ee600c77cf90fd024f7efa07c57d59ced10"
+      },
+      {
+        "era": "modern",
+        "id": "airport-house",
+        "sha256": "e59460e5ec43412e954a9ed92ddc6dd8561fe54ce8c36c2d5417f5169015ad58"
+      }
+    ],
+    "visibilityMasks": [
+      {
+        "era": "brick",
+        "testedViews": 34,
+        "visiblePixelsByView": {
+          "time-machine": 11,
+          "north-coupe": 16,
+          "freeway-ramps": 1,
+          "lake-balboa": 59,
+          "wildlife-lake": 60,
+          "airport-house": 18697,
+          "monarch-stadium": 6,
+          "castle-river-bridge": 37,
+          "airport-runway": 119
+        }
+      },
+      {
+        "era": "photo",
+        "testedViews": 34,
+        "visiblePixelsByView": {
+          "time-machine": 11,
+          "north-coupe": 16,
+          "freeway-ramps": 1,
+          "lake-balboa": 59,
+          "wildlife-lake": 60,
+          "airport-house": 18697,
+          "monarch-stadium": 6,
+          "castle-river-bridge": 37,
+          "airport-runway": 119
+        }
+      },
+      {
+        "era": "modern",
+        "testedViews": 34,
+        "visiblePixelsByView": {
+          "phantom-window": 4,
+          "time-machine": 11,
+          "north-coupe": 16,
+          "freeway-ramps": 1,
+          "lake-balboa": 59,
+          "wildlife-lake": 60,
+          "airport-house": 18697,
+          "monarch-stadium": 6,
+          "castle-river-bridge": 37,
+          "airport-runway": 119
+        }
+      }
+    ],
+    "reviewedFeatures": [
+      "West-facing main facade and completed walls",
+      "Two detached gray-roofed buildings in aerial view",
+      "South driveway and clear rear approach",
+      "Windows, chimney, trim, fences and cypress",
+      "No overlap with existing airport or surrounding houses"
+    ],
+    "lighting": "Approximate native GLES material lighting without local shadows; actual production geometry and textures."
+  },
+  "fallbackAssets": {
+    "views": [
+      "time-machine",
+      "north-coupe",
+      "freeway-ramps",
+      "lake-balboa",
+      "wildlife-lake",
+      "monarch-stadium",
+      "castle-river-bridge",
+      "airport-runway",
+      "airport-house"
+    ],
+    "sheets": 9,
+    "eraCells": 24,
+    "files": [
+      {
+        "path": "dist/photo-views/time-machine.webp",
+        "bytes": 83782,
+        "dimensions": [
+          832,
+          998
+        ],
+        "sha256": "475c87307be056c2c4f602d40a722a8f09b8ad33248e35a43a7e4e05af306069"
+      },
+      {
+        "path": "dist/photo-views/time-machine.avif",
+        "bytes": 17394,
+        "dimensions": [
+          288,
+          346
+        ],
+        "sha256": "3482ec7c0a66354a5a72b727c1cce9ccf402d2e1ca4f9ea2b6aaba20b6e6838a"
+      },
+      {
+        "path": "dist/photo-views/north-coupe.webp",
+        "bytes": 76268,
+        "dimensions": [
+          800,
+          960
+        ],
+        "sha256": "c4f738151d4b97a6c2f7200dc62b54e6c7c908b2079f10d910ce8d78b1f4aa97"
+      },
+      {
+        "path": "dist/photo-views/north-coupe.avif",
+        "bytes": 14755,
+        "dimensions": [
+          265,
+          318
+        ],
+        "sha256": "faf1b6df738ea2c0fdb65c6a2c602d9da1305a4fe10c71d7ab4103c481a7a8e5"
+      },
+      {
+        "path": "dist/photo-views/freeway-ramps.webp",
+        "bytes": 105556,
+        "dimensions": [
+          800,
+          960
+        ],
+        "sha256": "110721ae3f1b1b2ad8480874748e28c19d95b7fecf76eada4eb396962293437f"
+      },
+      {
+        "path": "dist/photo-views/freeway-ramps.avif",
+        "bytes": 18850,
+        "dimensions": [
+          265,
+          318
+        ],
+        "sha256": "187efc2d54d0ae9f5f53b4fb856f486429aceca409928827c48d0394da807d42"
+      },
+      {
+        "path": "dist/photo-views/lake-balboa.webp",
+        "bytes": 101824,
+        "dimensions": [
+          2880,
+          576
+        ],
+        "sha256": "52e538dbf46af221aaae2a5578c1850bfca015e60a2ca78db2ebac4e297d3451"
+      },
+      {
+        "path": "dist/photo-views/lake-balboa.avif",
+        "bytes": 41818,
+        "dimensions": [
+          1440,
+          288
+        ],
+        "sha256": "7b9238b753a7f0ffca3d11e95f660adcbb1ed329d46871896112b07c6adc15cb"
+      },
+      {
+        "path": "dist/photo-views/wildlife-lake.webp",
+        "bytes": 129892,
+        "dimensions": [
+          2880,
+          576
+        ],
+        "sha256": "80ebe786752562975c9e9e3a53cd5f1ae43fe9e03bd63e8a0203281b0d6620da"
+      },
+      {
+        "path": "dist/photo-views/wildlife-lake.avif",
+        "bytes": 49285,
+        "dimensions": [
+          1440,
+          288
+        ],
+        "sha256": "089d91e0406e090cb16f03befc8cd8a2dfc44a743916b8c3cdd8184fb8d53c8c"
+      },
+      {
+        "path": "dist/photo-views/monarch-stadium.webp",
+        "bytes": 173048,
+        "dimensions": [
+          2880,
+          576
+        ],
+        "sha256": "63a0f5df2a332602fc4ef6f9df7ee35ac9be58ad11ca5d382c0a2481294179f2"
+      },
+      {
+        "path": "dist/photo-views/monarch-stadium.avif",
+        "bytes": 53998,
+        "dimensions": [
+          1440,
+          288
+        ],
+        "sha256": "0e2efe0e6c2527d8ee080778abffda406b27673b63f909157e44e0a221829ac3"
+      },
+      {
+        "path": "dist/photo-views/castle-river-bridge.webp",
+        "bytes": 193554,
+        "dimensions": [
+          2880,
+          576
+        ],
+        "sha256": "af62fc361a26dcdc9f64c96d9685470c30b586db06121601cad831f1f3ebf507"
+      },
+      {
+        "path": "dist/photo-views/castle-river-bridge.avif",
+        "bytes": 69889,
+        "dimensions": [
+          1440,
+          288
+        ],
+        "sha256": "100ac92403cc60344d0c46f74a23a575fae747d5785a0460e4faff52fff1206b"
+      },
+      {
+        "path": "dist/photo-views/airport-runway.webp",
+        "bytes": 116358,
+        "dimensions": [
+          2880,
+          576
+        ],
+        "sha256": "6484c9be42953ba4af6d75d0b1e35dbe5b075b976af92f24eb424df5e24fad2a"
+      },
+      {
+        "path": "dist/photo-views/airport-runway.avif",
+        "bytes": 43094,
+        "dimensions": [
+          1440,
+          288
+        ],
+        "sha256": "571659e1a3a0ae9d1f3dde7eb37deb264494542ebc7ba2414dc1e1919e4eaf79"
+      },
+      {
+        "path": "dist/photo-views/airport-house.webp",
+        "bytes": 186974,
+        "dimensions": [
+          2880,
+          576
+        ],
+        "sha256": "6870797d3e8c40b6a5eb725334bab4f1f4ace66028c5ff4622944703da61a5c9"
+      },
+      {
+        "path": "dist/photo-views/airport-house.avif",
+        "bytes": 105170,
+        "dimensions": [
+          1920,
+          384
+        ],
+        "sha256": "7409331a1179dcad2c5685c217ec4ee495e2ff2b05c66634f0bb2ee9367725d9"
+      }
+    ]
+  },
+  "browserReview": {
+    "surface": "Managed preview of production HTML/CSS and still-view controller",
+    "bookmark": "airport-house",
+    "eras": [
+      "1980s",
+      "1990s",
+      "2000s"
+    ],
+    "observed": "Correct house label, heading and artwork in each era; 1980s-to-1990s click preserves the house bookmark; direct modern bookmark loads the house. Existing explicit 2000s-button behavior returns to the Ventura intersection.",
+    "webglAvailable": false
+  },
+  "preview": {
+    "path": "tools/reference/airport-house-145-preview.jpg",
+    "sha256": "328fbb90be27daa52f29abae71ea5f15f67aec527a24f662839740183beec6d5"
+  },
+  "limitations": [
+    "The native renderer uses approximate lighting and omits local shadows.",
+    "The browser cannot create WebGL, so gameplay checks execute actual production geometry and movement with bounded adapters.",
+    "No physical-device FPS, battery-use or sustained mobile GPU-stability measurement is claimed."
+  ]
+}

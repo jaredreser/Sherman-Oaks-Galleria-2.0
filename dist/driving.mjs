@@ -44,6 +44,7 @@ import {ranchHeight,ranchCeiling} from './hayvenhurst-ranch-plan.mjs';
 import {endHouseHeight,endHouseCeiling} from './hayvenhurst-end-house-plan.mjs';
 import {isHayvenhurstRevealed,hayvenhurstHouseIds,hayvenhurstMailboxBlocked} from './hayvenhurst-reveal.mjs';
 import {easternHouseHeight,easternHouseCeiling} from './eastern-house-plan.mjs';
+import {airportHouseHeight,airportHouseCeiling} from './airport-house-plan.mjs';
 import {newcastleHeight,newcastleCeiling} from './newcastle-towers-plan.mjs';
 import {courtyardHeight,courtyardCeiling} from './courtyard-apartments-plan.mjs';
 import {scatteredHouseHeight} from './scattered-houses-plan.mjs';
@@ -201,6 +202,8 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  }
  const easternHome=easternHouseHeight(x,z,previous,{bodyHeight,margin:.16});
  if(easternHome!==undefined)return existingSurface(easternHome,false);
+ const airportHome=airportHouseHeight(x,z,previous,{bodyHeight,margin:.16});
+ if(airportHome!==undefined)return existingSurface(airportHome,false);
  const newcastle=newcastleHeight(x,z,previous,{bodyHeight,margin:.16});
  if(newcastle!==undefined)return existingSurface(newcastle,false);
  const courtyard=courtyardHeight(x,z,previous,{bodyHeight,margin:.16});
@@ -271,7 +274,7 @@ function launchHeight(x){
 // Match the existing rendered parking slabs, ramp undersides and low headers.
 // Only taller custom bodies use this extra gate; ordinary cars keep their routes.
 function parkingCeiling(x,z,floor){
- let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor),northRetailCeiling(x,z,floor),twentyVideoCeiling(x,z,floor),losEncinosCeiling(x,z,floor),valleyCollegeCeiling(x,z,floor),fashionSquareCeiling(x,z,floor),apartmentCeiling(x,z,floor),easternHouseCeiling(x,z,floor),newcastleCeiling(x,z,floor),courtyardCeiling(x,z,floor));
+ let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor),northRetailCeiling(x,z,floor),twentyVideoCeiling(x,z,floor),losEncinosCeiling(x,z,floor),valleyCollegeCeiling(x,z,floor),fashionSquareCeiling(x,z,floor),apartmentCeiling(x,z,floor),easternHouseCeiling(x,z,floor),airportHouseCeiling(x,z,floor),newcastleCeiling(x,z,floor),courtyardCeiling(x,z,floor));
  if(isHayvenhurstRevealed())ceiling=Math.min(ceiling,southernHouseCeiling(x,z,floor),ranchCeiling(x,z,floor),endHouseCeiling(x,z,floor));
  const damCeiling=basinDamCeiling(x,z);
  if(damCeiling>floor+.05)ceiling=Math.min(ceiling,damCeiling);

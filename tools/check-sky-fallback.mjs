@@ -198,7 +198,7 @@ for(const [id,layout] of mailboxSurroundings){
 setHayvenhurstRevealed(false);
 // New neighborhood bookmarks use actual era-specific geometry in a three-column strip.
 let neighborhoodChecks=0;
-for(const [column,era] of ['brick','photo','modern'].entries())for(const id of ['ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','van-nuys-airport','airport-runway','airwolf','imperial-rooftop','imperial-rooftop-glove','sepulveda-dam','lake-balboa','wildlife-lake','fashion-square','fashion-square-court']){
+for(const [column,era] of ['brick','photo','modern'].entries())for(const id of ['ventura-bank','ventura-bank-interior','executive-parking','executive-parking-roof','neighborhood-street','imperial-tower','animation-studio','van-nuys-airport','airport-runway','airport-house','airwolf','imperial-rooftop','imperial-rooftop-glove','sepulveda-dam','lake-balboa','wildlife-lake','fashion-square','fashion-square-court']){
  const draw=show(era,'day',id,!['ventura-bank-interior','animation-studio','fashion-square-court'].includes(id));
  assert.equal(still.hidden,false,'Neighborhood view missing in '+era+': '+id);
  assert.equal(draw?.src,$(id+'-files')?.dataset.lockedModel||'./photo-views/'+id+'.webp');

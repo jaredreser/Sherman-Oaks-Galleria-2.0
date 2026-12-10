@@ -173,7 +173,9 @@ const homes=createExplorationProgress({catalog:explorationCatalog,storage:oldHom
 assert.deepEqual(homes.snapshot().discovered.areas,hayvenhurstHouseIds);
 assert(homes.has('eggs','roof-mixtape'));
 assert(!homes.has('interactions',hayvenhurstRevealId),'Prior house discoveries do not open the mailbox');
-assert.equal(homes.snapshot().totalGoals,216,'The mailbox adds exactly one action milestone');
+const beforeMailbox=createExplorationProgress({catalog:{...explorationCatalog,
+ interactions:explorationCatalog.interactions.filter(item=>(typeof item==='string'?item:item.id)!==hayvenhurstRevealId)},storage:null});
+assert.equal(homes.snapshot().totalGoals,beforeMailbox.snapshot().totalGoals+1,'The mailbox adds exactly one action milestone as the catalog grows');
 assert.equal(homes.discover('interactions',hayvenhurstRevealId),true);
 const unlockedHomes=createExplorationProgress({catalog:explorationCatalog,storage:oldHomes});
 assert(unlockedHomes.has('interactions',hayvenhurstRevealId),'Mailbox use survives a saved journal reload');
