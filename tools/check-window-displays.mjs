@@ -31,7 +31,7 @@ const displays=createFavoriteDisplays({add,at,box,panel,material,sign(){},shape(
 const genericRoot=new T.Group(),wood=material('wood',0x89442e),black=material('black',0x242d29),cream=material('cream',0xf2e8d8),brass=material('brass',0xcb9e56),trim=material('trim',0xc8bfa7);
 const goods=[0xc88859,0x6a9391,0xccad7d,0xb35b54,0xeee0bd,0x809073,0x687c8e].map((c,i)=>material('goods'+i,c));
 const generic=createWindowMerchandise({scene:genericRoot,at,wood,black,cream,brass,trim,goods});
-const cases=[],doorFaces=[],groups={},sourceFiles=['store-windows.mjs','window-merchandise.mjs','window-display-fit.mjs','toy-window-figures.mjs','plan.mjs','stock-toys.mjs'];
+const cases=[],doorFaces=[],groups={},sourceFiles=['store-windows.mjs','window-artwork.mjs','window-ad-data.mjs','window-cover-data.mjs','window-merchandise.mjs','window-display-fit.mjs','toy-window-figures.mjs','plan.mjs','stock-toys.mjs'];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const hashes=Object.fromEntries(await Promise.all(sourceFiles.map(async file=>[file,hash(await readFile(new URL('../dist/'+file,import.meta.url)))])));
 let vertices=0,parts=0;

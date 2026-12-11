@@ -26,7 +26,7 @@ import {resolveStorefrontPresentation} from './storefront-sign-placement.mjs';
 import {createFoodCounterDetails} from './food-counter-details.mjs';
 import {foodCourtTables,foodCourtPlanters} from './food-court-plan.mjs';
 import {buildRenovatedFoodCourt} from './renovated-food-court.mjs';
-import {createFavoriteDisplays} from './store-windows.mjs';
+import {createFavoriteDisplays,hasWindowEraChange} from './store-windows.mjs';
 import {hasStockEraChange,stockFor} from './store-stock.mjs';
 import {hasTenantEraChange} from './retail-tenants.mjs';
 import {createWindowMerchandise} from './window-merchandise.mjs';
@@ -356,7 +356,7 @@ export function buildMall(worldScene) {
    const mainSign=(b.signFaces?.[id]??longest.get(id))===i;
    const {signId,facadeId,menuId,menuWidth}=resolveStorefrontPresentation(b,i,era||'photo',mainSign);
    const name=signId===null?'':suiteName(signId,era||'photo');
-   const changing=hasStockEraChange(id)||hasTenantEraChange(id);
+   const changing=hasStockEraChange(id)||hasTenantEraChange(id)||hasWindowEraChange(id);
    // Suite 251's east face is a window opening in the perimeter wall.
    if(id===251&&b.front[i][0]===250&&b.front[i+1][0]===250)continue;
    if(b===cinema && i===cinemaEntrance){

@@ -29,7 +29,7 @@ export const samGoodyAlbums1980s=[
 
 export const samGoodyAlbums1990s=[
  ['tragic-kingdom','No Doubt','Tragic Kingdom',1995,rock],
- ['ii','Boyz II Men','II',1994,soul],
+ ['cooleyhighharmony','Boyz II Men','Cooleyhighharmony',1991,soul],
  ['my-life','Mary J. Blige','My Life',1994,soul],
  ['doggystyle','Snoop Doggy Dogg','Doggystyle',1993,rap],
  ['the-infamous','Mobb Deep','The Infamous',1995,rap],

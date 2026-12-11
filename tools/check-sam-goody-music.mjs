@@ -30,6 +30,8 @@ assert.deepEqual(JSON.parse(JSON.stringify(otherCollections)),baseline.otherColl
 
 assert.equal(samGoodyAlbums1980s.length,18);assert.equal(samGoodyAlbums1990s.length,19);
 assert.equal(samGoodyMusic1980s.length,36);assert.equal(samGoodyMusic1990s.length,19);
+assert.deepEqual(samGoodyMusic1990s.filter(item=>item.artist==='Boyz II Men').map(item=>[item.musicCoverId,item.name,item.year]),
+ [['cooleyhighharmony','Cooleyhighharmony',1991]],'The requested BoyzII Men slot uses original1991 Cooleyhighharmony');
 assert.equal(allStockItems.length,267);assert.equal(new Set(allStockItems).size,267);
 const selected=[...samGoodyMusic1980s,...samGoodyMusic1990s];
 assert.equal(new Set(selected.map(item=>item.id)).size,55);

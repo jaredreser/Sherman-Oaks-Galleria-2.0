@@ -19,7 +19,7 @@ globalThis.document={createElement:tag=>{
   measureText:text=>({width:String(text).length*7})};
  canvas.getContext=()=>new Proxy(state,{get:(o,k)=>k in o?o[k]:noop,set:(o,k,v)=>(o[k]=v,true)});return canvas;
 }};
-const sourceFiles=['store-windows.mjs','store-stock.mjs','stock-sam-goody.mjs','stock-music.mjs','plan.mjs'];
+const sourceFiles=['store-windows.mjs','window-artwork.mjs','window-cover-data.mjs','window-ad-data.mjs','store-stock.mjs','stock-sam-goody.mjs','stock-music.mjs','plan.mjs'];
 const hashes=()=>Promise.all(sourceFiles.map(async file=>[file,createHash('sha256').update(await readFile(new URL('../dist/'+file,import.meta.url))).digest('hex')])).then(Object.fromEntries);
 const sourceHashes=await hashes();
 const catalogue=[...allStockItems],metadata=JSON.stringify(allStockItems),art=allStockItems.map(item=>item.art),models=allStockItems.map(item=>item.model);
@@ -40,11 +40,20 @@ let active,draws=0;
 const at=(p,y)=>{const [x,z]=world(p);return new T.Vector3(x,y,z)};
 const add=(geometry,material,position,rotation,scale)=>{
  const texture=material.map;if(!texture)return;
- const columns=texture.userData.atlasColumns,uv=geometry.getAttribute('uv');let u=0,v=0;
+ const uv=geometry.getAttribute('uv');let u=0,v=0;
  for(let i=0;i<uv.count;i++){u+=uv.getX(i)/uv.count;v+=uv.getY(i)/uv.count}
- const row=Math.floor((1-v)*texture.image.height/(texture.image.width/columns));
- const item=allStockItems[row*columns+Math.floor(u*columns)];
+ assert(texture.userData.windowArtwork,'Music windows must use their dedicated higher-resolution artwork');
+ const px=u*texture.image.width,py=(1-v)*texture.image.height;
+ const tile=texture.userData.windowTiles.find(({rect:[x,y,w,h]})=>px>=x&&px<=x+w&&py>=y&&py<=y+h);
+ const item=tile?.item;
  assert(item,'Printed window front must resolve to an existing catalogue item');
+ assert(tile.sourceSpec?.atlas&&tile.sourceSpec.rect,'Music window needs its selected original HD source');
+ assert.strictEqual(geometry.userData.windowItem,item,'UV crop and runtime window identity must agree');
+ const [x,y,w,h]=tile.rect;
+ for(let i=0;i<uv.count;i++){
+  const tx=uv.getX(i)*texture.image.width,ty=(1-uv.getY(i))*texture.image.height;
+  assert(tx>=x+.49&&tx<=x+w-.49&&ty>=y+.49&&ty<=y+h-.49,'All window UV corners must stay inside the intended artwork tile');
+ }
  active.push({item,scale});draws++;
 };
 const create=()=>createFavoriteDisplays({add,at,box:noop,panel:noop,sign:noop,shape:noop,cylinder:noop,mountedLettering:noop,

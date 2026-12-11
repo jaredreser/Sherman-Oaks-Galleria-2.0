@@ -1,7 +1,24 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Detailed KB figures, alternate Comic City sign and unique window albums (release 157)
+## Sharper storefront artwork and period computer/game ads (release 158)
+
+The enlarged **Sam Goody, Licorice Pizza and Comic City window artwork now uses a separate, higher-detail display texture**. The old window faces inherited the tiny shelf cells, so increasing their physical size exposed the low pixel count. Selected window covers now use retained original album and comic scans, reduced to a maximum of 508 pixels per side. The existing cassette and CD frames, LP proportions and unique album assignments remain. The small merchandise on the interior shelves keeps its compact shared texture.
+
+**Radio Shack and Software Etc. now display the supplied advertisements in their appropriate eras.**
+
+| Store | 1980s windows | 1990s windows |
+| --- | --- | --- |
+| Radio Shack | TRS-80 Color Computer advertisement and 1980 stereo catalog cover | 1990 catalog cover |
+| Software Etc. | Supplied Commodore 64 promotional photo, with the modern replica strip cropped off | 1992 Sega Superstar advertisement and Genesis Pulse Pounders catalog page |
+
+The undated Commodore photo is presented as a display of the period hardware, not identified as a verified historical Software Etc. advertisement. The dated Software Etc. ads retain their original printed headings and offers. The supplied Radio Shack 1990 catalog photograph is corrected to its complete cover, excluding the surrounding tabletop. Advertisement sources are kept at up to 1024 pixels on their long edge, with window textures using up to 768 pixels. The smaller Commodore source is retained at its native cropped resolution. Posters fit behind the existing glass and clear the entrances; other Radio Shack windows retain their computer displays.
+
+**Boyz II Men's Cooleyhighharmony (1991) replaces II** in Sam Goody's 1990s window, shelf and Browse collection. It uses the original archway cover, with the complete front preserved. The other album selections and the rule against repeating an album across Sam Goody's three frontages stay intact.
+
+Only selected window artwork receives larger texture cells, and the local images repaint those cells when they load. Source/crop records are [window covers](tools/reference/window-covers-158-sources.json), [period advertisements](tools/reference/window-ad-artwork-158-sources.json) and [the updated music collection](tools/reference/music-artwork-158-sources.json). The [release checks](tools/reference/window-artwork-158-checks.json) and [production preview](tools/reference/window-artwork-158-preview.jpg) document source resolution, actual window UVs, era placement, door clearance and scene review. Native scene lighting is approximate; this is not a physical-device frame-rate measurement.
+
+## Previous update: Detailed KB figures, alternate Comic City sign and unique window albums (release 157)
 
 The large **Kay-Bee/KB Toys window figures now have dedicated display models**. The 1980s features Optimus Prime and Luke Skywalker; the 1990s features Dino Megazord and Iron Man. Their separate silhouettes, sculpted parts and period details are designed for close viewing at storefront scale. The existing small shelf figures, photographed packages and catalogue objects keep their established geometry, artwork and dimensions. The larger models use static geometry and window-only material finishes, without another image texture or animation.
 

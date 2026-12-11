@@ -1,0 +1,92 @@
+{
+  "release": 158,
+  "title": "User-supplied Radio Shack and Software Etc. window images",
+  "sourcePolicy": "Original user uploads are retained outside dist. Preserve their printed text, photography and colors; apply only the recorded crop or photographed-page rectification and proportional reduction. No generated content or artificial enlargement.",
+  "entries": [
+    {
+      "id": "radioshack-trs80-color-1980s",
+      "filename": "IMG_9967.webp",
+      "storeId": 380,
+      "era": "brick",
+      "year": null,
+      "title": "Radio Shack TRS-80 Color Computer",
+      "sourceKind": "user-supplied advertisement image",
+      "sourceDimensions": [1138, 1536],
+      "sha256": "04ba7be62b61455eb2a6ef2d7157f3f3838e3be28e3c68398212ac4b159f4431",
+      "crop": [0, 0, 1138, 1536],
+      "maxEdge": 1024,
+      "provenance": "Supplied TRS-80 Color Computer Christmas advertisement. Early-1980s placement follows the depicted original Color Computer; the supplied image does not print an unambiguous publication year. The complete advertisement is retained."
+    },
+    {
+      "id": "radioshack-catalog-1980",
+      "filename": "IMG_9968.jpeg",
+      "storeId": 380,
+      "era": "brick",
+      "year": 1980,
+      "title": "Radio Shack 1980 catalog",
+      "sourceKind": "user-supplied catalog cover image",
+      "sourceDimensions": [720, 820],
+      "sha256": "8623016bb9def5f4ac6b1c607bc49efecb780404c344b338f80e7b8fc0fe8071",
+      "crop": [0, 0, 720, 820],
+      "maxEdge": 1024,
+      "provenance": "The supplied cover explicitly reads 1980 Catalog. Complete image retained at native resolution."
+    },
+    {
+      "id": "radioshack-catalog-1990",
+      "filename": "IMG_9969.webp",
+      "storeId": 380,
+      "era": "photo",
+      "year": 1990,
+      "title": "Radio Shack 1990 catalog",
+      "sourceKind": "user-supplied photograph of catalog cover",
+      "sourceDimensions": [1600, 1600],
+      "sha256": "8b61baf37facf6f707b53c92f79c2a0b9fb5a6e4108e546558782c16b4ec5109",
+      "sourceQuad": [[119, 43], [1397, 51], [1413, 1534], [104, 1534]],
+      "rectifiedSize": [1294, 1487],
+      "maxEdge": 1024,
+      "provenance": "The photographed cover explicitly reads 1990 Catalog. Recorded outer page corners remove the surrounding tabletop and rectify its slight perspective while retaining the complete printed front and visible wear."
+    },
+    {
+      "id": "commodore64-promo-1980s",
+      "filename": "IMG_9970.jpeg",
+      "storeId": 238,
+      "era": "brick",
+      "year": null,
+      "title": "Commodore 64 promotional photo",
+      "sourceKind": "user-supplied composite; original upper photo selected",
+      "sourceDimensions": [554, 554],
+      "sha256": "a9c03e4736f79086bb03febc7ebea0e06f9fbd206131b84b51e1f52917d9380f",
+      "crop": [0, 0, 554, 415],
+      "maxEdge": 554,
+      "provenance": "Undated supplied promotional photo showing the original Commodore 64 hardware. Use only the original 554-by-415 upper photo, including its supplied heading; exclude the lower comparison strip with the modern THEC64 recreation. Placement represents the hardware's 1980s era, not a verified publication date or historical Software Etc. installation. No enlargement."
+    },
+    {
+      "id": "software-etc-sega-1992",
+      "filename": "IMG_9971.jpeg",
+      "storeId": 238,
+      "era": "photo",
+      "year": 1992,
+      "title": "Software Etc. Sega Superstar",
+      "sourceKind": "user-supplied retailer advertisement image",
+      "sourceDimensions": [1280, 1657],
+      "sha256": "b19f3861af088cc432f895d46c3b908c487ee7cc44ddd7dd4cc74e5c8f1cab2e",
+      "crop": [0, 0, 1280, 1657],
+      "maxEdge": 1024,
+      "provenance": "The complete supplied Software Etc. Sega advertisement has offers dated 5/31–6/21/1992 and a contest deadline of 6/19/1992. Full headline, offers, photograph, retailer mark and dated footer retained."
+    },
+    {
+      "id": "software-etc-genesis-1994",
+      "filename": "IMG_9972.webp",
+      "storeId": 238,
+      "era": "photo",
+      "year": 1994,
+      "title": "Software Etc. Genesis Pulse Pounders",
+      "sourceKind": "user-supplied retailer catalog page image",
+      "sourceDimensions": [1185, 1536],
+      "sha256": "7d0975973048dc0a5e0254c8b2c7cc9516bf4b8ce789129d18a635bf87fede32",
+      "crop": [0, 0, 1185, 1536],
+      "maxEdge": 1024,
+      "provenance": "The supplied Genesis holiday catalog page includes a 1994 copyright line, NFL95 with 1994 rosters, and an explicit Software Etc. collector-pin offer. The year follows that printed evidence; no separate publication date appears. The full page 33, including all game fronts and original text, is retained."
+    }
+  ]
+}

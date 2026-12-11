@@ -7,6 +7,59 @@ import {onRetailImageReady} from './retail-image-atlas.mjs';
 import {softwareDemoScreens,softwareScreensFor} from './software-game-art.mjs';
 import {fitWindowItem} from './window-display-fit.mjs';
 import {getToyWindowFigure} from './toy-window-figures.mjs';
+import {createWindowArtwork,windowAdItems} from './window-artwork.mjs';
+
+const windowSelections=new Map();
+const paneKey=(id,point,base)=>id+':'+[base,...point].map(n=>n.toFixed(6)).join(':');
+const classicEra=finish=>finish==='brick'?'brick':'photo';
+export const hasWindowEraChange=id=>windowAdItems.some(item=>item.windowSource.storeId===id);
+
+// One pure selection plan drives rendering, source preparation and checks.
+// Album identities remain unique across all frontage calls, regardless of
+// package format or rendering order. Display ads never enter shelf stock.
+export function getWindowSelections(finish='photo'){
+ const era=classicEra(finish);if(windowSelections.has(era))return windowSelections.get(era).rows;
+ const rows=[],usedMusic=new Map();
+ for(const [level,blocks] of blocksForEra(era).entries())for(const block of blocks){
+  for(const [frontage,id] of block.ids.entries()){
+   const stock=stockFor(id,era);if(!stock)continue;
+   const face=shopFace(block,frontage),merchandise=id===238?stock.items.filter(item=>!item.model):stock.items;
+   const music=stock.kind==='music';if(music&&!usedMusic.has(id))usedMusic.set(id,new Set());
+   for(const [lo,hi] of face.windows){
+    const spans=Math.max(1,Math.ceil(face.w*(hi-lo)/2.5)),start=Math.round(Math.abs(face.point(lo)[0]))%merchandise.length;
+    for(let pane=0;pane<spans;pane++){
+     let item=merchandise[(start+pane)%merchandise.length];
+     if(id===106){
+      const heroes=era==='brick'?['Optimus Prime','Luke Skywalker']:['Dino Megazord','Iron Man'];
+      item=merchandise.find(candidate=>candidate.name===heroes[((lo===0?0:1)+pane)%2])||item;
+     }else if(music){
+      const used=usedMusic.get(id),identity=candidate=>candidate.musicCoverId||candidate.artist+'|'+candidate.name;
+      item=undefined;
+      for(let step=0;step<merchandise.length;step++){
+       const candidate=merchandise[(start+pane+step)%merchandise.length];
+       if(!used.has(identity(candidate))){item=candidate;used.add(identity(candidate));break}
+      }
+     }
+     if(!item)continue;
+     const point=face.point(lo+(hi-lo)*(pane+.5)/spans),base=level*RISE;
+     rows.push({id,era,level,frontage,side:lo,pane,point,base,item,
+      preferred:frontage===(block.signFaces?.[id]??block.ids.indexOf(id)),key:paneKey(id,point,base)});
+    }
+   }
+  }
+ }
+ for(const id of new Set(windowAdItems.map(item=>item.windowSource.storeId))){
+  const ads=windowAdItems.filter(item=>item.windowSource.storeId===id&&item.windowSource.era===era);
+  const slots=rows.filter(row=>row.id===id).sort((a,b)=>Number(b.preferred)-Number(a.preferred)||a.pane-b.pane);
+  ads.forEach((item,index)=>{if(slots[index])slots[index].item=item});
+ }
+ windowSelections.set(era,{rows,byPane:new Map(rows.map(row=>[row.key,row]))});return rows;
+}
+
+function selectedWindowItem(id,finish,point,base){
+ const era=classicEra(finish);getWindowSelections(era);
+ return windowSelections.get(era).byPane.get(paneKey(id,point,base))?.item;
+}
 
 // Window merchandise, shelf fronts and browsing share illustrations and supplied photos.
 export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering}){
@@ -66,11 +119,18 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
  function card(item,type,p,y,yaw,w,h){
   add(tiles.get(item)[type],print,at(p,y),rotation(yaw),new T.Vector3(w,h,1));
  }
+ let windowArtwork;
+ function windowCard(item,p,y,yaw,w,h){
+  windowArtwork??=createWindowArtwork(['brick','photo'].flatMap(era=>getWindowSelections(era).map(row=>row.item)));
+  const tile=windowArtwork.get(item);
+  if(!tile){card(item,'art',p,y,yaw,w,h);return}
+  add(tile.geometry,tile.material,at(p,y),rotation(yaw),new T.Vector3(w,h,1));
+ }
  function packageDimensions(item,maxWidth,maxHeight){
   const aspect=item.toyPackage?.aspect||.8,h=Math.min(maxHeight,maxWidth/aspect);
   return [h*aspect,h];
  }
- function sample(item,rack,u,depth,y,scale=1){
+ function sample(item,rack,u,depth,y,scale=1,window=false){
   const pos=(x,z)=>rack.point(u+x*scale/rack.length,depth+z*scale),angle=rack.yaw;
   if(item.model){
    const modelPaint=item.windowFigure&&item.windowMaterials?color=>windowPaint(item.windowMaterials,color):paint;
@@ -84,39 +144,9 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    const [w,h,d]=item.size;
    const caseColor=item.musicPackage&&item.format!=='vinyl LP'?'#a4afb5':edge;
    box(pos(0,0),y+h*scale/2,w*scale,h*scale,d*scale,paint(caseColor),angle);
-   card(item,'art',pos(0,d/2+.002),y+h*scale/2,angle,w*scale,h*scale);
+   if(window)windowCard(item,pos(0,d/2+.002),y+h*scale/2,angle,w*scale,h*scale);
+   else card(item,'art',pos(0,d/2+.002),y+h*scale/2,angle,w*scale,h*scale);
   }
- }
- // Assign every music pane together, including windows around a corner. LP
- // and cassette editions of one album share an identity. Cache by era/store
- // and physical pane so rendering order or repeated calls cannot add repeats.
- const musicWindows=new Map();
- const paneKey=(point,base)=>[base,...point].map(n=>n.toFixed(6)).join(':');
- function musicWindowItems(id,finish,stock){
-  const key=finish+':'+id;
-  if(musicWindows.has(key))return musicWindows.get(key);
-  const assignments=new Map(),used=new Set(),identity=item=>item.musicCoverId||item.artist+'|'+item.name;
-  for(const [level,rows] of blocksForEra(finish).entries())for(const block of rows){
-   for(const [index,suite] of block.ids.entries()){
-    if(suite!==id)continue;
-    const face=shopFace(block,index);
-    for(const [lo,hi] of face.windows){
-     const spans=Math.max(1,Math.ceil(face.w*(hi-lo)/2.5));
-     const start=Math.round(Math.abs(face.point(lo)[0]))%stock.items.length;
-     for(let i=0;i<spans;i++){
-      let item;
-      for(let step=0;step<stock.items.length;step++){
-       const candidate=stock.items[(start+i+step)%stock.items.length];
-       if(!used.has(identity(candidate))){item=candidate;break}
-      }
-      if(!item)continue;
-      used.add(identity(item));
-      assignments.set(paneKey(face.point(lo+(hi-lo)*(i+.5)/spans),level*RISE),item);
-     }
-    }
-   }
-  }
-  musicWindows.set(key,assignments);return assignments;
  }
  let dressCameraWindow;
  function windowDisplay(id,point,length,spans,yaw,base,side,finish='photo'){
@@ -125,19 +155,14 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    dressCameraWindow(point,length,yaw,base,side);return true;
   }
   const stock=stockFor(id,finish);if(!stock)return false;
-  const merchandise=id===238?stock.items.filter(item=>!item.model):stock.items;
   const rack={point,length,yaw};
-  const start=Math.round(Math.abs(point(0)[0]))%merchandise.length;
-  const toyHeroes=finish==='brick'?['Optimus Prime','Luke Skywalker']:['Dino Megazord','Iron Man'];
-  const music=stock.kind==='music'?musicWindowItems(id,finish,stock):null;
   for(let i=0;i<spans;i++){
-   const hero=id===106?merchandise.find(item=>item.name===toyHeroes[((side===0?0:1)+i)%2]):null;
-   const selected=music?music.get(paneKey(point((i+.5)/spans),base)):hero||merchandise[(start+i)%merchandise.length];
+   const selected=selectedWindowItem(id,finish,point((i+.5)/spans),base);
    if(!selected)continue;
    const item=id===106?getToyWindowFigure(selected):selected,fit=fitWindowItem(item,length/spans);
    // One large presentation per pane reads from the concourse. Its complete
    // shape, including weapons and wings, stays behind the existing glass.
-   sample(item,rack,(i+.5)/spans+fit.xOffset/length,fit.depth,base+fit.lift,fit.scale);
+   sample(item,rack,(i+.5)/spans+fit.xOffset/length,fit.depth,base+fit.lift,fit.scale,true);
   }
   return true;
  }
