@@ -1,7 +1,28 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Source artwork on the special vehicles (release 160)
+## Eight vehicles in the lower garage (release 161)
+
+Eight distinct, drivable film and cartoon vehicles now occupy existing **P1 / Lower Plaza parking** stalls. They are available in the 1980s, 1990s and 2000s, with the normal Space-to-enter interaction and driving controls. Their homes append to the fleet, preserving all 48 established vehicle slots and existing saved discovery identities. The ordinary parked cars remain.
+
+| Vehicle | Model and markings |
+| --- | --- |
+| Jurassic Park tour SUV | Green/yellow/red Explorer, glass tour roof, brush guard and yellow wheels; separate, correctly oriented door wordmarks and hood badge. |
+| ThunderCats Thundertank | Feline armor, front claws and jaw, recessed cockpit and independent tread pods; photographed ThunderCats medallion on the rear hatch. |
+| Benny the Cab | Open yellow cab, whitewalls, oversized black fenders, expressive headlamp eyes, grin, taxi checkerwork and the sourced rear BENNY plate. |
+| Scooby-Doo Mystery Machine | Blue/green van with the photographed orange wordmark, flowers, round lights and spare cover. |
+| Simpsons family sedan | Long pink body, four-door seams, round headlights, folded front fender and bent fender antenna. |
+| Inspector Gadget Inspectormobile | Classic silver/blue wedge, POLICE door panels, steep windshield, rear buttresses and blue roof beacon. |
+| Kaneda's bike | Red recumbent body, covered wheels, open foot well, padded saddle and curved windshield; Canon and CITIZEN stickers verified against 1988 production artwork. |
+| Cobra H.I.S.S. tank | Black sloped tread units, projecting canopy, open turret ring and static twin barrels; red Cobra insignia and 788 markings. |
+
+The new models use one merged body mesh each and the existing fleet body material. Sourced markings share one local 932 by 1049 lossless image, **433,752 bytes**, and one additional material and texture. The original Ecto-1/Optimus artwork remains separate and unchanged. A successful image load requests one refresh through the existing vehicle-artwork event; pending or failed loads leave the complete colored vehicle bodies visible. The offline export embeds the new artwork.
+
+`garage-legends-plan.mjs` owns the homes, body envelopes and handling; `garage-legends-a.mjs` and `garage-legends-b.mjs` own the eight detailed models. `garage-legend-art.mjs` fits source proportions to side, rear and hood planes. The tanks use slower handling, while all eight retain ordinary collision, braking, entry and exit behavior. They disappear with the other modern vehicles in the 1880s landscape.
+
+The [source manifest](tools/reference/garage-legends-161-sources.json), [asset receipt](tools/reference/garage-legends-161.json) and `tools/build-garage-legends.py` record the actual references and reproducible artwork crops. The [release checks](tools/reference/garage-legends-161-checks.json) document full-body garage clearance, real driving routes, saved vehicle identities, source decoding, shared resources and native review. See the [vehicle photographs](tools/reference/garage-legends-161-preview.jpg). Native lighting is approximate; physical-device frame rate is unmeasured.
+
+## Previous update: Source artwork on the special vehicles (release 160)
 
 Offline close-up photographs exposed two simplified markings: Ecto-1's geometric ghost and Optimus Prime's angular robot face. Both are replaced with locally stored source artwork: the classic Ghostbusters emblem from Sony's production EPS and the red Autobot insignia from a licensed car-sticker reference. Source records distinguish a later production file of the classic logo from an archival 1984 scan.
 

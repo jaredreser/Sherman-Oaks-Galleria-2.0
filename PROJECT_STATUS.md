@@ -9,7 +9,16 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Source artwork on the special vehicles (release 160)
+## Current update: Eight special vehicles in P1 (release 161)
+
+- `garage-legends-plan.mjs` defines eight stable IDs and P1 homes: Jurassic Park Explorer, Thundertank, Benny the Cab, Mystery Machine, Simpsons family sedan, Inspectormobile, Kaneda's bike and Cobra H.I.S.S. tank. They append after the existing 48 fleet entries. All developed eras share the same homes; wilderness hides them through the existing fleet lifecycle.
+- `garage-legends-a.mjs` and `garage-legends-b.mjs` build distinct merged, vertex-colored bodies using the shared fleet material. `garage-legend-geometry.mjs` supplies model construction helpers. `garage-legends.mjs` dispatches models and attaches the source markings. `motorcars.mjs` recognizes the eight IDs; `driving.mjs` appends their homes without moving old entries.
+- `garage-legend-art-data.mjs` and `vehicle-art/garage-legends.webp` contain 11 original marking crops in one 932 by 1049 lossless image, 433,752 bytes. The separate hood/door Jurassic variants preserve their intended direction; the Thundertank medallion belongs on its rear hatch; Canon/CITIZEN are supported by original Kaneda production art. Simpsons and Gadget do not receive invented franchise badges.
+- `garage-legend-art.mjs` provides one shared texture/material, validates source dimensions, supports horizontal and tilted badge planes, and reuses `galleria:vehicle-artwork` for a one-shot redraw. No new Canvas, animation loop or light is added. Existing Ecto-1/Optimus badge files are unchanged.
+- Each body envelope encloses the full model, including accessories and markings. Tank handling is slower; entry, exit, collision, braking and ramp behavior reuse the existing driving system. Existing parking architecture and ordinary parked cars remain.
+- `check-garage-legends-driving.mjs`, `check-garage-legends-models.mjs` and `native-review/garage-legends-161-cameras.mjs` cover actual driving, scene resources and offline photographs. Source/asset records are `tools/reference/garage-legends-161[-sources].json`; the [release receipt](tools/reference/garage-legends-161-checks.json) and [preview](tools/reference/garage-legends-161-preview.jpg) document final validation. Native lighting is approximate and is not a GPU performance measurement.
+
+## Previous update: Source artwork on the special vehicles (release 160)
 
 - `vehicle-badge-data.mjs` records the two exact artwork rectangles in `vehicle-art/vehicle-badges.webp` (1030 by 520, lossless, 158,702 bytes). `tools/build-vehicle-badges.py` and the source/asset receipts preserve URLs, hashes, original colors, transparent exteriors and the light Autobot interior/keyline.
 

@@ -332,7 +332,7 @@ log('geometry-ready',{records:records.length,vertices:total,triangles,lineSegmen
 
 const lightScene=new T.Scene(),renderer={shadowMap:{needsUpdate:false},toneMappingExposure:1};
 const applyLighting=createMallLighting(lightScene,renderer),lighting={};
-for(const area of ['outdoor','indoor'])for(const mode of ['day','night','cloudy','sunset','xmas','retrowave']){
+for(const area of ['outdoor','indoor','lower'])for(const mode of ['day','night','cloudy','sunset','xmas','retrowave']){
  applyLighting(mode,area,era==='wilderness'?false:era!=='brick',era==='wilderness');lightScene.updateMatrixWorld(true);
  const sky=lightScene.getObjectByName('Galleria sky').material;
  const uniforms=Object.fromEntries(Object.entries(sky.uniforms).map(([key,entry])=>{

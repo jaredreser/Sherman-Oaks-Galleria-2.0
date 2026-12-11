@@ -1,0 +1,505 @@
+{
+  "release": 161,
+  "sourceManifestSha256": "d582797683ab114e813912048f5a7eeb3c898c987de2c2bc291d0f2f3315fcf2",
+  "asset": {
+    "file": "dist/vehicle-art/garage-legends.webp",
+    "width": 932,
+    "height": 1049,
+    "bytes": 433752,
+    "sha256": "f567ec76479e762b4dbd204f262ba1338722c76d5dd7f0bb0751435bf2d59751",
+    "decodedRGBABytes": 3910672,
+    "format": "lossless WebP RGBA",
+    "transparentGutterPixels": 4,
+    "spriteCount": 11
+  },
+  "dataModuleSha256": "4c63eb93969409b88a96c4689e9b5c926f6ac12501f94d95c06d190ba5e87ac5",
+  "sprites": [
+    {
+      "id": "jurassicPark",
+      "sourceId": "jpHood",
+      "rect": [
+        4,
+        4,
+        512,
+        376
+      ],
+      "aspect": 1.3617021276595744,
+      "steps": {
+        "sourceRasterDimensions": [
+          3608,
+          2672
+        ],
+        "sourceCrop": null,
+        "operation": "green-exterior-key",
+        "mask": "Only green exterior: G>80, G>1.3R, G>1.3B. Source RGB and white keyline retained.",
+        "postMaskBounds": [
+          25,
+          30,
+          3570,
+          2633
+        ],
+        "nativeProcessedDimensions": [
+          3545,
+          2603
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          512,
+          376
+        ],
+        "rgbaSha256": "55bb4044d00130dd02cf56129379085240eb2057be510aad07590f7a5f55fc25"
+      }
+    },
+    {
+      "id": "jurassicDoorLeft",
+      "sourceId": "jpSides",
+      "rect": [
+        175,
+        714,
+        512,
+        84
+      ],
+      "aspect": 6.095238095238095,
+      "steps": {
+        "sourceRasterDimensions": [
+          1000,
+          330
+        ],
+        "sourceCrop": [
+          0,
+          0,
+          1000,
+          164
+        ],
+        "operation": "existing-alpha",
+        "postMaskBounds": [
+          1,
+          0,
+          1000,
+          164
+        ],
+        "nativeProcessedDimensions": [
+          999,
+          164
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          512,
+          84
+        ],
+        "rgbaSha256": "97ca7dfe938d5c067fa4be741604165aad60bb78d6a56f960ae0b1d2c7ea5a96"
+      }
+    },
+    {
+      "id": "jurassicDoorRight",
+      "sourceId": "jpSides",
+      "rect": [
+        4,
+        895,
+        512,
+        84
+      ],
+      "aspect": 6.095238095238095,
+      "steps": {
+        "sourceRasterDimensions": [
+          1000,
+          330
+        ],
+        "sourceCrop": [
+          0,
+          165,
+          1000,
+          165
+        ],
+        "operation": "existing-alpha",
+        "postMaskBounds": [
+          0,
+          0,
+          1000,
+          165
+        ],
+        "nativeProcessedDimensions": [
+          1000,
+          165
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          512,
+          84
+        ],
+        "rgbaSha256": "8190ab6378beeade630bc94c2fba1dcb813d69bc3c25bba92a6dcc06821cdd59"
+      }
+    },
+    {
+      "id": "thundercats",
+      "sourceId": "thundertankTop",
+      "rect": [
+        524,
+        4,
+        350,
+        350
+      ],
+      "aspect": 1.0,
+      "steps": {
+        "sourceRasterDimensions": [
+          2048,
+          2048
+        ],
+        "sourceCrop": [
+          1187,
+          849,
+          350,
+          350
+        ],
+        "operation": "photographed-medallion",
+        "mask": "Circular exterior alpha only, including original silver rim; source paint/shading unchanged.",
+        "rotationDegreesCounterclockwise": 90,
+        "postMaskBounds": [
+          0,
+          0,
+          350,
+          350
+        ],
+        "nativeProcessedDimensions": [
+          350,
+          350
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          350,
+          350
+        ],
+        "rgbaSha256": "9f8d093e7d65c3fa406fe243acb4b53de9d9958c6b4edabd66ae0520f77e5c9a"
+      }
+    },
+    {
+      "id": "mysteryMachine",
+      "sourceId": "mysteryJada",
+      "rect": [
+        359,
+        388,
+        503,
+        252
+      ],
+      "aspect": 1.996031746031746,
+      "steps": {
+        "sourceRasterDimensions": [
+          1800,
+          1500
+        ],
+        "sourceCrop": null,
+        "operation": "orange-printed-mark",
+        "sourceQuad": [
+          [
+            450,
+            540
+          ],
+          [
+            1080,
+            540
+          ],
+          [
+            1002,
+            894
+          ],
+          [
+            326,
+            860
+          ]
+        ],
+        "rectifiedSize": [
+          676,
+          354
+        ],
+        "rectifiedCrop": [
+          35,
+          35,
+          545,
+          290
+        ],
+        "mask": "Retain actual orange ink (R>1.20G and R>1.45B) and dark printed outline (maxRGB<105); remove van paint only.",
+        "postMaskBounds": [
+          2,
+          25,
+          505,
+          277
+        ],
+        "nativeProcessedDimensions": [
+          503,
+          252
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          503,
+          252
+        ],
+        "rgbaSha256": "1001b9497eda0fab48a6f7bd3a6495916b1a3612e6cfaa1433435b22782d024f"
+      }
+    },
+    {
+      "id": "mysteryFlower",
+      "sourceId": "mysteryJada",
+      "rect": [
+        4,
+        714,
+        163,
+        173
+      ],
+      "aspect": 0.9421965317919075,
+      "steps": {
+        "sourceRasterDimensions": [
+          1800,
+          1500
+        ],
+        "sourceCrop": [
+          517,
+          928,
+          178,
+          180
+        ],
+        "operation": "orange-printed-mark",
+        "mask": "Retain actual orange ink (R>1.20G and R>1.45B) and dark printed outline (maxRGB<105); remove van paint only.",
+        "postMaskBounds": [
+          6,
+          4,
+          169,
+          177
+        ],
+        "nativeProcessedDimensions": [
+          163,
+          173
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          163,
+          173
+        ],
+        "rgbaSha256": "890355cb98d9c7b3d3ac15d7364a0e85dd9d6fb5c5cec6974a9b2befdeb6ac56"
+      }
+    },
+    {
+      "id": "cobra",
+      "sourceId": "cobraSuper7",
+      "rect": [
+        4,
+        388,
+        347,
+        318
+      ],
+      "aspect": 1.0911949685534592,
+      "steps": {
+        "sourceRasterDimensions": [
+          1600,
+          1600
+        ],
+        "sourceCrop": [
+          1155,
+          1118,
+          363,
+          335
+        ],
+        "operation": "red-printed-mark",
+        "mask": "Retain actual red ink: R>110, R>1.6G, R>1.35B. Printed source RGB retained.",
+        "postMaskBounds": [
+          7,
+          9,
+          354,
+          327
+        ],
+        "nativeProcessedDimensions": [
+          347,
+          318
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          347,
+          318
+        ],
+        "rgbaSha256": "3ac996d46f0ad05646399cefbd6705165468b1ee86271fd42bcab6228e1b0ec2"
+      }
+    },
+    {
+      "id": "hiss788",
+      "sourceId": "hissSheet",
+      "rect": [
+        4,
+        987,
+        123,
+        58
+      ],
+      "aspect": 2.1206896551724137,
+      "steps": {
+        "sourceRasterDimensions": [
+          600,
+          450
+        ],
+        "sourceCrop": [
+          98,
+          143,
+          133,
+          68
+        ],
+        "operation": "red-printed-mark",
+        "mask": "Retain actual red ink: R>110, R>1.6G, R>1.35B. Printed source RGB retained.",
+        "postMaskBounds": [
+          4,
+          5,
+          127,
+          63
+        ],
+        "nativeProcessedDimensions": [
+          123,
+          58
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          123,
+          58
+        ],
+        "rgbaSha256": "94aebeab1f66ea240f6549bb68025b1fb16d62d6c00a95e37b60d019897729b6"
+      }
+    },
+    {
+      "id": "kanedaCanon",
+      "sourceId": "canonLogo",
+      "rect": [
+        524,
+        895,
+        256,
+        61
+      ],
+      "aspect": 4.19672131147541,
+      "steps": {
+        "sourceRasterDimensions": [
+          709,
+          215
+        ],
+        "sourceCrop": null,
+        "operation": "canon-on-white-sticker",
+        "originalAlphaBounds": [
+          46,
+          43,
+          655,
+          171
+        ],
+        "backing": "White rectangular sticker backing, matching the visible 1988 film cel; actual official red paths unchanged.",
+        "postMaskBounds": [
+          0,
+          0,
+          633,
+          152
+        ],
+        "nativeProcessedDimensions": [
+          633,
+          152
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          256,
+          61
+        ],
+        "rgbaSha256": "936a8318deba711464055f4eae1f6213b2e71c6cec74fd9877a151b88628739b"
+      }
+    },
+    {
+      "id": "kanedaCitizen",
+      "sourceId": "citizenLogo",
+      "rect": [
+        135,
+        987,
+        256,
+        51
+      ],
+      "aspect": 5.019607843137255,
+      "steps": {
+        "sourceRasterDimensions": [
+          666,
+          124
+        ],
+        "sourceCrop": null,
+        "operation": "citizen-on-black-sticker",
+        "originalAlphaBounds": [
+          1,
+          1,
+          665,
+          124
+        ],
+        "paletteAdaptation": "Official wordmark alpha paths rendered white on black to match the original 1988 cel; no letter redrawing.",
+        "postMaskBounds": [
+          0,
+          0,
+          696,
+          139
+        ],
+        "nativeProcessedDimensions": [
+          696,
+          139
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          256,
+          51
+        ],
+        "rgbaSha256": "fb7784b22ca92f222b4190749615c27ec20c83a18054bfb83e5eed7fe949a97a"
+      }
+    },
+    {
+      "id": "bennyPlate",
+      "sourceId": "bennyCel",
+      "rect": [
+        788,
+        895,
+        140,
+        60
+      ],
+      "aspect": 2.3333333333333335,
+      "steps": {
+        "sourceRasterDimensions": [
+          722,
+          609
+        ],
+        "sourceCrop": null,
+        "operation": "photographed-plate",
+        "sourceQuad": [
+          [
+            216,
+            423
+          ],
+          [
+            334,
+            413
+          ],
+          [
+            344,
+            465
+          ],
+          [
+            223,
+            475
+          ]
+        ],
+        "rectifiedSize": [
+          140,
+          60
+        ],
+        "postMaskBounds": [
+          0,
+          0,
+          140,
+          60
+        ],
+        "nativeProcessedDimensions": [
+          140,
+          60
+        ],
+        "transparentRGB": "Fully transparent pixels normalized to zero RGB; visible colors unchanged.",
+        "outputDimensions": [
+          140,
+          60
+        ],
+        "rgbaSha256": "6e84fdd0a57e1e77339dbfcf02193cb86039c8955c2eaed50c1a66b51641966a"
+      }
+    }
+  ],
+  "method": "Downloaded source pixels or official SVG paths only, recorded crop/rectification/alpha masks. No generative imagery, tracing or font substitution. Citizen palette/backing is adapted to the verified film sticker."
+}

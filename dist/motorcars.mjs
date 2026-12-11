@@ -3,6 +3,8 @@ import {createMovieVehicle} from './movie-vehicles.mjs';
 import {createHiddenTvVehicle} from './hidden-tv-vehicles.mjs';
 import {createHiddenFilmVehicle} from './hidden-film-vehicles.mjs';
 import {createOptimusPrime} from './optimus-prime.mjs';
+import {createGarageLegendVehicle} from './garage-legends.mjs';
+import {garageLegendIds} from './garage-legends-plan.mjs';
 import {createFireTruck} from './fire-truck.mjs';
 import {fireTruckSpec} from './fire-truck-plan.mjs';
 import {createAngelyneCorvette} from './angelyne-corvette.mjs';
@@ -173,7 +175,10 @@ export function createMotorcars(scene){
  const fleet=new T.Group();fleet.name='Galleria motorcars';fleet.userData.noWorldDamage=true;scene.add(fleet);
  const forms=new Map(),variants=new Map();
  const timeMachine=createTimeMachine(),airwolf=createAirwolf(material);
- function car({profile,paint,roof,name}){
+ function car({id,profile,paint,roof,name}){
+  if(garageLegendIds.has(id)){
+   const model=createGarageLegendVehicle(id,material);model.name=name;fleet.add(model);return model;
+  }
   if(profile===montanaVanSpec.profile){
    const model=createMontanaRealtyVan(material);model.name=name;fleet.add(model);return model;
   }

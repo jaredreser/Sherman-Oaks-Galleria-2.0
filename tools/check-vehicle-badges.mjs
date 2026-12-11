@@ -129,8 +129,14 @@ async function scenario(kind){
   assert.equal(tag,'canvas');const canvas={width:0,height:0};
   canvas.getContext=()=>({fillRect:noop,fillText:noop,beginPath:noop,moveTo:noop,lineTo:noop,fill:noop});canvases.push(canvas);return canvas;
  }};
- const [{createMotorcars},{fleetHomes},{vehicleBadgeAtlas:atlas,vehicleBadgeArt:art}]=await Promise.all([
-  import('../dist/motorcars.mjs'),import('../dist/driving.mjs'),import('../dist/vehicle-badge-data.mjs')]);
+ const [{createMotorcars},{fleetHomes},{vehicleBadgeAtlas:atlas,vehicleBadgeArt:art},{garageLegendAtlas:garageAtlas}]=await Promise.all([
+  import('../dist/motorcars.mjs'),import('../dist/driving.mjs'),import('../dist/vehicle-badge-data.mjs'),import('../dist/garage-legend-art-data.mjs')]);
+ const sourceRequests=source=>requests.filter(image=>image.source===source);
+ function assertRequests(){
+  assert.equal(sourceRequests(atlas.source).length,1,'The original seven badges must request exactly one shared image');
+  assert.equal(sourceRequests(garageAtlas.source).length,1,'The new P1 collection must request exactly one separate shared image');
+  assert.equal(requests.length,2,'The fleet must not request any duplicate or additional badge image');
+ }
  const scene=new T.Scene(),motors=createMotorcars(scene),fleet=scene.getObjectByName('Galleria motorcars');
  const material=fleet.children.find(node=>node.isMesh&&!node.isInstancedMesh).material;
  const vehicles=Object.keys(expectedFaces).map(id=>{
@@ -140,8 +146,16 @@ async function scenario(kind){
  });
  const decalMaterial=vehicles[0].checked.decals[0].material,texture=decalMaterial.map;
  for(const vehicle of vehicles)assert.equal(vehicle.checked.decals[0].material,decalMaterial,'Both vehicles must share one material and one upload');
- assert.equal(requests.length,1,'All seven badges must request exactly one image');
- assert.equal(requests[0].source,atlas.source);assert.equal(canvases.length,1,'Badges must not add rasterization canvases');
+ assertRequests();assert.equal(canvases.length,1,'Badges must not add rasterization canvases');
+ const garageDecals=[];fleet.traverse(node=>{if(node.userData.garageLegendDecal)garageDecals.push(node)});
+ assert(garageDecals.length,'The actual fleet must include the separate P1 artwork');
+ const garageTexture=garageDecals[0].material.map;assert.notEqual(garageTexture,texture,'The original badge atlas must retain its own texture');
+ function assertGaragePending(){
+  assert.equal(garageTexture.userData.status,'pending','Legacy scenarios must leave the new atlas pending');
+  assert.equal(garageTexture.version,0);assert.equal(garageTexture.image,null);
+  for(const mesh of garageDecals){assert.equal(mesh.material.map,garageTexture);assert.equal(mesh.visible,false)}
+ }
+ assertGaragePending();
  assert.equal(texture.version,0,'A pending source must not upload an empty texture');
  assert.equal(texture.image,null);assert.equal(texture.userData.status,'pending');
  const assertState=(collection,ready)=>{
@@ -162,7 +176,7 @@ async function scenario(kind){
    motors.setWilderness(false);assertState(vehicles,ready);eraChecks++;
   }
   assert.deepEqual(resourceSnapshot(fleet),initial,'Era/visibility switches must retain all node, geometry, material and texture identities');
-  assert.equal(requests.length,1,'Era switches must not reload badge artwork');
+  assertRequests();assertGaragePending();
  }
  cycle();
  // A second construction while pending must subscribe to the same source and
@@ -173,8 +187,9 @@ async function scenario(kind){
   const root=second.getObjectByName(home.name),checked=inspectVehicleModel(root,secondMaterial,{body:home.body,badges:true});
   assert.equal(checked.decals[0].material,decalMaterial);return {id,root,checked};
  });
- assert.equal(requests.length,1);assertState(secondVehicles,false);
- const image=requests[0];
+ second.traverse(node=>{if(node.userData.garageLegendDecal)garageDecals.push(node)});
+ assertRequests();assertGaragePending();assertState(secondVehicles,false);
+ const image=sourceRequests(atlas.source)[0];
  if(kind==='failed')image.onerror(new Error('Deliberate offline fixture'));
  if(kind==='wrong-size'||kind==='ready'){
   image.width=image.naturalWidth=atlas.width+(kind==='wrong-size'?1:0);
@@ -187,6 +202,7 @@ async function scenario(kind){
  if(kind!=='pending'){assert.equal(image.onload,null);assert.equal(image.onerror,null)}
  const version=texture.version;cycle();assert.equal(texture.version,version,'Visibility and era changes must not upload the same source again');
  for(const era of ['brick','photo','modern']){secondMotors.setEra(era);assertState(secondVehicles,ready)}
+ assertRequests();assertGaragePending();
 
  let clearRays=0;
  if(ready){
@@ -203,7 +219,8 @@ async function scenario(kind){
    }
   }
  }
- return {scenario:kind,state:status,imageRequests:requests.length,sharedBadgeMaterials:1,sharedBadgeTextures:1,textureUploadsScheduled:texture.version,eraChecks,clearRays,
+ return {scenario:kind,state:status,imageRequests:sourceRequests(atlas.source).length,garageImageRequests:sourceRequests(garageAtlas.source).length,
+  totalImageRequests:requests.length,garageAtlasState:garageTexture.userData.status,sharedBadgeMaterials:1,sharedBadgeTextures:1,textureUploadsScheduled:texture.version,eraChecks,clearRays,
   faces:vehicles.flatMap(({id,faces})=>faces.map(face=>({vehicleId:id,badge:face.badge,part:face.part,rect:face.rect,size:[face.width,face.height],normal:face.normal.toArray()}))),
   modelGeometry:vehicles.map(({id,checked})=>({vehicleId:id,meshes:checked.meshes.length,triangles:checked.triangles,geometryBytes:checked.geometryBytes,bounds:[checked.bounds.min.toArray(),checked.bounds.max.toArray()]}))};
 }

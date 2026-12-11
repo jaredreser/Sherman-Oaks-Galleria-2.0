@@ -1,0 +1,439 @@
+{
+  "release": 161,
+  "purpose": "Compact exact-source marking atlas for eight user-requested fictional driveable display vehicles.",
+  "rightsNote": "All marks remain the property of their owners. These source records establish provenance and do not assert an open license or historical mall installation.",
+  "sources": [
+    {
+      "id": "jpHood",
+      "file": "jurassic-hood-source.png",
+      "url": "https://www.jpmotorpool.com/reference/explorer/decals/jp_logo_red_yellow_white.png",
+      "sourcePage": "https://www.jpmotorpool.com/reference/explorer/explorer_guide.php",
+      "kind": "Downloaded replica-reference graphic",
+      "credit": "Jurassic Park mark: Universal Studios and Amblin; source graphic: Jurassic Park Motor Pool.",
+      "provenanceNote": "Community-supplied Explorer-specific hood artwork, with yellow circle, red border and white outline. Current replica reference, not a claimed 1993 production scan. Placement and variant cross-checked against official Mattel licensed Explorer photos.",
+      "bytes": 417012,
+      "sha256": "baef7c04950fba3378b82b6aa938e07772d482995dfb4a0be0d05bba1c06bc16",
+      "rasterDimensions": [
+        3608,
+        2672
+      ]
+    },
+    {
+      "id": "jpSides",
+      "file": "jurassic-side-source.png",
+      "url": "https://www.jpmotorpool.com/reference/explorer/decals/sidesdecals.png",
+      "sourcePage": "https://www.jpmotorpool.com/reference/explorer/explorer_guide.php",
+      "kind": "Downloaded replica-reference graphics",
+      "credit": "Jurassic Park mark: Universal Studios and Amblin; source graphics: Jurassic Park Motor Pool.",
+      "provenanceNote": "Two complete downloaded door variants, not a mirrored texture. T-Rex circle goes toward the front on either side while the dinosaur faces right in both. No lettering recreated.",
+      "bytes": 350706,
+      "sha256": "73d0d85819de12f9e22e523b9f37519f436eb8de9dc60c5fbcf805826fafd244",
+      "rasterDimensions": [
+        1000,
+        330
+      ]
+    },
+    {
+      "id": "thundertankTop",
+      "file": "thundertank-top.png",
+      "url": "https://super7.com/cdn/shop/products/Webstore_ThunderTank_Top_01_2048.png?width=2048",
+      "sourcePage": "https://super7.com/products/thundercats-ultimates-vehicle-thundertank",
+      "kind": "Official licensed product photograph",
+      "credit": "ThunderCats: Warner Bros. Entertainment and Ted Wolf; photograph: Super7.",
+      "provenanceNote": "Exact photographed rear-hatch medallion from Super7 cartoon-accurate ThunderTank. Modern licensed rendition of the original cartoon identity; no archival 1985 photograph claim. Original paint and photographic shading retained.",
+      "bytes": 551683,
+      "sha256": "60dcdb50c61d730e425b839ce70ad2262585c96b62c087db3a9cfda2316c5519",
+      "rasterDimensions": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "id": "mysteryJada",
+      "file": "mystery-jada-04.jpg",
+      "url": "https://cdn.simba-dickie-group.de/media_new/shop-jada/products/253255024/04/detail_zoom_2020/scooby-doo-mystery-van-1-24-253255024-en_04.jpeg?v=1605770633",
+      "sourcePage": "https://shop.jadatoys.de/jada_en/categories/model-cars/hollywood-rides/scooby-doo-mystery-van-1-24-253255024-en.html",
+      "kind": "Official licensed product photograph",
+      "credit": "Scooby-Doo / Mystery Machine: Warner Bros.; photograph: Jada Toys / Simba Dickie.",
+      "provenanceNote": "Original orange printed wordmark and flower cropped from the manufacturer closeup. Modern licensed reproduction, not an original Hanna-Barbera production cel. Recorded planar rectification, paint-only alpha mask and proportional reduction.",
+      "bytes": 992677,
+      "sha256": "eebd81ce03f1d2b0cad88dd4b07ffcf7b767a9b82e929a6e47845dce0fa000f9",
+      "rasterDimensions": [
+        1800,
+        1500
+      ]
+    },
+    {
+      "id": "cobraSuper7",
+      "file": "cobra-super7-stickers.jpg",
+      "url": "https://super7.com/cdn/shop/products/AC-GIJoe_CobraStickerSet_2048crop.jpg?v=1658268515&width=2048",
+      "sourcePage": "https://super7.com/products/g-i-joe-cobra-die-cut-sticker-set-with-header-card",
+      "kind": "Official licensed sticker product graphic",
+      "credit": "G.I. Joe / Cobra mark: Hasbro; source image: Super7.",
+      "provenanceNote": "Actual red classic Cobra insignia from the bottom-right licensed sticker. Navy sticker backing removed by alpha, with original red pixels kept. The extra sticker outline is not added to the HISS.",
+      "bytes": 170323,
+      "sha256": "fc879702a4fb9fe22b812f09731c69b31ca39c7a5ed36bf2f85dbfc01356e48a",
+      "rasterDimensions": [
+        1600,
+        1600
+      ]
+    },
+    {
+      "id": "hissSheet",
+      "file": "hiss-1983-decals.jpg",
+      "url": "https://toyhax.com/3408/for-hiss-tank-1983.jpg",
+      "sourcePage": "https://toyhax.com/1982-1989/1352-for-hiss-tank-1983.html",
+      "kind": "Photograph of replacement decals",
+      "credit": "G.I. Joe / Cobra: Hasbro; replacement decal photo: Toyhax / CobraStickers.com.",
+      "provenanceNote": "Only actual stencil788 artwork is extracted. Current restoration sheet, not an original1983 sheet. The shape and position are corroborated by the photographed1983 toy.",
+      "bytes": 97758,
+      "sha256": "14f648d00a42c4d0ecf96ab41e56b2a9787d6b9cbdddc3f3d56459c7d49d5518",
+      "rasterDimensions": [
+        600,
+        450
+      ]
+    },
+    {
+      "id": "canonLogo",
+      "file": "canon-logo.png",
+      "url": "https://global.canon/ja/corporate/logo/img/logo_01.png",
+      "sourcePage": "https://global.canon/en/corporate/logo/index.html",
+      "kind": "Official corporate logo PNG",
+      "credit": "Canon trademark and source artwork: Canon Inc.",
+      "provenanceNote": "Official red Canon mark. Canon documents the same logo design from1956. Its red-on-white appearance on the bike is directly visible in an original1988 production-art photograph; white sticker backing is added without redrawing the mark.",
+      "bytes": 13336,
+      "sha256": "cffba6b353b1015cbfb420ff482122af68803c936e1cd07b37aa5d455baef073",
+      "rasterDimensions": [
+        709,
+        215
+      ]
+    },
+    {
+      "id": "citizenLogo",
+      "file": "citizen-logo.svg",
+      "url": "https://www.citizenwatch-global.com/cms/global/img/usr/header/sitelogo.svg?240607",
+      "sourcePage": "https://www.citizenwatch-global.com/",
+      "kind": "Official corporate logo SVG",
+      "credit": "CITIZEN trademark and source paths: Citizen Watch Co., Ltd.",
+      "provenanceNote": "Official current wordmark paths, rasterized exactly, then rendered white on a black backing to match the CITIZEN sticker directly visible in original1988 production art. This is a clean wordmark adaptation, not a scan of the film cel sticker. No other unverified Kaneda brand stickers included.",
+      "bytes": 2009,
+      "sha256": "80edaf6558c9f394b42e64e8824091b42f4cc1e4bee8a239f6d3faae5bd14eff",
+      "rasterDimensions": [
+        666,
+        124
+      ]
+    },
+    {
+      "id": "bennyCel",
+      "file": "benny-production-cel.jpg",
+      "url": "https://d2skn5554g4boz.cloudfront.net/content/images/587/larger/3431353_2.jpg",
+      "sourcePage": "https://www.rrauction.com/auctions/lot-detail/343135305871071-roger-rabbit-eddie-valiant-and-benny-the-cab-production-cel-from-who-framed-roger-rabbit/",
+      "kind": "Photograph of original1988 production cel",
+      "credit": "Who Framed Roger Rabbit: Walt Disney Studios / Amblin; cel photograph: RR Auction.",
+      "provenanceNote": "Small rear BENNY plate sampled from the original1988 cel photograph, with its plate quadrilateral rectified. The original red lettering is retained; no new font or franchise badge is added.",
+      "bytes": 60260,
+      "sha256": "6759bc9f25c831a435d4ab4dd5d70421d94f00a106848610a4c3e27c1c1a4289",
+      "rasterDimensions": [
+        722,
+        609
+      ]
+    }
+  ],
+  "sprites": [
+    {
+      "id": "jurassicPark",
+      "title": "Explorer yellow-circle hood badge",
+      "source": "jpHood",
+      "operation": "green-exterior-key",
+      "maxEdge": 512
+    },
+    {
+      "id": "jurassicDoorLeft",
+      "title": "Explorer driver-side door wordmark",
+      "source": "jpSides",
+      "operation": "existing-alpha",
+      "crop": [
+        0,
+        0,
+        1000,
+        164
+      ],
+      "maxEdge": 512
+    },
+    {
+      "id": "jurassicDoorRight",
+      "title": "Explorer passenger-side door wordmark",
+      "source": "jpSides",
+      "operation": "existing-alpha",
+      "crop": [
+        0,
+        165,
+        1000,
+        165
+      ],
+      "maxEdge": 512
+    },
+    {
+      "id": "thundercats",
+      "title": "ThunderTank rear cargo hatch medallion",
+      "source": "thundertankTop",
+      "operation": "photographed-medallion",
+      "crop": [
+        1187,
+        849,
+        350,
+        350
+      ],
+      "maxEdge": 350
+    },
+    {
+      "id": "mysteryMachine",
+      "title": "The Mystery Machine original printed wordmark",
+      "source": "mysteryJada",
+      "operation": "orange-printed-mark",
+      "sourceQuad": [
+        [
+          450,
+          540
+        ],
+        [
+          1080,
+          540
+        ],
+        [
+          1002,
+          894
+        ],
+        [
+          326,
+          860
+        ]
+      ],
+      "rectifiedSize": [
+        676,
+        354
+      ],
+      "rectifiedCrop": [
+        35,
+        35,
+        545,
+        290
+      ],
+      "maxEdge": 512
+    },
+    {
+      "id": "mysteryFlower",
+      "title": "Mystery Machine orange flower",
+      "source": "mysteryJada",
+      "operation": "orange-printed-mark",
+      "crop": [
+        517,
+        928,
+        178,
+        180
+      ],
+      "maxEdge": 178
+    },
+    {
+      "id": "cobra",
+      "title": "Classic red Cobra insignia",
+      "source": "cobraSuper7",
+      "operation": "red-printed-mark",
+      "crop": [
+        1155,
+        1118,
+        363,
+        335
+      ],
+      "maxEdge": 384
+    },
+    {
+      "id": "hiss788",
+      "title": "1983 HISS stencil788",
+      "source": "hissSheet",
+      "operation": "red-printed-mark",
+      "crop": [
+        98,
+        143,
+        133,
+        68
+      ],
+      "maxEdge": 256
+    },
+    {
+      "id": "kanedaCanon",
+      "title": "Kaneda verified Canon sticker",
+      "source": "canonLogo",
+      "operation": "canon-on-white-sticker",
+      "maxEdge": 256
+    },
+    {
+      "id": "kanedaCitizen",
+      "title": "Kaneda verified CITIZEN sticker",
+      "source": "citizenLogo",
+      "operation": "citizen-on-black-sticker",
+      "maxEdge": 256
+    },
+    {
+      "id": "bennyPlate",
+      "title": "Benny original1988 rear name plate",
+      "source": "bennyCel",
+      "operation": "photographed-plate",
+      "sourceQuad": [
+        [
+          216,
+          423
+        ],
+        [
+          334,
+          413
+        ],
+        [
+          344,
+          465
+        ],
+        [
+          223,
+          475
+        ]
+      ],
+      "rectifiedSize": [
+        140,
+        60
+      ],
+      "maxEdge": 140
+    }
+  ],
+  "shapeReferences": [
+    {
+      "vehicle": "Jurassic Park Explorer",
+      "file": "jurassic-explorer-shape.jpg",
+      "url": "https://creations.mattel.com/cdn/shop/products/dlucxrvslecyjtpgrxts_1b77e547-21e9-48c8-b33f-24742d0e8dfa_1024x.jpg?v=1708503205",
+      "page": "https://creations.mattel.com/products/matchbox-1993-ford-explorer-jurassic-park-grj33",
+      "kind": "Official Mattel licensed product photograph",
+      "notes": "Green/yellow body, red roof and striping, bubble roof, brushguard, separate hood and long side graphics. Primary reference for1993-film appearance; product naming does not assert the screen car model year.",
+      "bytes": 351831,
+      "sha256": "aae4d6e7e7a4cc692cc6888481b9eacfef2b87bfea071f0748475230752fd08c",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "vehicle": "ThunderTank",
+      "file": "thundertank-closed.png",
+      "url": "https://super7.com/cdn/shop/products/Webstore_ThunderTank_3_4_01_2048.png?v=1678245353&width=1200",
+      "page": "https://super7.com/products/thundercats-ultimates-vehicle-thundertank",
+      "kind": "Official Super7 cartoon-accurate licensed model",
+      "notes": "Low silver/blue-gray feline body, paired claw arms, rear dark tracks, open cockpit, rear roof cat disc. Separate open-jaw view thundertank-shape.png supports fangs and red running gear.",
+      "bytes": 277654,
+      "sha256": "f1d781536ba1fe74c043ef07a5b08286cdbd6c3181c22f5807d035d8612b3d19",
+      "dimensions": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "vehicle": "Benny the Cab",
+      "file": "benny-front.png",
+      "url": "https://img1.wikia.nocookie.net/__cb20130921221526/disney/images/7/75/Benny_the_Cab.png",
+      "page": "https://disney.fandom.com/wiki/Benny_the_Cab",
+      "kind": "Low-resolution character/publicity art hosted by Disney Wiki",
+      "notes": "Shape reference only. Headlamp eyes, rounded yellow hood, grille-mouth, black fenders, whitewall tires, open brown cockpit, red meter flag; corroborated by the original1988 rear cel. No roof TAXI box.",
+      "bytes": 94386,
+      "sha256": "27ef2db5b1c4efcaa4e8bc6f5e35991f9b9798a810a77bf53a0852c3f34bc61a",
+      "dimensions": [
+        1170,
+        655
+      ]
+    },
+    {
+      "vehicle": "Mystery Machine",
+      "file": "mystery-jada-06.jpg",
+      "url": "https://cdn.simba-dickie-group.de/media_new/shop-jada/products/253255024/06/detail_zoom_2020/scooby-doo-mystery-van-1-24-253255024-en_06.jpeg?v=1605770633",
+      "page": "https://shop.jadatoys.de/jada_en/categories/model-cars/hollywood-rides/scooby-doo-mystery-van-1-24-253255024-en.html",
+      "kind": "Official Jada licensed model photograph",
+      "notes": "Used for real printed wordmark/flowers and basic van layout; the licensed toy is a modern physical rendition, not archival cartoon art.",
+      "bytes": 969960,
+      "sha256": "7d3a9be1ad46b20751fc27a8e3323357c054b3da2c8511c850dce42b81c4c6dd",
+      "dimensions": [
+        1800,
+        1500
+      ]
+    },
+    {
+      "vehicle": "Simpsons Family Sedan",
+      "file": "simpsons-jakks-shape.jpg",
+      "url": "https://tools.toywiz.com/_images/_products/192995430709.jpg",
+      "page": "https://toywiz.com/the-simpsons-family-sedan-set-exclusive/",
+      "kind": "Officially licensed JAKKS product packaging photograph",
+      "notes": "Long plain pink four-door sedan, black tires/silver hubs. No Simpsons wordmark on body. Modeler also consulted original episode still for dent and round headlights.",
+      "bytes": 101114,
+      "sha256": "01eaf5ac2fe7179919df7ab5f00fd12bc8a60fb07d7c7549c03d2dc22574b5f2",
+      "dimensions": [
+        632,
+        600
+      ]
+    },
+    {
+      "vehicle": "Inspectormobile",
+      "file": "gadgetmobile-1983-toy.jpg",
+      "url": "https://i.ebayimg.com/images/g/LjYAAOSwqK9lzwTb/s-l1200.jpg",
+      "page": "https://www.ebay.com/itm/166605923705",
+      "kind": "Photograph of original1983 licensed Bandai toy",
+      "notes": "Silver/blue wedge sports car, angled windscreen, blue POLICE door panel, blue beacon, rear slotted deck. Generic POLICE lettering is modeled separately. No franchise logo.",
+      "bytes": 141027,
+      "sha256": "be2f3725cfd9c7196a87880ec9a56f3d548cf4ae6beb8633f2f1482b1f0ca5c7",
+      "dimensions": [
+        1200,
+        900
+      ]
+    },
+    {
+      "vehicle": "Kaneda1988 bike",
+      "file": "kaneda-production-cel-caf.jpg",
+      "url": "https://cafansdet.b-cdn.net/images/Category_36368/subcat_173121/msjvxybkwn_o.jpg",
+      "page": "https://www.comicartfans.com/gallerypiece.asp?piece=983265",
+      "kind": "Collector photograph of original1988 Akira production art",
+      "notes": "Directly viewed Canon and CITIZEN markings on left lower front fairing. Wide low red body, large covered wheels, deep seat/console well. Arai omitted because not directly verified in this source.",
+      "bytes": 512784,
+      "sha256": "bf5d4b3e68479b871793d75ef5423f2cb4e86aa4d61ffbfaf85b3c3e0b229888",
+      "dimensions": [
+        1480,
+        800
+      ]
+    },
+    {
+      "vehicle": "Cobra HISS",
+      "file": "hiss-1983-shape.jpg",
+      "url": "https://u-mercari-images.mercdn.net/photos/m90215440411_1.jpg?_=1764661089&quality=75&width=1280",
+      "page": "https://www.mercari.com/us/item/m90215440411/",
+      "kind": "Photograph of original1983 Hasbro toy",
+      "notes": "Black raised hull, long wedge canopy, rear open turret and two parallel barrels, red788 on canopy sides, red Cobra on rear hull sides.",
+      "bytes": 158628,
+      "sha256": "61982d36035a245eadcd74cba32ed16defc36a61143435839f9a78ddf511248f",
+      "dimensions": [
+        1280,
+        960
+      ]
+    }
+  ],
+  "omittedMarkings": {
+    "simpsons": "No series wordmark on the ordinary family sedan.",
+    "inspectormobile": "Ordinary POLICE text is handled in the model; no franchise emblem.",
+    "benny": "No invented roof TAXI box or Roger Rabbit franchise graphic.",
+    "kaneda": "Only Canon and CITIZEN directly verified; no speculative Arai or additional manufacturer stickers."
+  },
+  "supplementalModelerReferences": [
+    {
+      "vehicle": "Simpsons",
+      "url": "https://lardlad.com/episodes/season-10/AABF04-Homer-Simpson-in-%27Kidney-Trouble%27/screengrabs/002.jpg",
+      "note": "Original episode still directly viewed by modeler; supports dent, round headlights and bent aerial."
+    },
+    {
+      "vehicle": "Kaneda",
+      "url": "https://tamashiiweb.com/item/13522/?wovn=en",
+      "note": "Official Bandai contemporary reproduction directly viewed by modeler for curved windshield/covered wheels/low saddle; its modern sticker set was not copied."
+    }
+  ]
+}
