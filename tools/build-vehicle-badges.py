@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Build the shared vehicle badge atlas from the recorded source artwork.
+
+Usage: python tools/build-vehicle-badges.py SOURCE_DIRECTORY [SOURCE_MANIFEST]
+Requires Pillow, NumPy and Ghostscript. Original downloads remain outside dist.
+"""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+ROOT = Path(__file__).resolve().parent.parent
+if len(sys.argv) not in (2, 3):
+    raise SystemExit(__doc__)
+SOURCE = Path(sys.argv[1])
+MANIFEST = Path(sys.argv[2]) if len(sys.argv) == 3 else ROOT / 'tools/reference/vehicle-badges-160-sources.json'
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+manifest = json.loads(MANIFEST.read_text())
+sprites, entries, ids = [], [], set()
+with tempfile.TemporaryDirectory(prefix='galleria-vehicle-badges-') as temporary:
+    for entry in manifest['entries']:
+        identifier = entry['id']
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', identifier) or identifier in ids:
+            raise ValueError('Invalid or duplicate badge id: ' + identifier)
+        ids.add(identifier)
+        source = SOURCE / entry['filename']
+        data = source.read_bytes()
+        if sha(data) != entry['sha256'] or len(data) != entry['sourceBytes']:
+            raise ValueError(identifier + ': recorded source bytes changed')
+        if 'render' in entry:
+            rendered = Path(temporary) / (identifier + '.png')
+            subprocess.run(['gs', '-q', '-dSAFER', '-dBATCH', '-dNOPAUSE', '-dEPSCrop',
+                            '-sDEVICE=pngalpha', '-r'+str(entry['render']['dpi']),
+                            '-sOutputFile='+str(rendered), str(source)], check=True)
+            with Image.open(rendered) as original:
+                image = original.convert('RGBA')
+            if list(image.size) != entry['render']['dimensions']:
+                raise ValueError(identifier + ': EPS render dimensions changed')
+        else:
+            with Image.open(source) as original:
+                image = original.convert('RGBA')
+            if list(image.size) != entry['sourceDimensions']:
+                raise ValueError(identifier + ': source dimensions changed')
+        rgba_source_sha = sha(image.tobytes())
+        if identifier == 'autobot':
+            # Derive only an outer alpha silhouette. The source RGB pixels,
+            # including every white face separator, are never painted over.
+            spec = entry['alpha']
+            rgb = np.asarray(image)[:, :, :3].astype(np.int16)
+            red = ((rgb[:, :, 0] > spec['redMinimum']) &
+                   (rgb[:, :, 0] > rgb[:, :, 1]*spec['redToOtherChannelRatio']) &
+                   (rgb[:, :, 0] > rgb[:, :, 2]*spec['redToOtherChannelRatio']))
+            mask = np.zeros(red.shape, dtype=np.uint8)
+            for y, row in enumerate(red):
+                positions = np.flatnonzero(row)
+                if len(positions):
+                    mask[y, positions[0]:positions[-1]+1] = 255
+            alpha = Image.fromarray(mask).filter(ImageFilter.MaxFilter(2*spec['keylineSourcePixels']+1))
+            image.putalpha(alpha)
+            x, y, width, height = entry['crop']
+            if alpha.getbbox() != (x, y, x+width, y+height):
+                raise ValueError(identifier + ': derived outer alpha crop changed')
+        x, y, width, height = entry['crop']
+        if min(x, y) < 0 or min(width, height) <= 0 or x+width > image.width or y+height > image.height:
+            raise ValueError(identifier + ': invalid recorded crop')
+        image = image.crop((x, y, x+width, y+height))
+        image.thumbnail((entry['maxEdge'], entry['maxEdge']), Image.Resampling.LANCZOS)
+        sprites.append(image)
+        entries.append({**entry, 'decodedSourceRgbaSha256':rgba_source_sha,
+                        'outputWidth':image.width, 'outputHeight':image.height,
+                        'spriteRgbaSha256':sha(image.tobytes())})
+
+gutter = 4
+atlas_width = sum(image.width+2*gutter for image in sprites)
+atlas_height = max(image.height for image in sprites)+2*gutter
+atlas = Image.new('RGBA', (atlas_width, atlas_height), (0, 0, 0, 0))
+x = gutter
+records = []
+for entry, image in zip(entries, sprites):
+    atlas.paste(image, (x, gutter))
+    rect = [x, gutter, image.width, image.height]
+    entry['atlasRect'] = rect
+    fields = {'title':entry['title'], 'rect':rect, 'aspect':image.width/image.height,
+              'sourcePage':entry['sourcePage'], 'credit':entry['credit']}
+    record = json.dumps(fields, indent=2, ensure_ascii=False)
+    records.append(json.dumps(entry['id'])+':Object.freeze({...'+record+',rect:Object.freeze('+json.dumps(rect)+')})')
+    x += image.width+2*gutter
+target = ROOT / 'dist/vehicle-art/vehicle-badges.webp'
+target.parent.mkdir(parents=True, exist_ok=True)
+atlas.save(target, 'WEBP', lossless=True, quality=100, method=6, exact=True)
+encoded = target.read_bytes()
+runtime = """// Generated by tools/build-vehicle-badges.py from recorded source artwork.
+// Full source/crop/rights notes: tools/reference/vehicle-badges-160-sources.json.
+export const vehicleBadgeAtlas=Object.freeze({source:new URL('./vehicle-art/vehicle-badges.webp',import.meta.url).href,width:%d,height:%d});
+export const vehicleBadgeArt=Object.freeze({
+%s
+});
+""" % (atlas_width, atlas_height, ',\n'.join(records))
+(ROOT / 'dist/vehicle-badge-data.mjs').write_text(runtime)
+receipt = {'release':160, 'sourceManifest':MANIFEST.name, 'entries':entries,
+           'atlas':{'file':str(target.relative_to(ROOT)), 'width':atlas_width, 'height':atlas_height,
+                    'gutter':gutter, 'gutterMode':'transparent', 'encoding':'lossless WebP quality 100, exact alpha',
+                    'bytes':len(encoded), 'sha256':sha(encoded),
+                    'decodedRgbaBytes':atlas_width*atlas_height*4},
+           'ghostscriptVersion':subprocess.check_output(['gs', '--version'], text=True).strip()}
+(ROOT / 'tools/reference/vehicle-badges-160.json').write_text(json.dumps(receipt, indent=2, ensure_ascii=False)+'\n')
+print(json.dumps({'entries':len(entries), 'atlas':receipt['atlas'],
+                  'rects':{entry['id']:entry['atlasRect'] for entry in entries}}))

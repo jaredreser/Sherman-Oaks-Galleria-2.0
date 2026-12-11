@@ -1,0 +1,1977 @@
+{
+  "release": 160,
+  "title": "Source emblems for Ecto-1 and Optimus Prime",
+  "checkedAtUTC": "2026-12-11T04:07:07.691249+00:00",
+  "baselineComparison": {
+    "checkedAtUTC": "2026-12-11T03:49:54.594706+00:00",
+    "githubMain": "591ab2179dbcac96f05a27900312ea6d34532915",
+    "githubRootTree": "aa2c210f250174d6e7381de3102f36365a663ca8",
+    "siteHead": "c266fa41e5c0f202dc752b62af6b1327e4d8890d",
+    "githubTreeTruncated": false,
+    "githubTreeEntries": 1064,
+    "githubFileCount": 1043,
+    "siteHeadFileCount": 1044,
+    "workingFileCount": 1044,
+    "headDifferences": [
+      {
+        "path": ".openai/hosting.json",
+        "github": null,
+        "local": {
+          "sha": "6653c3e9ca411b24528c5e540031f80bfae94747",
+          "mode": "100644"
+        }
+      }
+    ],
+    "workingDifferences": [
+      {
+        "path": ".openai/hosting.json",
+        "github": null,
+        "local": {
+          "sha": "6653c3e9ca411b24528c5e540031f80bfae94747",
+          "mode": "100644"
+        }
+      }
+    ],
+    "worktreeStatus": ""
+  },
+  "sourceModuleDigest": "d2e22e9c96177d4ef8e80f7baeff3061ce2ec11f1012be5b3d03a78b73d9eab6",
+  "sourceModules": {
+    "airport-house-plan.mjs": "d391ea97ee71c0870fd6bc24663f17d4c820a0ccbd3d2e55ebc33e21439cb9ec",
+    "airport-house.mjs": "006aeb4b375ccd5622d7b99ba9f31feafdd4d9cc6174739d21a1669d1a52e0c9",
+    "airwolf-plan.mjs": "011264173e330a622e4cde3890103010b46b20fe9aa3e1692ca812e6cf5f3375",
+    "airwolf.mjs": "6065f15a023c9fbe583deaac68d9efdc9a8aeb74b079c16ae2f056bb171bedb8",
+    "anchor-store-sign-traces.mjs": "09c692f800cdeca03c1acb9b5f10fd864e34dd9b435ddd42c58599247ed0db29",
+    "anchor-store-signs.mjs": "8cf3df198d38cac56bab7d261ad8e52e78e69d87f307bbae6b84b7d9bd074188",
+    "angelyne-corvette-plan.mjs": "10b1546dd25d97e8d499fafe1c02176dfbeded3c35eaa0a496a03e0c5a296090",
+    "angelyne-corvette.mjs": "e56488aff2256df3a10866c12bc9072799b0fb7c510dbfbbb8571fe01c7d7c96",
+    "animation-studio-art.mjs": "4949c64a223aeccea7d204fb30c171ffc6435f02183427b058c1680be19bea8a",
+    "animation-studio-plan.mjs": "5285a386f9924f45afced2f76ee25f9d304d42d2329b9ac191502e1c053424fe",
+    "animation-studio.mjs": "ddf6596b0e30dc96f3148ec72969aa9d826becf6ade52a1d880cea4f72952962",
+    "apartment-lettering-traces.mjs": "260895247b0d9bc3379f3bd91a06c942cbae60c206329ec85f5f70886d8b0e0a",
+    "apartment-lettering.mjs": "bd3a98ecf14e04eebbb9b91d1bdca39fa6a1137da74c991494681e752b2d5b63",
+    "arcade-art.mjs": "ce92cc8f670fb4a333f2552284eba0f1a36255d9f6095dee5c4a8350534a725e",
+    "arcade-era-art.mjs": "658fec94c3bde48b8e7796e9b23143d73cf1dfe7cda0f47b5d0957912d690d9e",
+    "arcade-lineup.mjs": "14c1ccc148053abe407852ff8f2cbe8265b87a75a2d4f2e01a508a4e4f546f75",
+    "architecture.mjs": "d70141cddc9b0b817f112bedef3d96d08d5207a150ca1b269bbb301fe6b583bd",
+    "atmosphere-sky.mjs": "9886f393d1ec6c7832ff613a9e365b7392d05f501c7693004d3d14fe18c29135",
+    "atrium-finishes.mjs": "4cf3f2a4b68a44e54cceeb8d86ac0f3cab31ac1928f97dd34e674568838db666",
+    "auditorium.mjs": "0e7888507fffa09478eab33944c887bfef5a20476dc33a7975e249e71cc27c27",
+    "bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+    "billboards.mjs": "6724cffdeb07da7353a5c1e4aadfba5cece22c2103f1524a4daaffa75c3d9989",
+    "blockbuster-video-plan.mjs": "60728f45ca5e87b8e19fe84867e1ab65c15816257b09ea334da328dbc3f18ce9",
+    "blockbuster-video.mjs": "680cccff04f3fb2d4e98e0dc076254c89cd1a992866cb2f659f49dfdac30e68d",
+    "bus-stops.mjs": "66dc021b19048e09619cf9d5cd0f4fc1a7c6a2296c1a3e21280d8fa4bd831d48",
+    "cadillac-display-cars.mjs": "396bc3c80a665e9fd9d79249f9fda01bf90b2a2ccd51ee984e86b0b96799f1c3",
+    "camera-window.mjs": "b4428b9204e6bbecf96fb8d58b65fcea4b1ee90839b66bebb91e54b6e48b3a29",
+    "canyon-cabinet.mjs": "4736c0ceaf9bec7e1343f878146a69f3885fdb1bd46c2b44a245fe479733da13",
+    "canyon-flight.mjs": "4c4633eb9caa99b18b0dd3dbaeff61934ab49fbcee0752ef0394d5af14f92358",
+    "car-camera-clearance.mjs": "ce476bd15e9e00598ea52e54715c3b33efab05f63f0d80622c2a391236e27f89",
+    "car-mixtape.mjs": "1d67220cb2cf2d1f451ea97661f75dd2cd4f25228aabcf9e3e277a5f613acb9b",
+    "casa-de-cadillac-plan.mjs": "be9d70c46dcfc0b63ef7ea4d2ef106684476c605acd8708e90cbf483ee863dc1",
+    "casa-de-cadillac.mjs": "0d5bada136901016333a2be00a0a97fb371c37b1587057ebe59ec9bc96693d1f",
+    "castle-arcade-plan.mjs": "02cf78daa2bbdf50556e328cb8e42ae9170fc3eb26aca2b00eba00d82f5f382e",
+    "castle-park-plan.mjs": "d1b2043e2d9faba76dd284735e7c680239592c408e817216836ebc8146379e32",
+    "castle-park-prop-specs.mjs": "94490d15d61e691c6b4798eba169372b254060634e02055106c3ee33b948ea12",
+    "castle-park-props.mjs": "1954bf32db2d62ed57020bd9fd998186c1b23f3c542024209e70cfe90cb1a075",
+    "castle-park.mjs": "0c673557655137fb9ab014f9d483151c7bf0e11e48eb18f75ca3e0a8a9048d6f",
+    "cinema-art-data.mjs": "8554bd9ca392647d1b34459bb3b951a9618e87f01e64a6a5da500a9a553ca835",
+    "cinema-poster-art.mjs": "216033d8f35cb08d3d45a657fb2be2a743540c693a9d61f3c9e5f15bd734802e",
+    "cinema-programs.mjs": "a9ea97eba6a057e31caaa972cc9e1a0b3464179cf04056fa55bfb26be855e72c",
+    "cinema-slides-data.mjs": "3c3c7eaf04c30864d7a3b1364fa2f7e3c7f7dd3e5fe9be438ad180c746d6f8e9",
+    "cinema-slideshow.mjs": "42837ae9583b69f1453bfbf05dd1aabbede102215283826097f09b0eca9813cd",
+    "classic-retail-sign-traces.mjs": "88944319b75a07d3d63e75b9948caf036b66a051b8960e8ce62f6549151cc28e",
+    "classic-retail-signs.mjs": "f3bfd40e2a69a1f987344b5b1025c84439cde243d9d9110508b8a2b508c8f178",
+    "comic-art-data.mjs": "745ca044f490d072f1981d51daa26f2612398e345e72f952c549d3155e6b9a2b",
+    "comic-cover-art.mjs": "d788a98c76650d3c060df7b30d489056f2184c0df72c08f85d664b24f30ef8ec",
+    "compass.mjs": "47af37a7992852ac72f2cf2866113433c5a638ef400111ddbff7d235f9ebc8b4",
+    "controls-guide.mjs": "94f49ccd6509ff12c675af7c2c70a8a3df280b8a540598bbdf451f7d7594b13d",
+    "corner-office-plan.mjs": "54cd8251494905d6813b17c6418e21a846e813a068fa9f1659f298e8f3ab53b7",
+    "corner-office.mjs": "6e7eb3f32209172e0f802240e5eeeb8bb88add9cc1a323704bd9899d52894b20",
+    "courtyard-apartments-plan.mjs": "fbeb2b25755391979fd4579ec3a64f70d1d9ba9c8906add4c400568bbf86a252",
+    "courtyard-apartments.mjs": "01823873551c4091b4a5239a7b8877ad046248ff30b6f0bd38abc3c66049dacf",
+    "courtyard-marriott-plan.mjs": "880b67c6ebf4bab3ca016351109f1b810e495c890e9d86af460a5ca202736674",
+    "courtyard-marriott.mjs": "c4377367fd143ab6c275d4059b1fe7e0a940d4ab337af49ce04e5f17f9902225",
+    "curated-directory.mjs": "1b565b0d72e07d474425d0d6f02dbad5306552986f968eedd58788e6af83f591",
+    "delorean-flight.mjs": "22c05079e7767bffe28f50e76b909b21e36a38255ad7f362c7f4cd1844f0b3cd",
+    "delorean.mjs": "4202d84b9181ce4aba3c6ed6622b3d460ea0a0121afecc73d86c40833c00214f",
+    "discovery-reward.mjs": "6ab7f98fb7779076f138a00f232240d5eb89855fcd10a6cc9618b243779a14d9",
+    "distant-landmarks.mjs": "56009d04a2b610b6f30c4a531cbf2d5978711d87481a017f56e4c7a7b81cc11b",
+    "distant-neighborhood.mjs": "f6b10623e8758b4b9aaf64052a8a79749f369821d39faefb7947d612c19c3545",
+    "distant-ridge-plan.mjs": "21532b9e2d7ec335f8d36a22499ff15cd36cc05d89ae60f357f174d410d3abae",
+    "district-palms-plan.mjs": "31f2ca021f186bb4fcd5c4fb619b248fc9d861826f9b1bb49210e60496f4a55a",
+    "district-palms.mjs": "ec1453ae46435f1285dce9ab48bf746f8aba45c4276dd21f9f4b5836e706fc89",
+    "district-plan.mjs": "81d2f48e3bdaeb96b81283c6f225853d0d355e968a471a0a4dd8a0375f162078",
+    "district-scenery.mjs": "fd20e841ff1df82042be20ee0e775b2088d8cf2f063605beca7aae35a791b4cb",
+    "driving.mjs": "22c177b369be0a47949097f66e4affaaca0d603a9090777edaaa0289f890405d",
+    "eastern-house-plan.mjs": "3318e095e5441a1b54ea8a165c4cb9c408d3e192b7109ff0f22f14887bfa101d",
+    "eastern-house.mjs": "62d84c0a623d0d1d74a6e0d99d723279745f572648a5376ed92cbf3f7116e0b3",
+    "encino-car-wash-plan.mjs": "e2f29d36c57aa1b78f2181090b4e111c95e96d41d3e0176a8288f0a7f074b0be",
+    "encino-car-wash.mjs": "460c608d5d16b8de5b73237917d39f1085d7c2c6d208e5d0b301fd90bf7ef35e",
+    "encino-ihop-plan.mjs": "3399c515dd2e8212003250037750bd9965db9d32ad009c45dab1429de2c85454",
+    "encino-ihop.mjs": "34f41457374a58955ba8cf219cf5292bae02b3c0019a92640222b702f01eeaca",
+    "encino-mcdonalds-plan.mjs": "68fb982fb9b28d22dfa0cc38a0e8e50765adef2b07579b4a191efc919b264a08",
+    "encino-mcdonalds.mjs": "7974380037c571cd764d7997911c6d4ee937d23e13ee3dd6ad80875008f185d2",
+    "encino-oak-plan.mjs": "4bc26a8f6ac8e7bd363b89587242cc10562a1f36967435c45e36dc038911ca0c",
+    "encino-oak.mjs": "83defb93def466b192c0553539f735e8a03c15b234836913fc698bfd85e087a4",
+    "executive-parking-plan.mjs": "e5061d9ed02e689e87fa6c814c04dd0fe362d326ff5324e3546283c8c3ab11e5",
+    "executive-parking.mjs": "6a87d9e520404a11ce83ab47b28aa3a79ae92f73800ff075d415bfcd2f7bed87",
+    "executive-tower-plan.mjs": "e60c1322b33d7bcefcf873134e85d89e6d458f9aa6b8f2c5ddd82d7d5b961ddb",
+    "exploration-activity.mjs": "3dd9377ac9dba2cff04d715d1e48342260c5bd885f8a3a0400f58a1c664c42e1",
+    "exploration-catalog.mjs": "428f53496af1cc66a072a3db6e92200b83f2cb5bd61ca89f00627a12cae0e7f8",
+    "exploration-progress.mjs": "f13a79a10596b8cd4f78e99cc659e7dceaaf49e3d54a3a4252a5f10921d06fa3",
+    "exterior-tree-growth.mjs": "053ebac30d2ef00cc7bd13bdd78f76a9b2adbd6890246a5e3290b2af846ab570",
+    "exterior.mjs": "da5e22b290e3ab60208d19c9cff13d5d997c0aea2e080a4ad5019617e9d9eb35",
+    "fashion-square-plan.mjs": "8c2f9b02cf02ec4dcfa90f9bbc490a16c0e2da15f4e10ec2510d1149e01eec14",
+    "fashion-square.mjs": "1c4b483160822adc4a4cdec467635e3a0e4d0853ffd729e95e6ab9c0dcc0c08e",
+    "felix-pinball-art.mjs": "13ebf768680bd9be5ab418c126b19ec54a5de101ca019bfaf8d955d95c054670",
+    "felix-pinball-cabinet.mjs": "e4d8dce407108ac503d28d3531caca0429ac9b4242eb42661476f09a57a1c19e",
+    "felix-pinball-plan.mjs": "633a29c9bcb6a85edac22ce87f3d1faa6aacd0260568274f292c969e1f422613",
+    "felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241",
+    "film-curios.mjs": "eb33232e823c5340e91122ee61fe96674620f03f29082040efc5e178f5897e41",
+    "film-kit.mjs": "adacc60b9d43b498ffd5667c9406a7ab3b69463d737e8333fb0a9237d73a0c99",
+    "film-phones.mjs": "616eef7455895b7af5c6f370e72d0532cea9b3ac2f714c78a397c6b1ba406c07",
+    "film-reflections.mjs": "0654b5effa992bbee1102493c8dcea82737afae048dd5ca288e8ddf4441d8cc8",
+    "film-shopping.mjs": "7436c9025eca9510c8b01537d6634feb97019c8c6fc7164ac2e209803dbb072a",
+    "film-tempest.mjs": "cac75d511dc0f59d84683f3bdac24983e3ee8b9a4978345e286691c777416cef",
+    "fire-station-plan.mjs": "7c8d76a413576dd02b8956dedb0085428d85538a5969e03347a829c2f1d5a2ca",
+    "fire-station.mjs": "838b65c95a226667fb24125d4ac367f92bea4da253ff612cd45be59bc2c8b008",
+    "fire-truck-camera.mjs": "66797c958d6d6889acc4374e172ec1a12a8119a5d21e984751edd368a8cb8aa3",
+    "fire-truck-plan.mjs": "874ee7e69bc36ec9b0382fc9c505e87f116e026423cf0c0b9a6c1128f95d4585",
+    "fire-truck.mjs": "5af5d924d740358eea7f525b67e2a510ef9bb23c2911c610f061dbb6427c7967",
+    "food-counter-details.mjs": "cc6df07712724527ff4d85061f6442b6d2d17d6b37979297e2c097b15190d9d1",
+    "food-court-plan.mjs": "74311c5bdf3ead22640abb4ec95fd6b9dc2b53884c80ce08e39517c1621be44d",
+    "food-court-tenants-1990s.mjs": "2604a0501b1c02747798f6393fbfdc8317b196fb362efb1cb952457e463685b9",
+    "food-signs-1980s-a-traces.mjs": "2df1f8d463bd1cc5ece1710ecb0789eaedcf9ce739fc54427b89dd149d46b8f0",
+    "food-signs-1980s-a.mjs": "09c7d9dec30ce89178c1fc3df41c4904a806550b023517d1d5103eea04a3e665",
+    "food-signs-1980s-b-traces.mjs": "f6fdad81e8e97e55ba31e4eb112f1c2f579da426d59a5c057a2731e3b474c74d",
+    "food-signs-1980s-b.mjs": "50053d82a5226ce2ecef5b8ac2d86e8181a7daa88f9d9ec8c32a213bc4c347f4",
+    "food-signs-1980s.mjs": "f7877dbe298ef063a5c183e3c4ea89740832db2c35b981a724b8a0496e92b6c0",
+    "food-signs-1990s-a-traces.mjs": "27552a9465ba88b6669d437a78226efa7f2edd85ae78b9c5453cbc03d47abf3d",
+    "food-signs-1990s-a.mjs": "ea62ee5c056bf8004f1228023ae5f850cb921b2c4b6439ff0a7fbefcd46d781c",
+    "food-signs-1990s-b-traces.mjs": "8656f974fc0d8f902a8bb3ebe524c9829365a76d5e1f355eb76876a6005f9111",
+    "food-signs-1990s-b.mjs": "45005558e12ec2d11d307de5f02e3f820500e19e0d703df2fde1378e664b9236",
+    "food-signs-1990s-classic.mjs": "e225ac8054eae5eceaca2ae448a081923addebd865a736d6eea45a63371b6374",
+    "food-signs-1990s.mjs": "5eba6ff5306fb409eee7bd8a3603546e767d0a0a62e1e773c2f16ed59b4c1bea",
+    "freeway-passages-plan.mjs": "2fe737931e5478c3f27649ed2cf261dc52804ceca27208f8b8efc3d94e0a1193",
+    "freeway-plan.mjs": "322124ee66c52a16cf218014466a1d0d63fe96766eedfe565d5851e78508c2fe",
+    "freeway.mjs": "cdb26ac4f5f536e49bac4bb9deef5455d55e3624ccda514b723478763e577550",
+    "galleria-branding.mjs": "bf8695ea9404d3a0213a050a1cd362381a66a9fcd016380f3c10b43761adc1aa",
+    "galleria-history.mjs": "dce6bde9c022669ac5d89787e70382d56360820a5b17346f829007df236c1cd1",
+    "game-art-data.mjs": "3241fe2f3f2c6ebe59d82079fee599d1562a02b7217d17d34d0e99751e49d68c",
+    "gap-shop-stock.mjs": "4a46a693626c66a33e4215768206f19fab725c9fc59451d6c8ba0f7571a6c590",
+    "gelsons-groceries.mjs": "ff443a0ef0c764af2be5ccb4f3bb1b494c06d011aed823093842b42bac9076e5",
+    "gelsons-market-plan.mjs": "2fa9384cff4971a1b0bb58af3ca34b8ef046ecdc6ab35432d400440481deb8be",
+    "gelsons-market.mjs": "255ae02df47f8295227cc8551bc1f3e9850b7b8e2986500ed302458c25611fe1",
+    "genesta-park-plan.mjs": "1330b93b995c41e4436fe87e21db84053b6e7021700386d04309ecfd723b236a",
+    "genesta-park.mjs": "2c0b16d7308b320e16db1e8dff5dbf7b4989cb0f0d49c67be8aacf9acefb997c",
+    "geometry-buffers.mjs": "cef7efb58a7cd6411420db04d02c6169b916a04c4b32c5500d20ccb90568d573",
+    "geometry-index.mjs": "cba86c505273232a4aadeb747372b97f7ce8355e3fe9fb5931feb1f8aaaa2dad",
+    "graphics-lifecycle.mjs": "cc67605b7c0b92eede6b90762aac7e5b49e962e20675ceccec04d68296c48f8c",
+    "graphics-renderer.mjs": "6f68870e48a253731c002f6021587da8ebaa231b785a190dae53edaa79cbc3a8",
+    "graphics-settings.mjs": "884d1a28676c9be22158d2b4217c4b43388058e5e9c05b6d9ff6ed4b75c3e218",
+    "gymnastics-plan.mjs": "d62afcca60f02282013723ee8b7ce5fa58f2254ab5c391556ae85dac78203e8e",
+    "gymnastics-rope.mjs": "37c3d7aec8052c5aa446e5124a2eef34dd81aa45c65039f81feab0cd9e426a6d",
+    "gymnastics.mjs": "9196b1a54e3f64c81e577c9c73855c44c793f15e7826b079cd7fe809683311b5",
+    "hayvenhurst-corners-plan.mjs": "604bf1a3830e24e3033bf350331b72e4052cf7ae432f32d04747159d5130252c",
+    "hayvenhurst-corners.mjs": "5d2fce008c3f61934b63440e5c748693c56e91b712cd7a35d458ee0248afcb58",
+    "hayvenhurst-end-house-plan.mjs": "a99754b3ca454faf72e7084fcbc0274437a2e27695c7e9be5ecc718194e0bbc7",
+    "hayvenhurst-end-house.mjs": "b7972b0c32b08036cf72bf6162a4b13a59e6ae37709219582ae2fe76f5231d36",
+    "hayvenhurst-estate-plan.mjs": "af70aa2757042ec3830a60c0096efe207a3a679b941cd9821d59950d52c1d0e7",
+    "hayvenhurst-estate.mjs": "6f1a11915e4b79bd6b72ad49f8ca68eeba4072176b246a1e381a6f8a4a188a74",
+    "hayvenhurst-house-plan.mjs": "124da03adb826440a8b57dc46d14a7d020eafe8ac3c0e24d7b0651587362dfc6",
+    "hayvenhurst-house.mjs": "e876d9f95f13865e555c5f9c7a2cdde42380a1cde2d85d8198687bd9c7a4bb04",
+    "hayvenhurst-mailbox.mjs": "c66e01c64c4ee3369d2ce0785cb00d5a969e1fa21324129b477a0885306e0eb1",
+    "hayvenhurst-memorabilia.mjs": "6311970a65cfd1184d8c144cb9e375531b29dd38c7e403147768ba64871514bd",
+    "hayvenhurst-ranch-plan.mjs": "879d3614f9e5dff41643799326b356590e093d8e86996315069e60aef0ad15e8",
+    "hayvenhurst-ranch.mjs": "3b83fb4955e6dd7d1de6f3668506232ff57ae1f33f1aaaec2492ffe1c46ecd02",
+    "hayvenhurst-reveal.mjs": "e755264e49235f9bbd7b6a79b5273aefac29c3f7941799c1de77b3719b791095",
+    "hayvenhurst-road.mjs": "352ec5fe7c9bf4deba07d21cfb4cad59f95a0cefa7e405b763058df2f2a10b5a",
+    "hidden-film-vehicles.mjs": "ed516166c2e01251c86840bd4667c89c91d130572b30c2a24a0a8dd8a7e07efd",
+    "hidden-tv-vehicles.mjs": "a928a4916daca4e0c73b95cc17342fdc4f248887f6645f59551d3979dbfecf7f",
+    "hidden-vehicles-plan.mjs": "de9aed3d7a2180fab189b07403fdf5123fd1d2e248f13d5c9d6a298f461f9ddf",
+    "history-reader.mjs": "4eed75ffa898d40506b3223ebd151eff6b82f4c8e15b1cda394b7d820bb7e5fc",
+    "history-wall.mjs": "42b4c6471e88acfea5bc867eb1260e02a2d565407e4c8edf43dd96fb6bbfce5f",
+    "holiday-court.mjs": "a852d3aa77eac58097a54137aa638190d08b007b161f1daf48d1f600d1e149b2",
+    "holiday-santa.mjs": "b1825040826f4aaee598b1379a3988958a83ce2eec38315447edd9eb8448aef2",
+    "holiday-tree.mjs": "65017bd5210cdb3fff2a4e9057cd5bd62ba0630d61b21878fd70be8e88bdef38",
+    "holiday-trim.mjs": "e9bad44e9954bf9945470403e8e12a8f15791dca5a7c45d0f8ef68dd196a6c22",
+    "hot-dog-period-sign.mjs": "02c42918be3a16561ea87c5940fc335c6186f0bb326a87cf26e4dcf0b4d96e80",
+    "hot-dog-period-traces.mjs": "ac08eca25212ac0445ce7b0e1b1f68f9ae062c7e88c99f679f3777a779c716f3",
+    "house-of-billiards-plan.mjs": "925d45d282f59e552d6d2ff4597cce7dd2ad3f97c6d6d4493ce1013e8d92b1b7",
+    "house-of-billiards.mjs": "7620ab1c494cc1b18a4d245d2399680b6508d256c311ca403b834853c2224154",
+    "hud-updates.mjs": "0b32ca7cbd8f4ed246dd8030d2f809c6abe61e808ea0aa517d276e1926cae425",
+    "imperial-rooftop-plan.mjs": "8a4f1bbc82defcd493a9ccea286b15fc53ba50977843bf2da66c167f41385ecc",
+    "imperial-rooftop.mjs": "011829f1856a901cef47ac9d618a03d55ee3c270255bdbee07278d4b0d4ea5ab",
+    "intersection-furniture-plan.mjs": "b9fd6025e9adaa55562efff6e5e12266c183ed77c1feb38dc8a99b8e746fc5cf",
+    "intersection-furniture.mjs": "822553d1e6b5a38733414549bbf540d2c2eb16d07298e2b1c6f4b38212f85532",
+    "la-reina-plan.mjs": "b917bf82790ee013e705f41e7cd7639865d03331c397f8e44ee7e7bc6573cb1e",
+    "la-reina-program-art.mjs": "1a048350af99eabae25515ab4cf95878f9fd7a6bf42b40e544269a8652372335",
+    "la-reina.mjs": "68156068f7e6adeef2030efefe1fdff82fa5ce2428eb44fa3a6dd35e7d2fe4ea",
+    "liberace-house-plan.mjs": "6b07d8d28929d8f8ff52b035b0beecdb63a15335c01dfffab6aac2cddad83763",
+    "liberace-house.mjs": "8e37b8b34f8fc93cf0af1ac1c590309e0c4ad536afc0b97af0eff09bb0470fbb",
+    "licorice-album-art.mjs": "514e2dab8cf39ea696013bf12e3254041beb3abb70f2845d6902cb1ba09fbe35",
+    "licorice-art-data.mjs": "c04652f29746735009c536ffff4cfa1489b6533525587c47a5a719016ae5db98",
+    "local-street-paving.mjs": "9bcee2e36660c31094c263895177de6c7d940d1b34473b05146ad0f34322c426",
+    "los-encinos-history.mjs": "51bce902fd246de53c77a269786f0edc9dac1116c9131de8607baa9d24931dc9",
+    "los-encinos-plan.mjs": "eb0838efeaa331443ff4ba31e8331c65ac7e5db9b7692c9c3e32e6078ab8b6c9",
+    "los-encinos-reader.mjs": "28fea26978f88b66a140b0cd6c2789344fb601d79941e27284c803c95828aa87",
+    "los-encinos.mjs": "b94e54ffb0622efb0913caca68d4b27f1a451f1204cf53ec7c191cf0908131b5",
+    "lower-plaza-plan.mjs": "4f122d62c01a6ae5e12c509625d7377fa88340a78a57490c5b16431f4ccb5209",
+    "lower-plaza.mjs": "1588bb2e614c6ee770b682dd96bb5b3bcb63549fd823e8687454b92b049f0be5",
+    "mall-lighting.mjs": "bc3592e2258dd02fac3c62be14e7c8f7dd115c9eb84bf07eae33db8dcdaded08",
+    "mall-sound.mjs": "e85dbc62754b493f2f97c3ec62a8a2714981ea77ab608c14f99346e4cb3b6e43",
+    "marriott-logo.mjs": "f029c04116163a4784704043bdab703488fd962d78e23d458b10e1e6be22070a",
+    "mcgees-storage-plan.mjs": "807287099b6ddffc375e0760e3dd7a15793e5bd477ac350cc83fe1556199b3f3",
+    "mcgees-storage.mjs": "8beb7f99cb3f1e0cc57c591c9eee82bbe669e5a8b0cf3a1ad93e55082d2e3569",
+    "mobil-station-plan.mjs": "fb154da90ff30769775d0e9535d30e10c11ca33d53388d3f452e76dd51d665a2",
+    "mobil-station.mjs": "e29283f326e42e6d65475d12ca4aaf963696cd16b48ce74eeae1314aee7327f3",
+    "modern-circulation.mjs": "0facce0e07d900f99de6bc665fc1e42dd583f4fde33bcd92b366b8f2955f26d5",
+    "modern-footprints.mjs": "8233966b48a269233ada4e850c484b9f19e1f8af69e2aa4a0dd8b11562f0e16c",
+    "modern-galleria-entrance.mjs": "90c36d762433696ca3695e04c6ea432e4ffdf22f905ca36d302d2cb39cf5e359",
+    "modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111",
+    "modern-galleria.mjs": "afbf5c28bcb09703bb6aba64451df69b616aff8ba015cfd44cbe7c392d1d4a6d",
+    "modern-holiday-court-plan.mjs": "d5f7e79ed21f690b9d04d03e1f59dbe943c17d3117f876b9424f9a9d94d5370e",
+    "modern-holiday-court.mjs": "343e1e9709c8f558275749e03ed10551ec8be5cff2733fa219dbb659e6aad8a5",
+    "modern-plaza-outline.mjs": "dba4424deb43d8db378c36eedb40ae3d436a9341bbf440c5fd02e5827fe862b3",
+    "modern-store-sign-traces.mjs": "c517e42dca0af959dd3f6e2fa5fce3bce970c31da3a329ff0453d6eb9c378876",
+    "modern-store-signs.mjs": "4022a8899daf8e814592751742e6d37df2aae22ee0268494d1e1c95422ea6f9e",
+    "montana-bank-plan.mjs": "d8f40ec760ba8456c5fdc05bb828371637436f236b7e49d0e27a561a5ed60939",
+    "montana-bank.mjs": "77470300772edc4ab3b091113bbf82d6965abae77fdf7d82a8bc9c973921c4aa",
+    "montana-realty-van.mjs": "1caff68e9b83b5e2afdbd2aef63b87dafc91122af465951fc315e8c68c2c20f8",
+    "motor-inn.mjs": "b3e8cbd067c53df201562d3cfafb7b27abfaf46acda8ab43b87f1571f56cb44e",
+    "motorcars.mjs": "29b39b5434c1be7c85ffbd27bace86822c90d68ec99da674a82381ae98045444",
+    "movie-locations.mjs": "50a47a76e18b9f0150796970de75b8f200bbffbbd7e7b67680401d5c4ce417ee",
+    "movie-vehicles-plan.mjs": "a5fb7c889d66e4b6339084b38d6c5e47622c557bae1e715f1e98882a83d076ce",
+    "movie-vehicles.mjs": "dcddd2334de707ad436760a9817d8ee9552a7789ec8f6d340e767c2e77995a57",
+    "mulberry-pizza-plan.mjs": "9f4afd60305c570eb9e232c594510cdb177a09091d12465feb6fe2d5828a1bfd",
+    "mulberry-pizza.mjs": "2f3e7b70a49fa3847bf1038728b376af43c4acf2c0537374dd00fea50dbbe5ff",
+    "music-art-data.mjs": "f861da4616e42e5e5fe705f83d5cacdc04c5a80af13b685f19dc5c031ac972f4",
+    "neighborhood-infill-plan.mjs": "ce05fe5191af4afdaaba84519dfa1501a9d460051b40ecdc228a06c4106a85f0",
+    "neighborhood-infill.mjs": "0f8848e0a861e2ff43b0294494c14e574c715f2365f9fc7160e9ad48a88cd0ea",
+    "nes-photo-boxes.mjs": "bae780db0ddd9b112982bad7853a7d8ef90b487d6b07139b42d0d9d807932f00",
+    "newcastle-towers-plan.mjs": "51f44934d8100651c814fb8bdd0e1e6612f57df0da562c7187df5f36653b14b2",
+    "newcastle-towers.mjs": "02e0b2fcb277eaa74cf7cff301ad3604a1ca19673ca334436613484e475d564f",
+    "north-garage-stairs.mjs": "f32227eb74f4b948060b4af3c3e627a78f9ef8d42a8a92e49b21b392fccf11cb",
+    "north-parking.mjs": "cbdc01f841028e78d62ef0a2671d2d8d6bc5f29f864fb62bff03958000901ab0",
+    "north-retail-plan.mjs": "56521af8149bff74e5864e94d0fd88d9a8ec1b7c8c009e0e9840ffba13038042",
+    "north-retail.mjs": "52651bdee466203a15539e6eeca9146ed45a59e4d7412dceaf82869ba054f8c3",
+    "optimus-prime.mjs": "1dc0a39c9bf373836d5d9a181517ae4be2a3ef80e91b6430db387f9ef0a39a17",
+    "outdoor-payphone.mjs": "35b26bcb70cdfca1c05fc7fabd85479c39038492c792aaf3fdd3278df43f387e",
+    "pacific-theater.mjs": "56abc59e127cca4770c97296ee02ba7d7b3298bc655b3b7cb17d27719a318146",
+    "parking-mural-art.mjs": "508215fcdafdf4277cd35a66ee287947774d5c94f07c536d5095df4d51f97670",
+    "pioneer-chicken-plan.mjs": "4d54e03412038b543d6e945ba169db988b81f28b55b65ceb888bdc7d072e7684",
+    "pioneer-chicken.mjs": "fdf75e07333ba6e55b760612ace2aacf4a3c721524a801f1e80c5ea3022ffdcc",
+    "plan.mjs": "eb920da22e38156c52f175ea945dbe4fdece416828e59e5165774b41bf742280",
+    "progress-ui.mjs": "f34b210162783d5bb5313b5d526131cb81078318b579c4824f62e3954156878d",
+    "protector-display.mjs": "b3fcd8003ffccf3c5a3d2ec3a0a492d2c966eeb59bb6e5a00e0290c581e941e9",
+    "regional-access-plan.mjs": "ce137b6d8bb8afe6c8d3ac6bf3ee9071e9ee9a06f90dabb0fb5eb4c17130614d",
+    "regional-access.mjs": "e2c67463f6ba5685585d1e41050e1e1fa923e1edebbe27bc0af5d8cedc81db02",
+    "regional-roads-plan.mjs": "81efd0ab348e2abf7e3e88386e00d762343916b7fcb7d7be03b93e4e4281e6e0",
+    "regional-roads.mjs": "b1fc47fd04bb6dcd9082490b8bc9b329d9338b5b03d7b40c5890235af421edba",
+    "remembered-games.mjs": "6ee28f73c84cbb925cc7dc7704b903b62446e0dcd714c06b35ef39b0300e373b",
+    "render-depth.mjs": "4ca982b8fa3909e6398611d3551153bb24a557c81dac0ed7d7bdd80eb8034962",
+    "renovated-food-court-plan.mjs": "bf9310fc16bcdadb1441baeeab00e9f0fcf166dcba376577bcb97ca49c24a853",
+    "renovated-food-court.mjs": "8ed3be049832491913e66439ece78c457c28b799b50a98b2f21d9ff23cfc787c",
+    "retail-branding-data.mjs": "f27add44453d8258771235ee088f5e9a06991c69c09c0f410b676f02e33f57d3",
+    "retail-branding.mjs": "72ca23bf54a599ef56d80697ba2ae49657416cf2543effe75ad90cdbfd511417",
+    "retail-image-atlas.mjs": "9b1f9118855fb0aa6c148ee69eb3fcf2e8deca8e347c05b11923b47064a2e296",
+    "retail-tenants.mjs": "6f162269656eeb787547d7162dfec8a60353745c0a460a03cb0a635ecb993958",
+    "retrowave-environment.mjs": "68ec91397510d6b82e2daeb306faeaa12e5c6fb776652dc337011c2862393be6",
+    "retrowave-sky.mjs": "f8cba4bce22fff726d8cb6c29718fe4d7fbbd8496fc27759865ccb81131557d3",
+    "road-era-finish.mjs": "b3131b4da85d2d935ff97f200cafd10f92053f62c0a16cf26af9a45d08219880",
+    "road-grid.mjs": "01ff208e4216cd9245465c91a33ae619e824be6cb360fb99a5f61c6dc16b3022",
+    "robinsons-front.mjs": "a535a15277add6f81e439b1c7ce4ac4b1438d3a958fb46f60736e66fd07a5765",
+    "roof-keepsake.mjs": "29dcae0a5c6f29933ad529e1de65d3c760c9456e5ec7f17afa56c3f54bb6de18",
+    "roof-mixtape-player.mjs": "a90135c4e4a3abcee9656808e6e8e1ac3d733aaf09007e03ebef927bb10c5148",
+    "roof-walk.mjs": "9aa7bcc37c0900c39e123585d37da08b164ce7ef5c6cde10016431e18f6ee08b",
+    "sam-goody-sign.mjs": "6cd6eafecdd68f4b3c956f9aafdcebbbefa36491881cc62e1868ca643a73217d",
+    "scattered-houses-plan.mjs": "4816f4a823680735335d48376a974521c64519136151aff7101cd42a512c9868",
+    "scattered-houses.mjs": "359abf884412d76b84fa27255c9d89b7fb779ffd7f1e2ed1c738f5058e748572",
+    "security-bot.mjs": "272cd465c7e1f914d86e1527023bf13a3627a6791fb9a5511b1a64e30285066b",
+    "security-showroom.mjs": "6e7f8f209e10fbc891049120cfacd5469e2f4fed2747ea3a8df911cfe5b3a42f",
+    "sepulveda-apartments-plan.mjs": "03ddd84b6eee2169e013dbc7cca6e4bd3a9fb238bd7983d3f79f5b986d29418d",
+    "sepulveda-apartments.mjs": "afe93424dc930a058187d26d58bb1cc045fe4b35e46bae9c1f6a4040c2ac7e6c",
+    "sepulveda-basin-plan.mjs": "950c8e7295ff421dcbe089d34b4c4a27db8edf3a80c76a06974ef80c1209acc0",
+    "sepulveda-basin.mjs": "93bc179e21a450b8e737b041455727166bda6bf5fcbd1aae35afa06c831042da",
+    "sepulveda-parking-plan.mjs": "98d759299f5e2be6b6bfa8e82cc2891b2b82cb3e2f446a4c483b9ca7b90a5497",
+    "seven-eleven-plan.mjs": "2d0677aa8a47d93aa2ce4a91fe26d4d8aba758e2db7ae6235710d81e162b0a7d",
+    "seven-eleven.mjs": "7f8c39bd1af4b1b4a4aee4154365ecb6b829c5b703eaf98541566ab05f7011fc",
+    "shop-signs.mjs": "fd16bf1c190a80d68d7295fedbdaa307a1cc552f4c1f81b099ed0bf1cd29a47e",
+    "simply-italian-sign.mjs": "4741ee246d068a759d4362a5d3953a90e19cf951d6dc918e2ad92f1bab5c5017",
+    "sky-celestial.mjs": "52afb9b17b57d1b033f3e7a6d2732598b5b44a80d3e2e1e46f4eac38906a8294",
+    "skylight-plan.mjs": "c8cd8564ed6ae6feb3df73fd6832560cf99d7093cd6894cbd9f990f5cf16347d",
+    "software-game-art.mjs": "a202268be0314aa8d9ed430f00714eeecc377dbe13283b91e2c129f138510bd7",
+    "st-cyril-plan.mjs": "1ff485dccaea07e07d393592fff6ac66dde39922938f3c58feefca6066533f92",
+    "st-cyril.mjs": "1f783abdca4a1658f759e90fc26d79906e7c5886a03ccaa940295b33b1d09370",
+    "static-transform.mjs": "c3e521bf45008b2df276f60d0d3d9830798eeaa2595b79a7ec959c423b771fbb",
+    "stock-apparel.mjs": "55b55be92ab78d3b5e3179c144acdc976551afc289a36a3f8c12a08688166d02",
+    "stock-books.mjs": "2b64b2013ce031c0335d9e9552db6a2caf2b2c1873cab760d6553b835ccccc4f",
+    "stock-comics-expanded.mjs": "a5ba73e92a94d786f1137faac30178b09eae294b10d51584c255fdddb07c4165",
+    "stock-comics-mainstream.mjs": "445cc8a6f6503c3b07654cd63e40d7dea50153ff1c07c3a21c7eedf6710b16a0",
+    "stock-comics.mjs": "5b9803b933c8864557f36ddb768d83b04f8371a53fbcc6152273b8f7f2a780e8",
+    "stock-games-1990s.mjs": "e98c720b7390fcfba2d00f0d0edc0f6f19712cc49472a523beb23dbd04ccc12d",
+    "stock-games.mjs": "3c00378d9edeab6c905a16adc9c0db546b43ba3885ba7b2a4ea678b8efb9c99a",
+    "stock-music.mjs": "9f735e80c99b8418754c75dcbc0c3e0efd1daca4766b1b1725633fddb54bea97",
+    "stock-sam-goody.mjs": "ec08d8f5cf11975f91363907fcac722a4960a219095abb5b29b077a92940e661",
+    "stock-shoes.mjs": "074c7e6c51f6b0eabc68fefa0bf19df96dc00fbe90d8b16ae3aa26fadedf9d89",
+    "stock-specialty.mjs": "34bce4d332325d4f0b54a4ced920c65dba7f4a7a29a19e94deb5c019317505b1",
+    "stock-toys.mjs": "dcffc1f75227126c900689963997ad26abfb6655c80aafa754aba2bdf674123d",
+    "store-stock.mjs": "6772e697743366c49e051a9845ccda099204d7e8771063ea283e8489bbbb55b9",
+    "store-windows.mjs": "267e1d94b046c0a65e5d2093b0627785eb89703f3aa629719a6e2226f28c5305",
+    "storefront-floor-trim.mjs": "77b5fd11659801a8313609ffd1282371642a045d8734504290f5049b4ccc0fcb",
+    "storefront-sign-placement.mjs": "731f34a6b15feba634ba01130bfdea93a6fb13761c661f965d4d73c720786edf",
+    "street-geometry.mjs": "333e8eaa50855a40971bc1c9b18cb9fd6cdeaa4dbe9926a66ab66206f3ce0226",
+    "surface-streets-plan.mjs": "2e814fa71921f8e2ba19ad74deb1f575e6ae19927e320425c7ed513b1bee087b",
+    "surface-streets.mjs": "8de212d3076d00ea8373e9a8acdc4a19f1fe1a28fbc166a1ddd6a0ad0c7c657e",
+    "tap-speed.mjs": "f20060e739607390e2bd476946c8f9e7518297543c05e6064cf5e02562f13e25",
+    "time-out-room.mjs": "ce0ab608a930eca3249e6bbccd66dd5657603e3ee09dd1d9fc604014563da316",
+    "time-travel.mjs": "b45a7d60df22b49a66f91aac2b660075c067f01468600898ce9012c734060510",
+    "touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+    "touch-look-settings.mjs": "8d32e18e58f260bcddaabc0b2362d3079cf529c93925fc5a0069b0060c84f7e6",
+    "tower-records-plan.mjs": "48d95016b9d3dc7283b85f85a71c5518bd529a3630ed75d36ce3df7e23126a6d",
+    "tower-records.mjs": "b8b857c4d2e5e527d353058d3331f85b10b2c4d15c3c92461abd7d01a5b631e3",
+    "toy-art-data.mjs": "d8a0e63184c25e40fc5b6be4c24378cbcb1bc221c71b3667178479d32a5731e5",
+    "toy-window-figures.mjs": "89ae19fc9325a2aabd005d72fbd925879f0f63ba1b37fe99154fb299e404f566",
+    "trade-counter.mjs": "2b194849b2774545fa66914eb2b5410507875ddf76e1bdce3ce3751cb224f8ea",
+    "tribute-antiques-and-ballfields.mjs": "0f91f13b28b80ea7f452a51a4b76437bd8a2c87e3738bab9a0b9d2323c01be42",
+    "tribute-history.mjs": "a37b3d763f404c566bb252602aee689c8f5f4942e49a1c787a2bf67de9d06e6c",
+    "tribute-kit.mjs": "785a970627b8a2cb5e08352c41cae06f0e104194f0c2e94a1f8f79e5dbd7c940",
+    "tribute-mall-and-service.mjs": "7487942289547fbcbf65a8c70660fded27d6e06fccbb579e6d2233f83eec99db",
+    "tribute-plaza-rooftop-and-ranch.mjs": "caae2453b1c0d0cca6271f530c6c7ed51636ade4c1c0e50763144b4f882252f2",
+    "tribute-reader.mjs": "3238cf125f9065b04a9c10ca28f880d7c2ee0741384a38ce7810fee6ae27e6f7",
+    "tribute-residential-and-roadside.mjs": "7d2b7209a7cc77f182d30965eb3346303349217fe13adf48aad6a6ed1fef5b2f",
+    "tribute-valley-culture.mjs": "4b27b2cdb3a4c1a3d5f972901ced76c5183201abb448fb495b1b1ea10a681b23",
+    "tribute-valley-heritage.mjs": "f08d3b3f2a924d88bd330a06226fac1646f23a0436f36b5cc028078264bd2326",
+    "tribute-valley-pioneers.mjs": "ac83cffbc961c36ebeeeb2ad301241ae656a1fec42768ac011e4cfbd5e72fd04",
+    "twenty-video-plan.mjs": "8549f91b2e5b4afa79b9843733ab38bac9833e285c732f53dd1b62ce6959a7cb",
+    "twenty-video.mjs": "72c1d78deba35698fda8d97331d644560180ad5fe6623d8840702d0d59d7e1c1",
+    "valley-college-plan.mjs": "868e4cfd3fd3c592cfe9fcc1143316a2f24b4ab7ef6e7114ca3d361a0145c221",
+    "valley-college.mjs": "410db4c01e063685a5b3a1caf03e7c80d8f3203a0164b0d8dac82720ee77e5ed",
+    "valley-culture-history.mjs": "b36241a0421be019d9aea70347a19bb441568af05e872eea9b18bc368a97f2fc",
+    "valley-executive.mjs": "7216f74cfa9ddd1de9b6db64e508b030053a8a7b022d235b23c1fe644aa749dd",
+    "valley-heritage-history.mjs": "9c32ba9e0f4056d4a1cf765ebd26a1e09dc53657aa792aa3a2b5e9ef6b1632a7",
+    "valley-tributes.mjs": "95633bb0ff9f7f95b733e7ff56dc5e7c68fa695f0d36dcdf09b7f6d2da9e698f",
+    "van-nuys-airport-plan.mjs": "ddc6d4cf9a5f07489f6596336689db793043a71b6691857f425c53a757147ad5",
+    "van-nuys-airport.mjs": "cd594c8a70c6495e9fb2b7ecc56fb3c9b89936956faf5a91ed8a5a430adf80d3",
+    "vehicle-badge-data.mjs": "f1f0d9a35f314263459c78e42c6547498e3bf08582cbad0bbd99842ba2f7c700",
+    "vehicle-badges.mjs": "932ed7b8642414ea7f10ce2a45e8f6e39af8c96f6bf969a05731c43c1a551c51",
+    "vehicle-powers.mjs": "d01b7ab5638314065cd21e31082d83473b95bbeb838c8429254178eef5faa595",
+    "vehicle-ramp-plan.mjs": "35efdf731744e59683d15a19ff1d1afc982fcecd67feed3db28dd98a6118ba98",
+    "vehicle-ramp.mjs": "6c85b48ecd2dbadfcd1e63e05103574a102137737b49f0f4c350c6a845b761b3",
+    "vendor/three.module.min.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+    "ventura-76-plan.mjs": "6e3c5238f026019aa557d15edac0076f3c12dbd058f3e93f6cc6b4ba8002ddd0",
+    "ventura-76.mjs": "f2725f0f9fa67f2c5e481b9914ffc7d3ab790e18f21cfabd04193546fa778a92",
+    "ventura-dining-plan.mjs": "9df78668a9ed830e7eaa3faac36805e6e8747e8f4334a76eb27fe330f3748d75",
+    "ventura-frontage.mjs": "a25047d0ce8d348be16895aefad340ed79a5f608ad19e29c0f87f264535aa468",
+    "ventura-junction-plan.mjs": "c2a3973a0ca41a1bd0159e686f441e426c5526d30c8f3e3844ab1c1ba2c6d351",
+    "ventura-junction.mjs": "0131beaee26fc72981339429443f3f2fe645ceefa43c3799e751a0570783ce8b",
+    "ventura-office-corners-plan.mjs": "184b3dd5750cbbdbc3c4c985068ee94c2f9772c3040892702fa4f3cbb514fd90",
+    "ventura-office-corners.mjs": "b7e23cb2f20efc4ca4914f03c589f47ea3ebf9fb7463faaf9a3de011dfaf0534",
+    "ventura-trail.mjs": "832247ceaef803ec7dd941f43ba8da3090fe0774d99c24ac8955d8269a3090d4",
+    "visits.mjs": "cf3c72d2122da44353114320aa358c1b0d4df24bda6a7599b09b8bd8804fe766",
+    "walk.mjs": "972e8078b2fb81131ff195074d64054c2781663917bcab74a0015c46c53b37b9",
+    "wheel-walk.mjs": "3e5c49151f855905965f599419ab39aabd4aa17e7d0d3f9c04086424a6618c38",
+    "wilderness-plan.mjs": "32f5d12824d829a8c358b1ad822f682f76e11725b191ff250a3c048208b1ba25",
+    "wilderness-settlement.mjs": "5bddd52e6d7597586958348a57c9cb5a4f8672eef35f861bb8ade6162f8afed1",
+    "wilderness.mjs": "df31dc7f25859c65e549791b211ca84dfb865c197a77ce51ed8bdb7de688de51",
+    "window-ad-data.mjs": "097f466ba51eca9dc5e8d4661130a8ddd49ef70650739c0ad232413f76b10c45",
+    "window-artwork.mjs": "a0e785345d2edc80b550b10ffb19b2e6c9a251c5136572091ad92643f02d99af",
+    "window-booth.mjs": "0fb1a2ca239efee8de2d77eeb6bd8f0046a4bc5d3622d8e599c3cfc3f6342712",
+    "window-cover-data.mjs": "7b48c81f12438e2ad638d1547d3fb29a7328d32a2f2d077e90573a1a0aa5589a",
+    "window-display-fit.mjs": "dc46294e261259be978723d6e6314e425a311bb5f47f49b90d591ed01602e74c",
+    "window-merchandise.mjs": "42f872faa98c6cd41b8c07a65ef9162e0b50013250b90162d9aae9ade1c7b969",
+    "world-damage.mjs": "9aa8620c6e9272d7119ad3ad1e032b982ff53082d70688561748bfd2ffb8378c"
+  },
+  "sourceAssets": {
+    "vendor/shop-type/court-block.woff": "3f8b11595264675e28bfd0b3ecefb3f3b51e4d4fc6ab4f8f098bf02945b1c4f5",
+    "vendor/shop-type/court-script.woff": "882d7382d924b851aea4be70e088078f0899130c2802820154f294cae9c3ad18",
+    "vendor/shop-type/court-geometric.woff": "a456244cab98f95aa504d5539fa478c7a2e0aede4b4f664115feffe1789f43db",
+    "toy-art/toy-packages.webp": "5f024bfbf2e1c8ae796734b9b9b133b42fa2408f6977e4e294ca1d04c8fde911",
+    "comic-art/comic-covers.webp": "0e1c635949163f5de6cf38d9f9ffc73027bb41855f2fdf70098f2800a95c442a",
+    "game-art/game-covers.webp": "8865adba0407bac3cd4c8b051ee47d52b820b985386cc297c79b6fabf266fea7",
+    "game-art/nes-boxes.webp": "c4616f6033eb8182a580c279ff6a75e4eb222b9125ad3171eea08ff83c271f67",
+    "music-art/licorice-albums.webp": "2515cbe6bbd02a76e9b6269b3159ea6d6b3ead091ec62e680dc25e355c79a23e",
+    "music-art/album-covers.webp": "02e49ab9000682c5b43ea66589b6fefed1ac3a0fd4a833eacb89e6f18ad7b2a0",
+    "game-art/game-screens.webp": "1731d4f65b470049a82429069d7abecd3e1fceb86defe13ae25f5f4cfd24e20d",
+    "window-art/radioshack-catalog-1980.webp": "195d289d650f9ff1cee35412dbcc84c76fd0985d71274056f56240574ffdd653",
+    "window-art/radioshack-catalog-1990.webp": "f40ad3bcce487cb1910af3e356084104ec9e1bfc3f42d0b97b3c4af1da57adcb",
+    "window-art/software-etc-sega-1992.webp": "ea1220ceb3c0170eb4471f09a7edf897f01350e349bb7a75ae8f3fc61060a32b",
+    "window-art/software-etc-genesis-1994.webp": "e2c1e867d37f1b0f9c2696e678ad4171370ee5658260878ccb8058cce60353c2",
+    "window-art/radioshack-trs80-color-1980s.webp": "a7249d78864c56e05eb60acd70a90336be30713b7770169292bf3ce6db397115",
+    "window-art/covers-1.webp": "ae2d6fff9f62539b1781b7f8b9c0fa7b2f231cda2842a99dd6dc8ed8faac8320",
+    "window-art/covers-2.webp": "a2b59eff2580343bc921b201723035a1aa0f4ac429ee28b46ce6bd2c3536f9d3",
+    "window-art/commodore64-promo-1980s.webp": "da9d710fbd3ec9447abb50c2678c17437f265e5ed67c142a9e514c3b01d7c8ed",
+    "cinema-art/posters.webp": "54ade7fee08c4de7c848f64ce8c7929a23b71ad87a63cc8a64fcd2cedb64d5fd",
+    "billboard-images/karate.webp": "b2a44a27a83747f8c30caf40897f2013fa32f442b5bba438c3176f2598d05ceb",
+    "billboard-images/angelyne.webp": "2f60992c1357833b0ca52524bec57d2bdb426db2966847575dc085beb986dbb9",
+    "billboard-images/power-106.webp": "5f1e8cb4418ff863314a719be46fe3b2d879072dce89938031fb2a12a9a314b1",
+    "billboard-images/universal.webp": "6ee0644df0d32d76d8bab9718352f3fce703bbc143202208cdce42436f3943cb",
+    "billboard-images/cadillac.webp": "b6c7e03192c6065ddd6df4119e68e9c0a1f0894d2acea3daf92ffc8f0bba0df0",
+    "billboard-images/secession.webp": "dbbf925ba9d1a766389d04bd542ed3229f548ef7071fd6f73eacc9a48792ad8d",
+    "billboard-images/gta-sherman-oaks.webp": "cfbdcbaee119f866b4f1422449ae9ef931adf4dc0297de411d8b1aa012503413",
+    "artwork/pioneer-chicken-sign.webp": "63542b10f265c56d050bc80f1db0fabc3f309c87d1055d7cbb8d0f1f2cdd61e0",
+    "valley-college-art/institutional.png": "4277974989d5c7160d68bda35404a6a1d6d556e6a57d864183222306eee5ef15",
+    "valley-college-art/athletics.jpeg": "8d7d2febb01210d160086cb087f6afeb752ab649047fad70e2c88c356297579c",
+    "artwork/st-cyril-ornament.webp": "3e3d35ac294b64f2e0e673ff58092c88592d30683ff4c7d905701dc48e8875a2",
+    "photo-views/galleria-title.webp": "2f8cda4ef31cb85c1d79d7f1034fb96466fc978c5eee1025ba2bf11d9d8bd962",
+    "vehicle-art/vehicle-badges.webp": "64dda6e3fec5d6851807856c302f8329a376a877ecb735ac20a3095302edb3f2",
+    "vehicle-art/montana-realty.jpeg": "9c103fa1ff5fa998ad6c51de1ae6914259499f8ef3e6763e43858cf45ce48185"
+  },
+  "focusedBadgeChecks": {
+    "version": 1,
+    "artwork": {
+      "atlasFile": "dist/vehicle-art/vehicle-badges.webp",
+      "atlasSha256": "64dda6e3fec5d6851807856c302f8329a376a877ecb735ac20a3095302edb3f2",
+      "dimensions": [
+        1030,
+        520
+      ],
+      "encodedBytes": 158702,
+      "decodedRgbaBytes": 2142400,
+      "gutterPixels": 53296,
+      "sourceManifestSha256": "6f5543fa4d4be796486e4c8785e9e7bb3b93ee547be060da3321b0f13b23292e",
+      "buildReceiptSha256": "5d94664c057ea9a81387af9697ac8470f2d8edf6a13b7c1db459cc615b7de498",
+      "sprites": [
+        {
+          "id": "ghostbusters",
+          "rect": [
+            4,
+            4,
+            512,
+            440
+          ],
+          "sourceSha256": "4bd1f9941eabaf6c5c8198926fb3386546137cabfcbe8dd0511f30d96662b191",
+          "spriteRgbaSha256": "e7e5a99ce4a86020115ff1821d33b04f28dbea3cd58e786c54ea5fcb687d0c5b",
+          "redPixels": 67056,
+          "whitePixels": 57625,
+          "transparentPixels": 87686
+        },
+        {
+          "id": "autobot",
+          "rect": [
+            524,
+            4,
+            502,
+            512
+          ],
+          "sourceSha256": "e3bf4b5e2cfe72665628d22a73e99f131ce3758b97c94f50d962c3c3a621cdf2",
+          "spriteRgbaSha256": "2029e6b5afdeab51741b6d96169c28991481a07a983c5131a3a0caf290903f57",
+          "redPixels": 141150,
+          "whitePixels": 57469,
+          "transparentPixels": 51696
+        }
+      ],
+      "controllerRedraw": true
+    },
+    "scenarios": [
+      {
+        "scenario": "pending",
+        "state": "pending",
+        "imageRequests": 1,
+        "sharedBadgeMaterials": 1,
+        "sharedBadgeTextures": 1,
+        "textureUploadsScheduled": 0,
+        "eraChecks": 12,
+        "clearRays": 0,
+        "faces": [
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "driver door",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.6999999582767487,
+              0.6015624403953552
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "passenger door",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.6999999582767487,
+              0.6015624403953552
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "rear hatch",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.5,
+              0.4296875
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "driver cab",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              0.4510159492492676,
+              0.46000003814697266
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "driver trailer",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              1.0098828077316284,
+              1.0299999713897705
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "passenger cab",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              0.4510159492492676,
+              0.46000003814697266
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "passenger trailer",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              1.0098828077316284,
+              1.0299999713897705
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "modelGeometry": [
+          {
+            "vehicleId": "ecto-1",
+            "meshes": 3,
+            "triangles": 4998,
+            "geometryBytes": 404928,
+            "bounds": [
+              [
+                -1.149999976158142,
+                5.551115123125783e-17,
+                -3.316999912261963
+              ],
+              [
+                1.149999976158142,
+                3.0436878204345703,
+                3.253000020980835
+              ]
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "meshes": 3,
+            "triangles": 5308,
+            "geometryBytes": 430068,
+            "bounds": [
+              [
+                -1.5859999656677246,
+                0,
+                -6.453000068664551
+              ],
+              [
+                1.5859999656677246,
+                3.8575000762939453,
+                6.480000019073486
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "scenario": "failed",
+        "state": "failed",
+        "imageRequests": 1,
+        "sharedBadgeMaterials": 1,
+        "sharedBadgeTextures": 1,
+        "textureUploadsScheduled": 0,
+        "eraChecks": 12,
+        "clearRays": 0,
+        "faces": [
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "driver door",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.6999999582767487,
+              0.6015624403953552
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "passenger door",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.6999999582767487,
+              0.6015624403953552
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "rear hatch",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.5,
+              0.4296875
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "driver cab",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              0.4510159492492676,
+              0.46000003814697266
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "driver trailer",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              1.0098828077316284,
+              1.0299999713897705
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "passenger cab",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              0.4510159492492676,
+              0.46000003814697266
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "passenger trailer",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              1.0098828077316284,
+              1.0299999713897705
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "modelGeometry": [
+          {
+            "vehicleId": "ecto-1",
+            "meshes": 3,
+            "triangles": 4998,
+            "geometryBytes": 404928,
+            "bounds": [
+              [
+                -1.149999976158142,
+                5.551115123125783e-17,
+                -3.316999912261963
+              ],
+              [
+                1.149999976158142,
+                3.0436878204345703,
+                3.253000020980835
+              ]
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "meshes": 3,
+            "triangles": 5308,
+            "geometryBytes": 430068,
+            "bounds": [
+              [
+                -1.5859999656677246,
+                0,
+                -6.453000068664551
+              ],
+              [
+                1.5859999656677246,
+                3.8575000762939453,
+                6.480000019073486
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "scenario": "wrong-size",
+        "state": "failed",
+        "imageRequests": 1,
+        "sharedBadgeMaterials": 1,
+        "sharedBadgeTextures": 1,
+        "textureUploadsScheduled": 0,
+        "eraChecks": 12,
+        "clearRays": 0,
+        "faces": [
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "driver door",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.6999999582767487,
+              0.6015624403953552
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "passenger door",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.6999999582767487,
+              0.6015624403953552
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "rear hatch",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.5,
+              0.4296875
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "driver cab",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              0.4510159492492676,
+              0.46000003814697266
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "driver trailer",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              1.0098828077316284,
+              1.0299999713897705
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "passenger cab",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              0.4510159492492676,
+              0.46000003814697266
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "passenger trailer",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              1.0098828077316284,
+              1.0299999713897705
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "modelGeometry": [
+          {
+            "vehicleId": "ecto-1",
+            "meshes": 3,
+            "triangles": 4998,
+            "geometryBytes": 404928,
+            "bounds": [
+              [
+                -1.149999976158142,
+                5.551115123125783e-17,
+                -3.316999912261963
+              ],
+              [
+                1.149999976158142,
+                3.0436878204345703,
+                3.253000020980835
+              ]
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "meshes": 3,
+            "triangles": 5308,
+            "geometryBytes": 430068,
+            "bounds": [
+              [
+                -1.5859999656677246,
+                0,
+                -6.453000068664551
+              ],
+              [
+                1.5859999656677246,
+                3.8575000762939453,
+                6.480000019073486
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "scenario": "ready",
+        "state": "ready",
+        "imageRequests": 1,
+        "sharedBadgeMaterials": 1,
+        "sharedBadgeTextures": 1,
+        "textureUploadsScheduled": 1,
+        "eraChecks": 12,
+        "clearRays": 63,
+        "faces": [
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "driver door",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.6999999582767487,
+              0.6015624403953552
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "passenger door",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.6999999582767487,
+              0.6015624403953552
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "ecto-1",
+            "badge": "ghostbusters",
+            "part": "rear hatch",
+            "rect": [
+              4,
+              4,
+              512,
+              440
+            ],
+            "size": [
+              0.5,
+              0.4296875
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "driver cab",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              0.4510159492492676,
+              0.46000003814697266
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "driver trailer",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              1.0098828077316284,
+              1.0299999713897705
+            ],
+            "normal": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "passenger cab",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              0.4510159492492676,
+              0.46000003814697266
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "badge": "autobot",
+            "part": "passenger trailer",
+            "rect": [
+              524,
+              4,
+              502,
+              512
+            ],
+            "size": [
+              1.0098828077316284,
+              1.0299999713897705
+            ],
+            "normal": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "modelGeometry": [
+          {
+            "vehicleId": "ecto-1",
+            "meshes": 3,
+            "triangles": 4998,
+            "geometryBytes": 404928,
+            "bounds": [
+              [
+                -1.149999976158142,
+                5.551115123125783e-17,
+                -3.316999912261963
+              ],
+              [
+                1.149999976158142,
+                3.0436878204345703,
+                3.253000020980835
+              ]
+            ]
+          },
+          {
+            "vehicleId": "optimus-prime",
+            "meshes": 3,
+            "triangles": 5308,
+            "geometryBytes": 430068,
+            "bounds": [
+              [
+                -1.5859999656677246,
+                0,
+                -6.453000068664551
+              ],
+              [
+                1.5859999656677246,
+                3.8575000762939453,
+                6.480000019073486
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "CPU geometry, source decoding and lifecycle checks do not measure physical-device GPU timing."
+    ]
+  },
+  "vehicleModelChecks": {
+    "version": 1,
+    "checks": [
+      {
+        "check": "tools/check-movie-vehicles.mjs",
+        "exitCode": 0,
+        "output": "Film vehicles passed: 6 pickup/drive/brake/exit/reentry trips, 6 full-body bumper stops, reachable west tunnel approach, and clear rear-tower placement.\nParking headroom passed: 45 size-specific approaches to garage slabs, low headers, the first ramp and P1 beams; natural landscape remains clear.\nVan parking routes passed: first north-garage ascent and full P1 ramp/turn/aisle with safe exits in all three built eras.\nVisible models passed: one shared-material body each, only tagged source-badge additions, collision bounds enclosing all geometry, and only the DeLorean visible in the 1880s.\n[{\"name\":\"Ghostbusters Ecto-1\",\"meshes\":3,\"triangles\":4998,\"geometryBytes\":404928,\"textures\":1},{\"name\":\"A-Team van\",\"meshes\":1,\"triangles\":1928,\"geometryBytes\":156168,\"textures\":0}]\n"
+      },
+      {
+        "check": "tools/check-optimus-prime.mjs",
+        "exitCode": 0,
+        "output": "Optimus access and driving passed: cab-specific entry, both door exits, trailer rejection, actual smash-through movement, full bumper/headroom controls, and lot-to-Ventura turns in all three developed eras.\n{\"accessChecks\":3,\"clearanceChecks\":6,\"smashChecks\":6,\"meshes\":3,\"triangles\":5308,\"geometryBytes\":430068,\"textures\":1,\"cameraVisibleFractions\":[1,1],\"cameraPoses\":[{\"id\":\"optimus-player-chase-4x3\",\"vehicleId\":\"optimus-prime\",\"era\":\"brick\",\"home\":[1000,500],\"eye\":[252.2135,6.241314999999999,94.55],\"look\":[266.65,1.6475,94.55],\"fov\":69,\"aspect\":1.3333333333333333,\"near\":0.14,\"far\":2250,\"area\":\"outdoor\",\"mode\":\"day\",\"lensShift\":0,\"visibleVertexFraction\":1},{\"id\":\"optimus-player-chase-16x9\",\"vehicleId\":\"optimus-prime\",\"era\":\"brick\",\"home\":[1000,500],\"eye\":[252.2135,6.241314999999999,94.55],\"look\":[266.65,1.6475,94.55],\"fov\":69,\"aspect\":1.7777777777777777,\"near\":0.14,\"far\":2250,\"area\":\"outdoor\",\"mode\":\"day\",\"lensShift\":0,\"visibleVertexFraction\":1}],\"cameraSourceSha256\":\"e41bed7cbff8349db0bf00dcde34d532401f6344f15eee59ad386e34c84056f4\"}\n"
+      },
+      {
+        "check": "tools/check-hidden-vehicles.mjs",
+        "exitCode": 0,
+        "output": "Hidden vehicle access passed: 15 road-to-door walks, 15 pickup/drive/brake/exit/reentry trips, 15 end exits, and 24 full-body bumper stops.\nDiscovery and rendering passed: no directory/map destinations, one shared-material body each, only tagged source-badge additions, full geometry enclosed by body dimensions, and hidden vehicles absent from the 1880s.\n[{\"name\":\"Teenage Mutant Ninja Turtles Party Wagon\",\"meshes\":1,\"triangles\":3804,\"geometryBytes\":308124,\"textures\":0},{\"name\":\"Ferris Bueller\u2019s Ferrari\",\"meshes\":1,\"triangles\":5392,\"geometryBytes\":436752,\"textures\":0},{\"name\":\"Knight Rider KITT\",\"meshes\":1,\"triangles\":1730,\"geometryBytes\":140130,\"textures\":0},{\"name\":\"1989 Batmobile\",\"meshes\":1,\"triangles\":4012,\"geometryBytes\":324972,\"textures\":0},{\"name\":\"Optimus Prime \u00b7 cartoon truck\",\"meshes\":3,\"triangles\":5308,\"geometryBytes\":430068,\"textures\":1}]\n"
+      },
+      {
+        "check": "tools/check-vehicle-powers.mjs",
+        "exitCode": 0,
+        "output": "Vehicle powers passed: identity/reset state, automatic flat ghost with safe exits and map bounds, racing/tap tiers/braking/sweeps, ballistic KITT cooldown/collision/roof landings, and persistent truck passages used by ordinary cars.\n"
+      }
+    ],
+    "preexistingBaselineFailure": {
+      "commit": "c266fa41e5c0f202dc752b62af6b1327e4d8890d",
+      "check": "tools/check-optimus-prime.mjs",
+      "failure": "Obsolete bumper stop assertion for the current smash-capable truck; after correcting the physical control, missing current ceiling helper bindings in the camera fixture.",
+      "evidence": [
+        "optimus-baseline-check.json",
+        "optimus-baseline-corrected-check.json"
+      ],
+      "correction": "Retain identical-body unpowered bumper/headroom controls, assert actual truck smash movement, and execute current production camera/floor functions with actual imported helpers."
+    },
+    "runtimeSourceFilesMatchBadgeReceipt": true,
+    "checkToolSha256": {
+      "tools/check-vehicle-badges.mjs": "4eecd1747746c6b569aac436ed03df38cba819ab8597603432e9f759942b60d1",
+      "tools/check-movie-vehicles.mjs": "80a7d39f66bb5b1aa5c7effef869e2befe86145b0bcb090035d2bf4a668a611e",
+      "tools/check-optimus-prime.mjs": "f79e86ec8b1f493dc18733350eada802a4ea37f6faab11a3927cf06585ccfc65",
+      "tools/check-hidden-vehicles.mjs": "b484c35e15910e5ebdbe00710f7359623a2b5e2fda53d3f314b1503c369278dd",
+      "tools/check-vehicle-powers.mjs": "0bb9e1b1e3b376cc01d46b498d1e1c90c8918ed433bc705ba70717c325d37105"
+    }
+  },
+  "optimusChecks": {
+    "accessChecks": 3,
+    "clearanceChecks": 6,
+    "smashChecks": 6,
+    "meshes": 3,
+    "triangles": 5308,
+    "geometryBytes": 430068,
+    "textures": 1,
+    "cameraVisibleFractions": [
+      1,
+      1
+    ],
+    "cameraPoses": [
+      {
+        "id": "optimus-player-chase-4x3",
+        "vehicleId": "optimus-prime",
+        "era": "brick",
+        "home": [
+          1000,
+          500
+        ],
+        "eye": [
+          252.2135,
+          6.241314999999999,
+          94.55
+        ],
+        "look": [
+          266.65,
+          1.6475,
+          94.55
+        ],
+        "fov": 69,
+        "aspect": 1.3333333333333333,
+        "near": 0.14,
+        "far": 2250,
+        "area": "outdoor",
+        "mode": "day",
+        "lensShift": 0,
+        "visibleVertexFraction": 1
+      },
+      {
+        "id": "optimus-player-chase-16x9",
+        "vehicleId": "optimus-prime",
+        "era": "brick",
+        "home": [
+          1000,
+          500
+        ],
+        "eye": [
+          252.2135,
+          6.241314999999999,
+          94.55
+        ],
+        "look": [
+          266.65,
+          1.6475,
+          94.55
+        ],
+        "fov": 69,
+        "aspect": 1.7777777777777777,
+        "near": 0.14,
+        "far": 2250,
+        "area": "outdoor",
+        "mode": "day",
+        "lensShift": 0,
+        "visibleVertexFraction": 1
+      }
+    ],
+    "cameraSourceSha256": "e41bed7cbff8349db0bf00dcde34d532401f6344f15eee59ad386e34c84056f4"
+  },
+  "nativeScene": {
+    "era": "brick",
+    "environment": "ordinary",
+    "statistics": {
+      "meshes": 2115,
+      "instances": 5659,
+      "lineObjects": 0,
+      "draws": 7732,
+      "records": 1595,
+      "vertices": 5972328,
+      "triangles": 1990776,
+      "lineSegments": 0,
+      "textures": 307,
+      "artworkLoads": 29
+    },
+    "moduleCount": 345,
+    "assetCount": 33,
+    "manifestSha256": "2350c8e80fcb1cecc4135d1dc8bc5cfe3b0177fdb144a7b515c8dcf7a186cf27",
+    "sceneSha256": "97f69f5e78bd53362ddff4de83b8bb5cd7dc63e39a21ce380c4911a5dc7694eb",
+    "exporterSha256": "ff32e9ab4901f5afb8615d2edc9683cc78a12f1c75beb21cc6405e5b8b267ac8",
+    "geometryOutputs": {
+      "scene.bin": "0edc8e3e2368bda375f93ffc7c60323eab2323210b12e0a15b3e1692b53d0b7b",
+      "scene.json": "97f69f5e78bd53362ddff4de83b8bb5cd7dc63e39a21ce380c4911a5dc7694eb",
+      "lighting.json": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af"
+    },
+    "captures": {
+      "before": {
+        "schema": 1,
+        "scene": "/workspace/scratch/f6e302326911/release159-review/brick-title-scene",
+        "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "glesVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+        "depthBits": 24,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          1200,
+          720
+        ],
+        "diagnostics": {
+          "records": 1594,
+          "vertices": 5973270,
+          "triangles": 1991090,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "1e32529105ff856885422538ef34674533416a33a55c232dfd3918a8314bbf32",
+          "sceneJsonSha256": "47463fcd3cae9443e3111c78520f07796379aa5479e06c3ce0f249a07b012b3a",
+          "textures": 306
+        },
+        "manifest": {
+          "verified": true,
+          "manifestSha256": "59a5b3d889471e77e826ce381dd121a8d85d860b75f89e5c40ef45514c2b2881",
+          "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+          "era": "brick",
+          "files": {
+            "modules": 343,
+            "assets": 32,
+            "outputs": 309
+          }
+        },
+        "frames": [
+          {
+            "id": "ecto-driver",
+            "file": "/workspace/scratch/f6e302326911/release160-review/before/before-ecto-driver-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                -112.64999999999999,
+                2.7,
+                -98.30999999999999
+              ],
+              "look": [
+                -119.35,
+                1.4,
+                -105.71
+              ],
+              "fov": 53,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "e4c842f02efe264ec124e838b9b7684ef86a79e9f84cd6c0ac3358edbcba994d"
+          },
+          {
+            "id": "ecto-badge",
+            "file": "/workspace/scratch/f6e302326911/release160-review/before/before-ecto-badge-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                -116.35,
+                1,
+                -104.89
+              ],
+              "look": [
+                -118.30999999999999,
+                0.85,
+                -104.89
+              ],
+              "fov": 44,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "19495909772658ff57a5d69f795341d49411bff33c3b81be9422c5bcffd25a6c"
+          },
+          {
+            "id": "optimus-driver",
+            "file": "/workspace/scratch/f6e302326911/release160-review/before/before-optimus-driver-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                275.5,
+                5.1,
+                82.55
+              ],
+              "look": [
+                263.5,
+                1.9,
+                94.55
+              ],
+              "fov": 60,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "44d602964a3d4116e2a86bcf0e7076ee46eeeadbd072263a95d03bfbdbde1e9c"
+          },
+          {
+            "id": "optimus-trailer-badge",
+            "file": "/workspace/scratch/f6e302326911/release160-review/before/before-optimus-trailer-badge-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                262.3,
+                2.45,
+                90.05
+              ],
+              "look": [
+                262.3,
+                2.45,
+                93.21
+              ],
+              "fov": 47,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "7d656dc0cb961b7776e484161d54225cfe4d8928da2ae7bc640c34a19994eb87"
+          }
+        ],
+        "maskRegex": null,
+        "rendererSha256": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af",
+        "projection": "Separate float32 view/projection; production .14m near and2250m far unless camera overrides.",
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      },
+      "after": {
+        "schema": 1,
+        "scene": "/workspace/scratch/f6e302326911/release160-review/brick-scene",
+        "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "glesVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+        "depthBits": 24,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          1200,
+          720
+        ],
+        "diagnostics": {
+          "records": 1595,
+          "vertices": 5972328,
+          "triangles": 1990776,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "0edc8e3e2368bda375f93ffc7c60323eab2323210b12e0a15b3e1692b53d0b7b",
+          "sceneJsonSha256": "97f69f5e78bd53362ddff4de83b8bb5cd7dc63e39a21ce380c4911a5dc7694eb",
+          "textures": 307
+        },
+        "manifest": {
+          "verified": true,
+          "manifestSha256": "2350c8e80fcb1cecc4135d1dc8bc5cfe3b0177fdb144a7b515c8dcf7a186cf27",
+          "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+          "era": "brick",
+          "files": {
+            "modules": 345,
+            "assets": 33,
+            "outputs": 310
+          }
+        },
+        "frames": [
+          {
+            "id": "ecto-driver",
+            "file": "/workspace/scratch/f6e302326911/release160-review/after/after-ecto-driver-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                -112.64999999999999,
+                2.7,
+                -98.30999999999999
+              ],
+              "look": [
+                -119.35,
+                1.4,
+                -105.71
+              ],
+              "fov": 53,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "fd5dbd166b6a40f3483ec15e1adcd8cab2b131754ed5d2c32e32ae54524a4c13"
+          },
+          {
+            "id": "ecto-passenger",
+            "file": "/workspace/scratch/f6e302326911/release160-review/after/after-ecto-passenger-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                -126.05,
+                2.7,
+                -98.30999999999999
+              ],
+              "look": [
+                -119.35,
+                1.4,
+                -105.71
+              ],
+              "fov": 53,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "ed0a666e2beef15ada95ada73c6a18d7fb601f958dd43ddedf2641271f44917e"
+          },
+          {
+            "id": "ecto-rear",
+            "file": "/workspace/scratch/f6e302326911/release160-review/after/after-ecto-rear-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                -123.35,
+                2.2,
+                -113.21
+              ],
+              "look": [
+                -119.35,
+                1.35,
+                -106.71
+              ],
+              "fov": 49,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "c5348129176a42f92addba89e2513cf32872bcbc63f72d85b5dc662cdf808cab"
+          },
+          {
+            "id": "ecto-badge",
+            "file": "/workspace/scratch/f6e302326911/release160-review/after/after-ecto-badge-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                -116.35,
+                1,
+                -104.89
+              ],
+              "look": [
+                -118.30999999999999,
+                0.85,
+                -104.89
+              ],
+              "fov": 44,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "e24b4f4479ffc7fe1070c5036956e9238710969e6872e1354baf4fe3c3477c1c"
+          },
+          {
+            "id": "optimus-driver",
+            "file": "/workspace/scratch/f6e302326911/release160-review/after/after-optimus-driver-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                275.5,
+                5.1,
+                82.55
+              ],
+              "look": [
+                263.5,
+                1.9,
+                94.55
+              ],
+              "fov": 60,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "b743f00386732d28c60a3d3f133791763517501f627244d07c337dba8e2543ad"
+          },
+          {
+            "id": "optimus-passenger",
+            "file": "/workspace/scratch/f6e302326911/release160-review/after/after-optimus-passenger-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                275.5,
+                5.1,
+                106.55
+              ],
+              "look": [
+                263.5,
+                1.9,
+                94.55
+              ],
+              "fov": 60,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "420b42b50c0093f353b747c541c92a2bc9e4df882a313310ea8d353971cc7fa6"
+          },
+          {
+            "id": "optimus-cab-badge",
+            "file": "/workspace/scratch/f6e302326911/release160-review/after/after-optimus-cab-badge-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                267.45,
+                2.66,
+                91.05
+              ],
+              "look": [
+                267.45,
+                2.66,
+                93.33
+              ],
+              "fov": 39,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "7a15aeb8e643cf5a7dafc18ed4d4a22370b19537bc10680ee3776d6ff5b25a85"
+          },
+          {
+            "id": "optimus-trailer-badge",
+            "file": "/workspace/scratch/f6e302326911/release160-review/after/after-optimus-trailer-badge-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                262.3,
+                2.45,
+                90.05
+              ],
+              "look": [
+                262.3,
+                2.45,
+                93.21
+              ],
+              "fov": 47,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "c35d7b26617c999c2dd781bfe6f1822d4b5cb56319472c8c45075ddd85d3584d"
+          }
+        ],
+        "maskRegex": null,
+        "rendererSha256": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af",
+        "projection": "Separate float32 view/projection; production .14m near and2250m far unless camera overrides.",
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      },
+      "chase": {
+        "schema": 1,
+        "scene": "/workspace/scratch/f6e302326911/release160-review/brick-scene",
+        "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "glesVersion": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+        "depthBits": 24,
+        "renderSize": [
+          1920,
+          1080
+        ],
+        "outputSize": [
+          1200,
+          675
+        ],
+        "diagnostics": {
+          "records": 1595,
+          "vertices": 5972328,
+          "triangles": 1990776,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "0edc8e3e2368bda375f93ffc7c60323eab2323210b12e0a15b3e1692b53d0b7b",
+          "sceneJsonSha256": "97f69f5e78bd53362ddff4de83b8bb5cd7dc63e39a21ce380c4911a5dc7694eb",
+          "textures": 307
+        },
+        "manifest": {
+          "verified": true,
+          "manifestSha256": "2350c8e80fcb1cecc4135d1dc8bc5cfe3b0177fdb144a7b515c8dcf7a186cf27",
+          "distRoot": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist",
+          "era": "brick",
+          "files": {
+            "modules": 345,
+            "assets": 33,
+            "outputs": 310
+          }
+        },
+        "frames": [
+          {
+            "id": "optimus-player-chase-16x9",
+            "file": "/workspace/scratch/f6e302326911/release160-review/after/after-optimus-player-chase-16x9-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "eye": [
+                252.2135,
+                6.241314999999999,
+                94.55
+              ],
+              "look": [
+                266.65,
+                1.6475,
+                94.55
+              ],
+              "fov": 69,
+              "aspect": 1.7777777777777777,
+              "near": 0.14,
+              "far": 2250,
+              "area": "outdoor",
+              "mode": "day",
+              "lensShift": 0
+            },
+            "sha256": "fdcc4a7117785493fe64290bf874ae8010ebd760b4816d3f2a6e5c73fe7bc0ec"
+          }
+        ],
+        "maskRegex": null,
+        "rendererSha256": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+        "bindingsSha256": "f652458ca88d66f294d88ec951711304a1308884bd28d6ef4a289b80195a91ac",
+        "lightingSha256": "ddf6b8ef1f0ee43816f310167a45a91b1cf6d3e5fcf0bfb40e2256fb6fbf37af",
+        "projection": "Separate float32 view/projection; production .14m near and2250m far unless camera overrides.",
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      }
+    },
+    "independentVisualReview": {
+      "release": 160,
+      "reviewer": "/root/review_toy_art",
+      "result": "pass",
+      "scope": "Independent visual review of nine final native rendered frames. Native lighting approximation only; no browser or interactive behavior claim.",
+      "runtimeChanged": false,
+      "framesDirectory": "/workspace/scratch/f6e302326911/release160-review/after",
+      "reviewedCount": 9,
+      "vehicles": {
+        "ecto1": {
+          "result": "pass",
+          "assessment": "The sourced classic no-ghost artwork is complete and recognizable on both front doors and the rear. The asymmetric ghost and diagonal slash keep the intended outward-facing orientation on both sides. Transparent exterior regions show the vehicle paint with no opaque rectangle. Door trim and handles do not obscure the emblem. The rear emblem sits clearly above the separate ECTO-1 plate, with both intact.",
+          "reviewedFiles": [
+            "after-ecto-badge-day.png",
+            "after-ecto-driver-day.png",
+            "after-ecto-passenger-day.png",
+            "after-ecto-rear-day.png"
+          ]
+        },
+        "optimus": {
+          "result": "pass",
+          "assessment": "The classic red Autobot face and pale internal separators/keyline are complete and proportional on the cab and trailer. The cab decal clears the adjacent window, body trim and exhaust stack. The larger trailer emblem stays legible over the blue stripe without opaque background or missing edges. Both side views show plausible upright placements. The chase view retains the complete truck and rear doors, with no floating decal or visible body corruption; its direct rear angle naturally hides the side emblems.",
+          "reviewedFiles": [
+            "after-optimus-cab-badge-day.png",
+            "after-optimus-trailer-badge-day.png",
+            "after-optimus-driver-day.png",
+            "after-optimus-passenger-day.png",
+            "after-optimus-player-chase-16x9-day.png"
+          ]
+        }
+      },
+      "perFrame": [
+        {
+          "file": "after-ecto-badge-day.png",
+          "result": "pass",
+          "observation": "Complete source ghost, hands, circle and slash; transparent exterior, no rectangular patch or meaningful trim occlusion."
+        },
+        {
+          "file": "after-ecto-driver-day.png",
+          "result": "pass",
+          "observation": "Driver-side emblem reads at full-vehicle scale and sits on the intended door panel."
+        },
+        {
+          "file": "after-ecto-passenger-day.png",
+          "result": "pass",
+          "observation": "Passenger-side emblem remains upright with the same intended slash direction; no edge clipping."
+        },
+        {
+          "file": "after-ecto-rear-day.png",
+          "result": "pass",
+          "observation": "Rear badge is centered on the lower rear door, complete and separate from the readable ECTO-1 plate."
+        },
+        {
+          "file": "after-optimus-cab-badge-day.png",
+          "result": "pass",
+          "observation": "Classic G1 shape, narrow pale border and interior separators remain clear on red; neighboring stack does not cut the mark."
+        },
+        {
+          "file": "after-optimus-trailer-badge-day.png",
+          "result": "pass",
+          "observation": "Complete proportional red/pale emblem above the trailer stripe and ribbed panel with transparent outside silhouette."
+        },
+        {
+          "file": "after-optimus-driver-day.png",
+          "result": "pass",
+          "observation": "Cab and trailer badges sit plausibly on the driver side and remain visible at full-vehicle scale."
+        },
+        {
+          "file": "after-optimus-passenger-day.png",
+          "result": "pass",
+          "observation": "Both passenger-side badges remain upright and complete; no unexpected overlap with trim or wheels."
+        },
+        {
+          "file": "after-optimus-player-chase-16x9-day.png",
+          "result": "pass",
+          "observation": "Complete vehicle and clean rear doors in the driving camera; side emblems are naturally outside this direct rear sightline."
+        }
+      ],
+      "concreteIssues": [],
+      "sourceCaveat": "Visual approval concerns the approved actual classic artwork and its placement. It does not turn the modern Sony production EPS or modern G1 decal product graphic into a contemporaneous 1984 scan.",
+      "beforeComparisonRequired": false
+    },
+    "rootVisualReview": {
+      "result": "pass",
+      "framesReviewed": 9,
+      "findings": [
+        "Actual source artwork is clearly recognizable on both vehicles.",
+        "Both Ecto doors and the rear hatch are upright and clear of trim, stripe and plate.",
+        "Autobot white interior and narrow outline read on red cab and blue/gray trailer.",
+        "Both whole-vehicle sides retain existing silhouettes and details.",
+        "Normal Optimus 16:9 chase view keeps the entire truck in frame."
+      ]
+    }
+  },
+  "offlineExport": {
+    "file": "offline-160.html",
+    "bytes": 76836299,
+    "sha256": "4fa4fe0103853f1d29204e424c41c62c91a5f0a2c9cb2ea64822d9c1ac51cefc",
+    "exactVehicleAtlasEmbedded": true,
+    "embedding": "Image data URI inside the base64-encoded vehicle-badge-data module in the import map.",
+    "exporterChanged": false,
+    "deployed": false
+  },
+  "preview": {
+    "file": "tools/reference/vehicle-badges-160-preview.jpg",
+    "sha256": "dcbeb0f3b794f3c417a61518ab0dc55ef2435ada4590d579bf7e12b6280047cc",
+    "bytes": 211333,
+    "size": [
+      1600,
+      1224
+    ],
+    "method": "Matching native cameras, original before/after captures, resized into labeled comparison."
+  },
+  "preservedBehavior": [
+    "Vehicle homes, identities, body dimensions, collision envelopes and driving powers.",
+    "Visibility in all three developed eras and existing absence in the 1880s.",
+    "Current special-vehicle discovery and entry/exit behavior.",
+    "Release 159 movie-screen slideshow and earlier storefront improvements."
+  ],
+  "limitations": [
+    "Native scene captures use software GLES and approximate Lambert/ACES lighting without local shadows.",
+    "This is not a browser GPU, physical-device frame-rate or VRAM benchmark.",
+    "Source provenance records later source files of classic marks, not archival 1984 decal scans."
+  ]
+}

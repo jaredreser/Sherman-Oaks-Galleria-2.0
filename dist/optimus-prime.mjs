@@ -1,8 +1,10 @@
 import * as T from './vendor/three.module.min.js';
 import {metalwork} from './movie-vehicles.mjs';
+import {addVehicleBadges} from './vehicle-badges.mjs';
 
 // A static cartoon cab-over truck and trailer. Local -Z is the front and y=0
-// is tire contact. The whole rig uses one shared vertex-colored material.
+// is tire contact. The rig's body uses the shared vertex-colored material;
+// four original Autobot emblems share the small vehicle-badge texture.
 const ink={red:0xd52b32,redLight:0xf0443d,redDark:0x9c202d,blue:0x174dbe,
  blueLight:0x3977e0,blueDark:0x143374,steel:0xc8d2db,light:0xe5ebeb,
  shade:0x879aa9,dark:0x263844,rubber:0x18212a,glass:0x65c6e6,sky:0xa0e8ee,
@@ -35,7 +37,7 @@ function robotBadge(b,side,z,y,size,x){
  p([[-.10,-.30],[0,-.37],[.10,-.30],[.07,-.43],[-.07,-.43]],ink.light,.005);
 }
 
-function cabHull(b){
+function cabHull(b,badges=b){
  // Raise the lower edge over the front tires instead of burying the wheels
  // in a solid rectangular cab. The roof has softly chamfered front corners.
  const rows=[[-6.15,.66,1.98,1.20],[-5.91,.66,2.00,1.23],[-5.80,.81,2.00,1.24],
@@ -73,7 +75,7 @@ function cabHull(b){
   b.rod([side*1.30,1.27,-3.61],[side*1.30,2.46,-3.61],.14,ink.shade,10);
   b.rod([side*1.30,3.72,-3.61],[side*1.30,3.79,-3.57],.105,ink.steel,10);
   b.disk([side*1.30,3.796,-3.565],[0,.88,.47],.077,ink.dark,10);
-  robotBadge(b,side,-3.95,2.66,.46,1.222);
+  robotBadge(badges,side,-3.95,2.66,.46,1.222);
  }
  // Bold twin windshields and the silver mouth-like grille define the cab.
  for(const side of [-1,1]){
@@ -96,7 +98,7 @@ function cabHull(b){
  for(const x of [-.91,-.455,0,.455,.91])b.box(x,3.34,-5.99,.13,.12,.17,ink.amber);
 }
 
-function trailer(b){
+function trailer(b,badges=b){
  const front=-2.34,rear=6.31,mid=(front+rear)/2;
  b.box(0,2.51,mid,2.54,2.55,rear-front,ink.steel);
  b.box(0,3.82,mid,2.57,.075,rear-front+.04,ink.light);
@@ -111,7 +113,7 @@ function trailer(b){
   for(let i=0;i<8;i++)b.box(side*1.339,1.385,front+.33+i*1.11,.015,.047,.25,i%2?ink.red:ink.light);
   for(const z of [front+.12,mid,rear-.12])b.box(side*1.325,1.31,z,.025,.095,.15,ink.amber);
   for(const z of [front+.02,rear-.02])b.box(side*1.288,2.53,z,.065,2.48,.075,ink.light);
-  robotBadge(b,side,1.20,2.45,1.03,1.335);
+  robotBadge(badges,side,1.20,2.45,1.03,1.335);
   b.box(side*.91,.59,4.95,.19,.14,2.90,ink.blueDark);
   b.box(side*1.09,.56,6.27,.45,.78,.055,ink.rubber);
  }
@@ -132,7 +134,7 @@ function trailer(b){
 
 export function createOptimusPrime(material){
  const root=new T.Group();root.name='Optimus Prime';root.rotation.order='YXZ';
- const b=metalwork(material);
+ const b=metalwork(material),badges=metalwork(material),fallback=new T.Group();
  // The blue tractor chassis, rear mudguards, and fixed fifth-wheel coupling.
  for(const x of [-.48,.48])b.box(x,.80,-2.91,.20,.34,6.20,ink.blue);
  b.box(0,.90,-.99,2.28,.26,2.38,ink.blue);
@@ -141,7 +143,7 @@ export function createOptimusPrime(material){
   b.box(side*1.045,.58,-.39,.59,.83,.06,ink.blueDark);
  }
  b.rod([0,1.04,-1.80],[0,1.16,-1.80],.52,ink.dark,16);
- cabHull(b);trailer(b);
+ cabHull(b,badges);trailer(b,badges);
  const wheelCenters=[];
  function wheel(side,z,x,width){truckWheel(b,side,z,x,width);wheelCenters.push([side*x,.54,z])}
  for(const side of [-1,1]){
@@ -150,6 +152,11 @@ export function createOptimusPrime(material){
   for(const z of [3.48,4.76,5.94])wheel(side,z,1.105,.42);
  }
  b.finish(root);
+ badges.finish(fallback);
+ addVehicleBadges(root,[-1,1].flatMap(side=>[
+  {badge:'autobot',part:side<0?'driver cab':'passenger cab',position:[side*1.235,2.66,-3.95],normal:[side,0,0],maxWidth:.46,maxHeight:.46},
+  {badge:'autobot',part:side<0?'driver trailer':'passenger trailer',position:[side*1.348,2.45,1.20],normal:[side,0,0],maxWidth:1.03,maxHeight:1.03}
+ ]),fallback);
  root.userData.wheelCount=wheelCenters.length;
  root.userData.wheelCenters=wheelCenters;
  root.userData.cabDoorZ=-4.6;

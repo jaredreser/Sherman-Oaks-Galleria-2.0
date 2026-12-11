@@ -10,6 +10,7 @@ import {hiddenVehicleHomes} from '../dist/hidden-vehicles-plan.mjs';
 import {fashionSquareFerrariParking} from '../dist/fashion-square-plan.mjs';
 import {createMotorcars} from '../dist/motorcars.mjs';
 import {createDriveState,advanceCar,carBody,carContains,carExitPoint,canEnterCar,nearestParkedCar,fleetHomes} from '../dist/driving.mjs';
+import {inspectVehicleModel} from './check-vehicle-badges.mjs';
 
 const eras=['brick','photo','modern'],tick=1/60;
 const approaches=new Map([
@@ -140,8 +141,8 @@ for(const era of eras){
  assert.deepEqual(fleet,initial,'Testing one discovered vehicle must not move another parked car');
 }
 
-// The DeLorean already uses one small dashboard canvas. Hidden models must
-// reuse the ordinary fleet material and add no canvas or texture allocations.
+// The DeLorean already uses one small dashboard canvas. Bodies retain the
+// shared fleet material; only Optimus's tagged badge mesh may use the atlas.
 let canvases=0;
 globalThis.document={createElement(tag){
  assert.equal(tag,'canvas');canvases++;
@@ -153,20 +154,9 @@ assert(ordinary,'The ordinary fleet must provide the shared vehicle material');
 const roots=hiddenVehicleHomes.map(home=>{
  const root=fleet.getObjectByName(home.name);assert(root,home.name+' has no visible model');
  assert(root.visible);assert.equal(root.rotation.order,'YXZ');
- const meshes=[];root.traverse(n=>{assert(!n.isLight,'Hidden models must not add dynamic lights');if(n.isMesh)meshes.push(n)});
- assert.equal(meshes.length,1,'Each hidden model must use a single merged mesh');
- const mesh=meshes[0],geometry=mesh.geometry;
- assert.equal(mesh.material,ordinary.material,'Hidden models must share the ordinary fleet material');
- for(const value of Object.values(mesh.material))assert(!value?.isTexture,'Hidden models must not add textures');
- for(const attribute of Object.values(geometry.attributes))assert(attribute.array.every(Number.isFinite),'Mesh attributes must be finite');
- geometry.computeBoundingBox();const box=geometry.boundingBox,body=home.body;
- assert(box.min.y>=-.001&&box.max.y<=body.height+.001,home.name+' visible height exceeds its collision profile');
- assert(Math.abs(box.min.y)<.001,home.name+' tires must contact y=0');
- assert(Math.max(Math.abs(box.min.x),Math.abs(box.max.x))<=body.halfWidth+.001,home.name+' visible width exceeds its collision profile');
- assert(Math.max(Math.abs(box.min.z),Math.abs(box.max.z))<=body.halfLength+.001,home.name+' visible bumpers exceed its collision profile');
- const triangles=(geometry.index?.count??geometry.attributes.position.count)/3;
- const bytes=Object.values(geometry.attributes).reduce((sum,a)=>sum+a.array.byteLength,0)+(geometry.index?.array.byteLength??0);
- stats.push({name:home.name,meshes:1,triangles,geometryBytes:bytes,textures:0});return root;
+ const checked=inspectVehicleModel(root,ordinary.material,{body:home.body,badges:home.id==='optimus-prime'});
+ assert(Math.abs(checked.bounds.min.y)<.001,home.name+' tires must contact y=0');
+ stats.push({name:home.name,meshes:checked.meshes.length,triangles:checked.triangles,geometryBytes:checked.geometryBytes,textures:checked.textures.length});return root;
 });
 assert.equal(canvases,1,'Only the existing DeLorean dashboard should allocate a canvas');
 assert(stats.reduce((sum,s)=>sum+s.geometryBytes,0)<2_000_000,'Five hidden vehicles must stay below 2 MB of vertex attributes');
@@ -183,5 +173,5 @@ for(const era of eras){
  motors.setWilderness(false);for(const root of roots)assert(root.visible,'Returning from the 1880s must restore all five discoveries');
 }
 console.log(`Hidden vehicle access passed: ${walks} road-to-door walks, ${trips} pickup/drive/brake/exit/reentry trips, ${endExits} end exits, and ${bumperChecks} full-body bumper stops.`);
-console.log('Discovery and rendering passed: no directory/map destinations, one shared-material mesh each, no added textures or dynamic lights, full geometry enclosed by body dimensions, and hidden vehicles absent from the 1880s.');
+console.log('Discovery and rendering passed: no directory/map destinations, one shared-material body each, only tagged source-badge additions, full geometry enclosed by body dimensions, and hidden vehicles absent from the 1880s.');
 console.log(JSON.stringify(stats));

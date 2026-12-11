@@ -9,7 +9,16 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Pacific Four screen slideshow (release 159)
+## Current update: Source artwork on the special vehicles (release 160)
+
+- `vehicle-badge-data.mjs` records the two exact artwork rectangles in `vehicle-art/vehicle-badges.webp` (1030 by 520, lossless, 158,702 bytes). `tools/build-vehicle-badges.py` and the source/asset receipts preserve URLs, hashes, original colors, transparent exteriors and the light Autobot interior/keyline.
+
+- `vehicle-badges.mjs` supplies one shared local source texture and material for three Ghostbusters emblems on Ecto-1 and four Autobot emblems on Optimus. Each model retains one merged body plus one merged decal mesh. Source dimensions determine the aspect; both side orientations and the rear face retain upright readable UVs.
+- Original geometric emblems are isolated in one fallback mesh per model. They remain visible while the source is pending or fails validation, and hide on successful decode. The source loads once, causes one `galleria:vehicle-artwork` refresh in `walk.mjs`, and adds no timers or animation.
+- `movie-vehicles.mjs` separates Ecto's markings from its body, stops the chrome strip at the door-logo edges and adds a rear hatch emblem above the lowered yellow ECTO-1 plate. `optimus-prime.mjs` separates only its four prior approximate faces. Driving profiles, fleet homes, powers, wheel centers and collision dimensions remain fixed.
+- `tools/native-review/vehicle-badges-160-cameras.mjs` creates offline QA camera poses at the actual fleet locations. The [receipt](tools/reference/vehicle-badges-160-checks.json) and [photographs](tools/reference/vehicle-badges-160-preview.jpg) document source and runtime checks, bounded resources, native image review and preserved driving behavior. The existing Optimus test's obsolete pre-smash stop expectation is corrected with an identical unpowered-body control plus actual powered movement; current camera helpers replace stale fixture bindings. Baseline failures are recorded separately from this visual change.
+
+## Previous update: Pacific Four screen slideshow (release 159)
 
 - `cinema-slideshow.mjs` drives the existing `showProjection` callback from the live animation loop. The original DOM `projected-title` image starts an eleven-picture, five-seconds-per-picture sequence, followed by `cinemaSlides` in supplied order. One loop takes 55 active seconds. The existing auditorium canvas, geometry and GPU texture are reused.
 - `cinema-slides-data.mjs` and ten local `cinema-slides/*.webp` files retain all supplied image bounds and native dimensions. Both floor plans are lossless; photo/collage files use quality88 WebP. New assets total 531,110 bytes. `tools/build-cinema-slides.py`, `cinema-slides-159-sources.json` and `cinema-slides-159.json` record full source hashes, ordering and compression.

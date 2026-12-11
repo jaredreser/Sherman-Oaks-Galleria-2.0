@@ -1,7 +1,19 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Pacific Four screen slideshow (release 159)
+## Source artwork on the special vehicles (release 160)
+
+Offline close-up photographs exposed two simplified markings: Ecto-1's geometric ghost and Optimus Prime's angular robot face. Both are replaced with locally stored source artwork: the classic Ghostbusters emblem from Sony's production EPS and the red Autobot insignia from a licensed car-sticker reference. Source records distinguish a later production file of the classic logo from an archival 1984 scan.
+
+- **Ecto-1:** the two front doors and rear hatch share the classic no-ghost emblem. Door brightwork stops at the logo edges, so it no longer crosses the ghost. The existing ECTO-1 plates have yellow backgrounds and dark lettering; the rear plate sits below the hatch badge.
+- **Optimus Prime:** the two cab sides and two trailer sides share the red Autobot insignia. Its white interior and narrow light edge remain visible against the cab paint and trailer stripe.
+- **Rendering:** all seven faces retain source proportions and outward-facing, upright UVs. One shared local image and material serve both models. Each vehicle keeps its merged body mesh and one static badge mesh. The previous geometric marks remain as a loading/error fallback and disappear after successful image decoding.
+
+`vehicle-badges.mjs` loads the compact local artwork once and asks the existing walk renderer for one refresh when it becomes ready. It adds no animation loop, interval or dynamic light. Vehicle identities, fleet homes, body dimensions, driving powers and discovery behavior remain unchanged. The existing offline exporter embeds the artwork with the rest of the game. The one lossless 1030 by 520 source atlas is **158,702 bytes**; it is stored with the game rather than fetched from a third-party image host. The [source manifest](tools/reference/vehicle-badges-160-sources.json), [asset receipt](tools/reference/vehicle-badges-160.json) and `tools/build-vehicle-badges.py` reproduce the source crops and transparent borders.
+
+The [release checks](tools/reference/vehicle-badges-160-checks.json) record source provenance, image readiness and failure handling, all seven placements, shared resources, full model bounds and preserved vehicle behavior. The [before-and-after photographs](tools/reference/vehicle-badges-160-preview.jpg) use the actual production geometry and matching cameras. Native lighting is approximate and physical-device frame rate is unmeasured.
+
+## Previous update: Pacific Four screen slideshow (release 159)
 
 The **Pacific Four movie screen now cycles through eleven pictures, holding each for five seconds**. The existing Back to the Sherman Oaks Galleria title remains the first picture, followed by the ten supplied images in their uploaded order. After 55 seconds of active playback, the sequence returns to the title. The same sequence plays in the 1980s and 1990s auditorium.
 

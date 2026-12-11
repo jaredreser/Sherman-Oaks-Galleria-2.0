@@ -571,6 +571,7 @@ $('gym-rope-action').onclick=useGymRope;
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,encinoOakModel,applyLighting,retrowaveEnvironment,model,lastArcadeFrame=-1,ready=false,first=true;
 let graphicsViewport=null,graphicsLifecycle=null,usingStillViews=false,cinemaSlideshow=null;
 window.addEventListener('galleria:billboard-texture',()=>{dirty=true});
+window.addEventListener('galleria:vehicle-artwork',()=>{dirty=true});
 window.addEventListener('galleria:stock-artwork',()=>{
  dirty=true;
  if(panel.open&&!$('stock-content').hidden&&browsing)showItem($('stock-select').selectedIndex);

@@ -1,7 +1,9 @@
 import * as T from './vendor/three.module.min.js';
+import {addVehicleBadges} from './vehicle-badges.mjs';
 
 // Small, static film tributes. Local -Z is the front bumper; the origin is at
-// ground level. Every colored part is baked into one mesh, without textures.
+// ground level. Colored body parts are baked into one mesh. Ecto's original
+// badge artwork is one separate static mesh sharing the small vehicle atlas.
 export function metalwork(material){
  const positions=[],colors=[],swatches=new Map();
  const up=new T.Vector3(0,1,0);
@@ -85,20 +87,23 @@ export function wheels(b,{halfTrack,front,rear,radius,whitewall=false,hub=0xbcc2
  }
 }
 
-function ghostBadge(b,sign,z,y){
+function ghostBadge(b,sign,z,y,size=1,rear=false){
  const x=1.048,red=0xd5232e,white=0xf8f6e9,black=0x20282c;
- const circle=(r,color,offset)=>b.disk([sign*(x+offset),y,z],[sign,0,0],r,color,28);
+ const normal=rear?[0,0,1]:[sign,0,0];
+ const point=(u,v,offset)=>rear?[u*size,y+v*size,z+offset]:[sign*(x+offset),y+v*size,z+u*size];
+ const face=(points,color,offset)=>b.polygon(points.map(([u,v])=>point(u,v,offset)),color,normal);
+ const circle=(r,color,offset)=>b.disk(point(0,0,offset),normal,r*size,color,28);
  circle(.325,black,0);circle(.304,red,.002);circle(.226,white,.004);
  // A simple raised-arms ghost silhouette, then the diagonal prohibition bar.
  const outline=[[-.13,-.21],[-.18,-.10],[-.29,-.06],[-.32,.01],[-.27,.04],[-.19,.02],[-.14,.08],[-.11,.18],
   [-.04,.235],[.05,.23],[.13,.17],[.16,.07],[.22,.04],[.30,.10],[.33,.05],[.27,-.04],[.18,-.05],[.15,-.18],[.05,-.14],[.00,-.23],[-.065,-.16]];
- b.side(sign,outline.map(([zz,yy])=>[z+zz,y+yy]),black,x+.007);
- b.side(sign,outline.map(([zz,yy])=>[z+zz*.88,y+yy*.88]),white,x+.009);
- for(const zz of [-.051,.047])b.disk([sign*(x+.012),y+.085,z+zz],[sign,0,0],.019,black,10);
- b.side(sign,[[z-.26,y+.205],[z-.205,y+.26],[z+.26,y-.205],[z+.205,y-.26]],red,x+.015);
+ face(outline,black,.007);
+ face(outline.map(([u,v])=>[u*.88,v*.88]),white,.009);
+ for(const u of [-.051,.047])b.disk(point(u,.085,.012),normal,.019*size,black,10);
+ face([[-.26,.205],[-.205,.26],[.26,-.205],[.205,-.26]],red,.015);
 }
 
-function ecto(b){
+function ecto(b,badges=b){
  const white=0xeeeae1,chrome=0xb8c5c9,dark=0x263339,black=0x19232a,red=0xc52632,glass=0x567a8a,blue=0x2a8ec9;
  // The stretched ambulance body has real cut-ups around the four whitewalls.
  const rows=[[-3.16,.43,1.03,.95],[-2.82,.38,1.08,1.015],[-2.45,.34,1.12,1.025],
@@ -123,7 +128,8 @@ function ecto(b){
   for(const z of [-1.56,-.21,1.15,2.67])b.line([[side*.991,1.18,z],[side*.991,1.91,z+.01]],.018,white);
   b.box(side*1.039,.95,-.38,.025,.042,.20,chrome);
   b.box(side*1.035,.94,1.0,.025,.042,.18,chrome);
-  b.line([[side*1.043,.87,-1.43],[side*1.043,.87,2.75]],.014,chrome);
+  // The door emblem occupies this strip; brightwork stops at its edges.
+  for(const [from,to] of [[-1.43,-1.19],[-.45,2.75]])b.line([[side*1.043,.87,from],[side*1.043,.87,to]],.014,chrome);
   b.line([[side*.995,1.11,-2.9],[side*1.041,1.115,1.45],[side*1.025,1.14,3.08]],.022,red);
   b.line([[side*1.041,.40,-1.46],[side*1.041,.40,1.43]],.026,chrome);
   // The Cadillac's rising rear fins and paired bullet tail lamps.
@@ -131,7 +137,7 @@ function ecto(b){
   b.line([[side*1.039,1.12,1.55],[side*1.039,1.27,2.19],[side*1.039,1.68,3.11]],.024,chrome);
   for(const y of [1.24,1.48])b.rod([side*.91,y,3.09],[side*.91,y,3.20],.072,red,12,.047);
   b.box(side*1.09,1.14,-1.40,.12,.12,.18,chrome);
-  ghostBadge(b,side,-.82,.85);
+  ghostBadge(badges,side,-.82,.80,.94);
  }
  b.polygon([[-.87,1.23,-1.67],[-.81,1.85,-1.305],[.81,1.85,-1.305],[.87,1.23,-1.67]],glass,[0,.4,-1]);
  b.line([[0,1.23,-1.684],[0,1.85,-1.319]],.012,chrome);
@@ -145,7 +151,9 @@ function ecto(b){
  }
  b.box(0,.43,-3.18,1.99,.15,.18,chrome);b.box(0,.44,3.13,2.02,.14,.16,chrome);
  for(const side of [-1,1])b.box(side*.62,.40,-3.245,.17,.26,.10,chrome);
- plate(b,'ECTO-1',-3.286,.63,.45,true);plate(b,'ECTO-1',3.222,.74,.45,false);
+ // Original Ecto plates are yellow; the rear plate sits below the hatch logo.
+ plate(b,'ECTO-1',-3.286,.63,.45,true,0xf2cd35);plate(b,'ECTO-1',3.222,.48,.45,false,0xf2cd35);
+ ghostBadge(badges,1,3.13,.87,.48/.65,true);
  wheels(b,{halfTrack:.953,front:-1.94,rear:1.92,radius:.39,whitewall:true});
  // Rack, rails, blue beacons, drums and hoses read at a distance without lights.
  for(const x of [-.76,.76]){
@@ -231,6 +239,14 @@ export function createMovieVehicle(profile,material){
  if(profile!=='Ecto-1'&&profile!=='A-Team van')throw new RangeError('Unknown movie vehicle: '+profile);
  const root=new T.Group();root.name=profile;root.rotation.order='YXZ';
  const builder=metalwork(material);
- if(profile==='Ecto-1')ecto(builder);else van(builder);
- return builder.finish(root);
+ if(profile==='Ecto-1'){
+  const fallback=new T.Group(),badges=metalwork(material);
+  ecto(builder,badges);builder.finish(root);badges.finish(fallback);
+  addVehicleBadges(root,[
+   ...[-1,1].map(side=>({badge:'ghostbusters',part:side<0?'driver door':'passenger door',position:[side*1.070,.80,-.82],normal:[side,0,0],maxWidth:.70,maxHeight:.67})),
+   {badge:'ghostbusters',part:'rear hatch',position:[0,.87,3.149],normal:[0,0,1],maxWidth:.50,maxHeight:.48}
+  ],fallback);
+  return root;
+ }
+ van(builder);return builder.finish(root);
 }

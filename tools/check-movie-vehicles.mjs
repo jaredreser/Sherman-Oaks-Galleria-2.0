@@ -13,6 +13,7 @@ import {filmObstacle} from '../dist/movie-locations.mjs';
 import {modernSiteObstacle} from '../dist/modern-galleria-plan.mjs';
 import {parkingDriveFloor} from '../dist/lower-plaza-plan.mjs';
 import {garageDeckRise} from '../dist/north-garage-stairs.mjs';
+import {inspectVehicleModel} from './check-vehicle-badges.mjs';
 
 const tick=1/60,eras=['brick','photo','modern'];
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)*SCALE;
@@ -182,8 +183,8 @@ for(const era of eras)for(const route of [
  assert(carExitPoint(car,era==='brick',()=>false,false,era==='modern'),'The van must be able to leave its cabin after parking');
 }
 
-// Rendering adapters only support the existing DeLorean dashboard canvas.
-// The new models themselves must add no canvas or downloaded texture assets.
+// Rendering adapters support the existing DeLorean dashboard. Only Ecto's
+// explicitly tagged static decals may use the shared source-backed badge atlas.
 let canvases=0;
 globalThis.document={createElement(tag){
  assert.equal(tag,'canvas');canvases++;
@@ -195,18 +196,8 @@ assert(ordinary,'An ordinary car must supply the shared material');
 const movieRoots=movieVehicleHomes.map(home=>{
  const root=fleet.getObjectByName(home.name);assert(root,home.name+' has no visible model');
  assert(root.visible);assert.equal(root.rotation.order,'YXZ');
- const meshes=[];root.traverse(n=>{assert(!n.isLight,'Film vehicles must not add dynamic lights');if(n.isMesh)meshes.push(n)});
- assert.equal(meshes.length,1,'Each new vehicle should use one merged mesh');
- const mesh=meshes[0],geometry=mesh.geometry;
- assert.equal(mesh.material,ordinary.material,'Film vehicles must reuse the ordinary fleet material');
- for(const value of Object.values(mesh.material))assert(!value?.isTexture,'Film models must not add textures');
- for(const attribute of Object.values(geometry.attributes))assert(attribute.array.every(Number.isFinite),'Mesh attributes must be finite');
- geometry.computeBoundingBox();const box=geometry.boundingBox,body=home.body;
- assert(box.min.y>=-.001&&box.max.y<=body.height+.001,home.name+' visible height exceeds its body profile');
- assert(Math.max(Math.abs(box.min.x),Math.abs(box.max.x))<=body.halfWidth+.001,home.name+' visible width exceeds its collision profile');
- assert(Math.max(Math.abs(box.min.z),Math.abs(box.max.z))<=body.halfLength+.001,home.name+' visible bumpers exceed its collision profile');
- const triangles=geometry.attributes.position.count/3,bytes=Object.values(geometry.attributes).reduce((sum,a)=>sum+a.array.byteLength,0);
- stats.push({name:home.name,meshes:meshes.length,triangles,geometryBytes:bytes,textures:0});return root;
+ const checked=inspectVehicleModel(root,ordinary.material,{body:home.body,badges:home.id==='ecto-1'});
+ stats.push({name:home.name,meshes:checked.meshes.length,triangles:checked.triangles,geometryBytes:checked.geometryBytes,textures:checked.textures.length});return root;
 });
 assert.equal(canvases,1,'Only the existing DeLorean dashboard should allocate a canvas');
 assert(stats.reduce((sum,s)=>sum+s.geometryBytes,0)<1_000_000,'The two decorative vehicles must stay below 1 MB of vertex attributes');
@@ -221,5 +212,5 @@ motors.setWilderness(false);for(const root of movieRoots)assert(root.visible,'Re
 console.log(`Film vehicles passed: ${trips} pickup/drive/brake/exit/reentry trips, ${bumperChecks} full-body bumper stops, reachable west tunnel approach, and clear rear-tower placement.`);
 console.log(`Parking headroom passed: ${clearanceTrips} size-specific approaches to garage slabs, low headers, the first ramp and P1 beams; natural landscape remains clear.`);
 console.log('Van parking routes passed: first north-garage ascent and full P1 ramp/turn/aisle with safe exits in all three built eras.');
-console.log('Visible models passed: one merged mesh each, shared material, zero new textures, collision bounds enclosing all geometry, and only the DeLorean visible in the 1880s.');
+console.log('Visible models passed: one shared-material body each, only tagged source-badge additions, collision bounds enclosing all geometry, and only the DeLorean visible in the 1880s.');
 console.log(JSON.stringify(stats));
