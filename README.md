@@ -1,7 +1,17 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Ten more movie photos on the Pacific Four screen (release 168)
+## Eight more movie photos on the Pacific Four screen (release 169)
+
+Eight further supplied pictures join the Pacific Four slideshow: a striped-uniform close-up, food-court storefronts above Florsheim, the service counter, the seating area, a food-court walkway, the arcade, another wide balcony view and the **Fast Times at Ridgemont High** opening title. Screen-only framing removes the photographed television and room. These additions use the same 800-pixel maximum edge and local WebP compression as the previous movie batch.
+
+All earlier pictures remain in place. The eight new images follow them in their supplied order, making **29 pictures including the opening Galleria title**, with **five seconds per picture** and a **145-second loop**. Both classic eras reuse the same single projection texture and existing animation clock.
+
+The eight new files total **787,296 bytes**, reduced from 4,838,686 uploaded bytes, about 84 percent smaller. The [complete projection preview](tools/reference/cinema-slideshow-169-preview.jpg) shows all 29 pictures through the actual auditorium painter, including the taller opening-title frame. Native projection checks do not measure browser GPU frame rate.
+
+The [source/editing record](tools/reference/cinema-slides-169-sources.json), [asset receipt](tools/reference/cinema-slides-169.json) and [slideshow checks](tools/reference/cinema-slideshow-169-checks.json) document this batch. The optimizer accepts an optional source manifest; pass `tools/reference/cinema-slides-169-sources.json` as its third argument to reproduce the new WebP files from the reviewed edit masters. The older batches and title are checked against their retained hashes. Original photographs and full-resolution edit masters are not deployed.
+
+## Previous update: Ten more movie photos on the Pacific Four screen (release 168)
 
 The Pacific Four slideshow now includes ten more supplied movie photographs: the mall overlook, glass elevator, food-court railings and pillar, atrium balconies, a mall close-up, the record store, a restaurant table, a mall conversation and the lower atrium floor. Their screen-only framing removes the photographed television surround and room, with mild perspective correction. The new images are reduced to an 800-pixel maximum edge and compressed as local WebP files for the in-game projection.
 

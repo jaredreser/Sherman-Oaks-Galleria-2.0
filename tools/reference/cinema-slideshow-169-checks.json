@@ -1,0 +1,786 @@
+{
+  "status": "passed",
+  "sourceHashes": {
+    "cinema-slideshow.mjs": "42837ae9583b69f1453bfbf05dd1aabbede102215283826097f09b0eca9813cd",
+    "cinema-slides-data.mjs": "082fd27b8e0683aa4e6cf63472a1bc6c2f0a3ccc91eafe57b8f5b0e4a2af9ee4",
+    "cinema-movie-slides-data.mjs": "da46623846cd8d743f2fec6c7524f16dd9bdc407f226cb908463ea20c05b9e9d",
+    "cinema-more-movie-slides-data.mjs": "2ae839b57a8213c6e455166e12d4d8dbfeac058e484e2217258d1af426899e07",
+    "auditorium.mjs": "0e7888507fffa09478eab33944c887bfef5a20476dc33a7975e249e71cc27c27",
+    "walk.mjs": "a8a7c76dbf85c9c96628dff4c96b14a6bfb1bc87f04e312477a17283379efe5f",
+    "plan.mjs": "eb920da22e38156c52f175ea945dbe4fdece416828e59e5165774b41bf742280",
+    "visits.mjs": "cf3c72d2122da44353114320aa358c1b0d4df24bda6a7599b09b8bd8804fe766",
+    "pacific-theater.mjs": "56abc59e127cca4770c97296ee02ba7d7b3298bc655b3b7cb17d27719a318146",
+    "cinema-programs.mjs": "a9ea97eba6a057e31caaa972cc9e1a0b3464179cf04056fa55bfb26be855e72c"
+  },
+  "slides": 29,
+  "originalImages": 10,
+  "previousMovieImages": 10,
+  "retainedImages": 20,
+  "addedImages": 8,
+  "originalFirst": true,
+  "originalTitleSha256": "2f8cda4ef31cb85c1d79d7f1034fb96466fc978c5eee1025ba2bf11d9d8bd962",
+  "slideMs": 5000,
+  "loopMs": 145000,
+  "timing": [
+    {
+      "timeMs": 5000,
+      "id": "valley-girl"
+    },
+    {
+      "timeMs": 10000,
+      "id": "modern-galleria-exterior"
+    },
+    {
+      "timeMs": 15000,
+      "id": "aerial-before-after"
+    },
+    {
+      "timeMs": 20000,
+      "id": "camarillo-tunnel"
+    },
+    {
+      "timeMs": 25000,
+      "id": "pacific-four-lobby"
+    },
+    {
+      "timeMs": 30000,
+      "id": "first-floor-plan"
+    },
+    {
+      "timeMs": 35000,
+      "id": "food-court-1990s"
+    },
+    {
+      "timeMs": 40000,
+      "id": "mall-brochure-floorplans"
+    },
+    {
+      "timeMs": 45000,
+      "id": "galleria-movie-collage"
+    },
+    {
+      "timeMs": 50000,
+      "id": "historic-galleria-imperial-bank"
+    },
+    {
+      "timeMs": 55000,
+      "id": "movie-overhead-mall"
+    },
+    {
+      "timeMs": 60000,
+      "id": "movie-glass-elevator"
+    },
+    {
+      "timeMs": 65000,
+      "id": "movie-food-court-railing"
+    },
+    {
+      "timeMs": 70000,
+      "id": "movie-food-court-pillar"
+    },
+    {
+      "timeMs": 75000,
+      "id": "movie-atrium-balconies"
+    },
+    {
+      "timeMs": 80000,
+      "id": "movie-mall-closeup"
+    },
+    {
+      "timeMs": 85000,
+      "id": "movie-record-store"
+    },
+    {
+      "timeMs": 90000,
+      "id": "movie-restaurant-table"
+    },
+    {
+      "timeMs": 95000,
+      "id": "movie-mall-conversation"
+    },
+    {
+      "timeMs": 100000,
+      "id": "movie-lower-atrium"
+    },
+    {
+      "timeMs": 105000,
+      "id": "movie-uniform-closeup"
+    },
+    {
+      "timeMs": 110000,
+      "id": "movie-perrys-and-florsheim"
+    },
+    {
+      "timeMs": 115000,
+      "id": "movie-food-court-counter"
+    },
+    {
+      "timeMs": 120000,
+      "id": "movie-food-court-seating"
+    },
+    {
+      "timeMs": 125000,
+      "id": "movie-food-court-walkway"
+    },
+    {
+      "timeMs": 130000,
+      "id": "movie-arcade-red-light"
+    },
+    {
+      "timeMs": 135000,
+      "id": "movie-food-court-balcony-wide"
+    },
+    {
+      "timeMs": 140000,
+      "id": "movie-fast-times-title"
+    },
+    {
+      "timeMs": 145000,
+      "id": "original-title"
+    }
+  ],
+  "loadingCases": [
+    "all supplied slides ready",
+    "late upload waits for next full slot",
+    "failed upload retains prior image",
+    "dimension mismatch retains prior image",
+    "slow original gets full initial slot",
+    "failed original uses a nonblank upload",
+    "pending disposal detaches handlers"
+  ],
+  "timerAllocations": 0,
+  "sourceRequestsPerPlayer": 28,
+  "activeTimePausePreserved": true,
+  "productionGates": [
+    "1980s",
+    "1990s",
+    "modern era",
+    "wilderness",
+    "hidden tab",
+    "paused graphics",
+    "lost context",
+    "open panel",
+    "restarting game"
+  ],
+  "lifecycleHooks": [
+    "pagehide pause",
+    "hidden-tab pause",
+    "still-view disposal"
+  ],
+  "projectionCanvas": [
+    1280,
+    487
+  ],
+  "screenMetres": [
+    9.06,
+    3.45
+  ],
+  "projectionTextures": 1,
+  "geometryPreserved": true,
+  "contained": [
+    {
+      "id": "original-title",
+      "sourceSize": [
+        640,
+        213
+      ],
+      "destination": [
+        28.160000000000082,
+        39.87200000000004,
+        1223.6799999999998,
+        407.2559999999999
+      ]
+    },
+    {
+      "id": "valley-girl",
+      "sourceSize": [
+        639,
+        489
+      ],
+      "destination": [
+        350.4441411042945,
+        21.914999999999992,
+        579.111717791411,
+        443.17
+      ]
+    },
+    {
+      "id": "modern-galleria-exterior",
+      "sourceSize": [
+        640,
+        343
+      ],
+      "destination": [
+        226.54693877551017,
+        21.914999999999992,
+        826.9061224489797,
+        443.17
+      ]
+    },
+    {
+      "id": "aerial-before-after",
+      "sourceSize": [
+        640,
+        360
+      ],
+      "destination": [
+        246.07111111111112,
+        21.914999999999992,
+        787.8577777777778,
+        443.17
+      ]
+    },
+    {
+      "id": "camarillo-tunnel",
+      "sourceSize": [
+        640,
+        360
+      ],
+      "destination": [
+        246.07111111111112,
+        21.914999999999992,
+        787.8577777777778,
+        443.17
+      ]
+    },
+    {
+      "id": "pacific-four-lobby",
+      "sourceSize": [
+        350,
+        167
+      ],
+      "destination": [
+        175.60029940119762,
+        21.914999999999992,
+        928.7994011976048,
+        443.17
+      ]
+    },
+    {
+      "id": "first-floor-plan",
+      "sourceSize": [
+        638,
+        302
+      ],
+      "destination": [
+        171.88334437086093,
+        21.914999999999992,
+        936.2333112582781,
+        443.17
+      ]
+    },
+    {
+      "id": "food-court-1990s",
+      "sourceSize": [
+        640,
+        360
+      ],
+      "destination": [
+        246.07111111111112,
+        21.914999999999992,
+        787.8577777777778,
+        443.17
+      ]
+    },
+    {
+      "id": "mall-brochure-floorplans",
+      "sourceSize": [
+        640,
+        386
+      ],
+      "destination": [
+        272.6051813471503,
+        21.91500000000002,
+        734.7896373056994,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "galleria-movie-collage",
+      "sourceSize": [
+        640,
+        360
+      ],
+      "destination": [
+        246.07111111111112,
+        21.914999999999992,
+        787.8577777777778,
+        443.17
+      ]
+    },
+    {
+      "id": "historic-galleria-imperial-bank",
+      "sourceSize": [
+        640,
+        405
+      ],
+      "destination": [
+        289.84098765432094,
+        21.914999999999964,
+        700.3180246913581,
+        443.1700000000001
+      ]
+    },
+    {
+      "id": "movie-overhead-mall",
+      "sourceSize": [
+        800,
+        450
+      ],
+      "destination": [
+        246.07111111111112,
+        21.914999999999992,
+        787.8577777777778,
+        443.17
+      ]
+    },
+    {
+      "id": "movie-glass-elevator",
+      "sourceSize": [
+        800,
+        433
+      ],
+      "destination": [
+        230.6050808314087,
+        21.914999999999964,
+        818.7898383371826,
+        443.1700000000001
+      ]
+    },
+    {
+      "id": "movie-food-court-railing",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-food-court-pillar",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-atrium-balconies",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-mall-closeup",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-record-store",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-restaurant-table",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-mall-conversation",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-lower-atrium",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-uniform-closeup",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-perrys-and-florsheim",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-food-court-counter",
+      "sourceSize": [
+        800,
+        433
+      ],
+      "destination": [
+        230.6050808314087,
+        21.914999999999964,
+        818.7898383371826,
+        443.1700000000001
+      ]
+    },
+    {
+      "id": "movie-food-court-seating",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-food-court-walkway",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-arcade-red-light",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-food-court-balcony-wide",
+      "sourceSize": [
+        800,
+        432
+      ],
+      "destination": [
+        229.6574074074074,
+        21.91500000000002,
+        820.6851851851852,
+        443.16999999999996
+      ]
+    },
+    {
+      "id": "movie-fast-times-title",
+      "sourceSize": [
+        800,
+        551
+      ],
+      "destination": [
+        318.2794918330308,
+        21.914999999999992,
+        643.4410163339384,
+        443.17
+      ]
+    }
+  ],
+  "sourceFiles": [
+    {
+      "id": "valley-girl",
+      "width": 639,
+      "height": 489,
+      "bytes": 39628,
+      "sha256": "f2f3b15c136af0d4718f2bd251b0dec3bf35454fe93cd8f04d1ccba539cf2fe3"
+    },
+    {
+      "id": "modern-galleria-exterior",
+      "width": 640,
+      "height": 343,
+      "bytes": 54002,
+      "sha256": "1d3a81207b1f66568e0d9c540ad333f8ed3621d0b140fd9f41a2ba18c886727b"
+    },
+    {
+      "id": "aerial-before-after",
+      "width": 640,
+      "height": 360,
+      "bytes": 73560,
+      "sha256": "5270406947a2ca376d47e302aff7ebff61376bfd4d1f89dbdd342b945b1ebbac"
+    },
+    {
+      "id": "camarillo-tunnel",
+      "width": 640,
+      "height": 360,
+      "bytes": 71768,
+      "sha256": "af27c6bd4559ec1345361768629d718c2b7ffecaa94e01591ec6365b285c7b7f"
+    },
+    {
+      "id": "pacific-four-lobby",
+      "width": 350,
+      "height": 167,
+      "bytes": 11236,
+      "sha256": "754880895a35e02cbf1d59fc9d398d62ace4387dccacf0cc6a5094acb201e7af"
+    },
+    {
+      "id": "first-floor-plan",
+      "width": 638,
+      "height": 302,
+      "bytes": 19470,
+      "sha256": "6ef09c6b5af1c148b7ed249209129978f8c841dfa9c981f299c8fcba3c32bace"
+    },
+    {
+      "id": "food-court-1990s",
+      "width": 640,
+      "height": 360,
+      "bytes": 71162,
+      "sha256": "a100b52e7e14f7e8eb6105f41ee8067c3102a77b2c7bb94c4fad9e4f7e1fdd0b"
+    },
+    {
+      "id": "mall-brochure-floorplans",
+      "width": 640,
+      "height": 386,
+      "bytes": 54250,
+      "sha256": "76ec9eee001024080fc38e97e4c18696eaf362610f135318f89fa38080cc30b1"
+    },
+    {
+      "id": "galleria-movie-collage",
+      "width": 640,
+      "height": 360,
+      "bytes": 86872,
+      "sha256": "8004f311820c05d07daa3dad6e0c34d34c10a5761aaff49e5cf21f1fe7414cfe"
+    },
+    {
+      "id": "historic-galleria-imperial-bank",
+      "width": 640,
+      "height": 405,
+      "bytes": 49162,
+      "sha256": "f6b1fa078f35d934a458238a3d3da66729185f0f67461da98f6ff4f2d9111121"
+    },
+    {
+      "id": "movie-overhead-mall",
+      "width": 800,
+      "height": 450,
+      "bytes": 135092,
+      "sha256": "272c5b17a520ed3de47fa2ff48b825adaca26ba82d5b7b43e9c7a99cf86ec444"
+    },
+    {
+      "id": "movie-glass-elevator",
+      "width": 800,
+      "height": 433,
+      "bytes": 91208,
+      "sha256": "523c3c9a454eaa607a828850525b53e0df603befb03792bc46336a93c0bee1f1"
+    },
+    {
+      "id": "movie-food-court-railing",
+      "width": 800,
+      "height": 432,
+      "bytes": 107004,
+      "sha256": "c32c821840a12c7bbc1a9a6a15a829cf6105ccef602b551454b3538293cd6c51"
+    },
+    {
+      "id": "movie-food-court-pillar",
+      "width": 800,
+      "height": 432,
+      "bytes": 78522,
+      "sha256": "a2ae49a158f25ab3477562aef6157aa27cd08a829e27f7a9d979988a719b9a3e"
+    },
+    {
+      "id": "movie-atrium-balconies",
+      "width": 800,
+      "height": 432,
+      "bytes": 121638,
+      "sha256": "bb6d95781b76587609288ab17c345896943eaeace16fc0e5eb46eccaa252f86b"
+    },
+    {
+      "id": "movie-mall-closeup",
+      "width": 800,
+      "height": 432,
+      "bytes": 48908,
+      "sha256": "e8d9ebeda814c4bd0b2c3a468ced31e58897f88289f9d4ddafebe02300f65e94"
+    },
+    {
+      "id": "movie-record-store",
+      "width": 800,
+      "height": 432,
+      "bytes": 99670,
+      "sha256": "855d7f6c2f0e1475ca985a8c77a4b0bf9d9aa04c091c23aa41869db7b1686c92"
+    },
+    {
+      "id": "movie-restaurant-table",
+      "width": 800,
+      "height": 432,
+      "bytes": 100352,
+      "sha256": "0729d5d155e63340ea196ee4bf4931c1447f98659bb7083c97afacd5bf7328d6"
+    },
+    {
+      "id": "movie-mall-conversation",
+      "width": 800,
+      "height": 432,
+      "bytes": 85476,
+      "sha256": "ffaffa8ed0ddb2829f8a1e31f6b8a78ca700319ccf8afda6b2a22f3847dfaf6e"
+    },
+    {
+      "id": "movie-lower-atrium",
+      "width": 800,
+      "height": 432,
+      "bytes": 117110,
+      "sha256": "a8372b972ea5ff146f9220a3b1e7bff2119a5e2eea3531896b3038092917e3b3"
+    },
+    {
+      "id": "movie-uniform-closeup",
+      "width": 800,
+      "height": 432,
+      "bytes": 69434,
+      "sha256": "0db493bcfdcc3723412463d76ca064a922652286fee457236915a47bc3c78389"
+    },
+    {
+      "id": "movie-perrys-and-florsheim",
+      "width": 800,
+      "height": 432,
+      "bytes": 116734,
+      "sha256": "b6d05be065465150c086879ef822754e0d11c812197839b0bec8b272c1589248"
+    },
+    {
+      "id": "movie-food-court-counter",
+      "width": 800,
+      "height": 433,
+      "bytes": 113340,
+      "sha256": "8f41da2cc593b1a038924ef0c5f917811ada4a7e1c23b1f9112a35f4e30631dc"
+    },
+    {
+      "id": "movie-food-court-seating",
+      "width": 800,
+      "height": 432,
+      "bytes": 115824,
+      "sha256": "1360c607cefa6d715c8d5fd7122362022c012afb624390379a3a1dc5cb0b8a0c"
+    },
+    {
+      "id": "movie-food-court-walkway",
+      "width": 800,
+      "height": 432,
+      "bytes": 92944,
+      "sha256": "3415664f838300c2176d7a69914962be8b1354a9169d5c2c70d744de3ff4ad07"
+    },
+    {
+      "id": "movie-arcade-red-light",
+      "width": 800,
+      "height": 432,
+      "bytes": 54968,
+      "sha256": "bee93206213fe37412f662bd85958edde956202d5692398eaa58a1b7934954ce"
+    },
+    {
+      "id": "movie-food-court-balcony-wide",
+      "width": 800,
+      "height": 432,
+      "bytes": 122358,
+      "sha256": "3aa7932a1439d090b98d1d46927a4d1cf5fdf4e0a3f57decee01a3a41b794990"
+    },
+    {
+      "id": "movie-fast-times-title",
+      "width": 800,
+      "height": 551,
+      "bytes": 101694,
+      "sha256": "755fb44255acb41084f5986cccbdebe94b1b3e76ae230168bd2ea1904dd4aefa"
+    }
+  ],
+  "limits": "Fake-clock controller, actual production Canvas/geometry, native projection captures and offline byte-embedding checks. The source change is limited to slideshow data and images; no browser WebGL or physical-device frame-rate measurement.",
+  "offlineExport": {
+    "status": "passed",
+    "moduleCount": 362,
+    "addedImagesEmbedded": 8,
+    "eachEmbeddedImageMatchesProduction": true,
+    "combinedModuleImportsBothMovieBatches": true,
+    "offlineBytes": 82053611
+  },
+  "projectionReview": {
+    "method": "Actual buildAuditorium.showProjection canvas painter, called with decoded production files. Geometry callbacks are omitted; positions use production Vector3 coordinates. Native canvas only, not browser or WebGL rendering.",
+    "sourceImages": 29,
+    "projectionMaterials": 1,
+    "preview": "tools/reference/cinema-slideshow-169-preview.jpg",
+    "previewSha256": "2f15b8dbac729fb5902407ccabb67965c5f803ca85daa315f8eff444d23f1be3",
+    "previewBytes": 1377081,
+    "allImagesVisuallyReviewed": true,
+    "televisionSurroundRemoved": true,
+    "originalOrderPreserved": true,
+    "titleAspectPreserved": true
+  },
+  "assetSummary": {
+    "originalUploadBytes": 4838686,
+    "newImageBytes": 787296,
+    "newDecodedRgbaBytes": 11443200,
+    "maximumEdge": 800,
+    "percentSmaller": 83.72913638124069
+  },
+  "editingLimit": "Built-in image edits preserve broad scene content and framing but may reconstruct or smooth fine detail, especially small lettering. They are not pixel-identical archival crops. The original Galleria title and first twenty assets retain their existing hashes."
+}

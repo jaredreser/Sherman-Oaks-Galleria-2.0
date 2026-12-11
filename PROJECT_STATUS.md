@@ -9,7 +9,14 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Ten more movie photographs (release 168)
+## Current update: Eight additional movie photographs (release 169)
+
+- Eight further supplied screen photographs append in user display order, covering the food court, arcade and Fast Times opening title. `cinema-more-movie-slides-data.mjs` owns this batch; `cinema-slides-data.mjs` combines the original 10, release 168's 10 and these 8 after the existing title. There are 29 pictures at 5,000 ms each, with a 145,000 ms loop. The controller, projection geometry and texture, vehicle physics and saved progress are unchanged.
+- The new assets use the same 800-pixel maximum edge and WebP quality 84. `cinema-slides-169-sources.json` records input hashes, estimated framing, exact image-edit prompts and reviewed master hashes. These are built-in image edits that may smooth or reconstruct fine details, not pixel-identical archival crops. Full-resolution sources/masters stay outside dist.
+- This batch totals 787,296 bytes from 4,838,686 uploaded bytes (83.7 percent smaller), with 11,443,200 nominal decoded RGBA bytes. `cinema-slideshow-169-checks.json` records passing playback, asset, containment, lifecycle and offline embedding checks; `cinema-slideshow-169-preview.jpg` shows all 29 actual projection frames.
+- `build-cinema-movie-slides.mjs` now accepts an optional source-manifest argument for release 168 or 169, verifies every earlier image against its receipt, and writes only the selected batch's data/assets/receipt. The original builder preserves both movie-module imports. `check-cinema-slideshow.mjs` validates all 29 slots and earlier checksums. The existing native projection preview and offline exporter automatically include both batches.
+
+## Previous update: Ten more movie photographs (release 168)
 
 - Ten screen-only movie-photo edits append after the original title and ten images, preserving their order and bytes. `cinema-movie-slides-data.mjs` owns the additions; `cinema-slides-data.mjs` combines both batches. The existing controller automatically gives all 21 pictures five seconds each, for a 105-second loop. No runtime timer, geometry, GPU texture or physics changes.
 - The new assets have an 800-pixel maximum edge and WebP compression. `cinema-slides-168-sources.json` records uploaded-source hashes, requested screen framing, image-edit prompts and reviewed edit-master hashes. The built-in image edits remove the television/room and rectify the view, but are not claimed to preserve every original pixel. `build-cinema-movie-slides.mjs` validates originals and masters and deterministically resizes/encodes the reviewed edits; full-resolution sources/masters remain outside dist.

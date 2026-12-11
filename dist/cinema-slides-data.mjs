@@ -2,6 +2,7 @@
 // Complete-image source hashes and ordering: tools/reference/cinema-slides-159-sources.json.
 // The existing Back to Sherman Oaks title image is prepended by the player.
 import {cinemaMovieSlides} from './cinema-movie-slides-data.mjs';
+import {cinemaMoreMovieSlides} from './cinema-more-movie-slides-data.mjs';
 export const cinemaSlides=Object.freeze([
 Object.freeze({
   "id": "valley-girl",
@@ -73,5 +74,6 @@ Object.freeze({
   "height": 405,
   source:new URL('./cinema-slides/historic-galleria-imperial-bank.webp',import.meta.url).href
 }),
-...cinemaMovieSlides
+...cinemaMovieSlides,
+...cinemaMoreMovieSlides
 ]);

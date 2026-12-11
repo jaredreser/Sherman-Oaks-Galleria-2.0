@@ -19,16 +19,19 @@ const repo=fileURLToPath(new URL('../',import.meta.url)),hash=bytes=>createHash(
 const require=createRequire(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?
  path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'index.js'):import.meta.url);
 const {createCanvas,loadImage}=require('@napi-rs/canvas');
-const runtimeFiles=['cinema-slideshow.mjs','cinema-slides-data.mjs','cinema-movie-slides-data.mjs','auditorium.mjs','walk.mjs','plan.mjs','visits.mjs','pacific-theater.mjs','cinema-programs.mjs'];
+const runtimeFiles=['cinema-slideshow.mjs','cinema-slides-data.mjs','cinema-movie-slides-data.mjs','cinema-more-movie-slides-data.mjs','auditorium.mjs','walk.mjs','plan.mjs','visits.mjs','pacific-theater.mjs','cinema-programs.mjs'];
 const snapshot=()=>Promise.all(runtimeFiles.map(async file=>[file,hash(await readFile(path.join(repo,'dist',file)))])).then(Object.fromEntries);
 const before=await snapshot(),originalManifest=JSON.parse(await readFile(path.join(repo,'tools/reference/cinema-slides-159.json')));
-const addedManifest=JSON.parse(await readFile(path.join(repo,'tools/reference/cinema-slides-168.json')));
+const previousMovieManifest=JSON.parse(await readFile(path.join(repo,'tools/reference/cinema-slides-168.json')));
+const addedManifest=JSON.parse(await readFile(path.join(repo,'tools/reference/cinema-slides-169.json')));
 assert.equal(originalManifest.entries.length,10,'The original ten images remain in their reviewed manifest');
-assert.equal(addedManifest.entries.length,10,'Release 168 adds all ten movie photographs');
-const entries=[...originalManifest.entries,...addedManifest.entries],pictureCount=entries.length+1;
-assert.equal(CINEMA_SLIDE_MS,5000);assert.equal(CINEMA_LOOP_MS,105000);assert.equal(pictureCount,21);
+assert.equal(previousMovieManifest.entries.length,10,'The ten release 168 photographs remain in their reviewed manifest');
+assert.equal(addedManifest.entries.length,8,'Release 169 adds all eight additional movie photographs');
+assert.deepEqual(addedManifest.entries.map(entry=>entry.sequenceAfterTitle),[21,22,23,24,25,26,27,28],'The latest eight images append after the previous twenty');
+const retained=[...originalManifest.entries,...previousMovieManifest.entries],entries=[...retained,...addedManifest.entries],pictureCount=entries.length+1;
+assert.equal(CINEMA_SLIDE_MS,5000);assert.equal(CINEMA_LOOP_MS,145000);assert.equal(pictureCount,29);
 assert.equal(cinemaSlides.length,entries.length);assert.equal(new Set(cinemaSlides.map(slide=>slide.id)).size,entries.length);
-assert.deepEqual(cinemaSlides.map(slide=>slide.id),entries.map(entry=>entry.id),'Append the new batch after the original ten images in reviewed order');
+assert.deepEqual(cinemaSlides.map(slide=>slide.id),entries.map(entry=>entry.id),'Append the new batch after the previous twenty images in reviewed order');
 const titleSource=new URL('../dist/photo-views/galleria-title.webp',import.meta.url).href,titleBytes=await readFile(fileURLToPath(titleSource));
 assert.equal(hash(titleBytes),'2f8cda4ef31cb85c1d79d7f1034fb96466fc978c5eee1025ba2bf11d9d8bd962','Existing Back to Sherman Oaks picture must remain unchanged');
 const native=new Map([[titleSource,await loadImage(titleBytes)]]),sourceReport=[];
@@ -44,7 +47,7 @@ for(const [i,slide] of cinemaSlides.entries()){
   const [left,top,right,bottom]=entry.crop,[sourceWidth,sourceHeight]=entry.sourceDimensions;
   assert(entry.crop.every(Number.isFinite)&&left>=0&&top>=0&&right>left&&bottom>top&&right<=sourceWidth&&bottom<=sourceHeight,'Requested crop stays inside the supplied photograph');
   assert(right-left<sourceWidth||bottom-top<sourceHeight,'Requested framing excludes the television surroundings');
-  assert(Math.max(image.width,image.height)<=1024,'Movie photographs remain suitably sized for the single projection canvas');
+  assert(Math.max(image.width,image.height)<=(i<retained.length?1024:800),'Movie photographs remain suitably sized for the single projection canvas');
  }
  assert(image.width<=entry.sourceDimensions[0]&&image.height<=entry.sourceDimensions[1],'Supplied pictures must not be artificially enlarged in the source files');
  native.set(slide.source,image);sourceReport.push({id:slide.id,width:image.width,height:image.height,bytes:bytes.length,sha256:hash(bytes)});
@@ -196,7 +199,7 @@ for(const [width,height] of [[2000,100],[100,1000]]){
 assert.equal(canvases.length,resources.canvases);assert.equal(meshes.length,resources.meshes);assert.strictEqual(screen.material.map,resources.texture);
 assert.strictEqual(screen.material.map.image,resources.canvas);assert.strictEqual(screen.geometry,resources.geometry);assert.equal(geometryHash(),originalGeometry);
 assert.deepEqual(await snapshot(),before,'Slideshow runtime changed during review; rerun after edits settle');
-const report={status:'passed',sourceHashes:before,slides:pictureCount,originalImages:originalManifest.entries.length,addedImages:addedManifest.entries.length,originalFirst:true,originalTitleSha256:hash(titleBytes),slideMs:CINEMA_SLIDE_MS,loopMs:CINEMA_LOOP_MS,
+const report={status:'passed',sourceHashes:before,slides:pictureCount,originalImages:originalManifest.entries.length,previousMovieImages:previousMovieManifest.entries.length,retainedImages:retained.length,addedImages:addedManifest.entries.length,originalFirst:true,originalTitleSha256:hash(titleBytes),slideMs:CINEMA_SLIDE_MS,loopMs:CINEMA_LOOP_MS,
  timing,loadingCases:['all supplied slides ready','late upload waits for next full slot','failed upload retains prior image','dimension mismatch retains prior image','slow original gets full initial slot','failed original uses a nonblank upload','pending disposal detaches handlers'],
  timerAllocations:timerCalls,sourceRequestsPerPlayer:cinemaSlides.length,activeTimePausePreserved:true,productionGates:gates.map(test=>test.name),lifecycleHooks:['pagehide pause','hidden-tab pause','still-view disposal'],
  projectionCanvas:[canvas.width,canvas.height],screenMetres:[9.06,3.45],projectionTextures:1,geometryPreserved:true,contained,sourceFiles:sourceReport,

@@ -1,0 +1,531 @@
+{
+  "release": 169,
+  "sourceManifest": "cinema-slides-169-sources.json",
+  "method": "Screen-only framing and mild perspective rectification using built-in image editing, followed by proportional reduction to an 800-pixel maximum edge and WebP quality84. Preserve the taller opening-title image's proportions. The image editor can reconstruct or smooth fine details despite preservation prompts; these are visually faithful edits, not pixel-identical archival crops. Uploaded originals and edit masters are not deployed.",
+  "retainedBatches": [
+    "cinema-slides-159.json",
+    "cinema-slides-168.json"
+  ],
+  "originalTitleAsset": "Existing photo-views/galleria-title.webp remains unchanged.",
+  "entries": [
+    {
+      "id": "movie-uniform-closeup",
+      "title": "Movie scene: a striped-uniform close-up",
+      "sequenceAfterTitle": 21,
+      "filename": "IMG_0006.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "cefe8112114453efad4808f7c26950354e870a1342791bcd6b8972e887ad214f",
+      "crop": [
+        0,
+        155,
+        1518,
+        995
+      ],
+      "requestedScreenQuad": [
+        [
+          17,
+          155
+        ],
+        [
+          1508,
+          158
+        ],
+        [
+          1518,
+          995
+        ],
+        [
+          0,
+          985
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-30ec7765-ff38-4e31-ba33-4df3b06dd491.png",
+        "sha256": "f3fd3b5530a8eef9f245526cff3cd44c69fd58579c492c8ba1ab0d6398b1f8b5",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: existing movie photograph for an in-game cinema slideshow. Input image is the EDIT TARGET. Crop away only the television bezel, stand and dark surrounding room. Approximate displayed-film quadrilateral in the 1536x1152 photograph, ordered top-left, top-right, bottom-right, bottom-left: (17,155), (1508,158), (1518,995), (0,985). The left film content is clipped at the original image edge; preserve that edge and do not invent missing picture. Minimal perspective rectification only to a landscape rectangular crop near 1.85:1. Preserve the exact original close-up composition and person, including her exact face, expression, hair, pose, striped uniform, red bow tie, earrings and lighting; preserve the blurred mall background, colors, film grain and original focus. Do not redraw, reinterpret, enhance, beautify, sharpen, restore, denoise, recolor, relight or generate new details. Do not change face shape, eyes, mouth, hair strands, clothing or background. No borders, captions, logos, watermark or added text. Solely screen-only crop and slight geometric straightening, fidelity over polish.",
+        "visualReview": "Television surround removed and meaningful original composition retained. Fine facial, fabric and grain detail is somewhat smoothed/sharpened by the image editor, so this is not a pixel-identical archival crop."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 521137,
+      "editBytes": 2282937,
+      "output": "dist/cinema-slides/movie-uniform-closeup.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 69434,
+      "outputSha256": "0db493bcfdcc3723412463d76ca064a922652286fee457236915a47bc3c78389",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-perrys-and-florsheim",
+      "title": "Movie scene: Perry’s Pizza above Florsheim",
+      "sequenceAfterTitle": 22,
+      "filename": "IMG_0005.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "895ba7ecb8ae6ad91ec9ee08c58b5e5913f7b9c011f7dac4b8458bb9abe11b82",
+      "crop": [
+        0,
+        160,
+        1511,
+        990
+      ],
+      "requestedScreenQuad": [
+        [
+          0,
+          160
+        ],
+        [
+          1505,
+          165
+        ],
+        [
+          1511,
+          990
+        ],
+        [
+          0,
+          987
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-07bd8c22-b45b-425d-9690-ea4bd2864495.png",
+        "sha256": "898dbfc18c8d89ee574f37f312768d06d9fe842051058f297d317f18049dfb81",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: supplied historical movie photograph for an in-game cinema slideshow. Input image is an EDIT TARGET. Remove only the photographed television bezel, stand and surrounding room by cropping the displayed movie area. Approximate screen quadrilateral in 1536x1152 input, ordered top-left, top-right, bottom-right, bottom-left: (0,160), (1505,165), (1511,990), (0,987). Preserve the already clipped left image edge; do not extend it or invent missing content. Minimal geometric straightening only, yielding a rectangular landscape crop near 1.85:1. Preserve the whole wide mall composition: food-court people and exact faces/poses/clothing, tables, curved balcony, lamps and plants, upper storefronts, all lower Florsheim windows and shoe displays, exact architectural shapes and every sign. Preserve the large 'PERRY’S PIZZA' lettering exactly, along with Florsheim, partial Swensen's, Dan's and all other visible text as originally photographed. Do not reconstruct blurred text. Preserve original film/photo grain, colors, lighting, shadows, blur and reflections. No redraw, reinterpretation, enhancement, sharpening, restoration, denoising, beautification, recoloring, relighting or new details. No captions, borders, watermarks or added text. Solely crop and minimal perspective correction, fidelity over polish.",
+        "visualReview": "Television surround removed and wide composition retained, including both store levels. Large Perry’s Pizza lettering retained. Fine textures, distant people and tiny lettering are smoothed or reconstructed; exact source pixels are not preserved."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 681767,
+      "editBytes": 2955751,
+      "output": "dist/cinema-slides/movie-perrys-and-florsheim.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 116734,
+      "outputSha256": "b6d05be065465150c086879ef822754e0d11c812197839b0bec8b272c1589248",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-food-court-counter",
+      "title": "Movie scene: the busy food-court counter",
+      "sequenceAfterTitle": 23,
+      "filename": "IMG_0004.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "118d54915979f889ba8bc86d1a6bd29ff076c63289b9db1db68ac4ba8f59ed9a",
+      "crop": [
+        0,
+        176,
+        1513,
+        991
+      ],
+      "requestedScreenQuad": [
+        [
+          24,
+          193
+        ],
+        [
+          1478,
+          176
+        ],
+        [
+          1513,
+          987
+        ],
+        [
+          0,
+          991
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-48be8071-80af-44db-b711-20511f1baf1c.png",
+        "sha256": "93e9df59060a3dea2d128c5f0c4c6a9a93ef99b84514698129876c53e3dec719",
+        "dimensions": [
+          1705,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: existing movie photograph for an in-game cinema slideshow. Input image is the EDIT TARGET. Crop away only the dark television bezel, stand and room. Approximate displayed-film quadrilateral on the 1536x1152 input, ordered top-left, top-right, bottom-right, bottom-left: (24,193), (1478,176), (1513,987), (0,991). Apply only minimal perspective correction so the film fills a rectangular landscape image near 1.85:1. Preserve the entire original food-court counter scene, every person and their exact face/body/pose/clothing, the central walking figure, staff at the right, all customers, counters, rope posts, patterned walls, tile floor, lamps, columns and signs. Preserve all existing lettering exactly as photographed, including the 4.99 sign, partial New York sign, Chipyard and Hot Dog on a Stick details. Do not guess clipped or blurred text or expand the already clipped left edge. No redraw, interpretation, enhancement, sharpening, restoration, denoising, beautification, recoloring, relighting or invented details. Preserve original colors, grain, blur and shadows. No added borders, captions, logos, watermarks or text. Solely screen crop and slight geometric straightening; fidelity over polish.",
+        "visualReview": "Television surround removed and meaningful scene retained. Fine detail is sharpened/smoothed despite preservation prompts; tiny-lettering and distant-face fidelity are not guaranteed as exact source pixels."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 674401,
+      "editBytes": 2859949,
+      "output": "dist/cinema-slides/movie-food-court-counter.webp",
+      "width": 800,
+      "height": 433,
+      "bytes": 113340,
+      "outputSha256": "8f41da2cc593b1a038924ef0c5f917811ada4a7e1c23b1f9112a35f4e30631dc",
+      "decodedRgbaBytes": 1385600
+    },
+    {
+      "id": "movie-food-court-seating",
+      "title": "Movie scene: the food-court tables",
+      "sequenceAfterTitle": 24,
+      "filename": "IMG_0003.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "799518aff34a0c8579046c2e9c261b7b26f239959aa01c99fa8fa7c5921803ea",
+      "crop": [
+        1,
+        143,
+        1526,
+        969
+      ],
+      "requestedScreenQuad": [
+        [
+          16,
+          160
+        ],
+        [
+          1502,
+          143
+        ],
+        [
+          1526,
+          965
+        ],
+        [
+          1,
+          969
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-b5251e30-2cb8-44de-b448-4874d75035e3.png",
+        "sha256": "fff31d700fd68e6c281ab7df08260b94fbf6deea4b2e7d6a2a17631a04e686d4",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: existing movie photograph for an in-game cinema slideshow. Input image is the EDIT TARGET. Perform only screen-only framing: crop away the dark television bezel, soundbar and surrounding room. Approximate screen quadrilateral on the 1536x1152 input, ordered top-left, top-right, bottom-right, bottom-left: (16,160), (1502,143), (1526,965), (1,969). Apply only minimal perspective rectification so the displayed movie becomes a rectangular landscape image near 1.85:1. Preserve the complete original movie composition inside the screen: all people and exact poses/clothing, their existing faces, red tables, food-court seating, white railings, pillars, storefront signs and every visible letter, plants, colors, grain, lighting and original blur. Do not redraw, reinterpret, enhance, sharpen, restore, denoise, beautify, recolor, relight or invent anything. Do not expand clipped edges. Do not reconstruct signs. Preserve exact text as photographed including partially clipped words. No borders, captions, watermarks or added text. Only crop and slight geometric straightening; fidelity is more important than polish.",
+        "visualReview": "Television surround removed and composition retained. Fine grain, faces and sign details are somewhat smoothed or reconstructed. Not pixel-identical."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 654115,
+      "editBytes": 2784590,
+      "output": "dist/cinema-slides/movie-food-court-seating.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 115824,
+      "outputSha256": "1360c607cefa6d715c8d5fd7122362022c012afb624390379a3a1dc5cb0b8a0c",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-food-court-walkway",
+      "title": "Movie scene: the food-court walkway",
+      "sequenceAfterTitle": 25,
+      "filename": "IMG_9999.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "ef1716602ac1b7884a0a40bc934bab33b73955725526449c5cf9d4f2353a1103",
+      "crop": [
+        12,
+        184,
+        1520,
+        995
+      ],
+      "requestedScreenQuad": [
+        [
+          35,
+          190
+        ],
+        [
+          1497,
+          184
+        ],
+        [
+          1520,
+          994
+        ],
+        [
+          12,
+          995
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-9a4abe92-0079-4c3e-bc78-648e44153437.png",
+        "sha256": "e6444814f0d6ef16cb72ff602a71f91c427dfee2acc564d61ea47e17eed067c5",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: supplied movie photograph for an in-game cinema slideshow. Input is the EDIT TARGET, not a new-scene reference. Perform only a faithful crop of the television's displayed movie frame, removing surrounding dark TV bezel, room and soundbar. Minimal perspective correction only. Approximate frame corners on the 1536 by 1152 photograph: top-left (35,190), top-right (1497,184), bottom-right (1520,994), bottom-left (12,995). Output one clean wide landscape rectangle near 1.85:1 showing exactly the original food-court scene with the foreground figure in a jacket and tie, tiled floor, background people and shops. Preserve the existing film composition, all exact people/faces/poses and clothes, hands, shop lettering and logos, architecture, reflections, lighting, colors, original blur and grain. Do not reconstruct partly obscured lettering or missing edges. No redraw, enhancement, sharpening, denoising, beautification, relighting, recoloring, inpainting or inferred content. No new or removed scene details, no added borders, titles, captions, logos or watermark. Only geometrically reframe the original screen picture and preserve its historical appearance.",
+        "visualReview": "TV/room removed and broad composition retained. Fine texture and tiny signage are sharpened or reconstructed despite strict preservation instructions; not pixel-identical."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 591869,
+      "editBytes": 2589373,
+      "output": "dist/cinema-slides/movie-food-court-walkway.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 92944,
+      "outputSha256": "3415664f838300c2176d7a69914962be8b1354a9169d5c2c70d744de3ff4ad07",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-arcade-red-light",
+      "title": "Movie scene: the red-lit arcade",
+      "sequenceAfterTitle": 26,
+      "filename": "IMG_9998.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "d9559956e58297c5c3bd8b49f87be43dcb0b03c51f6713dbf3f93809bd2f82c0",
+      "crop": [
+        49,
+        204,
+        1525,
+        999
+      ],
+      "requestedScreenQuad": [
+        [
+          76,
+          205
+        ],
+        [
+          1506,
+          204
+        ],
+        [
+          1525,
+          999
+        ],
+        [
+          49,
+          988
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-94ac891f-4eb9-48c0-b584-da0a526c3351.png",
+        "sha256": "ea31baf60f33e701fc45709a0eb4693f1dd38e822822a0f83fa1baa98a9326aa",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: supplied movie photograph for an in-game cinema slideshow. Input image is the EDIT TARGET. Perform only a faithful crop of the television's displayed movie frame, removing surrounding dark bezel, room and soundbar. Minimal perspective correction only, using approximate corners on the 1536 by 1152 photograph: top-left (76,205), top-right (1506,204), bottom-right (1525,999), bottom-left (49,988). Output one wide landscape rectangle near 1.85:1 of the same red-lit arcade scene. Preserve the people at the machines and in the foreground, all exact faces, poses and clothes, original motion blur, arcade cabinet artwork, reflections and colored lighting. Preserve every sign/letter exactly as present, without reconstructing obscured text. Preserve the full composition inside the screen and the original film/photo grain. Do not sharpen or reconstruct the blurred foreground face. No redraw, enhancement, denoising, beautification, relighting, recoloring, inpainting, inferred content or new details. Do not add titles, captions, borders, logos or watermark. Keep only the same original image, geometrically reframed to remove the photographed television surroundings.",
+        "visualReview": "TV/room removed. Original red-lit arcade composition and foreground motion blur retained. Fine texture has slight smoothing/reconstruction; not pixel-identical."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 445916,
+      "editBytes": 2130757,
+      "output": "dist/cinema-slides/movie-arcade-red-light.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 54968,
+      "outputSha256": "bee93206213fe37412f662bd85958edde956202d5692398eaa58a1b7934954ce",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-food-court-balcony-wide",
+      "title": "Movie scene: the food-court balcony",
+      "sequenceAfterTitle": 27,
+      "filename": "IMG_9996.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "3e02694a9527891371e480400ab809eb576b3ef02a2fd505f52e82029049214d",
+      "crop": [
+        0,
+        160,
+        1535,
+        1038
+      ],
+      "requestedScreenQuad": [
+        [
+          12,
+          200
+        ],
+        [
+          1518,
+          160
+        ],
+        [
+          1535,
+          1010
+        ],
+        [
+          0,
+          1038
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-dbd3e4db-afa2-47b4-8777-18615584fd9f.png",
+        "sha256": "82b9660f988bcaaaa6881b250b46e787b0b4ce9ae56dad93423fc724b55d9ee3",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: supplied movie photograph for an in-game cinema slideshow. Input is the EDIT TARGET. Perform only a faithful crop of the television's displayed image, removing the dark television bezel, room and soundbar. Apply minimal four-corner perspective correction to the screen bounds in the 1536 by 1152 source: top-left (12,200), top-right (1518,160), bottom-right (1535,1010), bottom-left (0,1038). Preserve all the film content already visible within the screen: the wide mall food-court balcony, both levels, columns, railings, people, tables, plants, shops and shoe displays. Preserve every original sign exactly, including the large partially obscured FLORSHEIM lettering, the small food-court signs and partial PERRY'S sign at the upper right. Preserve existing crop truncation at left and right; do not reconstruct missing lettering or image edges. Retain original people/faces/poses, grain, colors, lighting and detail. No redraw, enhancement, sharpening, beautification, denoising, relighting, recoloring, re-typesetting, content replacement or invented details. No added borders, caption or watermark. Output a clean wide landscape rectangle near 1.85:1 using the same scene, only reframed to the movie picture.",
+        "visualReview": "TV/room removed and broad balcony composition retained. Small shop lettering is visibly reconstructed and should not be treated as exact historical source text. Fine textures smoothed; not pixel-identical."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 647736,
+      "editBytes": 2973298,
+      "output": "dist/cinema-slides/movie-food-court-balcony-wide.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 122358,
+      "outputSha256": "3aa7932a1439d090b98d1d46927a4d1cf5fdf4e0a3f57decee01a3a41b794990",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-fast-times-title",
+      "title": "Movie title: Fast Times at Ridgemont High",
+      "sequenceAfterTitle": 28,
+      "filename": "IMG_9995.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "7f1831d1685d0a538c6a5ab182bb1abd34554b5e0390c288b47c65e97d397655",
+      "crop": [
+        0,
+        160,
+        1514,
+        1097
+      ],
+      "requestedScreenQuad": [
+        [
+          0,
+          160
+        ],
+        [
+          1490,
+          160
+        ],
+        [
+          1514,
+          1077
+        ],
+        [
+          0,
+          1097
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-d5fc3151-b7e3-4f67-ade8-a9c84d09cda6.png",
+        "sha256": "b61965d7a6f5a03cef7aab403e715accba12bebb5c6722f7edeb39593a54d30a",
+        "dimensions": [
+          1511,
+          1041
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: a movie photograph for the in-game Galleria cinema slideshow. Input image is the EDIT TARGET, not a reference for a new scene. Perform only a faithful screen-only crop with minimal perspective correction: remove the photographed television bezel, soundbar and surrounding room while retaining the entire displayed movie composition. Approximate visible movie bounds in this 1536 by 1152 photo are top-left (0,160), top-right (1490,160), bottom-right (1514,1077), bottom-left (0,1097). The black night sky inside the movie is part of the original scene and must be retained. Do not invent missing content at the clipped left edge. Preserve the large original title exactly: 'Fast Times' and 'AT RIDGEMONT HIGH', including its precise lettering, style, outlines, colors and existing edge truncation. Preserve the 'RIDGEMONT MALL' building sign and all architecture, people, yellow car, trees, lights, street and photographic grain exactly as far as possible. Do not redraw, sharpen, restore, enhance, relight, recolor, denoise, beautify, re-typeset or replace anything. No new details, borders, captions or watermark. Output one clean wide rectangular image of the existing film frame; retain the movie's complete composition and natural aspect rather than inventing side or sky pixels.",
+        "visualReview": "Television/room removed. Large title lettering and broad exterior composition retained, with a taller image aspect than the other frames to retain the full scene and dark sky. Fine textures are reconstructed or smoothed; not pixel-identical."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 621745,
+      "editBytes": 2500777,
+      "output": "dist/cinema-slides/movie-fast-times-title.webp",
+      "width": 800,
+      "height": 551,
+      "bytes": 101694,
+      "outputSha256": "755fb44255acb41084f5986cccbdebe94b1b3e76ae230168bd2ea1904dd4aefa",
+      "decodedRgbaBytes": 1763200
+    }
+  ],
+  "totalSourceBytes": 4838686,
+  "totalBytes": 787296,
+  "totalDecodedRgbaBytes": 11443200,
+  "completePhotoCount": 28,
+  "completePictureCount": 29,
+  "slideMs": 5000,
+  "loopMs": 145000
+}
