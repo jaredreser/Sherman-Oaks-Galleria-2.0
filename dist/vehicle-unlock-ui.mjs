@@ -2,7 +2,7 @@ import {vehicleUnlockMessage} from './vehicle-unlock-data.mjs';
 
 export const VEHICLE_UNLOCK_SECONDS=6;
 const fadeSeconds=.3,gapSeconds=.18;
-const outsideCue='Head outside to the Galleria’s Ventura curb to try it.';
+const outsideCue='Head to the south side of Ventura, across from the Galleria, to try it.';
 
 // Driven by the existing game clock. No timers, animation loop, focus changes
 // or input handlers are needed for this bounded, sixteen-item reward queue.

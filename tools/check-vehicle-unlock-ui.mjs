@@ -90,7 +90,7 @@ try{
   window.unlockUI.advance(0);
   check(notice().dataset.vehicleId==='ecto-1'&&!notice().hidden,'First earned vehicle is displayed');
   check(notice().querySelector('.vehicle-unlock-message').textContent==='You unlocked the Ghostbusters Ecto-1 (1984)','The name/year line is preserved');
-  check(notice().querySelector('.vehicle-unlock-cue').textContent==='Head outside to the Galleria’s Ventura curb to try it.','The secondary line gives the requested outside cue');
+  check(notice().querySelector('.vehicle-unlock-cue').textContent==='Head to the south side of Ventura, across from the Galleria, to try it.','The secondary line gives the requested south-side location cue');
   check(live().textContent===notice().textContent,'Visible and accessible copy match');
   check(live().getAttribute('role')==='status'&&live().getAttribute('aria-live')==='polite'&&live().getAttribute('aria-atomic')==='true','Polite atomic announcement');
   check(notice().getAttribute('aria-hidden')==='true','Visible copy does not duplicate the live region');

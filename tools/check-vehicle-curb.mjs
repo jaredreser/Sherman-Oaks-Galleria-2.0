@@ -23,11 +23,11 @@ const at=(car,along,side)=>[car.x+(Math.sin(car.yaw)*along+Math.cos(car.yaw)*sid
 const round=n=>Math.round(n*1e5)/1e5;
 const sourcePaths=['driving.mjs','motorcars.mjs','vehicle-curb-plan.mjs','vehicle-unlocks.mjs','vehicle-powers.mjs',
  'road-grid.mjs','delorean.mjs','delorean-flight.mjs','movie-vehicles-plan.mjs','hidden-vehicles-plan.mjs',
- 'garage-legends-plan.mjs','fire-truck-plan.mjs','airwolf-plan.mjs','plan.mjs','district-plan.mjs'];
+ 'garage-legends-plan.mjs','cartoon-vehicles-plan.mjs','fire-truck-plan.mjs','airwolf-plan.mjs','plan.mjs','district-plan.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(sourcePaths.map(async name=>[name,
  createHash('sha256').update(await readFile(new URL('../dist/'+name,import.meta.url))).digest('hex')])));
 const testedSources=await hashes();
-assert.equal(fleetHomes.length,56);assert.equal(rows.length,20);assert.equal(fleetHomes.length-rows.length,36);
+assert.equal(fleetHomes.length,58);assert.equal(rows.length,20);assert.equal(fleetHomes.length-rows.length,38);
 const stableSlots={'delorean':33,'ecto-1':34,'a-team-van':35,'tmnt-van':36,'ferris-ferrari':37,'kitt':38,
  'batmobile-1989':39,'optimus-prime':40,'lafd-truck-88':41,'angelyne-corvette':42,'montana-realty-van':43,
  'airwolf':47,'jurassic-explorer':48,'thundertank':49,'benny-cab':50,'mystery-machine':51,
@@ -35,7 +35,8 @@ const stableSlots={'delorean':33,'ecto-1':34,'a-team-van':35,'tmnt-van':36,'ferr
 for(const {home,slot,id}of rows){
  assert.equal(slot,stableSlots[id],id+' changed its saved fleet slot');
  assert.equal(vehicleCurbHome(home),home,'Relocation must be idempotent');
- assert.equal(home.y,-.11);assert.equal(home.yaw,vehicleCurbYaw);assert(Math.sin(home.yaw)<-.99,'North curb must face westbound');
+ assert.equal(home.y,-.11);assert.equal(home.yaw,vehicleCurbYaw);assert(Math.sin(home.yaw)>.99,'South curb must face eastbound');
+ assert(home.p[1]>venturaCenterZ(home.p[0]),id+' must use the south half of Ventura');
 }
 for(const home of fleetHomes)if(!ids.has(vehicleHomeId(home)))assert.equal(vehicleCurbHome(home),home,'Ordinary cars must retain their homes');
 assert.equal(rows.filter(({home})=>home.p[0]>0&&home.p[0]<463).length,15);
@@ -48,7 +49,7 @@ function obstacle(era,fleet,slot=-1){
 function tick(car,controls,era,blocked){advanceCar(car,controls,dt,era==='brick',blocked,false,era==='modern')}
 function stop(car,era,blocked){for(let i=0;i<75;i++)tick(car,{brake:true},era,blocked);assert.equal(car.speed,0)}
 function route(car){
- // A leftward S turn joins the westbound traffic lane. The outer parked
+ // A leftward S turn joins the eastbound traffic lane. The outer parked
  // ordinary cars remain present, so this lane lies beyond their full bodies.
  const body=carBody(car),offset=10.4-body.halfWidth-.35,radius=body.wheelbase/Math.tan(.57);
  const angle=Math.acos(1-offset/(2*radius)),steps=Math.ceil(angle*radius/.12),path=[at(car,0,0)];
@@ -77,7 +78,7 @@ function drive(car,path,era,blocked,fleet,id){
   const turn=Math.atan(carBody(car).wheelbase*2*Math.sin(error)/(Math.hypot(dx,dz)*SCALE))/lock;
   tick(car,{forward:car.speed<1.8,brake:car.speed>2.2,
    right:Math.max(0,Math.min(1,turn)),left:Math.max(0,Math.min(1,-turn))},era,blocked);
-  assert(canRevealCar(car,fleet),era+' '+id+' body touched another car during pullout');
+  assert(canRevealCar(car,fleet),era+' '+id+' body touched '+fleet.map((other,i)=>other!==car&&!canRevealCar(car,[other])?(vehicleHomeId(fleetHomes[i])||fleetHomes[i].name):null).filter(Boolean).join(', ')+' during pullout');
   stalled=Math.hypot(car.x-old[0],car.z-old[1])*SCALE<.002?stalled+1:0;
   assert(stalled<25&&frames-lastAdvance<120,`${era} ${id} stalled at ${[car.x,car.z,car.y].map(round)} (${nearest}/${path.length})`);
  }
@@ -98,7 +99,7 @@ for(const era of eras){
   // The passenger side faces the sidewalk. Walk from the curb to that door,
   // keeping the ordinary parked cars and the complete special fleet present.
   const pickup=at(car,body.doorAlong??0,body.halfWidth+.44);
-  const start=[pickup[0],venturaCenterZ(pickup[0])-40-.5];
+  const start=[pickup[0],venturaCenterZ(pickup[0])+40+.5];
   let height=0;const samples=Math.max(1,Math.ceil(Math.hypot(start[0]-pickup[0],start[1]-pickup[1])/.35));
   for(let j=0;j<=samples;j++){
    const p=start.map((value,k)=>value+(pickup[k]-value)*j/samples),next=heightAt(...p,height,0,era==='brick',era==='modern');
@@ -125,7 +126,7 @@ for(const era of eras){
    assert.equal(car.flightMode,'drive');assert(Math.abs(car.y-home.y)<.01);flightTrips++;
    trips.push({era,id,flight:true,frames,end:[car.x,car.z,car.y].map(round)});continue;
   }
-  const reverse=id==='batmobile-1989'?3.85:['a-team-van','inspectormobile'].includes(id)?2.45:0;
+  const reverse=id==='ferris-ferrari'?4.5:id==='batmobile-1989'?3.85:['delorean','a-team-van','inspectormobile'].includes(id)?2.45:0;
   if(reverse){
    let frames=0;const start=[car.x,car.z];
    for(;frames<500&&Math.hypot(car.x-start[0],car.z-start[1])*SCALE<reverse;frames++){
@@ -177,7 +178,7 @@ for(const {home,slot,id}of rows){
  // Both are measured rather than silently truncating the visible model to the
  // smaller conventional driving envelope.
  const halfWidth=Math.max(Math.abs(bounds.min.x),Math.abs(bounds.max.x));
- const offset=(home.p[1]-venturaCenterZ(home.p[0])+40)*SCALE/Math.hypot(1,.06);
+ const offset=(venturaCenterZ(home.p[0])+40-home.p[1])*SCALE/Math.hypot(1,.06);
  assert(offset-halfWidth>.05,id+' visible model extends over the curb');
  assert(offset+halfWidth<12.4,id+' parked model extends beyond its side of Ventura');
  actualModels.push({id,slot,min:bounds.min.toArray().map(round),max:bounds.max.toArray().map(round)});
@@ -203,12 +204,12 @@ motors.setWilderness(true);motors.setWilderness(false);assert(!root.visible);mot
 assert.deepEqual(snapshot(),initialResources,'Availability must reuse every model, geometry, material and texture');
 assert.equal(canvases,1,'Only the existing DeLorean dashboard creates a Canvas');
 assert.deepEqual(await hashes(),testedSources,'Tested runtime changed while the checker was running');
-const receipt={version:1,fleet:56,ordinaryCars:36,specialVehicles:20,westOfSepulveda:15,eastOfSepulveda:5,
- orientation:'westbound on the north Ventura curb',eras,parkedSamples,walkSamples,doors,roadTrips,flightTrips,lockedChecks,
+const receipt={version:2,fleet:58,ordinaryCars:36,roofVehicles:2,specialVehicles:20,westOfSepulveda:15,eastOfSepulveda:5,
+ orientation:'eastbound on the south Ventura curb',eras,parkedSamples,walkSamples,doors,roadTrips,flightTrips,lockedChecks,
  unchangedSlots:stableSlots,homes:rows.map(({home,slot,id})=>({id,slot,p:home.p,y:home.y,yaw:home.yaw})),
  trips,actualModels,availability:{defaultAvailable:true,normalCarsRetained:true,lockedCollisionEntryMotionPowerFlightRejected:true,
   occupiedSpawnDelayed:true,overheadRotorChecked:true,wildernessPreservesLocks:true,lockedAirwolfAnimationStopped:true,
   pooledShadowsHidden:true,resourcesStable:true,canvases},sourceFiles:testedSources,
  limitations:['Headless geometry and production physics checks; native photographs provide the separate visual review.']};
 if(process.argv[2]){const output=resolve(process.argv[2]);await mkdir(dirname(output),{recursive:true});await writeFile(output,JSON.stringify(receipt,null,2)+'\n')}
-console.log(JSON.stringify({fleet:56,specialVehicles:20,parkedSamples,walkSamples,doors,roadTrips,flightTrips,lockedChecks,resourcesStable:true}));
+console.log(JSON.stringify({fleet:58,specialVehicles:20,parkedSamples,walkSamples,doors,roadTrips,flightTrips,lockedChecks,resourcesStable:true}));

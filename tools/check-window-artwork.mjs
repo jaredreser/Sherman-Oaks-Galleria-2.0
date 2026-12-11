@@ -48,11 +48,21 @@ function canvas(){
 }
 globalThis.document={createElement:tag=>{assert.equal(tag,'canvas');return canvas()},
  createElementNS:(_ns,tag)=>{assert.equal(tag,'img');return {addEventListener:noop,removeEventListener:noop}}};
-const [{buildMall},{blocksForEra,shopFace,world,RISE,heightAt},{allStockItems,stockFor},{windowAdSpecs},{windowCoverArt}]=await Promise.all([
+const [{buildMall},{blocksForEra,shopFace,world,RISE,heightAt},{allStockItems,stockFor},{windowAdSpecs},{windowCoverArt},{comicWindowSpecs,comicWindowItems},{getWindowSelections}]=await Promise.all([
  import('../dist/architecture.mjs'),import('../dist/plan.mjs'),import('../dist/store-stock.mjs'),
- import('../dist/window-ad-data.mjs'),import('../dist/window-cover-data.mjs')]);
+ import('../dist/window-ad-data.mjs'),import('../dist/window-cover-data.mjs'),import('../dist/comic-window-posters.mjs'),import('../dist/store-windows.mjs')]);
 const catalogue=[...allStockItems],catalogueData=JSON.stringify(allStockItems);
 assert.equal(catalogue.length,267);
+const comicNames={brick:['Justice League #1','Amazing Spider-Man #238','Wolverine #1','Uncanny X-Men #142'],
+ photo:['Spider-Man #1','X-Men #1','Uncanny X-Men #268','New Mutants #98']};
+for(const era of ['brick','photo']){
+ const rows=getWindowSelections(era).filter(row=>row.id===144);
+ assert.deepEqual(rows.map(row=>row.item.name),comicNames[era],era+' Comic City must keep its exact four-cover window selection');
+ assert(rows.every(row=>row.preferred),'Comic features must stay on the signed frontage');
+}
+assert.strictEqual(getWindowSelections('photo').filter(row=>row.id===144)[2].item,
+ stockFor(144,'photo').items.find(item=>item.coverArt?.id==='cover-uncanny-x-men-268'),'Keep the existing #268 object and pane');
+assert(comicWindowItems.every(item=>!allStockItems.includes(item)),'Window features must not become shelf catalogue entries');
 const boyz=stockFor(375,'photo').items.filter(item=>item.artist==='Boyz II Men');
 assert.equal(boyz.length,1);assert.equal(boyz[0].name,'Cooleyhighharmony');assert.equal(boyz[0].year,1991);
 assert.equal(boyz[0].coverArt.id,'cooleyhighharmony');assert(!allStockItems.some(item=>item.artist==='Boyz II Men'&&item.name==='II'));
@@ -72,8 +82,9 @@ assert.equal(shelfTextures.length,1);assert.deepEqual([shelfTextures[0].image.wi
 
 const coverReceipt=JSON.parse(await readFile(path.join(repo,'tools/reference/window-covers-158.json')));
 const adReceipt=JSON.parse(await readFile(path.join(repo,'tools/reference/window-ad-artwork-158.json')));
+const comicReceipt=JSON.parse(await readFile(path.join(repo,'tools/reference/comic-window-covers-172.json')));
 const sourceFiles=new Map();
-for(const entry of [...coverReceipt.atlases,...adReceipt.entries]){
+for(const entry of [...coverReceipt.atlases,...adReceipt.entries,...comicReceipt.atlases]){
  const file=entry.file||entry.output,bytes=await readFile(path.join(repo,file)),meta=await sharp(bytes).metadata();
  assert.equal(hash(bytes),entry.outputSha256||entry.sha256,file+' differs from its pinned artwork receipt');
  assert.deepEqual([meta.width,meta.height],[entry.width,entry.height],file+' decoded size differs from its receipt');
@@ -87,6 +98,19 @@ for(const [id,spec] of Object.entries(windowCoverArt)){
  assert(sourceFiles.has(spec.atlas.source),id+' does not address a validated local source image');
 }
 assert.equal(windowAdSpecs.length,6);assert.equal(new Set(windowAdSpecs.map(spec=>spec.id)).size,6);
+assert.equal(comicWindowSpecs.length,3);assert.equal(comicReceipt.entries.length,3);assert.equal(comicReceipt.atlases.length,1);
+for(const spec of comicWindowSpecs){
+ const entry=comicReceipt.entries.find(entry=>entry.id===spec.id);assert(entry,spec.id+' lacks complete-front source provenance');
+ assert.deepEqual(spec.rect,entry.rect);assert.deepEqual(spec.sourceCropDimensions,entry.sourceCropDimensions);
+ assert(spec.rect[2]<=entry.sourceCropDimensions[0]&&spec.rect[3]<=entry.sourceCropDimensions[1],spec.id+' source was enlarged');
+ assert(sourceFiles.has(spec.atlas.source),spec.id+' does not address a validated local image');
+ assert.equal(spec.year,entry.runtimeYear);assert.equal(spec.era,'photo');assert.equal(spec.storeId,144);
+ assert(spec.year>=1990&&spec.year<2000,spec.id+' issue is outside the requested era');
+ assert.equal(spec.size[0]/spec.size[1],spec.rect[2]/spec.rect[3]);
+}
+const newMutants=comicReceipt.entries.find(entry=>entry.id==='cover-new-mutants-98-1991');
+assert.equal(newMutants.series,'New Mutants (1983)');assert.equal(newMutants.coverDate,'February 1991');
+assert.deepEqual(newMutants.crop,[0,0,1400,2164],'Keep the full original front including issue and price boxes');
 for(const spec of windowAdSpecs){
  const source=sourceFiles.get(spec.atlas.source);assert(source,spec.id+' has no validated photograph');
  assert.deepEqual(spec.rect,[0,0,source.width,source.height],spec.id+' must show its complete approved page crop');
@@ -102,7 +126,7 @@ for(const tile of tiles){
  const old=item.coverArt?.rect;
  if(old){assert(spec.rect[2]*spec.rect[3]>old[2]*old[3]*1.1,item.name+' needs genuinely more source pixels than its shelf cover');
   assert.strictEqual(spec,windowCoverArt[item.coverArt.id],item.name+' uses the wrong HD cover')}
- else assert(item.windowPoster&&windowAdSpecs.includes(spec),'Unexpected source-backed window item');
+ else assert(item.windowPoster&&[...windowAdSpecs,...comicWindowSpecs].includes(spec),'Unexpected source-backed window item');
  tileReport.push({key:tile.key,name:item.name,poster:!!item.windowPoster,tile:[w,h],sourceCrop:spec.rect.slice(2),oldShelfCrop:old?.slice(2)});
 }
 
@@ -157,6 +181,10 @@ for(const era of ['brick','photo']){
   assert(points.every(([x,y,z])=>x>(pane+.07)*paneWidth-.0001&&x<(pane+.93)*paneWidth+.0001&&y>=.82198&&y<=2.98202&&z>=-.73002&&z<=-.16998),
    era+' '+face.tile.item.name+' intersects the pane edge, plinth, fascia, glass or back wall');
   const item=face.tile.item,spec=face.tile.sourceSpec;
+  if(section.id===144){
+   assert(comicNames[era].includes(item.name),'Unexpected printed Comic City window cover');
+   assert(Math.abs(face.height-.90)<1e-5,'Comic posters must retain their approved 0.90 m presentation');
+  }
   if(item.windowPoster){
    assert.equal(spec.era,era,item.name+' leaks into the wrong era');assert.equal(spec.storeId,section.id,item.name+' is mounted at the wrong shop');
    assert(section.main,item.name+' must appear on the signed frontage');adFaces.push({...face,section,pane,era});
@@ -164,7 +192,7 @@ for(const era of ['brick','photo']){
   placements.push({era,storeId:section.id,frontage:section.frontage,pane,key:face.tile.key,name:item.name,poster:!!item.windowPoster,size:[face.width,face.height]});
  }
 }
-for(const spec of windowAdSpecs)assert.equal(adFaces.filter(face=>face.tile.item.id===spec.id).length,1,spec.id+' must be visible exactly once in its assigned era');
+for(const spec of [...windowAdSpecs,...comicWindowSpecs])assert.equal(adFaces.filter(face=>face.tile.item.id===spec.id).length,1,spec.id+' must be visible exactly once in its assigned era');
 
 let adRays=0,clearStripRays=0;
 const ray=new T.Raycaster();
@@ -246,7 +274,9 @@ const report={status:'passed',sourceDigest:hash(JSON.stringify(before)),sourceHa
  windowFaces:faces.length,visibleEraFaces:placements.length,windowTiles:tiles.length,windowPages:textures.map(texture=>[texture.image.width,texture.image.height]),
  windowGpuRgbaBytes:textures.reduce((sum,texture)=>sum+texture.image.width*texture.image.height*4,0),
  sourceImages:[...sourceFiles.values()],sourceRgbaBytes:[...sourceFiles.values()].reduce((sum,file)=>sum+file.width*file.height*4,0),
- advertisements:adFaces.length,adRays,clearStripRays,sourceCompletions,eraFlips:12,placements,tiles:tileReport,
+ advertisements:adFaces.filter(face=>windowAdSpecs.includes(face.tile.sourceSpec)).length,
+ comicWindowFeatures:adFaces.filter(face=>comicWindowSpecs.includes(face.tile.sourceSpec)).length,
+ comicSelections:comicNames,adRays,clearStripRays,sourceCompletions,eraFlips:12,placements,tiles:tileReport,
  limits:'Production mesh/UV, source provenance and Canvas command checks. Native visual review is separate; this does not measure browser GPU frame rate.'};
 if(process.argv[2]){const output=path.resolve(process.argv[2]);await mkdir(path.dirname(output),{recursive:true});await writeFile(output,JSON.stringify(report,null,2)+'\n')}
 console.log(JSON.stringify({...report,sourceHashes:undefined,placements:undefined,tiles:undefined},null,2));

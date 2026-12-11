@@ -13,6 +13,13 @@ if(!process.argv[2])throw new Error('Supply the original source cache directory.
 const cache=path.resolve(process.argv[2]);
 const sourcePath=path.resolve(process.argv[3]||path.join(root,'tools/reference/window-covers-158-sources.json'));
 const manifest=JSON.parse(await fs.readFile(sourcePath,'utf8'));
+// Optional output names allow a small window-only addition without rebuilding
+// the approved cover atlases or changing their source records.
+const output=manifest.output||{},release=manifest.release||158;
+const atlasPrefix=output.atlasPrefix||'covers',moduleFile=output.module||'window-cover-data.mjs';
+const exportName=output.exportName||'windowCoverArt',receiptFile=output.receipt||'window-covers-158.json';
+for(const value of [atlasPrefix,moduleFile,receiptFile])if(!/^[a-z0-9.-]+$/i.test(value))throw new Error('Invalid output name');
+if(!/^[A-Za-z_$][\w$]*$/.test(exportName))throw new Error('Invalid exported name');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const gutter=2,limit=2048,maxEdge=508,entries=[],ids=new Set();
 
@@ -95,18 +102,18 @@ for(const [index,page] of pages.entries()){
    entry.raw.copy(raw,((top+y)*width+left+x)*3,(sy*w+sx)*3,(sy*w+sx)*3+3);
   }
  }
- const filename=`covers-${index+1}.webp`;
+ const filename=`${atlasPrefix}-${index+1}.webp`;
  const bytes=await sharp(raw,{raw:{width,height,channels:3}}).webp({quality:87,effort:6,smartSubsample:true}).toBuffer();
  await fs.writeFile(path.join(out,filename),bytes);
  atlases.push({filename,file:'dist/window-art/'+filename,width,height,bytes:bytes.length,sha256:hash(bytes)});
 }
 const specs=Object.fromEntries(entries.map(entry=>[entry.id,{id:entry.id,name:entry.name,atlasIndex:entry.page,rect:entry.rect,sourceCropDimensions:entry.sourceCropDimensions}]));
-await fs.writeFile(path.join(root,'dist/window-cover-data.mjs'),[
+await fs.writeFile(path.join(root,'dist',moduleFile),[
  '// Generated from original source pixels by tools/build-window-covers.mjs.',
- '// Full sources, rights-holder links and crops: tools/reference/window-covers-158-sources.json.',
+ `// Full sources, rights-holder links and crops: tools/reference/${path.basename(sourcePath)}.`,
  `const atlases=[${atlases.map(a=>`Object.freeze({width:${a.width},height:${a.height},source:new URL('./window-art/${a.filename}',import.meta.url).href})`).join(',\n')}];`,
- `export const windowCoverArt=Object.freeze(Object.fromEntries(Object.entries(${JSON.stringify(specs,null,2)}).map(([id,spec])=>[id,Object.freeze({...spec,atlas:atlases[spec.atlasIndex],rect:Object.freeze(spec.rect),sourceCropDimensions:Object.freeze(spec.sourceCropDimensions)})])));`
+ `export const ${exportName}=Object.freeze(Object.fromEntries(Object.entries(${JSON.stringify(specs,null,2)}).map(([id,spec])=>[id,Object.freeze({...spec,atlas:atlases[spec.atlasIndex],rect:Object.freeze(spec.rect),sourceCropDimensions:Object.freeze(spec.sourceCropDimensions)})])));`
  ].join('\n')+'\n');
-const receipt={release:158,method:'Recorded complete-front crops from retained original source files; Lanczos3 reduction without enlargement; the supplied NES photo uses its recorded projective crop at native sampled detail; two-pixel edge gutters; WebP quality87.',sourceManifest:path.basename(sourcePath),maxEdge,gutter,atlases,entries:entries.map(({raw,...entry})=>entry)};
-await fs.writeFile(path.join(root,'tools/reference/window-covers-158.json'),JSON.stringify(receipt,null,2)+'\n');
+const receipt={release,method:'Recorded complete-front crops from retained original source files; Lanczos3 reduction without enlargement; supplied quadrilateral photographs use their recorded projective crops at native sampled detail; two-pixel edge gutters; WebP quality87.',sourceManifest:path.basename(sourcePath),maxEdge,gutter,atlases,entries:entries.map(({raw,...entry})=>entry)};
+await fs.writeFile(path.join(root,'tools/reference',receiptFile),JSON.stringify(receipt,null,2)+'\n');
 console.log(JSON.stringify({covers:entries.length,atlases,bytes:atlases.reduce((s,a)=>s+a.bytes,0),decodedSourceBytes:atlases.reduce((s,a)=>s+a.width*a.height*4,0)}));

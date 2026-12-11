@@ -4,7 +4,7 @@ import {windowCoverArt} from './window-cover-data.mjs';
 import {windowAdSpecs} from './window-ad-data.mjs';
 
 // These posters belong only to storefront windows, never to the shelf catalogue.
-export const windowAdItems=Object.freeze(windowAdSpecs.map(spec=>Object.freeze({
+export function createWindowPosterItems(specs){return Object.freeze(specs.map(spec=>Object.freeze({
  id:spec.id,name:spec.title,size:spec.size,windowPoster:true,windowSource:spec,
  art:(g,w,h)=>{
   if(drawRetailImage(spec.atlas,spec.rect,g,w,h))return;
@@ -12,7 +12,8 @@ export const windowAdItems=Object.freeze(windowAdSpecs.map(spec=>Object.freeze({
   g.font='bold '+Math.max(12,h*.045)+'px Arial';g.textAlign='center';g.textBaseline='middle';
   g.fillText(spec.title,w/2,h/2,w*.9);
  }
-})));
+})));}
+export const windowAdItems=createWindowPosterItems(windowAdSpecs);
 
 // Only selected flat window faces get larger textures. Variable rectangles
 // keep the few package/advertisement pages below the minimum 2048px GPU limit.

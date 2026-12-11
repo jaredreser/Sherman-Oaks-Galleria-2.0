@@ -8,6 +8,7 @@ import {softwareDemoScreens,softwareScreensFor} from './software-game-art.mjs';
 import {fitWindowItem} from './window-display-fit.mjs';
 import {getToyWindowFigure} from './toy-window-figures.mjs';
 import {createWindowArtwork,windowAdItems} from './window-artwork.mjs';
+import {comicWindowItems} from './comic-window-posters.mjs';
 
 const windowSelections=new Map();
 const paneKey=(id,point,base)=>id+':'+[base,...point].map(n=>n.toFixed(6)).join(':');
@@ -56,6 +57,15 @@ export function getWindowSelections(finish='photo'){
   const ads=windowAdItems.filter(item=>item.windowSource.storeId===id&&item.windowSource.era===era);
   const slots=rows.filter(row=>row.id===id).sort((a,b)=>Number(b.preferred)-Number(a.preferred)||a.pane-b.pane);
   ads.forEach((item,index)=>{if(slots[index])slots[index].item=item});
+ }
+ if(era==='photo'){
+  const slots=rows.filter(row=>row.id===144&&row.preferred).sort((a,b)=>a.side-b.side||a.pane-b.pane);
+  const uncanny=stockFor(144,era).items.find(item=>item.coverArt?.id==='cover-uncanny-x-men-268');
+  // Keep the approved Uncanny #268 in its existing third pane. The other
+  // three fronts follow the requested Spider-Man, X-Men, Deadpool order.
+  [comicWindowItems[0],comicWindowItems[1],uncanny,comicWindowItems[2]].forEach((item,index)=>{
+   if(item&&slots[index])slots[index].item=item;
+  });
  }
  windowSelections.set(era,{rows,byPane:new Map(rows.map(row=>[row.key,row]))});return rows;
 }

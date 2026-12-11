@@ -1,7 +1,15 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Storefront scale, square album covers and McDonald’s details (release 171)
+## Four featured comics and the south Ventura vehicle lineup (release 172)
+
+The **1990s Comic City window** now displays **Spider-Man #1 (1990), by Todd McFarlane; X-Men #1 (1991), by Jim Lee; Uncanny X-Men #268; and New Mutants #98**, Deadpool’s first appearance. The approved Uncanny cover with Wolverine, Captain America and Black Widow stays in its existing pane. The three introduced window fronts use complete original cover artwork, reduced into one small local image. Comic posters retain their 90 cm height, and the 1980s window and shelf collection remain as before.
+
+All **20 special vehicles in the Ventura curb collection** now park on the **south side of the road, facing east**, across from the Galleria. The DeLorean is across from the entrance steps. Airwolf sits at the western end of the large-vehicle group just east of Sepulveda, leaving the other vehicles’ eastbound pullout paths clear of its rotor. Vehicle bookmarks, reward notices, the visitor guide and the DeLorean’s portal return all follow the new homes. Exploration unlock thresholds and saved vehicle identities are unchanged. The Flintstones and Jetsons cars keep their separate top-deck parking spots in the north garage.
+
+The [release checks](tools/reference/comics-south-curb-172-checks.json) and [visual preview](tools/reference/comics-south-curb-172-preview.jpg) record the cover, doorway, curb-access and driving review. Production scene renders use approximate native lighting; they do not measure browser GPU performance.
+
+## Previous update: Storefront scale, square album covers and McDonald’s details (release 171)
 
 The blanket window-display enlargement has been removed outside **KB Toys**. Foot Locker’s shoes now measure about 31 cm long instead of roughly 1.2 m, ordinary merchandise keeps its catalogue or modeled dimensions, and the generic storefronts regain their smaller paired displays and shallow upper shelves. KB’s oversized display figures remain. Comic City’s printed posters and the supplied Software Etc. and RadioShack advertisements retain poster-sized presentation.
 

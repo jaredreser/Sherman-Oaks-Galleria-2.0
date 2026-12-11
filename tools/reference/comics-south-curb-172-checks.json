@@ -1,0 +1,3385 @@
+{
+  "release": 172,
+  "status": "passed",
+  "date": "2026-12-11",
+  "scope": "Four selected 1990s Comic City window covers and twenty special vehicles relocated to the south Ventura curb, facing east.",
+  "sourceBaselines": {
+    "site": "a29cc69fc41da97c75affc94161e28a3805bd4a0",
+    "github": "6cd42a713d78cadc78767d52cfe2624593c7cb5c",
+    "sharedFilesComparedBeforeEdits": 1144,
+    "sharedFilesMatchedBeforeEdits": true
+  },
+  "comicSelection": {
+    "era": "1990s",
+    "storeId": 144,
+    "physicalWindowOrder": [
+      "Spider-Man #1 (1990)",
+      "X-Men #1 (1991)",
+      "Uncanny X-Men #268 (1990)",
+      "New Mutants #98 (1991)"
+    ],
+    "retainedUncannyPane": 3,
+    "posterHeightMetres": 0.9,
+    "unchangedShelfCatalogueItems": 267,
+    "additionalAtlas": {
+      "path": "dist/window-art/comic-features-172-1.webp",
+      "dimensions": [
+        1006,
+        512
+      ],
+      "bytes": 250724
+    },
+    "sourceManifest": "tools/reference/comic-window-covers-172-sources.json",
+    "assetReceipt": "tools/reference/comic-window-covers-172.json"
+  },
+  "vehicleScope": {
+    "southCurbVehicles": 20,
+    "orientation": "eastbound",
+    "fleet": 58,
+    "stableRewardMilestones": 16,
+    "unchangedOrdinaryHomes": 36,
+    "unchangedNorthGarageRoofHomes": [
+      "flintstones-car",
+      "jetsons-car"
+    ],
+    "airwolfAdjustment": "Airwolf exchanges longitudinal slots with the Batmobile, placing its rotor behind the other eastbound large vehicles."
+  },
+  "functionalChecks": {
+    "windowArtwork": {
+      "status": "passed",
+      "sourceDigest": "e9284bcd45dbd295f859a63fa258c75669e0745edd90cca12944656b0f06292e",
+      "catalogueItems": 267,
+      "cooleyhighharmony": {
+        "year": 1991,
+        "format": "CD",
+        "coverId": "cooleyhighharmony"
+      },
+      "windowFaces": 33,
+      "visibleEraFaces": 33,
+      "windowTiles": 33,
+      "windowPages": [
+        [
+          1913,
+          2003
+        ],
+        [
+          1859,
+          971
+        ],
+        [
+          2042,
+          1999
+        ]
+      ],
+      "windowGpuRgbaBytes": 38875144,
+      "sourceImages": [
+        {
+          "file": "dist/window-art/covers-1.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 741232,
+          "sha256": "ae2d6fff9f62539b1781b7f8b9c0fa7b2f231cda2842a99dd6dc8ed8faac8320"
+        },
+        {
+          "file": "dist/window-art/covers-2.webp",
+          "width": 2048,
+          "height": 1024,
+          "bytes": 505100,
+          "sha256": "a2b59eff2580343bc921b201723035a1aa0f4ac429ee28b46ce6bd2c3536f9d3"
+        },
+        {
+          "file": "dist/window-art/radioshack-trs80-color-1980s.webp",
+          "width": 759,
+          "height": 1024,
+          "bytes": 228080,
+          "sha256": "a7249d78864c56e05eb60acd70a90336be30713b7770169292bf3ce6db397115"
+        },
+        {
+          "file": "dist/window-art/radioshack-catalog-1980.webp",
+          "width": 720,
+          "height": 820,
+          "bytes": 147352,
+          "sha256": "195d289d650f9ff1cee35412dbcc84c76fd0985d71274056f56240574ffdd653"
+        },
+        {
+          "file": "dist/window-art/radioshack-catalog-1990.webp",
+          "width": 891,
+          "height": 1024,
+          "bytes": 225314,
+          "sha256": "f40ad3bcce487cb1910af3e356084104ec9e1bfc3f42d0b97b3c4af1da57adcb"
+        },
+        {
+          "file": "dist/window-art/commodore64-promo-1980s.webp",
+          "width": 554,
+          "height": 415,
+          "bytes": 42778,
+          "sha256": "da9d710fbd3ec9447abb50c2678c17437f265e5ed67c142a9e514c3b01d7c8ed"
+        },
+        {
+          "file": "dist/window-art/software-etc-sega-1992.webp",
+          "width": 791,
+          "height": 1024,
+          "bytes": 265784,
+          "sha256": "ea1220ceb3c0170eb4471f09a7edf897f01350e349bb7a75ae8f3fc61060a32b"
+        },
+        {
+          "file": "dist/window-art/software-etc-genesis-1994.webp",
+          "width": 790,
+          "height": 1024,
+          "bytes": 186248,
+          "sha256": "e2c1e867d37f1b0f9c2696e678ad4171370ee5658260878ccb8058cce60353c2"
+        },
+        {
+          "file": "dist/window-art/comic-features-172-1.webp",
+          "width": 1006,
+          "height": 512,
+          "bytes": 250724,
+          "sha256": "4a90c1e9245402fc0b6163171a8af245fe827f5491be16379b9274e16f940653"
+        }
+      ],
+      "sourceRgbaBytes": 43741528,
+      "advertisements": 6,
+      "comicWindowFeatures": 3,
+      "comicSelections": {
+        "brick": [
+          "Justice League #1",
+          "Amazing Spider-Man #238",
+          "Wolverine #1",
+          "Uncanny X-Men #142"
+        ],
+        "photo": [
+          "Spider-Man #1",
+          "X-Men #1",
+          "Uncanny X-Men #268",
+          "New Mutants #98"
+        ]
+      },
+      "adRays": 81,
+      "clearStripRays": 27,
+      "sourceCompletions": 12,
+      "eraFlips": 12,
+      "placements": [
+        {
+          "era": "brick",
+          "storeId": 144,
+          "frontage": 6,
+          "pane": 0,
+          "key": "cover-justice-league-1",
+          "name": "Justice League #1",
+          "poster": false,
+          "size": [
+            0.5922795869920332,
+            0.8999999761581421
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 144,
+          "frontage": 6,
+          "pane": 1,
+          "key": "cover-amazing-spider-man-238",
+          "name": "Amazing Spider-Man #238",
+          "poster": false,
+          "size": [
+            0.592279258833604,
+            0.8999999761581421
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 144,
+          "frontage": 6,
+          "pane": 1,
+          "key": "cover-uncanny-x-men-142",
+          "name": "Uncanny X-Men #142",
+          "poster": false,
+          "size": [
+            0.6022059309931307,
+            0.8999999761581421
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 125,
+          "frontage": 4,
+          "pane": 0,
+          "key": "purple-rain",
+          "name": "Purple Rain",
+          "poster": false,
+          "size": [
+            0.3150005340576172,
+            0.31499993801116943
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 238,
+          "frontage": 9,
+          "pane": 0,
+          "key": "castlevania",
+          "name": "Castlevania",
+          "poster": false,
+          "size": [
+            0.1623526860494089,
+            0.23000001907348633
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 375,
+          "frontage": 0,
+          "pane": 1,
+          "key": "sam-goody-purple-rain-cassette",
+          "name": "Purple Rain",
+          "poster": false,
+          "size": [
+            0.2199993133544922,
+            0.32000064849853516
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 375,
+          "frontage": 1,
+          "pane": 0,
+          "key": "sam-goody-like-a-virgin-cassette",
+          "name": "Like a Virgin",
+          "poster": false,
+          "size": [
+            0.22000072849504101,
+            0.32000064849853516
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 375,
+          "frontage": 1,
+          "pane": 0,
+          "key": "sam-goody-rhythm-nation-1814-cassette",
+          "name": "Rhythm Nation 1814",
+          "poster": false,
+          "size": [
+            0.22000072849504101,
+            0.32000064849853516
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 375,
+          "frontage": 2,
+          "pane": 0,
+          "key": "sam-goody-diamond-life-lp",
+          "name": "Diamond Life",
+          "poster": false,
+          "size": [
+            0.315000057220459,
+            0.3150005340576172
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 375,
+          "frontage": 2,
+          "pane": 1,
+          "key": "sam-goody-never-too-much-lp",
+          "name": "Never Too Much",
+          "poster": false,
+          "size": [
+            0.315000057220459,
+            0.3150005340576172
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 375,
+          "frontage": 2,
+          "pane": 0,
+          "key": "sam-goody-it-takes-a-nation-of-millions-lp",
+          "name": "It Takes a Nation of Millions to Hold Us Back",
+          "poster": false,
+          "size": [
+            0.31499993801116943,
+            0.3150005340576172
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 375,
+          "frontage": 2,
+          "pane": 1,
+          "key": "sam-goody-songs-from-the-big-chair-lp",
+          "name": "Songs from the Big Chair",
+          "poster": false,
+          "size": [
+            0.315000057220459,
+            0.3150005340576172
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 144,
+          "frontage": 6,
+          "pane": 0,
+          "key": "cover-wolverine-1-1982",
+          "name": "Wolverine #1",
+          "poster": false,
+          "size": [
+            0.5856617673943408,
+            0.8999999761581421
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 238,
+          "frontage": 9,
+          "pane": 0,
+          "key": "commodore64-promo-1980s",
+          "name": "Commodore 64 promotional photo",
+          "poster": true,
+          "size": [
+            1.334939695643543,
+            1
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 125,
+          "frontage": 4,
+          "pane": 0,
+          "key": "thriller",
+          "name": "Thriller",
+          "poster": false,
+          "size": [
+            0.3149995803833008,
+            0.31499993801116943
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 380,
+          "frontage": 1,
+          "pane": 0,
+          "key": "radioshack-trs80-color-1980s",
+          "name": "Radio Shack TRS-80 Color Computer",
+          "poster": true,
+          "size": [
+            0.7412115289184343,
+            1
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 380,
+          "frontage": 1,
+          "pane": 0,
+          "key": "radioshack-catalog-1980",
+          "name": "Radio Shack 1980 catalog",
+          "poster": true,
+          "size": [
+            0.8780496905541374,
+            1
+          ]
+        },
+        {
+          "era": "brick",
+          "storeId": 375,
+          "frontage": 0,
+          "pane": 0,
+          "key": "sam-goody-thriller-cassette",
+          "name": "Thriller",
+          "poster": false,
+          "size": [
+            0.2199993133544922,
+            0.32000064849853516
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 144,
+          "frontage": 6,
+          "pane": 0,
+          "key": "cover-spider-man-1-1990",
+          "name": "Spider-Man #1",
+          "poster": true,
+          "size": [
+            0.5935041828905265,
+            0.8999999761581421
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 144,
+          "frontage": 6,
+          "pane": 1,
+          "key": "cover-x-men-1-1991",
+          "name": "X-Men #1",
+          "poster": true,
+          "size": [
+            0.5846455750305812,
+            0.8999999761581421
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 144,
+          "frontage": 6,
+          "pane": 1,
+          "key": "cover-new-mutants-98-1991",
+          "name": "New Mutants #98",
+          "poster": true,
+          "size": [
+            0.5828741907749941,
+            0.8999999761581421
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 375,
+          "frontage": 2,
+          "pane": 0,
+          "key": "sam-goody-my-life-cd",
+          "name": "My Life",
+          "poster": false,
+          "size": [
+            0.21800005435943604,
+            0.1920003890991211
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 375,
+          "frontage": 2,
+          "pane": 1,
+          "key": "sam-goody-doggystyle-cd",
+          "name": "Doggystyle",
+          "poster": false,
+          "size": [
+            0.21800017356872559,
+            0.1920003890991211
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 144,
+          "frontage": 6,
+          "pane": 0,
+          "key": "cover-uncanny-x-men-268",
+          "name": "Uncanny X-Men #268",
+          "poster": false,
+          "size": [
+            0.5922791825176411,
+            0.8999999761581421
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 375,
+          "frontage": 1,
+          "pane": 0,
+          "key": "sam-goody-one-in-a-million-cd",
+          "name": "One in a Million",
+          "poster": false,
+          "size": [
+            0.21799878060162975,
+            0.1920003890991211
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 375,
+          "frontage": 2,
+          "pane": 0,
+          "key": "sam-goody-tragic-kingdom-cd",
+          "name": "Tragic Kingdom",
+          "poster": false,
+          "size": [
+            0.21799993515014648,
+            0.1920003890991211
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 375,
+          "frontage": 2,
+          "pane": 1,
+          "key": "sam-goody-cooleyhighharmony-cd",
+          "name": "Cooleyhighharmony",
+          "poster": false,
+          "size": [
+            0.21799993515014648,
+            0.1920003890991211
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 238,
+          "frontage": 9,
+          "pane": 0,
+          "key": "software-etc-sega-1992",
+          "name": "Software Etc. Sega Superstar",
+          "poster": true,
+          "size": [
+            0.7724611982582453,
+            1
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 238,
+          "frontage": 9,
+          "pane": 0,
+          "key": "software-etc-genesis-1994",
+          "name": "Software Etc. Genesis Pulse Pounders",
+          "poster": true,
+          "size": [
+            0.7714845360816375,
+            1
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 380,
+          "frontage": 1,
+          "pane": 0,
+          "key": "radioshack-catalog-1990",
+          "name": "Radio Shack 1990 catalog",
+          "poster": true,
+          "size": [
+            0.8701177032727695,
+            1
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 375,
+          "frontage": 0,
+          "pane": 0,
+          "key": "sam-goody-millennium-cd",
+          "name": "Millennium",
+          "poster": false,
+          "size": [
+            0.2180004119873047,
+            0.1920003890991211
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 375,
+          "frontage": 0,
+          "pane": 1,
+          "key": "sam-goody-spice-cd",
+          "name": "Spice",
+          "poster": false,
+          "size": [
+            0.2180004119873047,
+            0.1920003890991211
+          ]
+        },
+        {
+          "era": "photo",
+          "storeId": 375,
+          "frontage": 1,
+          "pane": 0,
+          "key": "sam-goody-nevermind-cd",
+          "name": "Nevermind",
+          "poster": false,
+          "size": [
+            0.21799878060162975,
+            0.1920003890991211
+          ]
+        }
+      ],
+      "limits": "Production mesh/UV, source provenance and Canvas command checks. Native visual review is separate; this does not measure browser GPU frame rate."
+    },
+    "windowDisplays": {
+      "status": "passed",
+      "storeEraPairs": 215,
+      "windowSections": 536,
+      "panes": 665,
+      "parts": 8349,
+      "vertices": 342664,
+      "doorways": 259,
+      "doorRays": 2331,
+      "byKind": {
+        "generic": {
+          "windows": 482,
+          "panes": 585
+        },
+        "shoes": {
+          "windows": 4,
+          "panes": 8
+        },
+        "toys": {
+          "windows": 4,
+          "panes": 4
+        },
+        "comics": {
+          "windows": 4,
+          "panes": 8
+        },
+        "apparel": {
+          "windows": 8,
+          "panes": 8
+        },
+        "music": {
+          "windows": 12,
+          "panes": 18
+        },
+        "books": {
+          "windows": 2,
+          "panes": 2
+        },
+        "games": {
+          "windows": 4,
+          "panes": 4
+        },
+        "electronics": {
+          "windows": 8,
+          "panes": 20
+        },
+        "accessories": {
+          "windows": 4,
+          "panes": 4
+        },
+        "gifts": {
+          "windows": 4,
+          "panes": 4
+        }
+      },
+      "limits": {
+        "sideMarginFraction": 0.09,
+        "minimumY": 0.822,
+        "maximumY": 2.982,
+        "minimumDepth": -0.73,
+        "maximumDepth": -0.17
+      },
+      "note": "Actual model/primitive vertices and production door poses; bounded Node geometry review, not GPU performance."
+    },
+    "vehicleCurb": {
+      "version": 2,
+      "fleet": 58,
+      "ordinaryCars": 36,
+      "roofVehicles": 2,
+      "specialVehicles": 20,
+      "westOfSepulveda": 15,
+      "eastOfSepulveda": 5,
+      "orientation": "eastbound on the south Ventura curb",
+      "eras": [
+        "brick",
+        "photo",
+        "modern"
+      ],
+      "parkedSamples": 1500,
+      "walkSamples": 225,
+      "doors": 60,
+      "roadTrips": 57,
+      "flightTrips": 3,
+      "lockedChecks": 48,
+      "unchangedSlots": {
+        "delorean": 33,
+        "ecto-1": 34,
+        "a-team-van": 35,
+        "tmnt-van": 36,
+        "ferris-ferrari": 37,
+        "kitt": 38,
+        "batmobile-1989": 39,
+        "optimus-prime": 40,
+        "lafd-truck-88": 41,
+        "angelyne-corvette": 42,
+        "montana-realty-van": 43,
+        "airwolf": 47,
+        "jurassic-explorer": 48,
+        "thundertank": 49,
+        "benny-cab": 50,
+        "mystery-machine": 51,
+        "simpsons-sedan": 52,
+        "inspectormobile": 53,
+        "kaneda-bike": 54,
+        "cobra-hiss": 55
+      },
+      "homes": [
+        {
+          "id": "delorean",
+          "slot": 33,
+          "p": [
+            324.7129572473167,
+            594.1247392113888
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "ecto-1",
+          "slot": 34,
+          "p": [
+            76.67580140674812,
+            578.6931365541978
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "a-team-van",
+          "slot": 35,
+          "p": [
+            107.73032547239639,
+            580.3301954600604
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "tmnt-van",
+          "slot": 36,
+          "p": [
+            136.5948495380446,
+            581.835854365923
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "ferris-ferrari",
+          "slot": 37,
+          "p": [
+            47.28082126607332,
+            577.4141788987781
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "kitt",
+          "slot": 38,
+          "p": [
+            164.76420935047818,
+            584.1723374920299
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "batmobile-1989",
+          "slot": 39,
+          "p": [
+            772.4460535099097,
+            620.083874834839
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "optimus-prime",
+          "slot": 40,
+          "p": [
+            636.9584018756642,
+            610.6942887389305
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "lafd-truck-88",
+          "slot": 41,
+          "p": [
+            688.7675577162327,
+            614.3522113961213
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "angelyne-corvette",
+          "slot": 42,
+          "p": [
+            430.202889256695,
+            600.4218190550833
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "montana-realty-van",
+          "slot": 43,
+          "p": [
+            728.161393463018,
+            617.5883756163657
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "airwolf",
+          "slot": 47,
+          "p": [
+            590.1712056269924,
+            594.9606262167913
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "jurassic-explorer",
+          "slot": 48,
+          "p": [
+            192.95466542550477,
+            585.6052362415871
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "thundertank",
+          "slot": 49,
+          "p": [
+            402.78310164120614,
+            597.4516726465641
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "benny-cab",
+          "slot": 50,
+          "p": [
+            376.5549572473167,
+            597.2352592113888
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "mystery-machine",
+          "slot": 51,
+          "p": [
+            220.81539346301807,
+            587.1476156163658
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "simpsons-sedan",
+          "slot": 52,
+          "p": [
+            248.5812093504782,
+            589.2013574920298
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "inspectormobile",
+          "slot": 53,
+          "p": [
+            276.3430053786132,
+            590.7701170231139
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "kaneda-bike",
+          "slot": 54,
+          "p": [
+            300.6428128534272,
+            594.0378057762134
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "cobra-hiss",
+          "slot": 55,
+          "p": [
+            351.290393463018,
+            594.9761156163657
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        }
+      ],
+      "trips": [
+        {
+          "era": "brick",
+          "id": "delorean",
+          "reverseMetres": 2.45,
+          "frames": 441,
+          "end": [
+            386.54573,
+            568.52402,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "ecto-1",
+          "reverseMetres": 0,
+          "frames": 479,
+          "end": [
+            160.15701,
+            554.9407,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "a-team-van",
+          "reverseMetres": 2.45,
+          "frames": 456,
+          "end": [
+            176.58734,
+            555.92652,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "tmnt-van",
+          "reverseMetres": 0,
+          "frames": 444,
+          "end": [
+            209.70237,
+            557.91342,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "ferris-ferrari",
+          "reverseMetres": 4.5,
+          "frames": 446,
+          "end": [
+            104.683,
+            551.61226,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "kitt",
+          "reverseMetres": 0,
+          "frames": 450,
+          "end": [
+            238.95628,
+            559.66866,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "batmobile-1989",
+          "reverseMetres": 3.85,
+          "frames": 538,
+          "end": [
+            840.21778,
+            595.74435,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "optimus-prime",
+          "reverseMetres": 0,
+          "frames": 484,
+          "end": [
+            721.02066,
+            588.59252,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "lafd-truck-88",
+          "reverseMetres": 0,
+          "frames": 495,
+          "end": [
+            776.06872,
+            591.8954,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "angelyne-corvette",
+          "reverseMetres": 0,
+          "frames": 442,
+          "end": [
+            500.53201,
+            575.3632,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "montana-realty-van",
+          "reverseMetres": 0,
+          "frames": 462,
+          "end": [
+            805.22194,
+            593.6446,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "airwolf",
+          "flight": true,
+          "frames": 79,
+          "end": [
+            590.17121,
+            594.96063,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "jurassic-explorer",
+          "reverseMetres": 0,
+          "frames": 449,
+          "end": [
+            267.29655,
+            561.36907,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "thundertank",
+          "reverseMetres": 0,
+          "frames": 447,
+          "end": [
+            474.80476,
+            573.81957,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "benny-cab",
+          "reverseMetres": 0,
+          "frames": 430,
+          "end": [
+            440.463,
+            571.75906,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "mystery-machine",
+          "reverseMetres": 0,
+          "frames": 452,
+          "end": [
+            296.23481,
+            563.10537,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "simpsons-sedan",
+          "reverseMetres": 0,
+          "frames": 451,
+          "end": [
+            323.13147,
+            564.71917,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "inspectormobile",
+          "reverseMetres": 2.45,
+          "frames": 449,
+          "end": [
+            342.33213,
+            565.87121,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "kaneda-bike",
+          "reverseMetres": 0,
+          "frames": 440,
+          "end": [
+            365.56632,
+            567.26526,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "cobra-hiss",
+          "reverseMetres": 0,
+          "frames": 450,
+          "end": [
+            423.30146,
+            570.72937,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "delorean",
+          "reverseMetres": 2.45,
+          "frames": 441,
+          "end": [
+            386.54573,
+            568.52402,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "ecto-1",
+          "reverseMetres": 0,
+          "frames": 479,
+          "end": [
+            160.15701,
+            554.9407,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "a-team-van",
+          "reverseMetres": 2.45,
+          "frames": 456,
+          "end": [
+            176.58734,
+            555.92652,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "tmnt-van",
+          "reverseMetres": 0,
+          "frames": 444,
+          "end": [
+            209.70237,
+            557.91342,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "ferris-ferrari",
+          "reverseMetres": 4.5,
+          "frames": 446,
+          "end": [
+            104.683,
+            551.61226,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "kitt",
+          "reverseMetres": 0,
+          "frames": 450,
+          "end": [
+            238.95628,
+            559.66866,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "batmobile-1989",
+          "reverseMetres": 3.85,
+          "frames": 538,
+          "end": [
+            840.21778,
+            595.74435,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "optimus-prime",
+          "reverseMetres": 0,
+          "frames": 484,
+          "end": [
+            721.02066,
+            588.59252,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "lafd-truck-88",
+          "reverseMetres": 0,
+          "frames": 495,
+          "end": [
+            776.06872,
+            591.8954,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "angelyne-corvette",
+          "reverseMetres": 0,
+          "frames": 442,
+          "end": [
+            500.53201,
+            575.3632,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "montana-realty-van",
+          "reverseMetres": 0,
+          "frames": 462,
+          "end": [
+            805.22194,
+            593.6446,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "airwolf",
+          "flight": true,
+          "frames": 79,
+          "end": [
+            590.17121,
+            594.96063,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "jurassic-explorer",
+          "reverseMetres": 0,
+          "frames": 449,
+          "end": [
+            267.29655,
+            561.36907,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "thundertank",
+          "reverseMetres": 0,
+          "frames": 447,
+          "end": [
+            474.80476,
+            573.81957,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "benny-cab",
+          "reverseMetres": 0,
+          "frames": 430,
+          "end": [
+            440.463,
+            571.75906,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "mystery-machine",
+          "reverseMetres": 0,
+          "frames": 452,
+          "end": [
+            296.23481,
+            563.10537,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "simpsons-sedan",
+          "reverseMetres": 0,
+          "frames": 451,
+          "end": [
+            323.13147,
+            564.71917,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "inspectormobile",
+          "reverseMetres": 2.45,
+          "frames": 449,
+          "end": [
+            342.33213,
+            565.87121,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "kaneda-bike",
+          "reverseMetres": 0,
+          "frames": 440,
+          "end": [
+            365.56632,
+            567.26526,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "cobra-hiss",
+          "reverseMetres": 0,
+          "frames": 450,
+          "end": [
+            423.30146,
+            570.72937,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "delorean",
+          "reverseMetres": 2.45,
+          "frames": 441,
+          "end": [
+            386.54573,
+            568.52402,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "ecto-1",
+          "reverseMetres": 0,
+          "frames": 479,
+          "end": [
+            160.15701,
+            554.9407,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "a-team-van",
+          "reverseMetres": 2.45,
+          "frames": 456,
+          "end": [
+            176.58734,
+            555.92652,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "tmnt-van",
+          "reverseMetres": 0,
+          "frames": 444,
+          "end": [
+            209.70237,
+            557.91342,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "ferris-ferrari",
+          "reverseMetres": 4.5,
+          "frames": 446,
+          "end": [
+            104.683,
+            551.61226,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "kitt",
+          "reverseMetres": 0,
+          "frames": 450,
+          "end": [
+            238.95628,
+            559.66866,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "batmobile-1989",
+          "reverseMetres": 3.85,
+          "frames": 538,
+          "end": [
+            840.21778,
+            595.74435,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "optimus-prime",
+          "reverseMetres": 0,
+          "frames": 484,
+          "end": [
+            721.02066,
+            588.59252,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "lafd-truck-88",
+          "reverseMetres": 0,
+          "frames": 495,
+          "end": [
+            776.06872,
+            591.8954,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "angelyne-corvette",
+          "reverseMetres": 0,
+          "frames": 442,
+          "end": [
+            500.53201,
+            575.3632,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "montana-realty-van",
+          "reverseMetres": 0,
+          "frames": 462,
+          "end": [
+            805.22194,
+            593.6446,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "airwolf",
+          "flight": true,
+          "frames": 79,
+          "end": [
+            590.17121,
+            594.96063,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "jurassic-explorer",
+          "reverseMetres": 0,
+          "frames": 449,
+          "end": [
+            267.29655,
+            561.36907,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "thundertank",
+          "reverseMetres": 0,
+          "frames": 447,
+          "end": [
+            474.80476,
+            573.81957,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "benny-cab",
+          "reverseMetres": 0,
+          "frames": 430,
+          "end": [
+            440.463,
+            571.75906,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "mystery-machine",
+          "reverseMetres": 0,
+          "frames": 452,
+          "end": [
+            296.23481,
+            563.10537,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "simpsons-sedan",
+          "reverseMetres": 0,
+          "frames": 451,
+          "end": [
+            323.13147,
+            564.71917,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "inspectormobile",
+          "reverseMetres": 2.45,
+          "frames": 449,
+          "end": [
+            342.33213,
+            565.87121,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "kaneda-bike",
+          "reverseMetres": 0,
+          "frames": 440,
+          "end": [
+            365.56632,
+            567.26526,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "cobra-hiss",
+          "reverseMetres": 0,
+          "frames": 450,
+          "end": [
+            423.30146,
+            570.72937,
+            -0.11
+          ]
+        }
+      ],
+      "actualModels": [
+        {
+          "id": "delorean",
+          "slot": 33,
+          "min": [
+            -1.02996,
+            0,
+            -2.1085
+          ],
+          "max": [
+            1.013,
+            2.0357,
+            2.0985
+          ]
+        },
+        {
+          "id": "ecto-1",
+          "slot": 34,
+          "min": [
+            -1.15,
+            0,
+            -3.317
+          ],
+          "max": [
+            1.15,
+            3.04369,
+            3.253
+          ]
+        },
+        {
+          "id": "a-team-van",
+          "slot": 35,
+          "min": [
+            -1.21,
+            0,
+            -2.695
+          ],
+          "max": [
+            1.21,
+            2.54177,
+            2.62
+          ]
+        },
+        {
+          "id": "tmnt-van",
+          "slot": 36,
+          "min": [
+            -1.28,
+            0,
+            -2.65
+          ],
+          "max": [
+            1.28,
+            2.7,
+            2.594
+          ]
+        },
+        {
+          "id": "ferris-ferrari",
+          "slot": 37,
+          "min": [
+            -0.995,
+            0,
+            -2.251
+          ],
+          "max": [
+            0.995,
+            1.30159,
+            2.242
+          ]
+        },
+        {
+          "id": "kitt",
+          "slot": 38,
+          "min": [
+            -1.082,
+            0,
+            -2.4935
+          ],
+          "max": [
+            1.082,
+            1.40744,
+            2.4
+          ]
+        },
+        {
+          "id": "batmobile-1989",
+          "slot": 39,
+          "min": [
+            -1.249,
+            0,
+            -3.411
+          ],
+          "max": [
+            1.249,
+            1.67944,
+            3.282
+          ]
+        },
+        {
+          "id": "optimus-prime",
+          "slot": 40,
+          "min": [
+            -1.586,
+            0,
+            -6.453
+          ],
+          "max": [
+            1.586,
+            3.8575,
+            6.48
+          ]
+        },
+        {
+          "id": "lafd-truck-88",
+          "slot": 41,
+          "min": [
+            -1.479,
+            0,
+            -4.6625
+          ],
+          "max": [
+            1.479,
+            23.93858,
+            4.865
+          ]
+        },
+        {
+          "id": "angelyne-corvette",
+          "slot": 42,
+          "min": [
+            -0.9725,
+            0,
+            -2.289
+          ],
+          "max": [
+            0.9725,
+            1.22731,
+            2.289
+          ]
+        },
+        {
+          "id": "montana-realty-van",
+          "slot": 43,
+          "min": [
+            -1.201,
+            0,
+            -2.683
+          ],
+          "max": [
+            1.201,
+            2.2,
+            2.62
+          ]
+        },
+        {
+          "id": "airwolf",
+          "slot": 47,
+          "min": [
+            -5.12765,
+            0,
+            -4.06
+          ],
+          "max": [
+            5.12049,
+            3.7,
+            6.12356
+          ]
+        },
+        {
+          "id": "jurassic-explorer",
+          "slot": 48,
+          "min": [
+            -1.136,
+            0,
+            -2.625
+          ],
+          "max": [
+            1.136,
+            2.05914,
+            2.31
+          ]
+        },
+        {
+          "id": "thundertank",
+          "slot": 49,
+          "min": [
+            -1.372,
+            0,
+            -2.60588
+          ],
+          "max": [
+            1.372,
+            1.67,
+            2.46
+          ]
+        },
+        {
+          "id": "benny-cab",
+          "slot": 50,
+          "min": [
+            -0.945,
+            0,
+            -1.85467
+          ],
+          "max": [
+            0.945,
+            1.53,
+            1.701
+          ]
+        },
+        {
+          "id": "mystery-machine",
+          "slot": 51,
+          "min": [
+            -1.183,
+            0,
+            -2.365
+          ],
+          "max": [
+            1.183,
+            2.21,
+            2.325
+          ]
+        },
+        {
+          "id": "simpsons-sedan",
+          "slot": 52,
+          "min": [
+            -1.0535,
+            0,
+            -2.596
+          ],
+          "max": [
+            1.0535,
+            1.835,
+            2.575
+          ]
+        },
+        {
+          "id": "inspectormobile",
+          "slot": 53,
+          "min": [
+            -1.086,
+            0,
+            -2.357
+          ],
+          "max": [
+            1.086,
+            1.793,
+            2.335
+          ]
+        },
+        {
+          "id": "kaneda-bike",
+          "slot": 54,
+          "min": [
+            -0.53,
+            0,
+            -1.555
+          ],
+          "max": [
+            0.53,
+            1.428,
+            1.46
+          ]
+        },
+        {
+          "id": "cobra-hiss",
+          "slot": 55,
+          "min": [
+            -1.175,
+            0,
+            -2.344
+          ],
+          "max": [
+            1.175,
+            2.48,
+            2.08
+          ]
+        }
+      ],
+      "availability": {
+        "defaultAvailable": true,
+        "normalCarsRetained": true,
+        "lockedCollisionEntryMotionPowerFlightRejected": true,
+        "occupiedSpawnDelayed": true,
+        "overheadRotorChecked": true,
+        "wildernessPreservesLocks": true,
+        "lockedAirwolfAnimationStopped": true,
+        "pooledShadowsHidden": true,
+        "resourcesStable": true,
+        "canvases": 1
+      },
+      "limitations": [
+        "Headless geometry and production physics checks; native photographs provide the separate visual review."
+      ]
+    },
+    "deloreanApproach": {
+      "status": "pass",
+      "release": 172,
+      "baselineReceiptSha256": "35d1b5743f176bbf73bc92186c2cc4ef8a8e29e85c11fcd5f0b98f1af77a72a4",
+      "featuredIds": [
+        "delorean",
+        "ferris-ferrari"
+      ],
+      "stableSpecialSlots": 20,
+      "fleet": 58,
+      "stableSlots": {
+        "delorean": 33,
+        "ferris-ferrari": 37
+      },
+      "classicEntrance": [
+        309,
+        462,
+        334,
+        501
+      ],
+      "modernEntrance": [
+        314.79999999999995,
+        481.15000000000003,
+        372.79999999999995,
+        503.00000000000006
+      ],
+      "parkedSamples": 150,
+      "walkSamples": 363,
+      "sightlineSamples": 900,
+      "checks": [
+        {
+          "era": "brick",
+          "id": "delorean",
+          "slot": 33,
+          "p": [
+            324.7129572473167,
+            594.1247392113888
+          ],
+          "pickup": [
+            324.98730257903827,
+            589.5523170160294
+          ],
+          "exit": {
+            "p": [
+              324.98730257903827,
+              589.5523170160294
+            ],
+            "height": -0.11
+          },
+          "entranceApproach": [
+            321.5,
+            501.5
+          ],
+          "distanceMetres": 28.730938824425998,
+          "clearWalk": true,
+          "solidQuerySightlines": 3,
+          "hoverAvailable": true
+        },
+        {
+          "era": "brick",
+          "id": "ferris-ferrari",
+          "slot": 37,
+          "p": [
+            47.28082126607332,
+            577.4141788987781
+          ],
+          "pickup": [
+            47.559030616551524,
+            572.777356390808
+          ],
+          "exit": {
+            "p": [
+              47.559030616551524,
+              572.777356390808
+            ],
+            "height": -0.11
+          }
+        },
+        {
+          "era": "photo",
+          "id": "delorean",
+          "slot": 33,
+          "p": [
+            324.7129572473167,
+            594.1247392113888
+          ],
+          "pickup": [
+            324.98730257903827,
+            589.5523170160294
+          ],
+          "exit": {
+            "p": [
+              324.98730257903827,
+              589.5523170160294
+            ],
+            "height": -0.11
+          },
+          "entranceApproach": [
+            321.5,
+            501.5
+          ],
+          "distanceMetres": 28.730938824425998,
+          "clearWalk": true,
+          "solidQuerySightlines": 3,
+          "hoverAvailable": true
+        },
+        {
+          "era": "photo",
+          "id": "ferris-ferrari",
+          "slot": 37,
+          "p": [
+            47.28082126607332,
+            577.4141788987781
+          ],
+          "pickup": [
+            47.559030616551524,
+            572.777356390808
+          ],
+          "exit": {
+            "p": [
+              47.559030616551524,
+              572.777356390808
+            ],
+            "height": -0.11
+          }
+        },
+        {
+          "era": "modern",
+          "id": "delorean",
+          "slot": 33,
+          "p": [
+            324.7129572473167,
+            594.1247392113888
+          ],
+          "pickup": [
+            324.98730257903827,
+            589.5523170160294
+          ],
+          "exit": {
+            "p": [
+              324.98730257903827,
+              589.5523170160294
+            ],
+            "height": -0.11
+          },
+          "entranceApproach": [
+            324.7129572473167,
+            503.50000000000006
+          ],
+          "distanceMetres": 28.09366915553052,
+          "clearWalk": true,
+          "solidQuerySightlines": 3,
+          "hoverAvailable": true
+        },
+        {
+          "era": "modern",
+          "id": "ferris-ferrari",
+          "slot": 37,
+          "p": [
+            47.28082126607332,
+            577.4141788987781
+          ],
+          "pickup": [
+            47.559030616551524,
+            572.777356390808
+          ],
+          "exit": {
+            "p": [
+              47.559030616551524,
+              572.777356390808
+            ],
+            "height": -0.11
+          }
+        }
+      ],
+      "limitations": [
+        "Sightline samples use production solid queries; native scene photographs provide actual mesh visibility review."
+      ]
+    },
+    "vehicleController": {
+      "release": 165,
+      "status": "PASS",
+      "checks": 14,
+      "details": [
+        "Fresh startup shows 42 available vehicles, including both rooftop cartoons, and keeps all 16 reward physics/render gates closed after resets",
+        "Restart guard blocks discovery, storage, sampling, rewards and announcements; resuming preserves the earned reward",
+        "Sixteen locked bookmarks visit real curb spaces without granting, moving or entering vehicles",
+        "All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats",
+        "All twenty-two specialty bookmarks, including both rooftop cartoons and the twenty curb vehicles, reach their actual doors",
+        "Both cartoon bookmarks retain their view ID, URL hash, roof height and actual door through 1980s to 2000s to 1980s",
+        "Moved unlocked bookmarks follow the actual parked pose without resetting the car",
+        "Occupied walker space defers both the real vehicle and its announcement until clear, then announces once",
+        "Occupied car space defers both the real vehicle and its announcement until clear, then announces once",
+        "Actual era changes, wilderness travel, reset-view and find-car preserve earned and locked states",
+        "The time-machine bookmark and actual cinema screen crossing arrive beside the relocated curb DeLorean",
+        "An occupied DeLorean curb preserves the moved car and takes the portal visitor to its real parked position",
+        "A blocked real DeLorean exit leaves the visitor at the screen without moving the car or granting portal credit",
+        "Migrated saved progress immediately opens its ten earned vehicles and announcements do not replay on reload"
+      ],
+      "startup": {
+        "available": 42,
+        "locked": 16
+      },
+      "milestones": 16,
+      "lockedBookmarks": 16,
+      "specialBookmarks": 22,
+      "curbHomes": 20,
+      "actualControllers": [
+        "isFlying",
+        "showCar",
+        "syncVehicleUnlocks",
+        "nearbyCar",
+        "park",
+        "otherObstacle",
+        "screenPortal",
+        "enterWilderness",
+        "leaveWilderness",
+        "returnToTrail",
+        "changeFinish",
+        "recordDiscovery",
+        "updateProgress",
+        "walkHeight",
+        "settleEraPose",
+        "legacyPlace",
+        "onTowerRoof",
+        "inTowerLobby",
+        "setTowerCabin",
+        "syncTimeControls",
+        "updateBookmark",
+        "go",
+        "reset binding",
+        "find-car binding"
+      ],
+      "actualMotorcars": true,
+      "actualDrivingPhysics": true,
+      "limitations": [
+        "Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout."
+      ]
+    }
+  },
+  "nativeReview": {
+    "release": 172,
+    "status": "passed",
+    "scope": "Independent final native review of the Comic City storefront in both classic eras and the relocated Ventura special fleet in all three developed eras.",
+    "frozenRuntime": {
+      "path": "/workspace/scratch/1d54d18c6c5b/release172-review/frozen-dist",
+      "fileCount": 747,
+      "hashManifest": "/workspace/scratch/1d54d18c6c5b/release172-review/frozen-dist-hashes.json",
+      "hashManifestSha256": "611b753059b495edebde478ba0c18efb87da42cced796239d8e5aefd827c1f4a",
+      "currentRuntimeMatchesSnapshot": true,
+      "differingPaths": [],
+      "vehicleCurbPlanSha256": "3f631eabe22ddfa1ea3755d043c6eb8fd5c5dcb79a1331314c4e05b644da42e7"
+    },
+    "visualFindings": {
+      "comicWindow1990s": [
+        "Spider-Man #1 (1990), Todd McFarlane, complete front in first left pane",
+        "X-Men #1 (1991), Jim Lee, complete front in second left pane",
+        "Uncanny X-Men #268 retained in its first right pane",
+        "New Mutants #98, Deadpool debut, complete front in second right pane",
+        "All four faces use consistent poster scale and have clear frontal sight lines; shop entrance remains open"
+      ],
+      "comicWindow1980s": "Justice League #1, Amazing Spider-Man #238, Wolverine #1 and Uncanny X-Men #142 remain in the four earlier-era panes.",
+      "vehicleLineup": "All 20 special vehicles are visible along the south curb, oriented eastbound. Four contiguous groups cover the entire lineup in brick, photo and modern.",
+      "delorean": "Dedicated photo-era view confirms the DeLorean is across Ventura from the original mall entrance and that the former north-curb area is clear.",
+      "airwolf": "Dedicated views in all developed eras show Airwolf behind the eastbound truck group with no visible rotor overlap with adjacent trees, poles or vehicles.",
+      "result": "No runtime visual corrections were needed after the final frozen-source review."
+    },
+    "fallbackAudit": {
+      "action": "No public fallback refresh needed.",
+      "inspectedCells": [
+        "drive: photo",
+        "freeway-ramps: photo",
+        "sky-ventura-view: brick/day",
+        "sky-ventura-view: photo/day",
+        "sky-ventura-view: modern/day",
+        "sky-intersection: brick/day",
+        "sky-intersection: photo/day",
+        "sky-intersection: modern/day"
+      ],
+      "finding": "Exposed focused street views show unrelated ordinary traffic rather than the old north-curb special fleet. The changed vehicle-specific and storefront stills are already suppressed by the production controller."
+    },
+    "eras": [
+      {
+        "era": "brick",
+        "manifestSha256": "aa7fc54a219f00d366f06025c3b5286f3f49adaeb31ff33ec27b2d55eaea2424",
+        "sourceModuleDigest": "a0e1d226541ed8093f288b97109a017e942825b4e4ad1f6a97742156db1c9528",
+        "manifestVerification": {
+          "verified": true,
+          "manifestSha256": "aa7fc54a219f00d366f06025c3b5286f3f49adaeb31ff33ec27b2d55eaea2424",
+          "distRoot": "/workspace/scratch/1d54d18c6c5b/release172-review/frozen-dist",
+          "era": "brick",
+          "files": {
+            "modules": 366,
+            "assets": 35,
+            "outputs": 312
+          }
+        },
+        "diagnostics": {
+          "records": 1600,
+          "vertices": 6221316,
+          "triangles": 2073772,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "925fd036c61e9fba910cc303dfa72a0bbeb072b5ac81634466a8a0e84f703853",
+          "sceneJsonSha256": "a596e3979a43dd2273abba0d923c07222517014ece3d75d362440e532ed92f0c",
+          "textures": 309
+        },
+        "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "depthBits": 24,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "renderReceipt": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/brick-render-receipt.json",
+        "renderReceiptSha256": "1474330980311c883e8ac81d5e0a290e1dff03a6a6e8dc53c56780bf1f93343b",
+        "cameraFile": "/workspace/scratch/1d54d18c6c5b/release172-review/brick-cameras.json",
+        "cameraFileSha256": "b9e1f154b7a91daf41eb3b50bd86a23821613e1ce2e7cd8e7530a708ac9ca181",
+        "frames": [
+          {
+            "id": "comic-window",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/brick-comic-window-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -1.5133949098258284,
+                1.6,
+                -1.8130042418118126
+              ],
+              "look": [
+                2.9806995758188206,
+                1.68,
+                -5.558082979849019
+              ],
+              "fov": 72,
+              "area": "indoor"
+            },
+            "sha256": "d9eb8be2b05fa4e52a0483f24e8635aa6c0d221430e66bba8774d4361eba620a"
+          },
+          {
+            "id": "comic-side-0",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/brick-comic-side-0-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -0.7841500088172944,
+                1.38,
+                -5.467855172627426
+              ],
+              "look": [
+                1.4821027659949655,
+                1.3,
+                -7.356399151637641
+              ],
+              "fov": 61,
+              "area": "indoor"
+            },
+            "sha256": "82f26c3e2b705a05d5c3bf6e1074beb939dfaf222dc5a95ce8f61976807b0222"
+          },
+          {
+            "id": "comic-side-1",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/brick-comic-side-1-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                2.2130436108304155,
+                1.38,
+                -1.871222829050181
+              ],
+              "look": [
+                4.479296385642676,
+                1.3,
+                -3.759766808060396
+              ],
+              "fov": 61,
+              "area": "indoor"
+            },
+            "sha256": "c649ba1bff5f4c19e0faee42589d4f267d2342d4d741b5e0509d1d66109c5e2d"
+          },
+          {
+            "id": "curb-west",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/brick-curb-west-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -12.25549756769174,
+                17,
+                96.63719859486233
+              ],
+              "look": [
+                -13.633020254434516,
+                0.85,
+                119.59591004057523
+              ],
+              "fov": 59,
+              "area": "outdoor"
+            },
+            "sha256": "7157a3511f75d32d9f3329bbf2aeba914cca3bb31da9cf48b609da0b6b071251"
+          },
+          {
+            "id": "curb-middle",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/brick-curb-middle-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                31.38513181997723,
+                16,
+                99.43596006704618
+              ],
+              "look": [
+                30.007609133234453,
+                0.85,
+                122.39467151275909
+              ],
+              "fov": 59,
+              "area": "outdoor"
+            },
+            "sha256": "61700575256de32e59f6e6047de0acbe6aa9f90e6b5397d54516d99552543267"
+          },
+          {
+            "id": "curb-entrance",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/brick-curb-entrance-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                71.8894788948646,
+                16,
+                101.74600508559028
+              ],
+              "look": [
+                70.51195620812182,
+                0.85,
+                124.70471653130319
+              ],
+              "fov": 59,
+              "area": "outdoor"
+            },
+            "sha256": "6d86472ab492a27ae09d680795ab4f96b66354525b0742494089ad26c44abc2d"
+          },
+          {
+            "id": "curb-east",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/brick-curb-east-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                166.92168992315385,
+                30,
+                90.94831838076888
+              ],
+              "look": [
+                164.70567516621983,
+                3,
+                127.88189766300269
+              ],
+              "fov": 61,
+              "area": "outdoor"
+            },
+            "sha256": "eb83f81b8a2d1288125bf501761ae2144085e74a57db1431e8940c4af9bc2d2f"
+          },
+          {
+            "id": "airwolf-curb",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/brick-airwolf-curb-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                149.45307374436766,
+                9,
+                110.9877941272053
+              ],
+              "look": [
+                136.45307374436766,
+                1.7,
+                123.9877941272053
+              ],
+              "fov": 61,
+              "area": "outdoor"
+            },
+            "sha256": "580496ba03df58f8ce6509101e8dbaf90d14cbe7daf7f6b51556f9b70e257425"
+          }
+        ],
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      },
+      {
+        "era": "photo",
+        "manifestSha256": "d4e8dafd415ea8e7d9c6ffd7a60b09d910a894c47c4bd3a8cd7137bf59fa5756",
+        "sourceModuleDigest": "a0e1d226541ed8093f288b97109a017e942825b4e4ad1f6a97742156db1c9528",
+        "manifestVerification": {
+          "verified": true,
+          "manifestSha256": "d4e8dafd415ea8e7d9c6ffd7a60b09d910a894c47c4bd3a8cd7137bf59fa5756",
+          "distRoot": "/workspace/scratch/1d54d18c6c5b/release172-review/frozen-dist",
+          "era": "photo",
+          "files": {
+            "modules": 366,
+            "assets": 35,
+            "outputs": 317
+          }
+        },
+        "diagnostics": {
+          "records": 1620,
+          "vertices": 6362517,
+          "triangles": 2120839,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "501507b610b9943d31c0e711f7cad29eaefc9736c3a57f95be4a2d8762d7e5a4",
+          "sceneJsonSha256": "777343179daae63a1dd7312bdb2ed04d7395aeb6a7007d1d89a168d0e2a5d1e1",
+          "textures": 314
+        },
+        "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "depthBits": 24,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "renderReceipt": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-render-receipt.json",
+        "renderReceiptSha256": "fa3c61e5d32b15c399e0de55a08bbd7c3a52140021867ec1191dc8e3c3d9f6b0",
+        "cameraFile": "/workspace/scratch/1d54d18c6c5b/release172-review/photo-cameras.json",
+        "cameraFileSha256": "b9e1f154b7a91daf41eb3b50bd86a23821613e1ce2e7cd8e7530a708ac9ca181",
+        "frames": [
+          {
+            "id": "comic-window",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-comic-window-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -1.5133949098258284,
+                1.6,
+                -1.8130042418118126
+              ],
+              "look": [
+                2.9806995758188206,
+                1.68,
+                -5.558082979849019
+              ],
+              "fov": 72,
+              "area": "indoor"
+            },
+            "sha256": "0a414f091f5dfd1bb814d1838fe42b4a52d779071fd810de686f081db7049856"
+          },
+          {
+            "id": "comic-side-0",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-comic-side-0-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -0.7841500088172944,
+                1.38,
+                -5.467855172627426
+              ],
+              "look": [
+                1.4821027659949655,
+                1.3,
+                -7.356399151637641
+              ],
+              "fov": 61,
+              "area": "indoor"
+            },
+            "sha256": "153f139ae0162235523bc37cba1ab53f8db25a18c00f88467ccea3bcc16c78ee"
+          },
+          {
+            "id": "comic-side-1",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-comic-side-1-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                2.2130436108304155,
+                1.38,
+                -1.871222829050181
+              ],
+              "look": [
+                4.479296385642676,
+                1.3,
+                -3.759766808060396
+              ],
+              "fov": 61,
+              "area": "indoor"
+            },
+            "sha256": "c5cc0d1ca28162c6991764fd2191d6dd8b24461ecc5be463962b924a56bc6f7f"
+          },
+          {
+            "id": "comic-cover-0",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-comic-cover-0-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -0.6595967081872007,
+                1.35,
+                -6.411826166498246
+              ],
+              "look": [
+                1.068901170906893,
+                1.275,
+                -7.85224106574333
+              ],
+              "fov": 43,
+              "area": "indoor"
+            },
+            "sha256": "be19e41b83c924d81e084d4e4b68bf9bd5fe0749ee6fe45c66c500dca9444486"
+          },
+          {
+            "id": "comic-cover-1",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-comic-cover-1-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                0.16680648198895312,
+                1.35,
+                -5.420142338286868
+              ],
+              "look": [
+                1.895304361083047,
+                1.275,
+                -6.860557237531952
+              ],
+              "fov": 43,
+              "area": "indoor"
+            },
+            "sha256": "60074ccd11df433c336250a64ea5b21a15b514b0b58de86c6dbfe9c7adee671b"
+          },
+          {
+            "id": "comic-cover-2",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-comic-cover-2-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                2.3375969114605004,
+                1.35,
+                -2.815193822921001
+              ],
+              "look": [
+                4.066094790554594,
+                1.275,
+                -4.255608722166085
+              ],
+              "fov": 43,
+              "area": "indoor"
+            },
+            "sha256": "936254ef4258c0d657e03bb931bb758d8a8ae83e37201d4a10b95e555b0c17a1"
+          },
+          {
+            "id": "comic-cover-3",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-comic-cover-3-day.png",
+            "lighting": "indoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                3.1640001016366543,
+                1.35,
+                -1.8235099947096234
+              ],
+              "look": [
+                4.892497980730748,
+                1.275,
+                -3.2639248939547074
+              ],
+              "fov": 43,
+              "area": "indoor"
+            },
+            "sha256": "45b2a1b9eedbca7604723dcb374fd5c83fab0089b9f8d2e0e4cbc130c35f85b1"
+          },
+          {
+            "id": "curb-west",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-curb-west-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -12.25549756769174,
+                17,
+                96.63719859486233
+              ],
+              "look": [
+                -13.633020254434516,
+                0.85,
+                119.59591004057523
+              ],
+              "fov": 59,
+              "area": "outdoor"
+            },
+            "sha256": "45e8206029bcf7f64931a00d2fe66ac9d2061620402d98213df9ef50fc5756ae"
+          },
+          {
+            "id": "curb-middle",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-curb-middle-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                31.38513181997723,
+                16,
+                99.43596006704618
+              ],
+              "look": [
+                30.007609133234453,
+                0.85,
+                122.39467151275909
+              ],
+              "fov": 59,
+              "area": "outdoor"
+            },
+            "sha256": "d478e0ec5ef3e81f1fb12d2ab849c2feee2f5e708e85fbabecb590a50030332a"
+          },
+          {
+            "id": "curb-entrance",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-curb-entrance-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                71.8894788948646,
+                16,
+                101.74600508559028
+              ],
+              "look": [
+                70.51195620812182,
+                0.85,
+                124.70471653130319
+              ],
+              "fov": 59,
+              "area": "outdoor"
+            },
+            "sha256": "04174caefdbcc8afbe83c220e3c87357660cfec3a1d5107b970220e42a403bc3"
+          },
+          {
+            "id": "curb-east",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-curb-east-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                166.92168992315385,
+                30,
+                90.94831838076888
+              ],
+              "look": [
+                164.70567516621983,
+                3,
+                127.88189766300269
+              ],
+              "fov": 61,
+              "area": "outdoor"
+            },
+            "sha256": "c25cd60586eb147e38b681a018cd286c10579d32838e80f68dd377c9181c9dd2"
+          },
+          {
+            "id": "delorean-entrance",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-delorean-entrance-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                61.161016746668174,
+                3.6,
+                134.72866915553055
+              ],
+              "look": [
+                53.94,
+                3,
+                100.75
+              ],
+              "fov": 66,
+              "area": "outdoor"
+            },
+            "sha256": "dbb134998ad273ed5558d635ed1bc3fa6c071a5908b19a92527486bdc48eda1b"
+          },
+          {
+            "id": "airwolf-curb",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/photo-airwolf-curb-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                149.45307374436766,
+                9,
+                110.9877941272053
+              ],
+              "look": [
+                136.45307374436766,
+                1.7,
+                123.9877941272053
+              ],
+              "fov": 61,
+              "area": "outdoor"
+            },
+            "sha256": "22153e71b39927c1458dcdb0f6197cc5f168ab7070ba5f3829c20046f06e7e7b"
+          }
+        ],
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      },
+      {
+        "era": "modern",
+        "manifestSha256": "63e3720dc0991603cc8b78066300c3fb21ed58ebacdb972a180ff45bca260dcc",
+        "sourceModuleDigest": "a0e1d226541ed8093f288b97109a017e942825b4e4ad1f6a97742156db1c9528",
+        "manifestVerification": {
+          "verified": true,
+          "manifestSha256": "63e3720dc0991603cc8b78066300c3fb21ed58ebacdb972a180ff45bca260dcc",
+          "distRoot": "/workspace/scratch/1d54d18c6c5b/release172-review/frozen-dist",
+          "era": "modern",
+          "files": {
+            "modules": 366,
+            "assets": 34,
+            "outputs": 250
+          }
+        },
+        "diagnostics": {
+          "records": 1238,
+          "vertices": 4719459,
+          "triangles": 1573153,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "eca999b258df1a69ee9a8cbc2cd23a281db03538f74be2e68a94f3d696d3aadb",
+          "sceneJsonSha256": "1027ce92a3ab47b26da8d5d18c33448bc974cc39fe5244c8fe3a548aaac23e5c",
+          "textures": 247
+        },
+        "nativeRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+        "depthBits": 24,
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "renderReceipt": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/modern-render-receipt.json",
+        "renderReceiptSha256": "81f3b15d3dff1ecf33d0ca5c2847ea33720a0d123e615d44e7fb95aeb522ac59",
+        "cameraFile": "/workspace/scratch/1d54d18c6c5b/release172-review/modern-cameras.json",
+        "cameraFileSha256": "53957ff68e31fa6c93267d8c70ed077c068ade144e49b183cfa794d0ddc7c51a",
+        "frames": [
+          {
+            "id": "curb-west",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/modern-curb-west-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -12.25549756769174,
+                17,
+                96.63719859486233
+              ],
+              "look": [
+                -13.633020254434516,
+                0.85,
+                119.59591004057523
+              ],
+              "fov": 59,
+              "area": "outdoor"
+            },
+            "sha256": "dd0a8fb94c68facbe7c97b11075507354d7c7dc447b03fb334519d1d846f0576"
+          },
+          {
+            "id": "curb-middle",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/modern-curb-middle-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                31.38513181997723,
+                16,
+                99.43596006704618
+              ],
+              "look": [
+                30.007609133234453,
+                0.85,
+                122.39467151275909
+              ],
+              "fov": 59,
+              "area": "outdoor"
+            },
+            "sha256": "2b601a73464738d7ef7961d5bbf9bd225eead401bfdb2e63a691575023158b16"
+          },
+          {
+            "id": "curb-entrance",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/modern-curb-entrance-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                71.8894788948646,
+                16,
+                101.74600508559028
+              ],
+              "look": [
+                70.51195620812182,
+                0.85,
+                124.70471653130319
+              ],
+              "fov": 59,
+              "area": "outdoor"
+            },
+            "sha256": "3d0f0a95cc8ab1d66dc65f33544a7fc3ae930d22c61eb963d29054f07f078088"
+          },
+          {
+            "id": "curb-east",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/modern-curb-east-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                166.92168992315385,
+                30,
+                90.94831838076888
+              ],
+              "look": [
+                164.70567516621983,
+                3,
+                127.88189766300269
+              ],
+              "fov": 61,
+              "area": "outdoor"
+            },
+            "sha256": "af4ac529e0e56bb726fc6010fd94b4577b4275adbd0f6f12e4f49f28f50bd37d"
+          },
+          {
+            "id": "airwolf-curb",
+            "file": "/workspace/scratch/1d54d18c6c5b/release172-review/frames/modern-airwolf-curb-day.png",
+            "lighting": "outdoor-day",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                149.45307374436766,
+                9,
+                110.9877941272053
+              ],
+              "look": [
+                136.45307374436766,
+                1.7,
+                123.9877941272053
+              ],
+              "fov": 61,
+              "area": "outdoor"
+            },
+            "sha256": "09a6bb4d28c6078133c3a5a855aea6eeccfbc0eee762d497d495cb1fb8b07b4f"
+          }
+        ],
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      }
+    ],
+    "renderedFrameCount": 26,
+    "preview": {
+      "path": "/workspace/sites/galleria-retail-171/.sites-checkout/tools/reference/comics-south-curb-172-preview.jpg",
+      "relativePath": "tools/reference/comics-south-curb-172-preview.jpg",
+      "dimensions": [
+        1974,
+        2208
+      ],
+      "bytes": 1030064,
+      "sha256": "02d21bb1cc5bb660206744283f0d693717087cb99c451c64a594920f14f18bf4",
+      "panels": [
+        "photo-comic-side-0",
+        "photo-comic-side-1",
+        "photo-curb-west",
+        "photo-curb-middle",
+        "photo-curb-entrance",
+        "photo-curb-east"
+      ]
+    },
+    "limitations": "Native GLES renders use the actual production geometry, source artwork and fleet positions, with approximate Lambert/ACES lighting and no local shadows. All vehicles were shown unlocked only for placement review. This review does not establish browser GPU performance or replace the production driving checks."
+  },
+  "verification": {
+    "matchingFunctionalSourceHashes": 405,
+    "nativeSnapshotFilesMatched": 747,
+    "rootInspectedFrames": [
+      "photo-comic-side-0-day.png",
+      "photo-comic-side-1-day.png",
+      "photo-curb-east-day.png",
+      "photo-delorean-entrance-day.png"
+    ],
+    "rootInspectedPreview": "tools/reference/comics-south-curb-172-preview.jpg",
+    "gitDiffCheck": "passed"
+  },
+  "reproduceFunctionalChecks": [
+    "node tools/check-window-artwork.mjs",
+    "node tools/check-window-displays.mjs",
+    "node tools/check-vehicle-curb.mjs",
+    "node tools/check-delorean-entrance.mjs",
+    "node tools/check-vehicle-unlock-flow.mjs"
+  ],
+  "limitations": [
+    "The native preview uses actual production geometry and artwork with approximate lighting and no local shadows. All vehicles are revealed only for placement review.",
+    "The existing browser unlock-overlay test could not launch because its Chromium binary is absent. Actual production controller, bookmark, unlock, reset and portal checks passed.",
+    "The unlock-flow checker retains its historical release 165 metadata label. Its source hashes match the frozen release 172 files.",
+    "These checks do not establish physical-device browser WebGL frame rate or driving performance."
+  ],
+  "inputReceiptProvenance": {
+    "windowArtwork": {
+      "receipt": "comic-window-172-artwork-checks.json",
+      "sha256": "42eab2deef24ff3b1720d283f65ffad9e2e4eca683019dbe3ec0ae39f571d1b1"
+    },
+    "windowDisplays": {
+      "receipt": "comic-window-172-displays-checks.json",
+      "sha256": "05c0248cc4a60cc000ff99b720af0c274b47b04ac312a4770ad435c157347d0b"
+    },
+    "vehicleCurb": {
+      "receipt": "vehicle-curb-172-checks.json",
+      "sha256": "d95ca63bb0fc35baa0136370fe00ed01ccc341452e67991f8333dd9e073c5854"
+    },
+    "deloreanApproach": {
+      "receipt": "delorean-south-curb-172-checks.json",
+      "sha256": "4eb0810edf018a62a9d9fd207ec5753a6c8556fe487e5a4a579747ede053d3b1"
+    },
+    "vehicleController": {
+      "receipt": "vehicle-unlock-flow-172-checks.json",
+      "sha256": "b337ecdd82efddb0afa853740f14bf814c738633a9bd346d0991904d4402a46b"
+    },
+    "nativeReview": {
+      "receipt": "native-review-172.json",
+      "sha256": "4a3906a55cb42d9c6a3f03992694852be08b0ee75de2deec78523a33dbfea3ac"
+    }
+  },
+  "sourceFiles": {
+    "PROJECT_STATUS.md": "bc27ee446eff2f3ba48e11328dcd1d54975e8799fe8f4bf9c7c87fad09e0029f",
+    "README.md": "82f97bcfa54c21215e42501974cd1a878295a636daf470ebfecfca74dd2e7573",
+    "dist/airport-house-plan.mjs": "d391ea97ee71c0870fd6bc24663f17d4c820a0ccbd3d2e55ebc33e21439cb9ec",
+    "dist/airport-house.mjs": "006aeb4b375ccd5622d7b99ba9f31feafdd4d9cc6174739d21a1669d1a52e0c9",
+    "dist/airwolf-plan.mjs": "9d4c55d24c33a6bbfefa5bbc8c2b01a21f019c150bba1415a854fdf9d0dc7a81",
+    "dist/airwolf.mjs": "6065f15a023c9fbe583deaac68d9efdc9a8aeb74b079c16ae2f056bb171bedb8",
+    "dist/anchor-store-sign-traces.mjs": "09c692f800cdeca03c1acb9b5f10fd864e34dd9b435ddd42c58599247ed0db29",
+    "dist/anchor-store-signs.mjs": "8cf3df198d38cac56bab7d261ad8e52e78e69d87f307bbae6b84b7d9bd074188",
+    "dist/angelyne-corvette-plan.mjs": "10b1546dd25d97e8d499fafe1c02176dfbeded3c35eaa0a496a03e0c5a296090",
+    "dist/angelyne-corvette.mjs": "e56488aff2256df3a10866c12bc9072799b0fb7c510dbfbbb8571fe01c7d7c96",
+    "dist/animation-studio-art.mjs": "4949c64a223aeccea7d204fb30c171ffc6435f02183427b058c1680be19bea8a",
+    "dist/animation-studio-plan.mjs": "5285a386f9924f45afced2f76ee25f9d304d42d2329b9ac191502e1c053424fe",
+    "dist/animation-studio.mjs": "ddf6596b0e30dc96f3148ec72969aa9d826becf6ade52a1d880cea4f72952962",
+    "dist/apartment-lettering-traces.mjs": "260895247b0d9bc3379f3bd91a06c942cbae60c206329ec85f5f70886d8b0e0a",
+    "dist/apartment-lettering.mjs": "bd3a98ecf14e04eebbb9b91d1bdca39fa6a1137da74c991494681e752b2d5b63",
+    "dist/arcade-art.mjs": "ce92cc8f670fb4a333f2552284eba0f1a36255d9f6095dee5c4a8350534a725e",
+    "dist/arcade-era-art.mjs": "658fec94c3bde48b8e7796e9b23143d73cf1dfe7cda0f47b5d0957912d690d9e",
+    "dist/arcade-lineup.mjs": "14c1ccc148053abe407852ff8f2cbe8265b87a75a2d4f2e01a508a4e4f546f75",
+    "dist/architecture.mjs": "d70141cddc9b0b817f112bedef3d96d08d5207a150ca1b269bbb301fe6b583bd",
+    "dist/atmosphere-sky.mjs": "9886f393d1ec6c7832ff613a9e365b7392d05f501c7693004d3d14fe18c29135",
+    "dist/atrium-finishes.mjs": "4cf3f2a4b68a44e54cceeb8d86ac0f3cab31ac1928f97dd34e674568838db666",
+    "dist/auditorium.mjs": "0e7888507fffa09478eab33944c887bfef5a20476dc33a7975e249e71cc27c27",
+    "dist/bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+    "dist/billboards.mjs": "6724cffdeb07da7353a5c1e4aadfba5cece22c2103f1524a4daaffa75c3d9989",
+    "dist/blockbuster-video-plan.mjs": "60728f45ca5e87b8e19fe84867e1ab65c15816257b09ea334da328dbc3f18ce9",
+    "dist/blockbuster-video.mjs": "680cccff04f3fb2d4e98e0dc076254c89cd1a992866cb2f659f49dfdac30e68d",
+    "dist/bus-stops.mjs": "66dc021b19048e09619cf9d5cd0f4fc1a7c6a2296c1a3e21280d8fa4bd831d48",
+    "dist/cadillac-display-cars.mjs": "396bc3c80a665e9fd9d79249f9fda01bf90b2a2ccd51ee984e86b0b96799f1c3",
+    "dist/camera-window.mjs": "b4428b9204e6bbecf96fb8d58b65fcea4b1ee90839b66bebb91e54b6e48b3a29",
+    "dist/canyon-cabinet.mjs": "4736c0ceaf9bec7e1343f878146a69f3885fdb1bd46c2b44a245fe479733da13",
+    "dist/canyon-flight.mjs": "4c4633eb9caa99b18b0dd3dbaeff61934ab49fbcee0752ef0394d5af14f92358",
+    "dist/car-camera-clearance.mjs": "ce476bd15e9e00598ea52e54715c3b33efab05f63f0d80622c2a391236e27f89",
+    "dist/car-mixtape.mjs": "1d67220cb2cf2d1f451ea97661f75dd2cd4f25228aabcf9e3e277a5f613acb9b",
+    "dist/cartoon-vehicles-plan.mjs": "ffc097c2f87f5b590bc777ba35ee2b4bd44a0f80b9eb8264d6ef700f57c15fb8",
+    "dist/cartoon-vehicles.mjs": "685146503ab50d7be08e986f2f87a7562d6c0941804e45e32680be1941e7b050",
+    "dist/casa-de-cadillac-plan.mjs": "be9d70c46dcfc0b63ef7ea4d2ef106684476c605acd8708e90cbf483ee863dc1",
+    "dist/casa-de-cadillac.mjs": "0d5bada136901016333a2be00a0a97fb371c37b1587057ebe59ec9bc96693d1f",
+    "dist/castle-arcade-plan.mjs": "02cf78daa2bbdf50556e328cb8e42ae9170fc3eb26aca2b00eba00d82f5f382e",
+    "dist/castle-park-plan.mjs": "d1b2043e2d9faba76dd284735e7c680239592c408e817216836ebc8146379e32",
+    "dist/castle-park-prop-specs.mjs": "94490d15d61e691c6b4798eba169372b254060634e02055106c3ee33b948ea12",
+    "dist/castle-park-props.mjs": "1954bf32db2d62ed57020bd9fd998186c1b23f3c542024209e70cfe90cb1a075",
+    "dist/castle-park.mjs": "0c673557655137fb9ab014f9d483151c7bf0e11e48eb18f75ca3e0a8a9048d6f",
+    "dist/cinema-art-data.mjs": "8554bd9ca392647d1b34459bb3b951a9618e87f01e64a6a5da500a9a553ca835",
+    "dist/cinema-more-movie-slides-data.mjs": "2ae839b57a8213c6e455166e12d4d8dbfeac058e484e2217258d1af426899e07",
+    "dist/cinema-movie-slides-data.mjs": "da46623846cd8d743f2fec6c7524f16dd9bdc407f226cb908463ea20c05b9e9d",
+    "dist/cinema-poster-art.mjs": "216033d8f35cb08d3d45a657fb2be2a743540c693a9d61f3c9e5f15bd734802e",
+    "dist/cinema-programs.mjs": "a9ea97eba6a057e31caaa972cc9e1a0b3464179cf04056fa55bfb26be855e72c",
+    "dist/cinema-slides-data.mjs": "082fd27b8e0683aa4e6cf63472a1bc6c2f0a3ccc91eafe57b8f5b0e4a2af9ee4",
+    "dist/cinema-slideshow.mjs": "42837ae9583b69f1453bfbf05dd1aabbede102215283826097f09b0eca9813cd",
+    "dist/classic-retail-sign-traces.mjs": "88944319b75a07d3d63e75b9948caf036b66a051b8960e8ce62f6549151cc28e",
+    "dist/classic-retail-signs.mjs": "f3bfd40e2a69a1f987344b5b1025c84439cde243d9d9110508b8a2b508c8f178",
+    "dist/comic-art-data.mjs": "745ca044f490d072f1981d51daa26f2612398e345e72f952c549d3155e6b9a2b",
+    "dist/comic-cover-art.mjs": "d788a98c76650d3c060df7b30d489056f2184c0df72c08f85d664b24f30ef8ec",
+    "dist/comic-window-cover-data.mjs": "804b5a7fb1676f9b9608b2e27eb7594edf92171fa7f915a206a282d233f9b176",
+    "dist/comic-window-posters.mjs": "506d04c4b180d320947da131021750ab3fe1c1233f322c8668e34d76a30a0e8e",
+    "dist/compass.mjs": "47af37a7992852ac72f2cf2866113433c5a638ef400111ddbff7d235f9ebc8b4",
+    "dist/controls-guide.mjs": "48d72331e71d622a6e72914f081fbc1759a6589e36f1709fefd2a36e0722a63e",
+    "dist/corner-office-plan.mjs": "54cd8251494905d6813b17c6418e21a846e813a068fa9f1659f298e8f3ab53b7",
+    "dist/corner-office.mjs": "6e7eb3f32209172e0f802240e5eeeb8bb88add9cc1a323704bd9899d52894b20",
+    "dist/courtyard-apartments-plan.mjs": "fbeb2b25755391979fd4579ec3a64f70d1d9ba9c8906add4c400568bbf86a252",
+    "dist/courtyard-apartments.mjs": "01823873551c4091b4a5239a7b8877ad046248ff30b6f0bd38abc3c66049dacf",
+    "dist/courtyard-marriott-plan.mjs": "880b67c6ebf4bab3ca016351109f1b810e495c890e9d86af460a5ca202736674",
+    "dist/courtyard-marriott.mjs": "c4377367fd143ab6c275d4059b1fe7e0a940d4ab337af49ce04e5f17f9902225",
+    "dist/curated-directory.mjs": "1b565b0d72e07d474425d0d6f02dbad5306552986f968eedd58788e6af83f591",
+    "dist/delorean-flight.mjs": "809e621a05da6db25b72ef258a8828b908b09a5ee26058edc6ce95466cc88e68",
+    "dist/delorean.mjs": "87c939fd867b33ecce3950198c94ebea0aa42758d86cb09c8447d1d647e780ab",
+    "dist/discovery-reward.mjs": "6ab7f98fb7779076f138a00f232240d5eb89855fcd10a6cc9618b243779a14d9",
+    "dist/distant-landmarks.mjs": "56009d04a2b610b6f30c4a531cbf2d5978711d87481a017f56e4c7a7b81cc11b",
+    "dist/distant-neighborhood.mjs": "f6b10623e8758b4b9aaf64052a8a79749f369821d39faefb7947d612c19c3545",
+    "dist/distant-ridge-plan.mjs": "21532b9e2d7ec335f8d36a22499ff15cd36cc05d89ae60f357f174d410d3abae",
+    "dist/district-palms-plan.mjs": "40dfee6bc5020b1dd3147a7f08a505973b19f19dce05110e4b51df0f8e29a617",
+    "dist/district-palms.mjs": "ec1453ae46435f1285dce9ab48bf746f8aba45c4276dd21f9f4b5836e706fc89",
+    "dist/district-plan.mjs": "81d2f48e3bdaeb96b81283c6f225853d0d355e968a471a0a4dd8a0375f162078",
+    "dist/district-scenery.mjs": "fd20e841ff1df82042be20ee0e775b2088d8cf2f063605beca7aae35a791b4cb",
+    "dist/driving.mjs": "ad2472bee02088c99479810352e98b12afdaf02136b79c475d8ad96ea888f7c8",
+    "dist/eastern-house-plan.mjs": "3318e095e5441a1b54ea8a165c4cb9c408d3e192b7109ff0f22f14887bfa101d",
+    "dist/eastern-house.mjs": "62d84c0a623d0d1d74a6e0d99d723279745f572648a5376ed92cbf3f7116e0b3",
+    "dist/encino-car-wash-plan.mjs": "e2f29d36c57aa1b78f2181090b4e111c95e96d41d3e0176a8288f0a7f074b0be",
+    "dist/encino-car-wash.mjs": "460c608d5d16b8de5b73237917d39f1085d7c2c6d208e5d0b301fd90bf7ef35e",
+    "dist/encino-ihop-plan.mjs": "3399c515dd2e8212003250037750bd9965db9d32ad009c45dab1429de2c85454",
+    "dist/encino-ihop.mjs": "34f41457374a58955ba8cf219cf5292bae02b3c0019a92640222b702f01eeaca",
+    "dist/encino-mcdonalds-plan.mjs": "68fb982fb9b28d22dfa0cc38a0e8e50765adef2b07579b4a191efc919b264a08",
+    "dist/encino-mcdonalds.mjs": "7974380037c571cd764d7997911c6d4ee937d23e13ee3dd6ad80875008f185d2",
+    "dist/encino-oak-plan.mjs": "4bc26a8f6ac8e7bd363b89587242cc10562a1f36967435c45e36dc038911ca0c",
+    "dist/encino-oak.mjs": "83defb93def466b192c0553539f735e8a03c15b234836913fc698bfd85e087a4",
+    "dist/executive-parking-plan.mjs": "e5061d9ed02e689e87fa6c814c04dd0fe362d326ff5324e3546283c8c3ab11e5",
+    "dist/executive-parking.mjs": "6a87d9e520404a11ce83ab47b28aa3a79ae92f73800ff075d415bfcd2f7bed87",
+    "dist/executive-tower-plan.mjs": "e60c1322b33d7bcefcf873134e85d89e6d458f9aa6b8f2c5ddd82d7d5b961ddb",
+    "dist/exploration-activity.mjs": "3dd9377ac9dba2cff04d715d1e48342260c5bd885f8a3a0400f58a1c664c42e1",
+    "dist/exploration-catalog.mjs": "4aa3fe5160039f04f8f6b2abf786be267d2bf5084399daf34a320c20c7b06a03",
+    "dist/exploration-progress.mjs": "cb61ac88561c1e2a5cc8d4176a8316ff3518d21dcd6c60351072e55c550c045e",
+    "dist/exterior-tree-growth.mjs": "053ebac30d2ef00cc7bd13bdd78f76a9b2adbd6890246a5e3290b2af846ab570",
+    "dist/exterior.mjs": "da5e22b290e3ab60208d19c9cff13d5d997c0aea2e080a4ad5019617e9d9eb35",
+    "dist/fashion-square-plan.mjs": "8c2f9b02cf02ec4dcfa90f9bbc490a16c0e2da15f4e10ec2510d1149e01eec14",
+    "dist/fashion-square.mjs": "1c4b483160822adc4a4cdec467635e3a0e4d0853ffd729e95e6ab9c0dcc0c08e",
+    "dist/felix-pinball-art.mjs": "13ebf768680bd9be5ab418c126b19ec54a5de101ca019bfaf8d955d95c054670",
+    "dist/felix-pinball-cabinet.mjs": "e4d8dce407108ac503d28d3531caca0429ac9b4242eb42661476f09a57a1c19e",
+    "dist/felix-pinball-plan.mjs": "633a29c9bcb6a85edac22ce87f3d1faa6aacd0260568274f292c969e1f422613",
+    "dist/felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241",
+    "dist/film-curios.mjs": "eb33232e823c5340e91122ee61fe96674620f03f29082040efc5e178f5897e41",
+    "dist/film-kit.mjs": "adacc60b9d43b498ffd5667c9406a7ab3b69463d737e8333fb0a9237d73a0c99",
+    "dist/film-phones.mjs": "616eef7455895b7af5c6f370e72d0532cea9b3ac2f714c78a397c6b1ba406c07",
+    "dist/film-reflections.mjs": "0654b5effa992bbee1102493c8dcea82737afae048dd5ca288e8ddf4441d8cc8",
+    "dist/film-shopping.mjs": "7436c9025eca9510c8b01537d6634feb97019c8c6fc7164ac2e209803dbb072a",
+    "dist/film-tempest.mjs": "cac75d511dc0f59d84683f3bdac24983e3ee8b9a4978345e286691c777416cef",
+    "dist/fire-station-plan.mjs": "7c8d76a413576dd02b8956dedb0085428d85538a5969e03347a829c2f1d5a2ca",
+    "dist/fire-station.mjs": "838b65c95a226667fb24125d4ac367f92bea4da253ff612cd45be59bc2c8b008",
+    "dist/fire-truck-camera.mjs": "66797c958d6d6889acc4374e172ec1a12a8119a5d21e984751edd368a8cb8aa3",
+    "dist/fire-truck-plan.mjs": "874ee7e69bc36ec9b0382fc9c505e87f116e026423cf0c0b9a6c1128f95d4585",
+    "dist/fire-truck.mjs": "5af5d924d740358eea7f525b67e2a510ef9bb23c2911c610f061dbb6427c7967",
+    "dist/flight-height-index.mjs": "11b7194ee60a8f3c7ffb2a0afa5657473ae8371d106a3eaa1adf5deae97536c6",
+    "dist/food-counter-details.mjs": "cc6df07712724527ff4d85061f6442b6d2d17d6b37979297e2c097b15190d9d1",
+    "dist/food-court-plan.mjs": "74311c5bdf3ead22640abb4ec95fd6b9dc2b53884c80ce08e39517c1621be44d",
+    "dist/food-court-tenants-1990s.mjs": "2604a0501b1c02747798f6393fbfdc8317b196fb362efb1cb952457e463685b9",
+    "dist/food-signs-1980s-a-traces.mjs": "2df1f8d463bd1cc5ece1710ecb0789eaedcf9ce739fc54427b89dd149d46b8f0",
+    "dist/food-signs-1980s-a.mjs": "09c7d9dec30ce89178c1fc3df41c4904a806550b023517d1d5103eea04a3e665",
+    "dist/food-signs-1980s-b-traces.mjs": "f6fdad81e8e97e55ba31e4eb112f1c2f579da426d59a5c057a2731e3b474c74d",
+    "dist/food-signs-1980s-b.mjs": "50053d82a5226ce2ecef5b8ac2d86e8181a7daa88f9d9ec8c32a213bc4c347f4",
+    "dist/food-signs-1980s.mjs": "f7877dbe298ef063a5c183e3c4ea89740832db2c35b981a724b8a0496e92b6c0",
+    "dist/food-signs-1990s-a-traces.mjs": "27552a9465ba88b6669d437a78226efa7f2edd85ae78b9c5453cbc03d47abf3d",
+    "dist/food-signs-1990s-a.mjs": "ea62ee5c056bf8004f1228023ae5f850cb921b2c4b6439ff0a7fbefcd46d781c",
+    "dist/food-signs-1990s-b-traces.mjs": "8656f974fc0d8f902a8bb3ebe524c9829365a76d5e1f355eb76876a6005f9111",
+    "dist/food-signs-1990s-b.mjs": "45005558e12ec2d11d307de5f02e3f820500e19e0d703df2fde1378e664b9236",
+    "dist/food-signs-1990s-classic.mjs": "e225ac8054eae5eceaca2ae448a081923addebd865a736d6eea45a63371b6374",
+    "dist/food-signs-1990s.mjs": "5eba6ff5306fb409eee7bd8a3603546e767d0a0a62e1e773c2f16ed59b4c1bea",
+    "dist/freeway-passages-plan.mjs": "2fe737931e5478c3f27649ed2cf261dc52804ceca27208f8b8efc3d94e0a1193",
+    "dist/freeway-plan.mjs": "322124ee66c52a16cf218014466a1d0d63fe96766eedfe565d5851e78508c2fe",
+    "dist/freeway.mjs": "cdb26ac4f5f536e49bac4bb9deef5455d55e3624ccda514b723478763e577550",
+    "dist/galleria-branding.mjs": "bf8695ea9404d3a0213a050a1cd362381a66a9fcd016380f3c10b43761adc1aa",
+    "dist/galleria-history.mjs": "dce6bde9c022669ac5d89787e70382d56360820a5b17346f829007df236c1cd1",
+    "dist/game-art-data.mjs": "3241fe2f3f2c6ebe59d82079fee599d1562a02b7217d17d34d0e99751e49d68c",
+    "dist/gap-shop-stock.mjs": "4a46a693626c66a33e4215768206f19fab725c9fc59451d6c8ba0f7571a6c590",
+    "dist/garage-legend-art-data.mjs": "4c63eb93969409b88a96c4689e9b5c926f6ac12501f94d95c06d190ba5e87ac5",
+    "dist/garage-legend-art.mjs": "49d139db0d6e8de58be116ac4d2b81e29412d2e2478675fa59518474d858567e",
+    "dist/garage-legend-geometry.mjs": "0fe462c3233eeeed78e10bbeded168e492ec04a024ebd5ef8bd139378f4bccc0",
+    "dist/garage-legends-a.mjs": "31fef331e351748d1d7c782da89b1a4af5ba1fa2fb54f00ba53e16a302ad09c1",
+    "dist/garage-legends-b.mjs": "099b3768a5bbb3a97202e0044bf5e8f63e1f39233db95c03be5fbfb888938c16",
+    "dist/garage-legends-plan.mjs": "d4cd1dabcf708697094ac50082185412ee7f55ecf63c12c646c7f3c7c35d5d73",
+    "dist/garage-legends.mjs": "b7b226671da5028d8b19df1d66c241747d3f88686b449e1796091fa0fbc26bd7",
+    "dist/gelsons-groceries.mjs": "ff443a0ef0c764af2be5ccb4f3bb1b494c06d011aed823093842b42bac9076e5",
+    "dist/gelsons-market-plan.mjs": "2fa9384cff4971a1b0bb58af3ca34b8ef046ecdc6ab35432d400440481deb8be",
+    "dist/gelsons-market.mjs": "255ae02df47f8295227cc8551bc1f3e9850b7b8e2986500ed302458c25611fe1",
+    "dist/genesta-park-plan.mjs": "1330b93b995c41e4436fe87e21db84053b6e7021700386d04309ecfd723b236a",
+    "dist/genesta-park.mjs": "2c0b16d7308b320e16db1e8dff5dbf7b4989cb0f0d49c67be8aacf9acefb997c",
+    "dist/geometry-buffers.mjs": "cef7efb58a7cd6411420db04d02c6169b916a04c4b32c5500d20ccb90568d573",
+    "dist/geometry-index.mjs": "cba86c505273232a4aadeb747372b97f7ce8355e3fe9fb5931feb1f8aaaa2dad",
+    "dist/graphics-lifecycle.mjs": "cc67605b7c0b92eede6b90762aac7e5b49e962e20675ceccec04d68296c48f8c",
+    "dist/graphics-renderer.mjs": "6f68870e48a253731c002f6021587da8ebaa231b785a190dae53edaa79cbc3a8",
+    "dist/graphics-settings.mjs": "8b9e6d8bc640368e5d6e7872d0d778ccc3e3d1394b1af12ada6d8bd4689dbc48",
+    "dist/gymnastics-plan.mjs": "d62afcca60f02282013723ee8b7ce5fa58f2254ab5c391556ae85dac78203e8e",
+    "dist/gymnastics-rope.mjs": "37c3d7aec8052c5aa446e5124a2eef34dd81aa45c65039f81feab0cd9e426a6d",
+    "dist/gymnastics.mjs": "9196b1a54e3f64c81e577c9c73855c44c793f15e7826b079cd7fe809683311b5",
+    "dist/hayvenhurst-corners-plan.mjs": "604bf1a3830e24e3033bf350331b72e4052cf7ae432f32d04747159d5130252c",
+    "dist/hayvenhurst-corners.mjs": "5d2fce008c3f61934b63440e5c748693c56e91b712cd7a35d458ee0248afcb58",
+    "dist/hayvenhurst-end-house-plan.mjs": "a99754b3ca454faf72e7084fcbc0274437a2e27695c7e9be5ecc718194e0bbc7",
+    "dist/hayvenhurst-end-house.mjs": "b7972b0c32b08036cf72bf6162a4b13a59e6ae37709219582ae2fe76f5231d36",
+    "dist/hayvenhurst-estate-plan.mjs": "feee4ebddb3e82a71e3f053fabe889ca7a486f09844d75758ab29e9e8fe0c94e",
+    "dist/hayvenhurst-estate.mjs": "6f1a11915e4b79bd6b72ad49f8ca68eeba4072176b246a1e381a6f8a4a188a74",
+    "dist/hayvenhurst-house-plan.mjs": "124da03adb826440a8b57dc46d14a7d020eafe8ac3c0e24d7b0651587362dfc6",
+    "dist/hayvenhurst-house.mjs": "e876d9f95f13865e555c5f9c7a2cdde42380a1cde2d85d8198687bd9c7a4bb04",
+    "dist/hayvenhurst-mailbox.mjs": "c66e01c64c4ee3369d2ce0785cb00d5a969e1fa21324129b477a0885306e0eb1",
+    "dist/hayvenhurst-memorabilia.mjs": "6311970a65cfd1184d8c144cb9e375531b29dd38c7e403147768ba64871514bd",
+    "dist/hayvenhurst-ranch-plan.mjs": "879d3614f9e5dff41643799326b356590e093d8e86996315069e60aef0ad15e8",
+    "dist/hayvenhurst-ranch.mjs": "3b83fb4955e6dd7d1de6f3668506232ff57ae1f33f1aaaec2492ffe1c46ecd02",
+    "dist/hayvenhurst-reveal.mjs": "e755264e49235f9bbd7b6a79b5273aefac29c3f7941799c1de77b3719b791095",
+    "dist/hayvenhurst-road.mjs": "352ec5fe7c9bf4deba07d21cfb4cad59f95a0cefa7e405b763058df2f2a10b5a",
+    "dist/hidden-film-vehicles.mjs": "a96adf3ddb106632ef1a389a3792a22ce7a6db560ec95d73627f079660a784fe",
+    "dist/hidden-tv-vehicles.mjs": "1a3cbefc1f034de157f4f0a65f11887dbfdc95270d55528849dc41a16154c8d0",
+    "dist/hidden-vehicles-plan.mjs": "de9aed3d7a2180fab189b07403fdf5123fd1d2e248f13d5c9d6a298f461f9ddf",
+    "dist/history-reader.mjs": "4eed75ffa898d40506b3223ebd151eff6b82f4c8e15b1cda394b7d820bb7e5fc",
+    "dist/history-wall.mjs": "42b4c6471e88acfea5bc867eb1260e02a2d565407e4c8edf43dd96fb6bbfce5f",
+    "dist/holiday-court.mjs": "15819d61717a1db6f115471629e711bc2a6dd49a60592c2544207306937f6eeb",
+    "dist/holiday-santa.mjs": "b1825040826f4aaee598b1379a3988958a83ce2eec38315447edd9eb8448aef2",
+    "dist/holiday-tree.mjs": "65017bd5210cdb3fff2a4e9057cd5bd62ba0630d61b21878fd70be8e88bdef38",
+    "dist/holiday-trim.mjs": "e9bad44e9954bf9945470403e8e12a8f15791dca5a7c45d0f8ef68dd196a6c22",
+    "dist/hot-dog-period-sign.mjs": "02c42918be3a16561ea87c5940fc335c6186f0bb326a87cf26e4dcf0b4d96e80",
+    "dist/hot-dog-period-traces.mjs": "ac08eca25212ac0445ce7b0e1b1f68f9ae062c7e88c99f679f3777a779c716f3",
+    "dist/house-of-billiards-plan.mjs": "925d45d282f59e552d6d2ff4597cce7dd2ad3f97c6d6d4493ce1013e8d92b1b7",
+    "dist/house-of-billiards.mjs": "7620ab1c494cc1b18a4d245d2399680b6508d256c311ca403b834853c2224154",
+    "dist/hud-updates.mjs": "0b32ca7cbd8f4ed246dd8030d2f809c6abe61e808ea0aa517d276e1926cae425",
+    "dist/imperial-rooftop-plan.mjs": "8a4f1bbc82defcd493a9ccea286b15fc53ba50977843bf2da66c167f41385ecc",
+    "dist/imperial-rooftop.mjs": "011829f1856a901cef47ac9d618a03d55ee3c270255bdbee07278d4b0d4ea5ab",
+    "dist/index.html": "30021d95c6d745ebc46bca265ce60a68dc7049796eda7a830913ec7f3242904d",
+    "dist/intersection-furniture-plan.mjs": "b9fd6025e9adaa55562efff6e5e12266c183ed77c1feb38dc8a99b8e746fc5cf",
+    "dist/intersection-furniture.mjs": "822553d1e6b5a38733414549bbf540d2c2eb16d07298e2b1c6f4b38212f85532",
+    "dist/la-reina-plan.mjs": "b917bf82790ee013e705f41e7cd7639865d03331c397f8e44ee7e7bc6573cb1e",
+    "dist/la-reina-program-art.mjs": "1a048350af99eabae25515ab4cf95878f9fd7a6bf42b40e544269a8652372335",
+    "dist/la-reina.mjs": "68156068f7e6adeef2030efefe1fdff82fa5ce2428eb44fa3a6dd35e7d2fe4ea",
+    "dist/liberace-house-plan.mjs": "6b07d8d28929d8f8ff52b035b0beecdb63a15335c01dfffab6aac2cddad83763",
+    "dist/liberace-house.mjs": "8e37b8b34f8fc93cf0af1ac1c590309e0c4ad536afc0b97af0eff09bb0470fbb",
+    "dist/licorice-album-art.mjs": "514e2dab8cf39ea696013bf12e3254041beb3abb70f2845d6902cb1ba09fbe35",
+    "dist/licorice-art-data.mjs": "c04652f29746735009c536ffff4cfa1489b6533525587c47a5a719016ae5db98",
+    "dist/local-street-paving.mjs": "9bcee2e36660c31094c263895177de6c7d940d1b34473b05146ad0f34322c426",
+    "dist/los-encinos-history.mjs": "51bce902fd246de53c77a269786f0edc9dac1116c9131de8607baa9d24931dc9",
+    "dist/los-encinos-plan.mjs": "eb0838efeaa331443ff4ba31e8331c65ac7e5db9b7692c9c3e32e6078ab8b6c9",
+    "dist/los-encinos-reader.mjs": "28fea26978f88b66a140b0cd6c2789344fb601d79941e27284c803c95828aa87",
+    "dist/los-encinos.mjs": "b94e54ffb0622efb0913caca68d4b27f1a451f1204cf53ec7c191cf0908131b5",
+    "dist/lower-plaza-plan.mjs": "4f122d62c01a6ae5e12c509625d7377fa88340a78a57490c5b16431f4ccb5209",
+    "dist/lower-plaza.mjs": "1588bb2e614c6ee770b682dd96bb5b3bcb63549fd823e8687454b92b049f0be5",
+    "dist/mall-lighting.mjs": "bc3592e2258dd02fac3c62be14e7c8f7dd115c9eb84bf07eae33db8dcdaded08",
+    "dist/mall-sound.mjs": "d08ddbc3dd87f6ab1f6b0e351ec85be0183c719a1fc2d2b1981a996aedf65cde",
+    "dist/marriott-logo.mjs": "f029c04116163a4784704043bdab703488fd962d78e23d458b10e1e6be22070a",
+    "dist/mcdonalds-service-counter.mjs": "d7f597d9a5a8116edf7a5bc5dc257b7fa364303ad4c01d7d432e1eeabfd7db25",
+    "dist/mcgees-storage-plan.mjs": "807287099b6ddffc375e0760e3dd7a15793e5bd477ac350cc83fe1556199b3f3",
+    "dist/mcgees-storage.mjs": "8beb7f99cb3f1e0cc57c591c9eee82bbe669e5a8b0cf3a1ad93e55082d2e3569",
+    "dist/mobil-station-plan.mjs": "fb154da90ff30769775d0e9535d30e10c11ca33d53388d3f452e76dd51d665a2",
+    "dist/mobil-station.mjs": "e29283f326e42e6d65475d12ca4aaf963696cd16b48ce74eeae1314aee7327f3",
+    "dist/modern-circulation.mjs": "0facce0e07d900f99de6bc665fc1e42dd583f4fde33bcd92b366b8f2955f26d5",
+    "dist/modern-footprints.mjs": "8233966b48a269233ada4e850c484b9f19e1f8af69e2aa4a0dd8b11562f0e16c",
+    "dist/modern-galleria-entrance.mjs": "90c36d762433696ca3695e04c6ea432e4ffdf22f905ca36d302d2cb39cf5e359",
+    "dist/modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111",
+    "dist/modern-galleria.mjs": "afbf5c28bcb09703bb6aba64451df69b616aff8ba015cfd44cbe7c392d1d4a6d",
+    "dist/modern-holiday-court-plan.mjs": "d5f7e79ed21f690b9d04d03e1f59dbe943c17d3117f876b9424f9a9d94d5370e",
+    "dist/modern-holiday-court.mjs": "343e1e9709c8f558275749e03ed10551ec8be5cff2733fa219dbb659e6aad8a5",
+    "dist/modern-plaza-outline.mjs": "dba4424deb43d8db378c36eedb40ae3d436a9341bbf440c5fd02e5827fe862b3",
+    "dist/modern-store-sign-traces.mjs": "c517e42dca0af959dd3f6e2fa5fce3bce970c31da3a329ff0453d6eb9c378876",
+    "dist/modern-store-signs.mjs": "4022a8899daf8e814592751742e6d37df2aae22ee0268494d1e1c95422ea6f9e",
+    "dist/montana-bank-plan.mjs": "d8f40ec760ba8456c5fdc05bb828371637436f236b7e49d0e27a561a5ed60939",
+    "dist/montana-bank.mjs": "77470300772edc4ab3b091113bbf82d6965abae77fdf7d82a8bc9c973921c4aa",
+    "dist/montana-realty-van.mjs": "1caff68e9b83b5e2afdbd2aef63b87dafc91122af465951fc315e8c68c2c20f8",
+    "dist/motor-inn.mjs": "b3e8cbd067c53df201562d3cfafb7b27abfaf46acda8ab43b87f1571f56cb44e",
+    "dist/motorcars.mjs": "97366c39d50780145907bfb5d12e6b5ea211adae6cdb5e8e26c13accdc4bd3e3",
+    "dist/movie-locations.mjs": "e98a313dbdcfd6f02b2ff3b1aeea114ffd9715608c9db044bd8db8e39513b465",
+    "dist/movie-vehicles-plan.mjs": "62c36c907d344ba217d4537674cb2c4e77bcca43b4452d5402620112bac530b4",
+    "dist/movie-vehicles.mjs": "4e7a85e82a824883c54edf0f03d4ddec8b0979f08b8fb57f1f7b878a01a9e542",
+    "dist/mulberry-pizza-plan.mjs": "9f4afd60305c570eb9e232c594510cdb177a09091d12465feb6fe2d5828a1bfd",
+    "dist/mulberry-pizza.mjs": "2f3e7b70a49fa3847bf1038728b376af43c4acf2c0537374dd00fea50dbbe5ff",
+    "dist/music-art-data.mjs": "f861da4616e42e5e5fe705f83d5cacdc04c5a80af13b685f19dc5c031ac972f4",
+    "dist/neighborhood-infill-plan.mjs": "386099bdca5b7646ea3b0f60db885e34f556ac62e1162f20c0050755eb1524c9",
+    "dist/neighborhood-infill.mjs": "0f8848e0a861e2ff43b0294494c14e574c715f2365f9fc7160e9ad48a88cd0ea",
+    "dist/nes-photo-boxes.mjs": "bae780db0ddd9b112982bad7853a7d8ef90b487d6b07139b42d0d9d807932f00",
+    "dist/new-game.mjs": "3f0e4e9d703761810322a32ba60c91614802550d21776b18abae6a5f3ea91fe6",
+    "dist/newcastle-towers-plan.mjs": "51f44934d8100651c814fb8bdd0e1e6612f57df0da562c7187df5f36653b14b2",
+    "dist/newcastle-towers.mjs": "02e0b2fcb277eaa74cf7cff301ad3604a1ca19673ca334436613484e475d564f",
+    "dist/north-garage-stairs.mjs": "f32227eb74f4b948060b4af3c3e627a78f9ef8d42a8a92e49b21b392fccf11cb",
+    "dist/north-parking.mjs": "cbdc01f841028e78d62ef0a2671d2d8d6bc5f29f864fb62bff03958000901ab0",
+    "dist/north-retail-plan.mjs": "56521af8149bff74e5864e94d0fd88d9a8ec1b7c8c009e0e9840ffba13038042",
+    "dist/north-retail.mjs": "52651bdee466203a15539e6eeca9146ed45a59e4d7412dceaf82869ba054f8c3",
+    "dist/optimus-prime.mjs": "e7ac5a9979bfff248a1bb10a7b3da04b8d73155d6119dcfb25750dfccf152bbb",
+    "dist/outdoor-payphone.mjs": "35b26bcb70cdfca1c05fc7fabd85479c39038492c792aaf3fdd3278df43f387e",
+    "dist/pacific-theater.mjs": "56abc59e127cca4770c97296ee02ba7d7b3298bc655b3b7cb17d27719a318146",
+    "dist/parking-mural-art.mjs": "508215fcdafdf4277cd35a66ee287947774d5c94f07c536d5095df4d51f97670",
+    "dist/pioneer-chicken-plan.mjs": "4d54e03412038b543d6e945ba169db988b81f28b55b65ceb888bdc7d072e7684",
+    "dist/pioneer-chicken.mjs": "fdf75e07333ba6e55b760612ace2aacf4a3c721524a801f1e80c5ea3022ffdcc",
+    "dist/plan.mjs": "87b0def4bd796e5630b9d8ec809dc99fa85f7b2aeb1b92c26b81e891020430af",
+    "dist/progress-ui.mjs": "c64bc1ca1032ce94bd2a3e7a97f777f54b1c11c82e05e9ceb28cd5cc6582215a",
+    "dist/protector-display.mjs": "b3fcd8003ffccf3c5a3d2ec3a0a492d2c966eeb59bb6e5a00e0290c581e941e9",
+    "dist/regional-access-plan.mjs": "ce137b6d8bb8afe6c8d3ac6bf3ee9071e9ee9a06f90dabb0fb5eb4c17130614d",
+    "dist/regional-access.mjs": "e2c67463f6ba5685585d1e41050e1e1fa923e1edebbe27bc0af5d8cedc81db02",
+    "dist/regional-roads-plan.mjs": "81efd0ab348e2abf7e3e88386e00d762343916b7fcb7d7be03b93e4e4281e6e0",
+    "dist/regional-roads.mjs": "b1fc47fd04bb6dcd9082490b8bc9b329d9338b5b03d7b40c5890235af421edba",
+    "dist/remembered-games.mjs": "6ee28f73c84cbb925cc7dc7704b903b62446e0dcd714c06b35ef39b0300e373b",
+    "dist/render-depth.mjs": "4ca982b8fa3909e6398611d3551153bb24a557c81dac0ed7d7bdd80eb8034962",
+    "dist/renovated-food-court-plan.mjs": "bf9310fc16bcdadb1441baeeab00e9f0fcf166dcba376577bcb97ca49c24a853",
+    "dist/renovated-food-court.mjs": "8ed3be049832491913e66439ece78c457c28b799b50a98b2f21d9ff23cfc787c",
+    "dist/retail-branding-data.mjs": "f27add44453d8258771235ee088f5e9a06991c69c09c0f410b676f02e33f57d3",
+    "dist/retail-branding.mjs": "72ca23bf54a599ef56d80697ba2ae49657416cf2543effe75ad90cdbfd511417",
+    "dist/retail-image-atlas.mjs": "9b1f9118855fb0aa6c148ee69eb3fcf2e8deca8e347c05b11923b47064a2e296",
+    "dist/retail-tenants.mjs": "6f162269656eeb787547d7162dfec8a60353745c0a460a03cb0a635ecb993958",
+    "dist/retrowave-environment.mjs": "68ec91397510d6b82e2daeb306faeaa12e5c6fb776652dc337011c2862393be6",
+    "dist/retrowave-sky.mjs": "f8cba4bce22fff726d8cb6c29718fe4d7fbbd8496fc27759865ccb81131557d3",
+    "dist/road-era-finish.mjs": "b3131b4da85d2d935ff97f200cafd10f92053f62c0a16cf26af9a45d08219880",
+    "dist/road-grid.mjs": "01ff208e4216cd9245465c91a33ae619e824be6cb360fb99a5f61c6dc16b3022",
+    "dist/robinsons-front.mjs": "a535a15277add6f81e439b1c7ce4ac4b1438d3a958fb46f60736e66fd07a5765",
+    "dist/roof-keepsake.mjs": "29dcae0a5c6f29933ad529e1de65d3c760c9456e5ec7f17afa56c3f54bb6de18",
+    "dist/roof-mixtape-player.mjs": "a90135c4e4a3abcee9656808e6e8e1ac3d733aaf09007e03ebef927bb10c5148",
+    "dist/roof-walk.mjs": "9aa7bcc37c0900c39e123585d37da08b164ce7ef5c6cde10016431e18f6ee08b",
+    "dist/sam-goody-sign.mjs": "6cd6eafecdd68f4b3c956f9aafdcebbbefa36491881cc62e1868ca643a73217d",
+    "dist/scattered-houses-plan.mjs": "4816f4a823680735335d48376a974521c64519136151aff7101cd42a512c9868",
+    "dist/scattered-houses.mjs": "359abf884412d76b84fa27255c9d89b7fb779ffd7f1e2ed1c738f5058e748572",
+    "dist/security-bot.mjs": "272cd465c7e1f914d86e1527023bf13a3627a6791fb9a5511b1a64e30285066b",
+    "dist/security-showroom.mjs": "6e7f8f209e10fbc891049120cfacd5469e2f4fed2747ea3a8df911cfe5b3a42f",
+    "dist/sepulveda-apartments-plan.mjs": "03ddd84b6eee2169e013dbc7cca6e4bd3a9fb238bd7983d3f79f5b986d29418d",
+    "dist/sepulveda-apartments.mjs": "afe93424dc930a058187d26d58bb1cc045fe4b35e46bae9c1f6a4040c2ac7e6c",
+    "dist/sepulveda-basin-plan.mjs": "950c8e7295ff421dcbe089d34b4c4a27db8edf3a80c76a06974ef80c1209acc0",
+    "dist/sepulveda-basin.mjs": "93bc179e21a450b8e737b041455727166bda6bf5fcbd1aae35afa06c831042da",
+    "dist/sepulveda-parking-plan.mjs": "98d759299f5e2be6b6bfa8e82cc2891b2b82cb3e2f446a4c483b9ca7b90a5497",
+    "dist/seven-eleven-plan.mjs": "2d0677aa8a47d93aa2ce4a91fe26d4d8aba758e2db7ae6235710d81e162b0a7d",
+    "dist/seven-eleven.mjs": "7f8c39bd1af4b1b4a4aee4154365ecb6b829c5b703eaf98541566ab05f7011fc",
+    "dist/shop-signs.mjs": "fd16bf1c190a80d68d7295fedbdaa307a1cc552f4c1f81b099ed0bf1cd29a47e",
+    "dist/simply-italian-sign.mjs": "4741ee246d068a759d4362a5d3953a90e19cf951d6dc918e2ad92f1bab5c5017",
+    "dist/sky-celestial.mjs": "52afb9b17b57d1b033f3e7a6d2732598b5b44a80d3e2e1e46f4eac38906a8294",
+    "dist/skylight-plan.mjs": "c8cd8564ed6ae6feb3df73fd6832560cf99d7093cd6894cbd9f990f5cf16347d",
+    "dist/software-game-art.mjs": "a202268be0314aa8d9ed430f00714eeecc377dbe13283b91e2c129f138510bd7",
+    "dist/st-cyril-plan.mjs": "1ff485dccaea07e07d393592fff6ac66dde39922938f3c58feefca6066533f92",
+    "dist/st-cyril.mjs": "1f783abdca4a1658f759e90fc26d79906e7c5886a03ccaa940295b33b1d09370",
+    "dist/static-transform.mjs": "c3e521bf45008b2df276f60d0d3d9830798eeaa2595b79a7ec959c423b771fbb",
+    "dist/stock-apparel.mjs": "55b55be92ab78d3b5e3179c144acdc976551afc289a36a3f8c12a08688166d02",
+    "dist/stock-books.mjs": "2b64b2013ce031c0335d9e9552db6a2caf2b2c1873cab760d6553b835ccccc4f",
+    "dist/stock-comics-expanded.mjs": "a5ba73e92a94d786f1137faac30178b09eae294b10d51584c255fdddb07c4165",
+    "dist/stock-comics-mainstream.mjs": "445cc8a6f6503c3b07654cd63e40d7dea50153ff1c07c3a21c7eedf6710b16a0",
+    "dist/stock-comics.mjs": "5b9803b933c8864557f36ddb768d83b04f8371a53fbcc6152273b8f7f2a780e8",
+    "dist/stock-games-1990s.mjs": "e98c720b7390fcfba2d00f0d0edc0f6f19712cc49472a523beb23dbd04ccc12d",
+    "dist/stock-games.mjs": "3c00378d9edeab6c905a16adc9c0db546b43ba3885ba7b2a4ea678b8efb9c99a",
+    "dist/stock-music.mjs": "9f735e80c99b8418754c75dcbc0c3e0efd1daca4766b1b1725633fddb54bea97",
+    "dist/stock-sam-goody.mjs": "ec08d8f5cf11975f91363907fcac722a4960a219095abb5b29b077a92940e661",
+    "dist/stock-shoes.mjs": "074c7e6c51f6b0eabc68fefa0bf19df96dc00fbe90d8b16ae3aa26fadedf9d89",
+    "dist/stock-specialty.mjs": "34bce4d332325d4f0b54a4ced920c65dba7f4a7a29a19e94deb5c019317505b1",
+    "dist/stock-toys.mjs": "dcffc1f75227126c900689963997ad26abfb6655c80aafa754aba2bdf674123d",
+    "dist/store-stock.mjs": "6772e697743366c49e051a9845ccda099204d7e8771063ea283e8489bbbb55b9",
+    "dist/store-windows.mjs": "de19b9b1e8d3242f158d3f17a4ee7c5c4d7502a814bb953f928c909fe9de7b37",
+    "dist/storefront-floor-trim.mjs": "77b5fd11659801a8313609ffd1282371642a045d8734504290f5049b4ccc0fcb",
+    "dist/storefront-sign-placement.mjs": "731f34a6b15feba634ba01130bfdea93a6fb13761c661f965d4d73c720786edf",
+    "dist/street-geometry.mjs": "333e8eaa50855a40971bc1c9b18cb9fd6cdeaa4dbe9926a66ab66206f3ce0226",
+    "dist/surface-streets-plan.mjs": "2e814fa71921f8e2ba19ad74deb1f575e6ae19927e320425c7ed513b1bee087b",
+    "dist/surface-streets.mjs": "8de212d3076d00ea8373e9a8acdc4a19f1fe1a28fbc166a1ddd6a0ad0c7c657e",
+    "dist/tap-speed.mjs": "f20060e739607390e2bd476946c8f9e7518297543c05e6064cf5e02562f13e25",
+    "dist/time-out-room.mjs": "ce0ab608a930eca3249e6bbccd66dd5657603e3ee09dd1d9fc604014563da316",
+    "dist/time-travel.mjs": "b42bbb2cced6118e706f8df6b956cae18c38b8594ba931de48b92fce112f1499",
+    "dist/touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+    "dist/touch-look-settings.mjs": "95f0b78d41f28e03a296e185effb18d469fa53aa82fa6c6b1b1a86a73792709f",
+    "dist/tower-records-plan.mjs": "48d95016b9d3dc7283b85f85a71c5518bd529a3630ed75d36ce3df7e23126a6d",
+    "dist/tower-records.mjs": "b8b857c4d2e5e527d353058d3331f85b10b2c4d15c3c92461abd7d01a5b631e3",
+    "dist/toy-art-data.mjs": "d8a0e63184c25e40fc5b6be4c24378cbcb1bc221c71b3667178479d32a5731e5",
+    "dist/toy-window-figures.mjs": "89ae19fc9325a2aabd005d72fbd925879f0f63ba1b37fe99154fb299e404f566",
+    "dist/trade-counter.mjs": "2b194849b2774545fa66914eb2b5410507875ddf76e1bdce3ce3751cb224f8ea",
+    "dist/tribute-antiques-and-ballfields.mjs": "0f91f13b28b80ea7f452a51a4b76437bd8a2c87e3738bab9a0b9d2323c01be42",
+    "dist/tribute-history.mjs": "a37b3d763f404c566bb252602aee689c8f5f4942e49a1c787a2bf67de9d06e6c",
+    "dist/tribute-kit.mjs": "785a970627b8a2cb5e08352c41cae06f0e104194f0c2e94a1f8f79e5dbd7c940",
+    "dist/tribute-mall-and-service.mjs": "7487942289547fbcbf65a8c70660fded27d6e06fccbb579e6d2233f83eec99db",
+    "dist/tribute-plaza-rooftop-and-ranch.mjs": "caae2453b1c0d0cca6271f530c6c7ed51636ade4c1c0e50763144b4f882252f2",
+    "dist/tribute-reader.mjs": "3238cf125f9065b04a9c10ca28f880d7c2ee0741384a38ce7810fee6ae27e6f7",
+    "dist/tribute-residential-and-roadside.mjs": "7d2b7209a7cc77f182d30965eb3346303349217fe13adf48aad6a6ed1fef5b2f",
+    "dist/tribute-valley-culture.mjs": "4b27b2cdb3a4c1a3d5f972901ced76c5183201abb448fb495b1b1ea10a681b23",
+    "dist/tribute-valley-heritage.mjs": "f08d3b3f2a924d88bd330a06226fac1646f23a0436f36b5cc028078264bd2326",
+    "dist/tribute-valley-pioneers.mjs": "ac83cffbc961c36ebeeeb2ad301241ae656a1fec42768ac011e4cfbd5e72fd04",
+    "dist/twenty-video-plan.mjs": "8549f91b2e5b4afa79b9843733ab38bac9833e285c732f53dd1b62ce6959a7cb",
+    "dist/twenty-video.mjs": "72c1d78deba35698fda8d97331d644560180ad5fe6623d8840702d0d59d7e1c1",
+    "dist/valley-college-plan.mjs": "868e4cfd3fd3c592cfe9fcc1143316a2f24b4ab7ef6e7114ca3d361a0145c221",
+    "dist/valley-college.mjs": "410db4c01e063685a5b3a1caf03e7c80d8f3203a0164b0d8dac82720ee77e5ed",
+    "dist/valley-culture-history.mjs": "b36241a0421be019d9aea70347a19bb441568af05e872eea9b18bc368a97f2fc",
+    "dist/valley-executive.mjs": "7216f74cfa9ddd1de9b6db64e508b030053a8a7b022d235b23c1fe644aa749dd",
+    "dist/valley-heritage-history.mjs": "9c32ba9e0f4056d4a1cf765ebd26a1e09dc53657aa792aa3a2b5e9ef6b1632a7",
+    "dist/valley-tributes.mjs": "95633bb0ff9f7f95b733e7ff56dc5e7c68fa695f0d36dcdf09b7f6d2da9e698f",
+    "dist/van-nuys-airport-plan.mjs": "ddc6d4cf9a5f07489f6596336689db793043a71b6691857f425c53a757147ad5",
+    "dist/van-nuys-airport.mjs": "cd594c8a70c6495e9fb2b7ecc56fb3c9b89936956faf5a91ed8a5a430adf80d3",
+    "dist/vehicle-badge-data.mjs": "a031c0134b581c9fb64689563707cc119ee499a40510f6c6ccb94d90578a91af",
+    "dist/vehicle-badges.mjs": "4adbe26d64b5e93e0c6a3c008cbba0f303b8e4852457d99615cdecc517a82505",
+    "dist/vehicle-curb-plan.mjs": "3f631eabe22ddfa1ea3755d043c6eb8fd5c5dcb79a1331314c4e05b644da42e7",
+    "dist/vehicle-obstacle-index.mjs": "73c95677bc4b22b3efdacf5ed2ec84ef4012d737ffc67e8ed7d0f8971ef28560",
+    "dist/vehicle-powers.mjs": "a3cff1f4ce9340d69812e199caff99b5d9840977cf97734fb0e3bcd672036a42",
+    "dist/vehicle-ramp-plan.mjs": "35efdf731744e59683d15a19ff1d1afc982fcecd67feed3db28dd98a6118ba98",
+    "dist/vehicle-ramp.mjs": "6c85b48ecd2dbadfcd1e63e05103574a102137737b49f0f4c350c6a845b761b3",
+    "dist/vehicle-unlock-data.mjs": "4522c054f8ea3a8e3dfe513378f30aa09c5fcfca479cfaf9972eeed41b48f6b4",
+    "dist/vehicle-unlock-ui.mjs": "c20bb3672956c5cfe60f2f01818e702b710ae977824bd72196e9afdee94c8164",
+    "dist/vehicle-unlocks.mjs": "b7a275ecd158d3708e3b1289a0e98252b882fb34ec4274ea3e1abd36429951a8",
+    "dist/ventura-76-plan.mjs": "6e3c5238f026019aa557d15edac0076f3c12dbd058f3e93f6cc6b4ba8002ddd0",
+    "dist/ventura-76.mjs": "f2725f0f9fa67f2c5e481b9914ffc7d3ab790e18f21cfabd04193546fa778a92",
+    "dist/ventura-dining-plan.mjs": "9df78668a9ed830e7eaa3faac36805e6e8747e8f4334a76eb27fe330f3748d75",
+    "dist/ventura-frontage.mjs": "a25047d0ce8d348be16895aefad340ed79a5f608ad19e29c0f87f264535aa468",
+    "dist/ventura-junction-plan.mjs": "c2a3973a0ca41a1bd0159e686f441e426c5526d30c8f3e3844ab1c1ba2c6d351",
+    "dist/ventura-junction.mjs": "0131beaee26fc72981339429443f3f2fe645ceefa43c3799e751a0570783ce8b",
+    "dist/ventura-office-corners-plan.mjs": "184b3dd5750cbbdbc3c4c985068ee94c2f9772c3040892702fa4f3cbb514fd90",
+    "dist/ventura-office-corners.mjs": "b7e23cb2f20efc4ca4914f03c589f47ea3ebf9fb7463faaf9a3de011dfaf0534",
+    "dist/ventura-trail.mjs": "832247ceaef803ec7dd941f43ba8da3090fe0774d99c24ac8955d8269a3090d4",
+    "dist/visits.mjs": "cf3c72d2122da44353114320aa358c1b0d4df24bda6a7599b09b8bd8804fe766",
+    "dist/walk.mjs": "bc54064c2cd56bd6aa1b23a7c1abb2458305668c3e1b7a04dabddd2c3d4d9a63",
+    "dist/wheel-walk.mjs": "3e5c49151f855905965f599419ab39aabd4aa17e7d0d3f9c04086424a6618c38",
+    "dist/wilderness-plan.mjs": "32f5d12824d829a8c358b1ad822f682f76e11725b191ff250a3c048208b1ba25",
+    "dist/wilderness-settlement.mjs": "5bddd52e6d7597586958348a57c9cb5a4f8672eef35f861bb8ade6162f8afed1",
+    "dist/wilderness.mjs": "df31dc7f25859c65e549791b211ca84dfb865c197a77ce51ed8bdb7de688de51",
+    "dist/window-ad-data.mjs": "097f466ba51eca9dc5e8d4661130a8ddd49ef70650739c0ad232413f76b10c45",
+    "dist/window-art/comic-features-172-1.webp": "4a90c1e9245402fc0b6163171a8af245fe827f5491be16379b9274e16f940653",
+    "dist/window-artwork.mjs": "606fa805d022e808c5904b067d3a97b2cac42315b46b2f2a6b3f91b24b6c84cc",
+    "dist/window-booth.mjs": "b644176120ea0f7a8cfcf6b1b2c0fe80481b8f8db707b85e5c3ac0b3eee607dc",
+    "dist/window-cover-data.mjs": "7b48c81f12438e2ad638d1547d3fb29a7328d32a2f2d077e90573a1a0aa5589a",
+    "dist/window-display-fit.mjs": "c38972dbe326f9927a79a66f57f536b5fdbd49d012fba3466dc7320a6e24a38c",
+    "dist/window-merchandise.mjs": "7d8e0348084542423871dfa4a631aa290ee58144149a6b53b86fda7d669908fd",
+    "dist/world-damage.mjs": "8c60de8f008edd2962027e3641b9499d38e1c61c5cb8d20a02d180d6facd2215",
+    "tools/build-window-covers.mjs": "824d2d420c783998bc3bcfc9e8200a9e4bb058e76d407ff6e36d8952ad412daa",
+    "tools/check-delorean-entrance.mjs": "6f03a4f18ba30592e6f4426a08c4b994b0748c8ab63e779db6032cebea6b0c2e",
+    "tools/check-vehicle-curb.mjs": "6b9ecbfabc805620ca6846d3e83f94966564fb0858418a1fdf64e7ac2f43bd91",
+    "tools/check-vehicle-unlock-ui.mjs": "85a0b96be428096844bdef46fa13a25f18e139256b41049e5335ad39817db2a8",
+    "tools/check-window-artwork.mjs": "63a342552f827064d6f1798f050d806d4ccdaf740101f92b04f5a08158fdf656",
+    "tools/reference/comic-window-covers-172-sources.json": "c4341a4d763ff85b68395696b5ed5f74bcf2f65cfbe791aa70ad8e77369c4bb9",
+    "tools/reference/comic-window-covers-172.json": "36b184305c4c5f8c90d9c5558e23efe3621a650e009052112e82ff0141cbffe9",
+    "tools/reference/comics-south-curb-172-preview.jpg": "02d21bb1cc5bb660206744283f0d693717087cb99c451c64a594920f14f18bf4"
+  }
+}

@@ -16,7 +16,7 @@ export const movieVehicleHomes=Object.freeze([
 export const movieVehicleStops=Object.freeze(movieVehicleHomes.map(home=>{
  const curb=vehicleCurbHome(home),distance=(curb.body.halfWidth+1)/.31;
  return {id:home.id==='ecto-1'?'ghostbusters-car':home.id,vehicleId:home.id,
-  name:home.name+' · Galleria curb',directoryName:home.name+' · Ventura curb',level:0,height:curb.y,
+  name:home.name+' · south Ventura curb',directoryName:home.name+' · south Ventura curb',level:0,height:curb.y,
   p:[curb.p[0]+Math.cos(curb.yaw)*distance,curb.p[1]+Math.sin(curb.yaw)*distance],
   target:curb.p,pitch:-.12,fov:76,outdoor:true};
 }));

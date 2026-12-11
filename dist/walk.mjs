@@ -1035,7 +1035,7 @@ const go=(p,bookmark=true)=>{
    point=exit.p;height=exit.height;target=[car.x,car.z];
    if(car.available===false){
     const threshold=vehicleUnlockThreshold(vehicleId(fleetHomes[slot]));
-    travelNotice(`${fleetHomes[slot].profile} unlocks at ${threshold}% explored.`,'New vehicle rewards wait along Ventura outside the Galleria.');
+    travelNotice(`${fleetHomes[slot].profile} unlocks at ${threshold}% explored.`,'New vehicle rewards wait on the south side of Ventura, across from the Galleria.');
    }
   }
  }
@@ -1059,7 +1059,7 @@ function returnToTrail(bookmark=true){
 }
 function screenPortal(fromX,fromZ,toX,toZ){
  if(inWilderness()||in2000s()||driving>=0||bike.active()||Math.abs(y-2*RISE)>.2||!pacificAuditorium.portalEntered(fromX,fromZ,toX,toZ))return false;
- // Prefer the new Ventura curb, without materializing a car inside a vehicle
+ // Prefer the south Ventura curb, without materializing a car inside a vehicle
  // the player parked there. An occupied space keeps the time machine where it is.
  const home=createDriveState(fleetHomes[deloreanSlot]);
  const atCurb=canRevealCar(home,cars.filter((car,slot)=>slot!==deloreanSlot));
@@ -1067,8 +1067,8 @@ function screenPortal(fromX,fromZ,toX,toZ){
  releaseMovement();
  if(!go(deloreanStop))return true;
  recordDiscovery('portals','cinema-screen');recordDiscovery('eggs','theater-portal');
- travelNotice(atCurb?'Back to the Galleria curb.':'Back to the DeLorean.',atCurb?
-  'The DeLorean is right in front of you on Ventura. Walk up and press Space or tap Drive DeLorean to enter.':
+ travelNotice(atCurb?'Back to the south Ventura curb.':'Back to the DeLorean.',atCurb?
+  'The DeLorean is right in front of you, across Ventura from the Galleria. Walk up and press Space or tap Drive DeLorean to enter.':
   'The curb space is occupied, so your time machine is where you parked it. Press Space or tap Drive DeLorean to enter.');
  return true;
 }
@@ -2225,7 +2225,7 @@ function openStillViews(){
   if(in2000s()&&!junctionView&&!modernStill&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&viewId!==houseOfBilliards.interiorStop.id&&viewId!==blockbusterVideo.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
   if(['time-machine','ghostbusters-car','a-team-van','airwolf','courtyard-marriott'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
-   notice.textContent=viewId==='courtyard-marriott'?'The neighborhood landmarks need WebGL. Open Directory for the main starting points.':'The vehicle collection along the Galleria’s Ventura curb needs WebGL. Open Exploration to see your unlocked vehicles and next reward.';return;
+   notice.textContent=viewId==='courtyard-marriott'?'The neighborhood landmarks need WebGL. Open Directory for the main starting points.':'The vehicle collection on the south side of Ventura needs WebGL. Open Exploration to see your unlocked vehicles and next reward.';return;
   }
   if(['bike-trip','robinsons-bikes'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');

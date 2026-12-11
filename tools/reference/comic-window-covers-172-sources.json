@@ -1,0 +1,111 @@
+{
+  "release": 172,
+  "purpose": "Three complete original cover fronts for the later-era Comic City windows. Existing Uncanny X-Men #268 reuses its approved window cover source. No shelf catalogue or existing atlas changes.",
+  "output": {
+    "atlasPrefix": "comic-features-172",
+    "module": "comic-window-cover-data.mjs",
+    "exportName": "comicWindowCoverArt",
+    "receipt": "comic-window-covers-172.json"
+  },
+  "entries": [
+    {
+      "id": "cover-spider-man-1-1990",
+      "name": "Spider-Man #1",
+      "kind": "comic-cover",
+      "series": "Spider-Man (1990)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1990,
+      "era": "photo",
+      "selection": "retained",
+      "coverDate": "August 1990",
+      "filename": "cover-spider-man-1-1990.jpg",
+      "downloadUrl": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1696972823i/152057207.jpg",
+      "sourcePage": "https://www.goodreads.com/book/show/152057207-spiderman-1-green-cover-torment-part-1-of-5",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "eee1c19ab49102f716897533f2b343f44dad9bbc029115844581df2090a7e97b",
+      "sourceBytes": 517940,
+      "width": 989,
+      "height": 1500,
+      "crop": [
+        0,
+        0,
+        989,
+        1500
+      ],
+      "editionNotes": "Original Todd McFarlane green/color Torment front, August 1990, $1.75, direct edition. Not silver, gold, later reprint or facsimile.",
+      "dateSources": [
+        {
+          "url": "https://www.goodreads.com/book/show/152057207-spiderman-1-green-cover-torment-part-1-of-5",
+          "evidence": "Original issue identity and printed cover date corroborated by the source page and selected front image. Existing runtime year intentionally unchanged."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "firstIncludedRelease": 150
+    },
+    {
+      "id": "cover-x-men-1-1991",
+      "name": "X-Men #1",
+      "kind": "comic-cover",
+      "series": "X-Men (1991)",
+      "issue": "1",
+      "publisher": "Marvel",
+      "runtimeYear": 1991,
+      "era": "photo",
+      "selection": "retained",
+      "coverDate": "October 1991",
+      "filename": "cover-x-men-1-1991.jpg",
+      "downloadUrl": "https://i.ebayimg.com/00/s/MTYwMFgxMDQz/z/HlcAAOSwVKJmxpE0/%24_57.JPG?set_id=880000500F",
+      "sourcePage": "https://www.ebay.com/itm/226307108545",
+      "sourceKind": "archival/retailer scan or photograph of original front",
+      "sha256": "76b531702a89c25ec13620826cb123575c04c47a7f4308e624d3e420084cd728",
+      "sourceBytes": 832947,
+      "width": 1043,
+      "height": 1600,
+      "crop": [
+        3,
+        0,
+        1040,
+        1600
+      ],
+      "editionNotes": "Original Jim Lee October 1991 $1.50 single front showing Cyclops, Wolverine and Iceman. No gatefold montage, later reprint or facsimile.",
+      "dateSources": [
+        {
+          "url": "https://www.ebay.com/itm/226307108545",
+          "evidence": "Original issue identity and printed cover date corroborated by the source page and selected front image. Existing runtime year intentionally unchanged."
+        }
+      ],
+      "visuallyReviewed": true,
+      "sourcePixelsUnmodified": true,
+      "cropPolicy": "Only surrounding scan/photo border removed. Printed cover borders, masthead, issue/price boxes and front artwork retained. Source-photo perspective retained where present.",
+      "firstIncludedRelease": 150
+    },
+    {
+      "id": "cover-new-mutants-98-1991",
+      "name": "New Mutants #98",
+      "series": "New Mutants (1983)",
+      "issue": "98",
+      "publisher": "Marvel",
+      "runtimeYear": 1991,
+      "era": "photo",
+      "coverDate": "February 1991",
+      "filename": "cover-new-mutants-98-1991.webp",
+      "downloadUrl": "https://www.coverlineage.com/media/covers/nm98-original-new-mutants-detail-2ff3b09dc06261cf.webp",
+      "sourcePage": "https://www.coverlineage.com/collections/new-mutants-98",
+      "identitySource": "https://share.marvel.com/comics/discover/448/deadpool",
+      "sha256": "2ff3b09dc06261cf8b9e93e9bd3739d0dace12d024220e00abfe97b07e340f31",
+      "sourceBytes": 1169454,
+      "width": 1400,
+      "height": 2164,
+      "crop": [
+        0,
+        0,
+        1400,
+        2164
+      ],
+      "editionNotes": "Original Rob Liefeld February 1991 $1.00 direct-edition front, with issue 98, Deadpool introduction caption and 1941-1991 Captain America anniversary box. Complete printed front retained; no later facsimile branding, signature or slab. The 1983 series year is not the issue cover date."
+    }
+  ]
+}

@@ -20,6 +20,6 @@ export const airwolfHome=Object.freeze({
 });
 
 const curbAirwolf=vehicleCurbHome(airwolfHome),curbViewDistance=8/.31;
-export const airwolfStop=Object.freeze({id:'airwolf',vehicleId:'airwolf',name:'Airwolf · Ventura reward parking',level:0,height:curbAirwolf.y,
+export const airwolfStop=Object.freeze({id:'airwolf',vehicleId:'airwolf',name:'Airwolf · south Ventura reward parking',level:0,height:curbAirwolf.y,
  p:Object.freeze([curbAirwolf.p[0]+Math.cos(curbAirwolf.yaw)*curbViewDistance,curbAirwolf.p[1]+Math.sin(curbAirwolf.yaw)*curbViewDistance]),
  target:curbAirwolf.p,pitch:.025,fov:62,outdoor:true,shared:true});
