@@ -1,7 +1,13 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Eight more movie photos on the Pacific Four screen (release 169)
+## Start on clear floor in the elevator court (release 170)
+
+New visits and elevator-court refreshes now begin farther out in the court, closer to the glass elevator. The new position leaves about 6.6 metres of clear approach before the bottom stair. Previously, the starting point was already inside the third stair tread's footprint, while the player stood at ground height.
+
+The same corrected position serves Start new game, the Atrium viewpoint and the Directory's central-atrium destination. The Christmas court arrival also moves off the stairs. Exploration progress and other saved game state are retained.
+
+## Previous update: Eight more movie photos on the Pacific Four screen (release 169)
 
 Eight further supplied pictures join the Pacific Four slideshow: a striped-uniform close-up, food-court storefronts above Florsheim, the service counter, the seating area, a food-court walkway, the arcade, another wide balcony view and the **Fast Times at Ridgemont High** opening title. Screen-only framing removes the photographed television and room. These additions use the same 800-pixel maximum edge and local WebP compression as the previous movie batch.
 

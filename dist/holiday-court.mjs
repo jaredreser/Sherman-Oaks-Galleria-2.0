@@ -1,6 +1,7 @@
 import {gridMetres} from './district-plan.mjs';
 
-export const christmasCourt={id:'christmas-court',name:'Christmas in the atrium',level:0,p:[149,201],target:[159,211],pitch:.078,fov:77};
+// Match the clear elevator-court arrival, outside the stairs and display island.
+export const christmasCourt={id:'christmas-court',name:'Christmas in the atrium',level:0,p:[160,222],target:[159,211],pitch:.078,fov:77};
 export const holidayTreePoint=[155,211],santaPoint=[164,209],santaYaw=-2.55;
 
 // The tree skirt and the Santa display occupy a single island on the ground floor.

@@ -9,7 +9,13 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Eight additional movie photographs (release 169)
+## Current update: Clear elevator-court starting position (release 170)
+
+- The classic `elevator-court` arrival moves from `[149,201]` to `[160,222]`, onto level ground about 5.6 m from the glass elevator and 6.6 m before the first north-stair tread. The old point was within the third tread's footprint while `go()` initialized the player's height to zero, allowing the player to walk beneath the flight.
+- Bare starts, refreshes at the elevator-court bookmark, Start new game, the Directory and the Atrium viewpoint all reuse the corrected place. The separate Christmas court arrival uses the same clear point and retains its view toward the display. Existing safe Reset view, explicit photo views, other destination bookmarks and saved progress are unchanged.
+- Verification: the existing 16-case production startup check passes. Actual `step()`, `walkHeight()` and `otherObstacle()` pass 480 approach/stair samples and 240 elevator-route samples per classic era; the first landing is reached at 2.575 m. A 64-point, 0.8 m clearance ring is open in both eras and clear of Christmas props. These are controller/geometry checks, not a browser WebGL driving test.
+
+## Previous update: Eight additional movie photographs (release 169)
 
 - Eight further supplied screen photographs append in user display order, covering the food court, arcade and Fast Times opening title. `cinema-more-movie-slides-data.mjs` owns this batch; `cinema-slides-data.mjs` combines the original 10, release 168's 10 and these 8 after the existing title. There are 29 pictures at 5,000 ms each, with a 145,000 ms loop. The controller, projection geometry and texture, vehicle physics and saved progress are unchanged.
 - The new assets use the same 800-pixel maximum edge and WebP quality 84. `cinema-slides-169-sources.json` records input hashes, estimated framing, exact image-edit prompts and reviewed master hashes. These are built-in image edits that may smooth or reconstruct fine details, not pixel-identical archival crops. Full-resolution sources/masters stay outside dist.

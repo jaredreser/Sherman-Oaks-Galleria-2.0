@@ -617,7 +617,9 @@ export const places=[
  {id:"arcade-fighters",name:"Time-Out fighting games",level:2,p:[261.6,214],target:[268.4,218.2],pitch:-.045,fov:74},
  {id:"court-overlook",name:"Elevator court overlook",level:2,p:[142,191],target:[175,232],pitch:-.11},
  historyWallStop,
- {id:"elevator-court",name:"Elevator court",level:0,p:[149,201],target:[175,232],pitch:.14},
+ // Start on the open court floor, with a full approach to the first stair tread.
+ // The former [149,201] point sat over the third tread while arriving at y=0.
+ {id:"elevator-court",name:"Elevator court",level:0,p:[160,222],target:[175,232],pitch:.14},
  // Eye-level approaches to the remembered shops keep each name in the floor directory.
  ...[
   ['comic-city',144,0,[147,188],[159,178],.31],
