@@ -1,0 +1,393 @@
+{
+  "release": 162,
+  "sourceManifest": "vehicle-decals-162-sources.json",
+  "sourceManifests": [
+    {
+      "file": "tools/reference/vehicle-badges-160-sources.json",
+      "sha256": "6f5543fa4d4be796486e4c8785e9e7bb3b93ee547be060da3321b0f13b23292e"
+    },
+    {
+      "file": "tools/reference/vehicle-decals-162-sources.json",
+      "sha256": "538ef389ff970f1e94349b7238edf032347806f779d82034584c5f0451b0a4df"
+    }
+  ],
+  "entries": [
+    {
+      "id": "ghostbusters",
+      "title": "Classic Ghostbusters no-ghost emblem",
+      "filename": "sony-GB_Logo_01.eps",
+      "sourceKind": "official Sony Pictures vector production artwork",
+      "sourcePage": "https://flash.sonypictures.com/ist/ghostbusters2016_downloads/GB_Logo_01.eps",
+      "downloadUrl": "https://flash.sonypictures.com/ist/ghostbusters2016_downloads/GB_Logo_01.eps",
+      "discoveryPage": "https://www.spook-central.com/2017/02/20/official-ghostbusters-creative-assets",
+      "sha256": "4bd1f9941eabaf6c5c8198926fb3386546137cabfcbe8dd0511f30d96662b191",
+      "sourceBytes": 434318,
+      "sourceDimensions": [
+        406,
+        325
+      ],
+      "sourceDimensionUnit": "EPS bounding-box points",
+      "assetCreationDate": "2009-03-13",
+      "render": {
+        "engine": "Ghostscript",
+        "dpi": 288,
+        "device": "pngalpha",
+        "dimensions": [
+          1624,
+          1299
+        ]
+      },
+      "crop": [
+        216,
+        0,
+        1144,
+        983
+      ],
+      "cropPurpose": "Keep the complete upper emblem and its small trademark mark. Exclude the separate GHOSTBUSTERS wordmark below it and empty outer margins.",
+      "alpha": {
+        "method": "retain native EPS transparency and opaque white ghost"
+      },
+      "maxEdge": 512,
+      "credit": "Ghostbusters mark: Columbia Pictures Industries, Inc.; official Sony Pictures creative asset.",
+      "rights": "Copyrighted and trademarked brand artwork. No open license or transfer of rights is asserted from its public availability.",
+      "editionNotes": "Official classic no-ghost brand artwork, not the Ghostbusters II two-finger emblem or distressed Afterlife artwork. The EPS is a 2009 production file, not a scan made in 1984. The original film's Sedgewick-door variant has minor hand-line differences from this familiar official brand version.",
+      "placementReference": "https://d24udp600h4lxn.cloudfront.net/fh/live/media/boost-ghostbusters-uk-fanhome/boost-ghostbusters-uk-fanhome.pdf",
+      "variantReference": "https://mikelane.com/the-story-behind-the-no-ghost-logo/",
+      "sourceManifest": "vehicle-badges-160-sources.json",
+      "decodedSourceRgbaSha256": "4a021bb195b2b63793941ea11ec31ad1b104c0d1cfd9152c9ed8f0614b396abf",
+      "outputWidth": 512,
+      "outputHeight": 440,
+      "spriteRgbaSha256": "e7e5a99ce4a86020115ff1821d33b04f28dbea3cd58e786c54ea5fcb687d0c5b",
+      "atlasRect": [
+        4,
+        4,
+        512,
+        440
+      ]
+    },
+    {
+      "id": "autobot",
+      "title": "Classic G1 Autobot red insignia",
+      "filename": "licensed-autobot-car-sticker.jpg",
+      "sourceKind": "photographic product artwork for an Autobot car decal",
+      "sourcePage": "https://www.superherostuff.com/transformers/stickers/transformers-autobot-symbol-car-sticker.html?itemcd=stickerautobotcar",
+      "downloadUrl": "https://mmv2api.s3.us-east-2.amazonaws.com/products/images/2-image-stickerautobotcar-1-productimagenowatermark.jpg",
+      "sha256": "e3bf4b5e2cfe72665628d22a73e99f131ce3758b97c94f50d962c3c3a621cdf2",
+      "sourceBytes": 128570,
+      "sourceDimensions": [
+        1400,
+        1400
+      ],
+      "sourceDimensionUnit": "pixels",
+      "crop": [
+        110,
+        87,
+        1177,
+        1201
+      ],
+      "cropPurpose": "Keep the complete red insignia, original white interior and narrow white keyline. Remove empty outer white background only.",
+      "alpha": {
+        "method": "Keep source RGB unchanged. Find red foreground pixels per row, retain their complete horizontal span, then expand only the alpha mask by 12 source pixels to retain a narrow original white keyline. Interior white remains opaque.",
+        "redMinimum": 100,
+        "redToOtherChannelRatio": 1.5,
+        "keylineSourcePixels": 12
+      },
+      "maxEdge": 512,
+      "credit": "Autobot / Transformers mark: Hasbro; source product image: SuperHeroStuff.",
+      "rights": "Copyrighted and trademarked brand artwork. No open license is stated on the retrieved product-image source; no transfer of rights is asserted.",
+      "editionNotes": "Classic red G1-style shield with its original source shapes and white separators. The downloaded image is a modern car-decal product image, not a photograph of a 1984 physical sticker. No modern metallic face, gradients or new symbol geometry are introduced.",
+      "corroboratingSource": "https://tfsource.com/transformers-stickers/autobot-logo-red/",
+      "corroboratingNote": "TFSource identifies its matching red shield as an officially licensed Hasbro Transformers G1 Generation One decal. The original 1984 Optimus package retained for release154 also documents the red and pale-edged Autobot treatment.",
+      "periodPackageReference": "tools/reference/toy-artwork-154-sources.json#optimus-prime",
+      "sourceManifest": "vehicle-badges-160-sources.json",
+      "decodedSourceRgbaSha256": "394fa889194687ab618a0750d0199fc144a981c5abb2a72bd28bb9493e11c96d",
+      "outputWidth": 502,
+      "outputHeight": 512,
+      "spriteRgbaSha256": "2029e6b5afdeab51741b6d96169c28991481a07a983c5131a3a0caf290903f57",
+      "atlasRect": [
+        524,
+        4,
+        502,
+        512
+      ]
+    },
+    {
+      "id": "tmnt-shell",
+      "title": "Party Wagon green turtle-shell medallion",
+      "filename": "tmnt-front.jpg",
+      "sourcePage": "https://super7.com/products/tmnt-ultimates-party-wagon",
+      "downloadUrl": "https://super7.com/cdn/shop/files/UL-TMNT_PartyWagon_store_Front_2048-comp.jpg?width=2048",
+      "sourceKind": "official photograph of a modern licensed classic Party Wagon model",
+      "crop": [
+        767,
+        1092,
+        513,
+        507
+      ],
+      "alpha": {
+        "mode": "ellipse",
+        "method": "Mask only the exterior of the nearly frontal circular medallion; retain the source shell scutes, small title, scratches, colors and lighting.",
+        "antialiasScale": 4
+      },
+      "maxEdge": 384,
+      "credit": "Teenage Mutant Ninja Turtles: Viacom / Nickelodeon. Product photograph: Super7.",
+      "editionNotes": "Actual licensed Party Wagon front medallion, used as a small vehicle decal adaptation. This is a modern model photograph, not an original1987 animation cel. No shell artwork was drawn or generated.",
+      "sha256": "d5b3d29cf1c92ff9b4274f1b4a28570943c861225825168cd13109253efacde7",
+      "sourceBytes": 280074,
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability.",
+      "sourceManifest": "vehicle-decals-162-sources.json",
+      "decodedSourceRgbaSha256": "989eca25bb1a566082930f190c0d7e368ee08e387e9694c44907a5b4343fb73d",
+      "outputWidth": 384,
+      "outputHeight": 380,
+      "spriteRgbaSha256": "16d1676f6290b71efa90075036a047e8170700ee60c7046c3a981963bdcdd2de",
+      "atlasRect": [
+        4,
+        524,
+        384,
+        380
+      ]
+    },
+    {
+      "id": "tmnt-logo",
+      "title": "Classic Teenage Mutant Ninja Turtles wordmark",
+      "filename": "tmnt-wordmark.png",
+      "sourcePage": "https://shirtstore.eu/collections/nickelodeon/products/teenage-mutant-ninja-turtles-logotype-sticker",
+      "downloadUrl": "https://shirtstore.eu/cdn/shop/files/NIC-8-TMNT006-FRI.png?width=1600",
+      "sourceKind": "officially licensed classic-logo sticker product artwork",
+      "crop": [
+        32,
+        322,
+        940,
+        380
+      ],
+      "alpha": {
+        "mode": "native",
+        "method": "Retain source transparency and complete black/white keylines."
+      },
+      "maxEdge": 512,
+      "credit": "Teenage Mutant Ninja Turtles: Viacom / Nickelodeon. Licensed product artwork: Shirtstore.",
+      "editionNotes": "Clean licensed rendition of the classic green/red title. The product is modern; the source is not claimed to be an archival1980s vehicle decal.",
+      "sha256": "db9e1bf95b5eec440a6eb86d57815d6bf92236042fd82a6cc4393ed0f1a56b76",
+      "sourceBytes": 127568,
+      "sourceDimensions": [
+        1000,
+        1000
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability.",
+      "sourceManifest": "vehicle-decals-162-sources.json",
+      "decodedSourceRgbaSha256": "3076c61145bc50e5a2fb8a1d7974a7b8864965d530b116eb6a7416c569486d1f",
+      "outputWidth": 512,
+      "outputHeight": 207,
+      "spriteRgbaSha256": "2f55dde4e190d81b9d7fbbd3a9fa47d132c86bf7dabaabe27db7c5cd8c739b8d",
+      "atlasRect": [
+        396,
+        524,
+        512,
+        207
+      ]
+    },
+    {
+      "id": "tmnt-turtle-power",
+      "title": "Turtle Power classic cartoon group sticker",
+      "filename": "tmnt-power.png",
+      "sourcePage": "https://shirtstore.eu/collections/nickelodeon/products/turtle-power-sticker",
+      "downloadUrl": "https://shirtstore.eu/cdn/shop/files/NIC-8-TMNT002-FRI.png",
+      "sourceKind": "officially licensed sticker artwork showing the four classic cartoon turtles",
+      "crop": [
+        86,
+        60,
+        852,
+        912
+      ],
+      "alpha": {
+        "mode": "native",
+        "method": "Retain the four complete figures, both text lines, original black backing and native transparent exterior."
+      },
+      "maxEdge": 512,
+      "credit": "Teenage Mutant Ninja Turtles: Viacom / Nickelodeon. Licensed product artwork: Shirtstore.",
+      "editionNotes": "Modern licensed classic-cartoon graphic, placed on the wagon as the user-requested decorative adaptation. No claim that this exact sticker appeared in the television series.",
+      "sha256": "99d3c5995ca4efe460d9ce2dcff33dfc191da57329b439d3619de6b747f01899",
+      "sourceBytes": 390168,
+      "sourceDimensions": [
+        1000,
+        1000
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability.",
+      "sourceManifest": "vehicle-decals-162-sources.json",
+      "decodedSourceRgbaSha256": "4dcea8965817bdefaa33ca109669f02aad76ee2979f5bb2291c543fe5c7b4837",
+      "outputWidth": 478,
+      "outputHeight": 512,
+      "spriteRgbaSha256": "695b11c920ec4ab557b90665e2c84badad4c182548bb90283c46bd1dc639d5cc",
+      "atlasRect": [
+        4,
+        912,
+        478,
+        512
+      ]
+    },
+    {
+      "id": "batman",
+      "title": "Classic Batman yellow oval emblem",
+      "filename": "batman-coaster.jpg",
+      "sourcePage": "https://shop.dc.com/products/batman-logo-coaster-set",
+      "downloadUrl": "https://shop.dc.com/cdn/shop/files/DC-DW-1025-BMLOGCR_100244_MF.jpg",
+      "sourceKind": "official DC Shop photograph of the licensed classic yellow oval emblem",
+      "crop": [
+        81,
+        160,
+        373,
+        215
+      ],
+      "alpha": {
+        "mode": "dark-row-spans",
+        "method": "Locate the black outer oval by row and keep its complete horizontal span, including the original yellow interior. Expand alpha only by one source pixel to retain antialiased boundary; remove surrounding gray coaster surface.",
+        "darkMaximum": 180,
+        "keylineSourcePixels": 1
+      },
+      "maxEdge": 512,
+      "credit": "Batman emblem: DC Comics. Official DC Shop product image.",
+      "editionNotes": "Classic wide yellow oval branding compatible with the1989-era visual treatment, not the distinctive three-pronged1989 costume chest prop. Its placement on the1989 Batmobile is explicitly a user-requested custom addition, not a claim about the film car.",
+      "sha256": "9b25ec8f8c431f1f1332343048a12709819ab8ed19373eb5307582fca90e85e8",
+      "sourceBytes": 128589,
+      "sourceDimensions": [
+        1000,
+        1000
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability.",
+      "sourceManifest": "vehicle-decals-162-sources.json",
+      "decodedSourceRgbaSha256": "c9ad8700549e54dfd6e74b376b6a9381808e2d4208d10264b90f369a6487bef9",
+      "outputWidth": 373,
+      "outputHeight": 215,
+      "spriteRgbaSha256": "76acc6a58b0e702f189c1456a0dd649f9d4ed5b030bb89994724e382f65bca91",
+      "atlasRect": [
+        490,
+        912,
+        373,
+        215
+      ]
+    },
+    {
+      "id": "gmc",
+      "title": "Period red GMC grille letters",
+      "filename": "gmc-oer-emblem.jpg",
+      "sourcePage": "https://www.oerparts.com/product/1983/gmc/g2500/parts/153802.html",
+      "downloadUrl": "https://ic.carid.com/oer/items/153802_1.jpg",
+      "imagePage": "https://www.carid.com/oer/gmc-grille-emblem-mpn-153802.html",
+      "sourceKind": "GM-licensed OER restoration emblem product photograph",
+      "crop": [
+        18,
+        184,
+        461,
+        98
+      ],
+      "alpha": {
+        "mode": "white-key",
+        "method": "Remove only the white studio backdrop, including letter counters; retain source red faces and narrow gray borders. Exclude detached mounting nuts below the letters with the crop.",
+        "whiteMinimum": 235
+      },
+      "maxEdge": 512,
+      "credit": "GMC: General Motors. GM-licensed restoration part153802: OER; product image hosted by CARiD.",
+      "editionNotes": "Actual photograph of a current reproduction of the1983–1991 GMC van grille-letter set. Manufacturer identifies original GM parts14043921/14043922/14043923 and period fit. This is not a new drawing or the modern extruded chrome corporate logo. Placement crosschecked with the official licensed GreenLight A-Team van.",
+      "sha256": "c37ee6cfc114f57cb606588145831ba55fde6cb1a0e10ac404acb20715a4c13f",
+      "sourceBytes": 20040,
+      "sourceDimensions": [
+        500,
+        500
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability.",
+      "sourceManifest": "vehicle-decals-162-sources.json",
+      "decodedSourceRgbaSha256": "a389b44453f7ddd9b3fdc357092d73dbb2497e7e3d436336e8465dc9daaffb58",
+      "outputWidth": 461,
+      "outputHeight": 98,
+      "spriteRgbaSha256": "3d0607a51877244d87e8cd6ae376dfe6c0e365c1705024ccabf8d7f54c686f77",
+      "atlasRect": [
+        4,
+        1432,
+        461,
+        98
+      ]
+    },
+    {
+      "id": "ateam-plate",
+      "title": "A-Team van California S967238 plate",
+      "filename": "ateam-plate-replica.png",
+      "sourcePage": "https://celebritymachines.com/products/s967238",
+      "downloadUrl": "https://celebritymachines.com/cdn/shop/files/S967238-001.png",
+      "sourceKind": "manufacturer photograph of a replica of the television van plate",
+      "crop": [
+        119,
+        125,
+        1754,
+        895
+      ],
+      "alpha": {
+        "mode": "native",
+        "method": "Retain the complete plate face, rounded corners, source lettering, mounting holes and original transparency."
+      },
+      "maxEdge": 384,
+      "credit": "Source product photograph: Celebrity Machines. Vehicle/series reference: The A-Team, Universal Television.",
+      "editionNotes": "Clean modern replica product image, corroborated against a photographed original production-used CALIFORNIA / S967238 plate. The current invented A-TEAM vanity plate is replaced; the manufacturer separately labels A-TEAM as a fan-requested vanity design.",
+      "corroboratingSource": "https://www.thepropgallery.com/the-a-team-gmc-van-licence-plate",
+      "corroboratingNote": "The Prop Gallery documents a painted-metal original production prop with applied yellow lettering on blue and the registration S967238. Its watermarked photo is evidence only, not used in the texture.",
+      "sha256": "4c0101d858a3d27acdaf5407fefc1dc56f91bbf91a74348217324ba27545c019",
+      "sourceBytes": 795612,
+      "sourceDimensions": [
+        2000,
+        1143
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability.",
+      "sourceManifest": "vehicle-decals-162-sources.json",
+      "decodedSourceRgbaSha256": "2894785c083625e139c86fe133ddb912618f36c3f6224cc8d408dfbe33c21e24",
+      "outputWidth": 384,
+      "outputHeight": 196,
+      "spriteRgbaSha256": "435c57e5e8238ae51c9f4aa455918e06ad15eb30118ef332cf034b07a0c1c06a",
+      "atlasRect": [
+        473,
+        1432,
+        384,
+        196
+      ]
+    }
+  ],
+  "preservedSprites": {
+    "ghostbusters": {
+      "expectedRgbaSha256": "e7e5a99ce4a86020115ff1821d33b04f28dbea3cd58e786c54ea5fcb687d0c5b",
+      "actualRgbaSha256": "e7e5a99ce4a86020115ff1821d33b04f28dbea3cd58e786c54ea5fcb687d0c5b",
+      "verified": true
+    },
+    "autobot": {
+      "expectedRgbaSha256": "2029e6b5afdeab51741b6d96169c28991481a07a983c5131a3a0caf290903f57",
+      "actualRgbaSha256": "2029e6b5afdeab51741b6d96169c28991481a07a983c5131a3a0caf290903f57",
+      "verified": true
+    }
+  },
+  "atlas": {
+    "file": "dist/vehicle-art/vehicle-badges.webp",
+    "width": 1030,
+    "height": 1632,
+    "gutter": 4,
+    "gutterMode": "transparent",
+    "encoding": "lossless WebP quality100, exact alpha",
+    "bytes": 779996,
+    "sha256": "ab969f4717bfd7e4110aa956382335153a5a08279df34986fd91a93d4f491072",
+    "decodedRgbaBytes": 6723840
+  },
+  "builderSha256": "bdb93a043c920380f3e1914375cc90be663bb443e6f9e80646afc50dccf5c612",
+  "ghostscriptVersion": "10.05.1"
+}

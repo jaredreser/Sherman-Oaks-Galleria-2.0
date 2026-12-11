@@ -183,8 +183,8 @@ for(const era of eras)for(const route of [
  assert(carExitPoint(car,era==='brick',()=>false,false,era==='modern'),'The van must be able to leave its cabin after parking');
 }
 
-// Rendering adapters support the existing DeLorean dashboard. Only Ecto's
-// explicitly tagged static decals may use the shared source-backed badge atlas.
+// Rendering adapters support the existing DeLorean dashboard. Approved static
+// decals share the source atlas; only Ecto retains old geometric badge fallbacks.
 let canvases=0;
 globalThis.document={createElement(tag){
  assert.equal(tag,'canvas');canvases++;
@@ -196,7 +196,7 @@ assert(ordinary,'An ordinary car must supply the shared material');
 const movieRoots=movieVehicleHomes.map(home=>{
  const root=fleet.getObjectByName(home.name);assert(root,home.name+' has no visible model');
  assert(root.visible);assert.equal(root.rotation.order,'YXZ');
- const checked=inspectVehicleModel(root,ordinary.material,{body:home.body,badges:home.id==='ecto-1'});
+ const checked=inspectVehicleModel(root,ordinary.material,{body:home.body,badges:true,fallback:home.id==='ecto-1'});
  stats.push({name:home.name,meshes:checked.meshes.length,triangles:checked.triangles,geometryBytes:checked.geometryBytes,textures:checked.textures.length});return root;
 });
 assert.equal(canvases,1,'Only the existing DeLorean dashboard should allocate a canvas');

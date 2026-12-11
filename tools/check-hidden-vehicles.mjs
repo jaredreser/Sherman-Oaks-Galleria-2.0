@@ -142,7 +142,7 @@ for(const era of eras){
 }
 
 // The DeLorean already uses one small dashboard canvas. Bodies retain the
-// shared fleet material; only Optimus's tagged badge mesh may use the atlas.
+// shared fleet material; only approved static badge meshes may use the atlas.
 let canvases=0;
 globalThis.document={createElement(tag){
  assert.equal(tag,'canvas');canvases++;
@@ -154,7 +154,8 @@ assert(ordinary,'The ordinary fleet must provide the shared vehicle material');
 const roots=hiddenVehicleHomes.map(home=>{
  const root=fleet.getObjectByName(home.name);assert(root,home.name+' has no visible model');
  assert(root.visible);assert.equal(root.rotation.order,'YXZ');
- const checked=inspectVehicleModel(root,ordinary.material,{body:home.body,badges:home.id==='optimus-prime'});
+ const checked=inspectVehicleModel(root,ordinary.material,{body:home.body,
+  badges:['tmnt-van','batmobile-1989','optimus-prime'].includes(home.id),fallback:home.id==='optimus-prime'});
  assert(Math.abs(checked.bounds.min.y)<.001,home.name+' tires must contact y=0');
  stats.push({name:home.name,meshes:checked.meshes.length,triangles:checked.triangles,geometryBytes:checked.geometryBytes,textures:checked.textures.length});return root;
 });

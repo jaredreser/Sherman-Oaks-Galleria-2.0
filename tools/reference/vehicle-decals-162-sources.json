@@ -1,0 +1,285 @@
+{
+  "release": 162,
+  "title": "Sourced Party Wagon, Batman and A-Team vehicle decals",
+  "extends": "vehicle-badges-160-sources.json",
+  "preserveSpriteReceipt": "vehicle-badges-160.json",
+  "method": "Append six exact source crops to the shared vehicle atlas. Preserve both release160 sprites byte-for-byte as decoded RGBA. Retain source aspect/color, use documented alpha-only background removal and proportional downsampling. The side title and Turtle Power group use512pixels; photographic shell/plate use384pixels; Batman/GMC retain native resolution below512pixels. No upscaling, quantization, recoloring or generative substitution.",
+  "atlasLimits": {
+    "maxWidth": 1040,
+    "maxHeight": 2048,
+    "maxPixels": 2000000,
+    "maxBytes": 800000,
+    "gutter": 4
+  },
+  "entries": [
+    {
+      "id": "tmnt-shell",
+      "title": "Party Wagon green turtle-shell medallion",
+      "filename": "tmnt-front.jpg",
+      "sourcePage": "https://super7.com/products/tmnt-ultimates-party-wagon",
+      "downloadUrl": "https://super7.com/cdn/shop/files/UL-TMNT_PartyWagon_store_Front_2048-comp.jpg?width=2048",
+      "sourceKind": "official photograph of a modern licensed classic Party Wagon model",
+      "crop": [
+        767,
+        1092,
+        513,
+        507
+      ],
+      "alpha": {
+        "mode": "ellipse",
+        "method": "Mask only the exterior of the nearly frontal circular medallion; retain the source shell scutes, small title, scratches, colors and lighting.",
+        "antialiasScale": 4
+      },
+      "maxEdge": 384,
+      "credit": "Teenage Mutant Ninja Turtles: Viacom / Nickelodeon. Product photograph: Super7.",
+      "editionNotes": "Actual licensed Party Wagon front medallion, used as a small vehicle decal adaptation. This is a modern model photograph, not an original1987 animation cel. No shell artwork was drawn or generated.",
+      "sha256": "d5b3d29cf1c92ff9b4274f1b4a28570943c861225825168cd13109253efacde7",
+      "sourceBytes": 280074,
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability."
+    },
+    {
+      "id": "tmnt-logo",
+      "title": "Classic Teenage Mutant Ninja Turtles wordmark",
+      "filename": "tmnt-wordmark.png",
+      "sourcePage": "https://shirtstore.eu/collections/nickelodeon/products/teenage-mutant-ninja-turtles-logotype-sticker",
+      "downloadUrl": "https://shirtstore.eu/cdn/shop/files/NIC-8-TMNT006-FRI.png?width=1600",
+      "sourceKind": "officially licensed classic-logo sticker product artwork",
+      "crop": [
+        32,
+        322,
+        940,
+        380
+      ],
+      "alpha": {
+        "mode": "native",
+        "method": "Retain source transparency and complete black/white keylines."
+      },
+      "maxEdge": 512,
+      "credit": "Teenage Mutant Ninja Turtles: Viacom / Nickelodeon. Licensed product artwork: Shirtstore.",
+      "editionNotes": "Clean licensed rendition of the classic green/red title. The product is modern; the source is not claimed to be an archival1980s vehicle decal.",
+      "sha256": "db9e1bf95b5eec440a6eb86d57815d6bf92236042fd82a6cc4393ed0f1a56b76",
+      "sourceBytes": 127568,
+      "sourceDimensions": [
+        1000,
+        1000
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability."
+    },
+    {
+      "id": "tmnt-turtle-power",
+      "title": "Turtle Power classic cartoon group sticker",
+      "filename": "tmnt-power.png",
+      "sourcePage": "https://shirtstore.eu/collections/nickelodeon/products/turtle-power-sticker",
+      "downloadUrl": "https://shirtstore.eu/cdn/shop/files/NIC-8-TMNT002-FRI.png",
+      "sourceKind": "officially licensed sticker artwork showing the four classic cartoon turtles",
+      "crop": [
+        86,
+        60,
+        852,
+        912
+      ],
+      "alpha": {
+        "mode": "native",
+        "method": "Retain the four complete figures, both text lines, original black backing and native transparent exterior."
+      },
+      "maxEdge": 512,
+      "credit": "Teenage Mutant Ninja Turtles: Viacom / Nickelodeon. Licensed product artwork: Shirtstore.",
+      "editionNotes": "Modern licensed classic-cartoon graphic, placed on the wagon as the user-requested decorative adaptation. No claim that this exact sticker appeared in the television series.",
+      "sha256": "99d3c5995ca4efe460d9ce2dcff33dfc191da57329b439d3619de6b747f01899",
+      "sourceBytes": 390168,
+      "sourceDimensions": [
+        1000,
+        1000
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability."
+    },
+    {
+      "id": "batman",
+      "title": "Classic Batman yellow oval emblem",
+      "filename": "batman-coaster.jpg",
+      "sourcePage": "https://shop.dc.com/products/batman-logo-coaster-set",
+      "downloadUrl": "https://shop.dc.com/cdn/shop/files/DC-DW-1025-BMLOGCR_100244_MF.jpg",
+      "sourceKind": "official DC Shop photograph of the licensed classic yellow oval emblem",
+      "crop": [
+        81,
+        160,
+        373,
+        215
+      ],
+      "alpha": {
+        "mode": "dark-row-spans",
+        "method": "Locate the black outer oval by row and keep its complete horizontal span, including the original yellow interior. Expand alpha only by one source pixel to retain antialiased boundary; remove surrounding gray coaster surface.",
+        "darkMaximum": 180,
+        "keylineSourcePixels": 1
+      },
+      "maxEdge": 512,
+      "credit": "Batman emblem: DC Comics. Official DC Shop product image.",
+      "editionNotes": "Classic wide yellow oval branding compatible with the1989-era visual treatment, not the distinctive three-pronged1989 costume chest prop. Its placement on the1989 Batmobile is explicitly a user-requested custom addition, not a claim about the film car.",
+      "sha256": "9b25ec8f8c431f1f1332343048a12709819ab8ed19373eb5307582fca90e85e8",
+      "sourceBytes": 128589,
+      "sourceDimensions": [
+        1000,
+        1000
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability."
+    },
+    {
+      "id": "gmc",
+      "title": "Period red GMC grille letters",
+      "filename": "gmc-oer-emblem.jpg",
+      "sourcePage": "https://www.oerparts.com/product/1983/gmc/g2500/parts/153802.html",
+      "downloadUrl": "https://ic.carid.com/oer/items/153802_1.jpg",
+      "imagePage": "https://www.carid.com/oer/gmc-grille-emblem-mpn-153802.html",
+      "sourceKind": "GM-licensed OER restoration emblem product photograph",
+      "crop": [
+        18,
+        184,
+        461,
+        98
+      ],
+      "alpha": {
+        "mode": "white-key",
+        "method": "Remove only the white studio backdrop, including letter counters; retain source red faces and narrow gray borders. Exclude detached mounting nuts below the letters with the crop.",
+        "whiteMinimum": 235
+      },
+      "maxEdge": 512,
+      "credit": "GMC: General Motors. GM-licensed restoration part153802: OER; product image hosted by CARiD.",
+      "editionNotes": "Actual photograph of a current reproduction of the1983–1991 GMC van grille-letter set. Manufacturer identifies original GM parts14043921/14043922/14043923 and period fit. This is not a new drawing or the modern extruded chrome corporate logo. Placement crosschecked with the official licensed GreenLight A-Team van.",
+      "sha256": "c37ee6cfc114f57cb606588145831ba55fde6cb1a0e10ac404acb20715a4c13f",
+      "sourceBytes": 20040,
+      "sourceDimensions": [
+        500,
+        500
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability."
+    },
+    {
+      "id": "ateam-plate",
+      "title": "A-Team van California S967238 plate",
+      "filename": "ateam-plate-replica.png",
+      "sourcePage": "https://celebritymachines.com/products/s967238",
+      "downloadUrl": "https://celebritymachines.com/cdn/shop/files/S967238-001.png",
+      "sourceKind": "manufacturer photograph of a replica of the television van plate",
+      "crop": [
+        119,
+        125,
+        1754,
+        895
+      ],
+      "alpha": {
+        "mode": "native",
+        "method": "Retain the complete plate face, rounded corners, source lettering, mounting holes and original transparency."
+      },
+      "maxEdge": 384,
+      "credit": "Source product photograph: Celebrity Machines. Vehicle/series reference: The A-Team, Universal Television.",
+      "editionNotes": "Clean modern replica product image, corroborated against a photographed original production-used CALIFORNIA / S967238 plate. The current invented A-TEAM vanity plate is replaced; the manufacturer separately labels A-TEAM as a fan-requested vanity design.",
+      "corroboratingSource": "https://www.thepropgallery.com/the-a-team-gmc-van-licence-plate",
+      "corroboratingNote": "The Prop Gallery documents a painted-metal original production prop with applied yellow lettering on blue and the registration S967238. Its watermarked photo is evidence only, not used in the texture.",
+      "sha256": "4c0101d858a3d27acdaf5407fefc1dc56f91bbf91a74348217324ba27545c019",
+      "sourceBytes": 795612,
+      "sourceDimensions": [
+        2000,
+        1143
+      ],
+      "sourceDimensionUnit": "pixels",
+      "cropPurpose": "Preserve the complete selected artwork and omit unrelated image margins.",
+      "rights": "Copyrighted/trademarked source material. No open license or transfer of rights is asserted from public availability."
+    }
+  ],
+  "placementReferences": [
+    {
+      "filename": "tmnt-top.jpg",
+      "downloadUrl": "https://super7.com/cdn/shop/files/UL-TMNT_PartyWagon_store_TopClosed_2048-comp.jpg?width=2048",
+      "role": "Official licensed Party Wagon shell scutes and roof layout",
+      "sourceBytes": 217233,
+      "sha256": "3c4f476ca3aafe6be53a777706cbde8e6b91d54ffbb61dafe3b634287a24326c",
+      "sourceDimensions": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "filename": "tmnt-side.jpg",
+      "downloadUrl": "https://super7.com/cdn/shop/files/UL-TMNT_PartyWagon_store_Side_2048-comp.jpg?width=2048",
+      "role": "Official licensed Party Wagon colored side panels and source stickers",
+      "sourceBytes": 199060,
+      "sha256": "21891cac5250f36b2998b5ae223e00bb746afa28377135186d458043940cfe4b",
+      "sourceDimensions": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "filename": "tmnt-stickers.jpg",
+      "downloadUrl": "https://super7.com/cdn/shop/files/UL-TMNT_PartyWagon_store_stickers_2048-comp.jpg?width=2048",
+      "role": "Official licensed sticker sheet; alternative source research only",
+      "sourceBytes": 413675,
+      "sha256": "9a41215bcbc3afa01313bf20c5608f67961b72d243fff8cd5b2f25c9f2922a1a",
+      "sourceDimensions": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "filename": "ateam-plate-2.jpg",
+      "downloadUrl": "https://www.thepropgallery.com/media/catalog/product/cache/1/image/1237a862d6c676013bffa5bff9a163f3/a/t/ateamlicenceplatcr-2.jpg",
+      "role": "Photograph of original production-used S967238 plate, watermark retained; evidence only",
+      "sourceBytes": 172336,
+      "sha256": "e070ef227a3654b151b413d84eda5d19fa4be5e806a39a8b865a986c9c04caec",
+      "sourceDimensions": [
+        1200,
+        800
+      ]
+    },
+    {
+      "filename": "ateam-greenlight-front.jpg",
+      "downloadUrl": "https://en.greenlighttoys.co.uk/u_file/2506/17/products/13521-Front-2c09.jpg",
+      "role": "Official licensed GreenLight model, confirms front GMC badge and S967238 placement",
+      "sourceBytes": 51611,
+      "sha256": "e4196984815531bc87a9b62afc214d136e8127f3686662e05bc2d7baf5930550",
+      "sourceDimensions": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "filename": "ateam-greenlight-rear.jpg",
+      "downloadUrl": "https://en.greenlighttoys.co.uk/u_file/2506/17/products/13521-Rear-0867.jpg",
+      "role": "Official licensed GreenLight model, confirms rear S967238 and no rear GMC in this version",
+      "sourceBytes": 45326,
+      "sha256": "723700ed39ef83bffdd210effd7f90a45b3be8dff78bad52c6d5570552e3c532",
+      "sourceDimensions": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "filename": "ateam-greenlight-side.jpg",
+      "downloadUrl": "https://en.greenlighttoys.co.uk/u_file/2506/17/products/13521-Left-37d0.jpg",
+      "role": "Official licensed GreenLight model, confirms plain body sides, gray upper/black lower and red stripe",
+      "sourceBytes": 62534,
+      "sha256": "cceef7bbbe215e14b04f85e27f040d94b9c336ff44d365d89572e581a6c303ca",
+      "sourceDimensions": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "reusedArtwork": {
+    "autobot": "Reuse the unchanged release160 sprite on the trailer rear; no new source or transformed emblem."
+  }
+}

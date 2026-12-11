@@ -2,7 +2,7 @@ import * as T from './vendor/three.module.min.js';
 import {vehicleBadgeAtlas,vehicleBadgeArt} from './vehicle-badge-data.mjs';
 
 // One local image and one material serve every film-vehicle badge. The
-// original small geometric emblems remain visible until the image is ready.
+// original small geometric emblems, where present, remain visible until ready.
 let shared;
 function resources(){
  if(!shared){
@@ -34,32 +34,41 @@ function resources(){
 }
 
 export function addVehicleBadges(root,placements,fallback){
+ if(!placements.length)return null;
  const state=resources(),positions=[],uvs=[],faces=[];
  for(const placement of placements){
   const {badge,part,position,normal,maxWidth,maxHeight}=placement,spec=vehicleBadgeArt[badge];
   if(!spec)throw new Error('Missing original vehicle badge: '+badge);
   const aspect=spec.aspect||spec.rect[2]/spec.rect[3],width=Math.min(maxWidth,maxHeight*aspect),height=width/aspect;
   const center=new T.Vector3(...position),out=new T.Vector3(...normal).normalize();
-  const right=new T.Vector3(0,1,0).cross(out).normalize(),up=out.clone().cross(right).normalize();
+  const preferredUp=new T.Vector3(...(placement.up||(Math.abs(out.y)>.96?[0,0,-1]:[0,1,0])));
+  const right=preferredUp.clone().cross(out).normalize(),up=out.clone().cross(right).normalize();
+  if(right.lengthSq()<.99||up.lengthSq()<.99)throw new Error('Degenerate vehicle badge orientation: '+badge);
   const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>center.clone().addScaledVector(right,x*width/2).addScaledVector(up,y*height/2).toArray());
   const [x,y,w,h]=spec.rect,coords=[[x+.5,y+h-.5],[x+w-.5,y+h-.5],[x+w-.5,y+.5],[x+.5,y+.5]];
   for(const i of [0,1,2,0,2,3]){positions.push(...corners[i]);uvs.push(coords[i][0]/vehicleBadgeAtlas.width,1-coords[i][1]/vehicleBadgeAtlas.height)}
-  faces.push({badge,part,position:[...position],normal:out.toArray(),size:[width,height],rect:[...spec.rect],corners});
+  faces.push({badge,part,position:[...position],normal:out.toArray(),up:up.toArray(),size:[width,height],rect:[...spec.rect],corners});
  }
  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
  geometry.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));geometry.computeVertexNormals();geometry.computeBoundingBox();geometry.computeBoundingSphere();
  geometry.userData.vehicleBadges=faces;
  const mesh=new T.Mesh(geometry,state.material);mesh.name=root.name+' original badges';mesh.userData.vehicleBadgeDecal=true;
  mesh.userData.vehicleBadges=faces;mesh.visible=false;
- fallback.name=root.name+' badge loading fallback';fallback.userData.vehicleBadgeFallback=true;
- fallback.traverse(node=>{if(node.isMesh)node.userData.vehicleBadgeFallback=true});
- root.add(fallback,mesh);root.userData.vehicleBadges=faces;
- const bodyStats=root.userData.stats,fallbackStats=fallback.userData.stats;
+ if(fallback){
+  fallback.name=root.name+' badge loading fallback';fallback.userData.vehicleBadgeFallback=true;
+  fallback.traverse(node=>{if(node.isMesh)node.userData.vehicleBadgeFallback=true});
+  root.add(fallback);
+ }
+ root.add(mesh);root.userData.vehicleBadges=faces;
+ const bodyStats=root.userData.stats,fallbackStats=fallback?.userData.stats||{meshes:0,triangles:0,geometryBytes:0};
  root.userData.stats={...bodyStats,meshes:bodyStats.meshes+fallbackStats.meshes+1,textures:1,
   triangles:bodyStats.triangles+fallbackStats.triangles+positions.length/9,
   geometryBytes:bodyStats.geometryBytes+fallbackStats.geometryBytes+Object.values(geometry.attributes).reduce((sum,a)=>sum+a.array.byteLength,0),
   badgeFaces:faces.length,visibleMeshes:bodyStats.meshes+1};
- const show=ready=>{mesh.visible=ready;fallback.visible=!ready;root.userData.stats.badgeState=state.status};
+ const show=ready=>{
+  mesh.visible=ready;if(fallback)fallback.visible=!ready;root.userData.stats.badgeState=state.status;
+  root.userData.stats.visibleMeshes=bodyStats.meshes+(ready?1:fallbackStats.meshes);
+ };
  if(state.status==='ready'||state.status==='failed')show(state.status==='ready');
  else{show(false);state.listeners.add(show)}
  return mesh;

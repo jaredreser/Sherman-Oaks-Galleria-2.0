@@ -8,6 +8,7 @@ import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import * as T from '../dist/vendor/three.module.min.js';
+import {checkPreservedVehicleBadgeSprites} from './check-vehicle-badges.mjs';
 
 const repo=fileURLToPath(new URL('../',import.meta.url)),dist=path.join(repo,'dist');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -277,18 +278,20 @@ async function checkArtwork(){
  }
  let transparentGutterPixels=0;
  for(let i=0;i<coverage.length;i++)if(!coverage[i]){assert.equal(data[i*4+3],0,'Pixels outside sprites must remain transparent');transparentGutterPixels++}
- const legacy=JSON.parse(await readFile(path.join(repo,'tools/reference/vehicle-badges-160-checks.json'))),preserved160={};
- for(const name of ['vehicle-badges.mjs','vehicle-badge-data.mjs']){
-  preserved160[name]=hash(await readFile(path.join(dist,name)));assert.equal(preserved160[name],legacy.sourceModules[name],name+' must preserve the original release160 loader/data');
+ const preserved160=await checkPreservedVehicleBadgeSprites(),preserved161={},
+  prior161=JSON.parse(await readFile(path.join(repo,'tools/reference/garage-legends-161-checks.json')));
+ for(const name of ['garage-legend-art.mjs','garage-legend-art-data.mjs']){
+  preserved161[name]=hash(await readFile(path.join(dist,name)));
+  assert.equal(preserved161[name],prior161.source.modules[name],name+' must retain the original collection loader/data byte for byte');
  }
- preserved160['vehicle-art/vehicle-badges.webp']=hash(await readFile(path.join(dist,'vehicle-art/vehicle-badges.webp')));
- assert.equal(preserved160['vehicle-art/vehicle-badges.webp'],legacy.sourceAssets['vehicle-art/vehicle-badges.webp'],'Original Ghostbusters/Autobot pixels changed');
+ preserved161['vehicle-art/garage-legends.webp']=hash(bytes);
+ assert.equal(preserved161['vehicle-art/garage-legends.webp'],prior161.source.assets['vehicle-art/garage-legends.webp'],'The original collection atlas must remain byte for byte unchanged');
  const walk=await readFile(path.join(dist,'walk.mjs'),'utf8'),listener=walk.match(/^window\.addEventListener\('galleria:vehicle-artwork',[^\n]+$/m)?.[0];
  assert(listener);let callback;
  const dirty=new Function('window','let dirty=false;'+listener+';return ()=>dirty;')({addEventListener(type,fn){assert.equal(type,'galleria:vehicle-artwork');callback=fn}});
  assert.equal(dirty(),false);callback(new Event('galleria:vehicle-artwork'));assert.equal(dirty(),true,'Loaded art must refresh the actual standing-still view');
  return {atlasFile:receipt.asset.file,atlasSha256:hash(bytes),dimensions:[atlas.width,atlas.height],encodedBytes:bytes.length,decodedRgbaBytes:data.length,
-  transparentGutterPixels,sourceManifestSha256:hash(manifestBytes),dataModuleSha256:hash(moduleBytes),buildReceiptSha256:hash(receiptBytes),sprites,preserved160,controllerRedraw:true};
+  transparentGutterPixels,sourceManifestSha256:hash(manifestBytes),dataModuleSha256:hash(moduleBytes),buildReceiptSha256:hash(receiptBytes),sprites,preserved160,preserved161,controllerRedraw:true};
 }
 
 async function main(){

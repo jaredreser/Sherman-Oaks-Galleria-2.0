@@ -1,8 +1,10 @@
 import * as T from './vendor/three.module.min.js';
 import {metalwork,wheels} from './movie-vehicles.mjs';
+import {addVehicleBadges} from './vehicle-badges.mjs';
 
 // Static, lightweight television tributes. The front is local -Z and tire
-// contact is y=0. All parts, lettering and lamps join one vertex-colored mesh.
+// contact is y=0. Body parts and lamps join one vertex-colored mesh; the
+// Party Wagon's four sourced markings share the small vehicle-badge atlas.
 // Party Wagon silhouette: https://super7.com/products/tmnt-ultimates-party-wagon
 // KITT body/scanner: https://www.kittstillrocks.com/screen-used-kitt-available-for-rent/
 // Plate reference: https://knightriderhistorians.com/
@@ -51,9 +53,8 @@ function turtleVan(b){
   b.side(side,[[-2.08,1.34],[-1.83,2.06],[-.94,2.06],[-.94,1.34]],glass,1.035);
   b.side(side,[[-.77,1.63],[-.77,1.99],[.70,1.99],[.70,1.63]],deep,1.035);
   b.side(side,[[-.71,1.68],[-.71,1.94],[.64,1.94],[.64,1.68]],glass,1.039);
-  // A green side badge and red/orange fittings retain the toy's bold palette.
-  b.side(side,[[.32,.99],[.20,1.19],[.35,1.39],[1.61,1.39],[1.76,1.19],[1.61,.99]],green,1.087);
-  letters(b,'TURTLES',[side*1.092,1.18,.98],1.23,.185,[side,0,0],0xf1ead0);
+  // The original title artwork sits below the window, ahead of the stowed
+  // equipment, without retaining the former block-letter substitute.
   b.line([[side*1.088,.43,-.77],[side*1.088,.43,.76]],.035,deep);
   b.line([[side*1.048,1.30,-.86],[side*1.048,2.13,-.86]],.014,green);
   b.box(side*1.086,1.26,-1.00,.035,.06,.20,deep);
@@ -68,7 +69,8 @@ function turtleVan(b){
  b.line([[0,1.38,-2.194],[0,2.06,-1.965]],.030,green);
  b.line([[-.91,2.10,-1.970],[.91,2.10,-1.970]],.065,lime);
  b.box(0,1.13,-2.315,1.79,.23,.065,green);
- letters(b,'TMNT',[0,1.13,-2.352],.73,.15,[0,0,-1],light);
+ // The licensed Party Wagon carries a circular shell medallion on its nose.
+ b.rod([0,1.12,-2.29],[0,1.12,-2.358],.269,green,24);
  b.box(0,.70,-2.34,1.76,.36,.10,deep);
  // Angled cream teeth make the characteristic grinning front grille.
  for(let j=0;j<10;j++){
@@ -85,7 +87,8 @@ function turtleVan(b){
  b.rod([-.31,.50,-2.55],[.31,.50,-2.55],.10,orange,12);
  b.box(0,.55,-2.55,.12,.11,.08,metal);
  wheels(b,{halfTrack:1.035,front:-1.35,rear:1.35,radius:.43,hub:lime});
- // Faceted turtle-shell roof with dark scute seams, all baked into the mesh.
+ // Faceted shell with longitudinal hexagonal scutes, following the licensed
+ // cartoon roof. Its footprint and height remain those of the existing van.
  const ring=(scale,height)=>Array.from({length:16},(_,i)=>{
   const a=i*Math.PI/8;return [Math.cos(a)*1.05*scale,height,.23+Math.sin(a)*1.94*scale];
  });
@@ -94,8 +97,29 @@ function turtleVan(b){
   const k=(i+1)%16;b.quad(rings[j-1][i],rings[j-1][k],rings[j][k],rings[j][i],j===1?green:lime);
  }
  b.polygon(rings[2],green,[0,1,0]);
- for(const r of rings)b.line([...r,r[0]],.016,deep);
- for(let i=0;i<16;i+=2)b.line([rings[0][i],rings[1][i],rings[2][i]],.014,deep);
+ b.line([...rings[0],rings[0][0]],.020,deep);
+ const shellPoint=(x,z)=>{
+  const angle=Math.atan2((z-.23)/1.94,x/1.05),sector=((angle%(Math.PI/8))+Math.PI/8)%(Math.PI/8);
+  const rim=Math.cos(Math.PI/16)/Math.cos(sector-Math.PI/16),r=Math.hypot(x/1.05,(z-.23)/1.94)/rim;
+  const y=r<=.49?2.55:r<=.88?2.55-(r-.49)*.17/.39:2.38-(Math.min(r,1)-.88)*.21/.12;
+  return [x,y+.019,z];
+ };
+ const shellLine=(points,radius)=>{
+  const path=[shellPoint(...points[0])];
+  for(let i=1;i<points.length;i++)for(let step=1;step<=3;step++){
+   const t=step/3;path.push(shellPoint(points[i-1][0]+(points[i][0]-points[i-1][0])*t,points[i-1][1]+(points[i][1]-points[i-1][1])*t));
+  }
+  b.line(path,radius,deep,5);
+ };
+ for(const center of [-.86,.23,1.32]){
+  const hex=[[0,center-.545],[.40,center-.30],[.40,center+.30],[0,center+.545],[-.40,center+.30],[-.40,center-.30]];
+  shellLine([...hex,hex[0]],.018);
+  for(const side of [-1,1])for(const offset of [-.30,.30]){
+   const z=center+offset,endZ=z+Math.sign(offset)*.10;
+   const outerX=.95*1.05*Math.sqrt(Math.max(0,1-((endZ-.23)/1.94)**2));
+   shellLine([[side*.40,z],[side*(.40+outerX)/2,z+Math.sign(offset)*.045],[side*outerX,endZ]],.016);
+  }
+ }
  // Yellow roof scoop, orange lamps and two closed rear equipment pods.
  b.box(0,2.58,-.63,.91,.24,.63,yellow);b.box(0,2.62,-.965,.71,.095,.035,deep);
  for(const x of [-.76,.76]){
@@ -167,5 +191,11 @@ export function createHiddenTvVehicle(profile,material){
  const root=new T.Group();root.name=profile;root.rotation.order='YXZ';
  const builder=metalwork(material);
  if(profile==='Turtle van')turtleVan(builder);else kitt(builder);
- return builder.finish(root);
+ builder.finish(root);
+ if(profile==='Turtle van')addVehicleBadges(root,[
+  {badge:'tmnt-shell',part:'front shell medallion',position:[0,1.12,-2.364],normal:[0,0,-1],maxWidth:.52,maxHeight:.52},
+  ...[-1,1].map(side=>({badge:'tmnt-logo',part:side<0?'driver side title':'passenger side title',position:[side*1.098,1.19,.95],normal:[side,0,0],maxWidth:1.25,maxHeight:.36})),
+  {badge:'tmnt-turtle-power',part:'rear spare cartoon',position:[0,1.08,2.604],normal:[0,0,1],maxWidth:.53,maxHeight:.43}
+ ]);
+ return root;
 }

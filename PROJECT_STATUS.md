@@ -9,7 +9,14 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Eight special vehicles in P1 (release 161)
+## Current update: Cartoon decals and vehicle markings (release 162)
+
+- `vehicle-badge-data.mjs` and the existing `vehicle-art/vehicle-badges.webp` now include classic TMNT title/shell/Turtle Power, oval Batman, GMC and A-Team plate artwork. Existing Ghostbusters/Autobot sprite pixels remain exact; release161 garage atlas/data/loader stay unchanged. Source and asset records are `tools/reference/vehicle-decals-162[-sources].json`; the builder accepts both release160 and release162 manifests.
+- `vehicle-badges.mjs` now supports optional fallback geometry and explicit in-plane up vectors for horizontal/tilted hood art. It keeps one shared source image/material, validates dimensions, and reuses the original one-shot artwork event. Complete vehicle bodies remain visible during pending/error states.
+- `hidden-tv-vehicles.mjs` replaces the Party Wagon's simplified lettering with sourced artwork on both sides, nose and rear spare; its roof shell seams now follow longitudinal hexagonal scutes. `movie-vehicles.mjs` corrects A-Team plate/GMC markings, `hidden-film-vehicles.mjs` adds the requested Batmobile hood oval, and `optimus-prime.mjs` adds a fifth source Autobot on the trailer rear.
+- The 56 fleet entries, saved identities, homes, collision envelopes, tires, handling and abilities remain intact. Source decoding/lifecycle, actual decal clearance, vehicle behavior, offline embedding and matched native views are recorded in `tools/reference/vehicle-decals-162-checks.json`. Native lighting is approximate; no physical-device frame-rate claim is made.
+
+## Previous update: Eight special vehicles in P1 (release 161)
 
 - `garage-legends-plan.mjs` defines eight stable IDs and P1 homes: Jurassic Park Explorer, Thundertank, Benny the Cab, Mystery Machine, Simpsons family sedan, Inspectormobile, Kaneda's bike and Cobra H.I.S.S. tank. They append after the existing 48 fleet entries. All developed eras share the same homes; wilderness hides them through the existing fleet lifecycle.
 - `garage-legends-a.mjs` and `garage-legends-b.mjs` build distinct merged, vertex-colored bodies using the shared fleet material. `garage-legend-geometry.mjs` supplies model construction helpers. `garage-legends.mjs` dispatches models and attaches the source markings. `motorcars.mjs` recognizes the eight IDs; `driving.mjs` appends their homes without moving old entries.

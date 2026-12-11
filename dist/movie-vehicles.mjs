@@ -2,8 +2,8 @@ import * as T from './vendor/three.module.min.js';
 import {addVehicleBadges} from './vehicle-badges.mjs';
 
 // Small, static film tributes. Local -Z is the front bumper; the origin is at
-// ground level. Colored body parts are baked into one mesh. Ecto's original
-// badge artwork is one separate static mesh sharing the small vehicle atlas.
+// ground level. Colored body parts are baked into one mesh. Original badges
+// and plates use one separate static mesh sharing the small vehicle atlas.
 export function metalwork(material){
  const positions=[],colors=[],swatches=new Map();
  const up=new T.Vector3(0,1,0);
@@ -216,6 +216,8 @@ function van(b){
  b.line([[0,.49,2.469],[0,2.12,2.442]],.011,black);
  b.box(0,.80,-2.498,1.11,.37,.035,trim);
  for(let j=0;j<4;j++)b.box(0,.67+j*.085,-2.52,1.02,.018,.02,chrome);
+ // The period red GMC letters sit on a small grille mounting field.
+ b.box(0,.845,-2.537,.43,.155,.018,black);
  for(const side of [-1,1]){
   b.box(side*.78,.86,-2.50,.40,.30,.04,chrome);
   for(const y of [.78,.94])b.box(side*.78,y,-2.532,.31,.115,.018,0xf2e4c6);
@@ -232,7 +234,10 @@ function van(b){
  b.box(0,2.33,2.25,2.09,.085,.46,black);b.box(0,2.367,2.39,2.10,.02,.11,red);
  b.rod([-.70,2.15,-.42],[-.70,2.54,-.35],.010,black,6);
  wheels(b,{halfTrack:.985,front:-1.55,rear:1.55,radius:.39,hub:red});
- plate(b,'A-TEAM',2.591,.77,.46,false,0x242e37,0xe3b955);
+ // Original production and licensed-model references show S967238 plates,
+ // not an A-TEAM vanity legend. Source pixels supply the actual lettering.
+ b.box(0,.39,-2.625,.50,.25,.020,chrome);b.box(0,.39,-2.637,.46,.23,.008,0x172c47);
+ b.box(0,.77,2.591,.50,.25,.035,chrome);b.box(0,.77,2.614,.46,.23,.012,0x172c47);
 }
 
 export function createMovieVehicle(profile,material){
@@ -248,5 +253,11 @@ export function createMovieVehicle(profile,material){
   ],fallback);
   return root;
  }
- van(builder);return builder.finish(root);
+ van(builder);builder.finish(root);
+ addVehicleBadges(root,[
+  {badge:'gmc',part:'front grille GMC',position:[0,.845,-2.551],normal:[0,0,-1],maxWidth:.39,maxHeight:.13},
+  {badge:'ateam-plate',part:'front plate',position:[0,.39,-2.643],normal:[0,0,-1],maxWidth:.46,maxHeight:.23},
+  {badge:'ateam-plate',part:'rear plate',position:[0,.77,2.633],normal:[0,0,1],maxWidth:.46,maxHeight:.23}
+ ]);
+ return root;
 }

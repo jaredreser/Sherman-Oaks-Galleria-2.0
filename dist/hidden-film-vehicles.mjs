@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {metalwork, wheels} from './movie-vehicles.mjs';
+import {addVehicleBadges} from './vehicle-badges.mjs';
 
 // Static, low-poly film tributes. Both use the existing shared vertex-color
 // material. Local -Z is forward and the tire contact patches are at y=0.
@@ -291,5 +292,10 @@ export function createHiddenFilmVehicle(profile,material){
  const root=new T.Group();root.name=profile;root.rotation.order='YXZ';
  const b=metalwork(material);
  if(profile==='Ferris Ferrari')ferrari(b);else batmobile(b);
- return b.finish(root);
+ b.finish(root);
+ // Requested 1989 oval on the forward bonnet, clear of the existing vents.
+ if(profile==='1989 Batmobile')addVehicleBadges(root,[
+  {badge:'batman',part:'hood oval',position:[0,.890,-2.375],normal:[0,.943,-.333],up:[0,.333,.943],maxWidth:.75,maxHeight:.38}
+ ]);
+ return root;
 }

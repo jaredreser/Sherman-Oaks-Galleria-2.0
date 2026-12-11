@@ -1,7 +1,20 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Eight vehicles in the lower garage (release 161)
+## More cartoon and vehicle markings (release 162)
+
+Four existing special vehicles now carry clearer source artwork and more faithful markings:
+
+- **TMNT Party Wagon:** the classic Teenage Mutant Ninja Turtles title replaces the block lettering on both side panels. The front carries the photographed shell medallion, and the rear spare cover carries the four original-cartoon turtles and Turtle Power artwork. The roof shell now has longitudinal hexagonal scutes in place of its radial seam pattern.
+- **A-Team van:** the invented A-TEAM vanity plate is replaced by the blue/yellow California **S967238** plate, supported by an original production-prop reference. The grille receives period red GMC lettering from a GM-licensed reproduction. The black/charcoal body and red stripe remain.
+- **1989 Batmobile:** the requested black bat in a yellow oval sits on the center hood. This is a decorative addition requested for the game, not a claim that the film car carried that hood decal.
+- **Optimus Prime:** a fifth Autobot insignia is centered on the very back of the trailer, clear of the door hardware. It reuses the same original source artwork as the cab and trailer sides.
+
+The new graphics join the existing local vehicle-badge image and shared material. The Ghostbusters and Autobot sprite pixels are preserved exactly, and the separate release161 garage collection artwork is unchanged. The badge helper supports tilted hood surfaces and optional geometric fallbacks. Successful decoding still triggers one redraw through the existing vehicle-artwork event; no additional image texture, animation loop or dynamic light is introduced.
+
+Vehicle identities, homes, handling, wheels and collision envelopes remain fixed. The [source manifest](tools/reference/vehicle-decals-162-sources.json), [artwork receipt](tools/reference/vehicle-decals-162.json), [release checks](tools/reference/vehicle-decals-162-checks.json) and [before-and-after views](tools/reference/vehicle-decals-162-preview.jpg) record the references and verification. The native scene captures use approximate lighting and do not measure device GPU performance.
+
+## Previous update: Eight vehicles in the lower garage (release 161)
 
 Eight distinct, drivable film and cartoon vehicles now occupy existing **P1 / Lower Plaza parking** stalls. They are available in the 1980s, 1990s and 2000s, with the normal Space-to-enter interaction and driving controls. Their homes append to the fleet, preserving all 48 established vehicle slots and existing saved discovery identities. The ordinary parked cars remain.
 

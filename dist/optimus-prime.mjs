@@ -4,7 +4,7 @@ import {addVehicleBadges} from './vehicle-badges.mjs';
 
 // A static cartoon cab-over truck and trailer. Local -Z is the front and y=0
 // is tire contact. The rig's body uses the shared vertex-colored material;
-// four original Autobot emblems share the small vehicle-badge texture.
+// five original Autobot emblems share the small vehicle-badge texture.
 const ink={red:0xd52b32,redLight:0xf0443d,redDark:0x9c202d,blue:0x174dbe,
  blueLight:0x3977e0,blueDark:0x143374,steel:0xc8d2db,light:0xe5ebeb,
  shade:0x879aa9,dark:0x263844,rubber:0x18212a,glass:0x65c6e6,sky:0xa0e8ee,
@@ -153,10 +153,10 @@ export function createOptimusPrime(material){
  }
  b.finish(root);
  badges.finish(fallback);
- addVehicleBadges(root,[-1,1].flatMap(side=>[
+ addVehicleBadges(root,[...[-1,1].flatMap(side=>[
   {badge:'autobot',part:side<0?'driver cab':'passenger cab',position:[side*1.235,2.66,-3.95],normal:[side,0,0],maxWidth:.46,maxHeight:.46},
   {badge:'autobot',part:side<0?'driver trailer':'passenger trailer',position:[side*1.348,2.45,1.20],normal:[side,0,0],maxWidth:1.03,maxHeight:1.03}
- ]),fallback);
+ ]),{badge:'autobot',part:'rear trailer',position:[0,2.70,6.386],normal:[0,0,1],maxWidth:.60,maxHeight:.62}],fallback);
  root.userData.wheelCount=wheelCenters.length;
  root.userData.wheelCenters=wheelCenters;
  root.userData.cabDoorZ=-4.6;
