@@ -101,9 +101,10 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
   const phase=bay+section;
   const pick=(a,i=0)=>a[((phase+i)%a.length+a.length)%a.length];
   const hero=pick(pieces),bayWidth=length/spans;
+  const paired=bayWidth>1.85&&!['piano','chair','aquarium','train','dress','shirt','suit','jeans','blouse'].includes(hero);
   const middle=(bay+.5)/spans;
   const ink=goods[(id+Math.floor(variation[0]*3))%goods.length],accent=goods[(id+3+Math.floor(variation[1]*3))%goods.length];
-  function place(kind,u){
+  function place(kind,u,maxScale=1,elevation=0,slotWidth=bayWidth){
    const parts=[];
    const build=(form,x,y,z,w,h,d,mat,tilt=0)=>{
     parts.push({geometry:solids[form],x,y,z,w,h,d,mat,tilt});
@@ -276,8 +277,8 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
    case 'pipe':
     o(-.115,.083,0,.08,.08,.077,wood);line(-.07,.074,.20,.122,0,.033,black);break;
    }
-   // Fit the full object, including arms, handles and decorative details. The
-   // same bounded cavity is used by the detailed favorite-store merchandise.
+   // Ordinary goods keep their normal dimensions. Bound each complete object
+   // to its own part of the pane; only KB uses the enlarged hero presentation.
    const bounds=new T.Box3(),matrix=new T.Matrix4(),position=new T.Vector3();
    for(const part of parts){
     if(!part.geometry.boundingBox)part.geometry.computeBoundingBox();
@@ -286,18 +287,35 @@ export function createWindowMerchandise({scene,at,wood,black,cream,brass,trim,go
    }
    if(bounds.isEmpty())return;
    const min=bounds.min.toArray(),max=bounds.max.toArray();
-   const fit=fitWindowBounds({min,max,size:max.map((n,i)=>n-min[i]),center:max.map((n,i)=>(n+min[i])/2)},bayWidth);
+   // The legacy shoe silhouette was 47 cm long. Bring the shoe itself to
+   // roughly 30 cm, matching the life-size footwear in the browsable shop.
+   const nominalScale=['shoe','pump','runner','sneaker'].includes(kind)?.30/.47:1;
+   const fit=fitWindowBounds({min,max,size:max.map((n,i)=>n-min[i]),center:max.map((n,i)=>(n+min[i])/2)},slotWidth,Math.min(maxScale,nominalScale));
    for(const part of parts){
     rot.setFromAxisAngle(up,yaw);
     if(part.tilt)rot.multiply(roll.setFromAxisAngle(front,part.tilt));
     const p=point(u+(fit.xOffset+part.x*fit.scale)/length,fit.depth+part.z*fit.scale);
-    add(part.geometry,part.mat,at(p,base+fit.lift+part.y*fit.scale),rot,
+    add(part.geometry,part.mat,at(p,base+fit.lift+elevation+part.y*fit.scale),rot,
      scale.set(part.w*fit.scale,part.h*fit.scale,part.d*fit.scale),finish);
    }
   }
-  // A single large presentation uses the pane's space without another shelf
-  // crossing its silhouette. Doorways are outside this clipped window span.
-  place(hero,middle);
+  // Restore the original small paired displays and shallow upper shelves.
+  // No ordinary product is scaled up to fill an entire shop window.
+  if(paired){
+   place(hero,middle-.14/spans,1,0,bayWidth*.36);
+   place(pick(pieces,1),middle+.16/spans,.81,0,bayWidth*.36);
+  }else place(hero,middle);
+  if(pieces.includes('books')||pieces.includes('record')||pieces.includes('glasses')||
+     pieces.includes('bust')||pieces.includes('pump')||pieces.includes('bottles')||
+     pieces.includes('bonbons')||pieces.includes('sneaker')||pieces.includes('pretzel')||pieces.includes('cd')||pieces.includes('cookie')){
+   const upper=pieces.includes('glasses')?'glasses':pick(pieces,1),height=.73+variation[2]*.15;
+   const upperWidth=Math.min(1.15,bayWidth*.70),bracketOffset=upperWidth*.32/length;
+   rot.setFromAxisAngle(up,yaw);
+   for(const u of [middle-bracketOffset,middle+bracketOffset])
+    add(solids.block,trim,at(point(u,-.63),base+.75+height),rot,scale.set(.025,.12,.14),finish);
+   add(solids.block,cream,at(point(middle,-.52),base+.801+height),rot,scale.set(upperWidth,.042,.29),finish);
+   place(upper,middle,1,height,upperWidth);
+  }
  }
  return {dress,finish};
 }

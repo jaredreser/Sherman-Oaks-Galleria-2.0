@@ -1,0 +1,469 @@
+{
+  "release": 171,
+  "status": "passed",
+  "baselineSiteCommit": "484fe23519af31c450049555a2070e3a54c94a37",
+  "baselineGithubCommit": "d87211d8b01ae0434450d3b6514edd913f68bdde",
+  "sourceHashes": {
+    "dist/store-windows.mjs": "c078c98c7aa3e80a3cb015eaa4ea5dcf33d1816c3d932d81a18143433e55bcdb",
+    "dist/window-merchandise.mjs": "7d8e0348084542423871dfa4a631aa290ee58144149a6b53b86fda7d669908fd",
+    "dist/window-display-fit.mjs": "c38972dbe326f9927a79a66f57f536b5fdbd49d012fba3466dc7320a6e24a38c",
+    "dist/window-booth.mjs": "b644176120ea0f7a8cfcf6b1b2c0fe80481b8f8db707b85e5c3ac0b3eee607dc",
+    "dist/mcdonalds-service-counter.mjs": "d7f597d9a5a8116edf7a5bc5dc257b7fa364303ad4c01d7d432e1eeabfd7db25",
+    "tools/check-window-displays.mjs": "eb0313b7a996cd6fcc14ee23fdb283e2523f8fe70978e2f132649985c245e2df",
+    "tools/check-music-windows.mjs": "4e6382d584e849de7aae15743848ad31b18ac9b2fcb508c4daeb6b5572bb66c3"
+  },
+  "behavior": {
+    "favoriteProducts": "No upscaling beyond native catalogue dimensions; still shrinks to fit bounded panes.",
+    "genericProducts": "Restored paired props and shallow upper shelves; normal native scale cap, with generic shoes calibrated to about 0.30 m.",
+    "comicPosters": "Original artwork, 0.90 m tall",
+    "suppliedAdvertisements": "Original artwork and era placement, 1 m tall with original proportions",
+    "kbFigures": "Original enlarged figures and bounds unchanged",
+    "samGoody": "Existing Sade Diamond Life and Luther Vandross Never Too Much LP objects used in windows. Original cassette inventory, source artwork, shelf sizes and all other album identities unchanged."
+  },
+  "measurementsMetres": {
+    "order": [
+      "width",
+      "height",
+      "depth"
+    ],
+    "footLocker114MainPane": {
+      "before": [
+        [
+          1.197174,
+          0.599359,
+          0.430025
+        ],
+        [
+          1.197174,
+          0.599359,
+          0.411828
+        ]
+      ],
+      "after": [
+        [
+          0.31,
+          0.1552,
+          0.111352
+        ],
+        [
+          0.31,
+          0.1552,
+          0.10664
+        ]
+      ]
+    },
+    "samGoody375SadeAndLuther": {
+      "before": [
+        [
+          1.485,
+          2.16,
+          0.189
+        ],
+        [
+          1.485,
+          2.16,
+          0.189
+        ]
+      ],
+      "after": [
+        [
+          0.315,
+          0.315,
+          0.011
+        ],
+        [
+          0.315,
+          0.315,
+          0.011
+        ]
+      ]
+    },
+    "comicCity144MainPane": {
+      "before": [
+        [
+          1.058524,
+          1.608484,
+          0.070371
+        ],
+        [
+          1.058524,
+          1.608484,
+          0.070371
+        ]
+      ],
+      "after": [
+        [
+          0.592279,
+          0.9,
+          0.039375
+        ],
+        [
+          0.592279,
+          0.9,
+          0.039375
+        ]
+      ]
+    },
+    "software238CommodorePoster": {
+      "before": [
+        [
+          1.938087,
+          1.451816,
+          0.020325
+        ]
+      ],
+      "after": [
+        [
+          1.33494,
+          1,
+          0.014
+        ]
+      ]
+    },
+    "radioShack380Products": {
+      "before": [
+        [
+          0.777778,
+          0.128333,
+          0.56
+        ],
+        [
+          1.26,
+          0.12474,
+          0.56
+        ],
+        [
+          0.8,
+          0.16632,
+          0.56
+        ]
+      ],
+      "after": [
+        [
+          0.3,
+          0.0495,
+          0.216
+        ],
+        [
+          0.18,
+          0.01782,
+          0.08
+        ],
+        [
+          0.4,
+          0.08316,
+          0.28
+        ]
+      ]
+    },
+    "kbIdentical": true,
+    "kb": [
+      {
+        "era": "brick",
+        "name": "Optimus Prime",
+        "size": [
+          1.208038,
+          2.044146,
+          0.467121
+        ]
+      },
+      {
+        "era": "brick",
+        "name": "Luke Skywalker",
+        "size": [
+          0.818898,
+          2.16,
+          0.437569
+        ]
+      },
+      {
+        "era": "photo",
+        "name": "Dino Megazord",
+        "size": [
+          1.10857,
+          2.026722,
+          0.56
+        ]
+      },
+      {
+        "era": "photo",
+        "name": "Iron Man",
+        "size": [
+          1.016148,
+          2.16,
+          0.425892
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "command": "node tools/check-window-displays.mjs <scratch>/retail171-window-checks.json",
+      "status": "passed",
+      "storeEraPairs": 215,
+      "panes": 665,
+      "vertices": 342664,
+      "doorRays": 2331,
+      "addedRegression": "Measured Foot Locker shoe dimensions stay wearable, while KB figures remain over 1.8 m tall."
+    },
+    {
+      "command": "node tools/check-music-windows.mjs <scratch>/retail171-music-windows.json",
+      "status": "passed",
+      "panes": 18,
+      "renderPasses": 4,
+      "printedFrontsChecked": 72,
+      "catalogueItems": 267,
+      "addedRegression": "Actual decoded window faces for Sade/Luther must use square LP sleeves."
+    },
+    {
+      "command": "node tools/check-window-artwork.mjs <scratch>/retail171-window-artwork.json",
+      "status": "passed",
+      "windowFaces": 33,
+      "advertisements": 6,
+      "adRays": 54,
+      "clearStripRays": 18,
+      "eraFlips": 12
+    },
+    {
+      "command": "node tools/check-sam-goody-music.mjs",
+      "status": "passed",
+      "originalCatalogueSlots": 212,
+      "unchangedOtherCollections": 22,
+      "earlyAlbums": 18,
+      "earlyVinyl": 18,
+      "earlyCassettes": 18,
+      "laterCDs": 19,
+      "actualAlbumCrops": 37,
+      "packageFronts": 55,
+      "unobstructedSightlines": 495,
+      "clearBrowsingPositions": 55,
+      "sharedMerchandiseTextures": 1,
+      "merchandiseAtlas": [
+        2040,
+        2040
+      ],
+      "musicImageRequests": 1,
+      "sourceCompletionPaints": 61,
+      "licoriceAlbums": 16,
+      "reusedLicoriceFronts": 6,
+      "newLicoriceFronts": 10,
+      "licoriceImageRequests": 1
+    },
+    {
+      "command": "node --check dist/store-windows.mjs && node --check dist/window-display-fit.mjs && node --check dist/window-merchandise.mjs && git diff --check",
+      "status": "passed"
+    },
+    {
+      "command": "node --check dist/mcdonalds-service-counter.mjs; node --check dist/window-booth.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "node tools/check-exploration-actions.mjs",
+      "status": "passed",
+      "cases": 78,
+      "includes": "Actual window-booth sit and stand actions"
+    },
+    {
+      "method": "One-off helper geometry audit using production box, cylinder and panel dimensions, transformed vertices, atlas pixels and the existing boothFurniture bounds",
+      "status": "passed",
+      "result": {
+        "status": "PASS",
+        "counterTriangles": 6344,
+        "newMaterials": 3,
+        "newTextures": 1,
+        "textureSize": [
+          1536,
+          512
+        ],
+        "textureRGBABytes": 3145728,
+        "textureRGBAWithMipsBytes": 4194304,
+        "staticMergedMaterials": [
+          {
+            "name": "wood",
+            "triangles": 312
+          },
+          {
+            "name": "laminate",
+            "triangles": 84
+          },
+          {
+            "name": "vinyl",
+            "triangles": 532
+          },
+          {
+            "name": "black",
+            "triangles": 616
+          },
+          {
+            "name": "gold",
+            "triangles": 492
+          },
+          {
+            "name": "glow",
+            "triangles": 12
+          },
+          {
+            "name": "McDonald\u2019s menu, fountain labels and numeric displays",
+            "triangles": 12
+          },
+          {
+            "name": "trim",
+            "triangles": 260
+          },
+          {
+            "name": "cream",
+            "triangles": 2344
+          },
+          {
+            "name": "McDonald\u2019s register main-course keys",
+            "triangles": 1440
+          },
+          {
+            "name": "McDonald\u2019s register dessert keys",
+            "triangles": 240
+          }
+        ],
+        "counterGridBounds": {
+          "min": [
+            213.03225806451613,
+            167.2258064516129
+          ],
+          "max": [
+            216.96774193548387,
+            180.7741935483871
+          ]
+        },
+        "counterFloorClearance": 0.01499999999999968,
+        "collisionUnchanged": true,
+        "entryRoutePoints": 13,
+        "boothApproach": [
+          238.48387096774195,
+          182.24193548387098
+        ],
+        "boothSeat": [
+          239.70967741935485,
+          176.91935483870967
+        ],
+        "noNewLights": true,
+        "noNewAnimation": true
+      }
+    }
+  ],
+  "mcdonaldsResources": {
+    "oldCounterTriangles": 126,
+    "newCounterTriangles": 6344,
+    "addedTriangles": 6218,
+    "addedOpaqueBatches": 3,
+    "addedPrintTextures": 1,
+    "printAtlasSize": [
+      1536,
+      512
+    ],
+    "printRgbaBytes": 3145728,
+    "printWithMipsBytes": 4194304,
+    "newImageRequests": 0,
+    "newLights": 0,
+    "newAnimationLoops": 0
+  },
+  "nativeReview": {
+    "reviewed": true,
+    "eras": [
+      {
+        "era": "brick",
+        "manifestSha256": "ef045daaba57c6450f4de31f0f98acc44305a25d0fa2ed8dbe46a83fb59c090d",
+        "diagnostics": {
+          "records": 1600,
+          "vertices": 6221316,
+          "triangles": 2073772,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "e39993a56d0353584270185173b82c36d4c0d77a9a6d947899ed394fbccd4a24",
+          "sceneJsonSha256": "98ffec3722971250e39dcd02c80b5edba68b67232cbcba279de5b6365b7d7be8",
+          "textures": 309
+        },
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      },
+      {
+        "era": "photo",
+        "manifestSha256": "bdef03d528d517e25d6d22daa511e1109b7bc2d7247d4caab9e958a5629852a6",
+        "diagnostics": {
+          "records": 1620,
+          "vertices": 6362517,
+          "triangles": 2120839,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "cbbebd88d80c2633e733b4559debffeb7caa7c63c3ca62a2da0e97e68308852f",
+          "sceneJsonSha256": "7bb1e8761bca3e5788513de76df57e28d71d692818b45401207191bdf29128c0",
+          "textures": 314
+        },
+        "renderSize": [
+          1920,
+          1152
+        ],
+        "outputSize": [
+          960,
+          576
+        ],
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+      }
+    ],
+    "views": [
+      "Foot Locker",
+      "Lady Foot Locker",
+      "generic clothing and jewelry",
+      "KB Toys",
+      "Comic City posters",
+      "Software Etc. advertisements",
+      "RadioShack advertisements",
+      "Sam Goody Sade/Luther square fronts",
+      "McDonalds entrance",
+      "McDonalds service counter",
+      "exact public window-booth bookmark"
+    ],
+    "result": "No visual corrections needed after final production-source review.",
+    "boothFallback": "Brick before/after bookmark is pixel-identical; edited counter is outside its view. Existing paired fallback retained."
+  },
+  "historicalSources": [
+    {
+      "url": "https://corporate.mcdonalds.com/corpmcd/our-company/who-we-are/our-history.html",
+      "use": "Period product choices; reconstructed menu omits exact prices."
+    },
+    {
+      "url": "https://americanhistory.si.edu/it/collections/object/nmah_1121837",
+      "use": "Circa-1989 physical 12 by 10 colored register key grid."
+    }
+  ],
+  "limitations": "Native software GLES review uses production geometry and artwork with approximate lighting and no local shadows. No browser GPU frame-rate or live driving claim."
+}

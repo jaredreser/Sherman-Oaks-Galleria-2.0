@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-// Verify actual enlarged storefront vertices, pane bounds and clear door routes.
+// Verify actual storefront scale, pane bounds and clear door routes.
 // Usage: node tools/check-window-displays.mjs [OUTPUT_RECEIPT]
 import {writeFile,readFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
@@ -95,13 +95,16 @@ for(const {era,level,id,face} of doorFaces){
   const u=.5+lane/face.w,origin=at(face.point(u,.50),level*RISE+height),end=at(face.point(u,-1.0),level*RISE+height),direction=end.clone().sub(origin);
   ray.near=.002;ray.far=direction.length();ray.set(origin,direction.normalize());
   const hit=ray.intersectObjects(meshes,false)[0];
-  assert(!hit,`${era} ${id} doorway contains enlarged window merchandise at lane${lane}, height${height}`);doorRays++;
+  assert(!hit,`${era} ${id} doorway contains window merchandise at lane${lane}, height${height}`);doorRays++;
  }
 }
 const finalHashes=Object.fromEntries(await Promise.all(sourceFiles.map(async file=>[file,hash(await readFile(new URL('../dist/'+file,import.meta.url)))])));
 assert.deepEqual(hashes,finalHashes,'Window runtime changed while verifying');
 const byKind={};for(const c of cases){byKind[c.kind]??={windows:0,panes:0};byKind[c.kind].windows++;byKind[c.kind].panes+=c.panes}
 const heroes=cases.filter(c=>c.id===106).map(c=>({...c,name:c.era==='brick'?(c.side===0?'Optimus Prime':'Luke Skywalker'):(c.side===0?'Dino Megazord':'Iron Man')}));
+for(const entry of cases.filter(c=>c.id===114))for(const [width,height] of entry.paneDimensions)
+ assert(width>=.26&&width<=.35&&height<=.20,'Foot Locker window shoes must stay at normal wearable dimensions');
+for(const hero of heroes)assert(hero.paneDimensions[0][1]>1.8,'KB Toys retains its enlarged display figures');
 const result={status:'passed',sourceHashes:hashes,storeEraPairs:new Set(cases.map(c=>c.era+':'+c.id)).size,windowSections:cases.length,panes:cases.reduce((sum,c)=>sum+c.panes,0),parts,vertices,doorways:doorFaces.length,doorRays,byKind,heroes,cases,
  limits:{sideMarginFraction:.09,minimumY:.822,maximumY:2.982,minimumDepth:-.73,maximumDepth:-.17},note:'Actual model/primitive vertices and production door poses; bounded Node geometry review, not GPU performance.'};
 if(process.argv.length>3)throw new Error('Usage: node tools/check-window-displays.mjs [OUTPUT_RECEIPT]');

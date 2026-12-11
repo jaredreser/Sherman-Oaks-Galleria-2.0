@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import {buildMcdonaldsServiceCounter} from './mcdonalds-service-counter.mjs';
 
 // This bay follows the straight east facade of suite 251. Positions use the
 // mall directory grid. The booth and menu are period-inspired furnishings.
@@ -97,15 +98,7 @@ export function buildWindowBooth({scene,base,box,panel,cylinder,shape,material,a
  cylinder(drink,base+1.025,.050,.012,cream,true);cylinder(drink,base+1.064,.0035,.07,vinyl);
  const fries=cartonMesh(vinyl.color,gold.color),friesAt=at(point(-.10,.07),base+.851);
  fries.position.copy(friesAt);fries.name='Cesar’s fries';scene.add(fries);
- // A wood-fronted counter and three backlit menu panels dress the service wall.
- box([215,174],base+.54,1.1,1.05,4.1,wood);box([215,174],base+1.09,1.22,.10,4.2,laminate);
- box([215,174],base+.92,1.12,.08,4.10,vinyl);
- for(const z of [170,176]){box([215,z],base+1.23,.27,.23,.37,black);box([215.33,z],base+1.30,.09,.08,.26,trim);}
- for(const [i,title] of ['BIG MAC','FRENCH FRIES','SHAKES'].entries()){
-  const z=167.5+i*4.7;
-  panel([206.6,z],[206.6,z+4.5],base+2.47,.63,.09,glow);
-  sign([206.8,z+4.35],[206.8,z+.15],base+2.47,.5,title,6);
- }
+ buildMcdonaldsServiceCounter({base,box,panel,cylinder,material,add,at,cream,trim,wood,black,glow,vinyl,gold,laminate});
  // A shallow pendant over the table uses the same incandescent material as the shop lights.
  cylinder(point(0,.04),base+3.51,.017,2.75,trim);cylinder(point(0,.04),base+2.14,.21,.15,vinyl,true);
  cylinder(point(0,.04),base+2.06,.18,.012,glow,true);

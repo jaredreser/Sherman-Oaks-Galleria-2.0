@@ -28,10 +28,10 @@ export function windowItemBounds(item){
  measured.set(item,result);return result;
 }
 
-export function fitWindowBounds(bounds,paneWidth){
+export function fitWindowBounds(bounds,paneWidth,maxScale=Infinity){
  const [width,height,depth]=bounds.size;
- const scale=Math.min(paneWidth*.82/width,2.16/height,.56/depth);
+ const scale=Math.min(maxScale,paneWidth*.82/width,2.16/height,.56/depth);
  return {bounds,scale,xOffset:-bounds.center[0]*scale,depth:-.45-bounds.center[2]*scale,
   lift:.822-bounds.min[1]*scale};
 }
-export const fitWindowItem=(item,paneWidth)=>fitWindowBounds(windowItemBounds(item),paneWidth);
+export const fitWindowItem=(item,paneWidth,maxScale)=>fitWindowBounds(windowItemBounds(item),paneWidth,maxScale);

@@ -41,6 +41,10 @@ export function getWindowSelections(finish='photo'){
       }
      }
      if(!item)continue;
+     // These two featured fronts are LP sleeves. Their cassette editions stay
+     // in Sam Goody's shelf catalogue, including the original case artwork.
+     if(id===375&&['diamond-life','never-too-much'].includes(item.musicCoverId))
+      item=merchandise.find(candidate=>candidate.musicCoverId===item.musicCoverId&&candidate.format==='vinyl LP')||item;
      const point=face.point(lo+(hi-lo)*(pane+.5)/spans),base=level*RISE;
      rows.push({id,era,level,frontage,side:lo,pane,point,base,item,
       preferred:frontage===(block.signFaces?.[id]??block.ids.indexOf(id)),key:paneKey(id,point,base)});
@@ -159,9 +163,12 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   for(let i=0;i<spans;i++){
    const selected=selectedWindowItem(id,finish,point((i+.5)/spans),base);
    if(!selected)continue;
-   const item=id===106?getToyWindowFigure(selected):selected,fit=fitWindowItem(item,length/spans);
-   // One large presentation per pane reads from the concourse. Its complete
-   // shape, including weapons and wings, stays behind the existing glass.
+   const item=id===106?getToyWindowFigure(selected):selected;
+   // Only KB's display figures fill the cavity. Goods retain their catalogue
+   // dimensions, while comics are printed posters and supplied ads keep their
+   // declared one-metre height. Every presentation still fits behind the glass.
+   const maxScale=id===106?Infinity:stock.kind==='comics'?.90/item.size[1]:1;
+   const fit=fitWindowItem(item,length/spans,maxScale);
    sample(item,rack,(i+.5)/spans+fit.xOffset/length,fit.depth,base+fit.lift,fit.scale,true);
   }
   return true;

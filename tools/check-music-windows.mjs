@@ -69,6 +69,10 @@ function render(displays,order){
    assert(stockFor(id,era).items.includes(item),'Window must use its existing era collection');
    assert(Math.abs(scale.x/scale.y-item.size[0]/item.size[1])<1e-6,'Package proportions must remain intact');
    assert(item.coverArt?.rect&&item.coverArt.atlas,'Window must retain its approved original cover art');
+   if(id===375&&['diamond-life','never-too-much'].includes(item.musicCoverId)){
+    assert.equal(item.format,'vinyl LP','Sade and Luther window fronts must use their square album sleeves');
+    assert(Math.abs(scale.x-scale.y)<1e-6,'Featured album fronts must be square without a cassette footer');
+   }
    return item;
   });
   result.set(section.key,items);

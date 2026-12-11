@@ -1,7 +1,19 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Start on clear floor in the elevator court (release 170)
+## Storefront scale, square album covers and McDonald’s details (release 171)
+
+The blanket window-display enlargement has been removed outside **KB Toys**. Foot Locker’s shoes now measure about 31 cm long instead of roughly 1.2 m, ordinary merchandise keeps its catalogue or modeled dimensions, and the generic storefronts regain their smaller paired displays and shallow upper shelves. KB’s oversized display figures remain. Comic City’s printed posters and the supplied Software Etc. and RadioShack advertisements retain poster-sized presentation.
+
+Sam Goody’s **Sade, Diamond Life** and **Luther Vandross, Never Too Much** window displays now use the existing square LP sleeves. The cassette reel graphic and separate artist strip no longer appear beneath these two covers. The browsable music collection keeps all of its existing records, cassettes and CDs.
+
+The McDonald’s inside the Galleria, suite 251 on Level 2, has a fuller service counter: a three-column, 1980s-inspired menu wall; two cash registers with physical color-coded buttons, numeric displays and receipt slots; a four-tap soda fountain; and small stacks of cups and trays, napkins and straws. These furnishings use the existing counter footprint. The window booth and its fries interaction remain available.
+
+The menu is a period-inspired reconstruction with no invented historical prices. Its food choices follow [McDonald’s official product timeline](https://corporate.mcdonalds.com/corpmcd/our-company/who-we-are/our-history.html). The registers draw on the [Smithsonian’s circa-1989 McDonald’s register overlay](https://americanhistory.si.edu/it/collections/object/nmah_1121837), including its physical grid of colored keys. The new printed surfaces share one 1536 × 512 texture, and static counter details join the mall’s existing material batches.
+
+The [visual preview](tools/reference/retail-scale-mcdonalds-171-preview.jpg) shows the actual game geometry and artwork. [Focused checks](tools/reference/retail-scale-mcdonalds-171-checks.json) cover 665 window panes, 2,331 clear doorway rays, square album fronts, preserved artwork and catalogue entries, and the booth actions. Native renders were reviewed in both classic eras. They use approximate lighting and do not measure browser GPU performance.
+
+## Previous update: Start on clear floor in the elevator court (release 170)
 
 New visits and elevator-court refreshes now begin farther out in the court, closer to the glass elevator. The new position leaves about 6.6 metres of clear approach before the bottom stair. Previously, the starting point was already inside the third stair tread's footprint, while the player stood at ground height.
 
