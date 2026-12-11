@@ -5,6 +5,8 @@ import {createHiddenFilmVehicle} from './hidden-film-vehicles.mjs';
 import {createOptimusPrime} from './optimus-prime.mjs';
 import {createGarageLegendVehicle} from './garage-legends.mjs';
 import {garageLegendIds} from './garage-legends-plan.mjs';
+import {createCartoonVehicle} from './cartoon-vehicles.mjs';
+import {cartoonVehicleIds} from './cartoon-vehicles-plan.mjs';
 import {createFireTruck} from './fire-truck.mjs';
 import {fireTruckSpec} from './fire-truck-plan.mjs';
 import {createAngelyneCorvette} from './angelyne-corvette.mjs';
@@ -176,6 +178,9 @@ export function createMotorcars(scene){
  const forms=new Map(),variants=new Map();
  const timeMachine=createTimeMachine(),airwolf=createAirwolf(material);
  function car({id,profile,paint,roof,name}){
+  if(cartoonVehicleIds.has(id)){
+   const model=createCartoonVehicle(id,material);model.name=name;fleet.add(model);return model;
+  }
   if(garageLegendIds.has(id)){
    const model=createGarageLegendVehicle(id,material);model.name=name;fleet.add(model);return model;
   }
@@ -268,9 +273,10 @@ export function createMotorcars(scene){
  function setPlayer(x,z,y,yaw,pitch=0,slot=0,onGround=true,flightBlend=0,roll=0){
   const mesh=cars[slot],[wx,wz]=world([x,z]);mesh.position.set(wx,y,wz);
   const timeCar=mesh===timeMachine.root,helicopter=mesh===airwolf.root;
-  mesh.rotation.set(pitch,-yaw,timeCar||helicopter?roll:0,'YXZ');
+  mesh.rotation.set(pitch,-yaw,timeCar||helicopter||fleetHomes[slot].canFly?roll:0,'YXZ');
   if(timeCar)timeMachine.setFlight(flightBlend);
   if(helicopter)airwolf.setFlight(flightBlend);
+  mesh.userData.setFlight?.(flightBlend);
   grounded[slot]=onGround;shadow(slot,mesh,onGround);
  }
  function setWilderness(enabled){

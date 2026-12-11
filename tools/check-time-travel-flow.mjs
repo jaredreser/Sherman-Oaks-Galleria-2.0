@@ -43,6 +43,7 @@ import {valleyCollege,valleyCollegeStops,valleyCollegeContains,valleyCollegeAthl
 import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling} from '../dist/fashion-square-plan.mjs';
 import {vanNuysAirport,airportStops} from '../dist/van-nuys-airport-plan.mjs';
 import {airwolfHome,airwolfStop} from '../dist/airwolf-plan.mjs';
+import {cartoonVehicleStops} from '../dist/cartoon-vehicles-plan.mjs';
 import {houseOfBilliards,insideHouseOfBilliards} from '../dist/house-of-billiards-plan.mjs';
 import {blockbusterVideo,insideBlockbusterVideo} from '../dist/blockbuster-video-plan.mjs';
 import {insideAnimationStudio} from '../dist/animation-studio-plan.mjs';
@@ -204,7 +205,7 @@ function harness(){
  const window=element('window');window.matchMedia=()=>({matches:false});window.self=window.top=window;
  const document=element('document');document.createElement=()=>element();document.hidden=false;document.activeElement=canvas;
  const location=new URL('https://example.test/');
- const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,...hayvenhurstReveal,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,montanaBank,montanaBankInside,executiveParking,executiveParkingStops,neighborhoodStop,vanNuysAirport,airportStops,airwolfHome,airwolfStop,insideCornerOffice,roofServiceLanding,
+ const ctx={...travel,...plan,...driving,...nature,...modern,...tower,...district,...castleArcade,...castleGrounds,...hayvenhurstReveal,T,deloreanHome,deloreanStop,archiveViews,isOnMallRoof,insideTowerRecords,insideAnimationStudio,gelsonsMarket,gelsonsInside,montanaBank,montanaBankInside,executiveParking,executiveParkingStops,neighborhoodStop,vanNuysAirport,airportStops,airwolfHome,airwolfStop,cartoonVehicleStops,insideCornerOffice,roofServiceLanding,
   movieStops,movieById,filmObstacle,publicPhones,christmasCourt,holidayObstacle,modernChristmasCourt,modernNorthernCourt,modernChristmasDisplay,modernHolidayObstacle,houseOfBilliards,insideHouseOfBilliards,blockbusterVideo,insideBlockbusterVideo,protectorStop,nearProtector,camarilloExit,freewayDeck,freewayPassageCeiling,
   imperialRooftop,imperialRooftopHeight,imperialRooftopStop,imperialGloveStop,
   retailLandmarks:[...northRetailSites,...neighborhoodRetailStores],northRetailCeiling,

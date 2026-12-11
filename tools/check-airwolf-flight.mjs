@@ -47,7 +47,7 @@ function assertRotorClear(car){
 }
 
 const airwolfSlot=fleetHomes.findIndex(home=>home.profile==='Airwolf');
-assert.equal(fleetHomes.length,56,'The current fleet remains intact');
+assert.equal(fleetHomes.length,58,'The current fleet remains intact');
 assert.equal(airwolfSlot,47,'Airwolf keeps its original stable discovery slot');
 assert.equal(fleetHomes[airwolfSlot].id,airwolfHome.id);
 assert.equal(fleetHomes.filter(h=>h.profile==='DeLorean').length,1);
@@ -224,4 +224,4 @@ for(const modern of [false,true])for(const fixture of fixtureCases){
  near(car.y,fixture.y,'The vehicle retains its actual height at '+fixture.name);parkFixtureStops++;
 }
 worldDamage.setEra(originalEra);
-console.log(`Airwolf flight passed: 56 stable slots, cabin access, airport taxi, hover/rise/steer/descend/land/exit in all three eras, runway/garage roofs, rotor/tail collision, 70 m ceiling at all three rise tiers, immediate descent, Executive Tower collision and bypass, unchanged DeLorean 120 m ceiling, ${bridgeLandings} river-span landings, ${bridgeRailStops} real guardrail stops and ${parkFixtureStops} Genesta fixture stops.`);
+console.log(`Airwolf flight passed: 58 stable slots, cabin access, airport taxi, hover/rise/steer/descend/land/exit in all three eras, runway/garage roofs, rotor/tail collision, 70 m ceiling at all three rise tiers, immediate descent, Executive Tower collision and bypass, unchanged DeLorean 120 m ceiling, ${bridgeLandings} river-span landings, ${bridgeRailStops} real guardrail stops and ${parkFixtureStops} Genesta fixture stops.`);

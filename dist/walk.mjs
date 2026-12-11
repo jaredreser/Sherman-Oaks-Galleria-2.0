@@ -53,6 +53,7 @@ import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInsi
 import {vanNuysAirport,airportStops} from './van-nuys-airport-plan.mjs';
 import {airportHouse,airportHouseCeiling} from './airport-house-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
+import {cartoonVehicleStops} from './cartoon-vehicles-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
 import {stCyril} from './st-cyril-plan.mjs';
 import {mcgeesStorage} from './mcgees-storage-plan.mjs';
@@ -637,7 +638,7 @@ const hayvenhurstMailboxStop={id:'hayvenhurst-mailbox',name:'Hayvenhurst mailbox
  height:-.11,level:0,pitch:-.06,fov:64,outdoor:true,regional:true,shared:true};
 const boulevardViews=[venturaDiningStop,...boulevardParcels.map(site=>site.visitorStop),
  ...places.filter(p=>['intersection','valley-center','valley-office-plaza','valley-executive-tower'].includes(p.id)),
- modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...fashionSquareStops,...airportStops,...basinStops,...regionalAccessStops,genestaPark.visitorStop,airwolfStop,twentyVideo.visitorStop,hayvenhurstRanch.visitorStop,hayvenhurstEndHouse.visitorStop,hayvenhurstMailboxStop,airportHouse.visitorStop];
+ modernPlaces.find(p=>p.id==='modern-corner'),retrowaveHorizon,imperialTowerStop,imperialRooftopStop,imperialGloveStop,...executiveParkingStops,neighborhoodStop,...northRetailStops,...neighborhoodRetailStops,...valleyCollegeStops,...fashionSquareStops,...airportStops,...basinStops,...regionalAccessStops,genestaPark.visitorStop,airwolfStop,...cartoonVehicleStops,twentyVideo.visitorStop,hayvenhurstRanch.visitorStop,hayvenhurstEndHouse.visitorStop,hayvenhurstMailboxStop,airportHouse.visitorStop];
 function projectView(){
  if(!camera)return;
  camera.fov=walkFov;
@@ -935,7 +936,7 @@ function changeFinish(finish,bookmark=false){
   }
   if(driving>=0){const car=cars[driving];[x,z]=world([car.x,car.z]);eyeY=y=car.y;yaw=car.yaw}
   else settleEraPose();
-  const sharedView=onTowerRoof(...grid([x,z]))||imperialRooftopHeight(...grid([x,z]),y)===imperialRooftop.height||inTowerLobby(...grid([x,z]))||viewId===towerEntranceStop.id||viewId===retrowaveHorizon.id||places.some(p=>p.id===viewId&&p.shared);
+  const sharedView=onTowerRoof(...grid([x,z]))||imperialRooftopHeight(...grid([x,z]),y)===imperialRooftop.height||inTowerLobby(...grid([x,z]))||viewId===towerEntranceStop.id||viewId===retrowaveHorizon.id||cartoonVehicleStops.some(p=>p.id===viewId)||places.some(p=>p.id===viewId&&p.shared);
   if(!sharedView){
    walkFov=69;lensShift=0;leavingPhoto=false;projectView();
    if(in2000s())viewId=modernPlaces.reduce((best,p)=>Math.hypot(...p.p.map((v,i)=>v-grid([x,z])[i]))<Math.hypot(...best.p.map((v,i)=>v-grid([x,z])[i]))?p:best,modernPlaces[0]).id;
@@ -2143,6 +2144,7 @@ changeTime(settings.get('time')||root.dataset.initialTime);
 const initialFinish=settings.get('finish')||root.dataset.initialFinish||'1980s';
 changeFinish(['1990s','photo'].includes(initialFinish)?'photo':['2000s','modern'].includes(initialFinish)?'modern':'brick');
 function linkedPlace(id){
+ const cartoon=cartoonVehicleStops.find(p=>p.id===id);if(cartoon)return cartoon;
  if(id===hayvenhurstMailboxStop.id)return hayvenhurstMailboxStop;
  if(id===retrowaveHorizon.id)return retrowaveHorizon;
  if(id===modernChristmasCourt.id&&timeChoice.value==='xmas')return modernChristmasCourt;
@@ -2202,6 +2204,10 @@ function openStillViews(){
    notice.textContent='Castle Park’s castle and miniature-golf gardens need WebGL. The Region map shows its location. Inside the castle, Arcade lineup lets you browse both decades and play Felix pinball or Thunder Blade.';return;
   }
   if(viewId===towerRoofStop.id||viewId===towerLobbyStop.id||viewId===towerEntranceStop.id){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The tower elevator and bird’s-eye view need WebGL. Use the view selector to return to the Galleria or outside.';return}
+  if(cartoonVehicleStops.some(p=>p.id===viewId)){
+   still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
+   notice.textContent='The Flintstones and Jetsons cars on the top north-garage roof need the 3D view. The visitor guide explains where to find them and how to drive or fly.';return;
+  }
   const retrowave=timeChoice.value==='retrowave';
   const skyFile=timeChoice.value==='xmas'?null:$((retrowave?'retro-':'sky-')+viewId+'-files');
   const skyEras=(retrowave?skyFile?.dataset.retroEras:skyFile?.dataset.skyEras)?.split(' ')||[],skyRow=skyEras.indexOf(finishChoice.value);

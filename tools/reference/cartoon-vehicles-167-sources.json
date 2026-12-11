@@ -1,0 +1,26 @@
+{
+  "release": 167,
+  "purpose": "Visual reference for original procedural vehicle geometry; no source image is shipped in the game.",
+  "references": [
+    {
+      "vehicle": "Jetsons family car",
+      "page": "https://www.revistagq.com/la-buena-vida/articulo/mejores-coches-series-animacion-dibujos",
+      "image": "https://media.revistagq.com/photos/5f2197f23c95260b5c5add03/master/w_1600%2Cc_limit/supersonicos.jpg",
+      "features": [
+        "Green flying body",
+        "Bubble canopy",
+        "Family seating"
+      ]
+    },
+    {
+      "vehicle": "Flintstones family car",
+      "page": "https://www.nordbayern.de/kultur/yabba-dabba-dooo-50-jahre-fred-feuerstein-im-fernsehen-1.5299542",
+      "image": "https://images.nordbayern.de/image/contentid/policy%3A1.5299541%3A1506653106/OBJ5057934_1.JPG?%24p%24f%24h%24m%24w=2afb268&f=1%3A1&h=1400&m=FIT&w=1400",
+      "features": [
+        "Red wooden frame",
+        "Pale hide canopy",
+        "Broad stone rollers"
+      ]
+    }
+  ]
+}

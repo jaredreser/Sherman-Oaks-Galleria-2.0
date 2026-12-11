@@ -126,7 +126,7 @@ function fixture({failure=null}={}){
  const fresh=createExplorationProgress({catalog:explorationCatalog,storage:f.storage});
  assert.equal(fresh.snapshot().totalFound,0);assert.equal(fresh.snapshot().percent,0);assert.deepEqual(fresh.snapshot().unlockedVehicles,[]);
  const cars=fleetHomes.map(home=>({...createDriveState(home),available:fresh.isVehicleUnlocked(home.id||(home.profile==='DeLorean'?'delorean':null))}));
- assert.equal(cars.filter(car=>car.available).length,40);assert.equal(cars.filter(car=>!car.available).length,16);
+ assert.equal(cars.filter(car=>car.available).length,42);assert.equal(cars.filter(car=>!car.available).length,16);
  for(const reward of vehicleUnlockSteps)assert.equal(fresh.isVehicleUnlocked(reward.id),false,reward.id+' returns to its milestone gate');
  const freshDamage=createWorldDamage({...damageOptions,storage:f.storage});
  assert.equal(freshDamage.stats.storedCells,0);assert.deepEqual(createTimeTravelState(),{era:'brick',switches:0,unlocked:false});
@@ -146,4 +146,4 @@ for(const failure of ['storage','history','reload']){
  f.worldDamage.setEra('brick');f.worldDamage.carveSegment({...pose,z:240},{...pose,x:160,z:240},body);
  assert(f.worldDamage.flush(),'A failed restart releases the damage save lock');f.worldDamage.dispose();
 }
-console.log('New game passed: scoped four-key clear, raw rollback, storage/history/reload failures, one-shot preferences, unchanged unrelated data, arcade-close ordering, duplicate protection, suppressed delayed/unload saves, 1980s/day arrival, clean discoveries, forty available vehicles and sixteen locked rewards, all-era scenery and time-travel reset.');
+console.log('New game passed: scoped four-key clear, raw rollback, storage/history/reload failures, one-shot preferences, unchanged unrelated data, arcade-close ordering, duplicate protection, suppressed delayed/unload saves, 1980s/day arrival, clean discoveries, forty-two available vehicles and sixteen locked rewards, all-era scenery and time-travel reset.');

@@ -1,0 +1,176 @@
+{
+  "release": 167,
+  "status": "PASS",
+  "baseline": {
+    "siteVersion": 166,
+    "siteCommit": "163bf30d1c5c323a40d2d639ff435f67b8c7af69",
+    "githubCommit": "b6ac1be3dac66a07d3e9d7c58e97baf9353004c4",
+    "sharedFilesIdentical": 1103
+  },
+  "placement": {
+    "structure": "North parking structure",
+    "deck": "Highest roof deck",
+    "heightMetres": 11.64,
+    "vehicles": [
+      {
+        "id": "flintstones-car",
+        "fleetSlot": 56,
+        "grid": [
+          27,
+          -136
+        ],
+        "facing": "South into the roof aisle",
+        "canFly": false
+      },
+      {
+        "id": "jetsons-car",
+        "fleetSlot": 57,
+        "grid": [
+          63,
+          -136
+        ],
+        "facing": "South into the roof aisle",
+        "canFly": true,
+        "flightCeilingMetres": 70
+      }
+    ],
+    "eras": [
+      "1980s",
+      "1990s",
+      "2000s"
+    ],
+    "availability": "Usable on discovery; no added milestone threshold",
+    "fleet": 58,
+    "initiallyAvailable": 42,
+    "lockedRewards": 16
+  },
+  "models": {
+    "flintstones": {
+      "meshes": 1,
+      "triangles": 3528,
+      "geometryBytes": 285768,
+      "features": [
+        "Two full-width stone rollers",
+        "Red timber frame",
+        "Ivory hide canopy",
+        "Open footwell",
+        "Benches and steering"
+      ]
+    },
+    "jetsons": {
+      "meshes": 3,
+      "triangles": 4148,
+      "geometryBytes": 294516,
+      "features": [
+        "Green oval saucer",
+        "Cream rim",
+        "Transparent bubble canopy",
+        "Visible front and rear seats",
+        "Fins and exhaust",
+        "Three retractable landing supports"
+      ]
+    },
+    "resources": {
+      "totalMeshes": 4,
+      "totalTriangles": 7676,
+      "totalGeometryBytes": 580284,
+      "newGlassMaterials": 1,
+      "newTextures": 0,
+      "newLights": 0,
+      "independentAnimationLoops": 0
+    }
+  },
+  "checks": [
+    {
+      "command": "node tools/check-cartoon-vehicle-models.mjs",
+      "status": "PASS",
+      "coverage": "Finite actual geometry, body envelopes, ground contact, shared opaque material, open footwell and stone-roller rays, raised transparent dome and real seating. 400 gear updates preserve resource identities and geometry hashes."
+    },
+    {
+      "command": "node tools/check-cartoon-vehicle-driving.mjs",
+      "status": "PASS",
+      "movementFrames": 10353,
+      "roofDescentFrames": 7200,
+      "parkedBodySamples": 150,
+      "pedestrianApproachSamples": 294,
+      "doors": 6,
+      "jetsonsRoofLandings": 3,
+      "coverage": "All three eras, clear roof approaches, Flintstones bay-to-aisle drive, continuous descent through four ramps to the west ground exit with normal controls and no teleport/fall, ground exit/reentry, Jetsons flight/steering/braking/descent/landing/reentry, cap70 at all three rise tiers, tall-tower stop and bypass, DeLorean120."
+    },
+    {
+      "command": "node tools/check-cartoon-vehicle-discovery.mjs",
+      "status": "PASS",
+      "vehicleEraCases": 6,
+      "coverage": "56 stable old identities, new slots56/57, correct roof vs wrong floor, wilderness exclusion, two-metre drive credit, save/reload/reset, both cartoon entries retain time lock and DeLorean entry still unlocks."
+    },
+    {
+      "command": "node tools/check-vehicle-unlock-flow.mjs",
+      "status": "PASS",
+      "controllerChecks": 14,
+      "specialtyBookmarks": 22,
+      "coverage": "Actual controllers/models, 42 starters and16 locked rewards, all16 announcements, moved cars, occupied-space delays, portals/era/wilderness/reset; both cartoon bookmarks preserve viewId, URL hash, era query and exact roof pose through brick-modern-brick."
+    },
+    {
+      "command": "node tools/check-new-game.mjs",
+      "status": "PASS",
+      "coverage": "Existing complete reset transaction and fresh42 available/16 locked fleet."
+    },
+    {
+      "command": "node tools/check-airwolf-flight.mjs",
+      "status": "PASS",
+      "coverage": "Expanded58 fleet, stable Airwolf slot47, helicopter70m cap, detailed rotor/tail collision and DeLorean120m."
+    },
+    {
+      "command": "node tools/check-imperial-roof-flight.mjs",
+      "status": "PASS",
+      "movementFrames": 3971,
+      "pedestrianSamples": 2124,
+      "bodyProbes": 3948,
+      "rotorProjections": 2304
+    },
+    {
+      "command": "node tools/check-vehicle-obstacle-index.mjs",
+      "status": "PASS",
+      "differentialCases": 236600,
+      "fleet": 58,
+      "coverage": "Every current vehicle, heights, cell edges, rotor, margins, moved vehicles and availability/ghost flags against original exact collision scan."
+    },
+    {
+      "command": "node tools/check-time-travel-flow.mjs --startup-only",
+      "status": "PASS",
+      "bootstrapCases": 16
+    },
+    {
+      "command": "node --check on changed JavaScript modules; git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "visualReview": {
+    "method": "Actual production scene exported and rendered through native GLES; approximate lighting, not browser rendering.",
+    "era": "1980s",
+    "lighting": "Day",
+    "views": [
+      "north-roof-cartoons",
+      "flintstones-car",
+      "flintstones-car-side",
+      "jetsons-car",
+      "jetsons-car-side"
+    ],
+    "preview": "tools/reference/cartoon-vehicles-167-preview.png",
+    "reviewed": "Both distinct vehicles sit correctly on top deck with visible clearance to guards and aisle. Flintstones rollers/frame/canopy and Jetsons saucer/bubble/seats/supports are visible.",
+    "renderGeometrySHA256": "4f1bd97701f67cbe5a252b0a063330da4f601577e8a8054852250458a1b68dd1",
+    "renderSceneSHA256": "dfb7fc208182a82025db145dfeac22258369a2708da7b9da994d09ae038653f0",
+    "currentModelAndPlacementFilesMatchReviewedSnapshot": true
+  },
+  "browserReview": {
+    "status": "PASS with rendering limit",
+    "bookmark": "#jetsons-car",
+    "observedLocation": "North garage roof",
+    "guide": "Both new cars, their top-roof location, availability and shared flight controls visible in the actual visitor guide.",
+    "limit": "Preview browser has WebGL disabled. It displayed the intended fallback; driving was verified in production-code simulations and appearance in native scene renders."
+  },
+  "limitations": [
+    "Native lighting and shadows are approximate.",
+    "No physical-device browser frame-rate, GPU or crash-stability claim."
+  ]
+}

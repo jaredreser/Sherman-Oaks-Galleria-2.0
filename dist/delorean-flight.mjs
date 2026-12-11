@@ -61,6 +61,7 @@ import {losEncinosFlightHeight,losEncinosRoofHeight} from './los-encinos-plan.mj
 import {vehicleRamp} from './vehicle-ramp-plan.mjs';
 import {worldDamage} from './world-damage.mjs';
 import {createFlightHeightIndex} from './flight-height-index.mjs';
+import {jetsonsFlightCeiling} from './cartoon-vehicles-plan.mjs';
 
 // Flight uses compact footprint/height queries, not per-frame mesh raycasts.
 // Elevated structures are conservative solid columns: aircraft must leave
@@ -246,8 +247,9 @@ function footprint(car,x,z,yaw,body){
  // The BTTF hover wheels extend beyond the normal driving body.
  // The shared flight dynamics limit pitch and bank to .12 radians. Include
  // the hull's horizontal displacement under that tilt in its air envelope.
- const tiltMargin=body.mainRotor?body.height*Math.sin(.12):0;
- const length=body.halfLength+tiltMargin,width=body.mainRotor?body.halfWidth+tiltMargin:Math.max(body.halfWidth,1.32),points=[];
+ const tiltEnvelope=body.mainRotor||body.flightTiltEnvelope;
+ const tiltMargin=tiltEnvelope?body.height*Math.sin(.12):0;
+ const length=body.halfLength+tiltMargin,width=tiltEnvelope?body.halfWidth+tiltMargin:Math.max(body.halfWidth,1.32),points=[];
  const rows=body.mainRotor?Math.max(2,Math.ceil(length/1.1)):2;
  for(let row=-rows;row<=rows;row++)for(const side of [-1,0,1]){
   const along=row*length/rows,across=side*width;
@@ -369,6 +371,8 @@ function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
 }
 const result=(car,ok,message)=>({ok,mode:car.flightMode||'drive',message});
 const isAirwolf=car=>car.profile==='Airwolf'||car.vehicleId==='airwolf';
+const isJetsons=car=>car.profile==='Jetsons car'||car.vehicleId==='jetsons-car';
+export const flightCeilingFor=car=>isAirwolf(car)?airwolfFlightCeiling:isJetsons(car)?jetsonsFlightCeiling:flightCeiling;
 // Helicopter momentum is independent of nose direction. Clear it whenever a
 // parked aircraft is moved or reset, so a later takeoff cannot inherit a glide.
 export function resetAirwolfMotion(car){
@@ -394,7 +398,7 @@ export function toggleFlight(car,blocked,modern,body,groundAt,wilderness=false){
  if(car.y<-.18||floor>car.y+.28||!airClear(car,car.x,car.z,car.y+.30,car.yaw,blocked,modern,body,.01,wilderness)){
   return result(car,false,'Drive into open sky before engaging hover.');
  }
- car.flightMode='hover';car.hoverTarget=Math.min(isAirwolf(car)?airwolfFlightCeiling:flightCeiling,Math.max(car.y,floor)+1.20);
+ car.flightMode='hover';car.hoverTarget=Math.min(flightCeilingFor(car),Math.max(car.y,floor)+1.20);
  car.airborne=false;car.flightTakeoff=true;car.verticalSpeed=0;car.landedOffroad=false;car.flightStatus='Hover engaging';
  if(isAirwolf(car))resetAirwolfMotion(car);
  return result(car,true,'Hover engaged. R rises, C descends, and F lands.');
@@ -402,6 +406,7 @@ export function toggleFlight(car,blocked,modern,body,groundAt,wilderness=false){
 
 export function advanceFlight(car,controls,dt,blocked,modern,body,groundAt,wilderness=false){
  if(isAirwolf(car))return advanceAirwolfFlight(car,controls,dt,blocked,modern,body,groundAt,wilderness);
+ const ceiling=flightCeilingFor(car);
  if(controls.rise&&car.flightMode==='landing'){
   car.flightMode='hover';car.hoverTarget=car.y;car.verticalSpeed=0;
  }
@@ -424,7 +429,7 @@ export function advanceFlight(car,controls,dt,blocked,modern,body,groundAt,wilde
  const floor=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
  if(landing)car.hoverTarget=landing.y;
  else{
-  car.hoverTarget=clamp((car.hoverTarget??car.y)+rise*6.2*liftScale*dt,Math.min(flightCeiling,floor+.52),flightCeiling);
+  car.hoverTarget=clamp((car.hoverTarget??car.y)+rise*6.2*liftScale*dt,Math.min(ceiling,floor+.52),ceiling);
  }
  const error=car.hoverTarget-car.y;
  const desired=clamp(error*(landing?2.3:3.8),landing?-3.8:-6.2*liftScale,7*liftScale);
@@ -433,7 +438,7 @@ export function advanceFlight(car,controls,dt,blocked,modern,body,groundAt,wilde
  if(error*(car.hoverTarget-nextY)<0){nextY=car.hoverTarget;car.verticalSpeed=0}
  if(Math.abs(error)<.001&&Math.abs(car.verticalSpeed)<.002){nextY=car.hoverTarget;car.verticalSpeed=0}
  const minY=landing?landing.y:Math.min(car.y,floor+.52);
- nextY=clamp(nextY,minY,flightCeiling);
+ nextY=clamp(nextY,minY,ceiling);
  // A car begins pitched on a road grade. Lift in place until the entire
  // folding-wheel footprint clears that slope, then permit level flight.
  // This allowance applies only to vertical startup, never horizontal travel.
@@ -462,9 +467,12 @@ export function advanceFlight(car,controls,dt,blocked,modern,body,groundAt,wilde
   car.flightMode='drive';car.flightBlend=0;car.flightTakeoff=false;car.verticalSpeed=0;car.hoverTarget=null;
   car.airborne=false;car.landedOffroad=false;car.flightStatus='Driving';return;
  }
- if(stopped)car.flightStatus=Number.isFinite(footprintFloor(car,nx,nz,nextYaw,modern,body,wilderness))?'Rise to clear the obstacle':'Map edge';
+ if(stopped){
+  const obstacleHeight=footprintFloor(car,nx,nz,nextYaw,modern,body,wilderness);
+  car.flightStatus=!Number.isFinite(obstacleHeight)?'Map edge':obstacleHeight+.52>=ceiling?'Fly around the tall obstacle':'Rise to clear the obstacle';
+ }
  else if(landing)car.flightStatus='Landing';
- else if(car.y>=flightCeiling-.02&&controls.rise)car.flightStatus='Maximum altitude';
+ else if(car.y>=ceiling-.02&&controls.rise)car.flightStatus=isJetsons(car)?'Maximum altitude · 230 ft':'Maximum altitude';
  else if(!(car.flightStatus||'').startsWith('Move over')||gas||controls.rise||controls.descend||turn)
   car.flightStatus=Math.abs(car.speed)>.4?'Flying':'Hover';
 }

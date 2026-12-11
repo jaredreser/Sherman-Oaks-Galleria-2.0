@@ -97,7 +97,7 @@ function land(car,era,blocked=clear,wilderness=false){
 
 assert.equal(toggleVehicleFlight,toggleDeLoreanFlight,'Legacy DeLorean flight entry point remains exact');
 assert.equal(fleetHomes.indexOf(deloreanHome),33);assert.equal(fleetHomes.findIndex(home=>home.profile==='Airwolf'),47);
-assert.equal(fleetHomes.length,56,'The rooftop does not add, replace or reorder vehicles');
+assert.equal(fleetHomes.length,58,'The current fleet includes both new cartoons without replacing the prior aircraft');
 const originalEra=worldDamage.activeEra;
 for(const era of eras){
  worldDamage.setEra(era.damage);

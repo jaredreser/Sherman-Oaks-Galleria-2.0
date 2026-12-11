@@ -22,6 +22,7 @@ import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 import {explorationCatalog,createExplorationObserver,vehicleProgressId} from '../dist/exploration-catalog.mjs';
 import {vehicleUnlockSteps,vehicleUnlockThreshold} from '../dist/vehicle-unlocks.mjs';
 import {vehicleCurbSpots} from '../dist/vehicle-curb-plan.mjs';
+import {cartoonVehicleStops} from '../dist/cartoon-vehicles-plan.mjs';
 import {movieStops,movieById,filmObstacle} from '../dist/movie-locations.mjs';
 import {movieVehicleStops} from '../dist/movie-vehicles-plan.mjs';
 import {deloreanHome,deloreanStop} from '../dist/delorean.mjs';
@@ -59,7 +60,7 @@ function extract(marker,arrow=false){
 }
 const names=['isFlying','showCar','syncVehicleUnlocks','nearbyCar','park','otherObstacle','screenPortal',
  'enterWilderness','leaveWilderness','returnToTrail','changeFinish','recordDiscovery','updateProgress',
- 'walkHeight','settleEraPose','legacyPlace','onTowerRoof','inTowerLobby','setTowerCabin','syncTimeControls'];
+ 'walkHeight','settleEraPose','legacyPlace','onTowerRoof','inTowerLobby','setTowerCabin','syncTimeControls','updateBookmark'];
 const bindings=['vehicleId','cars','vehicleObstacles','pendingVehicleAnnouncements'].map(name=>{
  const line=source.match(new RegExp('^const '+name+'=[^\\n]+$','m'))?.[0];assert(line,'Missing production '+name+' initialization');
  return line.replace('const '+name+'=','globalThis.'+name+'=');
@@ -81,6 +82,8 @@ function storage(initial){let value=initial;return {getItem:()=>value??null,setI
 function harness(saved=storage()){
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:saved}),scene=new T.Scene(),motors=createMotorcars(scene);
  allScenes.push(scene);const elements=new Map(),announcements=[],notices=[],classes=new Set();
+ const location=new URL('https://galleria.example/?finish=1980s'),page={};page.self=page;page.top=page;
+ const history={state:{},replaceState(state,_title,next){this.state=state;location.href=new URL(next,location.href).href}};
  const element=id=>{
   if(!elements.has(id))elements.set(id,{value:'',hidden:false,disabled:false,onclick:null,querySelector:key=>element(id+key),setAttribute:noop});
   return elements.get(id);
@@ -89,7 +92,7 @@ function harness(saved=storage()){
   T,progress,discoveryObserver:createExplorationObserver(progress),vehicleUnlockThreshold,motors,scene,createVehicleObstacleIndex,
   movieStops,movieById,filmObstacle,deloreanHome,deloreanStop,archiveViews,resetAirwolfMotion,
   holidayObstacle,modernHolidayObstacle,encinoOakGroundBlocked,losEncinosGroundBlocked,vanNuysAirport,
-  imperialRooftop,imperialRooftopHeight,
+  imperialRooftop,imperialRooftopHeight,cartoonVehicleStops,URL,window:page,location,history,
   $:element,document:{hidden:false},root:{dataset:{},querySelectorAll:()=>[],classList:{toggle(name,on){on?classes.add(name):classes.delete(name)}}},
   finishChoice:element('finish-choice'),timeChoice:element('time-choice'),eraButtons:[],
   timeTravel:travel.createTimeTravelState('brick'),driving:-1,carNearby:-1,ready:true,restartingGame:false,
@@ -106,7 +109,7 @@ function harness(saved=storage()){
   panel:{open:false,close(){this.open=false}},wheel:{clear:noop},canvas:{focus:noop},redrawStill:null,
   roofPlaces:[roof.roofAccess,roof.roofSkylight],
   releaseMovement:noop,stopGymRope:noop,stopTowerRide:noop,closeArcadeGames:noop,leaveBike:noop,syncBike:noop,settleRampForEra:noop,
-  projectView:noop,updateLabels:noop,updateBookmark:noop,
+  projectView:noop,updateLabels:noop,
   travelNotice(...copy){notices.push(copy)},
  };
  ctx.inWilderness=()=>ctx.timeTravel.era==='wilderness';ctx.in2000s=()=>ctx.timeTravel.era==='modern';
@@ -140,7 +143,7 @@ function assertLocked(h){
 function stopFor(slot){
  const home=fleetHomes[slot];if(home.profile==='DeLorean')return deloreanStop;
  if(home.id==='airwolf')return airwolfStop;
- return movieVehicleStops.find(stop=>stop.vehicleId===home.id)||{id:'vehicle-'+home.id,vehicleId:home.id,
+ return cartoonVehicleStops.find(stop=>stop.vehicleId===home.id)||movieVehicleStops.find(stop=>stop.vehicleId===home.id)||{id:'vehicle-'+home.id,vehicleId:home.id,
   p:home.p,target:[home.p[0],home.p[1]+1],height:home.y??0,level:0,pitch:0,outdoor:true,shared:true};
 }
 function assertArrival(h,slot){
@@ -149,10 +152,10 @@ function assertArrival(h,slot){
  assert(!h.flow.otherObstacle(gx,gz,h.ctx.y,.12),'Vehicle bookmark arrival must have clear actual walking space');
  assert.equal(h.ctx.driving,-1,'A bookmark never enters the vehicle automatically');
 }
-const h=harness();assert.equal(h.ctx.cars.filter(car=>car.available).length,40);
-assert.equal(fleetHomes.filter((_home,slot)=>h.motors.vehicleAt(slot).visible).length,40);assertLocked(h);
+const h=harness();assert.equal(h.ctx.cars.filter(car=>car.available).length,42);
+assert.equal(fleetHomes.filter((_home,slot)=>h.motors.vehicleAt(slot).visible).length,42);assertLocked(h);
 for(const slot of rewardSlots){Object.assign(h.ctx.cars[slot],driving.createDriveState(fleetHomes[slot]));h.flow.showCar(slot)}
-assertLocked(h);check('Fresh startup shows 40 available vehicles and keeps all 16 reward physics/render gates closed after resets');
+assertLocked(h);check('Fresh startup shows 42 available vehicles, including both rooftop cartoons, and keeps all 16 reward physics/render gates closed after resets');
 
 // A pending restart cannot discover its current scene, save new progress or
 // reveal/announce an earned vehicle while the old document is departing.
@@ -192,10 +195,25 @@ for(let index=0;index<vehicleUnlockSteps.length;index++){
  assert.equal(h.announcements.length,index+1);assert.equal(h.announcements[index].id,step.id);
  h.flow.syncVehicleUnlocks();assert.equal(h.announcements.length,index+1,'Repeated paints cannot repeat announcements');assertLocked(h);
 }
-assert.equal(h.ctx.cars.filter(car=>car.available).length,56);check('All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats');
+assert.equal(h.ctx.cars.filter(car=>car.available).length,58);check('All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats');
 
 for(const slot of specialSlots){assert(h.flow.go(stopFor(slot),false),fleetHomes[slot].name+' unlocked bookmark succeeds');assertArrival(h,slot)}
-check('All twenty specialty bookmarks, including non-ghost A-Team, Airwolf and DeLorean, reach their actual curb doors');
+check('All twenty-two specialty bookmarks, including both rooftop cartoons and the twenty curb vehicles, reach their actual doors');
+for(const stop of cartoonVehicleStops){
+ const rooftop=harness(),slot=fleetHomes.findIndex(home=>home.id===stop.vehicleId);
+ assert(rooftop.flow.go(stop),'The rooftop bookmark starts in the 1980s');
+ const pose=[rooftop.ctx.x,rooftop.ctx.z,rooftop.ctx.y];assert.equal(rooftop.ctx.y,stop.height);
+ assert.equal(rooftop.ctx.location.hash,'#'+stop.id);
+ for(const [era,year] of [['modern','2000s'],['brick','1980s']]){
+  assert(rooftop.flow.changeFinish(era,true),'The rooftop bookmark can change to '+year);
+  assert.equal(rooftop.ctx.viewId,stop.id,'Shared cartoon bookmark keeps its view identity across eras');
+  assert.equal(rooftop.ctx.location.hash,'#'+stop.id,'The actual bookmark writer keeps the cartoon URL hash');
+  assert.equal(rooftop.ctx.location.searchParams.get('finish'),year);
+  assert.deepEqual([rooftop.ctx.x,rooftop.ctx.z,rooftop.ctx.y],pose,'Era changes retain the actual top-deck arrival');
+  assertArrival(rooftop,slot);
+ }
+}
+check('Both cartoon bookmarks retain their view ID, URL hash, roof height and actual door through 1980s to 2000s to 1980s');
 {
  const slot=fleetHomes.findIndex(home=>home.id==='a-team-van'),car=h.ctx.cars[slot],home={...car},ordinary={...h.ctx.cars[0]};
  Object.assign(h.ctx.cars[0],{x:home.x,z:home.z,y:home.y,yaw:home.yaw});h.flow.showCar(0);
@@ -283,7 +301,7 @@ check('Migrated saved progress immediately opens its ten earned vehicles and ann
 assert.deepEqual(await hashes(),before,'Controller or geometry sources changed during the focused flow check');
 globalThis.document=oldDocument;
 const result={release:165,status:'PASS',sourceFiles:before,checks:checks.length,details:checks,
- startup:{available:40,locked:16},milestones:16,lockedBookmarks:16,specialBookmarks:20,curbHomes:vehicleCurbSpots.length,
+ startup:{available:42,locked:16},milestones:16,lockedBookmarks:16,specialBookmarks:22,curbHomes:vehicleCurbSpots.length,
  actualControllers:names.concat('go','reset binding','find-car binding'),actualMotorcars:true,actualDrivingPhysics:true,
  limitations:['Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout.']};
 if(process.argv[2]){const output=path.resolve(process.argv[2]);await mkdir(path.dirname(output),{recursive:true});await writeFile(output,JSON.stringify(result,null,2)+'\n')}

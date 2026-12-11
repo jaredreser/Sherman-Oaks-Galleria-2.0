@@ -7,7 +7,7 @@ const rows=[
  ['props','Movie props','Look closely at movie details in the 1980s and 1990s.'],
  ['eggs','Easter eggs','Play the arcade games, follow the bicycle trail, and investigate the rooftop mixtape and other surprises.'],
  ['cars','Vehicles driven','Drive each different vehicle a short distance.'],
- ['specials','Specialty vehicles','Collect exploration rewards along Ventura outside the Galleria, then take each for a drive or flight.'],
+ ['specials','Specialty vehicles','Find reward vehicles along Ventura and the two cartoon cars on the top north-garage roof, then take each for a drive or flight.'],
  ['travel','Time travel and portals','Visit each era and cross the theater’s unusual screen.']
 ];
 const eraLabels={brick:'1980s',photo:'1990s',modern:'2000s',wilderness:'1880s'};
@@ -136,8 +136,8 @@ export function createProgressUI({button,content,catalog={},regions=[],onStartNe
  const vehicleRewards=section('progress-vehicle-heading','Vehicle rewards');
  const vehicleCount=element('strong','progress-reward-count'),nextVehicle=element('p','progress-reward-next');
  vehicleRewards.append(vehicleCount,nextVehicle,
-  element('p','progress-category-hint','A special vehicle unlocks every 5% explored, with all sixteen rewards available by 80%. Four starter vehicles are already available.'),
-  element('p','progress-category-hint','Find your collection along the Ventura curb in front of the Galleria, mostly between Sepulveda and the 405.'));
+  element('p','progress-category-hint','A special vehicle unlocks every 5% explored, with all sixteen rewards available by 80%. The four Ventura starters and both rooftop cartoon cars are ready to use from the start.'),
+  element('p','progress-category-hint','Find the reward collection along the Ventura curb in front of the Galleria. The Flintstones and Jetsons cars wait on the very top deck of the north parking structure.'));
  const places=section('progress-places-heading','Explore by region');
  const activities=section('progress-activities-heading','Choose something to try');
  const checklistNodes=[],objectiveNodes=[];

@@ -6,7 +6,7 @@ const specs={
  race:{kind:'race',name:'Racing mode',action:'Racing mode',automatic:false,description:'Switch the Ferrari into racing mode for stronger acceleration, brakes and higher road speed.'},
  jump:{kind:'jump',name:'Turbo Boost',action:'Turbo Boost',automatic:false,description:'Launch KITT into a forward jump. Land before boosting again.'},
  ramp:{kind:'ramp',name:'Build a ramp',action:'Build ramp',automatic:false,description:'The A-Team van can build a driveable ramp on clear, level ground.'},
- flight:{kind:'flight',name:'Hover and fly',action:'Hover / land',automatic:false,description:'Airwolf and the DeLorean can hover, fly and land.'}
+ flight:{kind:'flight',name:'Hover and fly',action:'Hover / land',automatic:false,description:'Airwolf, the DeLorean and the Jetsons car can hover, fly and land.'}
 };
 for(const spec of Object.values(specs))Object.freeze(spec);
 const identities={

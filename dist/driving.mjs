@@ -5,6 +5,7 @@ import {airwolfHome} from './airwolf-plan.mjs';
 import {movieVehicleHomes} from './movie-vehicles-plan.mjs';
 import {hiddenVehicleHomes} from './hidden-vehicles-plan.mjs';
 import {garageLegendHomes} from './garage-legends-plan.mjs';
+import {cartoonVehicleHomes} from './cartoon-vehicles-plan.mjs';
 import {SCALE,RISE,heightAt,outer,inside} from './plan.mjs';
 import {boulevard,inRect,streetCars,anchorBounds,districtBuildings,pointInOutline,plazaBounds,plazaLink,plazaStairs} from './district-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
@@ -113,7 +114,7 @@ export const fleetHomes=[
  }),
  deloreanHome,...movieVehicleHomes,...hiddenVehicleHomes,fireTruckHome,angelyneCorvetteHome,montanaVanSpec,
  ...executiveParkedCars.map(({p,angle,tint,y},i)=>({p,y,yaw:Math.PI/2-angle,profile:i===1?'wagon':'sedan',paint:paints[tint],roof:roofs[tint],name:finishes[tint]+' executive parking '+(i===1?'wagon':'sedan')})),
- airwolfHome,...garageLegendHomes
+ airwolfHome,...garageLegendHomes,...cartoonVehicleHomes
 ].map(vehicleCurbHome);
 export function createDriveState(home=playerCarSpawn){
  return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,reverseBrake:false,profile:home.profile,name:home.name,available:home.available!==false,

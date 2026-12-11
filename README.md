@@ -1,6 +1,14 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Flintstones and Jetsons cars on the parking roof (release 167)
+
+Find **the Flintstones family car** and **the Jetsons flying car** side by side along the northern row of the **very top deck of the parking structure north of the Galleria**. Follow the garage ramps to the roof. Both are available as soon as you find them in the 1980s, 1990s and 2000s; they do not require a vehicle-reward milestone.
+
+The Flintstones car has two stone rollers, a red wooden frame, an open footwell, benches and a pale hide canopy. It uses the normal driving controls with a slower cruising speed. The Jetsons car has a bright green saucer body, a transparent bubble with visible seating, fins and three retractable landing supports. Press **Space** beside either car to enter. In the Jetsons car, **F** engages hover or landing, **R / C** change height, and the usual driving keys move and steer. Its ceiling is **230 feet (70 m)**.
+
+The fleet now contains 58 vehicles. Existing discovery IDs and all sixteen milestone rewards are preserved, and entering the Jetsons car does not grant the DeLorean's time-travel ability. The two added models use four meshes in total and no textures or extra lights. See the [validation receipt](tools/reference/cartoon-vehicles-167-checks.json) and [rooftop preview](tools/reference/cartoon-vehicles-167-preview.png). The preview renders the actual scene with approximate lighting; it is not a browser performance benchmark.
+
 ## Airwolf flight performance and height limit (release 166)
 
 Airwolf now stops climbing at **70 metres, about 230 feet**. This still leaves room to land on the Imperial rooftop helipad and collect the glove. Fly around the taller Executive Tower; the flight status explains when an obstacle is too tall to clear. The DeLorean keeps its original height limit.
