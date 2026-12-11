@@ -91,7 +91,7 @@ function harness(saved=storage()){
   imperialRooftop,imperialRooftopHeight,
   $:element,document:{hidden:false},root:{dataset:{},querySelectorAll:()=>[],classList:{toggle(name,on){on?classes.add(name):classes.delete(name)}}},
   finishChoice:element('finish-choice'),timeChoice:element('time-choice'),eraButtons:[],
-  timeTravel:travel.createTimeTravelState('brick'),driving:-1,carNearby:-1,ready:true,
+  timeTravel:travel.createTimeTravelState('brick'),driving:-1,carNearby:-1,ready:true,restartingGame:false,
   x:0,z:0,y:0,eyeY:0,yaw:0,pitch:0,viewId:null,walkFov:69,lensShift:0,leavingPhoto:false,dirty:false,
   liftY:0,towerLiftY:0,executiveLift:null,modernReturn:null,boothReturn:null,towerRide:null,
   deloreanSlot:driving.fleetHomes.findIndex(home=>home.profile==='DeLorean'),
@@ -152,6 +152,25 @@ const h=harness();assert.equal(h.ctx.cars.filter(car=>car.available).length,40);
 assert.equal(fleetHomes.filter((_home,slot)=>h.motors.vehicleAt(slot).visible).length,40);assertLocked(h);
 for(const slot of rewardSlots){Object.assign(h.ctx.cars[slot],driving.createDriveState(fleetHomes[slot]));h.flow.showCar(slot)}
 assertLocked(h);check('Fresh startup shows 40 available vehicles and keeps all 16 reward physics/render gates closed after resets');
+
+// A pending restart cannot discover its current scene, save new progress or
+// reveal/announce an earned vehicle while the old document is departing.
+{
+ const reset=harness();reset.earnTo(5);reset.ctx.restartingGame=true;
+ const before={progress:reset.progress.snapshot(),saved:reset.saved.read(),cars:JSON.stringify(reset.ctx.cars),
+  sample:reset.ctx.nextProgressSample,paint:reset.ctx.nextProgressPaint};
+ let paints=0;reset.ctx.progressUI.render=()=>{paints++};
+ assert.equal(reset.flow.recordDiscovery('eggs','roof-mixtape'),false);
+ reset.flow.updateProgress(1000);reset.flow.updateProgress(10000);
+ assert.deepEqual(reset.progress.snapshot(),before.progress);assert.equal(reset.saved.read(),before.saved);
+ assert.equal(JSON.stringify(reset.ctx.cars),before.cars);assert.equal(reset.announcements.length,0);assert.equal(paints,0);
+ assert.equal(reset.ctx.nextProgressSample,before.sample);assert.equal(reset.ctx.nextProgressPaint,before.paint);
+ assert.equal(reset.motors.vehicleAt(rewardSlots[0]).visible,false);
+ reset.ctx.restartingGame=false;reset.ctx.panel.open=true;reset.flow.updateProgress(10001);
+ assert.equal(reset.ctx.cars[rewardSlots[0]].available,true);assert.equal(reset.announcements[0].id,'ecto-1');
+ assert.equal(paints,1,'A canceled restart can resume the pending reward and journal paint');
+ check('Restart guard blocks discovery, storage, sampling, rewards and announcements; resuming preserves the earned reward');
+}
 
 // All locked reward destinations are valid visits to empty reserved spaces.
 for(const slot of rewardSlots){
@@ -262,7 +281,7 @@ const reloaded=harness(catchupStore);reloaded.flow.syncVehicleUnlocks();assert.e
 check('Migrated saved progress immediately opens its ten earned vehicles and announcements do not replay on reload');
 assert.deepEqual(await hashes(),before,'Controller or geometry sources changed during the focused flow check');
 globalThis.document=oldDocument;
-const result={release:164,status:'PASS',sourceFiles:before,checks:checks.length,details:checks,
+const result={release:165,status:'PASS',sourceFiles:before,checks:checks.length,details:checks,
  startup:{available:40,locked:16},milestones:16,lockedBookmarks:16,specialBookmarks:20,curbHomes:vehicleCurbSpots.length,
  actualControllers:names.concat('go','reset binding','find-car binding'),actualMotorcars:true,actualDrivingPhysics:true,
  limitations:['Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout.']};

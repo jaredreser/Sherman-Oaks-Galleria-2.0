@@ -11,7 +11,7 @@ export function graphicsPixelRatio(profile,devicePixelRatio){
  return Math.min(Number.isFinite(ratio)&&ratio>0?ratio:1,profile.pixelRatioCap);
 }
 
-export function createGraphicsSettings({content,button,onChange=()=>{},storage:providedStorage}){
+export function createGraphicsSettings({content,button,onChange=()=>{},storage:providedStorage,initialProfile}){
  let storage=null,persisted=false,storageFailed=false,current=graphicsProfiles[0],available=true;
  try{
   storage=providedStorage===undefined?globalThis.localStorage:providedStorage;
@@ -19,6 +19,10 @@ export function createGraphicsSettings({content,button,onChange=()=>{},storage:p
   current=graphicsProfile(saved);
   persisted=!!saved&&saved===current.id;
  }catch{storageFailed=true}
+ if(graphicsProfiles.some(profile=>profile.id===initialProfile)){
+  const previous=current;current=graphicsProfile(initialProfile);
+  if(current!==previous)persisted=false;
+ }
  const options=[...content.querySelectorAll('input[name="graphics-mode"]')];
  const status=content.querySelector('#graphics-status');
  const availability=content.querySelector('#graphics-availability');

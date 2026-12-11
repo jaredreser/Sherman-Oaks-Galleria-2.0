@@ -25,7 +25,74 @@ function erasFor(entry){
  return items(entry.eras).map(id=>eraLabels[id]).filter(Boolean).join(' · ');
 }
 
-export function createProgressUI({button,content,catalog={},regions=[]}){
+function createNewGameControls({content,element,onStartNewGame}){
+ const panel=content.closest('dialog'),scrollHost=panel||content;
+ const node=element('div','progress-new-game');
+ const trigger=element('button','progress-new-game-open','Reset game');
+ trigger.id='progress-new-game-open';trigger.type='button';
+ trigger.setAttribute('aria-controls','progress-new-game-confirmation');trigger.setAttribute('aria-expanded','false');
+ const confirmation=element('div','progress-new-game-confirmation');
+ confirmation.id='progress-new-game-confirmation';confirmation.hidden=true;confirmation.setAttribute('role','group');
+ confirmation.setAttribute('aria-labelledby','progress-new-game-heading');
+ confirmation.setAttribute('aria-describedby','progress-new-game-description progress-new-game-note');
+ const heading=element('h3','progress-new-game-heading','Start a new game?');heading.id='progress-new-game-heading';
+ const description=element('p','progress-new-game-description','This will erase your exploration progress, discoveries, collectibles, and earned vehicle unlocks in this browser. You will restart in the 1980s. This cannot be undone.');
+ description.id='progress-new-game-description';
+ const note=element('p','progress-new-game-note','Arcade records and scenery damage will also reset. Your sound, graphics, and touch-control settings will be kept.');
+ note.id='progress-new-game-note';
+ const error=element('p','progress-new-game-error');error.hidden=true;error.setAttribute('role','alert');
+ const actions=element('div','progress-new-game-actions');
+ const cancel=element('button','progress-new-game-cancel','Cancel');cancel.type='button';cancel.id='progress-new-game-cancel';
+ const confirm=element('button','progress-new-game-confirm','Start new game');confirm.type='button';confirm.id='progress-new-game-confirm';
+ actions.append(cancel,confirm);
+ const pending=element('p','progress-new-game-pending','Starting a new game…');pending.hidden=true;pending.setAttribute('role','status');
+ confirmation.append(heading,description,note,error,actions,pending);node.append(trigger,confirmation);
+ let open=false,busy=false,savedScroll=0;
+ function controls(){
+  trigger.disabled=open||busy;cancel.disabled=busy;confirm.disabled=busy;
+  confirmation.setAttribute('aria-busy',String(busy));pending.hidden=!busy;
+ }
+ function cancelNewGame({restoreFocus=true}={}){
+  // Once confirmed, the reset belongs to the controller and remains guarded
+  // until reload. Closing an unconfirmed question never invokes that handler.
+  if(!open||busy)return false;
+  open=false;confirmation.hidden=true;error.hidden=true;error.textContent='';
+  trigger.setAttribute('aria-expanded','false');controls();
+  scrollHost.scrollTop=savedScroll;
+  if(restoreFocus)trigger.focus({preventScroll:true});
+  return true;
+ }
+ function ask(){
+  if(open||busy||content.hidden||panel&&!panel.open)return;
+  savedScroll=Number.isFinite(scrollHost.scrollTop)?scrollHost.scrollTop:0;
+  open=true;confirmation.hidden=false;error.hidden=true;error.textContent='';
+  trigger.setAttribute('aria-expanded','true');controls();
+  cancel.focus({preventScroll:true});confirmation.scrollIntoView?.({block:'nearest'});
+ }
+ function failed(message){
+  busy=false;controls();
+  if(content.hidden||panel&&!panel.open){cancelNewGame({restoreFocus:false});return}
+  error.textContent=typeof message==='string'&&message.trim()?message:'A new game could not be started. Please try again.';
+  error.hidden=false;cancel.focus({preventScroll:true});error.scrollIntoView?.({block:'nearest'});
+ }
+ async function start(){
+  if(!open||busy||confirmation.hidden||content.hidden||panel&&!panel.open)return;
+  busy=true;error.hidden=true;error.textContent='';controls();
+  try{
+   const result=await onStartNewGame?.();
+   if(result?.ok===true)return;
+   failed(result?.message);
+  }catch{failed('A new game could not be started. Please try again.')}
+ }
+ trigger.addEventListener('click',ask);cancel.addEventListener('click',()=>cancelNewGame());confirm.addEventListener('click',start);
+ node.addEventListener('keydown',event=>{if(event.repeat&&(event.key==='Enter'||event.key===' '))event.preventDefault()});
+ panel?.addEventListener('cancel',event=>{if(open&&!busy){event.preventDefault();cancelNewGame()}});
+ panel?.addEventListener('close',()=>cancelNewGame({restoreFocus:false}));
+ controls();
+ return {node,cancelNewGame};
+}
+
+export function createProgressUI({button,content,catalog={},regions=[],onStartNewGame}){
  const doc=content.ownerDocument,areas=items(catalog.areas),interactions=items(catalog.interactions);
  const element=(tag,className,value)=>{
   const node=doc.createElement(tag);
@@ -118,7 +185,8 @@ export function createProgressUI({button,content,catalog={},regions=[]}){
  }
  discoveries.append(list);
  const saved=element('p','progress-save');saved.setAttribute('role','status');
- content.replaceChildren(overview,lead,note,vehicleRewards,priorities,places,activities,discoveries,saved);
+ const newGame=createNewGameControls({content,element,onStartNewGame});
+ content.replaceChildren(overview,lead,note,vehicleRewards,priorities,places,activities,discoveries,saved,newGame.node);
 
  // Build once, update text and state in place. An open checklist, its scroll
  // position and focused summary survive the regular progress repaint.
@@ -168,5 +236,5 @@ export function createProgressUI({button,content,catalog={},regions=[]}){
   reward.update(snapshot);
  }
  render();
- return {render};
+ return {render,cancelNewGame:newGame.cancelNewGame};
 }

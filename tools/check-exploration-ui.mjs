@@ -78,7 +78,15 @@ for(const [category,entries] of [['areas',explorationCatalog.areas],['interactio
 assert.equal(new Set(objectives.map(node=>node.getAttribute('data-category')+':'+node.getAttribute('data-goal'))).size,objectives.length,'Each goal appears exactly once');
 assert(details.every(node=>node.children[0].tagName==='SUMMARY'&&!node.open),'Native disclosures start collapsed');
 assert.equal(withClass('progress-category').length,5,'Hidden discoveries remain aggregate categories');
-assert(!all().some(node=>['INPUT','BUTTON','A','SELECT'].includes(node.tagName)),'The journal cannot manually complete or jump to goals');
+const newGameButtons=new Set(['progress-new-game-open','progress-new-game-cancel','progress-new-game-confirm'].map(one));
+assert(!all().some(node=>['INPUT','BUTTON','A','SELECT'].includes(node.tagName)&&!newGameButtons.has(node)),'Only the separately confirmed new-game action is interactive; journal goals cannot be completed or jumped to manually');
+assert([...newGameButtons].every(node=>node.type==='button'),'New-game actions have no implicit form submission');
+assert(one('progress-new-game-confirmation').hidden,'Destructive confirmation starts closed');
+assert.equal(one('progress-new-game-heading').textContent,'Start a new game?');
+assert.equal(one('progress-new-game-open').textContent,'Reset game');
+assert.equal(one('progress-new-game-description').textContent,'This will erase your exploration progress, discoveries, collectibles, and earned vehicle unlocks in this browser. You will restart in the 1980s. This cannot be undone.');
+assert.equal(one('progress-new-game-note').textContent,'Arcade records and scenery damage will also reset. Your sound, graphics, and touch-control settings will be kept.');
+assert.equal(typeof ui.cancelNewGame,'function','The controller can disarm confirmation when switching panels');
 assert(!all().some(node=>['checkbox','switch'].includes(node.getAttribute('role'))),'Read-only progress is not presented as an interactive checkbox');
 assert.equal(one('progress-lead').textContent,'Visit places and try the things you find. Every goal counts once.');
 assert.equal(one('progress-era-note').textContent,'Some goals belong to a particular era.');

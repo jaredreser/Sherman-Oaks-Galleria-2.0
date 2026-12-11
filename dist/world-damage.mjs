@@ -132,7 +132,7 @@ export function createWorldDamage(options={}){
   uGalleriaDamageEnabled:{value:false}
  };
  const states=new Map(),listeners=new Set(),materials=new WeakMap(),shadowPairs=new WeakMap(),excludedClones=new WeakMap();
- let activeEra=null,revision=0,persistenceError=null,storage=null,readFailed=false,dirty=false,timer=null,disposed=false;
+ let activeEra=null,revision=0,persistenceError=null,storage=null,readFailed=false,dirty=false,timer=null,disposed=false,persistenceSuspensions=0;
  const explicitStorage=Object.prototype.hasOwnProperty.call(options,'storage');
  try{storage=explicitStorage?options.storage:globalThis.localStorage??null}
  catch(error){persistenceError=String(error.message||error);readFailed=true}
@@ -163,7 +163,8 @@ export function createWorldDamage(options={}){
  function scheduleSave(){
   dirty=true;
   if(timer!==null)clearTimeout(timer);
-  if(storage&&saveDelay>=0){timer=setTimeout(()=>{timer=null;flush()},saveDelay);timer.unref?.()}
+  timer=null;
+  if(!persistenceSuspensions&&storage&&saveDelay>=0){timer=setTimeout(()=>{timer=null;flush()},saveDelay);timer.unref?.()}
  }
  function cellAt(x,z){
   if(!Number.isFinite(x)||!Number.isFinite(z)||x<bounds[0]||z<bounds[1]||x>=bounds[2]||z>=bounds[3])return -1;
@@ -271,6 +272,7 @@ export function createWorldDamage(options={}){
  }
  function flush(){
   if(timer!==null){clearTimeout(timer);timer=null}
+  if(persistenceSuspensions)return false;
   if(!dirty)return !persistenceError;
   if(!storage||readFailed)return !persistenceError&&explicitStorage;
   try{
@@ -279,6 +281,14 @@ export function createWorldDamage(options={}){
    dirty=false;if(persistenceError){persistenceError=null;notify()}
    return true;
   }catch(error){persistenceError=String(error.message||error);notify();return false}
+ }
+ function suspendPersistence(){
+  persistenceSuspensions++;let active=true;
+  if(timer!==null){clearTimeout(timer);timer=null}
+  return ()=>{
+   if(!active)return;active=false;persistenceSuspensions--;
+   if(!persistenceSuspensions&&!disposed)try{flush()}catch{/* Releasing a restart suspension must remain safe. */}
+  };
  }
  function restoreCurrentEra(){
   if(!activeEra)return false;
@@ -336,7 +346,7 @@ export function createWorldDamage(options={}){
   return meshes.length;
  }
  const api={
-  setEra,carveSegment,floorAt,clears,surfaceRemoved,bindScene,flush,restoreCurrentEra,texture,uniforms,
+  setEra,carveSegment,floorAt,clears,surfaceRemoved,bindScene,flush,restoreCurrentEra,suspendPersistence,texture,uniforms,
   get activeEra(){return activeEra},get revision(){return revision},get persistenceError(){return persistenceError},
   get stats(){return {activeCells:activeEra?stateFor(activeEra).size:0,storedCells:[...states.values()].reduce((n,s)=>n+s.size,0),textureBytes:byteData.byteLength,resolution,width,height:rows}},
   subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)},

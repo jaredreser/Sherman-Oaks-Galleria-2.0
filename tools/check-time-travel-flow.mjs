@@ -192,7 +192,7 @@ function harness(){
  const retrowaveEnvironment={enabled:false,setEnabled(value){this.enabled=!!value}};
  const assertOrdinaryMaterials=()=>assert.equal(retrowaveEnvironment.enabled,false,'Restore ordinary materials before changing an era finish or snow');
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
- const progressUI={render(snapshot){calls.progressPaints=(calls.progressPaints||0)+1;calls.progressSnapshot=snapshot}};
+ const progressUI={render(snapshot){calls.progressPaints=(calls.progressPaints||0)+1;calls.progressSnapshot=snapshot},cancelNewGame(){}};
  const scene=new T.Scene(),modernWorld=new T.Group();scene.add(modernWorld);
  const wilderness=nature.createWilderness(scene,()=>({getContext:()=>({fillRect(){},fillText(){}})}));
  const cars=driving.fleetHomes.map(driving.createDriveState);
@@ -222,7 +222,7 @@ function harness(){
   timeTravel:travel.createTimeTravelState('photo'),modernReturn:null,noticeTimer:null,
   deloreanSlot:driving.fleetHomes.findIndex(car=>car.profile==='DeLorean'),
   x:0,z:0,y:0,eyeY:0,yaw:0,pitch:0,viewId:null,driving:-1,carNearby:-1,
-  walkFov:69,lensShift:0,leavingPhoto:false,boothReturn:null,dirty:false,ready:false,
+  walkFov:69,lensShift:0,leavingPhoto:false,boothReturn:null,dirty:false,ready:false,restartingGame:false,newGamePreferences:null,cinemaSlideshow:null,
   liftY:0,liftTarget:0,nearVisit:null,currentShop:null,browsing:null,botGreeted:false,scanStart:null,
   towerRide:null,towerLiftY:0,executiveLift:{height:0,setHeight(value){this.height=value}},
   mayFootprint:district.districtBuildings.find(b=>b.id==='may').bounds,

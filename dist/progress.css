@@ -56,6 +56,20 @@
 #galleria-window .progress-count{font-size:14px;color:#50635b}
 #galleria-window .progress-category-hint{font-size:14px;line-height:1.5;color:#50635b;margin:6px 0 0}
 #galleria-window .progress-save{margin:0;padding-top:14px;border-top:1px solid #c9d0bf;font-size:14px;line-height:1.5;font-weight:700;color:var(--ink,#174b3d)}
+#galleria-window .progress-new-game{margin-top:18px;padding-top:16px;border-top:1px solid #c9d0bf}
+#galleria-window .progress-new-game-open,#galleria-window .progress-new-game-actions button{min-height:44px;padding:10px 14px;border:1px solid #758b78;border-radius:4px;background:#fcf8ec;color:#174b3d;font:700 15px/1.35 Arial,sans-serif}
+#galleria-window .progress-new-game-open:hover,#galleria-window .progress-new-game-cancel:hover{background:#e9ecde}
+#galleria-window .progress-new-game-confirmation{margin-top:14px;padding:16px;border:1px solid #bca17b;border-left:4px solid var(--brand-orange,#ed863b);border-radius:5px;background:#f7efdf}
+#galleria-window .progress-new-game-heading{font:700 18px/1.35 Arial,sans-serif;margin:0 0 10px}
+#galleria-window .progress-new-game-description{font-size:15px;line-height:1.5;margin:0}
+#galleria-window .progress-new-game-note{font-size:14px;line-height:1.5;color:#50635b;margin:10px 0 0}
+#galleria-window .progress-new-game-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#galleria-window .progress-new-game-actions .progress-new-game-confirm{background:#174b3d;border-color:#174b3d;color:#fff8e9}
+#galleria-window .progress-new-game-actions .progress-new-game-confirm:hover{background:#24614e}
+#galleria-window .progress-new-game button:disabled{cursor:default;opacity:.6}
+#galleria-window .progress-new-game-confirmation[aria-busy=true] button{cursor:wait}
+#galleria-window .progress-new-game-error{margin:12px 0 0;padding:10px 12px;border:1px solid #bb765c;border-radius:4px;background:#fff2e8;color:#7c321f;font-size:14px;line-height:1.5}
+#galleria-window .progress-new-game-pending{margin:10px 0 0;font-size:14px;line-height:1.5;color:#50635b}
 #galleria-window footer:has(#progress-meter){height:auto;min-height:51px;flex-wrap:wrap;padding-block:5px}
 #galleria-window footer:has(#progress-meter) .foot-actions{min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px}
 @media(max-width:620px) and (orientation:portrait){#galleria-window .discovery-reward{bottom:calc(100% + 152px + env(safe-area-inset-bottom,0px))}}
@@ -70,6 +84,7 @@
  #galleria-window .progress-categories{gap:16px}
 }
 @media(max-width:380px){
+ #galleria-window .progress-new-game-confirmation{padding:12px}
  #galleria-window .progress-group-summary{padding:12px 10px;gap:6px;grid-template-columns:13px minmax(0,1fr) auto}
  #galleria-window .progress-group-description{padding-inline:10px}
  #galleria-window .progress-objectives{padding-inline:10px}

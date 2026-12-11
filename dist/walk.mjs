@@ -104,6 +104,7 @@ import {createExplorationProgress} from './exploration-progress.mjs';
 import {explorationCatalog,explorationRegions,createExplorationObserver} from './exploration-catalog.mjs';
 import {createTributeReader} from './tribute-reader.mjs';
 import {createProgressUI} from './progress-ui.mjs';
+import {clearGameplayStorage,prepareNewGameHistory,consumeNewGamePreferences} from './new-game.mjs';
 import {createVehicleUnlockUI} from './vehicle-unlock-ui.mjs';
 import {vehicleUnlockThreshold} from './vehicle-unlocks.mjs';
 import {insideAnimationStudio} from './animation-studio-plan.mjs';
@@ -116,10 +117,12 @@ const $=createHudLookup(root);
 const compass=createCompass({element:$('compass'),direction:$('compass-direction'),bearing:$('compass-bearing')});
 const canvas=$('walk'), keys=new Set(),held=new Set(),panel=$('panel');
 const tapSpeeds=createTapSpeed(),buttonHolds=new Map();
+const newGamePreferences=consumeNewGamePreferences(window.history);
+let restartingGame=false;
 const progress=createExplorationProgress({catalog:explorationCatalog});
 setHayvenhurstRevealed(progress.has('interactions',hayvenhurstRevealId));
 const discoveryObserver=createExplorationObserver(progress);
-const progressUI=createProgressUI({button:$('progress-meter'),content:$('progress-content'),catalog:explorationCatalog,regions:explorationRegions});
+const progressUI=createProgressUI({button:$('progress-meter'),content:$('progress-content'),catalog:explorationCatalog,regions:explorationRegions,onStartNewGame:startNewGame});
 progressUI.render(progress.snapshot());
 const tributeReader=createTributeReader($,progress,openPanel,tribute=>{
  if(tribute.id==='los-encinos-history')recordInteraction('read-los-encinos');
@@ -146,13 +149,13 @@ function updateTributePrompt(time){
 }
 let nextProgressSample=0,nextProgressPaint=0;
 function recordDiscovery(group,id){
- if(!ready)return false;
+ if(!ready||restartingGame)return false;
  const changed=progress.discover(group,id);
  if(changed)progressUI.render(progress.snapshot());
  return changed;
 }
 function recordInteraction(id){
- if(!ready||document.hidden)return false;
+ if(!ready||restartingGame||document.hidden)return false;
  const goal=explorationCatalog.interactions.find(item=>item.id===id);
  if(!goal||!goal.eras.includes(timeTravel.era))return false;
  return recordDiscovery('interactions',id);
@@ -172,7 +175,7 @@ function openHayvenhurstMailbox(){
  updateLabels();redrawStill?.();canvas.focus({preventScroll:true});return true;
 }
 function updateProgress(time){
- if(!ready||document.hidden)return;
+ if(!ready||restartingGame||document.hidden)return;
  if(!panel.open&&time>=nextProgressSample){
   nextProgressSample=time+500;
   progress.discover('eras',timeTravel.era);
@@ -186,7 +189,7 @@ function updateProgress(time){
 window.addEventListener('pagehide',()=>{cinemaSlideshow?.pause();progress.flush();worldDamage.flush()});
 window.addEventListener('blur',()=>{progress.flush();worldDamage.flush()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){progress.flush();worldDamage.flush()}});
-const wheel=createWheelWalk(),sound=createMallSound($('soundtrack'));
+const wheel=createWheelWalk(),sound=createMallSound($('soundtrack'),{initialState:newGamePreferences?.sound});
 let timeTravel=createTimeTravelState(),modernReturn=null,noticeTimer=null;
 const inWilderness=()=>timeTravel.era==='wilderness';
 const in2000s=()=>timeTravel.era==='modern';
@@ -209,14 +212,14 @@ function unlockLogoTimeTravel(){
 }
 $('galleria-logo').onclick=unlockLogoTimeTravel;
 const soundButton=$('sound-switch');
-const graphicsSettings=createGraphicsSettings({content:$('graphics-content'),button:$('graphics'),onChange:()=>{
+const graphicsSettings=createGraphicsSettings({content:$('graphics-content'),button:$('graphics'),initialProfile:newGamePreferences?.graphics,onChange:()=>{
  if(!ready)return;
  try{
   const changed=applyGraphicsProfile(renderer,graphicsSettings.profile(),window.devicePixelRatio,{managePixelRatio:false});
   if(graphicsViewport.resizeNow()||changed)dirty=true;
  }catch{pauseGraphics();showGraphicsRecovery({phase:'unavailable'})}
 }});
-const touchLookSettings=createTouchLookSettings({select:$('touch-look-mode'),status:$('touch-look-status'),defaultMode:'camera'});
+const touchLookSettings=createTouchLookSettings({select:$('touch-look-mode'),status:$('touch-look-status'),defaultMode:'camera',initialMode:newGamePreferences?.touchLook});
 installGameplayTouchGuards(root);
 function renderSoundSwitch(){
  const on=sound.enabled;
@@ -1643,6 +1646,8 @@ function openVisit(){
 }
 $('visit-action').onclick=openVisit;
 function openPanel(type){
+ if(restartingGame)return;
+ progressUI.cancelNewGame({restoreFocus:false});
  if(inWilderness()&&type==='directory'){returnToTrail();return}
  const castle=atCastleArcade();
  if(type==='canyon'||type==='pinball'){
@@ -1710,12 +1715,40 @@ $('graphics-recovery-settings').onclick=()=>openPanel('graphics');
 $('graphics-recovery-still').onclick=()=>graphicsLifecycle?.useStillViews();
 $('progress-meter').onclick=()=>openPanel('progress');
 $('open-controls').onclick=()=>openPanel('controls');$('panel-back').onclick=()=>openPanel('help');
-panel.addEventListener('close',()=>{closeArcadeGames();visits.reset();releaseMovement();canvas.focus({preventScroll:true})});
+panel.addEventListener('close',()=>{progressUI.cancelNewGame({restoreFocus:false});closeArcadeGames();visits.reset();releaseMovement();canvas.focus({preventScroll:true})});
 panel.addEventListener('click',e=>{if(e.target!==panel)return;const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()});
 $('street-switch').onchange=()=>chooseView($('street-switch').value);
 $('tower-action').onclick=useTowerLift;
 $('holiday-visit').onclick=()=>go(in2000s()?modernChristmasCourt:christmasCourt);
 $('reset').onclick=()=>inWilderness()?returnToTrail():go(in2000s()?modernPlaces[0]:places[0]);
+function startNewGame(){
+ if(restartingGame)return {ok:false,message:'A new game is already starting.'};
+ let storageChange=null,historyChange=null,resumeProgress=null,resumeDamage=null;
+ restartingGame=true;
+ try{
+  releaseMovement();
+  // Closing pinball can save a score, so finish games before clearing their records.
+  closeArcadeGames();
+  resumeProgress=progress.suspendPersistence();
+  resumeDamage=worldDamage.suspendPersistence();
+  historyChange=prepareNewGameHistory({history:window.history,href:window.location.href,preferences:{
+   sound:{enabled:sound.enabled,paused:sound.musicPaused,trackIndex:sound.trackIndex},
+   graphics:graphicsSettings.profile().id,touchLook:touchLookSettings.mode()
+  }});
+  if(!historyChange.ok)throw new Error('Could not prepare the new game.');
+  storageChange=clearGameplayStorage(window.localStorage);
+  if(!storageChange.ok)throw new Error('Could not clear the saved game.');
+  // A full document restart resets vehicles, time travel and every session-only reward.
+  window.location.reload();
+  return {ok:true};
+ }catch{
+  storageChange?.rollback();
+  historyChange?.rollback();
+  resumeProgress?.();resumeDamage?.();
+  restartingGame=false;
+  return {ok:false,message:'The new game could not be started. Your current game is still open. Please try again.'};
+ }
+}
 $('find-car').onclick=()=>{
  if(inWilderness()){returnToTrail();return}
  park();cars.forEach((car,i)=>{Object.assign(car,createDriveState(fleetHomes[i]));showCar(i)});
@@ -1999,6 +2032,7 @@ function lightingArea(gx,gz){
 let prevTime=0;
 function tick(time){
  requestAnimationFrame(tick);
+ if(restartingGame){prevTime=time;return}
  const graphicsActive=ready&&!document.hidden&&!graphicsContextLost();
  if(cinemaSlideshow?.advance(time,graphicsActive&&!inWilderness()&&!in2000s()&&!panel.open))dirty=true;
  const dt=Math.min(.05,Math.max(0,(time-prevTime)/1000));prevTime=time;

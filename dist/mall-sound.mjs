@@ -11,12 +11,15 @@ export function arcadeVolume(x,z,y,outdoors,castle=false,finish='photo'){
  const near=Math.max(0,1-range/(castle?26:21));
  return near*near;
 }
-export function createMallSound(player){
+export function createMallSound(player,{initialState}={}){
  const tracks=player.dataset.tracks.split(' ');
  const preference='galleria-sound-muted';
  let enabled=true;
  try{enabled=window.localStorage.getItem(preference)!=='1'}catch{}
- let context,master,note=0,nextCall=0,track=0,loaded=false,failures=0,pending=null,musicPaused=false;
+ if(typeof initialState?.enabled==='boolean')enabled=initialState.enabled;
+ let context,master,note=0,nextCall=0,track=Number.isInteger(initialState?.trackIndex)&&initialState.trackIndex>=0&&initialState.trackIndex<tracks.length?initialState.trackIndex:0,
+  loaded=false,failures=0,pending=null,musicPaused=initialState?.paused===true;
+ player.muted=!enabled;
  function start(){
   if(!enabled||pending)return;
   if(!loaded){
@@ -89,6 +92,7 @@ export function createMallSound(player){
  }
  return {start,toggle,playTrack,pauseMusic,resumeMusic,get enabled(){return enabled},
  get trackIndex(){return track},get trackCount(){return tracks.length},
+ get musicPaused(){return musicPaused},
  get musicPlaying(){return enabled&&!musicPaused&&!player.paused},
  update(x,z,y,outdoors,castle=false,finish='photo'){
   if(!enabled||context?.state!=='running')return;

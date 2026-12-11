@@ -9,7 +9,15 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Find the DeLorean at the front entrance (release 164)
+## Current update: Start a new game (release 165)
+
+- The Exploration journal now offers **Reset game** followed by a **Start new game** confirmation. Cancel is focused first; Escape cancels the confirmation before the outer dialog. Closing or switching the panel disarms it. Busy handling prevents duplicate confirmations; failures show a retryable error. The visitor guide explains where to find it. Reset view and ordinary refresh retain their existing roles.
+- `new-game.mjs` owns an exact four-key gameplay storage transaction, canonical 1980s/day/elevator-court URL, raw-value rollback and a validated one-shot `history.state` preference handoff that restores the unrelated original state. No incoming URL automatically clears a game. Graphics, touch-look, sound enabled/muted, track and intentional pause survive the fresh start.
+- `walk.mjs` closes arcade sessions before snapshotting records, suspends both save owners, prepares history, clears and verifies storage, then explicitly reloads the document. It halts game updates during restart and resumes the old session on failure. `exploration-progress.mjs` and `world-damage.mjs` expose reversible persistence suspension; delayed damage, blur, hidden and pagehide writes cannot repopulate the cleared keys from the departing document.
+- A new document restores the original time-travel allowance, all vehicle home poses and forty initially available vehicles, sixteen locked rewards, uncollected secrets and all three eras' undamaged scenery. Initial location/era discoveries may immediately register, just as on a clean first visit. Other open tabs remain independent in-memory sessions; broad cross-tab coordination is outside this change.
+- Focused controller, persistence, preference and actual-DOM/browser checks are recorded in `tools/reference/new-game-165-checks.json`. Node checks use isolated storage; the local preview verified confirmation, cancellation and the full 2000s/night to 1980s/day reload with muted sound preserved. WebGL was unavailable in the preview browser. No scene geometry changed.
+
+## Previous update: Find the DeLorean at the front entrance (release 164)
 
 - The DeLorean and Ferrari exchange existing Ventura curb anchors. The time machine sits opposite the historic entrance steps and modern plaza stair approach; all other special homes, reward thresholds and stable fleet identities remain intact. `deloreanStop` follows the mapped home.
 - `time-travel.mjs` contains the exact requested “Can you remember where you parked it?” message. `changeFinish` shows it after the fifth successful counted era change if the visitor has neither entered the DeLorean nor used the unlimited-era shortcut. A denied forward attempt still returns before scene/pose changes. Existing backward travel, lighting refill, logo shortcut and 1880s gating remain.

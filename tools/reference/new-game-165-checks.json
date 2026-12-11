@@ -1,0 +1,88 @@
+{
+  "release": 165,
+  "title": "Reset game and start a fresh playthrough",
+  "date": "2026-12-11",
+  "baseline": {
+    "github_commit": "1a915a4de29f1473e484a0072ea6f9f18b11c063",
+    "site_commit": "243ce223eb8f40f3151aaac599308ac395944797",
+    "source_comparison": {
+      "different": [],
+      "uniqueGithub": [],
+      "uniqueSite": [
+        ".openai/hosting.json"
+      ],
+      "siteCount": 1094
+    }
+  },
+  "checks": [
+    {
+      "name": "new-game",
+      "status": "PASS",
+      "output": "New game passed: scoped four-key clear, raw rollback, storage/history/reload failures, one-shot preferences, unchanged unrelated data, arcade-close ordering, duplicate protection, suppressed delayed/unload saves, 1980s/day arrival, clean discoveries, forty available vehicles and sixteen locked rewards, all-era scenery and time-travel reset.\n"
+    },
+    {
+      "name": "exploration-progress",
+      "status": "PASS",
+      "output": "Completion journal passed: generous discovery-only progress with unchanged raw weights, interaction and visit deduplication, no clock API or state, version1 migration, preserved cassette/house/mailbox discoveries, catalog growth, immediate all-goals 100%, 99% incomplete cap, aggregate goal counts, sanitization, persistence, storage failures, and future-version protection.\n"
+    },
+    {
+      "name": "exploration-ui",
+      "status": "PASS",
+      "output": "{\"status\":\"PASS\",\"areas\":70,\"interactions\":23,\"checklists\":9,\"aggregateCategories\":5,\"totalGoals\":261,\"checks\":[\"real production UI\",\"all objectives and era hints\",\"no manual completion or travel controls\",\"hidden discovery names protected\",\"save/session notices\",\"partial and complete counts\",\"retained old house visits remain hidden until mailbox use\",\"reset\",\"stable disclosures, focus and DOM\",\"quiet unchanged renders\",\"no time-goal language\"],\"browserLayoutVerified\":false}\n"
+    },
+    {
+      "name": "world-damage",
+      "status": "PASS",
+      "output": "World destruction passed: full truck sweeps and turns, 16 shader/collision boundary probes, floor/roof separation, three-era save/reload/reset, storage failure recovery, ten Three shader families, shadows, excluded fleet, stable resources.\n"
+    },
+    {
+      "name": "graphics-settings",
+      "status": "PASS",
+      "output": "{\n  \"status\": \"PASS\",\n  \"cases\": 38,\n  \"profiles\": [\n    {\n      \"id\": \"original\",\n      \"label\": \"Original\",\n      \"pixelRatioCap\": 1.65,\n      \"shadows\": true,\n      \"animateArcadeScreens\": true\n    },\n    {\n      \"id\": \"balanced\",\n      \"label\": \"Balanced\",\n      \"pixelRatioCap\": 1.25,\n      \"shadows\": true,\n      \"animateArcadeScreens\": true\n    },\n    {\n      \"id\": \"performance\",\n      \"label\": \"Performance\",\n      \"pixelRatioCap\": 1,\n      \"shadows\": false,\n      \"animateArcadeScreens\": false\n    }\n  ],\n  \"checks\": [\n    \"Unchanged Original default\",\n    \"Safe saved preference restore\",\n    \"Actual native radio change listeners\",\n    \"Immediate single callback per change\",\n    \"No work for repeated/invalid selection\",\n    \"Selected-option focus\",\n    \"Storage absence, blocked getter and write failure\",\n    \"Still-view notice without changing preference\",\n    \"Valid device pixel-ratio caps\",\n    \"Single accessible existing dialog\"\n  ],\n  \"sourceHashes\": {\n    \"dist/graphics-settings.mjs\": \"8b9e6d8bc640368e5d6e7872d0d778ccc3e3d1394b1af12ada6d8bd4689dbc48\",\n    \"dist/graphics.css\": \"73acb47f6f80754ecc390853440b010f3e917b87fd7cb5a5617057f16b23cb7e\",\n    \"dist/index.html\": \"79a65378d01130495146797f134ca22b255f399a70ff58bea28d236603659dc5\"\n  }\n}\n"
+    },
+    {
+      "name": "touch-controls",
+      "status": "PASS",
+      "output": "{\n  \"status\": \"PASS\",\n  \"cases\": 195,\n  \"checks\": [\n    \"Secondary touch can own looking while movement is held\",\n    \"Owner-only movement, cancellation and end\",\n    \"No stale gesture after pointerup or global cancel\",\n    \"Tap discrimination with final pointerup coordinates\",\n    \"Camera look and Drag scene both axes through actual Three projection\",\n    \"Unchanged mouse/pen signs and sensitivity\",\n    \"Scoped cancelable contextmenu/selectstart/nonpassive touchstart guards\",\n    \"Action clicks, keyboard clicks and reader events preserved\",\n    \"Saved choice outranks later defaults\",\n    \"Invalid and blocked storage remains usable\"\n  ],\n  \"touchProjectionSamples\": [\n    {\n      \"mode\": \"camera\",\n      \"gesture\": \"right\",\n      \"sceneNDC\": {\n        \"x\": -0.21544038446255268,\n        \"y\": 0\n      }\n    },\n    {\n      \"mode\": \"camera\",\n      \"gesture\": \"left\",\n      \"sceneNDC\": {\n        \"x\": 0.21544038446255268,\n        \"y\": 0\n      }\n    },\n    {\n      \"mode\": \"camera\",\n      \"gesture\": \"up\",\n      \"sceneNDC\": {\n        \"x\": 0,\n        \"y\": -0.18430752692474767\n      }\n    },\n    {\n      \"mode\": \"camera\",\n      \"gesture\": \"down\",\n      \"sceneNDC\": {\n        \"x\": 0,\n        \"y\": 0.18430752692474767\n      }\n    },\n    {\n      \"mode\": \"camera\",\n      \"gesture\": \"up-right\",\n      \"sceneNDC\": {\n        \"x\": -0.15396301615253152,\n        \"y\": -0.13130552910035712\n      }\n    },\n    {\n      \"mode\": \"camera\",\n      \"gesture\": \"down-left\",\n      \"sceneNDC\": {\n        \"x\": 0.15396301615253152,\n        \"y\": 0.13130552910035712\n      }\n    },\n    {\n      \"mode\": \"drag\",\n      \"gesture\": \"right\",\n      \"sceneNDC\": {\n        \"x\": 0.21544038446255268,\n        \"y\": 0\n      }\n    },\n    {\n      \"mode\": \"drag\",\n      \"gesture\": \"left\",\n      \"sceneNDC\": {\n        \"x\": -0.21544038446255268,\n        \"y\": 0\n      }\n    },\n    {\n      \"mode\": \"drag\",\n      \"gesture\": \"up\",\n      \"sceneNDC\": {\n        \"x\": 0,\n        \"y\": 0.18430752692474767\n      }\n    },\n    {\n      \"mode\": \"drag\",\n      \"gesture\": \"down\",\n      \"sceneNDC\": {\n        \"x\": 0,\n        \"y\": -0.18430752692474767\n      }\n    },\n    {\n      \"mode\": \"drag\",\n      \"gesture\": \"up-right\",\n      \"sceneNDC\": {\n        \"x\": 0.15396301615253152,\n        \"y\": 0.13130552910035712\n      }\n    },\n    {\n      \"mode\": \"drag\",\n      \"gesture\": \"down-left\",\n      \"sceneNDC\": {\n        \"x\": -0.15396301615253152,\n        \"y\": -0.13130552910035712\n      }\n    }\n  ],\n  \"sourceHashes\": {\n    \"dist/touch-controls.mjs\": \"75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf\",\n    \"dist/touch-look-settings.mjs\": \"95f0b78d41f28e03a296e185effb18d469fa53aa82fa6c6b1b1a86a73792709f\",\n    \"dist/mobile-controls.css\": \"0033369539cd6ab93b68ac79f764f1b9a1cd14a6ad804c3fdaa027f1760229c9\",\n    \"dist/controls-guide.mjs\": \"bc56f843ad5e0bbba1c4ab3ba28fe0c56d583ac4bdfc8b69162d5fcac9599c54\"\n  },\n  \"limitations\": [\n    \"Synthetic event and production camera math checks do not prove iOS suppresses every native long-press menu.\",\n    \"Responsive and actual game input integration are checked separately.\"\n  ]\n}\n"
+    },
+    {
+      "name": "mall-sound",
+      "status": "PASS",
+      "output": "Mall sound passed: silent walking, Time-Out and Castle ambience, no coordinate-only 1880s leak, four-track loop, cassette selection/pause/resume, saved mute, and one audio context.\n"
+    },
+    {
+      "name": "startup",
+      "status": "PASS",
+      "output": "Startup passed: 16 actual bootstrap cases, 1980s default, explicit-era and embedded links, preserved lighting, safe 1880s gate and era-complete bookmarks.\n"
+    },
+    {
+      "name": "vehicle-unlock-flow",
+      "status": "PASS",
+      "output": "{\"release\":165,\"status\":\"PASS\",\"sourceFiles\":{\"walk.mjs\":\"4319f1237fc3da8e8a15bd226c58e134e8933ba052959487f8811c6dea076227\",\"vehicle-unlocks.mjs\":\"b7a275ecd158d3708e3b1289a0e98252b882fb34ec4274ea3e1abd36429951a8\",\"exploration-progress.mjs\":\"cb61ac88561c1e2a5cc8d4176a8316ff3518d21dcd6c60351072e55c550c045e\",\"exploration-catalog.mjs\":\"4aa3fe5160039f04f8f6b2abf786be267d2bf5084399daf34a320c20c7b06a03\",\"driving.mjs\":\"c0c7600d11bab09ce3d9831e5a42567100b1f3cc6cac8b8e3547d5236540ba93\",\"motorcars.mjs\":\"5764d2105a0f6a5da70f6296330eeab293f1d17574da58ea6334f01ccdf90870\",\"vehicle-curb-plan.mjs\":\"8855ed76d17ee519901d3145baeff9ba9c61ff35b4e37b36c91694d800cd78b7\",\"delorean.mjs\":\"5ff32a606095f45e82e19f763447f7c7ab3c11680707a5d8c89d85cacd3bab7a\",\"movie-vehicles-plan.mjs\":\"73168834bc2a7b5776f900de0f50507aa3f6992c8fef21670016e5af408919a1\",\"airwolf-plan.mjs\":\"3e22764b1384d3a23a291aef467243f0be5f7d3ac00314367ee65c400ba8319d\"},\"checks\":13,\"details\":[\"Fresh startup shows 40 available vehicles and keeps all 16 reward physics/render gates closed after resets\",\"Restart guard blocks discovery, storage, sampling, rewards and announcements; resuming preserves the earned reward\",\"Sixteen locked bookmarks visit real curb spaces without granting, moving or entering vehicles\",\"All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats\",\"All twenty specialty bookmarks, including non-ghost A-Team, Airwolf and DeLorean, reach their actual curb doors\",\"Moved unlocked bookmarks follow the actual parked pose without resetting the car\",\"Occupied walker space defers both the real vehicle and its announcement until clear, then announces once\",\"Occupied car space defers both the real vehicle and its announcement until clear, then announces once\",\"Actual era changes, wilderness travel, reset-view and find-car preserve earned and locked states\",\"The time-machine bookmark and actual cinema screen crossing arrive beside the relocated curb DeLorean\",\"An occupied DeLorean curb preserves the moved car and takes the portal visitor to its real parked position\",\"A blocked real DeLorean exit leaves the visitor at the screen without moving the car or granting portal credit\",\"Migrated saved progress immediately opens its ten earned vehicles and announcements do not replay on reload\"],\"startup\":{\"available\":40,\"locked\":16},\"milestones\":16,\"lockedBookmarks\":16,\"specialBookmarks\":20,\"curbHomes\":20,\"actualControllers\":[\"isFlying\",\"showCar\",\"syncVehicleUnlocks\",\"nearbyCar\",\"park\",\"otherObstacle\",\"screenPortal\",\"enterWilderness\",\"leaveWilderness\",\"returnToTrail\",\"changeFinish\",\"recordDiscovery\",\"updateProgress\",\"walkHeight\",\"settleEraPose\",\"legacyPlace\",\"onTowerRoof\",\"inTowerLobby\",\"setTowerCabin\",\"syncTimeControls\",\"go\",\"reset binding\",\"find-car binding\"],\"actualMotorcars\":true,\"actualDrivingPhysics\":true,\"limitations\":[\"Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout.\"]}\n"
+    }
+  ],
+  "browser": {
+    "status": "PASS",
+    "environment": "Managed local preview; production HTML, CSS, and JavaScript",
+    "checks": [
+      "Reset game appears at the bottom of Exploration journal",
+      "Confirmation names erased progress and retained preferences",
+      "Cancel receives initial focus",
+      "Escape cancels confirmation and returns focus to Reset game without closing the journal",
+      "Cancel button leaves the current game open",
+      "Actual Start new game reload from 2000s/night/intersection to 1980s/day/elevator-court",
+      "Muted sound survives the full document reload",
+      "Fresh journal has 0 percent explored and 0 of 16 earned vehicle rewards"
+    ],
+    "limitations": [
+      "WebGL unavailable in preview browser; walking/driving were not browser-tested",
+      "Desktop UI observed; no physical mobile-device test",
+      "Other already-open game tabs remain independent in-memory sessions"
+    ]
+  },
+  "legacy_suite": {
+    "status": "NOT_PASSED_PRE_EXISTING_FIXTURE",
+    "command": "node tools/check-time-travel-flow.mjs",
+    "reason": "Legacy full-suite VM fixture omits vehicleId used by production showCar; focused --startup-only and current vehicle-unlock controller checks pass. Broad unrelated fixture changes excluded."
+  }
+}

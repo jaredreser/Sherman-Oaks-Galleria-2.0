@@ -1,7 +1,19 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Find your DeLorean at the front entrance (release 164)
+## Start a new game (release 165)
+
+Select the **Explored %** button to open the **Exploration journal**, scroll to the bottom, choose **Reset game**, then confirm **Start new game** to begin a fresh playthrough in the 1980s, during the day, at the elevator court. **Cancel** returns to the journal without changing progress. Ordinary refreshes keep the existing saved game, and **Reset view** remains a navigation control. The visitor guide includes these instructions.
+
+Starting over clears exploration, discoveries, collectibles, earned vehicle rewards, both arcade records and scenery damage across all three developed eras. A fresh document also resets the time-travel allowance, DeLorean discovery, moved vehicles, active abilities and other visit state. The sixteen milestone vehicles must be earned again; the four special starters and thirty-six ordinary vehicles are available immediately.
+
+Sound enabled/muted, the current track and intentional music pause, graphics quality and touch-look preference are preserved. The confirmation identifies what will be erased, explains that starting over cannot be undone, and keeps Cancel as the initially focused action. It uses the existing scrollable journal dialog and wrapping, touch-sized buttons. Escape cancels the confirmation first, and closing or switching panels disarms it.
+
+The reset clears only four game-owned save keys. Existing save writers pause before the clear, preventing delayed damage or unload callbacks from restoring the old playthrough. Raw values are retained for rollback if storage, history preparation or reload fails; a failure leaves the current session open with a retry message. A validated, one-use history handoff carries preferences across the explicit full reload without a destructive URL flag. Independent open tabs still have their own in-memory sessions, so this is a reset of the current game rather than a cross-tab coordination system.
+
+The [release checks](tools/reference/new-game-165-checks.json) record reset-controller order, storage rollback, delayed and unload saves, fresh progress and vehicle/time-travel state, preference preservation, and actual desktop browser confirmation behavior. Node tests use isolated storage. The local browser preview verified Cancel, Escape, focus, and a complete restart from 2000s/night to 1980s/day with sound still muted. The preview browser does not support WebGL, so this is interface and reload verification, not a rendering or physical-device performance test.
+
+## Previous update: Find your DeLorean at the front entrance (release 164)
 
 The DeLorean now parks opposite the Galleria's front entrance steps. Its curb position is close to the historic promenade entrance and the modern Ventura plaza approach. It swaps spaces with the Ferrari, keeping the twenty-car collection and all five-percent reward milestones intact.
 

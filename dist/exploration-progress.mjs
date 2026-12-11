@@ -23,7 +23,7 @@ export function createExplorationProgress({catalog={},storage=defaultStorage(),
  const found=Object.fromEntries(groups.map(group=>[group,new Set()]));
  const unlockedVehicles=new Set(),pendingUnlocks=[];
  let resetRevision=0;
- let dirty=false;
+ let dirty=false,persistenceSuspensions=0;
  let storageAvailable=!!storage&&typeof storage.getItem==='function'&&typeof storage.setItem==='function';
  let futureVersion=false;
  const ratio=(n,total)=>total===0?1:Math.min(1,n/total);
@@ -34,6 +34,7 @@ export function createExplorationProgress({catalog={},storage=defaultStorage(),
    unlockedVehicles:vehicleUnlockSteps.filter(step=>unlockedVehicles.has(step.id)).map(step=>step.id)});
  }
  function flush(){
+  if(persistenceSuspensions)return false;
   if(!dirty)return storageAvailable;
   if(futureVersion||!storage||typeof storage.setItem!=='function'){storageAvailable=false;return false}
   try{storage.setItem(storageKey,encoded());storageAvailable=true;dirty=false;return true}
@@ -115,7 +116,14 @@ export function createExplorationProgress({catalog={},storage=defaultStorage(),
   unlockedVehicles.clear();pendingUnlocks.length=0;resetRevision++;
   dirty=true;return flush();
  }
- return {discover,has,snapshot,flush,reset,
+ function suspendPersistence(){
+  persistenceSuspensions++;let active=true;
+  return ()=>{
+   if(!active)return;active=false;persistenceSuspensions--;
+   if(!persistenceSuspensions)try{flush()}catch{/* A failed restart still releases the save suspension. */}
+  };
+ }
+ return {discover,has,snapshot,flush,reset,suspendPersistence,
   isVehicleUnlocked:id=>!isRewardVehicle(id)||unlockedVehicles.has(id),
   takeVehicleUnlocks:()=>pendingUnlocks.splice(0),
   get resetRevision(){return resetRevision}};
