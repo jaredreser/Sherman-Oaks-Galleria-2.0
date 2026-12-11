@@ -1,0 +1,99 @@
+// Verify album identities from the actual printed window fronts, including
+// repeated/changed render order, while preserving the full shelf catalogue.
+// Usage: node tools/check-music-windows.mjs [OUTPUT_RECEIPT]
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve,dirname} from 'node:path';
+import {createHash} from 'node:crypto';
+import * as T from '../dist/vendor/three.module.min.js';
+import {blocksForEra,shopFace,RISE,world} from '../dist/plan.mjs';
+import {stockFor,allStockItems} from '../dist/store-stock.mjs';
+import {createFavoriteDisplays} from '../dist/store-windows.mjs';
+
+if(process.argv.length>3)throw new Error('Usage: node tools/check-music-windows.mjs [OUTPUT_RECEIPT]');
+const noop=()=>{};
+globalThis.document={createElement:tag=>{
+ assert.equal(tag,'canvas');const canvas={width:0,height:0},state={canvas,
+  createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop}),
+  createImageData:(w,h)=>({width:w,height:h,data:new Uint8ClampedArray(w*h*4)}),
+  measureText:text=>({width:String(text).length*7})};
+ canvas.getContext=()=>new Proxy(state,{get:(o,k)=>k in o?o[k]:noop,set:(o,k,v)=>(o[k]=v,true)});return canvas;
+}};
+const sourceFiles=['store-windows.mjs','store-stock.mjs','stock-sam-goody.mjs','stock-music.mjs','plan.mjs'];
+const hashes=()=>Promise.all(sourceFiles.map(async file=>[file,createHash('sha256').update(await readFile(new URL('../dist/'+file,import.meta.url))).digest('hex')])).then(Object.fromEntries);
+const sourceHashes=await hashes();
+const catalogue=[...allStockItems],metadata=JSON.stringify(allStockItems),art=allStockItems.map(item=>item.art),models=allStockItems.map(item=>item.model);
+const sections=[];
+for(const era of ['brick','photo'])for(const [level,rows] of blocksForEra(era).entries())for(const block of rows){
+ for(const [index,id] of block.ids.entries()){
+  const stock=stockFor(id,era);if(stock?.kind!=='music')continue;
+  const face=shopFace(block,index);
+  for(const [lo,hi] of face.windows){
+   const point=(u,depth=0)=>face.point(lo+(hi-lo)*u,depth),length=face.w*(hi-lo),a=point(0),b=point(1);
+   const key=[era,id,level,index,lo].join(':');
+   sections.push({key,era,id,level,index,lo,hi,point,length,spans:Math.max(1,Math.ceil(length/2.5)),yaw:-Math.atan2(b[1]-a[1],b[0]-a[0]),base:level*RISE});
+  }
+ }
+}
+const identity=item=>item.artist.toLocaleLowerCase()+'|'+item.name.toLocaleLowerCase();
+let active,draws=0;
+const at=(p,y)=>{const [x,z]=world(p);return new T.Vector3(x,y,z)};
+const add=(geometry,material,position,rotation,scale)=>{
+ const texture=material.map;if(!texture)return;
+ const columns=texture.userData.atlasColumns,uv=geometry.getAttribute('uv');let u=0,v=0;
+ for(let i=0;i<uv.count;i++){u+=uv.getX(i)/uv.count;v+=uv.getY(i)/uv.count}
+ const row=Math.floor((1-v)*texture.image.height/(texture.image.width/columns));
+ const item=allStockItems[row*columns+Math.floor(u*columns)];
+ assert(item,'Printed window front must resolve to an existing catalogue item');
+ active.push({item,scale});draws++;
+};
+const create=()=>createFavoriteDisplays({add,at,box:noop,panel:noop,sign:noop,shape:noop,cylinder:noop,mountedLettering:noop,
+ material:(name,color,options={})=>new T.MeshStandardMaterial({name,color,...options})});
+function render(displays,order){
+ const result=new Map();
+ for(const section of order){
+  active=[];
+  const {id,era,point,length,spans,yaw,base,lo}=section;
+  assert.equal(displays.window(id,point,length,spans,yaw,base,lo,era),true);
+  assert.equal(active.length,spans,'Each music pane needs one complete printed front');
+  const items=active.map(({item,scale})=>{
+   assert(stockFor(id,era).items.includes(item),'Window must use its existing era collection');
+   assert(Math.abs(scale.x/scale.y-item.size[0]/item.size[1])<1e-6,'Package proportions must remain intact');
+   assert(item.coverArt?.rect&&item.coverArt.atlas,'Window must retain its approved original cover art');
+   return item;
+  });
+  result.set(section.key,items);
+ }
+ return result;
+}
+const displays=create(),forward=render(displays,sections),reverse=render(create(),[...sections].reverse());
+const interleaved=[];
+for(let i=0;i<Math.max(...['brick','photo'].map(era=>sections.filter(s=>s.era===era).length));i++)
+ for(const era of ['photo','brick']){const section=sections.filter(s=>s.era===era)[i];if(section)interleaved.push(section)}
+const mixed=render(create(),interleaved),repeated=render(displays,[...sections].reverse());
+for(const section of sections)for(const result of [reverse,mixed,repeated])
+ assert.deepEqual(result.get(section.key),forward.get(section.key),'A pane must retain its album across builds, era interleaving and repeated calls');
+const stores=[];
+for(const key of new Set(sections.map(s=>s.era+':'+s.id))){
+ const matching=sections.filter(s=>s.era+':'+s.id===key),era=matching[0].era,id=matching[0].id;
+ const entries=matching.flatMap(section=>forward.get(section.key).map((item,pane)=>({frontage:section.index,side:section.lo,pane,artist:item.artist,title:item.name,format:item.format,identity:identity(item)})));
+ assert.equal(new Set(entries.map(e=>e.identity)).size,entries.length,key+' repeats an album across its outside windows');
+ const selected=matching.flatMap(section=>forward.get(section.key));
+ if(id===375){
+  assert.equal(new Set(matching.map(s=>s.index)).size,3,'Sam Goody coverage must include all three frontages');
+  if(era==='brick')assert.deepEqual(new Set(selected.map(item=>item.format)),new Set(['vinyl LP','cassette']));
+  else assert(selected.every(item=>item.format==='CD'));
+ }
+ stores.push({era,id,frontages:new Set(matching.map(s=>s.index)).size,windows:matching.length,panes:entries.length,uniqueAlbums:entries.length,entries});
+}
+assert.equal(allStockItems.length,catalogue.length,'Rendering must retain every catalogue slot');
+allStockItems.forEach((item,index)=>assert.strictEqual(item,catalogue[index],'Rendering must retain each catalogue object identity'));
+assert.equal(JSON.stringify(allStockItems),metadata,'Rendering must leave shelf metadata and sizes unchanged');
+assert.deepEqual(allStockItems.map(item=>item.art),art,'Shelf artwork functions must remain unchanged');
+assert.deepEqual(allStockItems.map(item=>item.model),models,'Shelf figure models must remain unchanged');
+assert.deepEqual(await hashes(),sourceHashes,'Music/window runtime changed during verification');
+const result={status:'passed',sourceHashes,catalogueItems:allStockItems.length,storeEraPairs:stores.length,windowSections:sections.length,
+ panes:stores.reduce((sum,store)=>sum+store.panes,0),renderPasses:4,printedFrontsChecked:draws,callOrders:['forward','fresh reverse','fresh interleaved eras','same-instance reverse replay'],stores,
+ note:'Album identity is artist plus title, independent of package format. Checks decode actual runtime artwork UVs, not a mirrored selection list.'};
+if(process.argv[2]){const path=resolve(process.argv[2]);await mkdir(dirname(path),{recursive:true});await writeFile(path,JSON.stringify(result,null,2)+'\n')}
+console.log(JSON.stringify(result));

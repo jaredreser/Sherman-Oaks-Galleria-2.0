@@ -226,6 +226,7 @@ export function buildMall(worldScene) {
  buildHistoryWall({base:2*RISE,panel,add,at,trim,variant:(era,draw)=>variant(era==='brick'?original:renovated,draw)});
  const storefrontSigns=createShopSigns();
  const storefrontBrandFaces=new Map();
+ let comicExteriorSignFace,comicInteriorSignFace;
  const appendedOriginalSigns=[];
  const displays=createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering});
  const windowMerchandise=createWindowMerchandise({scene,at,wood,black,cream,brass,trim,goods});
@@ -251,11 +252,15 @@ export function buildMall(worldScene) {
  }
  function interiorStorefrontSign(room,base,era='photo'){
   if(!['music','comics','games','toys'].includes(stockFor(room.id,era)?.kind))return;
-  // Reuse the actual exterior atlas cell, including its lettering, colors and
-  // period identity. Uniform scaling preserves the complete fascia artwork.
-  const face=storefrontBrandFaces.get(room.id+':'+era)||
+  // Most shops reuse their exterior face. Comic City uses its alternate
+  // colorful comic masthead indoors, with one shared atlas cell for both eras.
+  let face=storefrontBrandFaces.get(room.id+':'+era)||
    (!hasTenantEraChange(room.id)&&storefrontBrandFaces.get(room.id+':photo'));
   if(!face)return;
+  if(room.id===144){
+   comicInteriorSignFace??={...storefrontSigns.allocate(144,'Comic City',face.width/face.height,'comic-masthead'),width:face.width,height:face.height};
+   face=comicInteriorSignFace;
+  }
   // These two shorter, tapered rooms need a lower and narrower lockup so the
   // full frame fits the established entrance view above the toys and CRTs.
   const compact=room.id===106||room.id===238,maxHeight=room.id===106?.40:room.id===238?.36:.48;
@@ -270,7 +275,13 @@ export function buildMall(worldScene) {
    const width=Math.min(w*.78,4.1),half=width/(2*w),height=Math.min(.56,width/4.1);
    const left=.5-half,right=.5+half,y=base+3.84;
    panel(point(left,.13),point(right,.13),y,height,.10,material('Comic City blue',0x1c405e));
-   const face=mountedLettering(point(left,.182),point(right,.182),y,height,id,name,undefined,era);
+   // Comic City's exterior is identical in both periods. Share that cell so
+   // its alternate interior masthead fits without growing the sign atlas.
+   let face=comicExteriorSignFace;
+   if(!face||Math.abs(face.width-width)>1e-6||Math.abs(face.height-height)>1e-6){
+    face=mountedLettering(point(left,.182),point(right,.182),y,height,id,name,undefined,era);
+    comicExteriorSignFace=face;
+   }else mountedSignFace(point(left,.182),point(right,.182),y,height,face);
    storefrontBrandFaces.set(id+':'+era,face);
    return;
   }

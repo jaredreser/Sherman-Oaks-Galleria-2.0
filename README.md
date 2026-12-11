@@ -1,7 +1,17 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Larger window displays and matching interior logos (release 156)
+## Detailed KB figures, alternate Comic City sign and unique window albums (release 157)
+
+The large **Kay-Bee/KB Toys window figures now have dedicated display models**. The 1980s features Optimus Prime and Luke Skywalker; the 1990s features Dino Megazord and Iron Man. Their separate silhouettes, sculpted parts and period details are designed for close viewing at storefront scale. The existing small shelf figures, photographed packages and catalogue objects keep their established geometry, artwork and dimensions. The larger models use static geometry and window-only material finishes, without another image texture or animation.
+
+**Comic City's interior uses the alternate yellow-lettered comic masthead**, with a red burst and blue halftone background, in both classic eras. One shared cell in the existing storefront atlas supplies both interior signs. The plain white exterior lettering stays as it was; the other favorite shops retain their matching exterior/interior logos.
+
+**Sam Goody's outside albums are unique across all three frontages in each era.** Each physical pane gets a stable selection from the existing collection. An LP and a cassette of the same record count as one album, so package format cannot create a repeated cover. This also corrects the repeated Thriller front in Licorice Pizza's two early windows. The shelves and Browse collections retain every approved album and format.
+
+The [release receipt](tools/reference/retail-refinements-157-checks.json) records actual printed-cover identities, display and doorway bounds, interior sign geometry, preserved catalogue behavior and reviewed production-scene views. See the [preview](tools/reference/retail-refinements-157-preview.jpg). Native scene lighting is approximate and does not measure physical-device frame rate.
+
+## Previous update: Larger window displays and matching interior logos (release 156)
 
 The merchandise in the storefront display bays now fills the available space. **One large presentation per glass pane** replaces miniature pairs and small upper duplicates. Existing toy models, album sleeves, CDs, game boxes, comics, footwear and the other generic window props are measured and uniformly fitted to each pane's width, height and shallow depth. Their complete shapes remain behind the glass and clear of the entrance, mullions and fascia. The merchandise on the shelves inside keeps its established size.
 

@@ -1,17 +1,25 @@
 import * as T from './vendor/three.module.min.js';
-import {SCALE} from './plan.mjs';
+import {SCALE,RISE,blocksForEra,shopFace} from './plan.mjs';
 import {createCameraWindow} from './camera-window.mjs';
 import {electronicsStop} from './district-plan.mjs';
 import {stockFor,allStockItems} from './store-stock.mjs';
 import {onRetailImageReady} from './retail-image-atlas.mjs';
 import {softwareDemoScreens,softwareScreensFor} from './software-game-art.mjs';
 import {fitWindowItem} from './window-display-fit.mjs';
+import {getToyWindowFigure} from './toy-window-figures.mjs';
 
 // Window merchandise, shelf fronts and browsing share illustrations and supplied photos.
 export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cylinder,mountedLettering}){
- const colors=new Map();
+ const colors=new Map(),windowColors=new WeakMap();
  function paint(color){
   if(!colors.has(color))colors.set(color,material('Retail '+color,color));
+  return colors.get(color);
+ }
+ function windowPaint(palette,color){
+  const options=palette[color];if(!options)return paint(color);
+  let colors=windowColors.get(palette);
+  if(!colors){colors=new Map();windowColors.set(palette,colors)}
+  if(!colors.has(color))colors.set(color,material('Window figure '+color,color,options));
   return colors.get(color);
  }
  const up=new T.Vector3(0,1,0),ball=new T.SphereGeometry(1,12,8);
@@ -65,11 +73,12 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
  function sample(item,rack,u,depth,y,scale=1){
   const pos=(x,z)=>rack.point(u+x*scale/rack.length,depth+z*scale),angle=rack.yaw;
   if(item.model){
+   const modelPaint=item.windowFigure&&item.windowMaterials?color=>windowPaint(item.windowMaterials,color):paint;
    item.model({
-    box:(x,h,z,w,ht,d,c,a=0)=>box(pos(x,z),y+h*scale,w*scale,ht*scale,d*scale,paint(c),angle+a),
-    cylinder:(x,h,z,r,ht,c)=>cylinder(pos(x,z),y+h*scale,r*scale,ht*scale,paint(c),true),
-    oval:(x,h,z,rx,ry,rz,c)=>add(ball,paint(c),at(pos(x,z),y+h*scale),rotation(angle),new T.Vector3(rx*scale,ry*scale,rz*scale)),
-    mesh:(geo,x,h,z,c,a=0)=>add(geo,paint(c),at(pos(x,z),y+h*scale),rotation(angle+a),new T.Vector3(scale,scale,scale))
+    box:(x,h,z,w,ht,d,c,a=0)=>box(pos(x,z),y+h*scale,w*scale,ht*scale,d*scale,modelPaint(c),angle+a),
+    cylinder:(x,h,z,r,ht,c)=>cylinder(pos(x,z),y+h*scale,r*scale,ht*scale,modelPaint(c),true),
+    oval:(x,h,z,rx,ry,rz,c)=>add(ball,modelPaint(c),at(pos(x,z),y+h*scale),rotation(angle),new T.Vector3(rx*scale,ry*scale,rz*scale)),
+    mesh:(geo,x,h,z,c,a=0)=>add(geo,modelPaint(c),at(pos(x,z),y+h*scale),rotation(angle+a),new T.Vector3(scale,scale,scale))
    });
   }else{
    const [w,h,d]=item.size;
@@ -77,6 +86,37 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    box(pos(0,0),y+h*scale/2,w*scale,h*scale,d*scale,paint(caseColor),angle);
    card(item,'art',pos(0,d/2+.002),y+h*scale/2,angle,w*scale,h*scale);
   }
+ }
+ // Assign every music pane together, including windows around a corner. LP
+ // and cassette editions of one album share an identity. Cache by era/store
+ // and physical pane so rendering order or repeated calls cannot add repeats.
+ const musicWindows=new Map();
+ const paneKey=(point,base)=>[base,...point].map(n=>n.toFixed(6)).join(':');
+ function musicWindowItems(id,finish,stock){
+  const key=finish+':'+id;
+  if(musicWindows.has(key))return musicWindows.get(key);
+  const assignments=new Map(),used=new Set(),identity=item=>item.musicCoverId||item.artist+'|'+item.name;
+  for(const [level,rows] of blocksForEra(finish).entries())for(const block of rows){
+   for(const [index,suite] of block.ids.entries()){
+    if(suite!==id)continue;
+    const face=shopFace(block,index);
+    for(const [lo,hi] of face.windows){
+     const spans=Math.max(1,Math.ceil(face.w*(hi-lo)/2.5));
+     const start=Math.round(Math.abs(face.point(lo)[0]))%stock.items.length;
+     for(let i=0;i<spans;i++){
+      let item;
+      for(let step=0;step<stock.items.length;step++){
+       const candidate=stock.items[(start+i+step)%stock.items.length];
+       if(!used.has(identity(candidate))){item=candidate;break}
+      }
+      if(!item)continue;
+      used.add(identity(item));
+      assignments.set(paneKey(face.point(lo+(hi-lo)*(i+.5)/spans),level*RISE),item);
+     }
+    }
+   }
+  }
+  musicWindows.set(key,assignments);return assignments;
  }
  let dressCameraWindow;
  function windowDisplay(id,point,length,spans,yaw,base,side,finish='photo'){
@@ -89,9 +129,12 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   const rack={point,length,yaw};
   const start=Math.round(Math.abs(point(0)[0]))%merchandise.length;
   const toyHeroes=finish==='brick'?['Optimus Prime','Luke Skywalker']:['Dino Megazord','Iron Man'];
+  const music=stock.kind==='music'?musicWindowItems(id,finish,stock):null;
   for(let i=0;i<spans;i++){
    const hero=id===106?merchandise.find(item=>item.name===toyHeroes[((side===0?0:1)+i)%2]):null;
-   const item=hero||merchandise[(start+i)%merchandise.length],fit=fitWindowItem(item,length/spans);
+   const selected=music?music.get(paneKey(point((i+.5)/spans),base)):hero||merchandise[(start+i)%merchandise.length];
+   if(!selected)continue;
+   const item=id===106?getToyWindowFigure(selected):selected,fit=fitWindowItem(item,length/spans);
    // One large presentation per pane reads from the concourse. Its complete
    // shape, including weapons and wings, stays behind the existing glass.
    sample(item,rack,(i+.5)/spans+fit.xOffset/length,fit.depth,base+fit.lift,fit.scale);

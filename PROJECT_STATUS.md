@@ -9,7 +9,14 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Enlarged storefront displays and matching interior logos (release 156)
+## Current update: Detailed KB figures, alternate Comic City sign and unique window albums (release 157)
+
+- `toy-window-figures.mjs` supplies cached display-only variants of Optimus Prime, Luke Skywalker, Dino Megazord and Iron Man. `store-windows.mjs` selects them only for KB's window panes, with separate material finishes; the complete geometry still passes through `window-display-fit.mjs`. Original shelf models, sizes, package fronts and all catalogue objects remain intact.
+- `architecture.mjs` uses the existing `comic-masthead` painter for Comic City's interior only. The yellow title, red burst and blue halftone use one shared atlas cell across both eras. Sign positions and proportions stay fixed. Other favorite interior signs still reuse their exterior faces.
+- Music window selections are assigned together from the actual plan by era, store and physical pane. Album identity is independent of package format, preventing repeats across Sam's three frontages or Licorice Pizza's two windows. Selection is stable across build order, era interleaving and repeated calls.
+- `check-music-windows.mjs` reads actual printed artwork UVs. The existing window geometry and interior sign checks cover the enlarged figures and alternate masthead. [Release checks](tools/reference/retail-refinements-157-checks.json) and [preview](tools/reference/retail-refinements-157-preview.jpg) document final evidence and the native-rendering limits.
+
+## Previous update: Enlarged storefront displays and matching interior logos (release 156)
 
 - `window-display-fit.mjs` measures the actual bounds of the existing merchandise, including model weapons, wings and rotated primitives. `store-windows.mjs` presents one uniformly enlarged item per pane and applies scale correctly to flat packages as well as models. Early KB windows feature Optimus Prime/Luke; later KB windows feature Dino Megazord/Iron Man. `window-merchandise.mjs` applies the same bounded fitting to generic props, without changing deterministic random draws. Full source models, indoor shelf sizes and all 267 catalogue entries remain.
 - `architecture.mjs` remembers actual exterior sign atlas faces and reuses their material/UV rectangles for nine interior signs across five favorite stores and the two classic eras. They replace generic main-wall headings; side section labels remain. Interior copies are mounted after all original and renovated storefront rows allocate, including the later Sam Goody facade. Tower Records already shares the authentic modern painter inside and outside.
