@@ -3,10 +3,10 @@
 import assert from 'node:assert/strict';
 import {advanceCar,createDriveState,fleetHomes,toggleVehicleFlight} from '../dist/driving.mjs';
 import {airwolfHome} from '../dist/airwolf-plan.mjs';
-import {resetAirwolfMotion} from '../dist/delorean-flight.mjs';
+import {resetAirwolfMotion,airwolfFlightCeiling} from '../dist/delorean-flight.mjs';
 import {SCALE} from '../dist/plan.mjs';
 
-const clear=()=>false,origin=[0,-2200],altitude=90;
+const clear=()=>false,origin=[0,-2200],altitude=airwolfFlightCeiling-10;
 const deloreanHome=fleetHomes.find(h=>h.profile==='DeLorean');
 const near=(a,b,tolerance,message)=>assert(Math.abs(a-b)<=tolerance,`${message}: ${a} versus ${b}`);
 function airborne(home=airwolfHome,speed=24){
@@ -67,7 +67,7 @@ for(const car of states.slice(1)){
 // must stop its real rotor sweep at triple-tap speed even with 250 ms frames.
 const lateral=airborne(airwolfHome,0);
 Object.assign(lateral,{flightVX:96,flightVZ:0,flightMotionReady:true});
-const barrierX=100,wall=(x,z,h)=>x>=barrierX&&x<barrierX+.12/SCALE&&z>origin[1]-100&&z<origin[1]+100&&h>=88&&h<99;
+const barrierX=100,wall=(x,z,h)=>x>=barrierX&&x<barrierX+.12/SCALE&&z>origin[1]-100&&z<origin[1]+100&&h>=altitude-2&&h<altitude+9;
 run(lateral,1,{},.25,wall);
 assert.equal(lateral.speed,0);assert.equal(lateral.flightVX,0);assert.equal(lateral.flightVZ,0);
 assert(lateral.x>20&&lateral.x<barrierX-5.2/SCALE,'Sideways travel advances, then stops before the rotor crosses the wall');
@@ -76,7 +76,7 @@ assert(lateral.x>20&&lateral.x<barrierX-5.2/SCALE,'Sideways travel advances, the
 // checked while stationary, even though the current key state requests no turn.
 const yawing=airborne(airwolfHome,0);
 Object.assign(yawing,{flightMotionReady:true,flightYawRate:1.3});
-const tailWall=(x,z,h)=>x>=-2.72/SCALE&&x<=-2.6/SCALE&&z>=origin[1]+4/SCALE&&z<=origin[1]+7/SCALE&&h>=89&&h<92;
+const tailWall=(x,z,h)=>x>=-2.72/SCALE&&x<=-2.6/SCALE&&z>=origin[1]+4/SCALE&&z<=origin[1]+7/SCALE&&h>=altitude-1&&h<altitude+2;
 run(yawing,1.25,{},.25,tailWall);
 assert(yawing.yaw>.02&&yawing.yaw<.07,'Residual yaw stops before the tail reaches the nearby wall');
 assert.equal(yawing.flightYawRate,0);

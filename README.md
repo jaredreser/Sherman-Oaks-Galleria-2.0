@@ -1,6 +1,14 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
+## Airwolf flight performance and height limit (release 166)
+
+Airwolf now stops climbing at **70 metres, about 230 feet**. This still leaves room to land on the Imperial rooftop helipad and collect the glove. Fly around the taller Executive Tower; the flight status explains when an obstacle is too tall to clear. The DeLorean keeps its original height limit.
+
+Flight collision queries now check nearby scenery and vehicles first, with conservative spatial bounds and the original detailed collision calculations. This reduces repeated work from Airwolf's large rotor while keeping its wall, tail, landing and vehicle protections. The rotor sampling and physics sweep resolution are unchanged.
+
+Focused checks and before/after CPU measurements are recorded in [the release receipt](tools/reference/airwolf-performance-166-checks.json). These measurements describe the simulation code in Node; they are not a browser frame-rate or graphics-card benchmark.
+
 ## Start a new game (release 165)
 
 Select the **Explored %** button to open the **Exploration journal**, scroll to the bottom, choose **Reset game**, then confirm **Start new game** to begin a fresh playthrough in the 1980s, during the day, at the elevator court. **Cancel** returns to the journal without changing progress. Ordinary refreshes keep the existing saved game, and **Reset view** remains a navigation control. The visitor guide includes these instructions.

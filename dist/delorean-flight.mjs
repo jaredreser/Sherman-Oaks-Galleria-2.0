@@ -60,17 +60,23 @@ import {wildernessHeightAt,wildernessSolidHeight} from './wilderness.mjs';
 import {losEncinosFlightHeight,losEncinosRoofHeight} from './los-encinos-plan.mjs';
 import {vehicleRamp} from './vehicle-ramp-plan.mjs';
 import {worldDamage} from './world-damage.mjs';
+import {createFlightHeightIndex} from './flight-height-index.mjs';
 
 // Flight uses compact footprint/height queries, not per-frame mesh raycasts.
 // Elevated structures are conservative solid columns: aircraft must leave
 // covered parking before engaging hover and fly above an elevated road deck.
 export const flightCeiling=120;
+// Keep the helicopter close enough to the city for a useful flying view.
+// The 49.6 m Imperial helipad stays reachable; taller towers are flown around.
+export const airwolfFlightCeiling=70;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const approach=(a,b,step)=>a+clamp(b-a,-step,step);
 const speedScale=value=>Number.isFinite(value)?clamp(value,1,3):1;
 const replaced=new Set(['corner','middle','north-office','may','rubins']);
 const towerShaft=towerRect(-2.1,5.9,2.1,10.2);
 const sceneryBuildings=[...portalHouses,...backgroundBuildings];
+const districtAt=createFlightHeightIndex(districtBuildings);
+const sceneryAt=createFlightHeightIndex(sceneryBuildings);
 const roadSegments=regionalRoads.map(road=>{
  const segments=road.points.slice(1).map((b,i)=>{
   const a=road.points[i],dx=b[0]-a[0],dz=b[1]-a[1];return {a,b,dx,dz,size:dx*dx+dz*dz};
@@ -182,7 +188,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  lift(laReinaSolidHeight(x,z,!modern&&worldDamage.activeEra==='brick'));
  lift(liberaceSolidHeight(x,z));
  lift(hayvenhurstSolidHeight(x,z));
- for(const b of districtBuildings){
+ for(const b of districtAt(x,z)){
   if(b.id==='north-garage'||b.id==='executive-garage'||b.id==='castle-park'||b.id==='fire-station-88'||b.id==='sepulveda-apartments'||b.id==='hayvenhurst-house'||b.id==='hayvenhurst-ranch'||b.id==='hayvenhurst-end-house'||b.id==='twenty-video'||b.id==='eastern-house'||b.id==='airport-house'||b.id==='airport-back-house'||b.id==='newcastle-towers'||b.id==='courtyard-apartments'||b.id==='liberace-house'||b.id==='hayvenhurst-estate'||modern&&replaced.has(b.id)||!inRect(x,z,b.bounds)||b.outline&&!pointInOutline(x,z,b.outline))continue;
   const officeRoof=cornerOfficeRoofHeight(b.id);
   if(officeRoof!==undefined)lift(officeRoof);
@@ -211,7 +217,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  if(inRect(x,z,courtyardHotel.canopy))lift(3.55);
  if(Math.hypot(x-pioneerChicken.pylon[0],z-pioneerChicken.pylon[1])*SCALE<3.6)lift(13.6);
  if(Math.hypot(x-sevenEleven.pylon[0],z-sevenEleven.pylon[1])*SCALE<2.05)lift(sevenEleven.pylonTop);
- for(const b of sceneryBuildings)if(inRect(x,z,b.bounds))lift(b.height+1.05);
+ for(const b of sceneryAt(x,z))if(inRect(x,z,b.bounds))lift(b.height+1.05);
  if(modern){
   lift(modernCourtSolidHeight(x,z));
   for(const b of modernBuildings){
@@ -388,7 +394,7 @@ export function toggleFlight(car,blocked,modern,body,groundAt,wilderness=false){
  if(car.y<-.18||floor>car.y+.28||!airClear(car,car.x,car.z,car.y+.30,car.yaw,blocked,modern,body,.01,wilderness)){
   return result(car,false,'Drive into open sky before engaging hover.');
  }
- car.flightMode='hover';car.hoverTarget=Math.min(flightCeiling,Math.max(car.y,floor)+1.20);
+ car.flightMode='hover';car.hoverTarget=Math.min(isAirwolf(car)?airwolfFlightCeiling:flightCeiling,Math.max(car.y,floor)+1.20);
  car.airborne=false;car.flightTakeoff=true;car.verticalSpeed=0;car.landedOffroad=false;car.flightStatus='Hover engaging';
  if(isAirwolf(car))resetAirwolfMotion(car);
  return result(car,true,'Hover engaged. R rises, C descends, and F lands.');
@@ -510,14 +516,14 @@ function advanceAirwolfFlight(car,controls,dt,blocked,modern,body,groundAt,wilde
  car.steer=approach(car.steer,turn*.35,dt*2.0);
  const floor=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
  if(landing)car.hoverTarget=landing.y;
- else car.hoverTarget=clamp((car.hoverTarget??car.y)+rise*6.2*liftScale*dt,Math.min(flightCeiling,floor+.52),flightCeiling);
+ else car.hoverTarget=clamp((car.hoverTarget??car.y)+rise*6.2*liftScale*dt,Math.min(airwolfFlightCeiling,floor+.52),airwolfFlightCeiling);
  const error=car.hoverTarget-car.y;
  const desired=clamp(error*(landing?2.3:3.2),landing?-3.8:-6.2*liftScale,7*liftScale);
  car.verticalSpeed=approach(car.verticalSpeed,desired,dt*8*(landing?1:liftScale));
  let nextY=car.y+car.verticalSpeed*dt;
  if(error*(car.hoverTarget-nextY)<0){nextY=car.hoverTarget;car.verticalSpeed=0}
  if(Math.abs(error)<.001&&Math.abs(car.verticalSpeed)<.002){nextY=car.hoverTarget;car.verticalSpeed=0}
- nextY=clamp(nextY,landing?landing.y:Math.min(car.y,floor+.52),flightCeiling);
+ nextY=clamp(nextY,landing?landing.y:Math.min(car.y,floor+.52),airwolfFlightCeiling);
  const allowance=takingOff?Math.max(.025,floor-car.y+.05):landing?.27:.025;
  if(airClear(car,car.x,car.z,nextY,car.yaw,blocked,modern,body,allowance,wilderness))car.y=nextY;
  else{car.verticalSpeed=0;car.hoverTarget=car.y}
@@ -550,9 +556,12 @@ function advanceAirwolfFlight(car,controls,dt,blocked,modern,body,groundAt,wilde
   car.flightMode='drive';car.flightBlend=0;car.flightTakeoff=false;car.verticalSpeed=0;car.hoverTarget=null;
   car.airborne=false;car.landedOffroad=false;car.flightStatus='Driving';resetAirwolfMotion(car);return;
  }
- if(stopped)car.flightStatus=Number.isFinite(footprintFloor(car,nx,nz,nextYaw,modern,body,wilderness))?'Rise to clear the obstacle':'Map edge';
+ if(stopped){
+  const obstacleHeight=footprintFloor(car,nx,nz,nextYaw,modern,body,wilderness);
+  car.flightStatus=!Number.isFinite(obstacleHeight)?'Map edge':obstacleHeight+.52>=airwolfFlightCeiling?'Fly around the tall obstacle':'Rise to clear the obstacle';
+ }
  else if(landing)car.flightStatus='Landing';
- else if(car.y>=flightCeiling-.02&&controls.rise)car.flightStatus='Maximum altitude';
+ else if(car.y>=airwolfFlightCeiling-.02&&controls.rise)car.flightStatus='Maximum altitude · 230 ft';
  else if(controls.brake&&Math.abs(car.speed)>.4)car.flightStatus='Braking to hover';
  else if(!(car.flightStatus||'').startsWith('Move over')||gas||controls.rise||controls.descend||turn)
   car.flightStatus=Math.abs(car.speed)>.4?(gas?'Flying':'Gliding'):'Hover';

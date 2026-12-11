@@ -74,6 +74,7 @@ import {world,grid,RISE,arcadeForEra,outer,holes,blocksForEra,inside,retailRooms
 import {archiveViews,createVisits} from './visits.mjs';
 import {createCinemaSlideshow} from './cinema-slideshow.mjs';
 import {carContains,carBody,canEnterCar,canRevealCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower,slideAlongObstacles} from './driving.mjs';
+import {createVehicleObstacleIndex} from './vehicle-obstacle-index.mjs';
 import {flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from './delorean-flight.mjs';
 import {groundCameraSolidHeight,cameraStreetFixture} from './car-camera-clearance.mjs';
 import {abilityFor} from './vehicle-powers.mjs';
@@ -290,6 +291,7 @@ $('bike-park').onclick=()=>{
 };
 const vehicleId=home=>home.id||(home.profile==='DeLorean'?'delorean':null);
 const cars=fleetHomes.map(home=>({...createDriveState(home),available:progress.isVehicleUnlocked(vehicleId(home))}));
+const vehicleObstacles=createVehicleObstacleIndex(cars);
 const pendingVehicleAnnouncements=new Map();
 let motors=null,driving=-1,carNearby=-1;
 const carMixtape=createCarMixtape({button:$('car-song-next'),counter:$('car-song-index'),status:$('car-song-status'),sound,progress,isDriving:()=>driving>=0,onSoundChange:renderSoundSwitch,onActivate:()=>{recordInteraction('car-music');canvas.focus({preventScroll:true})}});
@@ -351,6 +353,7 @@ function showCar(slot){
  const car=cars[slot];
  // Reapply the saved gate after every recovery, era and return-to-car reset.
  if(!progress.isVehicleUnlocked(vehicleId(fleetHomes[slot])))car.available=false;
+ vehicleObstacles.update(slot);
  motors?.setAvailable(slot,car.available!==false);
  motors?.setPlayer(car.x,car.z,car.y,car.yaw,car.pitch,slot,!car.airborne&&!isFlying(car),car.flightBlend||0,car.roll||0);
 }
@@ -545,7 +548,7 @@ function otherObstacle(gx,gz,h,margin=0,ignoreVehicle=-1){
  const scenery=!inRect(gx,gz,vanNuysAirport.bounds)&&(in2000s()?modernSiteObstacle(gx,gz,h,margin)||timeChoice.value==='xmas'&&modernHolidayObstacle(gx,gz,h,margin,0):(timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))||filmObstacle(gx,gz,h,finishChoice.value));
  // Physics samples the base, middle and roof separately. Check this sample's
  // height, while heightAt/bodyGround supply the actor's complete headroom test.
- return scenery&&!worldDamage.clears(gx,gz,h,0)||cars.some((c,i)=>i!==driving&&i!==ignoreVehicle&&c.power!=='ghost'&&carContains(c,gx,gz,h,margin));
+ return scenery&&!worldDamage.clears(gx,gz,h,0)||vehicleObstacles.blocked(gx,gz,h,margin,driving,ignoreVehicle);
 }
 $('car-action').onclick=toggleCar;
 $('flight-toggle').onclick=toggleFlightMode;

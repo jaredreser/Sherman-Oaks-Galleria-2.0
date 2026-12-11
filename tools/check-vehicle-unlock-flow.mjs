@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import * as T from '../dist/vendor/three.module.min.js';
 import * as plan from '../dist/plan.mjs';
 import * as driving from '../dist/driving.mjs';
+import {createVehicleObstacleIndex} from '../dist/vehicle-obstacle-index.mjs';
 import * as travel from '../dist/time-travel.mjs';
 import * as district from '../dist/district-plan.mjs';
 import * as modern from '../dist/modern-galleria-plan.mjs';
@@ -59,7 +60,7 @@ function extract(marker,arrow=false){
 const names=['isFlying','showCar','syncVehicleUnlocks','nearbyCar','park','otherObstacle','screenPortal',
  'enterWilderness','leaveWilderness','returnToTrail','changeFinish','recordDiscovery','updateProgress',
  'walkHeight','settleEraPose','legacyPlace','onTowerRoof','inTowerLobby','setTowerCabin','syncTimeControls'];
-const bindings=['vehicleId','cars','pendingVehicleAnnouncements'].map(name=>{
+const bindings=['vehicleId','cars','vehicleObstacles','pendingVehicleAnnouncements'].map(name=>{
  const line=source.match(new RegExp('^const '+name+'=[^\\n]+$','m'))?.[0];assert(line,'Missing production '+name+' initialization');
  return line.replace('const '+name+'=','globalThis.'+name+'=');
 });
@@ -85,7 +86,7 @@ function harness(saved=storage()){
   return elements.get(id);
  };
  const ctx={...plan,...driving,...travel,...district,...modern,...tower,...freeway,...nature,...roof,...hayvenhurst,
-  T,progress,discoveryObserver:createExplorationObserver(progress),vehicleUnlockThreshold,motors,scene,
+  T,progress,discoveryObserver:createExplorationObserver(progress),vehicleUnlockThreshold,motors,scene,createVehicleObstacleIndex,
   movieStops,movieById,filmObstacle,deloreanHome,deloreanStop,archiveViews,resetAirwolfMotion,
   holidayObstacle,modernHolidayObstacle,encinoOakGroundBlocked,losEncinosGroundBlocked,vanNuysAirport,
   imperialRooftop,imperialRooftopHeight,

@@ -93,7 +93,11 @@ function gableHeight(x,z,roof){
  const [w,n,e,s]=roof.bounds,cross=roof.axis==='z'?x:z,lo=roof.axis==='z'?w:n,hi=roof.axis==='z'?e:s;
  return roof.eave+(roof.ridge-roof.eave)*(1-Math.abs(cross-(lo+hi)/2)/((hi-lo)/2))+.06;
 }
+// Every roof and fixture is within the parcel, except the eastern halves of
+// the gate pillars. Include those before rejecting distant flight probes.
+const solidBounds=[hayvenhurstEstate.lot[0],hayvenhurstEstate.lot[1],hayvenhurstEstate.lot[2]+3,hayvenhurstEstate.lot[3]];
 export function hayvenhurstSolidHeight(x,z){
+ if(!inRect(x,z,solidBounds))return undefined;
  let top=-Infinity;
  for(const r of roofs)top=Math.max(top,gableHeight(x,z,r));
  for(const t of turrets){

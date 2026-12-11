@@ -9,7 +9,14 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Start a new game (release 165)
+## Current update: Airwolf flight performance and ceiling (release 166)
+
+- Airwolf now has its own 70 m (about 230 ft) ceiling. Rise at all three tap-speed tiers stops there and descent remains available. The 49.6 m Imperial helipad and glove route remain reachable. The taller Executive Tower must be flown around, with a matching obstacle message. The DeLorean retains its 120 m ceiling. The visitor guide and control reference explain the limit.
+- Flight queries now narrow district/scenery candidates through a static cell index, skip distant neighborhood and Hayvenhurst height calculations with conservative bounds, and reuse each palm cell's ordered candidates. The original exact roof, outline, wall, stem and rotor calculations still determine collisions.
+- `vehicle-obstacle-index.mjs` narrows parked-fleet queries by spatial cell and height before the existing `carContains` test. `walk.mjs` updates it in the shared `showCar` path used by movement, resets, unlocks, era changes and portal relocation. The active/ignored vehicle, locked vehicles and ghost mode retain their existing behavior. No rotor sample or physics sweep is removed.
+- The release receipt is `tools/reference/airwolf-performance-166-checks.json`. It distinguishes reproducible Node CPU measurements from browser rendering, and records focused cap, glide, collision, helipad, reset and unlock checks. Two older palm-placement and Hayvenhurst rear-passage assertions fail identically against release 165; no placement or ground-route geometry changed in this release.
+
+## Previous update: Start a new game (release 165)
 
 - The Exploration journal now offers **Reset game** followed by a **Start new game** confirmation. Cancel is focused first; Escape cancels the confirmation before the outer dialog. Closing or switching the panel disarms it. Busy handling prevents duplicate confirmations; failures show a retryable error. The visitor guide explains where to find it. Reset view and ordinary refresh retain their existing roles.
 - `new-game.mjs` owns an exact four-key gameplay storage transaction, canonical 1980s/day/elevator-court URL, raw-value rollback and a validated one-shot `history.state` preference handoff that restores the unrelated original state. No incoming URL automatically clears a game. Graphics, touch-look, sound enabled/muted, track and intentional pause survive the fresh start.

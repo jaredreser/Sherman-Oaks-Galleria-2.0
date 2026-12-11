@@ -1,0 +1,408 @@
+{
+  "release": 166,
+  "status": "PASS",
+  "baselineSources": {
+    "githubCommit": "80efd5a3ef060ef482b7101a470be45ce3ebec9d",
+    "siteCommit": "c31f8675d357753db185905ed683eade7a4c0df8",
+    "siteVersion": 165,
+    "sharedFilesIdenticalBeforeChange": 1096
+  },
+  "validation": {
+    "release": 166,
+    "limits": {
+      "airwolfMetres": 70,
+      "airwolfFeetApprox": 230,
+      "previousAirwolfMetres": 120,
+      "deloreanMetres": 120,
+      "imperialHelipadMetres": 49.6
+    },
+    "checks": [
+      {
+        "command": "node tools/check-airwolf-flight.mjs",
+        "status": "PASS",
+        "coverage": "All three eras; 70 m ceiling at 1×, 2× and 3× rise, immediate descent, Executive Tower collision and bypass, rotor/tail clearance, taxi/hover/landing/exit, and DeLorean 120 m regression."
+      },
+      {
+        "command": "node tools/check-airwolf-glide.mjs",
+        "status": "PASS",
+        "coverage": "Coast, banking, frame-rate consistency, brake recovery, 96 m/s lateral wall sweep, residual-yaw tail collision and reset/takeoff."
+      },
+      {
+        "command": "node tools/check-imperial-roof-flight.mjs",
+        "status": "PASS",
+        "movementFrames": 3971,
+        "pedestrianSamples": 2124,
+        "footprintProbes": 3948,
+        "renderedRotorProjections": 2304,
+        "coverage": "Both aircraft in all three eras, roof landing, walking, reentry and takeoff. Only stale fleet-count and Airwolf-slot fixture assertions were updated."
+      },
+      {
+        "command": "node tools/check-flight-height-index.mjs",
+        "status": "PASS",
+        "samples": 11100,
+        "linearCandidates": 249200,
+        "indexedCandidates": 2417,
+        "coverage": "Exact footprint membership, source order, inclusive boundaries and negative cells."
+      },
+      {
+        "command": "node tools/check-flight-plan-queries.mjs",
+        "status": "PASS",
+        "coverage": {
+          "mapLocations": 33660,
+          "infillBoundaryPoints": 11913,
+          "estatePoints": 27997,
+          "palmHeightCases": 115248,
+          "palmBodyMarginRevealCases": 582414
+        }
+      },
+      {
+        "command": "node tools/check-vehicle-obstacle-index.mjs",
+        "status": "PASS",
+        "differentialCases": 229832,
+        "coverage": "All 56 vehicles, body and rotor boundaries, heights, margins, dynamic availability/ghost flags, exclusions, movement updates and numeric fallbacks."
+      },
+      {
+        "command": "node tools/check-neighborhood-infill.mjs",
+        "status": "PASS",
+        "walkingSamples": 30168,
+        "roofOverhangRays": 3489,
+        "parkedVehicleDoors": 56
+      },
+      {
+        "command": "node tools/check-vehicle-unlock-flow.mjs",
+        "status": "PASS",
+        "controllerChecks": 13,
+        "coverage": "Actual showCar and otherObstacle controllers with the production index; locked/unlocked fleets, moved vehicles, portal, bookmarks, resets and era changes."
+      },
+      {
+        "command": "node tools/check-new-game.mjs",
+        "status": "PASS",
+        "coverage": "Storage transaction and rollback, preference handoff, suppressed delayed writes, clean startup and preserved reset controls."
+      },
+      {
+        "command": "node tools/check-time-travel-flow.mjs --startup-only",
+        "status": "PASS",
+        "bootstrapCases": 16
+      },
+      {
+        "command": "git diff --check",
+        "status": "PASS"
+      },
+      {
+        "command": "node --check on changed .mjs files",
+        "status": "PASS"
+      }
+    ],
+    "preExistingFailures": [
+      {
+        "command": "node tools/check-district-palms.mjs",
+        "failure": "district-palm-18 protected-site assertion",
+        "baseline": "Reproduced against unchanged release-165 modules."
+      },
+      {
+        "command": "node tools/check-hayvenhurst-estate.mjs",
+        "failure": "Long-vehicle rear-passage route assertion",
+        "baseline": "Reproduced against unchanged release-165 modules."
+      }
+    ],
+    "review": "Read-only review found no missed vehicle index updates or conservative-bound false negatives in current production paths.",
+    "verificationLimits": [
+      "CPU measurements are Node simulation timings, not browser FPS or GPU measurements.",
+      "The user's reported intermittent slowdown or crash was not reproduced on the user's device.",
+      "No rotor sampling, flight sweep resolution, render distance, scene geometry or graphics quality was reduced."
+    ]
+  },
+  "benchmark": {
+    "status": "PASS",
+    "recordedAtUTC": "2026-12-11T18:16:51.747Z",
+    "environment": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+    },
+    "command": "node tools/check-airwolf-performance.mjs --baseline /tmp/galleria-flight-baseline-166/dist --output /workspace/sites/galleria-airwolf-166/.sites-checkout/tools/reference/airwolf-performance-166-checks.json",
+    "settings": {
+      "heightsMetres": [
+        10,
+        40,
+        65
+      ],
+      "frames": 30,
+      "warmupFrames": 15,
+      "repeats": 3,
+      "dtSeconds": 0.016666666666666666,
+      "initialSpeedMetresPerSecond": 24,
+      "era": "brick",
+      "time": "day",
+      "controls": {
+        "forward": true
+      },
+      "allFleetAvailable": true,
+      "trajectoryTolerance": 1e-9
+    },
+    "scope": "Actual advanceCar with unchanged hull/rotor probes, production otherObstacle scenery and fleet collision, and driven-vehicle index update.",
+    "trajectoryCheck": "All 30 sampled poses and flight states at each height match baseline within 1e-9; observed maximum delta is recorded per height.",
+    "baseline": {
+      "distPath": "/tmp/galleria-flight-baseline-166/dist",
+      "benchmarkSourcesSHA256": "8a92edc17d1e9ce33947ef31b157d1089ac7a50263ef10d03ddd198cd5ea76bc",
+      "collisionImplementation": "Production full-fleet scan",
+      "callbackSourceSHA256": "2b27ded79ce7fa7b8bb97e04a0748283963031a4a3e32e30f0421f6f1b0870d9",
+      "fleetSize": 56,
+      "airwolfSlot": 47,
+      "start": {
+        "x": 770.9757943730075,
+        "z": 564.5881937832087,
+        "yaw": -1.5108681716736887
+      },
+      "scenarios": [
+        {
+          "heightMetres": 10,
+          "medianFlightCpuMs": 855.065,
+          "medianCpuMsPerFrame": 28.502,
+          "samplesMs": [
+            855.065,
+            974.768,
+            842.053
+          ],
+          "callbackCalls": 225990,
+          "fleetNarrowChecks": 12203460,
+          "blockedCalls": 0,
+          "distanceMetres": 12.812,
+          "finalPose": {
+            "x": 729.7193441067834,
+            "z": 562.1128067672352,
+            "y": 10,
+            "yaw": -1.5108681716736887,
+            "speed": 27.250000000000114,
+            "steer": 0,
+            "pitch": -0.07453800796983734,
+            "roll": 0,
+            "verticalSpeed": 0,
+            "hoverTarget": 10,
+            "flightVX": -27.201082038942584,
+            "flightVZ": -1.6320649223365562,
+            "flightYawRate": 0,
+            "flightBlend": 1,
+            "flightMode": "hover",
+            "flightStatus": "Flying"
+          }
+        },
+        {
+          "heightMetres": 40,
+          "medianFlightCpuMs": 832.354,
+          "medianCpuMsPerFrame": 27.745,
+          "samplesMs": [
+            830.523,
+            1097.239,
+            832.354
+          ],
+          "callbackCalls": 225990,
+          "fleetNarrowChecks": 12203460,
+          "blockedCalls": 0,
+          "distanceMetres": 12.812,
+          "finalPose": {
+            "x": 729.7193441067834,
+            "z": 562.1128067672352,
+            "y": 40,
+            "yaw": -1.5108681716736887,
+            "speed": 27.250000000000114,
+            "steer": 0,
+            "pitch": -0.07453800796983734,
+            "roll": 0,
+            "verticalSpeed": 0,
+            "hoverTarget": 40,
+            "flightVX": -27.201082038942584,
+            "flightVZ": -1.6320649223365562,
+            "flightYawRate": 0,
+            "flightBlend": 1,
+            "flightMode": "hover",
+            "flightStatus": "Flying"
+          }
+        },
+        {
+          "heightMetres": 65,
+          "medianFlightCpuMs": 811.002,
+          "medianCpuMsPerFrame": 27.033,
+          "samplesMs": [
+            808.337,
+            811.002,
+            824.516
+          ],
+          "callbackCalls": 225990,
+          "fleetNarrowChecks": 12203460,
+          "blockedCalls": 0,
+          "distanceMetres": 12.812,
+          "finalPose": {
+            "x": 729.7193441067834,
+            "z": 562.1128067672352,
+            "y": 65,
+            "yaw": -1.5108681716736887,
+            "speed": 27.250000000000114,
+            "steer": 0,
+            "pitch": -0.07453800796983734,
+            "roll": 0,
+            "verticalSpeed": 0,
+            "hoverTarget": 65,
+            "flightVX": -27.201082038942584,
+            "flightVZ": -1.6320649223365562,
+            "flightYawRate": 0,
+            "flightBlend": 1,
+            "flightMode": "hover",
+            "flightStatus": "Flying"
+          }
+        }
+      ]
+    },
+    "current": {
+      "distPath": "/workspace/sites/galleria-airwolf-166/.sites-checkout/dist",
+      "benchmarkSourcesSHA256": "0e104f6bb2613c42f5c200d971d8a73e32d9c2c8fa32d1e401e20a41dc5e22e2",
+      "collisionImplementation": "Production spatial fleet index",
+      "callbackSourceSHA256": "7d6e76395ec5c13b42f713bae53fbb4fa823e0202aaeb0173e2280af7f0bfb5f",
+      "fleetSize": 56,
+      "airwolfSlot": 47,
+      "start": {
+        "x": 770.9757943730075,
+        "z": 564.5881937832087,
+        "yaw": -1.5108681716736887
+      },
+      "scenarios": [
+        {
+          "heightMetres": 10,
+          "medianFlightCpuMs": 361.173,
+          "medianCpuMsPerFrame": 12.039,
+          "samplesMs": [
+            361.173,
+            346.2,
+            372.384
+          ],
+          "callbackCalls": 225990,
+          "fleetNarrowChecks": 0,
+          "blockedCalls": 0,
+          "distanceMetres": 12.812,
+          "finalPose": {
+            "x": 729.7193441067834,
+            "z": 562.1128067672352,
+            "y": 10,
+            "yaw": -1.5108681716736887,
+            "speed": 27.250000000000114,
+            "steer": 0,
+            "pitch": -0.07453800796983734,
+            "roll": 0,
+            "verticalSpeed": 0,
+            "hoverTarget": 10,
+            "flightVX": -27.201082038942584,
+            "flightVZ": -1.6320649223365562,
+            "flightYawRate": 0,
+            "flightBlend": 1,
+            "flightMode": "hover",
+            "flightStatus": "Flying"
+          }
+        },
+        {
+          "heightMetres": 40,
+          "medianFlightCpuMs": 352.028,
+          "medianCpuMsPerFrame": 11.734,
+          "samplesMs": [
+            342.7,
+            485.523,
+            352.028
+          ],
+          "callbackCalls": 225990,
+          "fleetNarrowChecks": 0,
+          "blockedCalls": 0,
+          "distanceMetres": 12.812,
+          "finalPose": {
+            "x": 729.7193441067834,
+            "z": 562.1128067672352,
+            "y": 40,
+            "yaw": -1.5108681716736887,
+            "speed": 27.250000000000114,
+            "steer": 0,
+            "pitch": -0.07453800796983734,
+            "roll": 0,
+            "verticalSpeed": 0,
+            "hoverTarget": 40,
+            "flightVX": -27.201082038942584,
+            "flightVZ": -1.6320649223365562,
+            "flightYawRate": 0,
+            "flightBlend": 1,
+            "flightMode": "hover",
+            "flightStatus": "Flying"
+          }
+        },
+        {
+          "heightMetres": 65,
+          "medianFlightCpuMs": 330.252,
+          "medianCpuMsPerFrame": 11.008,
+          "samplesMs": [
+            354.891,
+            330.252,
+            323.09
+          ],
+          "callbackCalls": 225990,
+          "fleetNarrowChecks": 0,
+          "blockedCalls": 0,
+          "distanceMetres": 12.812,
+          "finalPose": {
+            "x": 729.7193441067834,
+            "z": 562.1128067672352,
+            "y": 65,
+            "yaw": -1.5108681716736887,
+            "speed": 27.250000000000114,
+            "steer": 0,
+            "pitch": -0.07453800796983734,
+            "roll": 0,
+            "verticalSpeed": 0,
+            "hoverTarget": 65,
+            "flightVX": -27.201082038942584,
+            "flightVZ": -1.6320649223365562,
+            "flightYawRate": 0,
+            "flightBlend": 1,
+            "flightMode": "hover",
+            "flightStatus": "Flying"
+          }
+        }
+      ]
+    },
+    "comparisons": [
+      {
+        "heightMetres": 10,
+        "baselineMedianFlightCpuMs": 855.065,
+        "currentMedianFlightCpuMs": 361.173,
+        "speedup": 2.367,
+        "cpuReductionPercent": 57.761,
+        "fleetNarrowChecksAvoidedPercent": 100,
+        "comparedFrames": 30,
+        "maxPoseDelta": 0
+      },
+      {
+        "heightMetres": 40,
+        "baselineMedianFlightCpuMs": 832.354,
+        "currentMedianFlightCpuMs": 352.028,
+        "speedup": 2.364,
+        "cpuReductionPercent": 57.707,
+        "fleetNarrowChecksAvoidedPercent": 100,
+        "comparedFrames": 30,
+        "maxPoseDelta": 0
+      },
+      {
+        "heightMetres": 65,
+        "baselineMedianFlightCpuMs": 811.002,
+        "currentMedianFlightCpuMs": 330.252,
+        "speedup": 2.456,
+        "cpuReductionPercent": 59.279,
+        "fleetNarrowChecksAvoidedPercent": 100,
+        "comparedFrames": 30,
+        "maxPoseDelta": 0
+      }
+    ],
+    "limitations": [
+      "CPU-only Node benchmark; no browser FPS, GPU, rendering, memory-leak or crash-stability claim.",
+      "Short unobstructed westbound flight from the actual Ventura curb home in the brick era during daytime, with all 56 vehicles available.",
+      "Does not measure loading, takeoff, landing, turning, Christmas props, saved destruction, other eras or wilderness.",
+      "Wall-clock timing includes callback counters and trajectory capture; timing varies with host load and JIT/GC. Work counts and trajectory comparisons are deterministic.",
+      "The 70 m ceiling is tested separately; the benchmark remains below it at 10, 40 and 65 m."
+    ]
+  }
+}

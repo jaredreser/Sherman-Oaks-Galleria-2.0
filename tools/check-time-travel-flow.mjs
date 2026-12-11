@@ -8,6 +8,7 @@ import * as T from '../dist/vendor/three.module.min.js';
 import * as travel from '../dist/time-travel.mjs';
 import * as plan from '../dist/plan.mjs';
 import * as driving from '../dist/driving.mjs';
+import {createVehicleObstacleIndex} from '../dist/vehicle-obstacle-index.mjs';
 import * as nature from '../dist/wilderness.mjs';
 import {venturaTrailZ} from '../dist/ventura-trail.mjs';
 import * as modern from '../dist/modern-galleria-plan.mjs';
@@ -196,6 +197,7 @@ function harness(){
  const scene=new T.Scene(),modernWorld=new T.Group();scene.add(modernWorld);
  const wilderness=nature.createWilderness(scene,()=>({getContext:()=>({fillRect(){},fillText(){}})}));
  const cars=driving.fleetHomes.map(driving.createDriveState);
+ const vehicleObstacles=createVehicleObstacleIndex(cars);
  const motors={natural:false,driver:-1,positions:new Map(),
   setPlayer(x,z,y,yaw,pitch,slot){this.positions.set(slot,{x,z,y,yaw,pitch})},
   setDriver(slot){this.driver=slot},setWilderness(value){this.natural=value},setEra(value){this.era=value}};
@@ -216,7 +218,7 @@ function harness(){
   airportHouse,airportHouseCeiling,twentyVideoCeiling,ranchCeiling,endHouseCeiling,
   camera:new T.PerspectiveCamera(69,4/3,.14,2250),pointer:null,strafeMouse:false,lookGesture:createLookGesture(),lookDelta,touchLookSettings:{invertTouch:()=>false},
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
-  $:get,setHudProperty,setHudAttribute,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
+  $:get,setHudProperty,setHudAttribute,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,vehicleObstacles,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,
   // Legacy flow scenarios explicitly begin in the renovated mall. The actual
   // production startup block is exercised separately below for new visits.
   timeTravel:travel.createTimeTravelState('photo'),modernReturn:null,noticeTimer:null,

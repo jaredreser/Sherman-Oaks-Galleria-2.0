@@ -6,7 +6,8 @@ import {advanceCar,createDriveState,canEnterCar,carContains,carExitPoint,fleetHo
 import {airwolfHome,airwolfDimensions} from '../dist/airwolf-plan.mjs';
 import {vanNuysAirport,airportPoint,airportFlightHeight,airportGroundBlocked} from '../dist/van-nuys-airport-plan.mjs';
 import {executiveParking,executiveParkingPoint} from '../dist/executive-parking-plan.mjs';
-import {flightSolidHeight,flightCeiling} from '../dist/delorean-flight.mjs';
+import {flightSolidHeight,flightCeiling,airwolfFlightCeiling} from '../dist/delorean-flight.mjs';
+import {executiveTower,towerPoint} from '../dist/executive-tower-plan.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 import {abilityFor} from '../dist/vehicle-powers.mjs';
 import {SCALE} from '../dist/plan.mjs';
@@ -45,8 +46,10 @@ function assertRotorClear(car){
  }
 }
 
-assert.equal(fleetHomes.length,48,'The original 47 fleet slots remain, followed by Airwolf');
-assert.equal(fleetHomes.at(-1),airwolfHome);
+const airwolfSlot=fleetHomes.findIndex(home=>home.profile==='Airwolf');
+assert.equal(fleetHomes.length,56,'The current fleet remains intact');
+assert.equal(airwolfSlot,47,'Airwolf keeps its original stable discovery slot');
+assert.equal(fleetHomes[airwolfSlot].id,airwolfHome.id);
 assert.equal(fleetHomes.filter(h=>h.profile==='DeLorean').length,1);
 assert.equal(toggleDeLoreanFlight,toggleVehicleFlight,'Old integrations retain the same flight entry point');
 assert.equal(abilityFor(airwolfHome)?.kind,'flight');
@@ -55,14 +58,17 @@ const originalEra=worldDamage.activeEra;
 
 for(const era of ['brick','white','2000s']){
  worldDamage.setEra(era);
- const modern=era==='2000s',fleet=fleetHomes.map(createDriveState),car=fleet.at(-1);
- const peers=(x,z,y)=>fleet.some((other,i)=>i!==fleet.length-1&&carContains(other,x,z,y));
+ const modern=era==='2000s',fleet=fleetHomes.map(createDriveState);
+ // The collection now parks along Ventura. Retain the original airport
+ // flight scenarios by explicitly placing just Airwolf at its airport pad.
+ const car=fleet[airwolfSlot]=createDriveState(airwolfHome);
+ const peers=(x,z,y)=>fleet.some((other,i)=>i!==airwolfSlot&&carContains(other,x,z,y));
  assert.equal(car.vehicleId,'airwolf');assert.equal(car.profile,'Airwolf');assert.equal(car.name,'Airwolf helicopter');
  assert.equal(car.canFly,true);assert.equal(car.camera.type,'aircraft');
  const door=carExitPoint(car,false,peers,false,modern);
  assert(door,'The helipad has a walkable cabin door');
  assert(canEnterCar(car,...door.p,door.height));
- assert.equal(nearestParkedCar(fleet,...door.p,door.height),fleet.length-1);
+ assert.equal(nearestParkedCar(fleet,...door.p,door.height),airwolfSlot);
  const underRotor=local(car,3.2,1);
  assert(!carContains(car,...underRotor,0),'Visitors can walk beneath the stopped rotor');
  assert(carContains(car,...underRotor,airwolfDimensions.mainRotor.center[1]),'The same elevated point sees the rotor');
@@ -127,8 +133,37 @@ assert(tail.z>airportPoint(1100,-1099.8)[1],'Reverse flight approached the barri
 const normal=airborne(),fast=airborne();
 run(normal,1,{forward:true});run(fast,1,{forward:true,forwardSpeedScale:3});
 assert(fast.speed>normal.speed*2.8,'Repeated taps retain their existing forward-speed tiers');
-const high=airborne(airportPoint(1100,-1100),flightCeiling-1);run(high,2.5,{rise:true,riseSpeedScale:3});
-near(high.y,flightCeiling,'Airwolf obeys the shared altitude ceiling',.001);
+assert.equal(airwolfFlightCeiling,70,'Airwolf has the requested lower ceiling');
+assert.equal(flightCeiling,120,'The DeLorean ceiling remains unchanged');
+for(const scale of [1,2,3]){
+ const high=airborne(airportPoint(1100,-1100),airwolfFlightCeiling-4);
+ for(let frame=0;frame<160;frame++){
+  advanceCar(high,{rise:true,riseSpeedScale:scale},tick,false,clear);
+  assert(high.y<=airwolfFlightCeiling&&high.hoverTarget<=airwolfFlightCeiling,'Rise at every tap-speed tier stays below the ceiling');
+ }
+ near(high.y,airwolfFlightCeiling,'Airwolf reaches the lower ceiling at '+scale+'×',.001);
+ assert.match(high.flightStatus,/Maximum altitude/);
+ run(high,.8,{descend:true,descendSpeedScale:scale});
+ assert(high.y<airwolfFlightCeiling-1,'Descent works immediately after reaching the ceiling');
+}
+
+// The Executive Tower is deliberately taller than the new flight limit.
+// Approach its south face at the ceiling, then fly beside its east side.
+assert(executiveTower.roofHeight>airwolfFlightCeiling);
+const towerApproach=towerPoint(0,-45),towerTarget=towerPoint(0,15);
+const towerYaw=Math.atan2(towerTarget[0]-towerApproach[0],-(towerTarget[1]-towerApproach[1]));
+const towerFlight=airborne(towerApproach,airwolfFlightCeiling,towerYaw);
+run(towerFlight,6,{forward:true});
+assert.equal(towerFlight.speed,0,'The capped helicopter stops before the tall tower');
+assert.match(towerFlight.flightStatus,/Fly around/);
+assert(Math.hypot(towerFlight.x-towerApproach[0],towerFlight.z-towerApproach[1])*SCALE>3,'The approach advances before reaching the tower');
+near(towerFlight.y,airwolfFlightCeiling,'A tall building cannot lift Airwolf above the limit',.001);
+const bypassStart=towerPoint(50,-45),bypassEnd=towerPoint(50,65);
+const bypassYaw=Math.atan2(bypassEnd[0]-bypassStart[0],-(bypassEnd[1]-bypassStart[1]));
+const bypass=airborne(bypassStart,airwolfFlightCeiling,bypassYaw);
+run(bypass,4,{forward:true});
+assert(bypass.speed>10,'A clear flight path remains available beside the tower');
+assert(Math.hypot(bypass.x-bypassStart[0],bypass.z-bypassStart[1])*SCALE>25,'Airwolf can fly around the tower');
 
 // A focused legacy regression exercises the same production entry point.
 const delorean=createDriveState({...fleetHomes.find(h=>h.profile==='DeLorean'),p:airportPoint(1100,-1120),y:0,yaw:0});
@@ -143,6 +178,9 @@ run(delorean,.6,{brake:true});land(delorean,false);assert(carExitPoint(delorean,
 const deloreanHome=fleetHomes.find(h=>h.profile==='DeLorean');
 const hoverCar=(p,y,yaw=0)=>Object.assign(createDriveState({...deloreanHome,p,y,yaw}),
  {flightMode:'hover',flightBlend:1,hoverTarget:y,flightTakeoff:false});
+const highDeLorean=hoverCar(airportPoint(1100,-1100),flightCeiling-2);
+run(highDeLorean,3,{rise:true,riseSpeedScale:3});
+near(highDeLorean.y,flightCeiling,'DeLorean still reaches its original 120 m ceiling',.001);
 let bridgeLandings=0,bridgeRailStops=0,parkFixtureStops=0;
 for(const modern of [false,true])for(const bridge of regionalRiverBridges){
  const [w,n,e,s]=bridge.bounds,p=[(w+e)/2,(n+s)/2],yaw=bridge.axis==='x'?Math.PI/2:0;
@@ -186,4 +224,4 @@ for(const modern of [false,true])for(const fixture of fixtureCases){
  near(car.y,fixture.y,'The vehicle retains its actual height at '+fixture.name);parkFixtureStops++;
 }
 worldDamage.setEra(originalEra);
-console.log(`Airwolf flight passed: 48 stable slots, cabin access, taxi, hover/rise/steer/descend/land/exit in all three eras, runway/garage roofs, rotor/tail collision, tap-speed tiers, ceiling, DeLorean regression, ${bridgeLandings} river-span landings, ${bridgeRailStops} real guardrail stops and ${parkFixtureStops} Genesta fixture stops.`);
+console.log(`Airwolf flight passed: 56 stable slots, cabin access, airport taxi, hover/rise/steer/descend/land/exit in all three eras, runway/garage roofs, rotor/tail collision, 70 m ceiling at all three rise tiers, immediate descent, Executive Tower collision and bypass, unchanged DeLorean 120 m ceiling, ${bridgeLandings} river-span landings, ${bridgeRailStops} real guardrail stops and ${parkFixtureStops} Genesta fixture stops.`);

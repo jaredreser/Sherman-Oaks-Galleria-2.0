@@ -90,6 +90,13 @@ export const neighborhoodRetailStops=Object.freeze(neighborhoodRetailStores.map(
 export const neighborhoodStop=Object.freeze({id:'neighborhood-street',name:'Sepulveda neighborhood storefronts',
  directoryName:'Sepulveda · neighborhood storefronts',p:[531,148],target:[593,112],height:-.11,level:0,pitch:.09,fov:66,outdoor:true,regional:true,shared:true});
 
+// Include the padded walls, projecting awnings and walkup balconies before
+// rejecting distant flight probes. Their largest local corner extension is
+// sqrt(.25² + .93²) metres, so 1.1 m also covers every building rotation.
+const flightBounds=neighborhoodBuildings.map(b=>{
+ const m=1.1/scale,[w,n,e,s]=b.bounds;return [w-m,n-m,e+m,s+m];
+});
+
 export function neighborhoodGroundBlocked(x,z,h=0,bodyHeight=1.64){
  for(const b of neighborhoodBuildings){
   const [u,v]=infillLocal(b,x,z),w=b.width/2,d=b.depth/2;
@@ -104,7 +111,10 @@ export function neighborhoodGroundBlocked(x,z,h=0,bodyHeight=1.64){
 }
 export function neighborhoodSolidHeight(x,z){
  let top;
- for(const b of neighborhoodBuildings){
+ for(let i=0;i<neighborhoodBuildings.length;i++){
+  const bounds=flightBounds[i];
+  if(x<bounds[0]||x>bounds[2]||z<bounds[1]||z>bounds[3])continue;
+  const b=neighborhoodBuildings[i];
   const [u,v]=infillLocal(b,x,z),w=b.width/2,d=b.depth/2;
   if(Math.abs(u)<=w+.25&&Math.abs(v)<=d+.25){
    const height=b.style==='spanish-office'?b.height+1.3*(1-Math.min(1,Math.abs(u)/w)):

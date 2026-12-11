@@ -171,11 +171,29 @@ export const districtPalms=freeze([...palms.filter(p=>!apartmentReservedAt(...p.
 
 // Constant-time neighbourhood lookup. Cars and walkers only test nearby stems;
 // crowns are airy scenery, rather than invisible solid cylinders from the sky.
-const CELL=28,cells=new Map(),key=(x,z)=>Math.floor(x/CELL)+','+Math.floor(z/CELL);
-for(const palm of districtPalms){const k=key(...palm.p);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(palm)}
+const CELL=28,cells=new Map(),neighbours=new Map();
+function cell(map,x,z){
+ let row=map.get(x);if(!row){row=new Map();map.set(x,row)}
+ let found=row.get(z);if(!found){found=[];row.set(z,found)}
+ return found;
+}
+for(const palm of districtPalms){
+ const x=Math.floor(palm.p[0]/CELL),z=Math.floor(palm.p[1]/CELL);
+ cell(cells,x,z).push(palm);
+ for(let a=x-1;a<=x+1;a++)for(let b=z-1;b<=z+1;b++)cell(neighbours,a,b);
+}
+// Cache each query cell's original 3-by-3 scan in the same order. A flight
+// probe now needs two numeric Map lookups, without nine temporary string keys.
+// Keep every candidate: arbitrary margins and reveal-state changes still use
+// the existing exact stem test below.
+for(const [x,row] of neighbours)for(const [z,nearby] of row)
+ for(let a=x-1;a<=x+1;a++)for(let b=z-1;b<=z+1;b++){
+  const stems=cells.get(a)?.get(b);if(stems)nearby.push(...stems);
+ }
 function nearStem(x,z,margin=0){
- const cx=Math.floor(x/CELL),cz=Math.floor(z/CELL);
- for(let a=cx-1;a<=cx+1;a++)for(let b=cz-1;b<=cz+1;b++)for(const t of cells.get(a+','+b)||[])
+ const stems=neighbours.get(Math.floor(x/CELL))?.get(Math.floor(z/CELL));
+ if(!stems)return;
+ for(const t of stems)
   if((t.zone!=='hayvenhurst-house'||isHayvenhurstRevealed())&&Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius+margin)return t;
 }
 export function districtPalmGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.14){
