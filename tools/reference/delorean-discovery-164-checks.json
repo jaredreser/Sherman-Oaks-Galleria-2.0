@@ -1,0 +1,826 @@
+{
+  "release": 164,
+  "status": "PASS",
+  "verifiedAtUtc": "2026-12-11T07:08:59.346694+00:00",
+  "baseline": {
+    "status": "PASS",
+    "githubHead": "8c80136c57a8f140edd0545bd87313933f789904",
+    "githubTree": "473f5c189543e2d6e198bdb25cf6ba14cde368e7",
+    "siteHead": "b227936caaff4b6ba910f47cd84490f0b24e9e86",
+    "filesMatched": 1088,
+    "cleanWorktree": true,
+    "siteOnlyFile": ".openai/hosting.json"
+  },
+  "sourceFiles": {
+    "dist/delorean.mjs": "5ff32a606095f45e82e19f763447f7c7ab3c11680707a5d8c89d85cacd3bab7a",
+    "dist/time-travel.mjs": "b42bbb2cced6118e706f8df6b956cae18c38b8594ba931de48b92fce112f1499",
+    "dist/vehicle-curb-plan.mjs": "8855ed76d17ee519901d3145baeff9ba9c61ff35b4e37b36c91694d800cd78b7",
+    "dist/vehicle-unlock-ui.mjs": "eb458eccdd999cc20255808fe9e7ef6a24b7afade0fe03a6e24356b3528edb02",
+    "dist/vehicle-unlocks.css": "cb158654debeeb469bec03fbf38498f3dd51117d36948b23d67be71a0fb09168",
+    "dist/walk.mjs": "3f345b40b4662dc74db320b4a98319d03f82d9505e837c324903a258de9fac58"
+  },
+  "behavior": {
+    "exactReminder": "If you want to keep traveling through time, you\u2019ll need to find your DeLorean. Can you remember where you parked it?",
+    "successfulFreeChanges": 5,
+    "noticeMilliseconds": 14000,
+    "fifthTripSucceedsBeforeReminder": true,
+    "earlyDeLoreanEntrySuppressesReminder": true,
+    "reminderDoesNotTeleportOrRevealExactLocation": true,
+    "rewardDurationSeconds": 6,
+    "rewardCue": "Head outside to the Galleria\u2019s Ventura curb to try it.",
+    "announceOnlyAfterVehicleAvailable": true,
+    "pauseRewardDuringTimeNotice": true,
+    "pauseRewardInWilderness": true,
+    "unchangedRewardMilestones": "5% to80% at5-point intervals"
+  },
+  "timeReminder": {
+    "release": 164,
+    "status": "PASS",
+    "sourceFiles": {
+      "dist/time-travel.mjs": "b42bbb2cced6118e706f8df6b956cae18c38b8594ba931de48b92fce112f1499",
+      "dist/walk.mjs": "3f345b40b4662dc74db320b4a98319d03f82d9505e837c324903a258de9fac58",
+      "dist/index.html": "60f054f729447f96b70820c2226117d3242e048bf0ca1a11813ef8f436d8cca2",
+      "dist/delorean.mjs": "5ff32a606095f45e82e19f763447f7c7ab3c11680707a5d8c89d85cacd3bab7a",
+      "dist/vehicle-curb-plan.mjs": "8855ed76d17ee519901d3145baeff9ba9c61ff35b4e37b36c91694d800cd78b7",
+      "dist/driving.mjs": "c0c7600d11bab09ce3d9831e5a42567100b1f3cc6cac8b8e3547d5236540ba93",
+      "tools/check-vehicle-unlock-flow.mjs": "11bdf7b90c701acde7863ae60155c8210e8bc7e9cf9b98dab742ddf7faa66384"
+    },
+    "checks": 8,
+    "details": [
+      "Initial bookmarked loads and same-era selections consume no changes and show no reminder",
+      "The fifth successful change shows the exact requested text for 14 seconds without moving the player, vehicles or progress",
+      "Later forward trips remain blocked with the same text, while same-era and backward selections neither repeat the proactive cue nor move cars",
+      "A genuinely different explicit lighting choice restores the existing allowance and produces one reminder after its next fifth change",
+      "Actual DeLorean entry unlocks the 1880s and suppresses later reminders without changing the established travel behavior",
+      "A fifth successful backward trip also completes before showing the single discovery reminder",
+      "The existing logo shortcut remains unlimited within the visit, suppresses the reminder and still requires the DeLorean for the 1880s",
+      "The accessible notice retains only its dismissal control, with no shortcut that bypasses the outdoor search"
+    ],
+    "text": "If you want to keep traveling through time, you\u2019ll need to find your DeLorean. Can you remember where you parked it?",
+    "successfulAllowance": 5,
+    "noticeMilliseconds": 14000,
+    "actualControllers": [
+      "changeFinish",
+      "travelNotice",
+      "changeTime",
+      "toggleCar",
+      "unlockLogoTimeTravel",
+      "syncTimeControls",
+      "go"
+    ],
+    "limitations": [
+      "Uses the real controllers, progress and vehicle physics with minimal DOM/render adapters; no browser layout or frame-rate claim."
+    ]
+  },
+  "vehicleControllerFlow": {
+    "release": 164,
+    "status": "PASS",
+    "sourceFiles": {
+      "walk.mjs": "3f345b40b4662dc74db320b4a98319d03f82d9505e837c324903a258de9fac58",
+      "vehicle-unlocks.mjs": "b7a275ecd158d3708e3b1289a0e98252b882fb34ec4274ea3e1abd36429951a8",
+      "exploration-progress.mjs": "3624de680b5d1285f4f64aae00d21dd4220407d21229a6169d60ee826b0d51d9",
+      "exploration-catalog.mjs": "4aa3fe5160039f04f8f6b2abf786be267d2bf5084399daf34a320c20c7b06a03",
+      "driving.mjs": "c0c7600d11bab09ce3d9831e5a42567100b1f3cc6cac8b8e3547d5236540ba93",
+      "motorcars.mjs": "5764d2105a0f6a5da70f6296330eeab293f1d17574da58ea6334f01ccdf90870",
+      "vehicle-curb-plan.mjs": "8855ed76d17ee519901d3145baeff9ba9c61ff35b4e37b36c91694d800cd78b7",
+      "delorean.mjs": "5ff32a606095f45e82e19f763447f7c7ab3c11680707a5d8c89d85cacd3bab7a",
+      "movie-vehicles-plan.mjs": "73168834bc2a7b5776f900de0f50507aa3f6992c8fef21670016e5af408919a1",
+      "airwolf-plan.mjs": "3e22764b1384d3a23a291aef467243f0be5f7d3ac00314367ee65c400ba8319d"
+    },
+    "checks": 12,
+    "details": [
+      "Fresh startup shows 40 available vehicles and keeps all 16 reward physics/render gates closed after resets",
+      "Sixteen locked bookmarks visit real curb spaces without granting, moving or entering vehicles",
+      "All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats",
+      "All twenty specialty bookmarks, including non-ghost A-Team, Airwolf and DeLorean, reach their actual curb doors",
+      "Moved unlocked bookmarks follow the actual parked pose without resetting the car",
+      "Occupied walker space defers both the real vehicle and its announcement until clear, then announces once",
+      "Occupied car space defers both the real vehicle and its announcement until clear, then announces once",
+      "Actual era changes, wilderness travel, reset-view and find-car preserve earned and locked states",
+      "The time-machine bookmark and actual cinema screen crossing arrive beside the relocated curb DeLorean",
+      "An occupied DeLorean curb preserves the moved car and takes the portal visitor to its real parked position",
+      "A blocked real DeLorean exit leaves the visitor at the screen without moving the car or granting portal credit",
+      "Migrated saved progress immediately opens its ten earned vehicles and announcements do not replay on reload"
+    ],
+    "startup": {
+      "available": 40,
+      "locked": 16
+    },
+    "milestones": 16,
+    "lockedBookmarks": 16,
+    "specialBookmarks": 20,
+    "curbHomes": 20,
+    "actualControllers": [
+      "isFlying",
+      "showCar",
+      "syncVehicleUnlocks",
+      "nearbyCar",
+      "park",
+      "otherObstacle",
+      "screenPortal",
+      "enterWilderness",
+      "leaveWilderness",
+      "returnToTrail",
+      "changeFinish",
+      "recordDiscovery",
+      "updateProgress",
+      "walkHeight",
+      "settleEraPose",
+      "legacyPlace",
+      "onTowerRoof",
+      "inTowerLobby",
+      "setTowerCabin",
+      "syncTimeControls",
+      "go",
+      "reset binding",
+      "find-car binding"
+    ],
+    "actualMotorcars": true,
+    "actualDrivingPhysics": true,
+    "limitations": [
+      "Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout."
+    ]
+  },
+  "entrancePlacement": {
+    "status": "pass",
+    "release": 164,
+    "baselineReceiptSha256": "35d1b5743f176bbf73bc92186c2cc4ef8a8e29e85c11fcd5f0b98f1af77a72a4",
+    "changedIds": [
+      "delorean",
+      "ferris-ferrari"
+    ],
+    "unchangedSpecialHomes": 18,
+    "fleet": 56,
+    "stableSlots": {
+      "delorean": 33,
+      "ferris-ferrari": 37
+    },
+    "classicEntrance": [
+      309,
+      462,
+      334,
+      501
+    ],
+    "modernEntrance": [
+      314.79999999999995,
+      481.15000000000003,
+      372.79999999999995,
+      503.00000000000006
+    ],
+    "parkedSamples": 150,
+    "walkSamples": 363,
+    "sightlineSamples": 900,
+    "checks": [
+      {
+        "era": "brick",
+        "id": "delorean",
+        "slot": 33,
+        "p": [
+          324.19904275268334,
+          522.6899807886113
+        ],
+        "pickup": [
+          324.4733880844049,
+          518.1175585932518
+        ],
+        "exit": {
+          "p": [
+            323.92469742096176,
+            527.2624029839707
+          ],
+          "height": -0.11
+        },
+        "entranceApproach": [
+          321.5,
+          501.5
+        ],
+        "distanceMetres": 6.621966573579392,
+        "clearWalk": true,
+        "solidQuerySightlines": 3,
+        "hoverAvailable": true
+      },
+      {
+        "era": "brick",
+        "id": "ferris-ferrari",
+        "slot": 37,
+        "p": [
+          46.75917873392669,
+          506.10822110122194
+        ],
+        "pickup": [
+          47.037388084404895,
+          501.4713985932519
+        ],
+        "exit": {
+          "p": [
+            46.48096938344848,
+            510.745043609192
+          ],
+          "height": -0.11
+        }
+      },
+      {
+        "era": "photo",
+        "id": "delorean",
+        "slot": 33,
+        "p": [
+          324.19904275268334,
+          522.6899807886113
+        ],
+        "pickup": [
+          324.4733880844049,
+          518.1175585932518
+        ],
+        "exit": {
+          "p": [
+            323.92469742096176,
+            527.2624029839707
+          ],
+          "height": -0.11
+        },
+        "entranceApproach": [
+          321.5,
+          501.5
+        ],
+        "distanceMetres": 6.621966573579392,
+        "clearWalk": true,
+        "solidQuerySightlines": 3,
+        "hoverAvailable": true
+      },
+      {
+        "era": "photo",
+        "id": "ferris-ferrari",
+        "slot": 37,
+        "p": [
+          46.75917873392669,
+          506.10822110122194
+        ],
+        "pickup": [
+          47.037388084404895,
+          501.4713985932519
+        ],
+        "exit": {
+          "p": [
+            46.48096938344848,
+            510.745043609192
+          ],
+          "height": -0.11
+        }
+      },
+      {
+        "era": "modern",
+        "id": "delorean",
+        "slot": 33,
+        "p": [
+          324.19904275268334,
+          522.6899807886113
+        ],
+        "pickup": [
+          324.4733880844049,
+          518.1175585932518
+        ],
+        "exit": {
+          "p": [
+            323.92469742096176,
+            527.2624029839707
+          ],
+          "height": -0.11
+        },
+        "entranceApproach": [
+          324.19904275268334,
+          503.50000000000006
+        ],
+        "distanceMetres": 5.94889404446947,
+        "clearWalk": true,
+        "solidQuerySightlines": 3,
+        "hoverAvailable": true
+      },
+      {
+        "era": "modern",
+        "id": "ferris-ferrari",
+        "slot": 37,
+        "p": [
+          46.75917873392669,
+          506.10822110122194
+        ],
+        "pickup": [
+          47.037388084404895,
+          501.4713985932519
+        ],
+        "exit": {
+          "p": [
+            46.48096938344848,
+            510.745043609192
+          ],
+          "height": -0.11
+        }
+      }
+    ],
+    "sourceFiles": {
+      "vehicle-curb-plan.mjs": "8855ed76d17ee519901d3145baeff9ba9c61ff35b4e37b36c91694d800cd78b7",
+      "driving.mjs": "c0c7600d11bab09ce3d9831e5a42567100b1f3cc6cac8b8e3547d5236540ba93",
+      "delorean.mjs": "5ff32a606095f45e82e19f763447f7c7ab3c11680707a5d8c89d85cacd3bab7a",
+      "district-plan.mjs": "81d2f48e3bdaeb96b81283c6f225853d0d355e968a471a0a4dd8a0375f162078",
+      "modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111"
+    },
+    "limitations": [
+      "Sightline samples use production solid queries; native scene photographs provide actual mesh visibility review."
+    ]
+  },
+  "threeEraCurbGate": {
+    "fleet": 56,
+    "ordinaryCars": 36,
+    "specialVehicles": 20,
+    "westOfSepulveda": 15,
+    "eastOfSepulveda": 5,
+    "orientation": "westbound on the north Ventura curb",
+    "eras": [
+      "brick",
+      "photo",
+      "modern"
+    ],
+    "parkedSamples": 1500,
+    "walkSamples": 225,
+    "doors": 60,
+    "roadTrips": 57,
+    "flightTrips": 3,
+    "lockedChecks": 48,
+    "availability": {
+      "defaultAvailable": true,
+      "normalCarsRetained": true,
+      "lockedCollisionEntryMotionPowerFlightRejected": true,
+      "occupiedSpawnDelayed": true,
+      "overheadRotorChecked": true,
+      "wildernessPreservesLocks": true,
+      "lockedAirwolfAnimationStopped": true,
+      "pooledShadowsHidden": true,
+      "resourcesStable": true,
+      "canvases": 1
+    }
+  },
+  "curbSourceBinding": {
+    "status": "pass",
+    "curbCheckReceiptSha256": "2bd3e49b3c16fa58265aad0a798b3691f55b8c618d400a993424c56616c1b0e7",
+    "allMovementAndPlacementSourcesMatch": true,
+    "postCheckTextOnlyChanges": [
+      {
+        "file": "delorean.mjs",
+        "testedSha256": "7454abf12bf2aaf68c72e81cd83f974f73485da63a2cc0d66bc873e043202e6a",
+        "finalSha256": "5ff32a606095f45e82e19f763447f7c7ab3c11680707a5d8c89d85cacd3bab7a",
+        "difference": "One source comment and the bookmark display name changed to say Galleria front entrance. Geometry, coordinates, behavior and all other bytes are exact.",
+        "normalizedSourceByteExact": true
+      }
+    ],
+    "finalPlacementCheckReceiptSha256": "c88d69dda5236d99074c35331f1b3174b6c48202116a6d91b0625f2d9c234d3f",
+    "cameraFiles": {
+      "brick-entrance-cameras.json": "6988f21a5aa2518a1a0ad44d53e18c3565ce57fb48478f668e22d05ddac9460a",
+      "modern-entrance-cameras.json": "7e62f6f5b164af0c683d9159f0defe439d1d2403e4cf56fdd7c725e2911dfb9c"
+    }
+  },
+  "noticeUI": {
+    "release": 164,
+    "status": "pass",
+    "kind": "Isolated Chromium UI fixture",
+    "behavior": {
+      "status": "pass",
+      "activeSeconds": 6,
+      "catchUpMessages": [
+        "You unlocked the Ghostbusters Ecto-1 (1984)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the A-Team van (1983)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Teenage Mutant Ninja Turtles Party Wagon (1987)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the KITT (1982)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Jurassic Park Explorer (1993)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Scooby-Doo Mystery Machine (1969)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Simpsons family sedan (1989)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Inspector Gadget Inspectormobile (1983)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Kaneda bike (1988)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Batmobile (1989)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Optimus Prime (1984)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Airwolf helicopter (1984)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Ferris Bueller Ferrari (1986)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Cobra H.I.S.S. tank (1983)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the Benny the Cab (1988)\nHead outside to the Galleria\u2019s Ventura curb to try it.",
+        "You unlocked the ThunderCats Thundertank (1985)\nHead outside to the Galleria\u2019s Ventura curb to try it."
+      ],
+      "blockers": [
+        "dialog",
+        "recovery",
+        "time-travel reminder",
+        "filming",
+        "hidden document",
+        "supplied blocker"
+      ],
+      "heldBeforeFirstAnnouncement": true,
+      "focusPreserved": true
+    },
+    "screenshots": [
+      {
+        "name": "desktop",
+        "file": "/workspace/scratch/f6e302326911/release164-review/ui/unlock-desktop.png",
+        "viewport": {
+          "width": 1200,
+          "height": 720
+        },
+        "reducedMotion": "no-preference",
+        "layout": {
+          "color": "rgb(255, 255, 255)",
+          "pointerEvents": "none",
+          "textAlign": "center",
+          "transition": "0.3s",
+          "centerError": [
+            0,
+            0
+          ],
+          "contentCenterError": [
+            0.0078125,
+            0.0078125
+          ],
+          "textWithinView": true,
+          "cueWithinView": true,
+          "messageColor": "rgb(255, 255, 255)",
+          "cueColor": "rgb(255, 255, 255)",
+          "messageFont": 40.8,
+          "cueFont": 21.6,
+          "cueGap": 12,
+          "horizontalOverflow": false,
+          "centerElement": "walk"
+        },
+        "sha256": "fb03e064d462654ffeda84643f319f7902dc5d77492829eaac8ffab6db7866d3"
+      },
+      {
+        "name": "mobile",
+        "file": "/workspace/scratch/f6e302326911/release164-review/ui/unlock-mobile.png",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "reducedMotion": "reduce",
+        "layout": {
+          "color": "rgb(255, 255, 255)",
+          "pointerEvents": "none",
+          "textAlign": "center",
+          "transition": "0s",
+          "centerError": [
+            0,
+            0
+          ],
+          "contentCenterError": [
+            0,
+            0
+          ],
+          "textWithinView": true,
+          "cueWithinView": true,
+          "messageColor": "rgb(255, 255, 255)",
+          "cueColor": "rgb(255, 255, 255)",
+          "messageFont": 22,
+          "cueFont": 16,
+          "cueGap": 12,
+          "horizontalOverflow": false,
+          "centerElement": "walk"
+        },
+        "sha256": "15b60075b8171ae10fc19cc6abccd1ba725ba69aabc62db1045b07f221f2e8e6"
+      }
+    ],
+    "timeReminder": {
+      "file": "/workspace/scratch/f6e302326911/release164-review/ui/time-reminder-mobile.png",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "layout": {
+        "text": "If you want to keep traveling through time, you\u2019ll need to find your DeLorean. Can you remember where you parked it?",
+        "detail": "",
+        "role": "status",
+        "ariaLive": "polite",
+        "cardWithinView": true,
+        "textWithinCard": true,
+        "clippedText": false,
+        "horizontalOverflow": false,
+        "rewardHidden": true,
+        "focusId": "walk",
+        "cardRect": {
+          "x": 14,
+          "y": 122,
+          "width": 292,
+          "height": 144.953125
+        },
+        "messageRect": {
+          "x": 32,
+          "y": 135,
+          "width": 217,
+          "height": 111.953125
+        }
+      },
+      "resumed": {
+        "visible": true,
+        "id": "tmnt-van",
+        "phase": "show"
+      },
+      "markupSource": "dist/index.html #time-travel-notice",
+      "stylesheet": "dist/style.css",
+      "messageSource": "dist/time-travel.mjs DELOREAN_MESSAGE",
+      "sha256": "c4b1ed6653dac716647a78510c4e8405b4266e7748acd77e7fa1491de30dc8ef"
+    },
+    "background": {
+      "file": "/workspace/scratch/f6e302326911/release163-review/frames/collection-curb-middle-day.png",
+      "sha256": "f26682bf1993ece2b20eb47efcdeed5292b7fe4c635403b201e0c0b98064844f",
+      "kind": "Prior native still used only as fixture background"
+    },
+    "runtimeFiles": {
+      "dist/vehicle-unlock-ui.mjs": "eb458eccdd999cc20255808fe9e7ef6a24b7afade0fe03a6e24356b3528edb02",
+      "dist/vehicle-unlocks.css": "cb158654debeeb469bec03fbf38498f3dd51117d36948b23d67be71a0fb09168",
+      "dist/vehicle-unlock-data.mjs": "4522c054f8ea3a8e3dfe513378f30aa09c5fcfca479cfaf9972eeed41b48f6b4",
+      "dist/time-travel.mjs": "b42bbb2cced6118e706f8df6b956cae18c38b8594ba931de48b92fce112f1499",
+      "dist/style.css": "e0bbfb16293e5a400d0656242e984ed3c8a1ed57f8e0b52acfd30fab10e61a15",
+      "dist/index.html": "60f054f729447f96b70820c2226117d3242e048bf0ca1a11813ef8f436d8cca2"
+    },
+    "metadata": {
+      "total": 20,
+      "rewards": 16,
+      "starters": 4,
+      "sourceReceipt": "tools/reference/vehicle-unlock-years-163.json"
+    },
+    "limitations": [
+      "The actual production UI module, metadata and CSS are exercised in a small document, not the complete walkthrough.",
+      "The optional background is a native still image. These screenshots do not establish live 3D integration, driving or frame rate."
+    ]
+  },
+  "nativeEntranceViews": [
+    {
+      "era": "brick",
+      "vehicleCollection": "starters",
+      "vehicleAvailability": {
+        "available": 40,
+        "locked": 16,
+        "total": 56
+      },
+      "sourceModules": 356,
+      "sourceAssets": 34,
+      "allSourcesStillMatch": true,
+      "sourceModuleDigest": "37637acdaa11e2fbe8ba6b6bcc4189dbe218e40ee5a159160fb4beae623d873b",
+      "exporterSha256": "3a1ff5338b35012ae9550d9b9f4641c1b17f2af3cc0b339e454e58e2c8742422",
+      "geometrySha256": "cfbb9636744aa3b845e9fc7d49b17bd4e89896057e02781c628682031df41858",
+      "statistics": {
+        "meshes": 2103,
+        "instances": 5667,
+        "lineObjects": 0,
+        "draws": 7728,
+        "records": 1594,
+        "vertices": 5884272,
+        "triangles": 1961424,
+        "lineSegments": 0,
+        "textures": 306,
+        "artworkLoads": 30
+      },
+      "frames": [
+        {
+          "id": "delorean-front-entrance",
+          "file": "brick-delorean-front-entrance-day.png",
+          "lighting": "outdoor-day",
+          "camera": {
+            "eye": [
+              61.14884994686681,
+              3.6,
+              116.03790020681396
+            ],
+            "look": [
+              53.583351626665916,
+              1.4,
+              98.29944702223474
+            ],
+            "fov": 56,
+            "near": 0.14,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sha256": "a9bcc3045b5232b71d8ebed7e1fb65afea86cbfe935ad3253748704329e0a4b3"
+        }
+      ],
+      "renderSize": [
+        1920,
+        1152
+      ],
+      "outputSize": [
+        1200,
+        720
+      ],
+      "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+    },
+    {
+      "era": "modern",
+      "vehicleCollection": "starters",
+      "vehicleAvailability": {
+        "available": 40,
+        "locked": 16,
+        "total": 56
+      },
+      "sourceModules": 356,
+      "sourceAssets": 33,
+      "allSourcesStillMatch": true,
+      "sourceModuleDigest": "37637acdaa11e2fbe8ba6b6bcc4189dbe218e40ee5a159160fb4beae623d873b",
+      "exporterSha256": "3a1ff5338b35012ae9550d9b9f4641c1b17f2af3cc0b339e454e58e2c8742422",
+      "geometrySha256": "ad50fd10a5ad5febbbfd5d6e51fc7bac9f0fab8e8786b482b08f0c392c5a6f04",
+      "statistics": {
+        "meshes": 1416,
+        "instances": 3228,
+        "lineObjects": 0,
+        "draws": 4630,
+        "records": 1235,
+        "vertices": 4497159,
+        "triangles": 1499053,
+        "lineSegments": 0,
+        "textures": 245,
+        "artworkLoads": 30
+      },
+      "frames": [
+        {
+          "id": "delorean-front-entrance",
+          "file": "modern-delorean-front-entrance-day.png",
+          "lighting": "outdoor-day",
+          "camera": {
+            "eye": [
+              61.14884994686681,
+              3.6,
+              116.03790020681396
+            ],
+            "look": [
+              54.04835162666592,
+              1.4,
+              98.60944702223475
+            ],
+            "fov": 56,
+            "near": 0.14,
+            "far": 2250,
+            "area": "outdoor",
+            "mode": "day",
+            "lensShift": 0
+          },
+          "sha256": "8b0c602e3dc465786dde3c2dd82d0bcaa16aef358ac1a132821c0109d3841402"
+        }
+      ],
+      "renderSize": [
+        1920,
+        1152
+      ],
+      "outputSize": [
+        1200,
+        720
+      ],
+      "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation."
+    }
+  ],
+  "independentReview": {
+    "release": 164,
+    "status": "pass",
+    "reviewer": "review_toy_art native entrance and copy review",
+    "reviewedAtUtc": "2026-12-11T07:08:35.358102+00:00",
+    "method": "Direct inspection of both original native entrance captures and the three real Chromium DOM/CSS fixture screenshots, with source-hash and availability-manifest checks. No runtime edits during this review.",
+    "issues": [],
+    "nativeVisualFindings": [
+      "The DeLorean is easy to see beside the Galleria entrance in both the 1980s and 2000s views.",
+      "No concrete body overlap, obvious floating/sinking, blocked entrance approach, or clipped DeLorean accessory was observed.",
+      "The two source manifests identify actual starting availability: four special starters plus thirty-six ordinary vehicles, with sixteen locked rewards hidden. These totals come from the manifests rather than being inferred from the two camera views."
+    ],
+    "copyReview": {
+      "result": "pass",
+      "exactReminder": "If you want to keep traveling through time, you\u2019ll need to find your DeLorean. Can you remember where you parked it?",
+      "rewardHeadline": "Existing white vehicle name/year text preserved.",
+      "rewardCue": "Head outside to the Galleria\u2019s Ventura curb to try it.",
+      "activeSeconds": 6,
+      "findings": [
+        "The exact reminder fits completely at 320 pixels using the real index.html card markup and production stylesheet. Its detail line remains empty, without a parking-location spoiler.",
+        "The longest white reward headline and smaller curb cue fit the desktop and 320-pixel layouts with clear separation and no horizontal overflow.",
+        "The white reward queue pauses while the reminder is visible, then resumes the current item with its remaining dwell. Focus stays on the movement surface.",
+        "The existing dialog, recovery, filming, hidden-document and supplied-blocker pause behavior remains covered alongside the new reminder blocker."
+      ]
+    },
+    "reviewedFrames": [
+      {
+        "era": "brick",
+        "label": "1980s",
+        "file": "/workspace/scratch/f6e302326911/release164-review/frames/brick-delorean-front-entrance-day.png",
+        "sha256": "a9bcc3045b5232b71d8ebed7e1fb65afea86cbfe935ad3253748704329e0a4b3",
+        "bytes": 616122,
+        "dimensions": [
+          1200,
+          720
+        ],
+        "result": "pass",
+        "observation": "The full DeLorean is clearly visible by the stair entrance between Robinson\u2019s and the corner frontage. Its tires meet the road, its open door and rear equipment remain within the frame, and it does not overlap the lamp, curb or entrance approach."
+      },
+      {
+        "era": "modern",
+        "label": "2000s",
+        "file": "/workspace/scratch/f6e302326911/release164-review/frames/modern-delorean-front-entrance-day.png",
+        "sha256": "8b0c602e3dc465786dde3c2dd82d0bcaa16aef358ac1a132821c0109d3841402",
+        "bytes": 807954,
+        "dimensions": [
+          1200,
+          720
+        ],
+        "result": "pass",
+        "observation": "The same parked DeLorean is clearly visible beside the modern entrance stairs and promenade. Its full body and raised door remain clear of the nearby lamp, handrail and curb, with no obvious floating or sinking."
+      }
+    ],
+    "sceneManifests": [
+      {
+        "file": "/workspace/scratch/f6e302326911/release164-review/scene-brick/manifest.json",
+        "sha256": "9f5022a5c9f73f06da91ec0f9f5b84c9b5ab5aa3fdafd53a590ce79bc00e4867",
+        "era": "brick",
+        "vehicleCollection": "starters",
+        "vehicleAvailability": {
+          "available": 40,
+          "locked": 16,
+          "total": 56
+        },
+        "sourceModuleDigest": "37637acdaa11e2fbe8ba6b6bcc4189dbe218e40ee5a159160fb4beae623d873b"
+      },
+      {
+        "file": "/workspace/scratch/f6e302326911/release164-review/scene-modern/manifest.json",
+        "sha256": "cfd15ae2aa1797468f60c32872aa2c6d2b10cc53e111cfb3cc41fbfb39ab0376",
+        "era": "modern",
+        "vehicleCollection": "starters",
+        "vehicleAvailability": {
+          "available": 40,
+          "locked": 16,
+          "total": 56
+        },
+        "sourceModuleDigest": "37637acdaa11e2fbe8ba6b6bcc4189dbe218e40ee5a159160fb4beae623d873b"
+      }
+    ],
+    "preview": {
+      "file": "tools/reference/delorean-discovery-164-preview.jpg",
+      "sha256": "8bc5650a4ce1c63c9535a29582bdcfe8818099a66ca47cb551df20b3a58e86b9",
+      "bytes": 329381,
+      "dimensions": [
+        2200,
+        940
+      ],
+      "composition": "Two labeled full-frame panels, uniformly reduced from 1200 by 720 to 1050 by 630; no crop, overpainting or source-image alteration."
+    },
+    "uiEvidence": {
+      "checkReceipt": {
+        "file": "/workspace/scratch/f6e302326911/release164-review/ui/vehicle-unlock-ui-164.json",
+        "sha256": "9a513296224941d07ed60eca05a7afe458db27c12a26f63f725e50c117b16f2a"
+      },
+      "visualReview": {
+        "file": "/workspace/scratch/f6e302326911/release164-review/ui/visual-review.json",
+        "sha256": "f5b8f7194edf538d3682b6b7da7f2bee33d23ee675b7087a553b5fb501901d2d"
+      },
+      "screenshots": [
+        {
+          "file": "/workspace/scratch/f6e302326911/release164-review/ui/unlock-desktop.png",
+          "sha256": "fb03e064d462654ffeda84643f319f7902dc5d77492829eaac8ffab6db7866d3"
+        },
+        {
+          "file": "/workspace/scratch/f6e302326911/release164-review/ui/unlock-mobile.png",
+          "sha256": "15b60075b8171ae10fc19cc6abccd1ba725ba69aabc62db1045b07f221f2e8e6"
+        },
+        {
+          "file": "/workspace/scratch/f6e302326911/release164-review/ui/time-reminder-mobile.png",
+          "sha256": "c4b1ed6653dac716647a78510c4e8405b4266e7748acd77e7fa1491de30dc8ef"
+        }
+      ],
+      "runtimeFiles": {
+        "dist/vehicle-unlock-ui.mjs": "eb458eccdd999cc20255808fe9e7ef6a24b7afade0fe03a6e24356b3528edb02",
+        "dist/vehicle-unlocks.css": "cb158654debeeb469bec03fbf38498f3dd51117d36948b23d67be71a0fb09168",
+        "dist/vehicle-unlock-data.mjs": "4522c054f8ea3a8e3dfe513378f30aa09c5fcfca479cfaf9972eeed41b48f6b4",
+        "dist/time-travel.mjs": "b42bbb2cced6118e706f8df6b956cae18c38b8594ba931de48b92fce112f1499",
+        "dist/style.css": "e0bbfb16293e5a400d0656242e984ed3c8a1ed57f8e0b52acfd30fab10e61a15",
+        "dist/index.html": "60f054f729447f96b70820c2226117d3242e048bf0ca1a11813ef8f436d8cca2"
+      }
+    },
+    "limitations": [
+      "The entrance views are static native renders with approximate lighting, not live-browser screenshots or physical-device performance evidence.",
+      "The UI evidence is a bounded Chromium fixture over a prior native still. It exercises production UI markup, CSS and modules without the full live WebGL scene.",
+      "Blocked era-change side effects, actual vehicle reveal timing, occupied-space behavior and driving clearance are covered by the other focused controller and geometry receipts. Still-image review alone does not establish those behaviors.",
+      "The stated fleet counts describe complete scene availability, not the number of cars visible in either individual camera frame."
+    ]
+  },
+  "preview": {
+    "file": "tools/reference/delorean-discovery-164-preview.jpg",
+    "bytes": 329381,
+    "sha256": "8bc5650a4ce1c63c9535a29582bdcfe8818099a66ca47cb551df20b3a58e86b9"
+  },
+  "evidenceReceiptHashes": {
+    "time-reminder-checks.json": "2c561c4c2472f1ffc49708506e3168cca2919934a76701296641ed8a5ddb0e1e",
+    "flow-checks.json": "f480a49c5588e64834704de2c25b264c23c6a1e565246ea2f56129e44a629a0d",
+    "entrance-checks.json": "c88d69dda5236d99074c35331f1b3174b6c48202116a6d91b0625f2d9c234d3f",
+    "curb-checks.json": "2bd3e49b3c16fa58265aad0a798b3691f55b8c618d400a993424c56616c1b0e7",
+    "curb-source-binding.json": "55910e2bf45e33803869ab81d612b9f8085667b4c2c25bc187900308cf09fc1a",
+    "ui/vehicle-unlock-ui-164.json": "9a513296224941d07ed60eca05a7afe458db27c12a26f63f725e50c117b16f2a",
+    "ui/visual-review.json": "f5b8f7194edf538d3682b6b7da7f2bee33d23ee675b7087a553b5fb501901d2d",
+    "independent-review.json": "7a05576da858a5d3b7774e17e199fee24c82d19015a9909c55a8ec997e0746dc",
+    "brick-render.json": "be67af410653a29248938838846ec1d137209ab6bc1e3e9b60c909b0f593326e",
+    "modern-render.json": "51c76afb4f3471c0b9d81d11912a6626054ab779908b6db521b2a899b279709c"
+  },
+  "limits": [
+    "Controller checks use bounded adapters around the actual production functions.",
+    "Real DOM UI fixtures use production markup and CSS over a still image; they are not a live WebGL walkthrough.",
+    "Native entrance captures use actual production geometry and availability with approximate software lighting; no physical-device frame-rate claim.",
+    "Offline builder and stylesheet graph are unchanged from release163, so the large offline bundle was not rebuilt for this bounded change.",
+    "Published source and deployment IDs are recorded separately after release."
+  ]
+}

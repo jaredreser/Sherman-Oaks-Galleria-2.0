@@ -1,7 +1,21 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Exploration rewards and the Ventura vehicle collection (release 163)
+## Find your DeLorean at the front entrance (release 164)
+
+The DeLorean now parks opposite the Galleria's front entrance steps. Its curb position is close to the historic promenade entrance and the modern Ventura plaza approach. It swaps spaces with the Ferrari, keeping the twenty-car collection and all five-percent reward milestones intact.
+
+If the visitor has not entered the DeLorean, the fifth successful era change now immediately shows the reminder:
+
+> If you want to keep traveling through time, you’ll need to find your DeLorean. Can you remember where you parked it?
+
+The fifth trip succeeds before the notice appears. Later blocked forward-time attempts repeat the same wording. The notice reveals no exact location and does not move the player or car. Entering the DeLorean earlier enables unlimited time travel and prevents the reminder. Existing backward travel, lighting allowances, the logo shortcut and the earned 1880s gate retain their behavior.
+
+Vehicle reward messages keep their centered white name and year and add a smaller invitation: **Head outside to the Galleria’s Ventura curb to try it.** They remain visible for six active seconds. The message waits until its earned vehicle has a clear parking space, pauses while the DeLorean reminder is visible, and waits through the 1880s landscape until the developed Galleria returns. This gives the visitor a reason to look outside and revisit the growing collection.
+
+The [release checks](tools/reference/delorean-discovery-164-checks.json) cover the exact fifth-trip reminder, safe entry and driving at the two swapped spaces, actual controller behavior, occupied-space notification timing and desktop/mobile notice layout. The [entrance views](tools/reference/delorean-discovery-164-preview.jpg) show the actual parked location in the historic and modern scenes with approximate native lighting.
+
+## Previous update: Exploration rewards and the Ventura vehicle collection (release 163)
 
 Special vehicles now unlock at each **5% explored**, with all sixteen milestone rewards earned by **80%**. The DeLorean, LAFD Truck 88, Angelyne's pink Corvette and Montana Realty van are starter vehicles. Ordinary parked cars remain available, giving a new visit 40 available vehicles and an unlocked collection 56.
 

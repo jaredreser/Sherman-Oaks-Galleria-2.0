@@ -1,10 +1,12 @@
 // Run with node tools/check-time-travel.mjs. These checks use the same era
 // decisions and screen entry geometry as the walking controls.
 import assert from 'node:assert/strict';
-import {createTimeTravelState,requestEraChange,unlockTimeTravel,refreshTimeTravelAllowance,DELOREAN_MESSAGE,TIME_TRAVEL_LIMIT} from '../dist/time-travel.mjs';
+import {createTimeTravelState,requestEraChange,unlockTimeTravel,unlockEraSwitching,refreshTimeTravelAllowance,DELOREAN_MESSAGE,TIME_TRAVEL_LIMIT} from '../dist/time-travel.mjs';
 import {makeAuditoriumPlan} from '../dist/auditorium.mjs';
 import {pacificAuditorium,heightAt,RISE} from '../dist/plan.mjs';
 
+assert.equal(DELOREAN_MESSAGE,'If you want to keep traveling through time, you’ll need to find your DeLorean. Can you remember where you parked it?','The requested reminder text must remain exact');
+assert.equal(TIME_TRAVEL_LIMIT,5,'The first five counted era changes remain available');
 let state=createTimeTravelState();
 const loaded=requestEraChange(state,'photo',{count:false});
 assert(loaded.allowed&&loaded.changed);
@@ -21,6 +23,10 @@ for(const switches of [1,5,8]){
  assert.equal(requestEraChange(refilled,'wilderness').allowed,false,'A refill cannot unlock the 1800s');
  const unlimited=unlockTimeTravel(spent);
  assert.strictEqual(refreshTimeTravelAllowance(unlimited),unlimited,'Unlimited travel needs no refill');
+ const shortcut=unlockEraSwitching(spent);
+ assert.strictEqual(refreshTimeTravelAllowance(shortcut),shortcut,'Lighting preserves the established logo shortcut');
+ assert(requestEraChange(shortcut,'modern').allowed,'The logo shortcut preserves unlimited developed-era travel');
+ assert.equal(requestEraChange(shortcut,'wilderness').allowed,false,'The logo shortcut does not grant the separate DeLorean unlock');
 }
 
 for(const initialEra of ['photo','brick','modern']){

@@ -24,7 +24,7 @@ import {christmasCourt,holidayObstacle} from './holiday-court.mjs';
 import {modernChristmasCourt,modernNorthernCourt,modernHolidayObstacle} from './modern-holiday-court-plan.mjs';
 import {createMallLighting} from './mall-lighting.mjs';
 import {createRetrowaveEnvironment} from './retrowave-environment.mjs';
-import {createTimeTravelState,requestEraChange,unlockTimeTravel,unlockEraSwitching,refreshTimeTravelAllowance} from './time-travel.mjs';
+import {createTimeTravelState,requestEraChange,unlockTimeTravel,unlockEraSwitching,refreshTimeTravelAllowance,DELOREAN_MESSAGE,TIME_TRAVEL_LIMIT} from './time-travel.mjs';
 import {createWilderness,wildernessHeightAt,wildernessObstacle,wildernessArrival,wildernessCarHome} from './wilderness.mjs';
 import {deloreanHome,deloreanStop} from './delorean.mjs';
 import * as T from './vendor/three.module.min.js';
@@ -287,6 +287,7 @@ $('bike-park').onclick=()=>{
 };
 const vehicleId=home=>home.id||(home.profile==='DeLorean'?'delorean':null);
 const cars=fleetHomes.map(home=>({...createDriveState(home),available:progress.isVehicleUnlocked(vehicleId(home))}));
+const pendingVehicleAnnouncements=new Map();
 let motors=null,driving=-1,carNearby=-1;
 const carMixtape=createCarMixtape({button:$('car-song-next'),counter:$('car-song-index'),status:$('car-song-status'),sound,progress,isDriving:()=>driving>=0,onSoundChange:renderSoundSwitch,onActivate:()=>{recordInteraction('car-music');canvas.focus({preventScroll:true})}});
 const gymRope=createGymRopeClimb();
@@ -351,6 +352,7 @@ function showCar(slot){
  motors?.setPlayer(car.x,car.z,car.y,car.yaw,car.pitch,slot,!car.airborne&&!isFlying(car),car.flightBlend||0,car.roll||0);
 }
 function syncVehicleUnlocks(){
+ for(const reward of progress.takeVehicleUnlocks())pendingVehicleAnnouncements.set(reward.id,reward);
  const [gx,gz]=grid([x,z]);
  const walker=driving<0?{x:gx,z:gz,y,height:1.7}:null;
  let changed=false;
@@ -362,7 +364,15 @@ function syncVehicleUnlocks(){
    car.available=true;showCar(slot);changed=true;
   }
  }
- vehicleUnlockUI.enqueue(progress.takeVehicleUnlocks());
+ // Invite players outside only after an earned vehicle has a clear space.
+ // Occupied curb spaces retain their one-shot notice until the car appears.
+ const appeared=[];
+ for(const [id,reward] of pendingVehicleAnnouncements){
+  if(!progress.isVehicleUnlocked(id)){pendingVehicleAnnouncements.delete(id);continue}
+  const slot=fleetHomes.findIndex(home=>vehicleId(home)===id);
+  if(slot>=0&&cars[slot].available!==false){appeared.push(reward);pendingVehicleAnnouncements.delete(id)}
+ }
+ vehicleUnlockUI.enqueue(appeared);
  if(changed){dirty=true;if(renderer)renderer.shadowMap.needsUpdate=true}
 }
 function updateVehiclePowerControls(){
@@ -593,7 +603,7 @@ $('gym-rope-action').onclick=useGymRope;
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,encinoOakModel,applyLighting,retrowaveEnvironment,model,lastArcadeFrame=-1,ready=false,first=true;
 let graphicsViewport=null,graphicsLifecycle=null,usingStillViews=false,cinemaSlideshow=null;
 const vehicleUnlockUI=createVehicleUnlockUI({root,view:root.querySelector('.view'),
- isBlocked:()=>!ready||graphicsContextLost()});
+ isBlocked:()=>!ready||graphicsContextLost()||inWilderness()});
 window.addEventListener('galleria:billboard-texture',()=>{dirty=true});
 window.addEventListener('galleria:vehicle-artwork',()=>{dirty=true});
 window.addEventListener('galleria:stock-artwork',()=>{
@@ -934,6 +944,7 @@ function changeFinish(finish,bookmark=false){
  retrowaveEnvironment?.setEnabled(timeChoice.value==='retrowave');
  if(panel.open){panel.close();releaseMovement()}
  visits.setFinish(inWilderness()?'brick':finish);dirty=true;if(redrawStill){updateLabels();redrawStill()}if(bookmark)updateBookmark();
+ if(transition.changed&&ready&&!timeTravel.unlocked&&!timeTravel.unlimitedSwitches&&timeTravel.switches===TIME_TRAVEL_LIMIT)travelNotice(DELOREAN_MESSAGE);
  return true;
 }
 function chooseEra(finish){

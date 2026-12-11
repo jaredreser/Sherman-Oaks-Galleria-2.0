@@ -9,7 +9,14 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Exploration vehicle rewards and Ventura curb homes (release 163)
+## Current update: Find the DeLorean at the front entrance (release 164)
+
+- The DeLorean and Ferrari exchange existing Ventura curb anchors. The time machine sits opposite the historic entrance steps and modern plaza stair approach; all other special homes, reward thresholds and stable fleet identities remain intact. `deloreanStop` follows the mapped home.
+- `time-travel.mjs` contains the exact requested “Can you remember where you parked it?” message. `changeFinish` shows it after the fifth successful counted era change if the visitor has neither entered the DeLorean nor used the unlimited-era shortcut. A denied forward attempt still returns before scene/pose changes. Existing backward travel, lighting refill, logo shortcut and 1880s gating remain.
+- `walk.mjs` retains earned reward notices in a bounded pending map until the corresponding vehicle is available. Occupied curb spaces delay both the model and its invitation. The existing white announcement now includes a smaller Ventura-curb cue for six active seconds; it pauses during the time-travel notice and in the 1880s, preserving queue/dwell and player controls.
+- `tools/reference/delorean-discovery-164-checks.json` records targeted time-state/controller, moved-car curb, UI and native entrance review. The preview distinguishes approximate native scene captures from the separate real-DOM UI fixtures. No new model, image texture, timer loop or physical-device frame-rate claim.
+
+## Previous update: Exploration vehicle rewards and Ventura curb homes (release 163)
 
 - Sixteen rewards unlock at 5-point exploration intervals from 5% through 80%. Four starters remain available: DeLorean, Truck 88, Angelyne Corvette and Montana Realty van. Last rewards are Ferrari65, HISS70, Benny75, Thundertank80. The fixed fleet still has56 entries and stable discovery IDs.
 - `vehicle-unlocks.mjs` owns thresholds; `exploration-progress.mjs` migrates the existing journal key to schema2, persists earned IDs and exposes `isVehicleUnlocked`, `snapshot.unlockedVehicles`, `rawPercent` and `takeVehicleUnlocks`. The bonus score curve reaches displayed80 near65.8 old weighted points, without altering discovery counts or awarding credit for an unlock. Previous drives retain discovery credit but do not grandfather locked rewards; earned schema2 IDs survive catalogue growth.

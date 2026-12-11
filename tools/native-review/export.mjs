@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Export the actual production scene, Canvas artwork, and sky/light state for
 // offline GLES review. This does not modify the game or imitate its geometry.
-// Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern|wilderness] [DIST] [ordinary|retrowave|xmas] [locked|revealed] [CINEMA_SLIDE_INDEX]
+// Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern|wilderness] [DIST] [ordinary|retrowave|xmas] [locked|revealed] [CINEMA_SLIDE_INDEX] [all|starters]
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {readdirSync,readFileSync,writeFileSync,mkdirSync,existsSync,openSync,writeSync,closeSync} from 'node:fs';
@@ -9,10 +9,10 @@ import {resolve,relative,dirname,isAbsolute,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {endianness} from 'node:os';
 
-const [outputArg,era='photo',distArg,environment='ordinary',hayvenhurstState='locked',cinemaSlideArg='0']=process.argv.slice(2);
+const [outputArg,era='photo',distArg,environment='ordinary',hayvenhurstState='locked',cinemaSlideArg='0',vehicleCollection='all']=process.argv.slice(2);
 const cinemaSlideIndex=Number(cinemaSlideArg);
-if(!outputArg||!['photo','brick','modern','wilderness'].includes(era)||!['ordinary','retrowave','xmas'].includes(environment)||!['locked','revealed'].includes(hayvenhurstState)||!Number.isInteger(cinemaSlideIndex)||cinemaSlideIndex<0||!['brick','photo'].includes(era)&&cinemaSlideIndex!==0||era==='wilderness'&&(environment!=='ordinary'||hayvenhurstState!=='locked')){
- console.error('Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern|wilderness] [DIST] [ordinary|retrowave|xmas] [locked|revealed] [CINEMA_SLIDE_INDEX]. Wilderness uses ordinary/locked; slide selection is for classic eras only.');
+if(!outputArg||!['photo','brick','modern','wilderness'].includes(era)||!['ordinary','retrowave','xmas'].includes(environment)||!['locked','revealed'].includes(hayvenhurstState)||!['all','starters'].includes(vehicleCollection)||!Number.isInteger(cinemaSlideIndex)||cinemaSlideIndex<0||!['brick','photo'].includes(era)&&cinemaSlideIndex!==0||era==='wilderness'&&(environment!=='ordinary'||hayvenhurstState!=='locked')){
+ console.error('Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern|wilderness] [DIST] [ordinary|retrowave|xmas] [locked|revealed] [CINEMA_SLIDE_INDEX] [all|starters]. Wilderness uses ordinary/locked; slide selection is for classic eras only.');
  process.exit(2);
 }
 const output=resolve(outputArg),dist=resolve(distArg||fileURLToPath(new URL('../../dist',import.meta.url)));
@@ -160,6 +160,13 @@ if(era==='wilderness'){
  model.setChristmas(environment==='xmas');model.setSnow(environment==='xmas');model.setFreewayVisible(true);
 }
 const motors=createMotorcars(root);motors.setEra(era);
+let capturedVehicleAvailability=null;
+if(vehicleCollection==='starters'){
+ const [{fleetHomes},{vehicleHomeId},{isRewardVehicle}]=await Promise.all([mod('driving.mjs'),mod('vehicle-curb-plan.mjs'),mod('vehicle-unlocks.mjs')]);
+ const available=fleetHomes.map(home=>!isRewardVehicle(vehicleHomeId(home)));
+ available.forEach((value,slot)=>motors.setAvailable(slot,value));
+ capturedVehicleAvailability={available:available.filter(Boolean).length,locked:available.filter(value=>!value).length,total:fleetHomes.length};
+}
 if(era==='wilderness'){
  const [{wildernessCarHome},{fleetHomes}]=await Promise.all([mod('wilderness-plan.mjs'),mod('driving.mjs')]);
  const slot=fleetHomes.findIndex(home=>home.profile==='DeLorean');
@@ -359,5 +366,6 @@ if(JSON.stringify(after)!==JSON.stringify(modules))throw new Error('Production m
 for(const [name,digest] of Object.entries(assets))if(hash(readFileSync(resolve(dist,name)))!==digest)throw new Error('Production artwork changed during native export: '+name);
 const manifest={version:1,distRoot:dist,era,environment,hayvenhurstState:capturedHayvenhurstState,modules,assets,outputs,sourceModuleDigest:moduleDigest,exporterSha256:hash(readFileSync(fileURLToPath(import.meta.url))),fonts,statistics:{...counts,records:records.length,vertices:total,triangles,lineSegments,textures:pngFiles.size,artworkLoads:pendingLoads.length},limitations:['Native Canvas font rasterization uses Liberation Sans and Liberation Serif aliases.','The companion GLES renderer approximates material lighting and does not render local shadows.',environment==='ordinary'?'Holiday and snow geometry are disabled in the ordinary capture.':environment==='xmas'?'The capture includes the actual production holiday and snow geometry.':'The capture includes the actual production grid shader, ground materials and mountain geometry.']};
 manifest.cinemaSlide=capturedCinemaSlide;
+manifest.vehicleCollection=vehicleCollection;manifest.vehicleAvailability=capturedVehicleAvailability;
 writeFileSync(resolve(output,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 log('complete',{output,hayvenhurstState:capturedHayvenhurstState,sourceModules:Object.keys(modules).length,assets:Object.keys(assets).length,outputFiles:Object.keys(outputs).length,sourceModuleDigest:moduleDigest});

@@ -1,6 +1,6 @@
 // A new lighting choice replenishes the five free era changes. State lives
 // for the current visit; entering the DeLorean keeps it unlocked after exiting.
-export const DELOREAN_MESSAGE='If you wanna go back to the future, you have to find the DeLorean.';
+export const DELOREAN_MESSAGE='If you want to keep traveling through time, you’ll need to find your DeLorean. Can you remember where you parked it?';
 export const WILDERNESS_LOCKED_MESSAGE='Enter the DeLorean to unlock the 1880s.';
 export const TIME_TRAVEL_LIMIT=5;
 const years=Object.freeze({wilderness:1880,brick:1980,photo:1990,modern:2000});

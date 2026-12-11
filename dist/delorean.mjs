@@ -1,9 +1,9 @@
 import * as T from './vendor/three.module.min.js';
 import {vehicleCurbHome} from './vehicle-curb-plan.mjs';
 
-// The starter time machine is part of the collection at the Ventura curb.
+// The starter time machine waits on Ventura beside the Galleria front entrance.
 export const deloreanHome=vehicleCurbHome({profile:'DeLorean',name:'DeLorean time machine'});
-export const deloreanStop={id:'time-machine',name:'DeLorean · Galleria curb',level:0,height:deloreanHome.y,
+export const deloreanStop={id:'time-machine',name:'DeLorean · Galleria front entrance',level:0,height:deloreanHome.y,
  p:[deloreanHome.p[0]+Math.cos(deloreanHome.yaw)*6.5,deloreanHome.p[1]+Math.sin(deloreanHome.yaw)*6.5],
  target:deloreanHome.p,pitch:-.15,fov:75,outdoor:true};
 export const pinesSigns=Object.freeze({

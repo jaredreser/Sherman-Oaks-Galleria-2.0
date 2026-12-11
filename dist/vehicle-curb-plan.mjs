@@ -8,11 +8,13 @@ const freeze=Object.freeze,metresPerGrid=.31;
 const bearing=-venturaYaw,s=Math.sin(bearing),c=Math.cos(bearing);
 export const vehicleCurbYaw=-Math.PI/2+bearing;
 export const vehicleCurbSpots=freeze([
- ['delorean',47.020],['ecto-1',76.386],['a-team-van',107.427],
+ ['ferris-ferrari',47.020],['ecto-1',76.386],['a-team-van',107.427],
  ['tmnt-van',136.278],['kitt',164.486],['jurassic-explorer',192.661],
  ['mystery-machine',220.514],['simpsons-sedan',248.303],
  ['inspectormobile',276.059],['kaneda-bike',300.467],
- ['ferris-ferrari',324.456],['cobra-hiss',350.989],['benny-cab',376.298],
+ // The starter time machine is opposite the Ventura entrance steps in both
+ // classic malls and the rebuilt plaza, where visitors naturally pass it.
+ ['delorean',324.456],['cobra-hiss',350.989],['benny-cab',376.298],
  ['thundertank',402.445],['angelyne-corvette',429.944],
  ['batmobile-1989',589.012],['optimus-prime',636.572],
  ['lafd-truck-88',688.414],['montana-realty-van',727.860],

@@ -59,7 +59,7 @@ function extract(marker,arrow=false){
 const names=['isFlying','showCar','syncVehicleUnlocks','nearbyCar','park','otherObstacle','screenPortal',
  'enterWilderness','leaveWilderness','returnToTrail','changeFinish','recordDiscovery','updateProgress',
  'walkHeight','settleEraPose','legacyPlace','onTowerRoof','inTowerLobby','setTowerCabin','syncTimeControls'];
-const bindings=['vehicleId','cars'].map(name=>{
+const bindings=['vehicleId','cars','pendingVehicleAnnouncements'].map(name=>{
  const line=source.match(new RegExp('^const '+name+'=[^\\n]+$','m'))?.[0];assert(line,'Missing production '+name+' initialization');
  return line.replace('const '+name+'=','globalThis.'+name+'=');
 });
@@ -193,11 +193,15 @@ for(const kind of ['walker','car']){
  else{Object.assign(blocker,{x:candidate.x,z:candidate.z,y:candidate.y,yaw:candidate.yaw});occupied.flow.showCar(0)}
  occupied.earnTo(5);occupied.flow.syncVehicleUnlocks();
  assert(occupied.progress.isVehicleUnlocked('ecto-1'));assert.equal(candidate.available,false);assert.equal(occupied.motors.vehicleAt(slot).visible,false);
- assert.equal(occupied.announcements.length,1,'Occupied parking does not lose its earned announcement');
- occupied.flow.syncVehicleUnlocks();assert.equal(occupied.announcements.length,1);
+ assert.equal(occupied.announcements.length,0,'An occupied empty space must not announce a vehicle before it appears');
+ assert(occupied.ctx.pendingVehicleAnnouncements.has('ecto-1'),'The earned announcement waits for a clear curb space');
+ occupied.flow.syncVehicleUnlocks();assert.equal(occupied.announcements.length,0);
  if(kind==='walker')occupied.away();else{Object.assign(blocker,original);occupied.flow.showCar(0)}
  occupied.flow.syncVehicleUnlocks();assert.equal(candidate.available,true);assert.equal(occupied.motors.vehicleAt(slot).visible,true);
- assert.equal(occupied.announcements.length,1);check('Occupied '+kind+' space defers the real vehicle until clear, without duplicate credit or announcement');
+ assert.equal(occupied.announcements.length,1);assert.equal(occupied.announcements[0].id,'ecto-1');
+ assert.equal(occupied.ctx.pendingVehicleAnnouncements.has('ecto-1'),false);
+ occupied.flow.syncVehicleUnlocks();assert.equal(occupied.announcements.length,1,'A revealed car announces only once');
+ check('Occupied '+kind+' space defers both the real vehicle and its announcement until clear, then announces once');
 }
 
 const eras=harness();eras.earnTo(5);eras.flow.syncVehicleUnlocks();eras.ctx.timeTravel=travel.unlockTimeTravel(eras.ctx.timeTravel);
@@ -258,7 +262,7 @@ const reloaded=harness(catchupStore);reloaded.flow.syncVehicleUnlocks();assert.e
 check('Migrated saved progress immediately opens its ten earned vehicles and announcements do not replay on reload');
 assert.deepEqual(await hashes(),before,'Controller or geometry sources changed during the focused flow check');
 globalThis.document=oldDocument;
-const result={release:163,status:'PASS',sourceFiles:before,checks:checks.length,details:checks,
+const result={release:164,status:'PASS',sourceFiles:before,checks:checks.length,details:checks,
  startup:{available:40,locked:16},milestones:16,lockedBookmarks:16,specialBookmarks:20,curbHomes:vehicleCurbSpots.length,
  actualControllers:names.concat('go','reset binding','find-car binding'),actualMotorcars:true,actualDrivingPhysics:true,
  limitations:['Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout.']};
