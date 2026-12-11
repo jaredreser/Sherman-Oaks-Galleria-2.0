@@ -183,12 +183,19 @@ for(const era of ['brick','photo']){
   const item=face.tile.item,spec=face.tile.sourceSpec;
   if(section.id===144){
    assert(comicNames[era].includes(item.name),'Unexpected printed Comic City window cover');
-   assert(Math.abs(face.height-.90)<1e-5,'Comic posters must retain their approved 0.90 m presentation');
+  }
+  const fullHeight=Math.min(paneWidth*.82/item.size[0],2.16/item.size[1],.56/(item.size[2]+.002))*item.size[1];
+  if(section.id===144||([238,380].includes(section.id)&&(item.windowPoster||item.coverArt)&&!item.model))
+   assert(Math.abs(face.height-.8*fullHeight)<1e-4,'Promotional print must occupy 80% of its previous full safe fit');
+  if(section.id===375){
+   assert(item.windowAlbum&&!item.musicPackage,'Sam Goody window must contain album art only');
+   assert(Math.abs(face.width-face.height)<1e-4&&Math.abs(face.height-fullHeight)<1e-4,'Album cover must be square and use its full safe window fit');
+   assert(stockFor(375,era).items.includes(item.sourceItem),'Album poster must preserve its source shelf item');
   }
   if(item.windowPoster){
    assert.equal(spec.era,era,item.name+' leaks into the wrong era');assert.equal(spec.storeId,section.id,item.name+' is mounted at the wrong shop');
    assert(section.main,item.name+' must appear on the signed frontage');adFaces.push({...face,section,pane,era});
-  }else assert(stockFor(section.id,era).items.includes(item),item.name+' is outside its actual store/era collection');
+  }else assert(stockFor(section.id,era).items.includes(item.sourceItem||item),item.name+' is outside its actual store/era collection');
   placements.push({era,storeId:section.id,frontage:section.frontage,pane,key:face.tile.key,name:item.name,poster:!!item.windowPoster,size:[face.width,face.height]});
  }
 }

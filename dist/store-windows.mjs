@@ -3,7 +3,7 @@ import {SCALE,RISE,blocksForEra,shopFace} from './plan.mjs';
 import {createCameraWindow} from './camera-window.mjs';
 import {electronicsStop} from './district-plan.mjs';
 import {stockFor,allStockItems} from './store-stock.mjs';
-import {onRetailImageReady} from './retail-image-atlas.mjs';
+import {onRetailImageReady,drawRetailImage} from './retail-image-atlas.mjs';
 import {softwareDemoScreens,softwareScreensFor} from './software-game-art.mjs';
 import {fitWindowItem} from './window-display-fit.mjs';
 import {getToyWindowFigure} from './toy-window-figures.mjs';
@@ -13,6 +13,33 @@ import {comicWindowItems} from './comic-window-posters.mjs';
 const windowSelections=new Map();
 const paneKey=(id,point,base)=>id+':'+[base,...point].map(n=>n.toFixed(6)).join(':');
 const classicEra=finish=>finish==='brick'?'brick':'photo';
+const albumWindowItems=new WeakMap();
+// Window-only artwork: preserve the selected album identity and original
+// shelf package, but show the square cover without cassette/CD-case graphics.
+function albumWindowItem(item){
+ if(albumWindowItems.has(item))return albumWindowItems.get(item);
+ const cover=item.coverArt;
+ if(!cover?.atlas||!cover.rect)return item;
+ const display=Object.freeze({...item,id:'sam-goody-window-'+item.musicCoverId,
+  sourceItem:item,windowAlbum:true,musicPackage:false,format:'album cover poster',
+  size:Object.freeze([1,1,.012]),
+  art:(g,w,h)=>{
+   if(drawRetailImage(cover.atlas,cover.rect,g,w,h))return;
+   g.fillStyle='#302f3b';g.fillRect(0,0,w,h);
+  }});
+ albumWindowItems.set(item,display);return display;
+}
+// Separate promotional art from actual merchandise. Full size means the
+// original pre-171 safe cavity fit, not a blanket enlargement of all goods.
+export function fitStoreWindowItem(id,item,paneWidth){
+ const full=id===106||item.windowAlbum;
+ const poster=id===144||([238,380].includes(id)&&!!(item.windowPoster||item.coverArt)&&!item.model);
+ if(full||poster){
+  const fitted=fitWindowItem(item,paneWidth);
+  return full?fitted:fitWindowItem(item,paneWidth,fitted.scale*.8);
+ }
+ return fitWindowItem(item,paneWidth,1);
+}
 export const hasWindowEraChange=id=>windowAdItems.some(item=>item.windowSource.storeId===id);
 
 // One pure selection plan drives rendering, source preparation and checks.
@@ -42,10 +69,9 @@ export function getWindowSelections(finish='photo'){
       }
      }
      if(!item)continue;
-     // These two featured fronts are LP sleeves. Their cassette editions stay
-     // in Sam Goody's shelf catalogue, including the original case artwork.
-     if(id===375&&['diamond-life','never-too-much'].includes(item.musicCoverId))
-      item=merchandise.find(candidate=>candidate.musicCoverId===item.musicCoverId&&candidate.format==='vinyl LP')||item;
+     // Sam Goody's windows show promotional square album artwork, not
+     // physical packages. The original shelf items and art remain untouched.
+     if(id===375)item=albumWindowItem(item);
      const point=face.point(lo+(hi-lo)*(pane+.5)/spans),base=level*RISE;
      rows.push({id,era,level,frontage,side:lo,pane,point,base,item,
       preferred:frontage===(block.signFaces?.[id]??block.ids.indexOf(id)),key:paneKey(id,point,base)});
@@ -174,11 +200,10 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
    const selected=selectedWindowItem(id,finish,point((i+.5)/spans),base);
    if(!selected)continue;
    const item=id===106?getToyWindowFigure(selected):selected;
-   // Only KB's display figures fill the cavity. Goods retain their catalogue
-   // dimensions, while comics are printed posters and supplied ads keep their
-   // declared one-metre height. Every presentation still fits behind the glass.
-   const maxScale=id===106?Infinity:stock.kind==='comics'?.90/item.size[1]:1;
-   const fit=fitWindowItem(item,length/spans,maxScale);
+   // KB figures and Sam Goody album posters fill the safe window cavity.
+   // Comic City, Radio Shack and Software Etc. printed features use 80%
+   // of that fit. All other merchandise stays at its normal size or smaller.
+   const fit=fitStoreWindowItem(id,item,length/spans);
    sample(item,rack,(i+.5)/spans+fit.xOffset/length,fit.depth,base+fit.lift,fit.scale,true);
   }
   return true;

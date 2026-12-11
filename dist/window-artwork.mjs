@@ -19,10 +19,12 @@ export const windowAdItems=createWindowPosterItems(windowAdSpecs);
 // keep the few package/advertisement pages below the minimum 2048px GPU limit.
 export function createWindowArtwork(selected){
  const limit=2048,gutter=2,pages=[],tiles=new Map(),sources=new Map();
- const unique=[...new Set(selected.filter(item=>!item.model&&(item.windowPoster||windowCoverArt[item.coverArt?.id])))];
+ const unique=[...new Set(selected.filter(item=>!item.model&&(item.windowAlbum||item.windowPoster||windowCoverArt[item.coverArt?.id])))];
  const entries=unique.map((item,index)=>{
-  const sourceSpec=item.windowSource||windowCoverArt[item.coverArt?.id];
-  const maxEdge=item.windowPoster?Math.min(768,Math.max(...sourceSpec.rect.slice(2))):512;
+  const sourceSpec=item.windowSource||windowCoverArt[item.coverArt?.id]||(item.windowAlbum?item.coverArt:null);
+  // A 508px square plus its two gutters fits a 512px cell. Never upscale
+  // the source for Sam Goody's square covers.
+  const maxEdge=item.windowAlbum?Math.min(508,Math.max(...sourceSpec.rect.slice(2))):item.windowPoster?Math.min(768,Math.max(...sourceSpec.rect.slice(2))):512;
   const aspect=item.size[0]/item.size[1];
   const width=Math.max(1,Math.round(maxEdge*Math.min(1,aspect))),height=Math.max(1,Math.round(maxEdge*Math.min(1,1/aspect)));
   return {item,key:item.id||item.coverArt?.id||item.name,index,sourceSpec,width,height};
@@ -51,8 +53,9 @@ export function createWindowArtwork(selected){
   g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x,y);
   g.fillStyle='#f4ecd6';g.fillRect(0,0,w,h);item.art(g,w,h);
   if(sourceSpec&&!item.windowPoster){
-   // Keep the existing cassette/J-card and jewel-case artwork. Only its
-   // photographic front is replaced, so the approved package shape stays put.
+   // Ordinary packages retain their case artwork. Sam Goody's window-only
+   // album posters have musicPackage=false, so the complete square cover
+   // fills the tile with no additional cassette graphics or artist strip.
    const front=item.musicPackage&&item.format==='cassette'?[4/88,4/128,80/88,80/128]:
     item.musicPackage&&item.format==='CD'?[16/136,2/120,116/136,116/120]:[0,0,1,1];
    g.save();g.translate(front[0]*w,front[1]*h);

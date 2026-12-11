@@ -66,12 +66,14 @@ function render(displays,order){
   assert.equal(displays.window(id,point,length,spans,yaw,base,lo,era),true);
   assert.equal(active.length,spans,'Each music pane needs one complete printed front');
   const items=active.map(({item,scale})=>{
-   assert(stockFor(id,era).items.includes(item),'Window must use its existing era collection');
+   assert(stockFor(id,era).items.includes(item.sourceItem||item),'Window must use its existing era collection');
    assert(Math.abs(scale.x/scale.y-item.size[0]/item.size[1])<1e-6,'Package proportions must remain intact');
    assert(item.coverArt?.rect&&item.coverArt.atlas,'Window must retain its approved original cover art');
-   if(id===375&&['diamond-life','never-too-much'].includes(item.musicCoverId)){
-    assert.equal(item.format,'vinyl LP','Sade and Luther window fronts must use their square album sleeves');
-    assert(Math.abs(scale.x-scale.y)<1e-6,'Featured album fronts must be square without a cassette footer');
+   if(id===375){
+    assert(item.windowAlbum&&!item.musicPackage,'All Sam Goody window displays use the cover alone');
+    assert.equal(item.format,'album cover poster');
+    assert(Math.abs(scale.x-scale.y)<1e-6,'All album fronts must be square without packaging graphics');
+    assert(Math.abs(scale.y-Math.min(2.16,.82*length/spans))<1e-6,'Restore the full safe display size');
    }
    return item;
   });
@@ -94,8 +96,9 @@ for(const key of new Set(sections.map(s=>s.era+':'+s.id))){
  const selected=matching.flatMap(section=>forward.get(section.key));
  if(id===375){
   assert.equal(new Set(matching.map(s=>s.index)).size,3,'Sam Goody coverage must include all three frontages');
-  if(era==='brick')assert.deepEqual(new Set(selected.map(item=>item.format)),new Set(['vinyl LP','cassette']));
-  else assert(selected.every(item=>item.format==='CD'));
+  assert(selected.every(item=>item.windowAlbum&&item.format==='album cover poster'));
+  if(era==='brick')assert(selected.every(item=>['vinyl LP','cassette'].includes(item.sourceItem.format)));
+  else assert(selected.every(item=>item.sourceItem.format==='CD'));
  }
  stores.push({era,id,frontages:new Set(matching.map(s=>s.index)).size,windows:matching.length,panes:entries.length,uniqueAlbums:entries.length,entries});
 }
