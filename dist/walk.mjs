@@ -73,7 +73,7 @@ import {modernPlaces,modernBuildings,modernSiteBounds,modernSurfaces,modernStair
 import {world,grid,RISE,arcadeForEra,outer,holes,blocksForEra,inside,retailRooms,retailRoomActive,places,placeName,placeForEra,suiteName,heightAt,baseHeightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
 import {createCinemaSlideshow} from './cinema-slideshow.mjs';
-import {carContains,carBody,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower,slideAlongObstacles} from './driving.mjs';
+import {carContains,carBody,canEnterCar,canRevealCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower,slideAlongObstacles} from './driving.mjs';
 import {flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from './delorean-flight.mjs';
 import {groundCameraSolidHeight,cameraStreetFixture} from './car-camera-clearance.mjs';
 import {abilityFor} from './vehicle-powers.mjs';
@@ -104,6 +104,8 @@ import {createExplorationProgress} from './exploration-progress.mjs';
 import {explorationCatalog,explorationRegions,createExplorationObserver} from './exploration-catalog.mjs';
 import {createTributeReader} from './tribute-reader.mjs';
 import {createProgressUI} from './progress-ui.mjs';
+import {createVehicleUnlockUI} from './vehicle-unlock-ui.mjs';
+import {vehicleUnlockThreshold} from './vehicle-unlocks.mjs';
 import {insideAnimationStudio} from './animation-studio-plan.mjs';
 import {insideCornerOffice} from './corner-office-plan.mjs';
 import {insideTowerRecords} from './tower-records-plan.mjs';
@@ -179,7 +181,7 @@ function updateProgress(time){
   const [gx,gz]=grid([x,z]);
   discoveryObserver.sample({era:timeTravel.era,gx,gz,height:y,yaw,cars});
  }
- if(time>=nextProgressPaint){nextProgressPaint=time+1000;progressUI.render(progress.snapshot());roofMixtape.update();carMixtape.update()}
+ if(time>=nextProgressPaint){nextProgressPaint=time+1000;syncVehicleUnlocks();progressUI.render(progress.snapshot());roofMixtape.update();carMixtape.update()}
 }
 window.addEventListener('pagehide',()=>{cinemaSlideshow?.pause();progress.flush();worldDamage.flush()});
 window.addEventListener('blur',()=>{progress.flush();worldDamage.flush()});
@@ -283,7 +285,8 @@ $('bike-park').onclick=()=>{
  }
  leaveBike();dirty=true;updateLabels();canvas.focus({preventScroll:true});
 };
-const cars=fleetHomes.map(createDriveState);
+const vehicleId=home=>home.id||(home.profile==='DeLorean'?'delorean':null);
+const cars=fleetHomes.map(home=>({...createDriveState(home),available:progress.isVehicleUnlocked(vehicleId(home))}));
 let motors=null,driving=-1,carNearby=-1;
 const carMixtape=createCarMixtape({button:$('car-song-next'),counter:$('car-song-index'),status:$('car-song-status'),sound,progress,isDriving:()=>driving>=0,onSoundChange:renderSoundSwitch,onActivate:()=>{recordInteraction('car-music');canvas.focus({preventScroll:true})}});
 const gymRope=createGymRopeClimb();
@@ -341,7 +344,26 @@ function releaseButton(token){
 const moveLabels={forward:['Move forward','Accelerate'],back:['Move back','Brake or reverse'],left:['Step left','Steer left'],right:['Step right','Steer right'],brake:['Brake','Brake']};
 function isFlying(car){return !!car?.canFly&&car.flightMode!=='drive'}
 function showCar(slot){
- const car=cars[slot];motors?.setPlayer(car.x,car.z,car.y,car.yaw,car.pitch,slot,!car.airborne&&!isFlying(car),car.flightBlend||0,car.roll||0);
+ const car=cars[slot];
+ // Reapply the saved gate after every recovery, era and return-to-car reset.
+ if(!progress.isVehicleUnlocked(vehicleId(fleetHomes[slot])))car.available=false;
+ motors?.setAvailable(slot,car.available!==false);
+ motors?.setPlayer(car.x,car.z,car.y,car.yaw,car.pitch,slot,!car.airborne&&!isFlying(car),car.flightBlend||0,car.roll||0);
+}
+function syncVehicleUnlocks(){
+ const [gx,gz]=grid([x,z]);
+ const walker=driving<0?{x:gx,z:gz,y,height:1.7}:null;
+ let changed=false;
+ for(let slot=0;slot<cars.length;slot++){
+  const car=cars[slot],earned=progress.isVehicleUnlocked(vehicleId(fleetHomes[slot]));
+  if(!earned&&car.available!==false){car.available=false;showCar(slot);changed=true}
+  else if(earned&&car.available===false&&canRevealCar(car,cars,walker)){
+   // An earned reward can wait briefly for its curb space to become clear.
+   car.available=true;showCar(slot);changed=true;
+  }
+ }
+ vehicleUnlockUI.enqueue(progress.takeVehicleUnlocks());
+ if(changed){dirty=true;if(renderer)renderer.shadowMap.needsUpdate=true}
 }
 function updateVehiclePowerControls(){
  const car=driving>=0?cars[driving]:null,power=abilityFor(car);
@@ -404,7 +426,7 @@ function toggleFlightMode(){
 function rampOccupied(ramp){
  const overlaps=(gx,gz,h,body,heading)=>h<=ramp.y+ramp.height+.3&&h+body.height>=ramp.y&&
   rampIntersectsFootprint(ramp,gx,gz,body.halfWidth,body.halfLength,heading,.2);
- if(cars.some(car=>overlaps(car.x,car.z,car.y,carBody(car),car.yaw)))return true;
+ if(cars.some(car=>car.available!==false&&overlaps(car.x,car.z,car.y,carBody(car),car.yaw)))return true;
  return driving<0&&overlaps(...grid([x,z]),y,{height:1.7,halfWidth:.32,halfLength:.32},yaw);
 }
 function rampEnvironment(checkOccupancy=true){
@@ -501,16 +523,16 @@ function toggleCar(){
  }
  walkFov=69;lensShift=0;leavingPhoto=false;projectView();dirty=true;updateLabels();canvas.focus({preventScroll:true});
 }
-function otherObstacle(gx,gz,h,margin=0){
+function otherObstacle(gx,gz,h,margin=0,ignoreVehicle=-1){
  if(encinoOakGroundBlocked(gx,gz,h,0,timeTravel.era,margin))return true;
  if(losEncinosGroundBlocked(gx,gz,h,0,margin))return true;
- if(inWilderness())return wildernessObstacle(gx,gz,h,margin)||(driving!==deloreanSlot&&carContains(cars[deloreanSlot],gx,gz,h,margin));
+ if(inWilderness())return wildernessObstacle(gx,gz,h,margin)||(driving!==deloreanSlot&&ignoreVehicle!==deloreanSlot&&carContains(cars[deloreanSlot],gx,gz,h,margin));
  // Airport buildings and static aircraft are handled by the shared plan.
  // Older city props are outside this reserved parcel; keep rotor probes cheap.
  const scenery=!inRect(gx,gz,vanNuysAirport.bounds)&&(in2000s()?modernSiteObstacle(gx,gz,h,margin)||timeChoice.value==='xmas'&&modernHolidayObstacle(gx,gz,h,margin,0):(timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))||filmObstacle(gx,gz,h,finishChoice.value));
  // Physics samples the base, middle and roof separately. Check this sample's
  // height, while heightAt/bodyGround supply the actor's complete headroom test.
- return scenery&&!worldDamage.clears(gx,gz,h,0)||cars.some((c,i)=>i!==driving&&c.power!=='ghost'&&carContains(c,gx,gz,h,margin));
+ return scenery&&!worldDamage.clears(gx,gz,h,0)||cars.some((c,i)=>i!==driving&&i!==ignoreVehicle&&c.power!=='ghost'&&carContains(c,gx,gz,h,margin));
 }
 $('car-action').onclick=toggleCar;
 $('flight-toggle').onclick=toggleFlightMode;
@@ -570,6 +592,8 @@ function advanceGymRope(dt){
 $('gym-rope-action').onclick=useGymRope;
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,encinoOakModel,applyLighting,retrowaveEnvironment,model,lastArcadeFrame=-1,ready=false,first=true;
 let graphicsViewport=null,graphicsLifecycle=null,usingStillViews=false,cinemaSlideshow=null;
+const vehicleUnlockUI=createVehicleUnlockUI({root,view:root.querySelector('.view'),
+ isBlocked:()=>!ready||graphicsContextLost()});
 window.addEventListener('galleria:billboard-texture',()=>{dirty=true});
 window.addEventListener('galleria:vehicle-artwork',()=>{dirty=true});
 window.addEventListener('galleria:stock-artwork',()=>{
@@ -977,15 +1001,24 @@ const go=(p,bookmark=true)=>{
  stopGymRope();
  stopTowerRide();
  boothReturn=null;
+ const previousViewId=viewId;
  park();if(bike.active())leaveBike();releaseMovement();viewId=p.id;
  if(p.id==='bike-trip'){bike.startAtCamarillo();syncBike()}
  let point=p.p,target=p.target,height=p.height??p.level*RISE;
- if(p.vehicleId||p.id==='drive'||p.id==='north-coupe'||p.id==='time-machine'){
-  const slot=p.vehicleId?fleetHomes.findIndex(h=>h.id===p.vehicleId):p.id==='time-machine'?fleetHomes.findIndex(h=>h.profile==='DeLorean'):p.id==='drive'?0:1,car=cars[slot],home=createDriveState(fleetHomes[slot]);
-  if(car.x!==home.x||car.z!==home.z||car.yaw!==home.yaw){
-   const exit=carExitPoint(car,finishChoice.value==='brick',(a,b,h)=>cars.some((c,i)=>i!==slot&&carContains(c,a,b,h)),false,in2000s());
-   if(exit){point=exit.p;height=exit.height;target=[car.x,car.z]}
-   else{Object.assign(car,home);showCar(slot)}
+ if(p.vehicleId||p.id==='airwolf'||p.id==='drive'||p.id==='north-coupe'||p.id==='time-machine'){
+  const id=p.vehicleId||(p.id==='airwolf'?'airwolf':null);
+  const slot=id?fleetHomes.findIndex(h=>h.id===id):p.id==='time-machine'?deloreanSlot:p.id==='drive'?0:1;
+  const car=cars[slot],home=createDriveState(fleetHomes[slot]),special=!!id||p.id==='time-machine';
+  if(special||car.x!==home.x||car.z!==home.z||car.yaw!==home.yaw){
+   // Legacy vehicle bookmarks follow the actual curb placement. A locked
+   // bookmark may visit the reserved space, but never grants or enters a car.
+   const exit=carExitPoint({...car,available:true},finishChoice.value==='brick',(a,b,h,margin)=>otherObstacle(a,b,h,margin,slot),false,in2000s());
+   if(!exit){viewId=previousViewId;travelNotice('There is no clear space beside this vehicle.','Move nearby vehicles and try again.');return false}
+   point=exit.p;height=exit.height;target=[car.x,car.z];
+   if(car.available===false){
+    const threshold=vehicleUnlockThreshold(vehicleId(fleetHomes[slot]));
+    travelNotice(`${fleetHomes[slot].profile} unlocks at ${threshold}% explored.`,'New vehicle rewards wait along Ventura outside the Galleria.');
+   }
   }
  }
  [x,z]=world(point);eyeY=y=height;
@@ -1008,11 +1041,17 @@ function returnToTrail(bookmark=true){
 }
 function screenPortal(fromX,fromZ,toX,toZ){
  if(inWilderness()||in2000s()||driving>=0||bike.active()||Math.abs(y-2*RISE)>.2||!pacificAuditorium.portalEntered(fromX,fromZ,toX,toZ))return false;
- // The screen brings both visitor and time machine to the original rooftop bay.
- Object.assign(cars[deloreanSlot],createDriveState(deloreanHome));showCar(deloreanSlot);
- releaseMovement();go(deloreanStop);
+ // Prefer the new Ventura curb, without materializing a car inside a vehicle
+ // the player parked there. An occupied space keeps the time machine where it is.
+ const home=createDriveState(fleetHomes[deloreanSlot]);
+ const atCurb=canRevealCar(home,cars.filter((car,slot)=>slot!==deloreanSlot));
+ if(atCurb){Object.assign(cars[deloreanSlot],home);showCar(deloreanSlot)}
+ releaseMovement();
+ if(!go(deloreanStop))return true;
  recordDiscovery('portals','cinema-screen');recordDiscovery('eggs','theater-portal');
- travelNotice('Back to the parking roof.','The DeLorean is right in front of you. Walk up and press Space or tap Drive DeLorean to enter.');
+ travelNotice(atCurb?'Back to the Galleria curb.':'Back to the DeLorean.',atCurb?
+  'The DeLorean is right in front of you on Ventura. Walk up and press Space or tap Drive DeLorean to enter.':
+  'The curb space is occupied, so your time machine is where you parked it. Press Space or tap Drive DeLorean to enter.');
  return true;
 }
 const mayFootprint=districtBuildings.find(b=>b.id==='may').bounds;
@@ -1047,7 +1086,7 @@ function streetLocation(gx,gz){
  if(Math.hypot(gx-hayvenhurstMailbox.p[0],gz-hayvenhurstMailbox.p[1])<12&&Math.abs(y-hayvenhurstMailbox.groundHeight)<.35)return 'Hayvenhurst mailbox';
  const sharedStop=places.find(p=>p.id===viewId&&p.shared&&(isHayvenhurstRevealed()||!hayvenhurstHouseIds.includes(p.id)));
  if(sharedStop&&Math.hypot(gx-sharedStop.p[0],gz-sharedStop.p[1])<12&&Math.abs(y-(sharedStop.height??0))<.35)return sharedStop.name;
- if(inRect(gx,gz,vanNuysAirport.bounds))return inside(gx,gz,vanNuysAirport.runwayOutline)?'Van Nuys Airport · Runway':Math.hypot(gx-vanNuysAirport.airwolfPad[0],gz-vanNuysAirport.airwolfPad[1])*.31<vanNuysAirport.helipadRadius?'Van Nuys Airport · Airwolf helipad':'Van Nuys Airport';
+ if(inRect(gx,gz,vanNuysAirport.bounds))return inside(gx,gz,vanNuysAirport.runwayOutline)?'Van Nuys Airport · Runway':Math.hypot(gx-vanNuysAirport.airwolfPad[0],gz-vanNuysAirport.airwolfPad[1])*.31<vanNuysAirport.helipadRadius?'Van Nuys Airport · Helipad':'Van Nuys Airport';
  if(Math.hypot(gx-neighborhoodStop.p[0],gz-neighborhoodStop.p[1])<60)return neighborhoodStop.name;
  if(viewId===retrowaveHorizon.id&&Math.hypot(gx-retrowaveHorizon.p[0],gz-retrowaveHorizon.p[1])<12&&Math.abs(y-retrowaveHorizon.height)<.35)return retrowaveHorizon.name;
  if(!in2000s()&&Math.hypot(gx-publicPhones.target[0],gz-publicPhones.target[1])<13)return publicPhones.name;
@@ -1212,7 +1251,7 @@ function updateLabels(){
   for(const id of ['browse-stock','arcade-lineup','visit-action','bot-message','holiday-visit','roof-next','booth-seat','pop-fries','lift-controls','bike-controls','screen-portal-hint'])setHudProperty($(id),'hidden',true);
   const era=in2000s()?'2000s':finishChoice.value==='brick'?'1980s':'1990s';
   setHudProperty($('level'),'textContent',era+(inMarket?' · SALES FLOOR':inBilliards?' · POOL HALL':inBlockbuster?' · VIDEO STORE':inBank?' · BANK LOBBY':inExecutiveParking?' · PARKING GARAGE':inFashion?' · FASHION SQUARE':inGym?' · GYMNASIUM':' · ANIMATION STUDIO'));
-  setHudProperty($('location-name'),'textContent',inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':inBlockbuster?'Blockbuster Video · VHS shelves':inBank?'Valley Bank · Montana Realty Co. van outside':inExecutiveParking?streetLocation(towerX,towerZ):inFashion?'Sherman Oaks Fashion Square · Center court':inGym?(gymRope.active()?'Gymnastics building · Northwest ropes':'Gymnastics building · Training floor'):'Imperial Bank · Warner Bros. animation studio');
+  setHudProperty($('location-name'),'textContent',inMarket?gelsonsMarket.visitorStop.name:inBilliards?'House of Billiards · Green tables & lounge':inBlockbuster?'Blockbuster Video · VHS shelves':inBank?'Valley Bank · Lobby':inExecutiveParking?streetLocation(towerX,towerZ):inFashion?'Sherman Oaks Fashion Square · Center court':inGym?(gymRope.active()?'Gymnastics building · Northwest ropes':'Gymnastics building · Training floor'):'Imperial Bank · Warner Bros. animation studio');
   updateCarPrompt(towerX,towerZ);return;
  }
  if(in2000s()){
@@ -1838,6 +1877,7 @@ function initialise(){
  showBike=createBikeModel(bikeWorld);syncBike();
  T.DefaultLoadingManager.onLoad=()=>{dirty=true;renderer.shadowMap.needsUpdate=true};
  model=buildMall(modernWorld);model.setHayvenhurstRevealed(isHayvenhurstRevealed());model.setChristmas(timeChoice.value==='xmas');model.setSnow(timeChoice.value==='xmas');motors=createMotorcars(scene);
+ cars.forEach((car,slot)=>showCar(slot));
  bikeWorld.userData.noWorldDamage=true;
  rampModel=createRampModel(scene);rampModel.root.userData.noWorldDamage=true;
  executiveLift=createExecutiveLift(modernWorld);executiveLift.setHeight(towerLiftY);
@@ -1950,8 +1990,9 @@ function tick(time){
  requestAnimationFrame(tick);
  const graphicsActive=ready&&!document.hidden&&!graphicsContextLost();
  if(cinemaSlideshow?.advance(time,graphicsActive&&!inWilderness()&&!in2000s()&&!panel.open))dirty=true;
- if(!graphicsActive)return;
  const dt=Math.min(.05,Math.max(0,(time-prevTime)/1000));prevTime=time;
+ vehicleUnlockUI.advance(dt);
+ if(!graphicsActive)return;
  if(panel.open&&!$('tribute-content').hidden)return;
  advanceTowerRide(dt);
  const ridingGlass=!towerRide&&atLiftElevation()&&liftMoving()&&Math.abs(y-liftY)<.08&&inCabin(...grid([x,z]));
@@ -2128,9 +2169,9 @@ function openStillViews(){
   const junctionView=$(viewId+'-files')?.dataset.junction;
   const modernStill=currentSky||$(viewId+'-files')?.dataset.eraModern||$('xmas-'+viewId+'-files')?.dataset.eraModern;
   if(in2000s()&&!junctionView&&!modernStill&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&viewId!==houseOfBilliards.interiorStop.id&&viewId!==blockbusterVideo.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
-  if(['ghostbusters-car','a-team-van','courtyard-marriott'].includes(viewId)){
+  if(['time-machine','ghostbusters-car','a-team-van','airwolf','courtyard-marriott'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
-   notice.textContent='The neighborhood landmarks and hidden movie vehicles need WebGL. Open Directory for the main starting points.';return;
+   notice.textContent=viewId==='courtyard-marriott'?'The neighborhood landmarks need WebGL. Open Directory for the main starting points.':'The vehicle collection along the Galleria’s Ventura curb needs WebGL. Open Exploration to see your unlocked vehicles and next reward.';return;
   }
   if(['bike-trip','robinsons-bikes'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');

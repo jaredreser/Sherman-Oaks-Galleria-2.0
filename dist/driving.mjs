@@ -66,6 +66,7 @@ import {angelyneCorvetteSpec} from './angelyne-corvette-plan.mjs';
 import {abilityFor,initialPowerState,activateVehiclePower,handlingFor} from './vehicle-powers.mjs';
 import {worldDamage} from './world-damage.mjs';
 import {vehicleRamp} from './vehicle-ramp-plan.mjs';
+import {vehicleCurbHome} from './vehicle-curb-plan.mjs';
 
 export const playerCarSpawn={p:westPoint([-64,431]),yaw:westHeading(431)};
 const defaultBody=Object.freeze({halfLength:2.18,halfWidth:.98,height:1.55,wheelbase:2.42});
@@ -96,8 +97,8 @@ const paints=[0xcfbd8a,0x8d503e,0x7696a1,0xdbd7bd];
 const roofs=[0xeee2bd,0xdcba9d,0xcdd8d1,0xdad1bc];
 const finishes=['Champagne','Copper','Slate blue','Ivory'];
 const undergroundPaint={burgundy:0x834255,teal:0x418081,cream:0xd9c8a2};
-export const fireTruckHome=Object.freeze({...fireTruckSpec,...fireStationPlan.truckHome});
-export const angelyneCorvetteHome=angelyneCorvetteSpec;
+export const fireTruckHome=vehicleCurbHome({...fireTruckSpec,...fireStationPlan.truckHome});
+export const angelyneCorvetteHome=vehicleCurbHome(angelyneCorvetteSpec);
 export const fleetHomes=[
  {...playerCarSpawn,profile:'coupe',paint:0x993548,roof:0xf0dbb8,name:'Garnet touring coupe'},
  {p:[274,-98],yaw:-Math.PI/2,profile:'coupe',paint:0x45777d,roof:0xe0d7b9,name:'Pacific teal touring coupe'},
@@ -113,9 +114,9 @@ export const fleetHomes=[
  deloreanHome,...movieVehicleHomes,...hiddenVehicleHomes,fireTruckHome,angelyneCorvetteHome,montanaVanSpec,
  ...executiveParkedCars.map(({p,angle,tint,y},i)=>({p,y,yaw:Math.PI/2-angle,profile:i===1?'wagon':'sedan',paint:paints[tint],roof:roofs[tint],name:finishes[tint]+' executive parking '+(i===1?'wagon':'sedan')})),
  airwolfHome,...garageLegendHomes
-];
+].map(vehicleCurbHome);
 export function createDriveState(home=playerCarSpawn){
- return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,reverseBrake:false,profile:home.profile,name:home.name,
+ return {x:home.p[0],z:home.p[1],y:home.y??0,yaw:home.yaw,speed:0,steer:0,pitch:0,reverseBrake:false,profile:home.profile,name:home.name,available:home.available!==false,
   airborne:false,verticalSpeed:0,landedOffroad:false,damBoostActive:false,bleacherDeparture:null,driftAngle:0,driftActive:false,canFly:home.canFly===true||home.profile==='DeLorean',
   flightMode:'drive',flightBlend:0,flightTakeoff:false,hoverTarget:null,flightStatus:'',roll:0,
   ...(home.profile==='Airwolf'||home.id==='airwolf'?{flightVX:0,flightVZ:0,flightYawRate:0,flightMotionReady:false}:{}),
@@ -132,6 +133,7 @@ export function nearestParkedCar(cars,x,z,y){
  return nearest;
 }
 export function carContains(car,x,z,y,margin=0){
+ if(car.available===false)return false;
  const {halfLength,halfWidth,height,mainRotor}=carBody(car);
  const dx=(x-car.x)*SCALE,dz=(z-car.z)*SCALE;
  const broad=Math.max(halfLength+halfWidth,mainRotor?mainRotor.radius+Math.abs(mainRotor.center[0])+Math.abs(mainRotor.center[2]):0)+1.42*margin;
@@ -147,6 +149,64 @@ export function carContains(car,x,z,y,margin=0){
   Math.hypot(along+mainRotor.center[2],across-mainRotor.center[0])<=mainRotor.radius+margin)return true;
  if(outsideBody)return false;
  return Math.abs(along)<halfLength+margin&&Math.abs(across)<halfWidth+margin;
+}
+// Earned cars wait at their home until both the walker and the active fleet
+// clear it. Use full oriented bodies, including crossing rectangles whose
+// corners would miss one another, and the separate overhead rotor disk.
+export function canRevealCar(car,cars,walker=null){
+ const shape=(state,padding=0)=>{
+  const drivingBody=carBody(state),timeCar=state.profile==='DeLorean',truck=state.vehicleId===fireTruckSpec.id||state.profile===fireTruckSpec.profile;
+  // Spawn occupancy includes existing visible accessories that deliberately
+  // do not enlarge normal driving collisions: mirrors/antenna and Truck 88's
+  // raised aerial basket. Conservatively reserve their entire vertical prism.
+  const body=truck?{...drivingBody,height:Math.max(drivingBody.height,fireTruckSpec.ladder.basketDeck[1]+1),
+   halfLength:Math.max(drivingBody.halfLength,fireTruckSpec.ladder.basketDeck[2]+fireTruckSpec.ladder.basketDepth/2+.05)}:
+   timeCar?{...drivingBody,height:Math.max(drivingBody.height,2.05),halfWidth:Math.max(drivingBody.halfWidth,state.flightMode&&state.flightMode!=='drive'?1.32:1.04)}:drivingBody;
+  const s=Math.sin(state.yaw),c=Math.cos(state.yaw);
+  const pitch=Math.abs(Math.sin(state.pitch||0)),roll=Math.abs(Math.sin(state.roll||0));
+  const lift=body.halfLength*pitch+body.halfWidth*roll;
+  const rect={x:state.x*SCALE,z:state.z*SCALE,s,c,
+   side:body.halfWidth+body.height*roll+padding,along:body.halfLength+body.height*pitch+padding,
+   bottom:state.y-lift-(timeCar&&state.flightMode&&state.flightMode!=='drive'?.36:0),top:state.y+body.height+lift};
+  if(body.mainRotor){
+   const r=body.mainRotor,[rx,ry,rz]=r.center;
+   const tilt=r.radius*(pitch+roll);
+   rect.rotor={x:rect.x+rx*c-rz*s,z:rect.z+rx*s+rz*c,radius:r.radius+padding,
+    bottom:state.y+ry-r.halfThickness-tilt,top:state.y+ry+r.halfThickness+tilt};
+  }
+  return rect;
+ };
+ const vertical=(a,b)=>a.bottom<b.top+.08&&b.bottom<a.top+.08;
+ const circles=(a,b)=>(a.x-b.x)**2+(a.z-b.z)**2<(a.radius+b.radius)**2;
+ const circleRect=(circle,rect)=>{
+  const dx=circle.x-rect.x,dz=circle.z-rect.z;
+  const side=Math.max(0,Math.abs(dx*rect.c+dz*rect.s)-rect.side);
+  const along=Math.max(0,Math.abs(dx*rect.s-dz*rect.c)-rect.along);
+  return side*side+along*along<circle.radius*circle.radius;
+ };
+ const rectangles=(a,b)=>{
+  const dx=b.x-a.x,dz=b.z-a.z;
+  for(const [x,z]of[[a.c,a.s],[a.s,-a.c],[b.c,b.s],[b.s,-b.c]]){
+   const radius=r=>r.side*Math.abs(r.c*x+r.s*z)+r.along*Math.abs(r.s*x-r.c*z);
+   if(Math.abs(dx*x+dz*z)>=radius(a)+radius(b))return false;
+  }
+  return true;
+ };
+ const candidate=shape(car,.18);
+ for(const other of cars){
+  if(other===car||other.available===false)continue;
+  const active=shape(other);
+  if(vertical(candidate,active)&&rectangles(candidate,active))return false;
+  if(candidate.rotor&&vertical(candidate.rotor,active)&&circleRect(candidate.rotor,active))return false;
+  if(active.rotor&&vertical(active.rotor,candidate)&&circleRect(active.rotor,candidate))return false;
+  if(candidate.rotor&&active.rotor&&vertical(candidate.rotor,active.rotor)&&circles(candidate.rotor,active.rotor))return false;
+ }
+ if(walker){
+  const person={x:walker.x*SCALE,z:walker.z*SCALE,bottom:walker.y,top:walker.y+(walker.height??1.64),radius:.30};
+  if(vertical(candidate,person)&&circleRect(person,candidate))return false;
+  if(candidate.rotor&&vertical(candidate.rotor,person)&&circles(candidate.rotor,person))return false;
+ }
+ return true;
 }
 const replacedBuildings=new Set(['corner','middle','north-office','may','rubins']);
 const raisedOldPlazas=[plazaBounds,plazaLink,plazaStairs];
@@ -605,7 +665,7 @@ function driveStep(car,controls,dt,blocked,wilderness=false,modern=false){
 }
 // Small swept increments keep fast cars behind bollards and narrow barriers at any frame rate.
 export function advanceCar(car,controls,dt,openTunnel,blocked=clear,wilderness=false,modern=false){
- if(!Number.isFinite(dt)||dt<=0)return car;
+ if(car.available===false||!Number.isFinite(dt)||dt<=0)return car;
  const elapsed=Math.min(dt,.25);
  const flying=car.canFly&&car.flightMode!=='drive',handling=handlingFor(car),body=carBody(car);
  // The backward pedal is a full brake while rolling forward on the ground.
@@ -636,12 +696,14 @@ export function advanceCar(car,controls,dt,openTunnel,blocked=clear,wilderness=f
  return car;
 }
 export function toggleVehicleFlight(car,blocked=clear,modern=false,wilderness=false){
+ if(car.available===false)return {ok:false,message:'This vehicle has not been unlocked yet.'};
  const body=carBody(car);
  return toggleFlight(car,blocked,modern,body,(x,z,yaw,h)=>bodyGround(x,z,yaw,h,blocked,false,wilderness,modern,body),wilderness);
 }
 // Existing bookmarks, integrations and flight checks retain this entry point.
 export const toggleDeLoreanFlight=toggleVehicleFlight;
 export function activateCarPower(car,blocked=clear,modern=false,wilderness=false){
+ if(car.available===false)return {ok:false,kind:abilityFor(car)?.kind,message:'This vehicle has not been unlocked yet.'};
  if(abilityFor(car)?.kind==='jump'&&!car.airborne&&(car.powerCooldown||0)<=0){
   const body=carBody(car),points=footprintPoints(car.x,car.z,car.yaw,body);
   const grounded=bodyGround(car.x,car.z,car.yaw,car.y,blocked,car.landedOffroad,wilderness,modern,body,!!car.rampDeparture);
@@ -654,13 +716,14 @@ export function activateCarPower(car,blocked=clear,modern=false,wilderness=false
  return activateVehiclePower(car);
 }
 export function canEnterCar(car,x,z,y){
+ if(car.available===false)return false;
  const {halfLength,halfWidth,doorAlong}=carBody(car);
  const forward=doorAlong??0,dx=(x-car.x)*SCALE-Math.sin(car.yaw)*forward,dz=(z-car.z)*SCALE+Math.cos(car.yaw)*forward;
  return (!car.flightMode||car.flightMode==='drive')&&!car.airborne&&Math.abs(car.speed)<.25&&Math.abs(y-car.y)<.65&&
   Math.hypot(dx,dz)<Math.max(3.25,halfWidth+2.27,doorAlong===undefined?halfLength+.75:0);
 }
 export function carExitPoint(car,openTunnel,blocked=clear,wilderness=false,modern=false){
- if(car.airborne||car.flightMode&&car.flightMode!=='drive'||Math.abs(car.speed)>.25)return null;
+ if(car.available===false||car.airborne||car.flightMode&&car.flightMode!=='drive'||Math.abs(car.speed)>.25)return null;
  const {halfLength,halfWidth,doorAlong}=carBody(car),door=halfWidth+.44,end=halfLength+.50;
  const s=Math.sin(car.yaw),c=Math.cos(car.yaw);
  const candidates=doorAlong===undefined?[[-door,0],[door,0],[-door,-.85],[door,-.85],[0,-end],[0,end]]:

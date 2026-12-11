@@ -11,7 +11,7 @@ export const publicPhones=phoneStops.find(p=>!p.film);
 const commando=phoneStops.filter(p=>p.film);
 export const movieStops=[
  ...commando,...shoppingStops,...curioStops,
- {...deloreanStop,film:'Back to the Future',where:'North garage · top deck'},
+ {...deloreanStop,film:'Back to the Future',where:'Ventura curb · Galleria'},
  ...reflectionStops,{...tempestStop,film:'Night of the Comet',where:'Pacific Four lobby'},
  {...protectorStop,name:'Protector 101',film:'Chopping Mall',where:'Incredible Machine'}
 ];

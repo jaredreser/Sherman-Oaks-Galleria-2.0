@@ -1,11 +1,13 @@
 // The journal lists public destinations and real activities. Hidden discoveries
 // stay as aggregate counts; every checklist row reflects the saved journal.
 import {createDiscoveryReward} from './discovery-reward.mjs';
+import {vehicleUnlockSteps} from './vehicle-unlocks.mjs';
+import {vehicleUnlockData} from './vehicle-unlock-data.mjs';
 const rows=[
  ['props','Movie props','Look closely at movie details in the 1980s and 1990s.'],
  ['eggs','Easter eggs','Play the arcade games, follow the bicycle trail, and investigate the rooftop mixtape and other surprises.'],
  ['cars','Vehicles driven','Drive each different vehicle a short distance.'],
- ['specials','Specialty vehicles','Find the special vehicles, then take each for a drive or flight.'],
+ ['specials','Specialty vehicles','Collect exploration rewards along Ventura outside the Galleria, then take each for a drive or flight.'],
  ['travel','Time travel and portals','Visit each era and cross the theater’s unusual screen.']
 ];
 const eraLabels={brick:'1980s',photo:'1990s',modern:'2000s',wilderness:'1880s'};
@@ -64,6 +66,11 @@ export function createProgressUI({button,content,catalog={},regions=[]}){
   heading.id=id;node.setAttribute('aria-labelledby',id);node.append(heading);
   return node;
  };
+ const vehicleRewards=section('progress-vehicle-heading','Vehicle rewards');
+ const vehicleCount=element('strong','progress-reward-count'),nextVehicle=element('p','progress-reward-next');
+ vehicleRewards.append(vehicleCount,nextVehicle,
+  element('p','progress-category-hint','A special vehicle unlocks every 5% explored, with all sixteen rewards available by 80%. Four starter vehicles are already available.'),
+  element('p','progress-category-hint','Find your collection along the Ventura curb in front of the Galleria, mostly between Sepulveda and the 405.'));
  const places=section('progress-places-heading','Explore by region');
  const activities=section('progress-activities-heading','Choose something to try');
  const checklistNodes=[],objectiveNodes=[];
@@ -111,7 +118,7 @@ export function createProgressUI({button,content,catalog={},regions=[]}){
  }
  discoveries.append(list);
  const saved=element('p','progress-save');saved.setAttribute('role','status');
- content.replaceChildren(overview,lead,note,priorities,places,activities,discoveries,saved);
+ content.replaceChildren(overview,lead,note,vehicleRewards,priorities,places,activities,discoveries,saved);
 
  // Build once, update text and state in place. An open checklist, its scroll
  // position and focused summary survive the regular progress repaint.
@@ -127,6 +134,12 @@ export function createProgressUI({button,content,catalog={},regions=[]}){
   attr(button,'aria-label',`Open exploration journal, ${complete} percent explored`);
   fill(buttonBar.value,complete);text(totalText,`${complete}%`);
   text(goals,`${totalFound} of ${totalGoals} goals complete`);
+  const unlockedVehicles=new Set(items(snapshot.unlockedVehicles));
+  const unlockedCount=vehicleUnlockSteps.filter(step=>unlockedVehicles.has(step.id)).length;
+  const nextReward=vehicleUnlockSteps.find(step=>!unlockedVehicles.has(step.id));
+  text(vehicleCount,`${unlockedCount} of ${vehicleUnlockSteps.length} rewards unlocked`);
+  const nextName=nextReward?vehicleUnlockData[nextReward.id]:null;
+  text(nextVehicle,nextReward?`Next: ${nextName.name} (${nextName.year}) at ${nextReward.percent}% explored.`:'Your full vehicle collection is unlocked.');
   for(const [id,nodes] of priorityNodes){
    const category=byId.get(id),entries=id==='areas'?areas:interactions;
    text(nodes.detail,count(counts[id]||category,entries.length));

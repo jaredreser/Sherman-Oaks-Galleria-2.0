@@ -11,6 +11,8 @@ import {explorationCatalog} from '../dist/exploration-catalog.mjs';
 import {boothSeat,boothApproach,atWindowBooth} from '../dist/window-booth.mjs';
 import {gymRopePlan} from '../dist/gymnastics-plan.mjs';
 import {valleyTributes} from '../dist/valley-tributes.mjs';
+import {nearbyLosEncinosStory} from '../dist/los-encinos-reader.mjs';
+import {graphicsProfile} from '../dist/graphics-settings.mjs';
 
 const flowURL=new URL('./check-time-travel-flow.mjs',import.meta.url),flowSource=await readFile(flowURL,'utf8');
 const boundary='// Exercise the actual URL/embedded-start bootstrap';
@@ -36,11 +38,13 @@ const single=(h,id)=>assert.deepEqual(interactions(h),[id]);
 function setup({ready=true,era='photo'}={}){
  const h=harness(),e=h.ctx;
  e.ready=ready;e.document.hidden=false;setEra(h,era);
- Object.assign(e,{boothSeat,atWindowBooth,createCarMixtape,createTributeReader,explorationCatalog,valleyTributes,
+ Object.assign(e,{boothSeat,atWindowBooth,createCarMixtape,createTributeReader,explorationCatalog,valleyTributes,nearbyLosEncinosStory,
   glassLiftDistance:0,nextTributeSample:0,lastTributeView:'',
-  prevTime:0,lastArcadeFrame:-1,pendingDamageShadow:false,nextDamageShadow:0,
+  prevTime:0,lastArcadeFrame:-1,pendingDamageShadow:false,nextDamageShadow:0,cinemaSlideshow:null,
+  vehicleUnlockUI:{advance(){},enqueue(){}},
   first:false,pointer:null,strafeMouse:false,gaze:new e.T.Vector3()});
  e.damageRevision=e.worldDamage.revision;
+ e.graphicsSettings.profile=()=>graphicsProfile('original');
  e.moveLabels=vm.runInContext('('+source.match(/^const moveLabels=([^\n]+);$/m)[1]+')',e);
  e.electronicsShop={id:'electronics',view:{name:'Inside Robinson’s electronics'}};
  e.requestAnimationFrame=()=>{};e.wheel.advance=()=>0;e.motors.advance=()=>false;
@@ -108,7 +112,9 @@ for(const scenario of ['outside','stale-shop','wrong-height','modern','wildernes
  h.get('browse-stock').onclick();none(h,'No Browse objective for '+scenario);
  pass('Browse rejects '+scenario+' credit');
 }
-for(const id of [121,125,375]){
+// Sam Goody now exists in both classic eras. Only rooms with an explicit
+// era restriction may be used as absent-tenant rejection fixtures.
+for(const id of explorationCatalog.interactions.filter(item=>item.id.startsWith('browse-')&&item.eras.length===1).map(item=>Number(item.id.slice(7)))){
  const h=setup(),e=h.ctx,room=e.retailRooms.find(room=>room.id===id);
  setEra(h,room.finish);assert(h.flow.go(room.view,false));h.labels();
  setEra(h,room.finish==='brick'?'photo':'brick');h.get('browse-stock').onclick();
@@ -323,11 +329,11 @@ for(const scenario of ['locked','not-driving','failed-play','one-track','fallbac
  pass('Car music rejects '+scenario+' credit');
 }
 
-assert.equal(explorationCatalog.interactions.length,22,'Thirteen collections, eight retained activities and the mailbox action are catalogued');
+assert.equal(explorationCatalog.interactions.length,23,'Thirteen collections, nine activities including Los Encinos history, and the mailbox action are catalogued');
 assert(explorationCatalog.interactions.some(item=>item.id==='open-hayvenhurst-mailbox'),'The new mailbox objective has its separate production-controller check');
-const files=['walk.mjs','exploration-progress.mjs','exploration-catalog.mjs','tribute-reader.mjs','car-mixtape.mjs','gymnastics-rope.mjs'];
+const files=['walk.mjs','vehicle-unlocks.mjs','exploration-progress.mjs','exploration-catalog.mjs','tribute-reader.mjs','car-mixtape.mjs','gymnastics-rope.mjs'];
 const sourceHashes=Object.fromEntries(await Promise.all(files.map(async name=>[name,createHash('sha256').update(await readFile(new URL('../dist/'+name,import.meta.url))).digest('hex')])));
-const result={release:133,status:'PASS',checks:checks.length,physicalShopCases,productionFrames,
+const result={release:163,status:'PASS',checks:checks.length,physicalShopCases,productionFrames,
  actualActionControllers:true,actualFrameLoop:true,uniqueActionObjectives:21,
  catalogActionObjectives:explorationCatalog.interactions.length,mailboxCoverage:'tools/check-hayvenhurst-mailbox.mjs',
  meaningfulActionsOnly:true,repeatCredit:false,hiddenAndFallbackCredit:false,details:checks,sourceHashes};

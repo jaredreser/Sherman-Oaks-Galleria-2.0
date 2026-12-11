@@ -1,0 +1,938 @@
+{
+  "release": 163,
+  "status": "PASS",
+  "verifiedAtUtc": "2026-12-11T05:48:41.934426+00:00",
+  "baseline": {
+    "githubHead": "75a42029fe1164275ee5300cb3cd8fee5d7ba8ef",
+    "githubTree": "ff40f1295d9a9b8f8affe4364ad43ba90e0e44f9",
+    "siteHead": "3f36a61168ebdcc0c0941c36361394aafe4d7f60",
+    "filesMatched": 1075,
+    "cleanWorktree": true,
+    "siteOnlyFile": ".openai/hosting.json"
+  },
+  "feature": {
+    "milestones": [
+      {
+        "id": "ecto-1",
+        "percent": 5,
+        "name": "Ghostbusters Ecto-1",
+        "year": 1984,
+        "yearLabel": "1984",
+        "yearBasis": "film",
+        "starter": false
+      },
+      {
+        "id": "a-team-van",
+        "percent": 10,
+        "name": "A-Team van",
+        "year": 1983,
+        "yearLabel": "1983",
+        "yearBasis": "television",
+        "starter": false
+      },
+      {
+        "id": "tmnt-van",
+        "percent": 15,
+        "name": "Teenage Mutant Ninja Turtles Party Wagon",
+        "year": 1987,
+        "yearLabel": "1987",
+        "yearBasis": "cartoon",
+        "starter": false
+      },
+      {
+        "id": "kitt",
+        "percent": 20,
+        "name": "KITT",
+        "year": 1982,
+        "yearLabel": "1982",
+        "yearBasis": "television",
+        "starter": false
+      },
+      {
+        "id": "jurassic-explorer",
+        "percent": 25,
+        "name": "Jurassic Park Explorer",
+        "year": 1993,
+        "yearLabel": "1993",
+        "yearBasis": "film",
+        "starter": false
+      },
+      {
+        "id": "mystery-machine",
+        "percent": 30,
+        "name": "Scooby-Doo Mystery Machine",
+        "year": 1969,
+        "yearLabel": "1969",
+        "yearBasis": "cartoon",
+        "starter": false
+      },
+      {
+        "id": "simpsons-sedan",
+        "percent": 35,
+        "name": "Simpsons family sedan",
+        "year": 1989,
+        "yearLabel": "1989",
+        "yearBasis": "cartoon",
+        "starter": false
+      },
+      {
+        "id": "inspectormobile",
+        "percent": 40,
+        "name": "Inspector Gadget Inspectormobile",
+        "year": 1983,
+        "yearLabel": "1983",
+        "yearBasis": "cartoon",
+        "starter": false
+      },
+      {
+        "id": "kaneda-bike",
+        "percent": 45,
+        "name": "Kaneda bike",
+        "year": 1988,
+        "yearLabel": "1988",
+        "yearBasis": "film",
+        "starter": false
+      },
+      {
+        "id": "batmobile-1989",
+        "percent": 50,
+        "name": "Batmobile",
+        "year": 1989,
+        "yearLabel": "1989",
+        "yearBasis": "film",
+        "starter": false
+      },
+      {
+        "id": "optimus-prime",
+        "percent": 55,
+        "name": "Optimus Prime",
+        "year": 1984,
+        "yearLabel": "1984",
+        "yearBasis": "cartoon",
+        "starter": false
+      },
+      {
+        "id": "airwolf",
+        "percent": 60,
+        "name": "Airwolf helicopter",
+        "year": 1984,
+        "yearLabel": "1984",
+        "yearBasis": "television",
+        "starter": false
+      },
+      {
+        "id": "ferris-ferrari",
+        "percent": 65,
+        "name": "Ferris Bueller Ferrari",
+        "year": 1986,
+        "yearLabel": "1986",
+        "yearBasis": "film",
+        "starter": false
+      },
+      {
+        "id": "cobra-hiss",
+        "percent": 70,
+        "name": "Cobra H.I.S.S. tank",
+        "year": 1983,
+        "yearLabel": "1983",
+        "yearBasis": "toy",
+        "starter": false
+      },
+      {
+        "id": "benny-cab",
+        "percent": 75,
+        "name": "Benny the Cab",
+        "year": 1988,
+        "yearLabel": "1988",
+        "yearBasis": "film",
+        "starter": false
+      },
+      {
+        "id": "thundertank",
+        "percent": 80,
+        "name": "ThunderCats Thundertank",
+        "year": 1985,
+        "yearLabel": "1985",
+        "yearBasis": "cartoon",
+        "starter": false
+      }
+    ],
+    "starters": [
+      {
+        "id": "delorean",
+        "name": "DeLorean time machine",
+        "year": 1985,
+        "yearLabel": "1985",
+        "yearBasis": "film",
+        "starter": true
+      },
+      {
+        "id": "lafd-truck-88",
+        "name": "LAFD Truck 88",
+        "year": null,
+        "yearLabel": "Local tribute",
+        "yearBasis": "local-tribute",
+        "starter": true
+      },
+      {
+        "id": "angelyne-corvette",
+        "name": "Angelyne pink Corvette",
+        "year": 1984,
+        "yearLabel": "1984",
+        "yearBasis": "C4-generation",
+        "starter": true
+      },
+      {
+        "id": "montana-realty-van",
+        "name": "Montana Realty Co. van",
+        "year": 1983,
+        "yearLabel": "1983",
+        "yearBasis": "film",
+        "starter": true
+      }
+    ],
+    "announcement": {
+      "template": "You unlocked the [vehicle] ([year])",
+      "color": "white",
+      "position": "center of game view",
+      "activeSeconds": 4.5,
+      "yearMeaning": "Represented film, television/cartoon version or original toy, not chassis model year"
+    },
+    "scoreFormula": "100 * (1 - (1 - rawScore / 100) ** 1.5), floored once; incomplete capped at 99",
+    "rawPointsFor80Percent": 65.80048106646605,
+    "countsRemainReal": true,
+    "unlockAddsDiscoveryCredit": false,
+    "schema": {
+      "from": 1,
+      "to": 2,
+      "storageKey": "galleria-exploration-v1",
+      "migration": "Preserve discoveries; award milestones from score, not unrestricted prior drives",
+      "earnedRewardsPersist": true,
+      "resetViewPreservesProgress": true
+    }
+  },
+  "sourceFiles": {
+    "dist/airwolf-plan.mjs": "3e22764b1384d3a23a291aef467243f0be5f7d3ac00314367ee65c400ba8319d",
+    "dist/controls-guide.mjs": "bc56f843ad5e0bbba1c4ab3ba28fe0c56d583ac4bdfc8b69162d5fcac9599c54",
+    "dist/delorean.mjs": "7454abf12bf2aaf68c72e81cd83f974f73485da63a2cc0d66bc873e043202e6a",
+    "dist/driving.mjs": "c0c7600d11bab09ce3d9831e5a42567100b1f3cc6cac8b8e3547d5236540ba93",
+    "dist/exploration-catalog.mjs": "4aa3fe5160039f04f8f6b2abf786be267d2bf5084399daf34a320c20c7b06a03",
+    "dist/exploration-progress.mjs": "3624de680b5d1285f4f64aae00d21dd4220407d21229a6169d60ee826b0d51d9",
+    "dist/index.html": "60f054f729447f96b70820c2226117d3242e048bf0ca1a11813ef8f436d8cca2",
+    "dist/motorcars.mjs": "5764d2105a0f6a5da70f6296330eeab293f1d17574da58ea6334f01ccdf90870",
+    "dist/movie-locations.mjs": "e98a313dbdcfd6f02b2ff3b1aeea114ffd9715608c9db044bd8db8e39513b465",
+    "dist/movie-vehicles-plan.mjs": "73168834bc2a7b5776f900de0f50507aa3f6992c8fef21670016e5af408919a1",
+    "dist/progress-ui.mjs": "31c588329f0154c2a1314a3c2b9d0935895be2141d9d46b07ab4f2f2b4cd36cd",
+    "dist/vehicle-curb-plan.mjs": "3a332f131dacec355527f082538a891ceaab8987db6fc7484aa7a2b18e341e9a",
+    "dist/vehicle-unlock-data.mjs": "4522c054f8ea3a8e3dfe513378f30aa09c5fcfca479cfaf9972eeed41b48f6b4",
+    "dist/vehicle-unlock-ui.mjs": "a42c98fab7dfc2245f0b66a4518fabcfbfcec3b47096ace3360fee900bd1ea29",
+    "dist/vehicle-unlocks.css": "e6840670109ab2bd05a7ce36df0a97d0470cdd02c12b819f3aef89d0ae830a3f",
+    "dist/vehicle-unlocks.mjs": "b7a275ecd158d3708e3b1289a0e98252b882fb34ec4274ea3e1abd36429951a8",
+    "dist/walk.mjs": "c324e841b752ec0c0fc4653a538a62269f851fbf7af9cfc8a4622eba892a0f6c"
+  },
+  "progression": {
+    "rewardCount": 16,
+    "thresholdBoundaryChecks": 48,
+    "generosity": {
+      "zero": 0,
+      "raw40": 53,
+      "raw60": 74,
+      "raw70": 83
+    },
+    "schemaMigration": "1 to 2, same key, strict milestone eligibility",
+    "scenarios": [
+      "ordered catch-up",
+      "one-shot announcements",
+      "no unlock discovery credit",
+      "quiet reload",
+      "earned rewards survive catalog growth",
+      "sanitized saves",
+      "future-version protection",
+      "storage failure",
+      "full reset",
+      "locked observer proximity/driving",
+      "wilderness hiding",
+      "reset driving distance"
+    ],
+    "reachableAreas": 70,
+    "eraAwareInteractions": 23,
+    "knownEasterEggs": 51,
+    "physicalShopCases": 13,
+    "actionCases": 78,
+    "productionFrames": 3307,
+    "journalObjectives": 261,
+    "commands": [
+      {
+        "command": "node tools/check-exploration-progress.mjs",
+        "exitCode": 0
+      },
+      {
+        "command": "node tools/check-vehicle-unlocks.mjs",
+        "exitCode": 0
+      },
+      {
+        "command": "node tools/check-exploration-observer.mjs",
+        "exitCode": 0
+      },
+      {
+        "command": "node tools/check-exploration-ui.mjs",
+        "exitCode": 0
+      },
+      {
+        "command": "node tools/check-discovery-reward.mjs",
+        "exitCode": 0
+      },
+      {
+        "command": "node tools/check-exploration-actions.mjs",
+        "exitCode": 0
+      }
+    ],
+    "earlierControllerHash": "bb14f3aa3df7fc2a9472e44bb8127797b1f41ab4e02b8b25e029e866732121d0",
+    "finalControllerEvidence": "controllerFlow; rerun after bookmark, portal and fallback changes"
+  },
+  "controllerFlow": {
+    "checks": 12,
+    "details": [
+      "Fresh startup shows 40 available vehicles and keeps all 16 reward physics/render gates closed after resets",
+      "Sixteen locked bookmarks visit real curb spaces without granting, moving or entering vehicles",
+      "All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats",
+      "All twenty specialty bookmarks, including non-ghost A-Team, Airwolf and DeLorean, reach their actual curb doors",
+      "Moved unlocked bookmarks follow the actual parked pose without resetting the car",
+      "Occupied walker space defers the real vehicle until clear, without duplicate credit or announcement",
+      "Occupied car space defers the real vehicle until clear, without duplicate credit or announcement",
+      "Actual era changes, wilderness travel, reset-view and find-car preserve earned and locked states",
+      "The time-machine bookmark and actual cinema screen crossing arrive beside the relocated curb DeLorean",
+      "An occupied DeLorean curb preserves the moved car and takes the portal visitor to its real parked position",
+      "A blocked real DeLorean exit leaves the visitor at the screen without moving the car or granting portal credit",
+      "Migrated saved progress immediately opens its ten earned vehicles and announcements do not replay on reload"
+    ],
+    "startup": {
+      "available": 40,
+      "locked": 16
+    },
+    "milestones": 16,
+    "lockedBookmarks": 16,
+    "specialBookmarks": 20,
+    "curbHomes": 20,
+    "actualControllers": [
+      "isFlying",
+      "showCar",
+      "syncVehicleUnlocks",
+      "nearbyCar",
+      "park",
+      "otherObstacle",
+      "screenPortal",
+      "enterWilderness",
+      "leaveWilderness",
+      "returnToTrail",
+      "changeFinish",
+      "recordDiscovery",
+      "updateProgress",
+      "walkHeight",
+      "settleEraPose",
+      "legacyPlace",
+      "onTowerRoof",
+      "inTowerLobby",
+      "setTowerCabin",
+      "syncTimeControls",
+      "go",
+      "reset binding",
+      "find-car binding"
+    ],
+    "actualMotorcars": true,
+    "actualDrivingPhysics": true
+  },
+  "curb": {
+    "fleet": 56,
+    "ordinaryCars": 36,
+    "specialVehicles": 20,
+    "westOfSepulveda": 15,
+    "eastOfSepulveda": 5,
+    "orientation": "westbound on the north Ventura curb",
+    "eras": [
+      "brick",
+      "photo",
+      "modern"
+    ],
+    "parkedSamples": 1500,
+    "walkSamples": 225,
+    "doors": 60,
+    "roadTrips": 57,
+    "flightTrips": 3,
+    "lockedChecks": 48,
+    "unchangedSlots": {
+      "delorean": 33,
+      "ecto-1": 34,
+      "a-team-van": 35,
+      "tmnt-van": 36,
+      "ferris-ferrari": 37,
+      "kitt": 38,
+      "batmobile-1989": 39,
+      "optimus-prime": 40,
+      "lafd-truck-88": 41,
+      "angelyne-corvette": 42,
+      "montana-realty-van": 43,
+      "airwolf": 47,
+      "jurassic-explorer": 48,
+      "thundertank": 49,
+      "benny-cab": 50,
+      "mystery-machine": 51,
+      "simpsons-sedan": 52,
+      "inspectormobile": 53,
+      "kaneda-bike": 54,
+      "cobra-hiss": 55
+    },
+    "availability": {
+      "defaultAvailable": true,
+      "normalCarsRetained": true,
+      "lockedCollisionEntryMotionPowerFlightRejected": true,
+      "occupiedSpawnDelayed": true,
+      "overheadRotorChecked": true,
+      "wildernessPreservesLocks": true,
+      "lockedAirwolfAnimationStopped": true,
+      "pooledShadowsHidden": true,
+      "resourcesStable": true,
+      "canvases": 1
+    }
+  },
+  "vehicleRegressions": {
+    "version": 1,
+    "status": "pass",
+    "checks": [
+      {
+        "tool": "tools/check-vehicle-curb.mjs",
+        "exitCode": 0,
+        "receipt": "curb-checks.json",
+        "receiptSha256": "ecb10b51ea49d3c2ae071def52216fd3fe13275a6524f600680f99a62dfc128e",
+        "toolSha256": "8e9d2b847b9b056a8478541382b381eda4901287d2e7da718c6d0ac654707895",
+        "output": "56 fleet entries; 20 special homes; 1,500 parked support samples; 225 walking samples; 60 doors; 57 road departures; 3 Airwolf takeoffs/landings; 48 locked checks; stable resources."
+      },
+      {
+        "tool": "tools/check-driving.mjs",
+        "exitCode": 0,
+        "toolSha256": "22147b070b5dafc78fb7c615fa3fdba70c53e3bbcee89cd83ac57daa725987c2",
+        "output": "Checked pickup, driving, parking and re-entry for all 56 cars. Driving passed: P1, I-405 on/off ramps and ends, garage ascent/descent, rooftop jump, safe exits, parked cars and the pedestrian passage.",
+        "fixtureChange": "Curb ground vehicles use a genuine reverse-if-needed and steering departure with full-body overlap checks. Existing straight parking tests remain for ordinary cars and Airwolf; all entry/exit/reentry and route assertions remain."
+      },
+      {
+        "tool": "tools/check-vehicle-powers.mjs",
+        "exitCode": 0,
+        "toolSha256": "0bb9e1b1e3b376cc01d46b498d1e1c90c8918ed433bc705ba70717c325d37105",
+        "output": "Vehicle powers passed: identity/reset state, automatic flat ghost with safe exits and map bounds, racing/tap tiers/braking/sweeps, ballistic KITT cooldown/collision/roof landings, and persistent truck passages used by ordinary cars.",
+        "sourceBinding": {
+          "vehiclePowersSha256": "d01b7ab5638314065cd21e31082d83473b95bbeb838c8429254178eef5faa595",
+          "drivingExceptSpawnHelperSha256": "f5aaeee9090896c70e5c3a06a16934dc42f004edd5dce9869242bd897c31f842",
+          "note": "Executed before the final spawn-only accessory clearance edit. Every tested movement/power function is unchanged; the final curb gate exercises the new canRevealCar helper."
+        }
+      }
+    ],
+    "finalRuntimeFiles": {
+      "driving.mjs": "c0c7600d11bab09ce3d9831e5a42567100b1f3cc6cac8b8e3547d5236540ba93",
+      "motorcars.mjs": "5764d2105a0f6a5da70f6296330eeab293f1d17574da58ea6334f01ccdf90870",
+      "vehicle-curb-plan.mjs": "3a332f131dacec355527f082538a891ceaab8987db6fc7484aa7a2b18e341e9a",
+      "vehicle-powers.mjs": "d01b7ab5638314065cd21e31082d83473b95bbeb838c8429254178eef5faa595"
+    },
+    "nativeCameras": {
+      "helper": "tools/native-review/vehicle-curb-163-cameras.mjs",
+      "helperSha256": "2872626fa7985c04dc599a18b44d2e8bbf0b4b3b1f73c4e01fa5e48f5a5fdc6d",
+      "json": "curb-cameras.json",
+      "jsonSha256": "fe441dc03666fb391c912e3a415616120437a09f196816a41beb81d155d26361",
+      "views": 4,
+      "vehicles": 20
+    },
+    "scope": "No further optional regression rounds. No source assets, model geometry, movement/collision dimensions, or publication operations are changed by these checks."
+  },
+  "ui": {
+    "kind": "Isolated Chromium UI fixture",
+    "behavior": {
+      "status": "pass",
+      "catchUpMessages": [
+        "You unlocked the Ghostbusters Ecto-1 (1984)",
+        "You unlocked the A-Team van (1983)",
+        "You unlocked the Teenage Mutant Ninja Turtles Party Wagon (1987)",
+        "You unlocked the KITT (1982)",
+        "You unlocked the Jurassic Park Explorer (1993)",
+        "You unlocked the Scooby-Doo Mystery Machine (1969)",
+        "You unlocked the Simpsons family sedan (1989)",
+        "You unlocked the Inspector Gadget Inspectormobile (1983)",
+        "You unlocked the Kaneda bike (1988)",
+        "You unlocked the Batmobile (1989)",
+        "You unlocked the Optimus Prime (1984)",
+        "You unlocked the Airwolf helicopter (1984)",
+        "You unlocked the Ferris Bueller Ferrari (1986)",
+        "You unlocked the Cobra H.I.S.S. tank (1983)",
+        "You unlocked the Benny the Cab (1988)",
+        "You unlocked the ThunderCats Thundertank (1985)"
+      ],
+      "blockers": [
+        "dialog",
+        "recovery",
+        "filming",
+        "hidden document",
+        "supplied blocker"
+      ],
+      "focusPreserved": true
+    },
+    "metadata": {
+      "total": 20,
+      "rewards": 16,
+      "starters": 4,
+      "sourceReceipt": "tools/reference/vehicle-unlock-years-163.json"
+    },
+    "screenshots": [
+      {
+        "name": "desktop",
+        "file": "/workspace/scratch/f6e302326911/release163-review/ui/unlock-desktop.png",
+        "viewport": {
+          "width": 1200,
+          "height": 720
+        },
+        "reducedMotion": "no-preference",
+        "layout": {
+          "color": "rgb(255, 255, 255)",
+          "pointerEvents": "none",
+          "textAlign": "center",
+          "transition": "0.3s",
+          "centerError": [
+            0,
+            0
+          ],
+          "textWithinView": true,
+          "horizontalOverflow": false,
+          "centerElement": "walk"
+        },
+        "sha256": "b7f86775b69e121a788d3bf028a15891fd24e376adabf902246a37e44cd00971"
+      },
+      {
+        "name": "mobile",
+        "file": "/workspace/scratch/f6e302326911/release163-review/ui/unlock-mobile.png",
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "reducedMotion": "reduce",
+        "layout": {
+          "color": "rgb(255, 255, 255)",
+          "pointerEvents": "none",
+          "textAlign": "center",
+          "transition": "0s",
+          "centerError": [
+            0,
+            0
+          ],
+          "textWithinView": true,
+          "horizontalOverflow": false,
+          "centerElement": "walk"
+        },
+        "sha256": "f0aafd4914406f566807072e12fc57d320f8a7281b02f8f9bbc52f9c3c15b616"
+      }
+    ],
+    "limitations": [
+      "The actual production UI module, metadata and CSS are exercised in a small document, not the complete walkthrough.",
+      "The optional background is a native still image. These screenshots do not establish live 3D integration, driving or frame rate."
+    ]
+  },
+  "offline": {
+    "outputSha256": "fe45693218ee7b4a20ef02595bccbb3cdd859cfea487675f1df33baa29708602",
+    "outputBytes": 78848933,
+    "stylesheets": [
+      "style.css",
+      "progress.css",
+      "vehicle-unlocks.css",
+      "graphics.css",
+      "mobile-controls.css",
+      "graphics-recovery.css"
+    ],
+    "embeddedModules": 355,
+    "resolvedModuleEdges": 1192,
+    "checks": [
+      "All linked live stylesheets fully inlined",
+      "New vehicle announcement stylesheet present",
+      "No external stylesheet links",
+      "Complete local import graph",
+      "Final progression, overlay, fleet and controller modules match source",
+      "Embedded controller entry point"
+    ]
+  },
+  "nativeReview": {
+    "scene": "1980s day, complete 80% collection at actual parked homes",
+    "sourceModules": 356,
+    "sourceAssets": 34,
+    "sourceModuleDigest": "f1564af99375a1165f84109005611a7e256cc74f2efd43dcc3f8c01b6b4a038d",
+    "allExportSourcesStillMatch": true,
+    "geometrySha256": "e0e38058e8b10407f967e91cbf537333634186ac06de416d4d6cc3b6fbe68d1d",
+    "statistics": {
+      "meshes": 2132,
+      "instances": 5667,
+      "lineObjects": 0,
+      "draws": 7757,
+      "records": 1596,
+      "vertices": 6083184,
+      "triangles": 2027728,
+      "lineSegments": 0,
+      "textures": 308,
+      "artworkLoads": 30
+    },
+    "renderSize": [
+      1920,
+      1152
+    ],
+    "outputSize": [
+      1200,
+      720
+    ],
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation.",
+    "frames": [
+      {
+        "id": "curb-west",
+        "file": "collection-curb-west-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -15.29682809085687,
+            18,
+            122.5260406476146
+          ],
+          "look": [
+            -13.799520822658202,
+            0.8,
+            97.57091951097013
+          ],
+          "fov": 58,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "5bf346d2c1599f8437b6a09bc171b8c8ee4f40c6ea6fa1fa5d0dc3add0e043db"
+      },
+      {
+        "id": "curb-middle",
+        "file": "collection-curb-middle-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            28.424655889294822,
+            16,
+            124.02972853515001
+          ],
+          "look": [
+            29.862070866765542,
+            0.8,
+            100.07281224397133
+          ],
+          "fov": 57,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "f26682bf1993ece2b20eb47efcdeed5292b7fe4c635403b201e0c0b98064844f"
+      },
+      {
+        "id": "curb-junction",
+        "file": "collection-curb-junction-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            68.91402989150019,
+            16,
+            126.53682180833016
+          ],
+          "look": [
+            70.35144486897092,
+            0.8,
+            102.57990551715147
+          ],
+          "fov": 57,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "b43b2823d6597385cb586c048f390ce4a93bf0911b66fa54bfa882ed857f592f"
+      },
+      {
+        "id": "curb-east",
+        "file": "collection-curb-east-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            162.6328029841256,
+            34,
+            137.62976736457333
+          ],
+          "look": [
+            164.24989483378016,
+            6,
+            110.6782365369973
+          ],
+          "fov": 61,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "5d68054b4302037990ab5b4f64c60321510d38b010fcbdf87c1f41e7a36b67c0"
+      }
+    ],
+    "rootVisualReview": "All 20 special vehicles visible across four views; aligned along north curb with gaps, complete large accessories and no obvious visual overlap or floating.",
+    "preview": {
+      "file": "tools/reference/vehicle-unlocks-163-preview.jpg",
+      "sha256": "660b18a1d05f4c68cb123d0c9470c4652141e3a9c702f8b46bc263533b72cfa3",
+      "bytes": 585566
+    }
+  },
+  "independentReview": {
+    "release": 163,
+    "status": "pass",
+    "reviewer": "review_toy_art independent source and integration review",
+    "reviewedAtUtc": "2026-12-11T05:45:03.535305+00:00",
+    "method": "Read-only inspection of production state, driving, fleet rendering, navigation, UI and location metadata. Earlier destination self-collision was reproduced with real carExitPoint/carContains helpers; the final fix was source-reviewed. The actual-controller bookmark matrix is owned by review_toy_code and the curb geometry review by compare_github.",
+    "findings": [],
+    "resolvedFindings": [
+      {
+        "id": "bookmark-self-collision",
+        "severity": "blocker",
+        "originalBehavior": "A destination car could block all of its own exit samples after go parked the current car and set driving to -1; this affected unlocked non-ghost vehicle bookmarks, including the cinema DeLorean destination.",
+        "resolution": "otherObstacle accepts ignoreVehicle; only the go destination slot is excluded in its carExitPoint callback. Scenery and every other available car remain collision candidates. Failed go restores the former viewId.",
+        "verification": "Focused source read of corrected go and otherObstacle; original problem reproduced with actual driving helpers."
+      },
+      {
+        "id": "occupied-portal-home",
+        "severity": "blocker",
+        "originalBehavior": "The cinema portal could reset the DeLorean into another car occupying its reserved curb home, then announce success even if go failed.",
+        "resolution": "The portal checks canRevealCar against all other cars, keeps the existing DeLorean location when the home is occupied, and only records discoveries and arrival text after successful go.",
+        "verification": "Focused source read of corrected screenPortal and canRevealCar."
+      },
+      {
+        "id": "old-location-directions",
+        "severity": "minor",
+        "originalBehavior": "Guides and legacy vehicle stops still named the former rooftop, airport and distant vehicle locations.",
+        "resolution": "DeLorean, Ecto-1, A-Team and Airwolf stop positions and their player-facing guide text now identify the Ventura collection.",
+        "verification": "Direct read of stop definitions, controls guide and index text; the airport label and obsolete fallback fixes are recorded below."
+      },
+      {
+        "id": "airport-label",
+        "severity": "minor",
+        "originalBehavior": "The airport location label still called the now-empty pad Airwolf helipad.",
+        "resolution": "The location label now says Van Nuys Airport \u00b7 Helipad.",
+        "verification": "Direct source read of streetLocation."
+      },
+      {
+        "id": "old-delorean-fallback",
+        "severity": "minor",
+        "originalBehavior": "The time-machine no-WebGL fallback could display the former rooftop after the live vehicle and bookmark moved to Ventura.",
+        "resolution": "The existing vehicle fallback guard now includes both time-machine and airwolf. It suppresses their outdated stills and points to the current Ventura vehicle collection and Exploration rewards. Courtyard retains separate neighborhood wording.",
+        "verification": "Direct source read of redrawStill, after directly viewing the old rooftop image."
+      }
+    ],
+    "positiveFindings": [
+      "All sixteen rewards map to ordered 5% through 80% milestones; grants do not themselves add discovery score.",
+      "Version-1 discoveries migrate into the same storage key. Version-2 earned grants persist, while already recorded grants do not queue another announcement on reload.",
+      "Pending announcements retain their position and remaining dwell while hidden, in a dialog, in graphics recovery, filming, or before graphics readiness. The UI uses the existing frame loop, does not request focus, and does not intercept pointer input.",
+      "Unavailable cars are gated from entry, collision, movement, vehicle powers and discovery proximity; fleet visibility also zeros their contact-shadow instance and suppresses unavailable Airwolf animation.",
+      "Newly earned cars retry their reveal while their full body or rotor space is occupied by another active vehicle or by the walker.",
+      "The curb mapper changes only twenty special homes; ordinary homes retain their original objects and camera behavior remains on the existing path."
+    ],
+    "limitations": [
+      "This is a focused source/integration review, not a live WebGL browser run or a physical-device performance measurement.",
+      "The actual-controller navigation matrix, full curb body/rotor clearance tests, and final native views are separate evidence and are not claimed as independently rerun here.",
+      "The UI fixture screenshots were reviewed separately and exercise the real DOM/CSS over a prior native still, not the complete live 3D scene.",
+      "No production runtime or asset edits were made by this reviewer during the integration review."
+    ],
+    "reviewedFiles": {
+      "dist/walk.mjs": {
+        "sha256": "c324e841b752ec0c0fc4653a538a62269f851fbf7af9cfc8a4622eba892a0f6c",
+        "bytes": 152281
+      },
+      "dist/exploration-progress.mjs": {
+        "sha256": "3624de680b5d1285f4f64aae00d21dd4220407d21229a6169d60ee826b0d51d9",
+        "bytes": 6263
+      },
+      "dist/vehicle-unlocks.mjs": {
+        "sha256": "b7a275ecd158d3708e3b1289a0e98252b882fb34ec4274ea3e1abd36429951a8",
+        "bytes": 879
+      },
+      "dist/driving.mjs": {
+        "sha256": "c0c7600d11bab09ce3d9831e5a42567100b1f3cc6cac8b8e3547d5236540ba93",
+        "bytes": 49326
+      },
+      "dist/motorcars.mjs": {
+        "sha256": "5764d2105a0f6a5da70f6296330eeab293f1d17574da58ea6334f01ccdf90870",
+        "bytes": 14879
+      },
+      "dist/vehicle-curb-plan.mjs": {
+        "sha256": "3a332f131dacec355527f082538a891ceaab8987db6fc7484aa7a2b18e341e9a",
+        "bytes": 1890
+      },
+      "dist/vehicle-unlock-ui.mjs": {
+        "sha256": "a42c98fab7dfc2245f0b66a4518fabcfbfcec3b47096ace3360fee900bd1ea29",
+        "bytes": 3364
+      },
+      "dist/vehicle-unlock-data.mjs": {
+        "sha256": "4522c054f8ea3a8e3dfe513378f30aa09c5fcfca479cfaf9972eeed41b48f6b4",
+        "bytes": 1875
+      },
+      "dist/vehicle-unlocks.css": {
+        "sha256": "e6840670109ab2bd05a7ce36df0a97d0470cdd02c12b819f3aef89d0ae830a3f",
+        "bytes": 1123
+      },
+      "dist/controls-guide.mjs": {
+        "sha256": "bc56f843ad5e0bbba1c4ab3ba28fe0c56d583ac4bdfc8b69162d5fcac9599c54",
+        "bytes": 15762
+      },
+      "dist/index.html": {
+        "sha256": "60f054f729447f96b70820c2226117d3242e048bf0ca1a11813ef8f436d8cca2",
+        "bytes": 53936
+      },
+      "dist/delorean.mjs": {
+        "sha256": "7454abf12bf2aaf68c72e81cd83f974f73485da63a2cc0d66bc873e043202e6a",
+        "bytes": 16759
+      },
+      "dist/movie-locations.mjs": {
+        "sha256": "e98a313dbdcfd6f02b2ff3b1aeea114ffd9715608c9db044bd8db8e39513b465",
+        "bytes": 2428
+      },
+      "dist/movie-vehicles-plan.mjs": {
+        "sha256": "73168834bc2a7b5776f900de0f50507aa3f6992c8fef21670016e5af408919a1",
+        "bytes": 1543
+      },
+      "dist/airwolf-plan.mjs": {
+        "sha256": "3e22764b1384d3a23a291aef467243f0be5f7d3ac00314367ee65c400ba8319d",
+        "bytes": 1704
+      },
+      "dist/curated-directory.mjs": {
+        "sha256": "1b565b0d72e07d474425d0d6f02dbad5306552986f968eedd58788e6af83f591",
+        "bytes": 3851
+      }
+    },
+    "additionalEvidence": [
+      {
+        "file": "/workspace/scratch/f6e302326911/release163-review/ui/vehicle-unlock-ui-163.json",
+        "sha256": "67efe27e5b0b6e3f001e651b7e493885ee70510bb54f2452fcd74069a8a3e510",
+        "type": "Previously completed real-DOM UI fixture checks"
+      },
+      {
+        "file": "/workspace/sites/galleria-arcade-144/.sites-checkout/dist/photo-views/time-machine.webp",
+        "sha256": "475c87307be056c2c4f602d40a722a8f09b8ad33248e35a43a7e4e05af306069",
+        "type": "Directly viewed old rooftop fallback image, not a final-scene capture"
+      }
+    ],
+    "focusedFinalChanges": [
+      {
+        "file": "dist/driving.mjs",
+        "sha256": "c0c7600d11bab09ce3d9831e5a42567100b1f3cc6cac8b8e3547d5236540ba93",
+        "result": "pass",
+        "scope": "Private canRevealCar shape(state,padding) occupancy calculation only.",
+        "findings": [
+          "DeLorean spawn occupancy includes the retained mirrors/antenna and larger flying-wheel width, with a lower allowance in flight.",
+          "Truck 88 spawn occupancy includes its retained raised ladder basket using the existing fireTruckSpec dimensions.",
+          "The adjustment builds local copied body objects with conservative maxima. It does not write state.body, alter the normal driving/collision envelope, move any home, or change handling/camera controls.",
+          "Both candidate and already visible vehicle shapes use the same conservative calculation; the existing body SAT, rotor, walker and availability checks remain in place."
+        ],
+        "verification": "Focused direct source read. Independent geometry/native tests remain separate and were not repeated."
+      }
+    ],
+    "nativeVisualReview": {
+      "status": "pass",
+      "reviewedAtUtc": "2026-12-11T05:47:35.115663+00:00",
+      "method": "Independent direct inspection of all four original 1200 by 720 native scene captures through view_image, followed by a labeled overview preserving their full extents.",
+      "sceneState": "Complete collection at 80% explored: sixteen earned reward vehicles plus four starter vehicles.",
+      "issues": [],
+      "findings": [
+        "All twenty special vehicles are represented across the overlapping four views with consistent curb alignment and visible spacing.",
+        "No concrete vehicle-to-vehicle overlap, obvious floating or sinking, obscured main body, or cropped large accessory was observed in its principal view.",
+        "Truck 88\u2019s full raised ladder and basket and Airwolf\u2019s rotor are clear in the east capture.",
+        "Ordinary road cars and surrounding streetscape remain visible; these stills show their placement only."
+      ],
+      "limitations": [
+        "These are static native scene captures with approximate lighting, not live-browser screenshots or physical-device performance evidence.",
+        "Some neighboring vehicles are naturally partial at individual camera edges; each is covered in an adjacent view. The contact sheet introduces no additional crop.",
+        "The white centered announcement UI is absent from these native scene captures and was tested separately in the actual DOM/CSS fixture.",
+        "Unlock timing, driving, clearance and collision behavior are established by the separate controller and geometry checks, not by still-image inspection."
+      ],
+      "reviewedFiles": [
+        {
+          "id": "west",
+          "file": "/workspace/scratch/f6e302326911/release163-review/frames/collection-curb-west-day.png",
+          "sha256": "5bf346d2c1599f8437b6a09bc171b8c8ee4f40c6ea6fa1fa5d0dc3add0e043db",
+          "bytes": 758041,
+          "dimensions": [
+            1200,
+            720
+          ],
+          "result": "pass",
+          "observation": "DeLorean, Ecto-1, A-Team, Party Wagon and KITT are distinct, aligned along the curb and separated; the adjacent road car does not overlap them. Explorer continues into the middle frame."
+        },
+        {
+          "id": "middle",
+          "file": "/workspace/scratch/f6e302326911/release163-review/frames/collection-curb-middle-day.png",
+          "sha256": "f26682bf1993ece2b20eb47efcdeed5292b7fe4c635403b201e0c0b98064844f",
+          "bytes": 784684,
+          "dimensions": [
+            1200,
+            720
+          ],
+          "result": "pass",
+          "observation": "Explorer, Mystery Machine, Simpsons sedan, Inspectormobile and Kaneda bike remain recognizable and visibly separated, with the frontage doors and pavement clear behind them. Edge KITT and Ferrari are covered by neighboring frames."
+        },
+        {
+          "id": "junction",
+          "file": "/workspace/scratch/f6e302326911/release163-review/frames/collection-curb-junction-day.png",
+          "sha256": "b43b2823d6597385cb586c048f390ce4a93bf0911b66fa54bfa882ed857f592f",
+          "bytes": 867780,
+          "dimensions": [
+            1200,
+            720
+          ],
+          "result": "pass",
+          "observation": "Ferrari, H.I.S.S., Benny, Thundertank and Angelyne are visible with clear gaps and no obvious body or sign overlap. Kaneda at the left edge is covered in the middle frame."
+        },
+        {
+          "id": "east",
+          "file": "/workspace/scratch/f6e302326911/release163-review/frames/collection-curb-east-day.png",
+          "sha256": "5d68054b4302037990ab5b4f64c60321510d38b010fcbdf87c1f41e7a36b67c0",
+          "bytes": 849767,
+          "dimensions": [
+            1200,
+            720
+          ],
+          "result": "pass",
+          "observation": "Batmobile, Optimus, Truck 88, Montana van and Airwolf are separated. The raised ladder and basket remain fully within the frame, and Airwolf\u2019s visible rotor does not intersect the adjacent vehicle or frontage."
+        }
+      ],
+      "preview": {
+        "file": "tools/reference/vehicle-unlocks-163-preview.jpg",
+        "sha256": "660b18a1d05f4c68cb123d0c9470c4652141e3a9c702f8b46bc263533b72cfa3",
+        "bytes": 585566,
+        "dimensions": [
+          2200,
+          1642
+        ],
+        "composition": "Labeled 2 by 2 contact sheet; every original 1200 by 720 capture is uniformly reduced to 1050 by 630 without cropping, overpainting or altering source content."
+      }
+    }
+  },
+  "evidenceReceiptHashes": {
+    "progression-checks.json": "f423f5ef122d3a760a4f0627c3311cff8c7cb8d13c0b03e3c30046fa2c09a001",
+    "flow-checks.json": "ec366b7012d882e414dd171826547279ac9df509908945d208659a88dc511cb5",
+    "curb-checks.json": "ecb10b51ea49d3c2ae071def52216fd3fe13275a6524f600680f99a62dfc128e",
+    "vehicle-regressions.json": "5ba8d547a18617dfadfa83f4b691cabd68adf453ed4146fcb23540625d396d32",
+    "ui/vehicle-unlock-ui-163.json": "67efe27e5b0b6e3f001e651b7e493885ee70510bb54f2452fcd74069a8a3e510",
+    "offline-checks.json": "d503db8ad168c7f943add328a2f97a53c1ea04516c9a9ec396f433e7aa83e6c2",
+    "independent-integration-review.json": "e7f6b6f1263d8a7fb541a4dd7b15e5d4e5ecd383f88fba548dbc93bd758e9a02",
+    "render.json": "0a0a9996a4ff6f9c0034b89686f1e17f6d31e7f28961a34d1cc72d8b9d247a8b"
+  },
+  "limits": [
+    "Production state/controllers/physics run with bounded DOM, canvas and unrelated scenery adapters.",
+    "Real DOM UI tests exercise the production overlay in an isolated document over a still image.",
+    "Native photographs use approximate software GLES lighting; they do not establish physical-device GPU frame rate.",
+    "This is a source verification receipt. Published commit IDs and deployment status are recorded separately after release."
+  ]
+}

@@ -1,10 +1,11 @@
 import * as T from './vendor/three.module.min.js';
-import {northRoofLaunch} from './north-parking.mjs';
+import {vehicleCurbHome} from './vehicle-curb-plan.mjs';
 
-// The westernmost marked stall on N5 leaves the takeoff lane and its run-up clear.
-export const deloreanHome={p:[-27,-139],y:northRoofLaunch.roof,yaw:Math.PI,profile:'DeLorean',name:'DeLorean time machine'};
-export const deloreanStop={id:'time-machine',name:'The rooftop DeLorean',level:0,height:northRoofLaunch.roof,
- p:[-20.6,-131.0],target:[-27,-138.6],pitch:-.26,fov:75,outdoor:true};
+// The starter time machine is part of the collection at the Ventura curb.
+export const deloreanHome=vehicleCurbHome({profile:'DeLorean',name:'DeLorean time machine'});
+export const deloreanStop={id:'time-machine',name:'DeLorean · Galleria curb',level:0,height:deloreanHome.y,
+ p:[deloreanHome.p[0]+Math.cos(deloreanHome.yaw)*6.5,deloreanHome.p[1]+Math.sin(deloreanHome.yaw)*6.5],
+ target:deloreanHome.p,pitch:-.15,fov:75,outdoor:true};
 export const pinesSigns=Object.freeze({
  wilderness:Object.freeze({label:'MANY PINES',trees:6}),
  brick:Object.freeze({label:'TWIN PINES',trees:2}),

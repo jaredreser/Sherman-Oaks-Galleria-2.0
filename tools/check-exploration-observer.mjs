@@ -37,11 +37,17 @@ import {easternHouse} from '../dist/eastern-house-plan.mjs';
 import {newcastleTowers} from '../dist/newcastle-towers-plan.mjs';
 import {courtyardApartments} from '../dist/courtyard-apartments-plan.mjs';
 import {onBoulevard} from '../dist/road-grid.mjs';
+import {airportHouse} from '../dist/airport-house-plan.mjs';
+import {losEncinosPark} from '../dist/los-encinos-plan.mjs';
 
 const fresh=()=>{
  setHayvenhurstRevealed(false);
  const progress=createExplorationProgress({catalog:explorationCatalog,storage:null});
  return {progress,observer:createExplorationObserver(progress)};
+};
+const unlockFleet=progress=>{
+ for(const group of ['areas','interactions','props'])for(const item of explorationCatalog[group])progress.discover(group,item.id);
+ assert(progress.snapshot().percent>=80,'The physical vehicle fixture earns every milestone from real catalog goals');
 };
 const revealForPhysicalCheck=progress=>{
  progress.discover('interactions',hayvenhurstRevealId);setHayvenhurstRevealed(true);
@@ -54,9 +60,9 @@ const stateAt=(source,era='photo',extra={})=>{
 const byId=new Map([...places,...modernPlaces].map(place=>[place.id,place]));
 const props=movieStops.filter(p=>p.id!=='time-machine');
 assert.deepEqual(Object.fromEntries(Object.entries(explorationCatalog).map(([k,v])=>[k,v.length])),
- {areas:68,interactions:22,props:16,cars:fleetHomes.length,
+ {areas:70,interactions:23,props:16,cars:fleetHomes.length,
   specials:fleetHomes.filter(home=>home.id||home.profile==='DeLorean').length,
-  eggs:33,eras:4,portals:1});
+  eggs:51,eras:4,portals:1});
 for(const [group,items] of Object.entries(explorationCatalog)){
  assert.equal(new Set(items.map(item=>item.id)).size,items.length,`${group} IDs must be unique`);
  assert.ok(items.every(item=>typeof item.id==='string'&&item.label),`${group} needs readable labels`);
@@ -71,7 +77,7 @@ for(const place of explorationCatalog.areas){
  assert.equal(new Set(place.eras).size,place.eras.length,place.id+' does not repeat an era');
 }
 assert.deepEqual(Object.fromEntries(explorationRegions.map(region=>[region.id,explorationCatalog.areas.filter(place=>place.region===region.id).length])),
- {galleria:15,neighborhoods:9,shops:17,campus:7,parks:5,routes:13,wilderness:2},'Every physical area appears in one useful checklist group');
+ {galleria:15,neighborhoods:10,shops:17,campus:7,parks:6,routes:13,wilderness:2},'Every physical area appears in one useful checklist group');
 const interactions=new Map(explorationCatalog.interactions.map(item=>[item.id,item]));
 for(const item of interactions.values()){
  assert(item.hint&&['shops','activities'].includes(item.section),item.id+' supplies an actionable checklist hint');
@@ -86,7 +92,7 @@ for(const room of retailRooms){
 assert.deepEqual(interactions.get('browse-electronics').eras,['brick','photo']);
 assert.match(interactions.get('browse-279').label,/Laury’s.*Metropolis/,'The clothing objective names both real era tenants');
 assert.deepEqual(explorationCatalog.interactions.filter(item=>item.section==='activities').map(item=>item.id),[
- 'read-galleria-history','read-valley-story','greet-protector','window-seat','ride-glass-lift','ride-office-lift','climb-gym-rope','car-music',hayvenhurstRevealId
+ 'read-galleria-history','read-valley-story','read-los-encinos','greet-protector','window-seat','ride-glass-lift','ride-office-lift','climb-gym-rope','car-music',hayvenhurstRevealId
 ]);
 for(const id of hayvenhurstHouseIds){
  const entry=explorationCatalog.areas.find(area=>area.id===id);
@@ -327,6 +333,8 @@ for(const era of ['brick','photo']){
 const garageCenter=[(northGarageBounds[0]+northGarageBounds[2])/2,-114];
 for(const [id,place,era] of [
  [gelsonsMarket.id,{p:gelsonsMarket.interiorCenter,height:0},'photo'],
+ [airportHouse.id,airportHouse.discovery,'photo'],
+ [losEncinosPark.id,{p:losEncinosPark.discoveryPoint,height:0},'photo'],
  ['mall-roof',roofServiceLanding,'photo'],
  ['north-garage',{p:garageCenter,height:0},'photo'],
  ['north-garage-roof',{p:garageCenter,height:northRoofLaunch.roof},'photo'],
@@ -402,7 +410,7 @@ for(const era of ['brick','photo','modern']){
 
 // Test every specialty vehicle at its current position, then physically move
 // Ecto-1 and prove its old parking space no longer awards a discovery.
-const cars=fleetHomes.map(createDriveState);
+const cars=fleetHomes.map(home=>({...createDriveState(home),available:true}));
 for(const {id} of explorationCatalog.specials){
  const index=fleetHomes.findIndex((home,i)=>vehicleProgressId(home,i)===id),car=cars[index];
  const {progress,observer}=fresh();
@@ -411,12 +419,18 @@ for(const {id} of explorationCatalog.specials){
  assert.equal(progress.has('specialFound',id),false,`${id} not found through a parking slab`);
  observer.sample({...state,era:'wilderness'});
  assert.equal(progress.has('specialFound',id),false,`${id} is hidden in the wilderness era`);
+ if(!progress.isVehicleUnlocked(id)){
+  observer.sample(state);assert.equal(progress.has('specialFound',id),false,`${id} cannot be found before its milestone`);
+  assert.equal(observer.recordDriving(index,100),false,`${id} cannot earn driving credit while locked`);
+  unlockFleet(progress);
+ }
  observer.sample(state);
  assert.equal(progress.has('specialFound',id),true,`${id} actual car position is discoverable`);
  assert.equal(progress.has('cars',id),false,`${id} seeing a car does not count as driving`);
 }
 {
  const {progress,observer}=fresh(),moved=cars.map(car=>({...car})),home=fleetHomes[34];
+ unlockFleet(progress);
  Object.assign(moved[34],{x:568,z:631,y:0});
  observer.sample({era:'photo',gx:home.p[0],gz:home.p[1],height:0,yaw:0,cars:moved});
  assert.equal(progress.has('specialFound','ecto-1'),false,'Old car coordinates do not award a moved car');
@@ -432,6 +446,8 @@ for(const {id} of explorationCatalog.specials){
  assert.equal(observer.recordDriving(0,.01),true);
  assert.equal(progress.has('cars','car-0'),true);
  assert.equal(observer.recordDriving(0,10),false,'Further travel cannot increase a vehicle count');
+ assert.equal(observer.recordDriving(34,2),false,'A locked reward cannot be driven for progress');
+ unlockFleet(progress);
  assert.equal(observer.recordDriving(34,2),true);
  assert.equal(progress.has('cars','ecto-1'),true);
  assert.equal(progress.has('specialDriven','ecto-1'),true);
@@ -503,4 +519,4 @@ for(const era of ['brick','photo','modern']){
  for(const state of [null,{}, {era:'invalid',gx:0,gz:0,height:0},{era:'photo',gx:NaN,gz:0,height:0}])assert.equal(observer.sample(state),false);
  assert.equal(progress.snapshot().percent,0,'Malformed samples cannot award progress');
 }
-console.log('Exploration observer checks passed: 68 reachable areas in seven regions, all three southern Hayvenhurst houses gated by mailbox use, 20 / 20 Video, bank lobby, La Reina frontage, Executive parking and roof, and Imperial helipad; 22 era-aware interaction objectives, 33 Easter eggs, retained floor/facing/solid/wilderness gates, 16 movie props, specialty vehicles and two-metre driving.');
+console.log('Exploration observer checks passed: 70 reachable areas in seven regions, all three southern Hayvenhurst houses gated by mailbox use, 20 / 20 Video, bank lobby, La Reina frontage, Executive parking and roof, Imperial helipad, airport house and Los Encinos; 23 era-aware interaction objectives, 51 Easter eggs, retained floor/facing/solid/wilderness gates, 16 movie props, milestone-gated specialty vehicles and two-metre driving.');

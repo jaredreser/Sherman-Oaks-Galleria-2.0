@@ -4,7 +4,12 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {billboardSites} from '../dist/billboards.mjs';
 const dist=new URL('../dist/',import.meta.url);
 const read=name=>readFile(new URL(name,dist),'utf8');
-const [html,css]=await Promise.all(['index.html','style.css'].map(read));
+const html=await read('index.html');
+// Include the same complete stylesheet set as the hosted game, including
+// milestone announcements and the exploration journal.
+const stylesheetNames=[...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="\.\/([^"?#]+\.css)"[^>]*>/g)].map(match=>match[1]);
+if(!stylesheetNames.includes('style.css'))throw Error('Missing main game stylesheet');
+const css=(await Promise.all(stylesheetNames.map(read))).join('\n');
 // The browser links the same modules as the hosted Site. Bare specifiers let
 // embedded data URLs resolve named imports, aliases and re-exports offline.
 const moduleUrls={};

@@ -1,7 +1,38 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## More cartoon and vehicle markings (release 162)
+## Exploration rewards and the Ventura vehicle collection (release 163)
+
+Special vehicles now unlock at each **5% explored**, with all sixteen milestone rewards earned by **80%**. The DeLorean, LAFD Truck 88, Angelyne's pink Corvette and Montana Realty van are starter vehicles. Ordinary parked cars remain available, giving a new visit 40 available vehicles and an unlocked collection 56.
+
+| Exploration | Vehicle | Depicted release year |
+| --- | --- | --- |
+| 5% | Ghostbusters Ecto-1 | 1984 |
+| 10% | A-Team van | 1983 |
+| 15% | TMNT Party Wagon | 1987 |
+| 20% | KITT | 1982 |
+| 25% | Jurassic Park Explorer | 1993 |
+| 30% | Scooby-Doo Mystery Machine | 1969 |
+| 35% | Simpsons family sedan | 1989 |
+| 40% | Inspector Gadget Inspectormobile | 1983 |
+| 45% | Kaneda's bike | 1988 |
+| 50% | Batmobile | 1989 |
+| 55% | Optimus Prime | 1984 |
+| 60% | Airwolf | 1984 |
+| 65% | Ferris Bueller Ferrari | 1986 |
+| 70% | Cobra H.I.S.S. tank | 1983 |
+| 75% | Benny the Cab | 1988 |
+| 80% | ThunderCats Thundertank | 1985 |
+
+Each new reward displays **You unlocked the [vehicle] ([year])** in white letters centered over the game view. Messages queue once for 4.5 active seconds, preserve focus and pointer control, and pause behind dialogs, graphics recovery, hidden tabs and filming mode. The exploration journal shows the next vehicle and milestone. Years refer to the represented film, television/cartoon version or original toy; the [year source record](tools/reference/vehicle-unlock-years-163.json) explains the distinctions.
+
+All twenty special vehicles now have homes along the north Ventura curb. Fifteen fit between the 405 and Sepulveda, while five larger vehicles continue just east of the intersection. The westbound lineup preserves intersection and sidewalk access. Airwolf has a wider clear position for its rotor. Newly earned vehicles wait if their space is occupied, then appear when it clears. Locked models have no visible body or shadow, collision, entry prompt, driving, power or discovery credit. The DeLorean remains available for time travel, and the Pacific Four portal and existing vehicle bookmarks follow the relocated vehicles safely.
+
+The underlying discovery categories and counts stay real. A bounded bonus curve, `100 * (1 - (1 - rawScore / 100) ** 1.5)`, makes the displayed exploration percentage more generous: the 80% reward becomes reachable at about 65.8 of the previous weighted points. Incomplete journals remain below 100%. Unlocks add no discovery credit. Version-1 discoveries migrate to the version-2 journal under the same storage key; previous drives count toward the score but do not bypass the new milestones. Earned version-2 rewards persist through reloads and later catalogue growth. Reset view preserves progress.
+
+`vehicle-unlocks.mjs` owns the stable thresholds; `exploration-progress.mjs` owns scoring and persistence. `vehicle-curb-plan.mjs` supplies the relocated homes without changing the fleet's slot order. `driving.mjs`, `motorcars.mjs` and `walk.mjs` apply availability consistently to collision, rendering and interaction. The message module runs on the existing animation clock, and the offline exporter embeds the complete stylesheet set. The [release checks](tools/reference/vehicle-unlocks-163-checks.json) and [preview](tools/reference/vehicle-unlocks-163-preview.jpg) document progression, actual driving and scene/UI review. Native scene lighting is approximate; UI fixture captures are identified separately from a live 3D browser view.
+
+## Previous update: More cartoon and vehicle markings (release 162)
 
 Four existing special vehicles now carry clearer source artwork and more faithful markings:
 

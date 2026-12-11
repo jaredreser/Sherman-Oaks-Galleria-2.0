@@ -240,7 +240,7 @@ export function createMotorcars(scene){
  const hidden=new T.Matrix4().makeScale(0,0,0);
  const shadowMatrix=new T.Matrix4(),shadowScale=new T.Matrix4();
  let wilderness=false;
- const grounded=fleetHomes.map(()=>true),priorVisibility=[];
+ const grounded=fleetHomes.map(()=>true),available=fleetHomes.map(home=>home.available!==false);
  function shadow(slot,mesh,show){
   show=show&&mesh.visible&&(!wilderness||mesh===timeMachine.root);
   if(show)mesh.updateMatrix();
@@ -252,6 +252,19 @@ export function createMotorcars(scene){
   shade.instanceMatrix.needsUpdate=true;
  }
  const cars=fleetHomes.map(car);
+ const airwolfSlot=cars.indexOf(airwolf.root);
+ function visibility(slot){
+  const mesh=cars[slot];mesh.visible=available[slot]&&(!wilderness||mesh===timeMachine.root);
+  shadow(slot,mesh,grounded[slot]);
+ }
+ function setAvailable(slot,enabled){
+  if(!cars[slot])return;
+  available[slot]=!!enabled;visibility(slot);
+  if(!enabled){
+   if(cars[slot]===timeMachine.root)timeMachine.setOccupied(false);
+   if(cars[slot]===airwolf.root)airwolf.setOccupied(false);
+  }
+ }
  function setPlayer(x,z,y,yaw,pitch=0,slot=0,onGround=true,flightBlend=0,roll=0){
   const mesh=cars[slot],[wx,wz]=world([x,z]);mesh.position.set(wx,y,wz);
   const timeCar=mesh===timeMachine.root,helicopter=mesh===airwolf.root;
@@ -263,14 +276,10 @@ export function createMotorcars(scene){
  function setWilderness(enabled){
   enabled=!!enabled;if(enabled===wilderness)return;
   wilderness=enabled;
-  for(const [slot,mesh] of cars.entries()){
-   if(enabled){priorVisibility[slot]=mesh.visible;mesh.visible=mesh===timeMachine.root}
-   else mesh.visible=priorVisibility[slot];
-   shadow(slot,mesh,grounded[slot]);
-  }
+  for(let slot=0;slot<cars.length;slot++)visibility(slot);
  }
- for(const [i,home] of fleetHomes.entries())setPlayer(...home.p,home.y??0,home.yaw,0,i);
- return {setPlayer,setWilderness,vehicleAt:slot=>cars[slot],setEra:timeMachine.setEra,
-  advance(dt){return !wilderness&&airwolf.advance(dt)},
-  setDriver(slot){timeMachine.setOccupied(cars[slot]===timeMachine.root);airwolf.setOccupied(cars[slot]===airwolf.root)}};
+ for(const [i,home] of fleetHomes.entries()){setPlayer(...home.p,home.y??0,home.yaw,0,i);visibility(i)}
+ return {setPlayer,setAvailable,setWilderness,vehicleAt:slot=>cars[slot],setEra:timeMachine.setEra,
+  advance(dt){return !wilderness&&available[airwolfSlot]&&airwolf.advance(dt)},
+  setDriver(slot){timeMachine.setOccupied(available[slot]&&cars[slot]===timeMachine.root);airwolf.setOccupied(available[slot]&&cars[slot]===airwolf.root)}};
 }

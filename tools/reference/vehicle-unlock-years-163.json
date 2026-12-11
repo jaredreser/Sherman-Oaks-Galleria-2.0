@@ -1,0 +1,364 @@
+{
+  "release": 163,
+  "checkedOn": "2026-12-10",
+  "purpose": "Names and honest version years for sixteen exploration unlock announcements, with four starter identities documented separately.",
+  "runtimeData": "dist/vehicle-unlock-data.mjs",
+  "policy": "Use the release year of the depicted film, television/cartoon version or original toy. Do not substitute a fictional setting date or real-vehicle chassis year. Starter-only exceptions are explicitly described and never announced as rewards.",
+  "entries": [
+    {
+      "id": "delorean",
+      "name": "DeLorean time machine",
+      "year": 1985,
+      "yearLabel": "1985",
+      "yearBasis": "film",
+      "starter": true,
+      "announcement": false,
+      "note": "1985 identifies the time machine’s original film appearance, not the DeLorean chassis year or the later flying-car sequel. This vehicle remains a starter and produces no unlock announcement.",
+      "sources": [
+        {
+          "title": "Back to the Future (1985), official trilogy site",
+          "url": "https://www.backtothefuture.com/movies/backtothefuture1",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "ecto-1",
+      "name": "Ghostbusters Ecto-1",
+      "year": 1984,
+      "yearLabel": "1984",
+      "yearBasis": "film",
+      "starter": false,
+      "announcement": true,
+      "note": "1984 identifies the original Ghostbusters film and its Ecto-1, not the 1959 Cadillac chassis.",
+      "sources": [
+        {
+          "title": "Ghostbusters, Sony Pictures film catalogue",
+          "url": "https://www.sonypictures.com/movies/ghostbusters",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "a-team-van",
+      "name": "A-Team van",
+      "year": 1983,
+      "yearLabel": "1983",
+      "yearBasis": "television",
+      "starter": false,
+      "announcement": true,
+      "note": "1983 identifies the original television series and van version, not the separate 2010 film.",
+      "sources": [
+        {
+          "title": "The A-Team, NBCUniversal programme distributed by Apple TV",
+          "url": "https://tv.apple.com/us/show/the-a-team/umc.cmc.2spyyucxoot0t6e8av1ftv3cw",
+          "kind": "licensed programme catalogue"
+        }
+      ]
+    },
+    {
+      "id": "tmnt-van",
+      "name": "Teenage Mutant Ninja Turtles Party Wagon",
+      "year": 1987,
+      "yearLabel": "1987",
+      "yearBasis": "cartoon",
+      "starter": false,
+      "announcement": true,
+      "note": "1987 identifies the original cartoon vehicle version. It is not the 1984 comic debut or the 1988 retail toy release. Source-art adaptations are documented separately in vehicle-decals-162-sources.json.",
+      "sources": [
+        {
+          "title": "Teenage Mutant Ninja Turtles (1987), original first season",
+          "url": "https://www.paramountplus.com/shows/teenage-mutant-ninja-turtles-1987/episodes/1/",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "ferris-ferrari",
+      "name": "Ferris Bueller Ferrari",
+      "year": 1986,
+      "yearLabel": "1986",
+      "yearBasis": "film",
+      "starter": false,
+      "announcement": true,
+      "note": "1986 identifies Ferris Bueller’s Day Off. It is not the nominal 1961 Ferrari model year or a replica construction date.",
+      "sources": [
+        {
+          "title": "Ferris Bueller’s Day Off, Paramount film catalogue",
+          "url": "https://www.paramount.com/movies/ferris-buellers-day-off",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "kitt",
+      "name": "KITT",
+      "year": 1982,
+      "yearLabel": "1982",
+      "yearBasis": "television",
+      "starter": false,
+      "announcement": true,
+      "note": "1982 identifies the original Knight Rider series and KITT, not the 2008 reboot.",
+      "sources": [
+        {
+          "title": "Knight Rider Classic, original programme on Apple TV",
+          "url": "https://tv.apple.com/us/show/knight-rider-classic/umc.cmc.1wtd6k0wstxew2x23zj5n9z3x",
+          "kind": "licensed programme catalogue"
+        }
+      ]
+    },
+    {
+      "id": "batmobile-1989",
+      "name": "Batmobile",
+      "year": 1989,
+      "yearLabel": "1989",
+      "yearBasis": "film",
+      "starter": false,
+      "announcement": true,
+      "note": "1989 identifies the Tim Burton film design. The custom hood emblem is separately documented in release162.",
+      "sources": [
+        {
+          "title": "Batman (1989), DC film catalogue",
+          "url": "https://www.dc.com/movies/batman-1989",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "optimus-prime",
+      "name": "Optimus Prime",
+      "year": 1984,
+      "yearLabel": "1984",
+      "yearBasis": "cartoon",
+      "starter": false,
+      "announcement": true,
+      "note": "1984 identifies the original Transformers cartoon/toy era represented by the truck. It is not an inferred real-truck model year.",
+      "sources": [
+        {
+          "title": "Hasbro celebrates the Transformers fortieth anniversary",
+          "url": "https://newsroom.hasbro.com/news-releases/news-release-details/40-years-one-legacy-hasbro-celebrates-transformers-40th",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "lafd-truck-88",
+      "name": "LAFD Truck 88",
+      "year": null,
+      "yearLabel": "Local tribute",
+      "yearBasis": "local-tribute",
+      "starter": true,
+      "announcement": false,
+      "note": "No exact year is assigned. The game model is a stylized local ladder-truck tribute, not a documented chassis reconstruction. Historical records list different Truck88 apparatus, including 1975 and 1995 replacements. It remains available from the start and never receives a dated reward announcement.",
+      "sources": [
+        {
+          "title": "Station 88, Los Angeles Fire Department",
+          "url": "https://lafd.org/fire-stations/station-88",
+          "kind": "primary rights-holder publication"
+        },
+        {
+          "title": "LAFD apparatus records, 1872–1998",
+          "url": "https://www.lafire.com/fire_apparatus/LAFD_ApparatusRecords.htm",
+          "kind": "historical apparatus archive"
+        }
+      ]
+    },
+    {
+      "id": "angelyne-corvette",
+      "name": "Angelyne pink Corvette",
+      "year": 1984,
+      "yearLabel": "1984",
+      "yearBasis": "C4-generation",
+      "starter": true,
+      "announcement": false,
+      "note": "1984 is the first C4 Corvette model generation year, matching the explicit C4-inspired model design. It is not claimed as the date Angelyne acquired her first pink Corvette. This starter produces no reward announcement.",
+      "sources": [
+        {
+          "title": "Chevrolet New Roads Corvette collector’s edition, C4 generation timeline",
+          "url": "https://www.chevrolet.com/content/dam/chevrolet/na/us/english/index/about/new-roads-issue-12/teasers/02-pdfs/CHEVY_OWNER_NR15_CORVETTE_interactive_rev102020.pdf",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "montana-realty-van",
+      "name": "Montana Realty Co. van",
+      "year": 1983,
+      "yearLabel": "1983",
+      "yearBasis": "film",
+      "starter": true,
+      "announcement": false,
+      "note": "1983 identifies the Scarface film reference and Montana Realty identity, not a claimed exact van chassis year. This starter produces no reward announcement.",
+      "sources": [
+        {
+          "title": "Scarface (1983), Universal film catalogue",
+          "url": "https://www.universalpicturesathome.com/movies/scarface-1983",
+          "kind": "primary rights-holder publication"
+        },
+        {
+          "title": "Scarface Montana Realty dialogue excerpt",
+          "url": "https://clip.cafe/scarface-1983/montana-realty-company/",
+          "kind": "secondary film-dialogue corroboration"
+        }
+      ]
+    },
+    {
+      "id": "airwolf",
+      "name": "Airwolf helicopter",
+      "year": 1984,
+      "yearLabel": "1984",
+      "yearBasis": "television",
+      "starter": false,
+      "announcement": true,
+      "note": "1984 is the television debut year of the fictional aircraft. It is not the Bell222 prototype, manufacture or certification year.",
+      "sources": [
+        {
+          "title": "Airwolf season one, Universal programme on Prime Video",
+          "url": "https://www.primevideo.com/detail/0KB9L9EK0YFKSTV4S7F8JF8ZGK",
+          "kind": "licensed programme catalogue"
+        }
+      ]
+    },
+    {
+      "id": "jurassic-explorer",
+      "name": "Jurassic Park Explorer",
+      "year": 1993,
+      "yearLabel": "1993",
+      "yearBasis": "film",
+      "starter": false,
+      "announcement": true,
+      "note": "1993 is the original Jurassic Park film release, matching the represented tour SUV. It is not a claim about the exact Ford Explorer chassis used in filming.",
+      "sources": [
+        {
+          "title": "Universal celebrates thirty years of Jurassic Park",
+          "url": "https://www.nbcuniversal.com/article/universal-celebrates-30-years-jurassic-park",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "thundertank",
+      "name": "ThunderCats Thundertank",
+      "year": 1985,
+      "yearLabel": "1985",
+      "yearBasis": "cartoon",
+      "starter": false,
+      "announcement": true,
+      "note": "1985 identifies the original ThunderCats cartoon and classic Thundertank design, not the 2011 remake or a modern licensed toy release.",
+      "sources": [
+        {
+          "title": "Warner Bros. Consumer Products ThunderCats history and licensing announcement",
+          "url": "https://www.prnewswire.com/news-releases/warner-bros-consumer-products-welcomes-back-the-legendary-thundercats-with-licensing-program-at-toy-fair-2011-115178479.html",
+          "kind": "rights-holder press release distributed by PR Newswire"
+        }
+      ]
+    },
+    {
+      "id": "benny-cab",
+      "name": "Benny the Cab",
+      "year": 1988,
+      "yearLabel": "1988",
+      "yearBasis": "film",
+      "starter": false,
+      "announcement": true,
+      "note": "1988 identifies Benny’s appearance in Who Framed Roger Rabbit, not the story’s 1947 setting.",
+      "sources": [
+        {
+          "title": "Who Framed Roger Rabbit, Disney D23 film reference",
+          "url": "https://d23.com/a-to-z/who-framed-roger-rabbit-film/",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "mystery-machine",
+      "name": "Scooby-Doo Mystery Machine",
+      "year": 1969,
+      "yearLabel": "1969",
+      "yearBasis": "cartoon",
+      "starter": false,
+      "announcement": true,
+      "note": "1969 identifies the original Scooby-Doo, Where Are You! cartoon version. It is not a speculative real-van chassis model year.",
+      "sources": [
+        {
+          "title": "Warner Bros. Discovery catalogue lists Scooby-Doo Where Are You! (1969)",
+          "url": "https://press.wbd.com/ca/media-release/hbo-max-announces-interactive-house-halloween-spotlight-page?language_content_entity=en",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "simpsons-sedan",
+      "name": "Simpsons family sedan",
+      "year": 1989,
+      "yearLabel": "1989",
+      "yearBasis": "cartoon",
+      "starter": false,
+      "announcement": true,
+      "note": "1989 identifies the standalone television series version of the pink family sedan. It is not the 1987 Tracey Ullman shorts, the later in-universe Plymouth Junkerolla description or an inferred real-car model year.",
+      "sources": [
+        {
+          "title": "Disney+ guide to The Simpsons and its 1989 standalone premiere",
+          "url": "https://www.disneyplus.com/explore/articles/the-simpsons-collection-guide",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "inspectormobile",
+      "name": "Inspector Gadget Inspectormobile",
+      "year": 1983,
+      "yearLabel": "1983",
+      "yearBasis": "cartoon",
+      "starter": false,
+      "announcement": true,
+      "note": "1983 identifies the original Inspector Gadget cartoon car, not the 1999 live-action film or a modern reboot.",
+      "sources": [
+        {
+          "title": "Inspector Gadget original 1983 programme, Paramount+",
+          "url": "https://www.paramountplus.com/shows/inspector-gadget/",
+          "kind": "licensed programme catalogue"
+        }
+      ]
+    },
+    {
+      "id": "kaneda-bike",
+      "name": "Kaneda bike",
+      "year": 1988,
+      "yearLabel": "1988",
+      "yearBasis": "film",
+      "starter": false,
+      "announcement": true,
+      "note": "1988 identifies the AKIRA film bike represented in the model. It is not the 1982 manga publication year or the story’s 2019 setting.",
+      "sources": [
+        {
+          "title": "AKIRA, TMS Entertainment production catalogue",
+          "url": "https://www.tms-e.co.jp/alltitles/1980s/059301.html",
+          "kind": "primary rights-holder publication"
+        }
+      ]
+    },
+    {
+      "id": "cobra-hiss",
+      "name": "Cobra H.I.S.S. tank",
+      "year": 1983,
+      "yearLabel": "1983",
+      "yearBasis": "toy",
+      "starter": false,
+      "announcement": true,
+      "note": "1983 identifies the original black Hasbro H.I.S.S. toy design. The collector archive preserves the original vehicle and packaging; it is not a Hasbro-hosted page, and this evidence is identified accordingly.",
+      "sources": [
+        {
+          "title": "1983 Cobra H.I.S.S., original Hasbro product and packaging archive",
+          "url": "https://www.3djoes.com/cobra-hiss.html",
+          "kind": "collector archive of original product and packaging"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Year evidence primarily comes from rights holders or licensed programme catalogues. The H.I.S.S. original-product evidence is a named collector archive, not falsely labeled a current Hasbro publication.",
+    "These dates identify the represented version. The stylized game models are not claims of exact physical screen-used vehicle measurements or manufacture dates.",
+    "The LAFD tribute has no fabricated numeric release year; Angelyne’s starter-only date describes the C4 generation rather than her biography."
+  ]
+}

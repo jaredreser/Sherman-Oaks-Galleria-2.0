@@ -1,11 +1,13 @@
 // Run with node tools/check-driving.mjs. All trajectories use the same throttle,
 // steering, braking, collision probes and time integration as the browser.
 import assert from 'node:assert/strict';
-import {advanceCar,createDriveState,canEnterCar,carContains,carExitPoint,fleetHomes,nearestParkedCar} from '../dist/driving.mjs';
+import {advanceCar,createDriveState,canEnterCar,carContains,carExitPoint,fleetHomes,nearestParkedCar,canRevealCar} from '../dist/driving.mjs';
 import {camarillo,freewayDeck,freewayEndRamps,freewayRamps,rampSection,westShift,westPoint,westHeading} from '../dist/freeway-plan.mjs';
 import {RISE,SCALE,heightAt} from '../dist/plan.mjs';
 import {northGarageBounds,northRoofLaunch} from '../dist/north-parking.mjs';
 import {anchorBounds} from '../dist/district-plan.mjs';
+import {vehicleCurbSpots,vehicleHomeId} from '../dist/vehicle-curb-plan.mjs';
+import {handlingFor} from '../dist/vehicle-powers.mjs';
 
 for(const [west,north,,south] of [northGarageBounds,anchorBounds]){
  const z=(north+south)/2;
@@ -21,10 +23,10 @@ function stop(car){
  for(let i=0;i<160;i++)advanceCar(car,{brake:true},tick,true);
  assert.equal(car.speed,0);
 }
-function steer(car,error,speed,reverse=false){
+function steer(car,error,speed,reverse=false,blocked){
  const throttle=Math.abs(car.speed)<speed;
  advanceCar(car,{forward:throttle&&!reverse,reverse:throttle&&reverse,brake:Math.abs(car.speed)>speed+1,
-  right:clamp(error,0,1),left:clamp(-error,0,1)},tick,true);
+  right:clamp(error,0,1),left:clamp(-error,0,1)},tick,true,blocked);
 }
 function driveTo(car,x,z,speed=4,tolerance=2.4,reverse=false){
  let stalled=0;
@@ -63,18 +65,19 @@ function track(x,z,heading){
  }
  return {points,line,arc,bend,get x(){return x}};
 }
-function follow(car,path,{reverse=false,visit=()=>{},speed=()=>3.6}={}){
+function follow(car,path,{reverse=false,visit=()=>{},speed=()=>3.6,blocked,lookahead=9}={}){
  let nearest=0,stalled=0;
  for(let i=0;i<20000;i++){
   const distance=j=>Math.hypot(path[j][0]-car.x,path[j][1]-car.z);
   while(nearest+1<path.length&&distance(nearest+1)<=distance(nearest))nearest++;
   if(nearest>=path.length-3)return;
-  const [tx,tz]=path[Math.min(nearest+9,path.length-1)];
+  const [tx,tz]=path[Math.min(nearest+lookahead,path.length-1)];
   const dx=tx-car.x,dz=tz-car.z;
   const error=angle(Math.atan2(dx,-dz)-car.yaw+(reverse?Math.PI:0));
   const curvature=2*Math.sin(error)/(Math.hypot(dx,dz)*SCALE);
-  const lock=.65-.39*Math.min(1,Math.abs(car.speed)/18);
-  steer(car,Math.atan(2.42*curvature)/lock*(reverse?-1:1),speed(nearest),reverse);
+  const handling=handlingFor(car);let lock=.65-(.65-(handling?.fastSteer??.26))*Math.min(1,Math.abs(car.speed)/18);
+  if(handling?.steerSpeedLimit&&Math.abs(car.speed)>handling.steerSpeedLimit)lock*=handling.steerSpeedLimit/Math.abs(car.speed);
+  steer(car,Math.atan((car.body?.wheelbase??2.42)*curvature)/lock*(reverse?-1:1),speed(nearest),reverse,blocked);
   visit(nearest,car);
   stalled=car.speed===0?stalled+1:0;
   assert(stalled<15,`Stopped near reference point ${nearest} at ${JSON.stringify(car)}`);
@@ -175,6 +178,27 @@ function boundaries(){
 }
 // Each visible car needs a reachable pickup, enough room to leave its original
 // space, and collision at its new position after the player parks it.
+const curbIds=new Set(vehicleCurbSpots.map(spot=>spot.id));
+function curbDeparture(car,fleet,slot,blocked){
+ const moved={...car},neighbors=fleet.slice();neighbors[slot]=moved;
+ const id=vehicleHomeId(fleetHomes[slot]),reverse=id==='batmobile-1989'?3.85:['a-team-van','inspectormobile'].includes(id)?2.45:0;
+ if(reverse){
+  let frames=0;
+  for(;frames<700&&Math.hypot(moved.x-car.x,moved.z-car.z)*SCALE<reverse;frames++){
+   advanceCar(moved,{reverse:Math.abs(moved.speed)<.9,brake:Math.abs(moved.speed)>1.15},tick,true,blocked);
+   assert(canRevealCar(moved,neighbors),id+' reversed into another parked car');
+  }
+  assert(frames<700,id+' could not reverse within its curb gap');
+  for(let i=0;i<80;i++)advanceCar(moved,{brake:true},tick,true,blocked);
+ }
+ const body=moved.body??{halfWidth:.98,wheelbase:2.42};
+ const path=track(moved.x,moved.z,Math.atan2(-Math.cos(moved.yaw),Math.sin(moved.yaw)));
+ path.bend(-(10.4-body.halfWidth-.35)/SCALE,body.wheelbase/Math.tan(.57)/SCALE);path.line(14/SCALE);
+ follow(moved,path.points,{blocked,lookahead:3,speed:()=>1.8,visit(){
+  assert(canRevealCar(moved,neighbors),id+' curb pullout touched another parked car');
+ }});
+ return moved;
+}
 function allParkedCars(){
  const fleet=fleetHomes.map(createDriveState),homes=fleet.map(c=>({...c}));
  for(const [i,car] of fleet.entries()){
@@ -187,7 +211,9 @@ function allParkedCars(){
   // A long aircraft taxis more slowly than the ordinary cars. Give each
   // body enough throttle time to move its tail clear of its former centre.
   const departureSeconds=Math.max(110/60,1+2*(car.body?.halfLength??2.18)/(car.handling?.forwardSpeed??18));
-  for(const reverse of [false,true]){
+  const curbGround=curbIds.has(vehicleHomeId(fleetHomes[i]))&&car.profile!=='Airwolf';
+  if(curbGround)drives.push(curbDeparture(car,fleet,i,peers));
+  else for(const reverse of [false,true]){
    const moved={...car};
    for(let k=0;k<Math.ceil(departureSeconds*60);k++)advanceCar(moved,{forward:!reverse,reverse},1/60,true,peers);
    drives.push(moved);

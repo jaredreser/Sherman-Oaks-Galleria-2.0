@@ -209,7 +209,14 @@ const tunnelPlaques=[westPoint([tunnelCenter+1,footPassage.north+.20]),westPoint
 
 export function createExplorationObserver(progress){
  const driven=new Float64Array(fleetHomes.length);
+ let resetRevision=progress.resetRevision;
+ const available=id=>progress.isVehicleUnlocked?.(id)!==false;
+ function refreshReset(){
+  if(resetRevision===progress.resetRevision)return;
+  driven.fill(0);resetRevision=progress.resetRevision;
+ }
  function sample(state){
+  refreshReset();
   if(!state||!eras.has(state.era)||![state.gx,state.gz,state.height].every(Number.isFinite))return false;
   let changed=false;
   const record=(group,id)=>{if(progress.discover(group,id))changed=true};
@@ -251,7 +258,7 @@ export function createExplorationObserver(progress){
    facing(state,roofGlove.target)&&clearPath(state,roofGlove.p,roofGlove.height))record('eggs',roofGlove.id);
   if(state.era!=='wilderness'&&Array.isArray(state.cars))for(const index of specialIndices){
    const id=vehicleProgressId(fleetHomes[index],index),car=state.cars[index];
-   if(progress.has('specialFound',id)||!car||![car.x,car.z,car.y].every(Number.isFinite))continue;
+   if(progress.has('specialFound',id)||!available(id)||!car||car.available===false||![car.x,car.z,car.y].every(Number.isFinite))continue;
    if(Math.abs(state.height-car.y)>.65)continue;
    const p=[car.x,car.z],reach=Math.hypot(carBody(car).halfLength,carBody(car).halfWidth)+1.8;
    if(distance(state.gx,state.gz,p)<=reach&&clearPath(state,p,car.y))record('specialFound',id);
@@ -259,8 +266,10 @@ export function createExplorationObserver(progress){
   return changed;
  }
  function recordDriving(index,distanceMeters){
+  refreshReset();
   if(!Number.isInteger(index)||index<0||index>=fleetHomes.length||!Number.isFinite(distanceMeters)||distanceMeters<=0)return false;
   const id=vehicleProgressId(fleetHomes[index],index);
+  if(!available(id))return false;
   driven[index]=Math.min(2,driven[index]+distanceMeters);
   if(driven[index]<2-1e-9)return false;
   let changed=progress.discover('cars',id);

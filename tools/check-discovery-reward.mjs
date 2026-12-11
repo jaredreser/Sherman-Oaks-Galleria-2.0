@@ -132,7 +132,7 @@ assert.equal(real.shows.length,1,'Repeating a driven vehicle stays quiet');
 journal.discover('interactions','browse-books');real.feedback.update(journal.snapshot());real.flush();
 assert.equal(real.shows.length,2);
 assert.equal(real.shows.at(-1).reward.discoveries,1);
-assert.equal(real.shows.at(-1).reward.percent,10,'A completed interaction awards its discovery weight');
+assert.equal(real.shows.at(-1).reward.percent,14,'A completed interaction awards the generous discovery score');
 real.advance(DISCOVERY_REWARD_MS);
 for(let repeated=0;repeated<100;repeated++){
  assert.equal(journal.discover('interactions','browse-books'),false);
@@ -142,7 +142,7 @@ assert.equal(real.shows.length,2,'Repeated interactions cannot replay a reward')
 journal.discover('cars','car-1');real.feedback.update(journal.snapshot());real.flush();
 assert.equal(real.shows.length,3);
 assert.equal(real.shows.at(-1).reward.discoveries,1);
-assert.equal(real.shows.at(-1).reward.percent,10,'Another fractional discovery is rewarded without a percentage jump');
+assert.equal(real.shows.at(-1).reward.percent,14,'Another fractional discovery is rewarded without a percentage jump');
 
 console.log(JSON.stringify({status:'PASS',catalogLabels,rewardMilliseconds:DISCOVERY_REWARD_MS,burstBatches:burst.shows.length}));
 console.log('Discovery rewards passed: exact catalog names, separate specialty milestones, readable queued bursts, duplicate portal-label coalescing, named completion, quiet restore, fractional gains, modal deferral, background/filming suppression, reset cleanup, repeated-action silence, and no elapsed-time awards.');

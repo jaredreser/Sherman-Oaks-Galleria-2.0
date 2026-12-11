@@ -1,6 +1,7 @@
 // A local discovery journal. The catalog supplies stable IDs; names and
 // unrevealed locations are not written to storage or needed for scoring.
-const version=1;
+import {vehicleUnlockSteps,isRewardVehicle,vehicleUnlocksAtPercent} from './vehicle-unlocks.mjs';
+const version=2;
 const groupCatalog=Object.freeze({
  areas:'areas',interactions:'interactions',props:'props',eggs:'eggs',cars:'cars',
  specialFound:'specials',specialDriven:'specials',eras:'eras',portals:'portals'
@@ -20,6 +21,8 @@ export function createExplorationProgress({catalog={},storage=defaultStorage(),
  storageKey='galleria-exploration-v1'}={}){
  const allowed=Object.fromEntries(groups.map(group=>[group,catalogIds(catalog[groupCatalog[group]])]));
  const found=Object.fromEntries(groups.map(group=>[group,new Set()]));
+ const unlockedVehicles=new Set(),pendingUnlocks=[];
+ let resetRevision=0;
  let dirty=false;
  let storageAvailable=!!storage&&typeof storage.getItem==='function'&&typeof storage.setItem==='function';
  let futureVersion=false;
@@ -27,7 +30,8 @@ export function createExplorationProgress({catalog={},storage=defaultStorage(),
  const has=(group,id)=>Object.hasOwn(found,group)&&found[group].has(id);
  function encoded(){
   return JSON.stringify({version,
-   discovered:Object.fromEntries(groups.map(group=>[group,[...found[group]]]))});
+   discovered:Object.fromEntries(groups.map(group=>[group,[...found[group]]])),
+   unlockedVehicles:vehicleUnlockSteps.filter(step=>unlockedVehicles.has(step.id)).map(step=>step.id)});
  }
  function flush(){
   if(!dirty)return storageAvailable;
@@ -44,28 +48,33 @@ export function createExplorationProgress({catalog={},storage=defaultStorage(),
    if(saved){try{data=JSON.parse(saved)}catch{/* Start a fresh, valid journal. */}}
    if(data&&Number.isFinite(data.version)&&data.version>version){futureVersion=true;storageAvailable=false}
    else{
-    if(data?.version===version){
-     // Preserve earlier visits and unlocks. Only discovery IDs carry forward;
-     // retired fields are omitted when this version-1 journal is rewritten.
+    if(data?.version===1||data?.version===version){
+     // Existing visits and driving records survive. Older unrestricted drives
+     // do not bypass the new milestones; saved earned version-2 rewards do.
      for(const group of groups){
       const ids=data.discovered?.[group];
       if(Array.isArray(ids))for(const id of ids)if(allowed[group].has(id))found[group].add(id);
      }
      for(const id of found.specialDriven)found.specialFound.add(id);
+     if(data.version===version&&Array.isArray(data.unlockedVehicles))
+      for(const id of data.unlockedVehicles)if(isRewardVehicle(id))unlockedVehicles.add(id);
     }
-    dirty=true;flush();
+    dirty=true;
    }
   }catch{storageAvailable=false}
  }
+ // Catch up once from the restored discoveries, then persist the same IDs
+ // that control availability. Merely granting a reward adds no discovery.
+ reconcileUnlocks();flush();
  function discover(group,id){
   if(!Object.hasOwn(allowed,group)||!allowed[group].has(id))return false;
   let changed=false;
   if(!found[group].has(id)){found[group].add(id);changed=true}
   if(group==='specialDriven'&&!found.specialFound.has(id)){found.specialFound.add(id);changed=true}
-  if(changed){dirty=true;flush()}
+  if(changed){dirty=true;reconcileUnlocks();flush()}
   return changed;
  }
- function snapshot(){
+ function scoring(){
   const counts=Object.fromEntries(groups.map(group=>[group,{found:found[group].size,total:allowed[group].size}]));
   const count=group=>counts[group];
   const ordinary=group=>[count(group).found,count(group).total];
@@ -82,15 +91,32 @@ export function createExplorationProgress({catalog={},storage=defaultStorage(),
   });
   const complete=categories.every(category=>category.progress===1);
   const score=categories.reduce((sum,category)=>sum+category.points,0);
-  return {percent:complete?100:Math.min(99,Math.floor(score+1e-9)),
+  // Early discoveries earn up to 50% more visible progress. The benefit
+  // tapers smoothly, while every real goal is still required for 100%.
+  const generous=100*(1-Math.pow(1-Math.min(100,Math.max(0,score))/100,1.5));
+  return {percent:complete?100:Math.min(99,Math.floor(generous+1e-9)),rawPercent:score,
    totalFound:categories.reduce((sum,category)=>sum+category.found,0),
    totalGoals:categories.reduce((sum,category)=>sum+category.total,0),
-   categories,counts,discovered:Object.fromEntries(groups.map(group=>[group,[...found[group]]])),
+   categories,counts};
+ }
+ function reconcileUnlocks(){
+  for(const step of vehicleUnlocksAtPercent(scoring().percent)){
+   if(!allowed.specialFound.has(step.id)||unlockedVehicles.has(step.id))continue;
+   unlockedVehicles.add(step.id);pendingUnlocks.push(step);dirty=true;
+  }
+ }
+ function snapshot(){
+  return {...scoring(),discovered:Object.fromEntries(groups.map(group=>[group,[...found[group]]])),
+   unlockedVehicles:vehicleUnlockSteps.filter(step=>unlockedVehicles.has(step.id)).map(step=>step.id),
    storageAvailable,sessionOnly:!storageAvailable};
  }
  function reset(){
   for(const group of groups)found[group].clear();
+  unlockedVehicles.clear();pendingUnlocks.length=0;resetRevision++;
   dirty=true;return flush();
  }
- return {discover,has,snapshot,flush,reset};
+ return {discover,has,snapshot,flush,reset,
+  isVehicleUnlocked:id=>!isRewardVehicle(id)||unlockedVehicles.has(id),
+  takeVehicleUnlocks:()=>pendingUnlocks.splice(0),
+  get resetRevision(){return resetRevision}};
 }
