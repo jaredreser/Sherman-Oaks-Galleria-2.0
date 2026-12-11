@@ -1,7 +1,17 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Flintstones and Jetsons cars on the parking roof (release 167)
+## Ten more movie photos on the Pacific Four screen (release 168)
+
+The Pacific Four slideshow now includes ten more supplied movie photographs: the mall overlook, glass elevator, food-court railings and pillar, atrium balconies, a mall close-up, the record store, a restaurant table, a mall conversation and the lower atrium floor. Their screen-only framing removes the photographed television surround and room, with mild perspective correction. The new images are reduced to an 800-pixel maximum edge and compressed as local WebP files for the in-game projection.
+
+The existing title and ten earlier images remain first and unchanged, followed by the new pictures in their supplied order. **Twenty-one pictures at five seconds each make a 105-second loop.** Both classic eras use the same sequence, existing animation clock, screen canvas and GPU texture. The slideshow still pauses when inactive and holds the last valid picture if an image is unavailable.
+
+The ten optimized images total **984,980 bytes**, down from 6,948,541 bytes of uploads, a reduction of about 86 percent. See the [complete screen preview](tools/reference/cinema-slideshow-168-preview.jpg), captured through the actual auditorium image painter. The preview and checks verify framing and playback, without claiming a browser GPU performance measurement.
+
+The [source and editing record](tools/reference/cinema-slides-168-sources.json), [optimized asset receipt](tools/reference/cinema-slides-168.json) and [slideshow checks](tools/reference/cinema-slideshow-168-checks.json) document the additions. `tools/build-cinema-movie-slides.mjs` reproduces WebP compression from the reviewed crop masters; it does not regenerate the image edits. The original image builder retains the new batch through a separate data module. Full-resolution photographs and edit masters are not deployed.
+
+## Previous update: Flintstones and Jetsons cars on the parking roof (release 167)
 
 Find **the Flintstones family car** and **the Jetsons flying car** side by side along the northern row of the **very top deck of the parking structure north of the Galleria**. Follow the garage ramps to the roof. Both are available as soon as you find them in the 1980s, 1990s and 2000s; they do not require a vehicle-reward milestone.
 

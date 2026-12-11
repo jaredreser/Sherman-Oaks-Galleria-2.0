@@ -19,20 +19,33 @@ const repo=fileURLToPath(new URL('../',import.meta.url)),hash=bytes=>createHash(
 const require=createRequire(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?
  path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'index.js'):import.meta.url);
 const {createCanvas,loadImage}=require('@napi-rs/canvas');
-const runtimeFiles=['cinema-slideshow.mjs','cinema-slides-data.mjs','auditorium.mjs','walk.mjs','plan.mjs','visits.mjs','pacific-theater.mjs','cinema-programs.mjs'];
+const runtimeFiles=['cinema-slideshow.mjs','cinema-slides-data.mjs','cinema-movie-slides-data.mjs','auditorium.mjs','walk.mjs','plan.mjs','visits.mjs','pacific-theater.mjs','cinema-programs.mjs'];
 const snapshot=()=>Promise.all(runtimeFiles.map(async file=>[file,hash(await readFile(path.join(repo,'dist',file)))])).then(Object.fromEntries);
-const before=await snapshot(),manifest=JSON.parse(await readFile(path.join(repo,'tools/reference/cinema-slides-159.json')));
-assert.equal(CINEMA_SLIDE_MS,5000);assert.equal(CINEMA_LOOP_MS,55000);
-assert.equal(cinemaSlides.length,10);assert.equal(new Set(cinemaSlides.map(slide=>slide.id)).size,10);
-assert.deepEqual(cinemaSlides.map(slide=>slide.id),manifest.entries.map(entry=>entry.id),'Upload order must follow the reviewed source manifest');
+const before=await snapshot(),originalManifest=JSON.parse(await readFile(path.join(repo,'tools/reference/cinema-slides-159.json')));
+const addedManifest=JSON.parse(await readFile(path.join(repo,'tools/reference/cinema-slides-168.json')));
+assert.equal(originalManifest.entries.length,10,'The original ten images remain in their reviewed manifest');
+assert.equal(addedManifest.entries.length,10,'Release 168 adds all ten movie photographs');
+const entries=[...originalManifest.entries,...addedManifest.entries],pictureCount=entries.length+1;
+assert.equal(CINEMA_SLIDE_MS,5000);assert.equal(CINEMA_LOOP_MS,105000);assert.equal(pictureCount,21);
+assert.equal(cinemaSlides.length,entries.length);assert.equal(new Set(cinemaSlides.map(slide=>slide.id)).size,entries.length);
+assert.deepEqual(cinemaSlides.map(slide=>slide.id),entries.map(entry=>entry.id),'Append the new batch after the original ten images in reviewed order');
 const titleSource=new URL('../dist/photo-views/galleria-title.webp',import.meta.url).href,titleBytes=await readFile(fileURLToPath(titleSource));
 assert.equal(hash(titleBytes),'2f8cda4ef31cb85c1d79d7f1034fb96466fc978c5eee1025ba2bf11d9d8bd962','Existing Back to Sherman Oaks picture must remain unchanged');
 const native=new Map([[titleSource,await loadImage(titleBytes)]]),sourceReport=[];
 for(const [i,slide] of cinemaSlides.entries()){
- const entry=manifest.entries[i],bytes=await readFile(fileURLToPath(slide.source)),image=await loadImage(bytes);
+ const entry=entries[i],bytes=await readFile(fileURLToPath(slide.source)),image=await loadImage(bytes);
  assert.equal(entry.sequenceAfterTitle,i+1);assert.equal(hash(bytes),entry.outputSha256);
  assert.deepEqual([image.width,image.height],[slide.width,slide.height]);
- assert.deepEqual(entry.crop,[0,0,...entry.sourceDimensions],'The slideshow must retain the complete supplied image');
+ if(i<originalManifest.entries.length)assert.deepEqual(entry.crop,[0,0,...entry.sourceDimensions],'The original batch retains every supplied image boundary');
+ else{
+  // These bounds record the requested framing, not an exact source-pixel
+  // operation. The final edited asset is checked by checksum and dimensions.
+  assert.equal(entry.crop.length,4,'Movie photographs record their requested screen-only crop bounds');
+  const [left,top,right,bottom]=entry.crop,[sourceWidth,sourceHeight]=entry.sourceDimensions;
+  assert(entry.crop.every(Number.isFinite)&&left>=0&&top>=0&&right>left&&bottom>top&&right<=sourceWidth&&bottom<=sourceHeight,'Requested crop stays inside the supplied photograph');
+  assert(right-left<sourceWidth||bottom-top<sourceHeight,'Requested framing excludes the television surroundings');
+  assert(Math.max(image.width,image.height)<=1024,'Movie photographs remain suitably sized for the single projection canvas');
+ }
  assert(image.width<=entry.sourceDimensions[0]&&image.height<=entry.sourceDimensions[1],'Supplied pictures must not be artificially enlarged in the source files');
  native.set(slide.source,image);sourceReport.push({id:slide.id,width:image.width,height:image.height,bytes:bytes.length,sha256:hash(bytes)});
 }
@@ -78,7 +91,7 @@ function fixture({titleReady=true,titleFailed=false,paint=false}={}){
  const title=new DelayedImage(titleSource),images=[],shown=[];if(titleReady||titleFailed)title.finish(titleFailed);
  const player=createCinemaSlideshow({titleImage:title,createImage:()=>{const image=new DelayedImage();images.push(image);return image},
   showProjection:image=>{shown.push(image.source);if(paint)project(native.get(image.source))}});
- assert.equal(images.length,10,'Exactly ten new images are constructed; the DOM title is reused');
+ assert.equal(images.length,cinemaSlides.length,'Each supplied image is constructed once; the DOM title is reused');
  assert(images.every((image,i)=>image.source===cinemaSlides[i].source&&image.requests===1));
  const test={player,title,images,shown,step:(time,active=true)=>player.advance(time,active),last:()=>shown.at(-1)};fixtures.push(test);return test;
 }
@@ -86,14 +99,14 @@ try{
  const main=fixture({paint:true});main.images.forEach(image=>image.finish());
  const ordered=[titleSource,...cinemaSlides.map(slide=>slide.source)];
  assert.equal(main.step(0),true);assert.equal(main.last(),titleSource);assert.equal(main.shown.length,1);
- for(let boundary=1;boundary<=11;boundary++){
-  const time=boundary*5000,previous=main.shown.length;
+ for(let boundary=1;boundary<=pictureCount;boundary++){
+  const time=boundary*CINEMA_SLIDE_MS,previous=main.shown.length;
   assert.equal(main.step(time-1),false);assert.equal(main.shown.length,previous,'No early slide change');
-  assert.equal(main.step(time),true);assert.equal(main.last(),ordered[boundary%11]);
+  assert.equal(main.step(time),true);assert.equal(main.last(),ordered[boundary%pictureCount]);
   assert.equal(main.step(time+1),false);assert.equal(main.shown.length,previous+1,'A boundary causes exactly one repaint');
-  timing.push({timeMs:time,id:boundary%11?cinemaSlides[boundary%11-1].id:'original-title'});
+  timing.push({timeMs:time,id:boundary%pictureCount?cinemaSlides[boundary%pictureCount-1].id:'original-title'});
  }
- const drawsBeforeJump=main.shown.length;main.step(55_000*73+10_000);
+ const drawsBeforeJump=main.shown.length;main.step(CINEMA_LOOP_MS*73+2*CINEMA_SLIDE_MS);
  assert.equal(main.last(),cinemaSlides[1].source);assert.equal(main.shown.length,drawsBeforeJump+1,'Long frames select the current slot without replaying missed slides');
  assert.equal(texture.version,resources.textureVersion+main.shown.length,'Every changed picture updates the existing screen once');
 
@@ -106,7 +119,7 @@ try{
  assert.equal(late.step(5000),false);assert.equal(late.last(),titleSource,'Unavailable pictures retain the previous valid image');
  late.images[0].finish();assert.equal(late.shown.length,1,'A load event does not repaint in the middle of a slot');
  assert.equal(late.step(6000),false);late.step(10_000);assert.equal(late.last(),cinemaSlides[1].source);
- late.step(55_000);late.step(59_999);assert.equal(late.last(),titleSource);late.step(60_000);
+ late.step(CINEMA_LOOP_MS);late.step(CINEMA_LOOP_MS+CINEMA_SLIDE_MS-1);assert.equal(late.last(),titleSource);late.step(CINEMA_LOOP_MS+CINEMA_SLIDE_MS);
  assert.equal(late.last(),cinemaSlides[0].source,'A late picture receives its next complete five-second slot');
 
  const failed=fixture();failed.images[0].finish(true);failed.images[1].finish();failed.images[2].finish(false,[1,1]);failed.step(0);
@@ -136,14 +149,17 @@ const gates=[
  {name:'1980s',era:'brick',expected:true},{name:'1990s',era:'photo',expected:true},
  {name:'modern era',era:'modern',expected:false},{name:'wilderness',era:'wilderness',expected:false},
  {name:'hidden tab',hidden:true,expected:false},{name:'paused graphics',ready:false,expected:false},
- {name:'lost context',lost:true,expected:false},{name:'open panel',panel:true,expected:false}
+ {name:'lost context',lost:true,expected:false},{name:'open panel',panel:true,expected:false},
+ {name:'restarting game',restarting:true,expected:false}
 ];
 for(const test of gates){
- let active,requested=0;const context={ready:test.ready??true,document:{hidden:!!test.hidden},graphicsContextLost:()=>!!test.lost,
+ let active=false,requested=0,advanced=0;const context={ready:test.ready??true,restartingGame:!!test.restarting,prevTime:-1,document:{hidden:!!test.hidden},graphicsContextLost:()=>!!test.lost,
   inWilderness:()=>test.era==='wilderness',in2000s:()=>test.era==='modern',panel:{open:!!test.panel},dirty:false,
-  requestAnimationFrame:()=>requested++,cinemaSlideshow:{advance(time,value){assert.equal(time,12345);active=value;return value}}};
+  requestAnimationFrame:()=>requested++,cinemaSlideshow:{advance(time,value){assert.equal(time,12345);advanced++;active=value;return value}}};
  vm.runInNewContext(tickSource+'\ntick(12345)',context);
  assert.equal(active,test.expected,test.name+' gate');assert.equal(context.dirty,test.expected,'Only a changed active picture requests rendering');assert.equal(requested,1);
+ assert.equal(advanced,test.restarting?0:1,'Restart pauses the whole game tick before slideshow advancement');
+ if(test.restarting)assert.equal(context.prevTime,12345);
 }
 let pausedHooks=0,disposedHooks=0;
 const context={cinemaSlideshow:{pause(){pausedHooks++},dispose(){disposedHooks++}},ready:true,usingStillViews:false,
@@ -157,7 +173,7 @@ const stillStart=walk.indexOf('function openStillViews(){'),stillEnd=walk.indexO
 assert(stillStart>=0&&stillEnd>stillStart);vm.runInNewContext(walk.slice(stillStart,stillEnd)+'\n}\nopenStillViews();openStillViews();',context);
 assert.equal(disposedHooks,1);assert.equal(context.cinemaSlideshow,null);assert.equal(context.ready,false);
 
-const contained=[],gallery=process.argv[3]?createCanvas(1280,1644):null,galleryContext=gallery?.getContext('2d');
+const contained=[],gallery=process.argv[3]?createCanvas(1280,Math.ceil(pictureCount/2)*274):null,galleryContext=gallery?.getContext('2d');
 if(galleryContext){galleryContext.fillStyle='#11111a';galleryContext.fillRect(0,0,gallery.width,gallery.height)}
 const pictures=[{id:'original-title',title:'Back to Sherman Oaks',source:titleSource},...cinemaSlides];
 for(const [i,picture] of pictures.entries()){
@@ -180,11 +196,11 @@ for(const [width,height] of [[2000,100],[100,1000]]){
 assert.equal(canvases.length,resources.canvases);assert.equal(meshes.length,resources.meshes);assert.strictEqual(screen.material.map,resources.texture);
 assert.strictEqual(screen.material.map.image,resources.canvas);assert.strictEqual(screen.geometry,resources.geometry);assert.equal(geometryHash(),originalGeometry);
 assert.deepEqual(await snapshot(),before,'Slideshow runtime changed during review; rerun after edits settle');
-const report={status:'passed',sourceHashes:before,slides:11,originalFirst:true,originalTitleSha256:hash(titleBytes),slideMs:5000,loopMs:55000,
+const report={status:'passed',sourceHashes:before,slides:pictureCount,originalImages:originalManifest.entries.length,addedImages:addedManifest.entries.length,originalFirst:true,originalTitleSha256:hash(titleBytes),slideMs:CINEMA_SLIDE_MS,loopMs:CINEMA_LOOP_MS,
  timing,loadingCases:['all supplied slides ready','late upload waits for next full slot','failed upload retains prior image','dimension mismatch retains prior image','slow original gets full initial slot','failed original uses a nonblank upload','pending disposal detaches handlers'],
- timerAllocations:timerCalls,sourceRequestsPerPlayer:10,activeTimePausePreserved:true,productionGates:gates.map(test=>test.name),lifecycleHooks:['pagehide pause','hidden-tab pause','still-view disposal'],
+ timerAllocations:timerCalls,sourceRequestsPerPlayer:cinemaSlides.length,activeTimePausePreserved:true,productionGates:gates.map(test=>test.name),lifecycleHooks:['pagehide pause','hidden-tab pause','still-view disposal'],
  projectionCanvas:[canvas.width,canvas.height],screenMetres:[9.06,3.45],projectionTextures:1,geometryPreserved:true,contained,sourceFiles:sourceReport,
  limits:'Fake-clock controller and actual production Canvas/geometry checks. Portal and ticket regression checks run separately; no physical GPU frame-rate measurement.'};
 if(process.argv[2]){const file=path.resolve(process.argv[2]);await mkdir(path.dirname(file),{recursive:true});await writeFile(file,JSON.stringify(report,null,2)+'\n')}
-if(gallery){const dir=path.resolve(process.argv[3]);await mkdir(dir,{recursive:true});await writeFile(path.join(dir,'cinema-screen-slides-159.jpg'),gallery.toBuffer('image/jpeg',90))}
+if(gallery){const dir=path.resolve(process.argv[3]);await mkdir(dir,{recursive:true});await writeFile(path.join(dir,'cinema-screen-slides.jpg'),gallery.toBuffer('image/jpeg',90))}
 console.log(JSON.stringify({...report,sourceHashes:undefined,contained:undefined,sourceFiles:undefined},null,2));

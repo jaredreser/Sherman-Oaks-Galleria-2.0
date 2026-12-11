@@ -1,0 +1,656 @@
+{
+  "release": 168,
+  "sourceManifest": "cinema-slides-168-sources.json",
+  "method": "Screen-only framing and mild perspective rectification using built-in image editing, followed by proportional reduction to an 800-pixel maximum edge and WebP quality84. The image editor can reconstruct or smooth fine details despite preservation prompts; these are visually faithful edits, not pixel-identical archival crops. Uploaded originals and edit masters are not deployed.",
+  "retainedOriginalBatch": "cinema-slides-159.json",
+  "originalTitleAsset": "Existing photo-views/galleria-title.webp remains unchanged.",
+  "entries": [
+    {
+      "id": "movie-overhead-mall",
+      "title": "Movie scene: an overhead view of the mall",
+      "sequenceAfterTitle": 11,
+      "filename": "IMG_0019.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "d59bb8efec85962cd4495001e5403ab45cb81fd775d6442ef13416b956f64603",
+      "crop": [
+        28,
+        152,
+        1467,
+        950
+      ],
+      "requestedScreenQuad": [
+        [
+          50,
+          154
+        ],
+        [
+          1445,
+          152
+        ],
+        [
+          1467,
+          950
+        ],
+        [
+          28,
+          950
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-d2cce761-b1c2-4921-af2a-e25639b5bee8.png",
+        "sha256": "724819faa52c939535ad532d81ad50b8a7a045750c0128a32143d6ae378a3c59",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: in-game cinema slideshow of original movie photographs. Input is an EDIT TARGET. Perform only a faithful crop of the television image and very mild projective rectification: remove all surrounding dark TV bezel, room, and soundbar. Approximate screen corners on the 1536x1152 input: top-left (51,155), top-right (1445,154), bottom-right (1465,948), bottom-left (30,948). Output a wide landscape image near 1.8:1 showing all original film content within that quadrilateral. Do not redraw, reinterpret, generate new details, beautify, sharpen, restore, denoise, relight, or recolor. Preserve each person, their exact faces and poses and clothing, all storefronts, exact signage lettering, columns, escalators, railings, tile pattern, plants, reflections, lighting, original colors and original film/photo grain. Preserve 'FINE JEWELRY' exactly as it appears, and preserve all other sign text as seen rather than reconstructing it. No added borders, titles, captions, logos, or watermark. Solely geometric cropping of the supplied photograph, fidelity over polish.",
+        "visualReview": "TV bezel and room removed; broad composition and subject preserved. Some fine texture/grain smoothing or reconstruction is visible. Not pixel-identical."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 812077,
+      "editBytes": 3682726,
+      "output": "dist/cinema-slides/movie-overhead-mall.webp",
+      "width": 800,
+      "height": 450,
+      "bytes": 135092,
+      "outputSha256": "272c5b17a520ed3de47fa2ff48b825adaca26ba82d5b7b43e9c7a99cf86ec444",
+      "decodedRgbaBytes": 1440000
+    },
+    {
+      "id": "movie-glass-elevator",
+      "title": "Movie scene: the glass elevator",
+      "sequenceAfterTitle": 12,
+      "filename": "IMG_0018.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "1a393b1e1188c3ce13b64fddbf7f2cf921bae48f153315eae44800f1d526e5a1",
+      "crop": [
+        0,
+        159,
+        1483,
+        955
+      ],
+      "requestedScreenQuad": [
+        [
+          20,
+          159
+        ],
+        [
+          1429,
+          164
+        ],
+        [
+          1483,
+          955
+        ],
+        [
+          0,
+          946
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-8c3ddaad-b592-4ab8-b42f-63c012f24c6f.png",
+        "sha256": "ec541e0f7b13177cb156630295ad830e69851e07a3832ddecd02bca14d0a0517",
+        "dimensions": [
+          1705,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: in-game cinema slideshow of original movie photographs. Input is an EDIT TARGET. Perform only a faithful crop of the television image and very mild projective rectification: remove surrounding dark TV bezel, room, and soundbar. Approximate film-image bounds on the 1536x1152 input: top at y160, bottom at y950, left at x0, right edge approximately x1447 at top and x1482 at bottom. The dark upper-left area INSIDE the film is part of the original image; preserve it. Output one wide landscape crop near 1.85:1 with the original low-angle view of the man atop the glass elevator and colored streamers. Do not redraw, reinterpret, generate new details, beautify, sharpen, restore, denoise, relight, or recolor. Preserve each person, exact faces/body/pose/clothing, columns, glass elevator geometry, lights, palms/trees, rails, ceiling, colored streamers, reflections, shadows, original colors and original film/photo grain. No added borders, titles, captions, text, logos, or watermark. Solely geometric cropping of the supplied photograph, fidelity over polish.",
+        "visualReview": "TV bezel and room removed; broad composition and subject preserved. Some fine texture/grain smoothing or reconstruction is visible. Not pixel-identical."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 700582,
+      "editBytes": 3296372,
+      "output": "dist/cinema-slides/movie-glass-elevator.webp",
+      "width": 800,
+      "height": 433,
+      "bytes": 91208,
+      "outputSha256": "523c3c9a454eaa607a828850525b53e0df603befb03792bc46336a93c0bee1f1",
+      "decodedRgbaBytes": 1385600
+    },
+    {
+      "id": "movie-food-court-railing",
+      "title": "Movie scene: above the food court",
+      "sequenceAfterTitle": 13,
+      "filename": "IMG_0017.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "626f24630e44bf03daa6eeb32b4440585b094e8a3c6036ab620fd26adb24fb5d",
+      "crop": [
+        25,
+        166,
+        1516,
+        956
+      ],
+      "requestedScreenQuad": [
+        [
+          85,
+          180
+        ],
+        [
+          1471,
+          166
+        ],
+        [
+          1516,
+          956
+        ],
+        [
+          25,
+          932
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-b953ed3a-f77b-4e2c-9ad3-7a49046c9d2e.png",
+        "sha256": "75a8134d49af01987768b1485bd035c56f61cd7ddf7306e0d125c431ba4f1b83",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: in-game cinema slideshow of original movie photographs. Input is an EDIT TARGET. Perform only a faithful crop of the television image and very mild projective rectification: remove all surrounding dark TV bezel, room, and soundbar. Approximate screen corners on the 1536x1152 input: top-left (86,180), top-right (1470,166), bottom-right (1517,957), bottom-left (26,932). Output one wide landscape crop near 1.85:1 showing the original action scene with a man climbing across a white mall railing, the crowd and food-court storefronts behind. Preserve the original motion blur on the man; do not sharpen or reconstruct his face/body. Do not redraw, reinterpret, generate new details, beautify, restore, denoise, relight, or recolor. Preserve every person's exact face/body/pose/clothing, the crowd, all signs and lettering, pillars, skylight, ceiling, railings, plants, colored streamers, reflections, lighting, original colors, and original film/photo grain. Do not reconstruct or alter lettering. No added borders, titles, captions, text, logos, or watermark. Solely geometric cropping of the supplied photograph, fidelity over polish.",
+        "visualReview": "TV bezel and room removed; broad composition and subject preserved. Some fine texture/grain smoothing or reconstruction is visible. Not pixel-identical."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 820909,
+      "editBytes": 3281772,
+      "output": "dist/cinema-slides/movie-food-court-railing.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 107004,
+      "outputSha256": "c32c821840a12c7bbc1a9a6a15a829cf6105ccef602b551454b3538293cd6c51",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-food-court-pillar",
+      "title": "Movie scene: beside the food-court pillar",
+      "sequenceAfterTitle": 14,
+      "filename": "IMG_0016.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "756601b782b38bb3c8d8ff1c1ecd34a96e533a6b2e5c806e4bdf4189ac27bf33",
+      "crop": [
+        17,
+        157,
+        1490,
+        930
+      ],
+      "requestedScreenQuad": [
+        [
+          67,
+          175
+        ],
+        [
+          1438,
+          157
+        ],
+        [
+          1490,
+          930
+        ],
+        [
+          17,
+          925
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-016ea055-c7ba-44b4-bdee-0df629d4e024.png",
+        "sha256": "46661c417157fc908ae0def18832c78f8b4f72d79a41d7bd0c1b2ee45f522257",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: in-game cinema slideshow of original movie photographs. Input is an EDIT TARGET. Perform only a faithful crop of the television image and very mild projective rectification: remove all surrounding dark TV bezel, room, and soundbar. Approximate screen corners on the 1536x1152 input: top-left (67,175), top-right (1438,157), bottom-right (1491,930), bottom-left (17,922). Output one wide landscape crop near 1.85:1 showing the same man in a dark green shirt beside the pillar, the food court and white mall railings behind. Do not redraw, reinterpret, generate new details, beautify, sharpen, restore, denoise, relight, or recolor. Preserve his exact face/body/pose/clothing, all other people, their exact poses, every architectural detail and white railing, column, tree, all original sign text as photographed including the partially obscured food-court shop sign. Do not reconstruct lettering. Preserve original shadows, lighting, colors, and film/photo grain. No added borders, titles, captions, text, logos, or watermark. Solely geometric cropping of the supplied photograph, fidelity over polish.",
+        "visualReview": "TV bezel and room removed; broad composition and subject preserved. Some fine texture/grain smoothing or reconstruction is visible. Not pixel-identical."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 660695,
+      "editBytes": 2965332,
+      "output": "dist/cinema-slides/movie-food-court-pillar.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 78522,
+      "outputSha256": "a2ae49a158f25ab3477562aef6157aa27cd08a829e27f7a9d979988a719b9a3e",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-atrium-balconies",
+      "title": "Movie scene: the atrium balconies",
+      "sequenceAfterTitle": 15,
+      "filename": "IMG_0014.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "b3ddedea988ad47481d6a69debe636c3112ab039012ba8a5102af4cead2ccc4e",
+      "crop": [
+        0,
+        146,
+        1498,
+        936
+      ],
+      "requestedScreenQuad": [
+        [
+          43,
+          146
+        ],
+        [
+          1457,
+          146
+        ],
+        [
+          1498,
+          936
+        ],
+        [
+          0,
+          927
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-f8551072-8209-434a-bbb7-dc5d08968e44.png",
+        "sha256": "553d6a567a241ab58f2775be14bccc8a9e9355ba3d090a3f5c2338c3e6e51dc3",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: historical movie photograph for an in-game cinema slideshow. Input image: edit target, a 1536 by 1152 photograph of a television showing a wide atrium balcony scene. Primary request: crop out only the television bezel, stand and surrounding dark room. Extract the displayed movie frame, approximately the quadrilateral with corners (43,146), (1457,146), (1498,936), (0,927), ordered top-left, top-right, bottom-right, bottom-left. Correct only the small perspective tilt so that this screen area becomes a clean rectangular widescreen image, approximately 1.85:1, edge to edge. Preserve the actual original picture exactly as far as possible: all people, poses, faces, clothes, curved white railings, columns, shop signs, escalators, decorations, colors, lighting, photographic grain and every visible object. No enhancement, no repainting, no added or removed movie content, no inpainting, no inferred details, no text changes, no new title or watermark. Keep the complete original movie composition inside the screen. The only requested change is screen-only framing with minimal geometric correction.",
+        "visualReview": "Screen-only composition preserved and television/room removed. Generative editing visibly sharpened or smoothed some fine detail despite strict preservation prompts. This is not a pixel-identical crop."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 802825,
+      "editBytes": 3294114,
+      "output": "dist/cinema-slides/movie-atrium-balconies.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 121638,
+      "outputSha256": "bb6d95781b76587609288ab17c345896943eaeace16fc0e5eb46eccaa252f86b",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-mall-closeup",
+      "title": "Movie scene: a close-up in the mall",
+      "sequenceAfterTitle": 16,
+      "filename": "IMG_0013.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "2b074e343fe0b0fa798c8f024cf7142cdac33135c621494d28681b65d8bc0560",
+      "crop": [
+        46,
+        73,
+        1535,
+        890
+      ],
+      "requestedScreenQuad": [
+        [
+          64,
+          114
+        ],
+        [
+          1518,
+          73
+        ],
+        [
+          1535,
+          888
+        ],
+        [
+          46,
+          890
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-1af1e6ea-7175-48b8-ac7e-890bc92fa87a.png",
+        "sha256": "7c504738e7057fe016ad0e4144a86d68ce268e2e4c65c8b0d512ae49e55441e8",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: original movie photo for an in-game cinema slideshow. Input image: edit target, a 1536 by 1152 photograph of a television showing a close-up of a man in a dark shirt with another person partly visible at left and mall details behind. Primary request: only crop and straighten the photograph to show the displayed movie frame. Remove the television bezel, stand, dark room and other material outside the screen. Approximate screen quadrilateral, ordered top-left, top-right, bottom-right, bottom-left: (64,114), (1518,73), (1535,888), (46,890). Extract this screen area and correct its small perspective tilt into a clean landscape rectangle approximately 1.85:1. Treat this as a strict photo crop, not as an invitation to redraw or enhance. Preserve original visible content: all people and their exact facial features, hair, body proportions, poses, clothing, expressions, every object, text and store sign, composition, film grain, colors and lighting. No new objects, no inferred or reconstructed missing details, no inpainting, no retouching, no sharpening, no smoothing, no recoloring, no added text, no watermark. Retain the complete existing scene inside the screen, with no TV/room borders. Do not extrapolate beyond the photograph.",
+        "visualReview": "Screen-only composition preserved and television/room removed. Generative editing visibly sharpened or smoothed some fine detail despite strict preservation prompts. This is not a pixel-identical crop."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 629081,
+      "editBytes": 2749295,
+      "output": "dist/cinema-slides/movie-mall-closeup.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 48908,
+      "outputSha256": "e8d9ebeda814c4bd0b2c3a468ced31e58897f88289f9d4ddafebe02300f65e94",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-record-store",
+      "title": "Movie scene: the record store",
+      "sequenceAfterTitle": 17,
+      "filename": "IMG_0012.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "18e8dcaa1f34ec19a265fe16edda88e9fd30edf698630ea24e01b209f7a64715",
+      "crop": [
+        38,
+        203,
+        1520,
+        1004
+      ],
+      "requestedScreenQuad": [
+        [
+          74,
+          216
+        ],
+        [
+          1494,
+          203
+        ],
+        [
+          1520,
+          1004
+        ],
+        [
+          38,
+          993
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-86e2c461-f4a9-4f96-b7de-0ef489f6671f.png",
+        "sha256": "65fe0891647f58dc6d749fd544945f28b18af9d1a3db453d3f7a9c01e955e63f",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: original movie photo for an in-game cinema slideshow. Input image: edit target, a 1536 by 1152 photograph of a television showing people inside a record store with album covers, product displays and a cardboard promotional display. Primary request: only crop and straighten the photograph to show the displayed movie frame. Remove the television bezel, stand, dark room and other material outside the screen. Approximate screen quadrilateral, ordered top-left, top-right, bottom-right, bottom-left: (74,216), (1494,203), (1520,1004), (38,993). Extract this screen area and correct its small perspective tilt into a clean landscape rectangle approximately 1.85:1. Treat this as a strict photo crop, not as an invitation to redraw or enhance. Preserve original visible content: all people and their exact facial features, hair, body proportions, poses, clothing, expressions, every object, text and store sign, composition, film grain, colors and lighting. No new objects, no inferred or reconstructed missing details, no inpainting, no retouching, no sharpening, no smoothing, no recoloring, no added text, no watermark. Retain the complete existing scene inside the screen, with no TV/room borders. Do not extrapolate beyond the photograph.",
+        "visualReview": "Screen-only composition preserved and television/room removed. Generative editing visibly sharpened or smoothed some fine detail despite strict preservation prompts. This is not a pixel-identical crop. Very small record-store lettering should not be treated as an exact reproduction."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 602459,
+      "editBytes": 2667788,
+      "output": "dist/cinema-slides/movie-record-store.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 99670,
+      "outputSha256": "855d7f6c2f0e1475ca985a8c77a4b0bf9d9aa04c091c23aa41869db7b1686c92",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-restaurant-table",
+      "title": "Movie scene: the restaurant table",
+      "sequenceAfterTitle": 18,
+      "filename": "IMG_0010.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "84e7438ef1e3f9e6d38fc9074c3134a8616393909cff6f8b78da9662bc83010e",
+      "crop": [
+        0,
+        101,
+        1535,
+        977
+      ],
+      "requestedScreenQuad": [
+        [
+          0,
+          110
+        ],
+        [
+          1535,
+          101
+        ],
+        [
+          1535,
+          963
+        ],
+        [
+          0,
+          977
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-8f0caffb-4486-4249-80af-ba55cc549c8b.png",
+        "sha256": "efad2472d88809a2212f0a1916dcda38174ecfe23a5b21a5f005f3821d489fc1",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: original movie photograph for an in-game cinema slideshow. Input image: edit target, a 1536 by 1152 photograph of a television showing restaurant staff talking at a wooden booth and checked table, with customers and seasonal decorations behind. Primary request: crop only the TV screen contents and apply the minimum perspective correction necessary for a rectangular frame. Remove the TV bezel, stand, dark room and everything outside the visible movie frame. Screen corners, ordered top-left, top-right, bottom-right, bottom-left: (0,110), (1535,101), (1535,963), (0,977). Result: a clean edge-to-edge landscape movie still, approximately 1.85:1. The screen reaches or nearly reaches the source photograph's side boundaries; do not extrapolate beyond the original photo. Strict preservation requirements: retain all original people, their features, expressions, pose, proportions, clothes, hair, objects, signs, text, composition, colors, lighting and original photographic grain. Use the original photographic detail rather than creating detail. No redraw, enhancement, reconstruction, sharpening, smoothing, recoloring, new text, watermark, inserted or removed objects, inpainting, or content filling. Only remove the surrounding TV/room through crop and minimal geometric straightening.",
+        "visualReview": "Screen-only composition preserved and television/room removed. Generative editing visibly sharpened or smoothed some fine detail despite strict preservation prompts. This is not a pixel-identical crop."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 646570,
+      "editBytes": 2771700,
+      "output": "dist/cinema-slides/movie-restaurant-table.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 100352,
+      "outputSha256": "0729d5d155e63340ea196ee4bf4931c1447f98659bb7083c97afacd5bf7328d6",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-mall-conversation",
+      "title": "Movie scene: a conversation in the Galleria",
+      "sequenceAfterTitle": 19,
+      "filename": "IMG_0009.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "99a32a31a68d3887ae22ac3c85cd5b63c672130408c482fb186abc89f19cf799",
+      "crop": [
+        0,
+        245,
+        1465,
+        1020
+      ],
+      "requestedScreenQuad": [
+        [
+          43,
+          245
+        ],
+        [
+          1426,
+          245
+        ],
+        [
+          1465,
+          1019
+        ],
+        [
+          0,
+          1020
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-2ac26bcf-c514-4d15-bc3f-603c252d2be1.png",
+        "sha256": "939fe87ffc6348dce836ca810d10a4d08c6b9778d9c3c7a56019369464246629",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: original movie photograph for an in-game cinema slideshow. Input image: edit target, a 1536 by 1152 photograph of a television showing two restaurant staff in striped uniforms and outerwear, with mall storefronts and balconies behind. Primary request: crop only the TV screen contents and apply the minimum perspective correction necessary for a rectangular frame. Remove the TV bezel, stand, dark room and everything outside the visible movie frame. Screen corners, ordered top-left, top-right, bottom-right, bottom-left: (43,245), (1426,245), (1465,1019), (0,1020). Result: a clean edge-to-edge landscape movie still, approximately 1.85:1. The screen reaches or nearly reaches the source photograph's side boundaries; do not extrapolate beyond the original photo. Strict preservation requirements: retain all original people, their features, expressions, pose, proportions, clothes, hair, objects, signs, text, composition, colors, lighting and original photographic grain. Use the original photographic detail rather than creating detail. No redraw, enhancement, reconstruction, sharpening, smoothing, recoloring, new text, watermark, inserted or removed objects, inpainting, or content filling. Only remove the surrounding TV/room through crop and minimal geometric straightening.",
+        "visualReview": "Screen-only composition preserved and television/room removed. Generative editing visibly sharpened or smoothed some fine detail despite strict preservation prompts. This is not a pixel-identical crop. A very thin dark rim remains around portions of the outermost edge."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 583651,
+      "editBytes": 2554779,
+      "output": "dist/cinema-slides/movie-mall-conversation.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 85476,
+      "outputSha256": "ffaffa8ed0ddb2829f8a1e31f6b8a78ca700319ccf8afda6b2a22f3847dfaf6e",
+      "decodedRgbaBytes": 1382400
+    },
+    {
+      "id": "movie-lower-atrium",
+      "title": "Movie scene: the lower atrium",
+      "sequenceAfterTitle": 20,
+      "filename": "IMG_0007.jpeg",
+      "sourceKind": "user-supplied television photograph",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sha256": "a65ad83be541234514724b11f586aa6578a28c555c2ef9e86955bb39a66e53a8",
+      "crop": [
+        0,
+        176,
+        1486,
+        977
+      ],
+      "requestedScreenQuad": [
+        [
+          20,
+          176
+        ],
+        [
+          1451,
+          183
+        ],
+        [
+          1486,
+          977
+        ],
+        [
+          0,
+          972
+        ]
+      ],
+      "cropMeaning": "Visually estimated screen bounds supplied to the image editor, not a claim of exact source-pixel extraction.",
+      "edit": {
+        "tool": "built-in imagegen edit",
+        "filename": "exec-5a51a85d-17b2-4e8d-bbe1-3cdb5d596137.png",
+        "sha256": "b0568ff7b3bc8ba372888bd399ab55a1a8bb663974845d5cf804caea85c547c3",
+        "dimensions": [
+          1706,
+          922
+        ],
+        "prompt": "Use case: precise-object-edit. Asset type: in-game cinema slideshow, existing historical movie photo. Input image is an EDIT TARGET, not a style reference. Perform only a faithful crop and mild projective rectification of the television screen: discard the surrounding dark TV bezel, room, and soundbar. Approximate screen corners in the 1536x1152 input are top-left (20,176), top-right (1451,183), bottom-right (1486,977), bottom-left (0,972). Output a wide landscape image near 1.85:1 containing the same original film pixels within that screen area. Do not redraw, reinterpret, regenerate, beautify, sharpen, restore, relight, denoise, recolor, replace, or invent any content. Preserve every existing person, face, body, pose, object, plant, railing, staircase, architectural detail, sign and letter, shadow, reflection, original colors, original film/photo grain, and placement. Keep the cropped partial person at right just as present in source. No added borders, titles, logos, captions, or watermark. This is solely geometric photo cropping, with slight perspective correction if necessary. Fidelity to the supplied photo is more important than polish.",
+        "visualReview": "TV bezel and room removed; broad composition and subject preserved. Some fine texture/grain smoothing or reconstruction is visible. Not pixel-identical."
+      },
+      "maxEdge": 800,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 84,
+        "effort": 6,
+        "smartSubsample": true
+      },
+      "sourceBytes": 689692,
+      "editBytes": 3160518,
+      "output": "dist/cinema-slides/movie-lower-atrium.webp",
+      "width": 800,
+      "height": 432,
+      "bytes": 117110,
+      "outputSha256": "a8372b972ea5ff146f9220a3b1e7bff2119a5e2eea3531896b3038092917e3b3",
+      "decodedRgbaBytes": 1382400
+    }
+  ],
+  "totalSourceBytes": 6948541,
+  "totalBytes": 984980,
+  "totalDecodedRgbaBytes": 13884800,
+  "completePhotoCount": 20,
+  "completePictureCount": 21,
+  "slideMs": 5000,
+  "loopMs": 105000
+}

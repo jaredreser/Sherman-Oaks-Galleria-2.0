@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Capture all eleven slides through the real production auditorium painter.
+// Capture the current complete slideshow through the real production auditorium painter.
 // Usage: node tools/native-review/cinema-slides-159-preview.mjs OUTPUT_DIRECTORY
 // Native canvas review preserves source pixels; it is not a browser/WebGL test.
 import assert from 'node:assert/strict';
@@ -41,7 +41,7 @@ const originalDraw=ctx.drawImage.bind(ctx),draws=[];
 ctx.drawImage=(image,...rectangle)=>{draws.push(rectangle);return originalDraw(image,...rectangle)};
 const title={id:'back-to-sherman-oaks',title:'Back to the Sherman Oaks Galleria',source:new URL('../../dist/photo-views/galleria-title.webp',import.meta.url).href};
 const slides=[title,...cinemaSlides],captures=[];
-const contact=createCanvas(1280,6*274),g=contact.getContext('2d');
+const contact=createCanvas(1280,Math.ceil(slides.length/2)*274),g=contact.getContext('2d');
 g.fillStyle='#272730';g.fillRect(0,0,contact.width,contact.height);
 g.font='18px Arial';g.textBaseline='top';
 for(const [index,slide] of slides.entries()){
@@ -70,11 +70,11 @@ for(const [index,slide] of slides.entries()){
  const snapshot=await loadImage(bytes);
  g.drawImage(snapshot,col*640,row*274+30,640,243.5);
 }
-const sheet='cinema-slides-159-projection-contact.jpg';
+const sheet='cinema-slides-projection-contact.jpg';
 writeFileSync(resolve(output,sheet),contact.toBuffer('image/jpeg',92));
 const receipt={method:'Actual buildAuditorium.showProjection canvas painter, called with decoded production files. Geometry callbacks are omitted; positions use production Vector3 coordinates. Native canvas only, not browser or WebGL rendering.',
  auditoriumSha256:hash(readFileSync(new URL('../../dist/auditorium.mjs',import.meta.url))),
  slideDataSha256:hash(readFileSync(new URL('../../dist/cinema-slides-data.mjs',import.meta.url))),
  projectionMaterials,sourceImages:slides.length,contactSheet:sheet,captures};
-writeFileSync(resolve(output,'cinema-slides-159-projection-captures.json'),JSON.stringify(receipt,null,2)+'\n');
+writeFileSync(resolve(output,'cinema-slides-projection-captures.json'),JSON.stringify(receipt,null,2)+'\n');
 console.log(JSON.stringify({status:'passed',projectionMaterials,slides:captures.length,projectionSize:[canvas.width,canvas.height],output,contactSheet:sheet}));
