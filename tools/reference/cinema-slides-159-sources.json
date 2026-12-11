@@ -1,0 +1,268 @@
+{
+  "release": 159,
+  "title": "Pacific Four user-supplied slideshow images",
+  "ordering": "These ten images follow the retained Back to Sherman Oaks title image, in the supplied display order. The runtime controls the five-second cadence.",
+  "transformation": "Preserve the complete supplied image; proportional reduction only if the longest edge exceeds 1024 pixels; never enlarge. No generated pixels, retouching or content crop.",
+  "entries": [
+    {
+      "id": "valley-girl",
+      "title": "Valley Girl",
+      "sequenceAfterTitle": 1,
+      "filename": "IMG_9994.png",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        639,
+        489
+      ],
+      "sha256": "63ee7c569d82b48417b95109e4bfd6945d3e107cbcd6c79f7cafd267697dd62c",
+      "crop": [
+        0,
+        0,
+        639,
+        489
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "The complete supplied Valley Girl poster photograph is retained. Its lower music-credit list is already cut by the supplied image boundary."
+    },
+    {
+      "id": "modern-galleria-exterior",
+      "title": "Modern Galleria exterior",
+      "sequenceAfterTitle": 2,
+      "filename": "IMG_9989.png",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        343
+      ],
+      "sha256": "391539b67a4989588b2256dc995c0caca2ff8018f978ab7df910eb9e90e221d1",
+      "crop": [
+        0,
+        0,
+        640,
+        343
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied exterior photograph including signs and street foreground."
+    },
+    {
+      "id": "aerial-before-after",
+      "title": "Galleria aerial: before and after",
+      "sequenceAfterTitle": 3,
+      "filename": "IMG_9988.jpeg",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        360
+      ],
+      "sha256": "5ea6311629eb01b867c19664e50ace7b64e560646c2e103f4e0d660728c2e42a",
+      "crop": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied two-panel aerial comparison with its original date headings and map labels."
+    },
+    {
+      "id": "camarillo-tunnel",
+      "title": "Camarillo Tunnel",
+      "sequenceAfterTitle": 4,
+      "filename": "IMG_9986.jpeg",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        360
+      ],
+      "sha256": "283b37b5bc6d1c0ac63cfa2e1ee89876c5e64e1d2bc1eed44e6fb5a959530781",
+      "crop": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied tunnel collage with title, aerial map and three lower photographs."
+    },
+    {
+      "id": "pacific-four-lobby",
+      "title": "Pacific 4 lobby",
+      "sequenceAfterTitle": 5,
+      "filename": "IMG_9983.jpeg",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        350,
+        167
+      ],
+      "sha256": "a7b37290b780b9788b590c392a4f22a5a66ba59055a5418a4419b999e3047c3a",
+      "crop": [
+        0,
+        0,
+        350,
+        167
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied 350 by 167 lobby photograph. No enlargement or reconstructed detail."
+    },
+    {
+      "id": "first-floor-plan",
+      "title": "Galleria first-floor plan",
+      "sequenceAfterTitle": 6,
+      "filename": "IMG_9982.png",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        638,
+        302
+      ],
+      "sha256": "f20078d5226fc376c9ead1854d90c3361e5961b735865188b8a10a15ecfb4c88",
+      "crop": [
+        0,
+        0,
+        638,
+        302
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": true,
+        "quality": 100,
+        "method": 6
+      },
+      "provenance": "Complete supplied first-floor line-plan excerpt including compass, labels and original image boundaries."
+    },
+    {
+      "id": "food-court-1990s",
+      "title": "Galleria 1990s food court",
+      "sequenceAfterTitle": 7,
+      "filename": "IMG_9981.jpeg",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        360
+      ],
+      "sha256": "7063071e375f1b73eded375ea0170c624539075d7ccd535a6488be2d74f01ed0",
+      "crop": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied food-court logo collage with its original title and all edge content."
+    },
+    {
+      "id": "mall-brochure-floorplans",
+      "title": "Galleria brochure floor plans",
+      "sequenceAfterTitle": 8,
+      "filename": "IMG_9979.png",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        386
+      ],
+      "sha256": "aad03f6d57800de5713d808259bbecd4e15e49930eac7fcc6bd64b593d6f3f34",
+      "crop": [
+        0,
+        0,
+        640,
+        386
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": true,
+        "quality": 100,
+        "method": 6
+      },
+      "provenance": "Complete supplied brochure image with all three floor plans and the store directory. Original faint text is preserved without enhancement."
+    },
+    {
+      "id": "galleria-movie-collage",
+      "title": "Galleria movie collage",
+      "sequenceAfterTitle": 9,
+      "filename": "IMG_9978.jpeg",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        360
+      ],
+      "sha256": "52524139a387cb057e984e848a9726582063f1c861d51e7b4a05c20589606bf5",
+      "crop": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied film-poster collage and original Galleria heading."
+    },
+    {
+      "id": "historic-galleria-imperial-bank",
+      "title": "Historic Galleria and Imperial Bank",
+      "sequenceAfterTitle": 10,
+      "filename": "IMG_9975.png",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        405
+      ],
+      "sha256": "c8cc5bb6cd279e440d37f86b47d2c7bd07ed66fd475b1e9b4483fa6eab0c5b29",
+      "crop": [
+        0,
+        0,
+        640,
+        405
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied historic exterior photograph including the Imperial Bank tower and street foreground."
+    }
+  ]
+}

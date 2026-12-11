@@ -53,7 +53,7 @@ developed mall, other cars and mailbox houses are absent. The public bookmark
 extractor covers developed eras, so supply separate QA camera poses from the
 wilderness plan for this scene.
 
-The optional final argument selects the actual Hayvenhurst mailbox state:
+The optional argument after the environment selects the actual Hayvenhurst mailbox state:
 `locked` (the default) or `revealed`. The exporter calls the production model's
 reveal setter and records the selected state in both `scene.json` and
 `manifest.json`. Use separate output directories when reviewing before and
@@ -69,6 +69,18 @@ are labelled `legacy-visible`; they cannot accept the explicit `revealed`
 argument. A locked capture must not replace a fallback intended for a revealed
 house. Suppress those house fallbacks in the controller until the mailbox has
 been used.
+
+An optional final argument selects the Pacific Four screen image in a classic
+era. Index `0` (the default) keeps the original Back to the Sherman Oaks
+Galleria title. Indices `1` onward follow `cinema-slides-data.mjs`. The exporter
+loads that exact image and calls the production `showProjection` painter,
+retaining the screen geometry and its aspect-contained matte. Both scene and
+manifest record the chosen image. Use the opening title for static public
+fallbacks; other indices are QA captures of individual slideshow frames.
+
+```sh
+node tools/native-review/export.mjs /tmp/galleria-slide-one photo /tmp/frozen-dist ordinary locked 1
+```
 
 The export contains `scene.bin`, `scene.json`, `lighting.json`, the complete
 set of used texture PNGs and `manifest.json`. The lighting export records both

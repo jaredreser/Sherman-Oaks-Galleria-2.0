@@ -53,9 +53,10 @@ assert.doesNotMatch(e.touchControls.find(n=>n.dataset.move==='back').title,/twic
 
 // Run the real frame branch, with rendering/audio adapters only. An attached
 // visitor must never fall through into walking, wheel stepping or car physics.
-e.requestAnimationFrame=()=>{};e.prevTime=0;e.lastArcadeFrame=-1;
+e.requestAnimationFrame=()=>{};e.prevTime=0;e.lastArcadeFrame=-1;e.cinemaSlideshow=null;
 e.damageRevision=e.worldDamage.revision;e.pendingDamageShadow=false;e.nextDamageShadow=0;
 e.model.windowBooth={advance:()=>false};e.model.setFreewayVisible=()=>{};
+e.graphicsSettings.profile=()=>({animateArcadeScreens:false});
 e.motors.advance=()=>false;e.updateProgress=()=>{};e.updateTributePrompt=()=>{};
 e.applyLighting=()=>{};e.renderer.render=()=>{};e.sound.update=()=>{};
 e.gaze=new e.T.Vector3();

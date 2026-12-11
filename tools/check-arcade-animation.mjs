@@ -64,7 +64,7 @@ assert.equal(graphicsProfile('performance').animateArcadeScreens,false);
 
 // Hold unrelated animation and input sources idle, while retaining the whole
 // production tick, its actual geometry predicates and its render decision.
-Object.assign(e,{ready:true,first:false,prevTime:0,lastArcadeFrame:-1,
+Object.assign(e,{ready:true,first:false,prevTime:0,lastArcadeFrame:-1,cinemaSlideshow:null,
  requestAnimationFrame(){},glassLiftDistance:0,damageRevision:e.worldDamage.revision,
  pendingDamageShadow:false,nextDamageShadow:0,graphicsSettings:settings,
  wheel:{advance:()=>0,clear(){}},applyLighting(){},updateProgress(){},updateTributePrompt(){}});

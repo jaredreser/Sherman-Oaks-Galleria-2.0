@@ -1,0 +1,341 @@
+{
+  "release": 159,
+  "sourceManifest": "cinema-slides-159-sources.json",
+  "method": "Complete supplied images, with proportional reduction only above 1024 pixels; no enlargement or crop. Floor-plan PNGs use lossless WebP; photographs and collages use WebP quality 88.",
+  "originalTitleAsset": "Existing galleria-title.webp is outside this builder and remains untouched.",
+  "entries": [
+    {
+      "id": "valley-girl",
+      "title": "Valley Girl",
+      "sequenceAfterTitle": 1,
+      "filename": "IMG_9994.png",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        639,
+        489
+      ],
+      "sha256": "63ee7c569d82b48417b95109e4bfd6945d3e107cbcd6c79f7cafd267697dd62c",
+      "crop": [
+        0,
+        0,
+        639,
+        489
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "The complete supplied Valley Girl poster photograph is retained. Its lower music-credit list is already cut by the supplied image boundary.",
+      "sourceBytes": 358311,
+      "output": "dist/cinema-slides/valley-girl.webp",
+      "width": 639,
+      "height": 489,
+      "bytes": 39628,
+      "outputSha256": "f2f3b15c136af0d4718f2bd251b0dec3bf35454fe93cd8f04d1ccba539cf2fe3",
+      "decodedRgbaBytes": 1249884
+    },
+    {
+      "id": "modern-galleria-exterior",
+      "title": "Modern Galleria exterior",
+      "sequenceAfterTitle": 2,
+      "filename": "IMG_9989.png",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        343
+      ],
+      "sha256": "391539b67a4989588b2256dc995c0caca2ff8018f978ab7df910eb9e90e221d1",
+      "crop": [
+        0,
+        0,
+        640,
+        343
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied exterior photograph including signs and street foreground.",
+      "sourceBytes": 351421,
+      "output": "dist/cinema-slides/modern-galleria-exterior.webp",
+      "width": 640,
+      "height": 343,
+      "bytes": 54002,
+      "outputSha256": "1d3a81207b1f66568e0d9c540ad333f8ed3621d0b140fd9f41a2ba18c886727b",
+      "decodedRgbaBytes": 878080
+    },
+    {
+      "id": "aerial-before-after",
+      "title": "Galleria aerial: before and after",
+      "sequenceAfterTitle": 3,
+      "filename": "IMG_9988.jpeg",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        360
+      ],
+      "sha256": "5ea6311629eb01b867c19664e50ace7b64e560646c2e103f4e0d660728c2e42a",
+      "crop": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied two-panel aerial comparison with its original date headings and map labels.",
+      "sourceBytes": 110325,
+      "output": "dist/cinema-slides/aerial-before-after.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 73560,
+      "outputSha256": "5270406947a2ca376d47e302aff7ebff61376bfd4d1f89dbdd342b945b1ebbac",
+      "decodedRgbaBytes": 921600
+    },
+    {
+      "id": "camarillo-tunnel",
+      "title": "Camarillo Tunnel",
+      "sequenceAfterTitle": 4,
+      "filename": "IMG_9986.jpeg",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        360
+      ],
+      "sha256": "283b37b5bc6d1c0ac63cfa2e1ee89876c5e64e1d2bc1eed44e6fb5a959530781",
+      "crop": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied tunnel collage with title, aerial map and three lower photographs.",
+      "sourceBytes": 122606,
+      "output": "dist/cinema-slides/camarillo-tunnel.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 71768,
+      "outputSha256": "af27c6bd4559ec1345361768629d718c2b7ffecaa94e01591ec6365b285c7b7f",
+      "decodedRgbaBytes": 921600
+    },
+    {
+      "id": "pacific-four-lobby",
+      "title": "Pacific 4 lobby",
+      "sequenceAfterTitle": 5,
+      "filename": "IMG_9983.jpeg",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        350,
+        167
+      ],
+      "sha256": "a7b37290b780b9788b590c392a4f22a5a66ba59055a5418a4419b999e3047c3a",
+      "crop": [
+        0,
+        0,
+        350,
+        167
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied 350 by 167 lobby photograph. No enlargement or reconstructed detail.",
+      "sourceBytes": 22811,
+      "output": "dist/cinema-slides/pacific-four-lobby.webp",
+      "width": 350,
+      "height": 167,
+      "bytes": 11236,
+      "outputSha256": "754880895a35e02cbf1d59fc9d398d62ace4387dccacf0cc6a5094acb201e7af",
+      "decodedRgbaBytes": 233800
+    },
+    {
+      "id": "first-floor-plan",
+      "title": "Galleria first-floor plan",
+      "sequenceAfterTitle": 6,
+      "filename": "IMG_9982.png",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        638,
+        302
+      ],
+      "sha256": "f20078d5226fc376c9ead1854d90c3361e5961b735865188b8a10a15ecfb4c88",
+      "crop": [
+        0,
+        0,
+        638,
+        302
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": true,
+        "quality": 100,
+        "method": 6
+      },
+      "provenance": "Complete supplied first-floor line-plan excerpt including compass, labels and original image boundaries.",
+      "sourceBytes": 53765,
+      "output": "dist/cinema-slides/first-floor-plan.webp",
+      "width": 638,
+      "height": 302,
+      "bytes": 19470,
+      "outputSha256": "6ef09c6b5af1c148b7ed249209129978f8c841dfa9c981f299c8fcba3c32bace",
+      "decodedRgbaBytes": 770704
+    },
+    {
+      "id": "food-court-1990s",
+      "title": "Galleria 1990s food court",
+      "sequenceAfterTitle": 7,
+      "filename": "IMG_9981.jpeg",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        360
+      ],
+      "sha256": "7063071e375f1b73eded375ea0170c624539075d7ccd535a6488be2d74f01ed0",
+      "crop": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied food-court logo collage with its original title and all edge content.",
+      "sourceBytes": 154778,
+      "output": "dist/cinema-slides/food-court-1990s.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 71162,
+      "outputSha256": "a100b52e7e14f7e8eb6105f41ee8067c3102a77b2c7bb94c4fad9e4f7e1fdd0b",
+      "decodedRgbaBytes": 921600
+    },
+    {
+      "id": "mall-brochure-floorplans",
+      "title": "Galleria brochure floor plans",
+      "sequenceAfterTitle": 8,
+      "filename": "IMG_9979.png",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        386
+      ],
+      "sha256": "aad03f6d57800de5713d808259bbecd4e15e49930eac7fcc6bd64b593d6f3f34",
+      "crop": [
+        0,
+        0,
+        640,
+        386
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": true,
+        "quality": 100,
+        "method": 6
+      },
+      "provenance": "Complete supplied brochure image with all three floor plans and the store directory. Original faint text is preserved without enhancement.",
+      "sourceBytes": 69484,
+      "output": "dist/cinema-slides/mall-brochure-floorplans.webp",
+      "width": 640,
+      "height": 386,
+      "bytes": 54250,
+      "outputSha256": "76ec9eee001024080fc38e97e4c18696eaf362610f135318f89fa38080cc30b1",
+      "decodedRgbaBytes": 988160
+    },
+    {
+      "id": "galleria-movie-collage",
+      "title": "Galleria movie collage",
+      "sequenceAfterTitle": 9,
+      "filename": "IMG_9978.jpeg",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        360
+      ],
+      "sha256": "52524139a387cb057e984e848a9726582063f1c861d51e7b4a05c20589606bf5",
+      "crop": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied film-poster collage and original Galleria heading.",
+      "sourceBytes": 157102,
+      "output": "dist/cinema-slides/galleria-movie-collage.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 86872,
+      "outputSha256": "8004f311820c05d07daa3dad6e0c34d34c10a5761aaff49e5cf21f1fe7414cfe",
+      "decodedRgbaBytes": 921600
+    },
+    {
+      "id": "historic-galleria-imperial-bank",
+      "title": "Historic Galleria and Imperial Bank",
+      "sequenceAfterTitle": 10,
+      "filename": "IMG_9975.png",
+      "sourceKind": "user-supplied image",
+      "sourceDimensions": [
+        640,
+        405
+      ],
+      "sha256": "c8cc5bb6cd279e440d37f86b47d2c7bd07ed66fd475b1e9b4483fa6eab0c5b29",
+      "crop": [
+        0,
+        0,
+        640,
+        405
+      ],
+      "maxEdge": 1024,
+      "encoding": {
+        "format": "WebP",
+        "lossless": false,
+        "quality": 88,
+        "method": 6
+      },
+      "provenance": "Complete supplied historic exterior photograph including the Imperial Bank tower and street foreground.",
+      "sourceBytes": 366498,
+      "output": "dist/cinema-slides/historic-galleria-imperial-bank.webp",
+      "width": 640,
+      "height": 405,
+      "bytes": 49162,
+      "outputSha256": "f6b1fa078f35d934a458238a3d3da66729185f0f67461da98f6ff4f2d9111121",
+      "decodedRgbaBytes": 1036800
+    }
+  ],
+  "totalSourceBytes": 1767101,
+  "totalBytes": 531110,
+  "totalDecodedRgbaBytes": 8843828
+}

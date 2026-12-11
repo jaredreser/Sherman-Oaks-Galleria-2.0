@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Export the actual production scene, Canvas artwork, and sky/light state for
 // offline GLES review. This does not modify the game or imitate its geometry.
-// Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern|wilderness] [DIST] [ordinary|retrowave|xmas] [locked|revealed]
+// Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern|wilderness] [DIST] [ordinary|retrowave|xmas] [locked|revealed] [CINEMA_SLIDE_INDEX]
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {readdirSync,readFileSync,writeFileSync,mkdirSync,existsSync,openSync,writeSync,closeSync} from 'node:fs';
@@ -9,9 +9,10 @@ import {resolve,relative,dirname,isAbsolute,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {endianness} from 'node:os';
 
-const [outputArg,era='photo',distArg,environment='ordinary',hayvenhurstState='locked']=process.argv.slice(2);
-if(!outputArg||!['photo','brick','modern','wilderness'].includes(era)||!['ordinary','retrowave','xmas'].includes(environment)||!['locked','revealed'].includes(hayvenhurstState)||era==='wilderness'&&(environment!=='ordinary'||hayvenhurstState!=='locked')){
- console.error('Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern|wilderness] [DIST] [ordinary|retrowave|xmas] [locked|revealed]. Wilderness uses ordinary/locked.');
+const [outputArg,era='photo',distArg,environment='ordinary',hayvenhurstState='locked',cinemaSlideArg='0']=process.argv.slice(2);
+const cinemaSlideIndex=Number(cinemaSlideArg);
+if(!outputArg||!['photo','brick','modern','wilderness'].includes(era)||!['ordinary','retrowave','xmas'].includes(environment)||!['locked','revealed'].includes(hayvenhurstState)||!Number.isInteger(cinemaSlideIndex)||cinemaSlideIndex<0||!['brick','photo'].includes(era)&&cinemaSlideIndex!==0||era==='wilderness'&&(environment!=='ordinary'||hayvenhurstState!=='locked')){
+ console.error('Usage: node tools/native-review/export.mjs OUTPUTDIR [photo|brick|modern|wilderness] [DIST] [ordinary|retrowave|xmas] [locked|revealed] [CINEMA_SLIDE_INDEX]. Wilderness uses ordinary/locked; slide selection is for classic eras only.');
  process.exit(2);
 }
 const output=resolve(outputArg),dist=resolve(distArg||fileURLToPath(new URL('../../dist',import.meta.url)));
@@ -127,7 +128,7 @@ const root=new T.Scene();root.name='Production Galleria world';
 // Like the live controller, mount the historic park outside era-specific worlds.
 if(existsSync(resolve(dist,'los-encinos.mjs')))(await mod('los-encinos.mjs')).createLosEncinosPark(root);
 if(existsSync(resolve(dist,'encino-oak.mjs')))(await mod('encino-oak.mjs')).createEncinoOak(root).setEra(era);
-let capturedHayvenhurstState='not-applicable';
+let capturedHayvenhurstState='not-applicable',capturedCinemaSlide=null;
 if(era==='wilderness'){
  const {createWilderness}=await mod('wilderness.mjs');
  createWilderness(root).setVisible(true);
@@ -143,6 +144,18 @@ if(era==='wilderness'){
  if((era==='brick'||era==='photo')&&typeof model.setCinemaProgram==='function'){
   const {cinemaPrograms}=await mod('cinema-programs.mjs'),program=cinemaPrograms[era];
   model.setCinemaProgram(program,program.films[0]);
+ }
+ // The browser supplies this image to the same production projection painter.
+ // Capture a selected slideshow frame without replacing any screen geometry.
+ if((era==='brick'||era==='photo')&&typeof model.showProjection==='function'){
+  let slide={id:'galleria-title',title:'Back to the Sherman Oaks Galleria',source:resolve(dist,'photo-views/galleria-title.webp')};
+  if(cinemaSlideIndex){
+   const {cinemaSlides}=await mod('cinema-slides-data.mjs');
+   if(cinemaSlideIndex>cinemaSlides.length)throw new Error('Cinema slide index exceeds the supplied sequence');
+   slide=cinemaSlides[cinemaSlideIndex-1];
+  }
+  const image=await loadImage(imageInput(slide.source));model.showProjection(image);
+  capturedCinemaSlide={index:cinemaSlideIndex,id:slide.id,title:slide.title,width:image.width,height:image.height};
  }
  model.setChristmas(environment==='xmas');model.setSnow(environment==='xmas');model.setFreewayVisible(true);
 }
@@ -314,7 +327,7 @@ outputs['scene.bin']=geometryHash.digest('hex');
 const triangles=records.filter(r=>r.primitive==='triangles').reduce((n,r)=>n+r.count/3,0);
 const lineSegments=records.filter(r=>r.primitive==='lines').reduce((n,r)=>n+r.count/2,0);
 function saveJson(file,value){const data=JSON.stringify(value,null,2)+'\n';writeFileSync(resolve(output,file),data);outputs[file]=hash(data)}
-saveJson('scene.json',{stride:STRIDE,era,environment,hayvenhurstState:capturedHayvenhurstState,retrowaveShader,units:'metres',records,bounds:[minimum,maximum],vertices:total,triangles,lineSegments,sourceModuleDigest:moduleDigest});
+saveJson('scene.json',{stride:STRIDE,era,environment,hayvenhurstState:capturedHayvenhurstState,cinemaSlide:capturedCinemaSlide,retrowaveShader,units:'metres',records,bounds:[minimum,maximum],vertices:total,triangles,lineSegments,sourceModuleDigest:moduleDigest});
 log('geometry-ready',{records:records.length,vertices:total,triangles,lineSegments,textures:pngFiles.size,...counts});
 
 const lightScene=new T.Scene(),renderer={shadowMap:{needsUpdate:false},toneMappingExposure:1};
@@ -345,5 +358,6 @@ const after=sourceSnapshot();
 if(JSON.stringify(after)!==JSON.stringify(modules))throw new Error('Production modules changed during native export; discard this capture and export again');
 for(const [name,digest] of Object.entries(assets))if(hash(readFileSync(resolve(dist,name)))!==digest)throw new Error('Production artwork changed during native export: '+name);
 const manifest={version:1,distRoot:dist,era,environment,hayvenhurstState:capturedHayvenhurstState,modules,assets,outputs,sourceModuleDigest:moduleDigest,exporterSha256:hash(readFileSync(fileURLToPath(import.meta.url))),fonts,statistics:{...counts,records:records.length,vertices:total,triangles,lineSegments,textures:pngFiles.size,artworkLoads:pendingLoads.length},limitations:['Native Canvas font rasterization uses Liberation Sans and Liberation Serif aliases.','The companion GLES renderer approximates material lighting and does not render local shadows.',environment==='ordinary'?'Holiday and snow geometry are disabled in the ordinary capture.':environment==='xmas'?'The capture includes the actual production holiday and snow geometry.':'The capture includes the actual production grid shader, ground materials and mountain geometry.']};
+manifest.cinemaSlide=capturedCinemaSlide;
 writeFileSync(resolve(output,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 log('complete',{output,hayvenhurstState:capturedHayvenhurstState,sourceModules:Object.keys(modules).length,assets:Object.keys(assets).length,outputFiles:Object.keys(outputs).length,sourceModuleDigest:moduleDigest});

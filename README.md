@@ -1,7 +1,31 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Sharper storefront artwork and period computer/game ads (release 158)
+## Pacific Four screen slideshow (release 159)
+
+The **Pacific Four movie screen now cycles through eleven pictures, holding each for five seconds**. The existing Back to the Sherman Oaks Galleria title remains the first picture, followed by the ten supplied images in their uploaded order. After 55 seconds of active playback, the sequence returns to the title. The same sequence plays in the 1980s and 1990s auditorium.
+
+| Start time | Screen image |
+| --- | --- |
+| 0 seconds | Existing Back to the Sherman Oaks Galleria title |
+| 5 seconds | Valley Girl |
+| 10 seconds | Modern Galleria exterior |
+| 15 seconds | Galleria aerial before and after |
+| 20 seconds | Camarillo Tunnel collage |
+| 25 seconds | Pacific 4 lobby |
+| 30 seconds | First-floor plan |
+| 35 seconds | 1990s food-court collage |
+| 40 seconds | Full brochure floor plans |
+| 45 seconds | Galleria movie collage |
+| 50 seconds | Historic Galleria exterior and Imperial Bank |
+
+The supplied images retain their complete bounds and natural proportions inside the screen's existing dark matte. None is stretched or cropped to fill the wide screen. Native source resolution is preserved; both floor-plan images use lossless WebP. The ten new files total **531,110 bytes**. The existing title file is unchanged.
+
+`cinema-slideshow.mjs` advances from the game's existing animation loop and repaints only when the displayed picture changes. It preloads the ten added images once and reuses the existing auditorium canvas and GPU texture. Inactive playback pauses its clock. A missing or late image leaves the last valid picture visible and is considered again on its next scheduled turn. Screen geometry, seating, film selections, souvenir tickets and the DeLorean/time-travel portal remain intact.
+
+The [source manifest](tools/reference/cinema-slides-159-sources.json), [asset receipt](tools/reference/cinema-slides-159.json) and `tools/build-cinema-slides.py` reproduce the supplied images. The offline exporter includes them. The [release checks](tools/reference/cinema-slideshow-159-checks.json) cover the complete sequence, timing, image readiness, lifecycle behavior, portal and ticket preservation, actual projection canvases and native theater views. See the [screen preview](tools/reference/cinema-slideshow-159-preview.jpg). Native scene lighting is approximate and does not measure physical-device frame rate.
+
+## Previous update: Sharper storefront artwork and period computer/game ads (release 158)
 
 The enlarged **Sam Goody, Licorice Pizza and Comic City window artwork now uses a separate, higher-detail display texture**. The old window faces inherited the tiny shelf cells, so increasing their physical size exposed the low pixel count. Selected window covers now use retained original album and comic scans, reduced to a maximum of 508 pixels per side. The existing cassette and CD frames, LP proportions and unique album assignments remain. The small merchandise on the interior shelves keeps its compact shared texture.
 

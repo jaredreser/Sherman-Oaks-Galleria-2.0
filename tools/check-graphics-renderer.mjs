@@ -9,6 +9,7 @@ import {graphicsProfiles,graphicsProfile,graphicsPixelRatio,createGraphicsSettin
 import {applyGraphicsProfile} from '../dist/graphics-renderer.mjs';
 import {createGraphicsViewport,createGraphicsLifecycle} from '../dist/graphics-lifecycle.mjs';
 import {cameraNear,cameraFar} from '../dist/render-depth.mjs';
+import {createCinemaSlideshow} from '../dist/cinema-slideshow.mjs';
 
 const flowURL=new URL('./check-time-travel-flow.mjs',import.meta.url),flowSource=await readFile(flowURL,'utf8');
 const boundary='// Exercise the actual URL/embedded-start bootstrap';
@@ -68,13 +69,14 @@ try{
  for(const profile of graphicsProfiles){
   let resize,worldBuilds=0,lightingCalls=0,graphicsAvailable,released=0,progressSaves=0,damageSaves=0,fallbacks=0;
   const clock=timers(),nodes=new Map();
-  const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',complete:false,naturalWidth:0,addEventListener(){}});return nodes.get(id)};
+  const node=id=>{if(!nodes.has(id))nodes.set(id,{...target(),hidden:false,textContent:'',complete:false,naturalWidth:0,naturalHeight:0});return nodes.get(id)};
   const classes=new Set();
   const e={T:{...T,WebGLRenderer:Renderer},canvas:{...target(),clientWidth:1024,clientHeight:620,width:300,height:150},window:{...target(),devicePixelRatio:2,visualViewport:target()},
    renderer:null,scene:null,camera:null,modernWorld:null,bikeWorld:null,showBike:null,model:null,motors:null,rampModel:null,executiveLift:null,wilderness:null,encinoOakModel:null,retrowaveEnvironment:null,applyLighting:null,
    ready:false,dirty:false,finishChoice:{value:'brick'},timeChoice:{value:'day'},towerLiftY:0,cameraNear,cameraFar,
    graphicsSettings:{profile:()=>profile,refresh(state){graphicsAvailable=state.available}},applyGraphicsProfile,graphicsPixelRatio,
-   graphicsViewport:null,graphicsLifecycle:null,usingStillViews:false,prevTime:0,performance:{now:()=>1234},
+   graphicsViewport:null,graphicsLifecycle:null,usingStillViews:false,cinemaSlideshow:null,prevTime:0,performance:{now:()=>1234},
+   createCinemaSlideshow:args=>createCinemaSlideshow({...args,createImage:()=>({...target(),complete:false,naturalWidth:0,naturalHeight:0})}),
    createGraphicsViewport:args=>createGraphicsViewport({...args,setTimer:clock.set,clearTimer:clock.clear}),
    createGraphicsLifecycle:args=>createGraphicsLifecycle({...args,setTimer:clock.set,clearTimer:clock.clear}),
    releaseMovement(){released++},progress:{flush(){progressSaves++}},worldDamage:{flush(){damageSaves++}},
@@ -152,7 +154,7 @@ for(const available of [true,false]){
  h.flow.openPanel('help');assert.equal(h.get('graphics-content').hidden,true);
  checks.push('Production HUD open/change/close at 3D available='+available);
 }
-const sources=['dist/graphics-settings.mjs','dist/graphics-renderer.mjs','dist/graphics-lifecycle.mjs','dist/walk.mjs','dist/render-depth.mjs'];
+const sources=['dist/graphics-settings.mjs','dist/graphics-renderer.mjs','dist/graphics-lifecycle.mjs','dist/walk.mjs','dist/render-depth.mjs','dist/cinema-slideshow.mjs','dist/cinema-slides-data.mjs'];
 const hashes=Object.fromEntries(await Promise.all(sources.map(async name=>[name,createHash('sha256').update(await readFile(new URL('../'+name,import.meta.url))).digest('hex')])));
 const receipt={status:'PASS',cases:checks.length,checks,sourceHashes:hashes,limits:['Renderer adapter tests state and avoided allocations, not actual GPU frame rate.']};
 const out=process.argv[2];if(out)await writeFile(out,JSON.stringify(receipt,null,2)+'\n');

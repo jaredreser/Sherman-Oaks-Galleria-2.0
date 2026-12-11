@@ -9,7 +9,15 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Sharper storefront artwork and period advertisements (release 158)
+## Current update: Pacific Four screen slideshow (release 159)
+
+- `cinema-slideshow.mjs` drives the existing `showProjection` callback from the live animation loop. The original DOM `projected-title` image starts an eleven-picture, five-seconds-per-picture sequence, followed by `cinemaSlides` in supplied order. One loop takes 55 active seconds. The existing auditorium canvas, geometry and GPU texture are reused.
+- `cinema-slides-data.mjs` and ten local `cinema-slides/*.webp` files retain all supplied image bounds and native dimensions. Both floor plans are lossless; photo/collage files use quality88 WebP. New assets total 531,110 bytes. `tools/build-cinema-slides.py`, `cinema-slides-159-sources.json` and `cinema-slides-159.json` record full source hashes, ordering and compression.
+- The player caches the ten added images, pauses inactive playback and keeps the last valid picture when a scheduled image is unavailable. Late arrivals wait for their next scheduled slot. No independent interval or new screen texture is added. The two classic eras share the sequence; modern/wilderness playback is inactive.
+- `tools/build-preview.mjs` embeds `cinema-slides` images. The native exporter now paints the existing opening title by default in the classic auditorium and accepts an optional final slide index for review. The actual production projection preview helper checks all eleven full-image placements on the one screen canvas.
+- The [release receipt](tools/reference/cinema-slideshow-159-checks.json) and [preview](tools/reference/cinema-slideshow-159-preview.jpg) record timing, loading/pause/resource behavior, preserved movie tickets and screen portal, projection review and native scene views. Geometry and the original title image remain unchanged. Native lighting is approximate; physical-device frame rate is unmeasured.
+
+## Previous update: Sharper storefront artwork and period advertisements (release 158)
 
 - `window-artwork.mjs` provides bounded window-only texture pages for enlarged printed fronts. `store-windows.mjs` uses one deterministic selection plan for the actual panes in both eras, retaining unique Sam Goody/Licorice album assignments and the existing package shapes. Shelf artwork remains in the existing 2040-square atlas. Original source-image callbacks repaint the fixed window cells; switching eras does not allocate new pages.
 - `window-cover-data.mjs` supplies 25 original fronts: 16 unique album covers, eight comics and the surviving early Software Etc. Castlevania box. Two compact source sheets in `window-art/` retain 508-pixel fronts where the originals support them. The supplied NES photo is corrected at its native crop detail. `tools/build-window-covers.mjs`, `window-covers-158-sources.json` and `window-covers-158.json` reproduce and document these assets.

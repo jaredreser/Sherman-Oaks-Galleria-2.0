@@ -72,6 +72,7 @@ import {buildMall} from './architecture.mjs';
 import {modernPlaces,modernBuildings,modernSiteBounds,modernSurfaces,modernStairs,modernFountain,modernRotunda,modernCourtyards,modernCanopies,modernSourcePoint,modernFloorHeights,modernSiteObstacle} from './modern-galleria-plan.mjs';
 import {world,grid,RISE,arcadeForEra,outer,holes,blocksForEra,inside,retailRooms,retailRoomActive,places,placeName,placeForEra,suiteName,heightAt,baseHeightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
+import {createCinemaSlideshow} from './cinema-slideshow.mjs';
 import {carContains,carBody,canEnterCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower,slideAlongObstacles} from './driving.mjs';
 import {flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from './delorean-flight.mjs';
 import {groundCameraSolidHeight,cameraStreetFixture} from './car-camera-clearance.mjs';
@@ -180,7 +181,7 @@ function updateProgress(time){
  }
  if(time>=nextProgressPaint){nextProgressPaint=time+1000;progressUI.render(progress.snapshot());roofMixtape.update();carMixtape.update()}
 }
-window.addEventListener('pagehide',()=>{progress.flush();worldDamage.flush()});
+window.addEventListener('pagehide',()=>{cinemaSlideshow?.pause();progress.flush();worldDamage.flush()});
 window.addEventListener('blur',()=>{progress.flush();worldDamage.flush()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){progress.flush();worldDamage.flush()}});
 const wheel=createWheelWalk(),sound=createMallSound($('soundtrack'));
@@ -568,7 +569,7 @@ function advanceGymRope(dt){
 }
 $('gym-rope-action').onclick=useGymRope;
 let x=0,z=0,y=0,yaw=0,pitch=0,mapLevel=0,dirty=true,renderer,camera,scene,modernWorld,wilderness,encinoOakModel,applyLighting,retrowaveEnvironment,model,lastArcadeFrame=-1,ready=false,first=true;
-let graphicsViewport=null,graphicsLifecycle=null,usingStillViews=false;
+let graphicsViewport=null,graphicsLifecycle=null,usingStillViews=false,cinemaSlideshow=null;
 window.addEventListener('galleria:billboard-texture',()=>{dirty=true});
 window.addEventListener('galleria:stock-artwork',()=>{
  dirty=true;
@@ -1776,7 +1777,7 @@ root.addEventListener('keydown',e=>{if(panel.open||e.ctrlKey||e.metaKey||e.altKe
 window.addEventListener('keyup',e=>{keys.delete(e.code);tapSpeeds.release(e.code);updateMovementPace()});
 function releaseMovement(){keys.clear();held.clear();buttonHolds.clear();tapSpeeds.reset();wheel.clear();lookGesture.cancel();pointer=null;strafeMouse=false;updateMovementPace()}
 window.addEventListener('blur',releaseMovement);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseMovement()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseMovement();cinemaSlideshow?.pause()}});
 const walkingKeys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown'];
 canvas.addEventListener('wheel',event=>{
  if(!ready||towerRide||boothReturn||gymRope.active()||driving>=0||bike.active()||panel.open||event.ctrlKey||event.metaKey||event.altKey||!event.deltaY||Math.abs(event.deltaX)>Math.abs(event.deltaY))return;
@@ -1810,7 +1811,7 @@ function step(dx,dz){
 }
 function graphicsContextLost(){return graphicsLifecycle?.paused||renderer?.getContext?.().isContextLost?.()===true}
 function pauseGraphics(){
- ready=false;releaseMovement();graphicsViewport?.pause();progress.flush();worldDamage.flush();
+ ready=false;releaseMovement();cinemaSlideshow?.pause();graphicsViewport?.pause();progress.flush();worldDamage.flush();
 }
 function showGraphicsRecovery(state){
  const {phase}=state;
@@ -1843,10 +1844,7 @@ function initialise(){
  createLosEncinosPark(scene).group.userData.noWorldDamage=true;
  encinoOakModel=createEncinoOak(scene);encinoOakModel.group.userData.noWorldDamage=true;
  retrowaveEnvironment=createRetrowaveEnvironment(scene);
- const projection=$('projected-title');
- const lightScreen=()=>{model.showProjection(projection);dirty=true};
- if(projection.complete&&projection.naturalWidth)lightScreen();
- else projection.addEventListener('load',lightScreen,{once:true});
+ cinemaSlideshow=createCinemaSlideshow({titleImage:$('projected-title'),showProjection:image=>model.showProjection(image)});
  changeFinish(finishChoice.value,true);ready=true;
  if(document.fonts){
   Promise.allSettled(shopFontFamilies.map(family=>document.fonts.load('72px "'+family+'"'))).then(()=>{
@@ -1948,7 +1946,10 @@ function lightingArea(gx,gz){
 }
 let prevTime=0;
 function tick(time){
- requestAnimationFrame(tick);if(!ready||document.hidden||graphicsContextLost())return;
+ requestAnimationFrame(tick);
+ const graphicsActive=ready&&!document.hidden&&!graphicsContextLost();
+ if(cinemaSlideshow?.advance(time,graphicsActive&&!inWilderness()&&!in2000s()&&!panel.open))dirty=true;
+ if(!graphicsActive)return;
  const dt=Math.min(.05,Math.max(0,(time-prevTime)/1000));prevTime=time;
  if(panel.open&&!$('tribute-content').hidden)return;
  advanceTowerRide(dt);
@@ -2072,6 +2073,7 @@ window.addEventListener('hashchange',()=>{
 function openStillViews(){
  if(usingStillViews)return;
  usingStillViews=true;ready=false;graphicsLifecycle?.dispose();graphicsViewport?.dispose();graphicsSettings.refresh({available:false});
+ cinemaSlideshow?.dispose();cinemaSlideshow=null;
  const sheet=new Image(),still=$('store-still'),notice=$('loading');
  const views=['elevator-court','inside-comic-city','inside-kb-toys','inside-foot-locker','inside-millers-outpost',
   'inside-software-etc','inside-metropolis-clothing','inside-sam-goody','inside-radio-shack',
