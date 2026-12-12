@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 // Exterior-only retail parcels in Jared's compressed game geography. Horizontal
 // coordinates use the .31 m tracing grid; elevations, widths and radii are metres.
 const M=.31,freeze=Object.freeze,point=p=>freeze([...p]),rect=b=>freeze([...b]);
@@ -95,13 +96,13 @@ export const northRetailOutlines=freeze(northRetailSites.map(s=>s.buildingOutlin
 const siteAt=(x,z,margin=0)=>northRetailSites.find(s=>inside(x,z,s.lot,margin)||s.driveways.some(b=>inside(x,z,b,margin)));
 export const northRetailContains=(x,z,margin=0)=>!!siteAt(x,z,margin);
 export const northRetailReservedAt=northRetailContains;
-function solidsAt(site,x,z,margin=0){
- return site.solids.filter(s=>inside(x,z,s.bounds,margin/M)).concat(site.roundSolids.filter(s=>Math.hypot(x-s.p[0],z-s.p[1])*M<s.radius+margin));
+function solidsAt(site,x,z,margin=0,vehicle=false){
+ return collisionParts(site.solids,vehicle).filter(s=>inside(x,z,s.bounds,margin/M)).concat(collisionParts(site.roundSolids,vehicle).filter(s=>Math.hypot(x-s.p[0],z-s.p[1])*M<s.radius+margin));
 }
-export function northRetailGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.10){
- const site=siteAt(x,z,margin/M);return !!site&&solidsAt(site,x,z,margin).some(s=>overlap(y,bodyHeight,s.bottom,s.top));
+export function northRetailGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.10,vehicle=false){
+ const site=siteAt(x,z,margin/M);return !!site&&solidsAt(site,x,z,margin,vehicle).some(s=>overlap(y,bodyHeight,s.bottom,s.top));
 }
-export const northRetailVehicleBlocked=(x,z,y=0,bodyHeight=1.55)=>northRetailGroundBlocked(x,z,y,bodyHeight,.035);
+export const northRetailVehicleBlocked=(x,z,y=0,bodyHeight=1.55)=>northRetailGroundBlocked(x,z,y,bodyHeight,.035,true);
 export function northRetailRoofHeight(x,z){
  const site=siteAt(x,z);if(!site)return undefined;
  const tops=site.roofs.filter(r=>inside(x,z,r.bounds)).map(r=>r.height);
@@ -113,15 +114,15 @@ export function northRetailHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,ma
  const site=siteAt(x,z,margin/M);if(!site||!Number.isFinite(previous))return undefined;
  const step=vehicle?.56:.46,roof=northRetailRoofHeight(x,z);
  if(roof!==undefined&&Math.abs(previous-roof)<=step)
-  return northRetailGroundBlocked(x,z,roof,bodyHeight,margin)?null:roof;
- if(northRetailGroundBlocked(x,z,previous,bodyHeight,margin))return null;
+  return northRetailGroundBlocked(x,z,roof,bodyHeight,margin,vehicle)?null:roof;
+ if(northRetailGroundBlocked(x,z,previous,bodyHeight,margin,vehicle))return null;
  return Math.abs(previous)<=step?0:null;
 }
-export function northRetailFlightHeight(x,z){
+export function northRetailFlightHeight(x,z,{vehicle=false}={}){
  const site=siteAt(x,z);if(!site)return undefined;
- const solids=solidsAt(site,x,z);return solids.length?Math.max(...solids.map(s=>s.top)):0;
+ const solids=solidsAt(site,x,z,0,vehicle);return solids.length?Math.max(...solids.map(s=>s.top)):0;
 }
-export function northRetailCeiling(x,z,floor=0){
+export function northRetailCeiling(x,z,floor=0,{vehicle=false}={}){
  const site=siteAt(x,z);if(!site)return Infinity;
- return Math.min(Infinity,...solidsAt(site,x,z).filter(s=>s.top>floor+.05).map(s=>s.bottom));
+ return Math.min(Infinity,...solidsAt(site,x,z,0,vehicle).filter(s=>s.top>floor+.05).map(s=>s.bottom));
 }

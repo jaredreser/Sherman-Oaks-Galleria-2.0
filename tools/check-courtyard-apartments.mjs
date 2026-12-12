@@ -121,7 +121,7 @@ if(enabled('geometry')){
  // actual rendered geometry, preserving their clearance to the new parcel.
  const palmRoot=buildDistrictPalms({parent:new T.Group(),at});
  for(const p of districtPalms.filter(p=>p.p[0]>570&&p.p[0]<810&&p.p[1]>-1230&&p.p[1]<-1000)){
-  const mesh=palmRoot.children.find(c=>c.name==='District palms · '+p.style+' crowns'),index=districtPalms.filter(q=>q.style===p.style).indexOf(p),m=new T.Matrix4();mesh.getMatrixAt(index,m);mesh.geometry.computeBoundingBox();
+  const mesh=palmRoot.children.find(c=>c.name==='District palms · '+p.style+' crowns'&&c.userData.palmIds.includes(p.id)),index=mesh.userData.palmIds.indexOf(p.id),m=new T.Matrix4();mesh.getMatrixAt(index,m);mesh.geometry.computeBoundingBox();
   const b=mesh.geometry.boundingBox.clone().applyMatrix4(m),grid=[b.min.x/SCALE+150,b.min.z/SCALE+195,b.max.x/SCALE+150,b.max.z/SCALE+195];
   assert(!overlaps(grid,site.bounds),'Existing rendered palm crown overlaps the new parcel '+p.id);
  }

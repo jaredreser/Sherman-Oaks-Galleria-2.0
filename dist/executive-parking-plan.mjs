@@ -76,7 +76,7 @@ function onEdge(u,v,margin,onGround){
 // A distinct support/clearance query prevents the old solid-building proxy
 // from filling the visible open decks. Cars sample their own footprint and
 // pass a smaller point margin; pedestrians receive a body-width allowance.
-export function executiveParkingHeight(x,z,previous,{bodyHeight=1.64,margin=.34}={}){
+export function executiveParkingHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=.34}={}){
  const [u,v]=local(x,z),onGround=Math.abs(previous)<.34;
  // The actual west gate is open at ground level. Its apron joins ordinary
  // terrain without extending any upper floor beyond the footprint.
@@ -84,12 +84,12 @@ export function executiveParkingHeight(x,z,previous,{bodyHeight=1.64,margin=.34}
   if(u>12.9&&u<gate.west+.01&&v>gate.north&&v<gate.south)return onGround?0:undefined;
   return undefined;
  }
- if(onEdge(u,v,margin,onGround)||previous<roof-.05&&columnAt(u,v,margin)||rampSideBlocked(u,v,previous,bodyHeight,margin))return null;
+ if(!vehicle&&onEdge(u,v,margin,onGround)||previous<roof-.05&&columnAt(u,v,margin)||!vehicle&&rampSideBlocked(u,v,previous,bodyHeight,margin))return null;
  const inRamp=within(u,v,ramp),rampEdge=Math.min(Math.abs(u-ramp.west),Math.abs(u-ramp.east));
  if(inRamp){
   const slope=slopeAt(v);
   if(onGround&&slope-ramp.thickness>=bodyHeight+.045)return 0;
-  if(rampEdge<margin+.11)return null;
+  if(!vehicle&&rampEdge<margin+.11)return null;
   const flight=Math.round((previous-slope)/rise),h=flight*rise+slope;
   if(flight<0||flight>=decks-1||Math.abs(h-previous)>.34)return null;
   return h+bodyHeight<executiveParkingCeiling(x,z,h)+.015?h:null;
@@ -98,8 +98,8 @@ export function executiveParkingHeight(x,z,previous,{bodyHeight=1.64,margin=.34}
  // its unused northern ramp entrance, leaving the arriving south end open.
  const level=Math.round(previous/rise),atLevel=level>=0&&level<decks&&Math.abs(previous-level*rise)<.34;
  if(!atLevel)return null;
- if(level&&v>=ramp.north&&v<=ramp.south&&rampEdge<margin+.13)return null;
- if(level===decks-1&&u>=ramp.west-margin&&u<=ramp.east+margin&&Math.abs(v-ramp.north)<margin+.13)return null;
+ if(!vehicle&&level&&v>=ramp.north&&v<=ramp.south&&rampEdge<margin+.13)return null;
+ if(!vehicle&&level===decks-1&&u>=ramp.west-margin&&u<=ramp.east+margin&&Math.abs(v-ramp.north)<margin+.13)return null;
  const h=level*rise;
  return h+bodyHeight<executiveParkingCeiling(x,z,h)+.015?h:null;
 }
@@ -121,9 +121,10 @@ export function executiveParkingCeiling(x,z,floor){
  return ceiling;
 }
 
-export function executiveParkingSolidHeight(x,z){
+export function executiveParkingSolidHeight(x,z,{vehicle=false}={}){
  const [u,v]=local(x,z);if(!contains(u,v))return undefined;
  let top=within(u,v,ramp)?(decks-2)*rise+slopeAt(v):roof;
+ if(vehicle)return top;
  if(onEdge(u,v,.04,false))top=Math.max(top,roof+.91);
  if(v>=ramp.north&&v<=ramp.south&&Math.min(Math.abs(u-ramp.west),Math.abs(u-ramp.east))<.15)top=Math.max(top,roof+.69);
  if(u>=ramp.west&&u<=ramp.east&&Math.abs(v-ramp.north)<.14)top=Math.max(top,roof+.69);

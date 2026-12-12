@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 // The supplied apartment photographs, fitted to the clear parcel north of the
 // college approach. Horizontal coordinates are .31 m units; +z faces south.
 // The same hard parts supply the renderer, walking, driving and roof support.
@@ -131,27 +132,27 @@ export function courtyardRoofFaces(r){
  return [[[w,h,n],[e,h,n],[x,t,a]],[[e,h,n],[e,h,s],[x,t,b],[x,t,a]],[[e,h,s],[w,h,s],[x,t,b]],[[w,h,s],[w,h,n],[x,t,a],[x,t,b]]];
 }
 function segmentDistance(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz,t=l?Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/l)):0;return{distance:Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)*M,t};}
-function partsAt(x,z,margin=0){const parts=[],m=margin/M;
- for(const s of solids)if(inside(x,z,s.bounds,m))parts.push(s);
+function partsAt(x,z,margin=0,vehicle=false){const parts=[],m=margin/M;
+ for(const s of collisionParts(solids,vehicle))if(inside(x,z,s.bounds,m))parts.push(s);
  for(const r of roofs)if(r.kind==='hip'&&inside(x,z,r.bounds)){const top=courtyardRoofPlaneHeight(r,x,z);parts.push({base:top-r.thickness,top});}
- for(const b of beams){const d=segmentDistance(x,z,b.a,b.b);if(d.distance>b.radius+margin)continue;
+ for(const b of collisionParts(beams,vehicle)){const d=segmentDistance(x,z,b.a,b.b);if(d.distance>b.radius+margin)continue;
   if(b.a[0]===b.b[0]&&b.a[1]===b.b[1])parts.push({base:Math.min(b.ay,b.by),top:Math.max(b.ay,b.by)});
   else{const y=b.ay+(b.by-b.ay)*d.t;parts.push({base:y-b.radius,top:y+b.radius});}
  }return parts;
 }
 export function courtyardGroundHeight(x,z){return inside(x,z,court)||inside(x,z,entranceBounds)?.64:inside(x,z,entryPath)?.02:0;}
 export function courtyardTreeBlocked(x,z,y=0,bodyHeight=1.64,margin=.12){return trees.some(t=>Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius+margin&&y<t.stemHeight+(t.base||0)&&y+bodyHeight>(t.base||0));}
-export function courtyardGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12){return ownedAt(x,z,margin/M)&&(partsAt(x,z,margin).some(s=>y<s.top-.035&&y+bodyHeight>s.base+.015)||courtyardTreeBlocked(x,z,y,bodyHeight,margin));}
-export function courtyardHeight(x,z,previous,{bodyHeight=1.64,margin=.12,step=.34}={}){
+export function courtyardGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12,vehicle=false){return ownedAt(x,z,margin/M)&&(partsAt(x,z,margin,vehicle).some(s=>y<s.top-.035&&y+bodyHeight>s.base+.015)||!vehicle&&courtyardTreeBlocked(x,z,y,bodyHeight,margin));}
+export function courtyardHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=.12,step=.34}={}){
  if(!ownedAt(x,z,margin/M))return undefined;
- const candidates=[courtyardGroundHeight(x,z),...solids.filter(s=>s.support&&inside(x,z,s.bounds,s.finish==='step'?margin/M:0)).map(s=>s.top),...roofs.filter(r=>r.kind==='hip'&&inside(x,z,r.bounds)).map(r=>courtyardRoofPlaneHeight(r,x,z))]
+ const candidates=[courtyardGroundHeight(x,z),...collisionParts(solids,vehicle).filter(s=>s.support&&inside(x,z,s.bounds,s.finish==='step'?margin/M:0)).map(s=>s.top),...roofs.filter(r=>r.kind==='hip'&&inside(x,z,r.bounds)).map(r=>courtyardRoofPlaneHeight(r,x,z))]
   .filter(h=>Math.abs(previous-h)<=step).sort((a,b)=>b-a);
- for(const h of candidates)if(!courtyardGroundBlocked(x,z,h,bodyHeight,margin))return h;
- return courtyardGroundBlocked(x,z,previous,bodyHeight,margin)?null:undefined;
+ for(const h of candidates)if(!courtyardGroundBlocked(x,z,h,bodyHeight,margin,vehicle))return h;
+ return courtyardGroundBlocked(x,z,previous,bodyHeight,margin,vehicle)?null:undefined;
 }
 export function courtyardRoofHeight(x,z){const a=roofs.filter(r=>inside(x,z,r.bounds));return a.length?Math.max(...a.map(r=>courtyardRoofPlaneHeight(r,x,z))):undefined;}
-export function courtyardFlightHeight(x,z,{ignoreTrees=false}={}){
- if(!ownedAt(x,z))return undefined;let h=Math.max(courtyardGroundHeight(x,z),...partsAt(x,z).map(s=>s.top));
- if(!ignoreTrees)for(const t of trees)if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius)h=Math.max(h,t.stemHeight+(t.base||0));return h;
+export function courtyardFlightHeight(x,z,{ignoreTrees=false,vehicle=false}={}){
+ if(!ownedAt(x,z))return undefined;let h=Math.max(courtyardGroundHeight(x,z),...partsAt(x,z,0,vehicle).map(s=>s.top));
+ if(!ignoreTrees&&!vehicle)for(const t of trees)if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius)h=Math.max(h,t.stemHeight+(t.base||0));return h;
 }
-export function courtyardCeiling(x,z,floor=0){return !ownedAt(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z).filter(s=>s.top>floor+.05).map(s=>s.base));}
+export function courtyardCeiling(x,z,floor=0,{vehicle=false}={}){return !ownedAt(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z,0,vehicle).filter(s=>s.top>floor+.05).map(s=>s.base));}

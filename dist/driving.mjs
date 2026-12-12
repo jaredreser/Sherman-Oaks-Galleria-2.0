@@ -1,5 +1,4 @@
 import {cornerOfficeGroundBlocked} from './ventura-office-corners-plan.mjs';
-import {junctionSolidHeight} from './ventura-junction-plan.mjs';
 import {deloreanHome} from './delorean.mjs';
 import {airwolfHome} from './airwolf-plan.mjs';
 import {movieVehicleHomes} from './movie-vehicles-plan.mjs';
@@ -10,8 +9,8 @@ import {SCALE,RISE,heightAt,outer,inside} from './plan.mjs';
 import {boulevard,inRect,streetCars,anchorBounds,districtBuildings,pointInOutline,plazaBounds,plazaLink,plazaStairs} from './district-plan.mjs';
 import {sceneryBuildingBounds} from './district-scenery.mjs';
 import {modernBuildings,modernInside,modernPlaza,modernStairs} from './modern-galleria-plan.mjs';
-import {freewayVehicleHeight,westPoint,westHeading} from './freeway-plan.mjs';
-import {onBoulevard,onSepulveda,hayvenhurstPostBlocks} from './road-grid.mjs';
+import {freewayVehicleHeight,freewayDeckHeight,westPoint,westHeading} from './freeway-plan.mjs';
+import {onBoulevard} from './road-grid.mjs';
 import {regionalBounds,regionalRoadHeight,pointNearRiver} from './regional-roads-plan.mjs';
 import {regionalAccessHeight} from './regional-access-plan.mjs';
 import {basinHeightAt,basinDamSurfaceAt,basinDamFootprintHeight,basinDamTransition,basinDamLaunchAt,basinDamRaisedHeight,basinDamCeiling} from './sepulveda-basin-plan.mjs';
@@ -19,7 +18,7 @@ import {lowerParking,lowerPlazaHeight,onParkingDrive,lowerCars,parkingDrive,lowe
 import {sepulvedaParking,coveredSepulvedaParking} from './sepulveda-parking-plan.mjs';
 import {northGarageBounds,northGarageHeight,northRoofLaunch} from './north-parking.mjs';
 import {northLinkHeight,garageDeckRise} from './north-garage-stairs.mjs';
-import {toggleFlight,advanceFlight,flightSolidHeight,rotorClear} from './delorean-flight.mjs';
+import {toggleFlight,advanceFlight,vehicleSolidHeight as flightSolidHeight,rotorClear} from './delorean-flight.mjs';
 import {airportGroundBlocked} from './van-nuys-airport-plan.mjs';
 import {imperialRooftopHeight,imperialRooftopCeiling} from './imperial-rooftop-plan.mjs';
 import {wildernessHeightAt} from './wilderness.mjs';
@@ -34,7 +33,6 @@ import {montanaVanSpec,montanaBankVehicleBlocked} from './montana-bank-plan.mjs'
 import {executiveParkingHeight,executiveParkingCeiling,executiveParkedCars} from './executive-parking-plan.mjs';
 import {neighborhoodGroundBlocked} from './neighborhood-infill-plan.mjs';
 import {genestaParkVehicleBlocked} from './genesta-park-plan.mjs';
-import {encinoOakVehicleBlocked} from './encino-oak-plan.mjs';
 import {northRetailHeight,northRetailCeiling} from './north-retail-plan.mjs';
 import {twentyVideoHeight,twentyVideoCeiling} from './twenty-video-plan.mjs';
 import {losEncinosParkContains,losEncinosParkHeight,losEncinosCeiling} from './los-encinos-plan.mjs';
@@ -44,13 +42,12 @@ import {apartmentHeight,apartmentCeiling} from './sepulveda-apartments-plan.mjs'
 import {southernHouseHeight,southernHouseCeiling} from './hayvenhurst-house-plan.mjs';
 import {ranchHeight,ranchCeiling} from './hayvenhurst-ranch-plan.mjs';
 import {endHouseHeight,endHouseCeiling} from './hayvenhurst-end-house-plan.mjs';
-import {isHayvenhurstRevealed,hayvenhurstHouseIds,hayvenhurstMailboxBlocked} from './hayvenhurst-reveal.mjs';
+import {isHayvenhurstRevealed,hayvenhurstHouseIds} from './hayvenhurst-reveal.mjs';
 import {easternHouseHeight,easternHouseCeiling} from './eastern-house-plan.mjs';
 import {airportHouseHeight,airportHouseCeiling} from './airport-house-plan.mjs';
 import {newcastleHeight,newcastleCeiling} from './newcastle-towers-plan.mjs';
 import {courtyardHeight,courtyardCeiling} from './courtyard-apartments-plan.mjs';
 import {scatteredHouseHeight} from './scattered-houses-plan.mjs';
-import {districtPalmGroundBlocked} from './district-palms-plan.mjs';
 import {station76VehicleBlocked} from './ventura-76-plan.mjs';
 import {churchVehicleBlocked} from './st-cyril-plan.mjs';
 import {mcgeesVehicleBlocked} from './mcgees-storage-plan.mjs';
@@ -224,14 +221,11 @@ function groundBuilding(x,z,modern){
 // x and z use the original tracing grid. Heights, velocities and car dimensions use metres.
 function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=false,bodyHeight=defaultBody.height,ignoreRamp=false,ignoreDamLaunch=false,ignoreBleacher=null){
  if(blocked(x,z,wilderness?0:previous))return null;
- if(encinoOakVehicleBlocked(x,z,previous,bodyHeight,wilderness?'wilderness':modern?'modern':'brick'))return null;
  if(losEncinosParkContains(x,z)){
-  if(!wilderness&&districtPalmGroundBlocked(x,z,previous,bodyHeight,.04))return null;
   return losEncinosParkHeight(x,z,previous,{vehicle:true,bodyHeight})??null;
  }
- if(wilderness)return wildernessHeightAt(x,z);
+ if(wilderness)return wildernessHeightAt(x,z,previous,{vehicle:true,bodyHeight});
  if(!inRect(x,z,regionalBounds))return null;
- if(hayvenhurstMailboxBlocked(x,z,previous,bodyHeight,.16))return null;
  const ramp=ignoreRamp?undefined:vehicleRamp.heightAt(x,z,previous,{vehicle:true});
  if(ramp!==undefined)return ramp;
  const passage=worldDamage.floorAt(x,z,previous,{height:bodyHeight,maxStep:.34});
@@ -242,7 +236,7 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  // The retained studio tower has a real 49.60 m deck. The shared roof plan
  // rejects its service block, parapets and display before generic roof
  // support can mistake an obstacle's top for an adjacent drivable surface.
- const imperialRoof=imperialRooftopHeight(x,z,previous,{bodyHeight,margin:.16});
+ const imperialRoof=imperialRooftopHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(imperialRoof!==undefined)return existingSurface(imperialRoof,false);
  const retail=northRetailHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(retail!==undefined)return existingSurface(retail,false);
@@ -252,23 +246,23 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  if(college!==undefined)return existingSurface(college,false);
  const fashion=fashionSquareHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(fashion!==undefined)return existingSurface(fashion,false);
- const apartments=apartmentHeight(x,z,previous,{bodyHeight,margin:.16});
+ const apartments=apartmentHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(apartments!==undefined)return existingSurface(apartments,false);
  if(isHayvenhurstRevealed()){
-  const southernHouse=southernHouseHeight(x,z,previous,{bodyHeight,margin:.16});
+  const southernHouse=southernHouseHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
   if(southernHouse!==undefined)return existingSurface(southernHouse,false);
-  const ranch=ranchHeight(x,z,previous,{bodyHeight,margin:.16});
+  const ranch=ranchHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
   if(ranch!==undefined)return existingSurface(ranch,false);
   const endHouse=endHouseHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
   if(endHouse!==undefined)return existingSurface(endHouse,false);
  }
- const easternHome=easternHouseHeight(x,z,previous,{bodyHeight,margin:.16});
+ const easternHome=easternHouseHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(easternHome!==undefined)return existingSurface(easternHome,false);
- const airportHome=airportHouseHeight(x,z,previous,{bodyHeight,margin:.16});
+ const airportHome=airportHouseHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(airportHome!==undefined)return existingSurface(airportHome,false);
- const newcastle=newcastleHeight(x,z,previous,{bodyHeight,margin:.16});
+ const newcastle=newcastleHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(newcastle!==undefined)return existingSurface(newcastle,false);
- const courtyard=courtyardHeight(x,z,previous,{bodyHeight,margin:.16});
+ const courtyard=courtyardHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(courtyard!==undefined)return existingSurface(courtyard,false);
  const residential=scatteredHouseHeight(x,z,previous,{bodyHeight,step:.34});
  if(residential!==undefined)return existingSurface(residential,false);
@@ -279,15 +273,19 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  const regional=regionalRoadHeight(x,z,previous,true);
  if(regional!==undefined)return existingSurface(regional);
  const highway=freewayVehicleHeight(x,z,previous,bodyHeight);
- if(highway!==undefined)return existingSurface(highway);
+ if(highway!==undefined){
+  // The river is traversable below the visible freeway bridge. Its real
+  // underside still limits tall vehicles; retaining fill elsewhere is solid.
+  if(highway===null&&pointNearRiver(x,z)&&Math.abs(previous)<.4&&bodyHeight+.05<freewayDeckHeight(z)-.888)return existingSurface(0);
+  return existingSurface(highway);
+ }
  const regionalAccess=regionalAccessHeight(x,z,previous,{vehicle:true,bodyHeight});
  if(regionalAccess!==undefined)return existingSurface(regionalAccess);
  const basin=basinHeightAt(x,z,previous,{vehicle:true,bodyHeight,ignoreLaunch:ignoreDamLaunch});
  if(basin!==undefined)return existingSurface(basin);
- if(pointNearRiver(x,z)&&!onSepulveda(x,z))return passage??null;
- const executiveGarage=executiveParkingHeight(x,z,previous,{bodyHeight,margin:.16});
+ const executiveGarage=executiveParkingHeight(x,z,previous,{vehicle:true,bodyHeight,margin:.16});
  if(executiveGarage!==undefined)return existingSurface(executiveGarage);
- const garage=northGarageHeight(x,z,previous);
+ const garage=northGarageHeight(x,z,previous,{vehicle:true});
  if(garage!==undefined)return existingSurface(garage);
  // A jump can land on an actual roof. Only an adjacent matching surface can
  // sustain that altitude; this never lifts a ground car onto a building.
@@ -306,25 +304,27 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  // and the clear space beneath higher flights remain ordinary ground.
  const stair=northLinkHeight(x,z,previous);
  if(stair===null||typeof stair==='number'&&stair>0)return passage??null;
- const liberace=liberaceSurfaceHeight(x,z,previous);
+ const liberace=liberaceSurfaceHeight(x,z,previous,{vehicle:true});
  if(liberace!==undefined)return existingSurface(liberace);
- const hayvenhurst=hayvenhurstSurfaceHeight(x,z,previous,{vehicleHeight:bodyHeight});
+ const hayvenhurst=hayvenhurstSurfaceHeight(x,z,previous,{vehicleHeight:bodyHeight,vehicle:true});
  if(hayvenhurst!==undefined)return existingSurface(hayvenhurst);
- if(cornersVehicleBlocked(x,z,previous,bodyHeight)||hayvenhurstPostBlocks(x,z,previous)||previous<(junctionSolidHeight(x,z,true)??-Infinity))return passage??null;
+ if(cornersVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(mcgeesVehicleBlocked(x,z,previous,bodyHeight)||cadillacVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(billiardsVehicleBlocked(x,z,previous,bodyHeight)||blockbusterVehicleBlocked(x,z,previous,bodyHeight)||mulberryVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(station76VehicleBlocked(x,z,previous,bodyHeight)||churchVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
  if(ihopVehicleBlocked(x,z,previous,bodyHeight)||mcdonaldsVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
- if(gelsonsVehicleBlocked(x,z,previous,bodyHeight)||montanaBankVehicleBlocked(x,z,previous,bodyHeight)||neighborhoodGroundBlocked(x,z,previous,bodyHeight)||airportGroundBlocked(x,z,previous,bodyHeight))return passage??null;
+ if(gelsonsVehicleBlocked(x,z,previous,bodyHeight)||montanaBankVehicleBlocked(x,z,previous,bodyHeight)||neighborhoodGroundBlocked(x,z,previous,bodyHeight,true)||airportGroundBlocked(x,z,previous,bodyHeight,true))return passage??null;
  if(genestaParkVehicleBlocked(x,z,previous,bodyHeight))return passage??null;
- if(carWashGroundBlocked(x,z,previous)||previous+bodyHeight+.05>carWashCanopyCeiling(x,z))return passage??null;
- if(mobilGroundBlocked(x,z,previous)||previous+bodyHeight+.05>mobilCanopyCeiling(x,z)||laReinaVehicleBlocked(x,z,bodyHeight))return passage??null;
+ if(carWashGroundBlocked(x,z,previous,true)||previous+bodyHeight+.05>carWashCanopyCeiling(x,z,{vehicle:true}))return passage??null;
+ if(mobilGroundBlocked(x,z,previous,true)||previous+bodyHeight+.05>mobilCanopyCeiling(x,z)||laReinaVehicleBlocked(x,z,bodyHeight))return passage??null;
  if(castleParkVehicleBlocked(x,z)||fireStationVehicleBlocked(x,z))return passage??null;
- if(districtPalmGroundBlocked(x,z,previous,bodyHeight,.04))return passage??null;
  if(groundBuilding(x,z,modern))return passage??null;
  // Open ground is drivable by default. Low street curbs, sidewalks and grass
  // are continuous surfaces, while real buildings and elevated edges stay solid.
  return existingSurface(onBoulevard(x,z)?-.11:0);
+}
+export function vehicleGroundHeight(x,z,previous=0,{modern=false,wilderness=false,bodyHeight=defaultBody.height}={}){
+ return support(x,z,previous,clear,false,wilderness,modern,bodyHeight);
 }
 function beyondLip(x,z){
  return x>northRoofLaunch.lip&&z>northRoofLaunch.north&&z<northRoofLaunch.south;
@@ -336,8 +336,8 @@ function launchHeight(x){
 // Match the existing rendered parking slabs, ramp undersides and low headers.
 // Only taller custom bodies use this extra gate; ordinary cars keep their routes.
 function parkingCeiling(x,z,floor){
- let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor),northRetailCeiling(x,z,floor),twentyVideoCeiling(x,z,floor),losEncinosCeiling(x,z,floor),valleyCollegeCeiling(x,z,floor),fashionSquareCeiling(x,z,floor),apartmentCeiling(x,z,floor),easternHouseCeiling(x,z,floor),airportHouseCeiling(x,z,floor),newcastleCeiling(x,z,floor),courtyardCeiling(x,z,floor));
- if(isHayvenhurstRevealed())ceiling=Math.min(ceiling,southernHouseCeiling(x,z,floor),ranchCeiling(x,z,floor),endHouseCeiling(x,z,floor));
+ let ceiling=Math.min(executiveParkingCeiling(x,z,floor),imperialRooftopCeiling(x,z,floor,{vehicle:true}),northRetailCeiling(x,z,floor,{vehicle:true}),twentyVideoCeiling(x,z,floor,{vehicle:true}),losEncinosCeiling(x,z,floor),valleyCollegeCeiling(x,z,floor,{vehicle:true}),fashionSquareCeiling(x,z,floor,{vehicle:true}),apartmentCeiling(x,z,floor,{vehicle:true}),easternHouseCeiling(x,z,floor,{vehicle:true}),airportHouseCeiling(x,z,floor,{vehicle:true}),newcastleCeiling(x,z,floor,{vehicle:true}),courtyardCeiling(x,z,floor,{vehicle:true}));
+ if(isHayvenhurstRevealed())ceiling=Math.min(ceiling,southernHouseCeiling(x,z,floor,{vehicle:true}),ranchCeiling(x,z,floor,{vehicle:true}),endHouseCeiling(x,z,floor,{vehicle:true}));
  const damCeiling=basinDamCeiling(x,z);
  if(damCeiling>floor+.05)ceiling=Math.min(ceiling,damCeiling);
  const overhead=(bottom,top=bottom)=>{if(top>floor+.05)ceiling=Math.min(ceiling,bottom)};
@@ -351,7 +351,6 @@ function parkingCeiling(x,z,floor){
  }
  // South pedestrian header and north exit board from buildNorthArrival.
  if(Math.abs(x-116)*SCALE<=4.37&&Math.abs(z+80.33)*SCALE<=.08)overhead(2.165,2.695);
- if(Math.abs(x-138.5)*SCALE<=6.375&&Math.abs(z+148.55)*SCALE<=.065)overhead(1.465,2.175);
  if(floor<-.34){
   if(coveredSepulvedaParking(x,z))overhead(sepulvedaParking.ceiling,sepulvedaParking.roofTop);
   const d=parkingDrive;
@@ -363,7 +362,6 @@ function parkingCeiling(x,z,floor){
    overhead(-RISE+3.18);
    for(const beam of lowerCeilingBeams){
     if(z>=263&&z<=314&&Math.abs(x-beam)*SCALE<=.17)overhead(-RISE+2.85,-RISE+3.17);
-    for(const lamp of [273,298])if(Math.abs(x-beam-4)*SCALE<=.115&&Math.abs(z-lamp)*SCALE<=1.04)overhead(-RISE+2.9675,-RISE+3.09);
    }
   }
  }
@@ -395,7 +393,7 @@ function bodyGround(x,z,yaw,previous,blocked,offroad,wilderness=false,modern=fal
   if(onBleacher){
    const extension=valleyCollegeBleacherFootprintHeight(x,z,ground,px,pz);
    if(extension!==undefined)return blocked(px,pz,extension)||
-    valleyCollegeGroundBlocked(px,pz,extension,body.height,.16,onBleacher.id)&&!worldDamage.clears(px,pz,extension,body.height)?null:extension;
+    valleyCollegeGroundBlocked(px,pz,extension,body.height,.16,onBleacher.id,true)&&!worldDamage.clears(px,pz,extension,body.height)?null:extension;
   }
   // The nose may extend beyond the open high end while the wheels are still
   // climbing. Extend the slope for this footprint probe only, never the map.
@@ -673,6 +671,9 @@ export function advanceCar(car,controls,dt,openTunnel,blocked=clear,wilderness=f
  // Keep the stop for this hold; a released and newly pressed pedal reverses.
  // Flight and airborne powers retain their existing direction controls.
  if(!controls.reverse||flying||car.airborne)car.reverseBrake=false;
+ // A visually stopped car must not latch the brake on tiny scrape/float
+ // residuals. Meaningful forward braking retains the deliberate held stop.
+ if(!flying&&!car.airborne&&controls.reverse&&!car.reverseBrake&&car.speed>0&&car.speed<=.08)car.speed=0;
  if(!flying&&!car.airborne&&controls.reverse&&(car.speed>0||car.reverseBrake)){
   car.reverseBrake=true;controls={...controls,forward:false,reverse:false,brake:true};
  }
@@ -723,23 +724,28 @@ export function canEnterCar(car,x,z,y){
  return (!car.flightMode||car.flightMode==='drive')&&!car.airborne&&Math.abs(car.speed)<.25&&Math.abs(y-car.y)<.65&&
   Math.hypot(dx,dz)<Math.max(3.25,halfWidth+2.27,doorAlong===undefined?halfLength+.75:0);
 }
-export function carExitPoint(car,openTunnel,blocked=clear,wilderness=false,modern=false){
+export function carExitPoint(car,openTunnel,blocked=clear,wilderness=false,modern=false,vehicleBlocked=blocked){
  if(car.available===false||car.airborne||car.flightMode&&car.flightMode!=='drive'||Math.abs(car.speed)>.25)return null;
  const {halfLength,halfWidth,doorAlong}=carBody(car),door=halfWidth+.44,end=halfLength+.50;
  const s=Math.sin(car.yaw),c=Math.cos(car.yaw);
  const candidates=doorAlong===undefined?[[-door,0],[door,0],[-door,-.85],[door,-.85],[0,-end],[0,end]]:
   [[-door,doorAlong],[door,doorAlong],[-door,doorAlong-.85],[door,doorAlong-.85],[-door,doorAlong+.55],[door,doorAlong+.55],[0,end]];
- for(const [side,along] of candidates){
+ const findExit=relaxed=>{for(const [side,along] of candidates){
   const dx=(side*c+along*s)/SCALE,dz=(side*s-along*c)/SCALE;
   let h=car.y,reachable=true;
   for(let i=1;i<=6;i++){
    const px=car.x+dx*i/6,pz=car.z+dz*i/6;
-   if(blocked(px,pz,h)){reachable=false;break}
-   const next=wilderness?wildernessHeightAt(px,pz,h):heightAt(px,pz,h,0,openTunnel,modern);
+   const endpoint=i===6;
+   if((relaxed?vehicleBlocked:blocked)(px,pz,h)||relaxed&&endpoint&&blocked(px,pz,h)){reachable=false;break}
+   const next=relaxed&&!endpoint?vehicleGroundHeight(px,pz,h,{wilderness,modern,bodyHeight:1.64}):
+    wilderness?wildernessHeightAt(px,pz,h):heightAt(px,pz,h,0,openTunnel,modern);
    if(next===null||next===undefined||Math.abs(next-h)>.34){reachable=false;break}
    h=next;
   }
   if(reachable)return {p:[car.x+dx,car.z+dz],height:h};
- }
- return null;
+ }return null;};
+ // Keep normal pedestrian exits exact. A car may now overlap small scenery;
+ // its short exit transition can cross that scenery, but never a building or
+ // another car, and the final standing point must still be clear for walking.
+ return findExit(false)??findExit(true);
 }

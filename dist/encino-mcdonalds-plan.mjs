@@ -34,12 +34,13 @@ function poleLocal(u,v){
  return [du*sign.dx+dv*sign.dv,-du*sign.dv+dv*sign.dx];
 }
 function overPylon(u,v){const [s,t]=poleLocal(u,v);return Math.abs(s)<sign.width/2&&Math.abs(t)<.28}
-function blocked(x,z,h,bodyHeight){
+function blocked(x,z,h,bodyHeight,vehicle=false){
  if(h<-.30||!within(x,z,lot))return false;
  const [u,v]=local(x,z);
  if(h<5.94&&within(u,v,shop))return true;
  if(h<3.6&&h+bodyHeight>3.02&&within(u,v,[-8.42,12.98,9.2,14.4]))return true;
  if(h<2.82&&h+bodyHeight>2.48&&within(u,v,[9,17.1,9.78,19.9]))return true;
+ if(vehicle)return false;
  if(h<2.25&&Math.abs(u-board.u)<.26&&Math.abs(v-board.v)<1.24)return true;
  if(h<1.29&&Math.hypot(u-speaker.u,v-speaker.v)<.26)return true;
  if(h<flag.height&&Math.hypot(u-flag.u,v-flag.v)<.15)return true;
@@ -50,8 +51,8 @@ function blocked(x,z,h,bodyHeight){
  return palms.some(([a,b,ht])=>h<ht&&Math.hypot(u-a,v-b)<.22);
 }
 export const mcdonaldsGroundBlocked=(x,z,h=0)=>blocked(x,z,h,1.64);
-export const mcdonaldsVehicleBlocked=(x,z,h=0,bodyHeight=1.55)=>blocked(x,z,h,bodyHeight);
-export function mcdonaldsFlightHeight(x,z,modern=false){
+export const mcdonaldsVehicleBlocked=(x,z,h=0,bodyHeight=1.55)=>blocked(x,z,h,bodyHeight,true);
+export function mcdonaldsFlightHeight(x,z,modern=false,{vehicle=false}={}){
  if(!within(x,z,lot))return undefined;
  const [u,v]=local(x,z);let top=0;
  if(modern){
@@ -61,9 +62,10 @@ export function mcdonaldsFlightHeight(x,z,modern=false){
   const edge=Math.min((u+8.6)/1.65,(9.4-u)/1.65,(v-13.96)/1.61,(27.64-v)/1.61);
   if(edge>=0)top=3.59+(topOld-3.59)*Math.min(edge,1);
  }
- if(modern)for(const [cu,cv,w,d,ht] of ac)if(Math.abs(u-cu)<w/2&&Math.abs(v-cv)<d/2)top=Math.max(top,5.05+ht);
+ if(modern&&!vehicle)for(const [cu,cv,w,d,ht] of ac)if(Math.abs(u-cu)<w/2&&Math.abs(v-cv)<d/2)top=Math.max(top,5.05+ht);
  if(within(u,v,[-8.42,12.98,9.2,14.4]))top=Math.max(top,3.6);
  if(within(u,v,[9,17.1,9.78,19.9]))top=Math.max(top,2.82);
+ if(vehicle)return top||undefined;
  if(overPylon(u,v))top=Math.max(top,sign.height);
  if(Math.hypot(u-flag.u,v-flag.v)<.18)top=Math.max(top,flag.height);
  if(u<=flag.u&&u>flag.u-2.8&&Math.abs(v-flag.v)<.42)top=Math.max(top,flag.height-.17);

@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 // An unnamed apartment exterior interpreted from the user's supplied photo.
 // Plan coordinates use 0.31 m units. The west-facing frontage is south of the
 // college access street, opposite Station 88 and entirely north of the river.
@@ -54,7 +55,7 @@ export function apartmentRoofHeight(x,z){
  for(const roof of roofs)if(inside(x,z,roof.bounds))height=Math.max(height??-Infinity,apartmentRoofPlaneHeight(roof,x,z));
  return height;
 }
-function partsAt(x,z,margin=0){
+function partsAt(x,z,margin=0,vehicle=false){
  const parts=[],gridMargin=margin/M;
  for(const wall of walls)if(inside(x,z,wall.bounds,gridMargin))
   parts.push([wall.base,Math.max(wall.top,apartmentRoofHeight(x,z)??wall.top)]);
@@ -63,24 +64,24 @@ function partsAt(x,z,margin=0){
  }
  return parts;
 }
-export function apartmentGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12){
+export function apartmentGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12,vehicle=false){
  if(!apartmentReservedAt(x,z,margin/M))return false;
- return partsAt(x,z,margin).some(([base,top])=>y<top-.035&&y+bodyHeight>base+.015)||
-  palms.some(p=>Math.hypot(x-p.p[0],z-p.p[1])*M<p.radius+margin&&y<p.height&&y+bodyHeight>0);
+ return partsAt(x,z,margin,vehicle).some(([base,top])=>y<top-.035&&y+bodyHeight>base+.015)||
+  !vehicle&&palms.some(p=>Math.hypot(x-p.p[0],z-p.p[1])*M<p.radius+margin&&y<p.height&&y+bodyHeight>0);
 }
-export function apartmentHeight(x,z,previous,{bodyHeight=1.64,margin=.12,step=.34}={}){
+export function apartmentHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=.12,step=.34}={}){
  if(!apartmentReservedAt(x,z,margin/M))return undefined;
  const parts=partsAt(x,z,margin);
  const roofsHere=parts.map(p=>p[1]).filter(top=>Math.abs(previous-top)<=step).sort((a,b)=>b-a);
- for(const top of roofsHere)if(!apartmentGroundBlocked(x,z,top,bodyHeight,margin))return top;
- if(apartmentGroundBlocked(x,z,previous,bodyHeight,margin))return null;
+ for(const top of roofsHere)if(!apartmentGroundBlocked(x,z,top,bodyHeight,margin,vehicle))return top;
+ if(apartmentGroundBlocked(x,z,previous,bodyHeight,margin,vehicle))return null;
  return Math.abs(previous)<=step?0:undefined;
 }
-export function apartmentFlightHeight(x,z){
+export function apartmentFlightHeight(x,z,{vehicle=false}={}){
  if(!apartmentReservedAt(x,z))return undefined;
- return Math.max(0,...partsAt(x,z).map(part=>part[1]));
+ return Math.max(0,...partsAt(x,z,0,vehicle).map(part=>part[1]));
 }
-export function apartmentCeiling(x,z,floor=0){
+export function apartmentCeiling(x,z,floor=0,{vehicle=false}={}){
  if(!apartmentReservedAt(x,z))return Infinity;
- return Math.min(Infinity,...partsAt(x,z).filter(([,top])=>top>floor+.05).map(([base])=>base));
+ return Math.min(Infinity,...partsAt(x,z,0,vehicle).filter(([,top])=>top>floor+.05).map(([base])=>base));
 }

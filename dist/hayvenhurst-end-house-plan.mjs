@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 // North-facing interpretation of Jared's supplied white ranch-house photo.
 // +x is east and +z is south in 0.31 m grid units. The front steps and garage
 // drive meet the retained south street apron, without extending the road.
@@ -107,22 +108,22 @@ export function endHouseGroundHeight(x,z){
  if(endHouseInPolygon(x,z,approach.outline))return endHouseApproachHeight(z);
  return endHouseReservedAt(x,z)?0:undefined;
 }
-function partsAt(x,z,margin=0){
+function partsAt(x,z,margin=0,vehicle=false){
  const parts=[],m=margin/M;
  for(const w of walls)if(inside(x,z,w.bounds,m))parts.push([w.base,endHouseRoofPlaneHeight(w.roof,Math.max(w.bounds[0],Math.min(w.bounds[2],x)),Math.max(w.bounds[1],Math.min(w.bounds[3],z)))-w.roof.thickness]);
- for(const f of [...stairs,...gardens,...fixtures])if(inside(x,z,f.bounds,m))parts.push([f.base,f.top]);
+ for(const f of [...stairs,...(vehicle?[]:gardens),...collisionParts(fixtures,vehicle)])if(inside(x,z,f.bounds,m))parts.push([f.base,f.top]);
  for(const r of roofs)if(inside(x,z,r.bounds)){const top=endHouseRoofPlaneHeight(r,x,z);parts.push([top-r.thickness,top]);}
  return parts;
 }
 export const endHouseTreeBlocked=(x,z,y=0,bodyHeight=1.64,margin=.12)=>trees.some(t=>Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius+margin&&y<t.stemHeight&&y+bodyHeight>t.base);
-export function endHouseGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12){
- return owned(x,z,margin/M)&&(partsAt(x,z,margin).some(([base,top])=>y<top-.035&&y+bodyHeight>base+.015)||endHouseTreeBlocked(x,z,y,bodyHeight,margin));
+export function endHouseGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12,vehicle=false){
+ return owned(x,z,margin/M)&&(partsAt(x,z,margin,vehicle).some(([base,top])=>y<top-.035&&y+bodyHeight>base+.015)||!vehicle&&endHouseTreeBlocked(x,z,y,bodyHeight,margin));
 }
-export function endHouseHeight(x,z,previous,{bodyHeight=1.64,margin=.12,step=.34}={}){
+export function endHouseHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=.12,step=.34}={}){
  if(!owned(x,z,margin/M)||!Number.isFinite(previous))return undefined;
- const candidates=[endHouseGroundHeight(x,z),...partsAt(x,z,margin).map(p=>p[1])].filter(top=>Number.isFinite(top)&&Math.abs(previous-top)<=step).sort((a,b)=>b-a);
- for(const top of candidates)if(!endHouseGroundBlocked(x,z,top,bodyHeight,margin))return top;
- return endHouseGroundBlocked(x,z,previous,bodyHeight,margin)?null:undefined;
+ const candidates=[endHouseGroundHeight(x,z),...partsAt(x,z,margin,vehicle).map(p=>p[1])].filter(top=>Number.isFinite(top)&&Math.abs(previous-top)<=step).sort((a,b)=>b-a);
+ for(const top of candidates)if(!endHouseGroundBlocked(x,z,top,bodyHeight,margin,vehicle))return top;
+ return endHouseGroundBlocked(x,z,previous,bodyHeight,margin,vehicle)?null:undefined;
 }
 export function endHouseRoofHeight(x,z){
  let h;
@@ -130,12 +131,12 @@ export function endHouseRoofHeight(x,z){
  for(const f of fixtures)if(f.id.includes('chimney')&&inside(x,z,f.bounds))h=Math.max(h??-Infinity,f.top);
  return h;
 }
-export function endHouseFlightHeight(x,z,{ignoreTrees=false}={}){
+export function endHouseFlightHeight(x,z,{ignoreTrees=false,vehicle=false}={}){
  if(!owned(x,z))return undefined;
- let h=Math.max(endHouseGroundHeight(x,z)??0,...partsAt(x,z).map(p=>p[1]));
- if(!ignoreTrees)for(const t of trees)if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius)h=Math.max(h,t.stemHeight);
+ let h=Math.max(endHouseGroundHeight(x,z)??0,...partsAt(x,z,0,vehicle).map(p=>p[1]));
+ if(!ignoreTrees&&!vehicle)for(const t of trees)if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius)h=Math.max(h,t.stemHeight);
  return h;
 }
-export function endHouseCeiling(x,z,floor=0){
- return !owned(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z).filter(([,top])=>top>floor+.05).map(([base])=>base));
+export function endHouseCeiling(x,z,floor=0,{vehicle=false}={}){
+ return !owned(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z,0,vehicle).filter(([,top])=>top>floor+.05).map(([base])=>base));
 }

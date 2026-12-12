@@ -74,9 +74,10 @@ export function genestaParkGroundBlocked(x,z,y=0,bodyHeight=1.64){
  if(solids.some(s=>inside(p,s.bounds)&&y<s.top&&y+bodyHeight>s.bottom))return true;
  return trees.some(t=>Math.hypot(p[0]-t.u,p[1]-t.v)<t.radius+.06&&y<t.height*.60);
 }
-export const genestaParkVehicleBlocked=(x,z,y=0,bodyHeight=1.55)=>genestaParkGroundBlocked(x,z,y,bodyHeight);
-export function genestaParkFlightHeight(x,z,{ignoreTrees=false}={}){
+export const genestaParkVehicleBlocked=()=>false;
+export function genestaParkFlightHeight(x,z,{ignoreTrees=false,vehicle=false}={}){
  if(!genestaParkContains(x,z,5.3))return undefined;
+ if(vehicle)return 0;
  const p=genestaParkLocal(x,z);let top;
  for(const s of solids)if(inside(p,s.bounds))top=Math.max(top??0,s.top);
  for(const t of ignoreTrees?[]:trees){

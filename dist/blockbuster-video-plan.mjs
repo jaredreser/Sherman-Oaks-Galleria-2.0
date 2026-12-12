@@ -31,29 +31,31 @@ export function insideBlockbusterVideo(x,z,h=0){
  if(!potential(x,z)||h<-.25||h>=ceiling-.1)return false;
  return inRect(...local(x,z),[-5.65,4.1,5.65,20.35]);
 }
-function blocked(x,z,h,body,pad){
+function blocked(x,z,h,body,pad,vehicle=false){
  if(!potential(x,z,pad)||h<-.35)return false;
  const [u,v]=local(x,z),[w,n,e,b]=shell;
  if(inRect(u,v,awning,pad)&&h<awningTop&&h+body>awningLow)return true;
- if(inRect(u,v,[-sign.width/2,sign.v-sign.depth,sign.width/2,sign.v+.03],pad)&&h<sign.top&&h+body>sign.bottom)return true;
+ if(!vehicle&&inRect(u,v,[-sign.width/2,sign.v-sign.depth,sign.width/2,sign.v+.03],pad)&&h<sign.top&&h+body>sign.bottom)return true;
  if(!inRect(u,v,shell,pad))return false;
  if(h<roof&&h+body>ceiling)return true;
- if(h>=roof)return inRect(u,v,hvac,pad)&&h<hvacTop;
+ if(h>=roof)return !vehicle&&inRect(u,v,hvac,pad)&&h<hvacTop;
  if(u<=w+.13+pad||u>=e-.13-pad||v>=b-.13-pad)return true;
  if(v<=n+.14+pad&&Math.abs(u)>=doorHalf-pad)return true;
  if(v<n-.14-pad)return false;
+ if(vehicle)return false;
  if(h<1.19&&inRect(u,v,counter,pad)||h<2.25&&inRect(u,v,backShelf,pad))return true;
  return racks.some(r=>h<r.height+.035&&Math.abs(u-r.u)<r.width/2+pad&&Math.abs(v-r.v)<r.depth/2+pad);
 }
 export const blockbusterGroundBlocked=(x,z,h=0,margin=.14)=>blocked(x,z,h,1.64,margin);
-export const blockbusterVehicleBlocked=(x,z,h=0,body=1.55)=>blocked(x,z,h,body,.04);
+export const blockbusterVehicleBlocked=(x,z,h=0,body=1.55)=>blocked(x,z,h,body,.04,true);
 export function blockbusterHeight(x,z,previous=0){
  if(!potential(x,z)||!inRect(...local(x,z),lotLocal))return undefined;
  return Math.abs(previous)>.34||blockbusterGroundBlocked(x,z,previous)?null:0;
 }
-export function blockbusterFlightHeight(x,z){
+export function blockbusterFlightHeight(x,z,{vehicle=false}={}){
  if(!potential(x,z))return undefined;
  const [u,v]=local(x,z);
+ if(vehicle)return inRect(u,v,shell)?roof:inRect(u,v,awning)?awningTop:undefined;
  if(inRect(u,v,[-sign.width/2,sign.v-sign.depth,sign.width/2,sign.v+.03]))return sign.top;
  if(inRect(u,v,hvac))return hvacTop;
  if(inRect(u,v,shell))return roof;

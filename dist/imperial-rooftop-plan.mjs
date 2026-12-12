@@ -59,26 +59,26 @@ export const imperialRooftopStop=bookmark;
 export const imperialGloveStop=gloveBookmark;
 const inside=(x,z,b,margin=0)=>x>=b[0]-margin/SCALE&&x<=b[2]+margin/SCALE&&z>=b[1]-margin/SCALE&&z<=b[3]+margin/SCALE;
 
-export function imperialRooftopSolidsAt(x,z,margin=0){
+export function imperialRooftopSolidsAt(x,z,margin=0,vehicle=false){
  if(!inside(x,z,bounds,margin))return EMPTY;
- return solids.filter(s=>inside(x,z,s.bounds,margin));
+ return (vehicle?[slab,service]:solids).filter(s=>inside(x,z,s.bounds,margin));
 }
-export function imperialRooftopBlocked(x,z,floor,bodyHeight=1.64,margin=0){
+export function imperialRooftopBlocked(x,z,floor,bodyHeight=1.64,margin=0,vehicle=false){
  // Low pedestrians and cars must never encounter a phantom roof obstacle.
  if(floor+bodyHeight<=height-thickness||floor>=glove.top)return false;
- return imperialRooftopSolidsAt(x,z,margin).some(s=>floor<s.top-.015&&floor+bodyHeight>s.bottom+.015);
+ return imperialRooftopSolidsAt(x,z,margin,vehicle).some(s=>floor<s.top-.015&&floor+bodyHeight>s.bottom+.015);
 }
-export function imperialRooftopHeight(x,z,previous,{bodyHeight=1.64,margin=.34}={}){
+export function imperialRooftopHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=.34}={}){
  if(!inside(x,z,bounds)||previous<height-.34)return undefined;
  if(Math.abs(previous-height)>.34)return null;
- return imperialRooftopBlocked(x,z,height,bodyHeight,margin)?null:height;
+ return imperialRooftopBlocked(x,z,height,bodyHeight,margin,vehicle)?null:height;
 }
-export function imperialRooftopSolidHeight(x,z){
- const here=imperialRooftopSolidsAt(x,z);
+export function imperialRooftopSolidHeight(x,z,{vehicle=false}={}){
+ const here=imperialRooftopSolidsAt(x,z,0,vehicle);
  return here.length?Math.max(...here.map(s=>s.top)):undefined;
 }
-export function imperialRooftopCeiling(x,z,floor){
+export function imperialRooftopCeiling(x,z,floor,{vehicle=false}={}){
  let ceiling=Infinity;
- for(const s of imperialRooftopSolidsAt(x,z))if(s.top>floor+.05)ceiling=Math.min(ceiling,s.bottom);
+ for(const s of imperialRooftopSolidsAt(x,z,0,vehicle))if(s.top>floor+.05)ceiling=Math.min(ceiling,s.bottom);
  return ceiling;
 }

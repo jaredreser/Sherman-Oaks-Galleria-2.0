@@ -39,7 +39,7 @@ function fixtureAt(x,z,margin=0){
 }
 
 export function fireStationVehicleBlocked(x,z){
- return inside(x,z,building)||fixtureAt(x,z,.035);
+ return inside(x,z,building);
 }
 
 export function fireStationHeight(x,z,previous){
@@ -55,10 +55,11 @@ export function fireStationHeight(x,z,previous){
  return x>=463?-.11:0;
 }
 
-export function fireStationSolidHeight(x,z){
+export function fireStationSolidHeight(x,z,{vehicle=false}={}){
  if(!inside(x,z,bounds))return undefined;
  let height=0;
  if(inside(x,z,building))height=fireStationPlan.roofTop;
+ if(vehicle)return height;
  for(const unit of roofUnits)if(inside(x,z,unit.bounds))height=Math.max(height,unit.height);
  const {flag,fountain,hydrant}=fireStationPlan;
  const flagDistance=distance(x,z,flag.p);

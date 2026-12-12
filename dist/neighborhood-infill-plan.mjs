@@ -97,19 +97,19 @@ const flightBounds=neighborhoodBuildings.map(b=>{
  const m=1.1/scale,[w,n,e,s]=b.bounds;return [w-m,n-m,e+m,s+m];
 });
 
-export function neighborhoodGroundBlocked(x,z,h=0,bodyHeight=1.64){
+export function neighborhoodGroundBlocked(x,z,h=0,bodyHeight=1.64,vehicle=false){
  for(const b of neighborhoodBuildings){
   const [u,v]=infillLocal(b,x,z),w=b.width/2,d=b.depth/2;
   if(Math.abs(u)<=w+.25&&Math.abs(v)<=d+.25&&h<b.roofHeight+.05&&h+bodyHeight>-.05)return true;
   if(b.awning&&Math.abs(u)<w-.45&&v< -d&&v> -d-.93&&h<2.99&&h+bodyHeight>2.60)return true;
   if(b.style==='walkup'&&Math.abs(u)<w-.41&&v< -d&&v> -d-.84){
    if(h<4.01&&h+bodyHeight>3.83)return true;
-   if(v< -d-.76&&h<4.98&&h+bodyHeight>3.93)return true;
+   if(!vehicle&&v< -d-.76&&h<4.98&&h+bodyHeight>3.93)return true;
   }
  }
  return false;
 }
-export function neighborhoodSolidHeight(x,z){
+export function neighborhoodSolidHeight(x,z,{vehicle=false}={}){
  let top;
  for(let i=0;i<neighborhoodBuildings.length;i++){
   const bounds=flightBounds[i];
@@ -122,7 +122,7 @@ export function neighborhoodSolidHeight(x,z){
    top=Math.max(top??0,height+.05);
   }
   if(b.awning&&Math.abs(u)<w-.45&&v< -d&&v> -d-.93)top=Math.max(top??0,2.99);
-  if(b.style==='walkup'&&Math.abs(u)<w-.41&&v< -d&&v> -d-.84)top=Math.max(top??0,v< -d-.76?4.98:4.01);
+  if(b.style==='walkup'&&Math.abs(u)<w-.41&&v< -d&&v> -d-.84)top=Math.max(top??0,!vehicle&&v< -d-.76?4.98:4.01);
  }
  return top;
 }

@@ -46,7 +46,8 @@ export const wildernessTrees=Object.freeze(trees);
 
 export function wildernessHeightAt(gx,gz,previous=0,options={}){
  if(!Number.isFinite(gx)||!Number.isFinite(gz)||!inRect(gx,gz,wildernessBounds))return null;
- if(encinoOakGroundBlocked(gx,gz,previous,options.bodyHeight??1.64,'wilderness'))return null;
+ if(!options.vehicle&&encinoOakGroundBlocked(gx,gz,previous,options.bodyHeight??1.64,'wilderness'))return null;
+ if(options.vehicle){const body=options.bodyHeight??1.55;for(const h of [previous,previous+body*.5,previous+body])if(wildernessSettlementObstacle(gx,gz,h,0,true))return null;}
  return losEncinosParkContains(gx,gz)?losEncinosParkHeight(gx,gz,previous,options)??null:0;
 }
 
@@ -78,9 +79,10 @@ export function wildernessObstacle(gx,gz,height=0,margin=0){
 
 // Flight and its chase camera see only the structures of this era. Nearby
 // buckets also keep canopy probes local instead of scanning the whole forest.
-export function wildernessSolidHeight(gx,gz){
+export function wildernessSolidHeight(gx,gz,{vehicle=false}={}){
  if(!Number.isFinite(gx)||!Number.isFinite(gz)||!inRect(gx,gz,wildernessBounds))return Infinity;
- let top=Math.max(wildernessSettlementSolidHeight(gx,gz),losEncinosFlightHeight(gx,gz)??0,encinoOakFlightHeight(gx,gz,{era:'wilderness'})??0);
+ let top=Math.max(wildernessSettlementSolidHeight(gx,gz,{vehicle}),losEncinosFlightHeight(gx,gz,{vehicle})??0,vehicle?0:encinoOakFlightHeight(gx,gz,{era:'wilderness'})??0);
+ if(vehicle)return top;
  if(Math.abs(gx-trailSign.x)*SCALE<=trailSign.width/2&&Math.abs(gz-trailSign.z)*SCALE<=trailSign.depth/2)top=Math.max(top,trailSign.y+trailSign.height/2);
  const cx=Math.floor(gx/cell),cz=Math.floor(gz/cell);
  for(let ix=cx-1;ix<=cx+1;ix++)for(let iz=cz-1;iz<=cz+1;iz++){

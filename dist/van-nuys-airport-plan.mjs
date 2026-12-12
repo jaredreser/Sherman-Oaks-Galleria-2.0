@@ -59,7 +59,7 @@ export const vanNuysAirport=freeze({...airportLocalLayout,offset:airportOffset,
  buildingOutlines:freeze(airportLocalLayout.buildingOutlines.map(worldPoints)),planeFootprints:freeze(airportLocalLayout.planeFootprints.map(worldPoints))});
 export const airportStops=vanNuysAirport.stops;
 const overlaps=(h,height,bottom,top)=>h<top&&h+height>bottom;
-export function airportSolidsAt(x,z){
+export function airportSolidsAt(x,z,{vehicle=false}={}){
  x-=airportOffset[0];z-=airportOffset[1];
  // Most walking and vehicle probes are elsewhere in the Valley. Return one
  // immutable empty value before allocating or transforming aircraft points.
@@ -74,6 +74,7 @@ export function airportSolidsAt(x,z){
  if(inside(x,z,tower.base))solid(0,tower.stemHeight);
  if(inside(x,z,tower.cabin,.045/M))solid(tower.cabinBottom,tower.cabinTop);
  if(inside(x,z,tower.roof))solid(tower.cabinTop,tower.roofTop);
+ if(!vehicle){
  if(inside(x,z,entranceSign.bounds,.04/M))solid(entranceSign.bottom,entranceSign.top);
  for(const p of entranceSign.posts)if(Math.hypot(x-p[0],z-p[1])*M<.09)solid(0,entranceSign.bottom+.02);
  const sock=Math.hypot(x-windsock.p[0],z-windsock.p[1])*M;
@@ -82,6 +83,7 @@ export function airportSolidsAt(x,z){
  const su=(x-windsock.p[0])*M,sv=(z-windsock.p[1])*M;
  if(su>=-.05&&su<=windsock.length+.05&&Math.abs(sv)<.34)solid(windsock.height-.45,windsock.height+.35);
  for(const p of lights)if(Math.hypot(x-p[0],z-p[1])*M<.12)solid(0,.18);
+ }
  for(const p of planes){
   const [u,v]=airportPlaneLocal(p,x,z);
   for(const part of [p.fuselage,p.wing,p.tail,p.fin])if(Math.abs(u)<part.w+.035&&v>part.n-.035&&v<part.s+.035)solid(part.bottom,part.top+.01);
@@ -94,6 +96,6 @@ export function airportSolidsAt(x,z){
  }
  return result;
 }
-export function airportGroundBlocked(x,z,h=0,bodyHeight=1.64){return airportSolidsAt(x,z).some(([a,b])=>overlaps(h,bodyHeight,a,b))}
-export function airportFlightHeight(x,z){const solids=airportSolidsAt(x,z);return solids.length?Math.max(...solids.map(s=>s[1])):undefined}
-export function airportCeiling(x,z,h=0){return Math.min(Infinity,...airportSolidsAt(x,z).filter(([,b])=>b>h+.05).map(([a])=>a))}
+export function airportGroundBlocked(x,z,h=0,bodyHeight=1.64,vehicle=false){return airportSolidsAt(x,z,{vehicle}).some(([a,b])=>overlaps(h,bodyHeight,a,b))}
+export function airportFlightHeight(x,z,{vehicle=false}={}){const solids=airportSolidsAt(x,z,{vehicle});return solids.length?Math.max(...solids.map(s=>s[1])):undefined}
+export function airportCeiling(x,z,h=0,{vehicle=false}={}){return Math.min(Infinity,...airportSolidsAt(x,z,{vehicle}).filter(([,b])=>b>h+.05).map(([a])=>a))}

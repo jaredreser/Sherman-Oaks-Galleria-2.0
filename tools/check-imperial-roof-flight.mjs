@@ -7,7 +7,7 @@ import {advanceCar,createDriveState,carBody,carContains,carExitPoint,canEnterCar
 import {airwolfHome,airwolfDimensions} from '../dist/airwolf-plan.mjs';
 import {imperialRooftop as roof,imperialRooftopHeight,imperialRooftopBlocked} from '../dist/imperial-rooftop-plan.mjs';
 import {animationStudio} from '../dist/animation-studio-plan.mjs';
-import {flightSolidHeight,rotorClear} from '../dist/delorean-flight.mjs';
+import {flightSolidHeight,vehicleSolidHeight,rotorClear} from '../dist/delorean-flight.mjs';
 import {wildernessHeightAt,wildernessSolidHeight} from '../dist/wilderness.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 
@@ -39,8 +39,8 @@ function volumeClear(car){
  // tail. A center-only landing check would miss all four roof edges.
  for(let i=0;i<=longitudinal;i++)for(let j=0;j<=lateral;j++){
   const p=local(car,-body.halfWidth+j*body.halfWidth*2/lateral,-body.halfLength+i*body.halfLength*2/longitudinal);
-  assert.equal(imperialRooftopHeight(...p,car.y,{bodyHeight:body.height,margin:0}),roof.height,'Every part of the landed footprint must have the actual deck below it');
-  assert(!imperialRooftopBlocked(...p,car.y,body.height),'Aircraft body intersects a rooftop obstacle');bodySamples++;
+  assert.equal(imperialRooftopHeight(...p,car.y,{vehicle:true,bodyHeight:body.height,margin:0}),roof.height,'Every part of the landed footprint must have the actual deck below it');
+  assert(!imperialRooftopBlocked(...p,car.y,body.height,0,true),'Aircraft body intersects a rooftop obstacle');bodySamples++;
  }
  if(!body.mainRotor)return;
  assert(rotorClear(car,car.x,car.z,car.y,car.yaw,clear,false,body),'Production rotor clearance must accept the parked pad');
@@ -49,7 +49,7 @@ function volumeClear(car){
   // Independent YXZ projection of the rendered helicopter, not the cached
   // disk probes in the movement resolver.
   const rx=x*cr-y*sr,ry=x*sr+y*cr,py=ry*cp-z*sp,pz=ry*sp+z*cp;
-  assert(!imperialRooftopBlocked(car.x+(rx*cy-pz*sy)/SCALE,car.z+(rx*sy+pz*cy)/SCALE,car.y+py-.04,.08),'A rendered rotor intersects the glove, service block or parapet');rotorSamples++;
+  assert(!imperialRooftopBlocked(car.x+(rx*cy-pz*sy)/SCALE,car.z+(rx*sy+pz*cy)/SCALE,car.y+py-.04,.08,0,true),'A rendered rotor intersects the glove, service block or parapet');rotorSamples++;
  };
  for(const r of [0,.25,.5,.75,1])for(let i=0;i<96;i++){
   const a=i/96*Math.PI*2,rotor=airwolfDimensions.mainRotor;
@@ -102,7 +102,9 @@ const originalEra=worldDamage.activeEra;
 for(const era of eras){
  worldDamage.setEra(era.damage);
  near(flightSolidHeight(...roof.pad.center,era.modern),roof.height,'Flight floor matches the original roof',1e-9);
- near(flightSolidHeight(...roof.glove.p,era.modern),roof.glove.top,'Flight includes the glass glove display',1e-9);
+ near(flightSolidHeight(...roof.glove.p,era.modern),roof.glove.top,'Walking scenery retains the glass glove display',1e-9);
+ near(vehicleSolidHeight(...roof.glove.p,era.modern),roof.height,'Vehicle clearance ignores the glass display',1e-9);
+ const overDisplay=hover(deloreanHome,roof.glove.p);land(overDisplay,era);near(overDisplay.y,roof.height,'The DeLorean lands through the display onto the true roof');
  const service=roof.service.bounds,p=service.slice(0,2).map((v,i)=>(v+service[i+2])/2);
  near(flightSolidHeight(...p,era.modern),roof.service.top,'Flight retains the original service block',1e-9);
  assert.equal(heightAt(...animationStudio.entry,0,0,era.open,era.modern),0,'The ground-floor WB entrance remains usable');
@@ -129,22 +131,22 @@ for(const era of eras){
   assert.equal(carExitPoint(car,era.open,clear,false,era.modern),null,'A pilot cannot step out in midair');
   assert(!canEnterCar(car,...exit.p,exit.height),'A flying aircraft cannot be boarded');
   run(car,1.2,{rise:true},era);assert(car.y>roof.height+6,'R climbs away from the helipad');
-  for(const bad of [roof.glove.p,p,[roof.bounds[2]-carBody(car).halfWidth/(2*SCALE),roof.pad.center[1]]]){
+  for(const bad of [p,[roof.bounds[2]-carBody(car).halfWidth/(2*SCALE),roof.pad.center[1]]]){
    const unsafe=hover(home,bad),rejected=toggleVehicleFlight(unsafe,clear,era.modern);
-   assert(!rejected.ok&&unsafe.flightMode==='hover','Landing must reject a glove display, service block or partially unsupported footprint');
+   assert(!rejected.ok&&unsafe.flightMode==='hover','Landing must reject the service block or a partially unsupported footprint');
   }
  }
 }
 
-// After landing, ordinary taxi/driving still respects the parapet rather
-// than allowing a fall or snapping to the building's old generic proxy.
+// After landing, taxi/driving keeps the true supporting roof. A visible
+// parapet passes through the vehicle, but no floor is invented off the edge.
 const modern=eras.at(-1);worldDamage.setEra(modern.damage);
 for(const home of [airwolfHome,deloreanHome]){
  const car=createDriveState({...home,p:roof.pad.center,y:roof.height,yaw:0});
  run(car,7,{forward:true},modern);
- assert.equal(car.speed,0,'The north parapet stops ground movement');
- near(car.y,roof.height,'Parapet collision keeps the true roof elevation');
- assert((car.z-roof.bounds[1])*SCALE>carBody(car).halfLength,'The complete tail/nose envelope remains behind the parapet');
+ assert.equal(car.speed,0,'The unsupported roof edge stops ground movement');
+ near(car.y,roof.height,'Roof-edge support keeps the true roof elevation');
+ assert((car.z-roof.bounds[1])*SCALE>carBody(car).halfLength,'The complete tail/nose envelope remains supported by the roof');
  assert((roof.pad.center[1]-car.z)*SCALE>4,'The vehicle actually approached the roof edge');
  volumeClear(car);
 }
@@ -161,4 +163,4 @@ near(natural.y,wildernessHeightAt(natural.x,natural.z),'Wilderness landing reach
 assert(natural.y<10,'Wilderness cannot land on the absent Imperial roof');
 assert(carExitPoint(natural,false,clear,true),'Natural-ground landing still permits exit');
 worldDamage.setEra(originalEra);
-console.log(`Imperial roof flight passed: Airwolf and DeLorean arrivals, landings, glove walks, reentry and takeoff in all three eras; ${movementFrames} production movement frames, ${walkingSamples} pedestrian samples, ${bodySamples} full-footprint probes, ${rotorSamples} rendered rotor projections; service/display/edge rejection, parapet taxi stops, preserved studio and wilderness ground.`);
+console.log(`Imperial roof flight passed: Airwolf and DeLorean arrivals, landings, glove walks, reentry and takeoff in all three eras; ${movementFrames} production movement frames, ${walkingSamples} pedestrian samples, ${bodySamples} full-footprint probes, ${rotorSamples} rendered rotor projections; service/edge rejection, display pass-through, supported taxi stops, preserved studio and wilderness ground.`);

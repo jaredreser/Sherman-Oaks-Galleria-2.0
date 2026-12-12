@@ -65,10 +65,11 @@ function beneathSign(x,z){
  const c=Math.cos(sign.yaw),s=Math.sin(sign.yaw);
  return Math.abs(c*dx-s*dz)<=sign.width/2&&Math.abs(s*dx+c*dz)<=sign.depth/2+.015;
 }
-export function mobilGroundBlocked(x,z,height=0){
+export function mobilGroundBlocked(x,z,height=0,vehicle=false){
  const {lot,bounds:store,sign,canopies}=mobilStation;
  if(!within(x,z,lot)||height<-.30)return false;
  if(height<mobilStation.shopRoof&&within(x,z,store))return true;
+ if(vehicle)return height<mobilStation.canopyTop&&canopies.some(([cx,cz])=>Math.hypot(x-cx,z-cz)*metre<=.23);
  if(height<sign.y+sign.height/2&&Math.hypot(x-sign.p[0],z-sign.p[1])*metre<=.28)return true;
  if(height<.32&&Math.abs(x-sign.p[0])*metre<=.48&&Math.abs(z-sign.p[1])*metre<=.48)return true;
  for(const [cx,cz] of canopies){
@@ -86,10 +87,10 @@ export function mobilCanopyCeiling(x,z){
  return canopies.some(([cx,cz])=>Math.hypot(x-cx,z-cz)*metre<=mobilStation.canopyRadius)?
   mobilStation.canopyBottom:Infinity;
 }
-export function mobilFlightHeight(x,z){
+export function mobilFlightHeight(x,z,{vehicle=false}={}){
  const {lot,sign}=mobilStation;
  if(!within(x,z,lot))return undefined;
- if(beneathSign(x,z)||Math.hypot(x-sign.p[0],z-sign.p[1])*metre<=.28)return sign.y+sign.height/2;
+ if(!vehicle&&(beneathSign(x,z)||Math.hypot(x-sign.p[0],z-sign.p[1])*metre<=.28))return sign.y+sign.height/2;
  if(within(x,z,mobilStation.shopCoping))return mobilStation.shopRoof;
  if(Number.isFinite(mobilCanopyCeiling(x,z)))return mobilStation.canopyTop;
  return undefined;

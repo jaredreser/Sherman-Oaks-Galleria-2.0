@@ -80,16 +80,19 @@ for(const road of basinRoads)for(let i=1;i<road.points.length;i++){
 const parent=new T.Group(),at=(p,y)=>{const [x,z]=world(p);return new T.Vector3(x,y,z)};
 const root=buildDistrictPalms({parent,at});root.updateMatrixWorld(true);
 assert.equal(root.userData.palmCount,districtPalms.length);
-assert.equal(root.children.length,5,'Palms should remain five static draw batches');
+assert(root.children.length>5&&root.children.length<=128,'Coarse spatial batches keep the complete district within a bounded draw budget');
 assert(root.children.every(n=>n.isInstancedMesh&&n.castShadow&&n.receiveShadow));
-assert.equal(root.children[0].count,districtPalms.length);
-assert.equal(root.children.slice(2).reduce((a,n)=>a+n.count,0),districtPalms.length);
+assert.equal(new Set(root.children.map(n=>n.geometry)).size,5,'Spatial batches share the same five detailed shapes');
+assert.equal(new Set(root.children.map(n=>n.material)).size,3,'Spatial batches do not duplicate materials');
+const trunks=root.children.filter(n=>n.name==='District palms · trunks'),crowns=root.children.filter(n=>n.name.endsWith(' crowns'));
+assert.equal(trunks.reduce((a,n)=>a+n.count,0),districtPalms.length);
+assert.equal(crowns.reduce((a,n)=>a+n.count,0),districtPalms.length);
 const triangles=root.children.reduce((a,n)=>a+n.count*(n.geometry.index?.count??n.geometry.attributes.position.count)/3,0);
 assert(triangles<300000,'Palm geometry exceeded its static triangle budget');
 const ray=new T.Raycaster(),direction=new T.Vector3(1,0,0);let stemRays=0;
 for(const p of districtPalms.filter((p,i)=>i%17===0)){
  ray.set(at([p.p[0]-2/SCALE,p.p[1]],1.2),direction);ray.near=0;ray.far=3;
- const hit=ray.intersectObject(root.children[0],false)[0];
+ const hit=ray.intersectObjects(trunks,false)[0];
  assert(hit&&hit.distance>1.5&&hit.distance<2,p.id+' visible stem differs from collision');stemRays++;
 }
 console.log(JSON.stringify({pass:true,palms:districtPalms.length,styles:Object.fromEntries(['fan','feather','date'].map(s=>[s,districtPalms.filter(p=>p.style===s).length])),zones:Object.fromEntries(zones),quadrants:Object.fromEntries(quadrants),laneSamples,stemRays,drawBatches:root.children.length,triangles},null,2));

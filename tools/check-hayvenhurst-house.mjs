@@ -165,5 +165,5 @@ for(const era of ['brick','photo','modern']){
 }
 let triangles=0;for(const mesh of scene.children)if(mesh.isMesh)triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3;
 assert.equal(materials.size,16);for(const m of materials)assert(!m.map,'No new image textures for the house');
-assert(triangles<15000,'Modest exterior geometry budget');assert.equal(palms.children.length,5,'Authored palms reuse the five existing batches');
+assert(triangles<15000,'Modest exterior geometry budget');assert.equal(new Set(palms.children.map(mesh=>mesh.geometry)).size,5,'Authored palms reuse the five existing shapes across spatial batches');
 console.log(JSON.stringify({ok:true,...stats,triangles,roofRays,wallRays,surfaceRays,accessRays,walkingSamples,routes,stops,landings,controllerFrames,districtPalms:districtPalms.length}));

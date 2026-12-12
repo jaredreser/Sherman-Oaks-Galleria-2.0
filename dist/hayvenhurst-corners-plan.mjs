@@ -79,7 +79,7 @@ function onFin(u,v,fin){
  return Math.hypot(u-fin.a[0]-t*dx,v-fin.a[1]-t*dz)<.34?fin.y0+t*(fin.y1-fin.y0):0;
 }
 function inRaisedBed(u,v){return beds.some(([west,east,center])=>u>=west&&u<=east&&Math.abs(v-center)<.46)}
-function cornerBlocked(x,z,h,bodyHeight){
+function cornerBlocked(x,z,h,bodyHeight,vehicle=false){
  if(h<-.36||h>executive.roof||x>hayvenhurstRoad.centerX-8/metre)return false;
  const [u,v]=localPoint(x,z);
  if(outside(u,v))return false;
@@ -89,16 +89,18 @@ function cornerBlocked(x,z,h,bodyHeight){
   if(inside(u,v,upper?southwest:lobby))return true;
   if(columns.some(([cx,cz])=>Math.abs(u-cx)<.49&&Math.abs(v-cz)<.49))return true;
  }
+ if(vehicle)return false;
  if(h<.53&&inRaisedBed(u,v)||h<.29&&inside(u,v,plinth)||pylonFins.some(f=>onFin(u,v,f)>Math.max(0,h)))return true;
  return palms.some(p=>h<p.h&&near(u,v,p,.21))||gardens.some(p=>h<p.h&&near(u,v,p,.18));
 }
 export const cornersGroundBlocked=(x,z,h=0)=>cornerBlocked(x,z,h,1.64);
-export const cornersVehicleBlocked=(x,z,h=0,bodyHeight=1.55)=>cornerBlocked(x,z,h,bodyHeight);
-export function cornersFlightHeight(x,z){
+export const cornersVehicleBlocked=(x,z,h=0,bodyHeight=1.55)=>cornerBlocked(x,z,h,bodyHeight,true);
+export function cornersFlightHeight(x,z,{vehicle=false}={}){
  if(x>hayvenhurstRoad.centerX-8/metre)return undefined;
  const [u,v]=localPoint(x,z);if(outside(u,v))return undefined;
- let top=inRaisedBed(u,v)?.52:0;
+ let top=!vehicle&&inRaisedBed(u,v)?.52:0;
  for(const b of hayvenhurstCorners.buildings)if(inside(u,v,b.footprint))top=b.roof;
+ if(vehicle)return top||undefined;
  if(inside(u,v,plinth))top=Math.max(top,.27);
  for(const f of pylonFins)top=Math.max(top,onFin(u,v,f));
  for(const p of palms)if(near(u,v,p,p.r))top=Math.max(top,p.h+.32);

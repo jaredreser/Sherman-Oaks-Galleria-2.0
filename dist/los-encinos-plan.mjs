@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 import {venturaCenterZ} from './road-grid.mjs';
 
 // An interpretation of Los Encinos within the game's compressed neighborhood.
@@ -116,21 +117,21 @@ export const losEncinosPark=freeze({id:visitorStop.id,name:visitorStop.name,anch
 
 export function losEncinosParkContains(x,z,marginMetres=0){const p=losEncinosParkLocal(x,z);return regions.some(r=>inside(p,r,marginMetres))}
 export const losEncinosReservedAt=losEncinosParkContains;
-export function losEncinosGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.08){
+export function losEncinosGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.08,vehicle=false){
  if(y+bodyHeight<0||!losEncinosParkContains(x,z,Math.max(.6,margin)))return false;
  const p=losEncinosParkLocal(x,z);
- if(solids.some(s=>!buildingIds.has(s.id)&&inside(p,s.bounds,margin)&&y<s.top-.015&&y+bodyHeight>s.bottom+.015))return true;
- if(y<pond.edgeHeight&&(withinPolygon(p,pond.bankOutline)||pond.bankOutline.some((a,i)=>distanceToSegment(p,a,pond.bankOutline[(i+1)%pond.bankOutline.length])<margin)))return true;
+ if(collisionParts(solids,vehicle).some(s=>!buildingIds.has(s.id)&&inside(p,s.bounds,margin)&&y<s.top-.015&&y+bodyHeight>s.bottom+.015))return true;
+ if(!vehicle&&y<pond.edgeHeight&&(withinPolygon(p,pond.bankOutline)||pond.bankOutline.some((a,i)=>distanceToSegment(p,a,pond.bankOutline[(i+1)%pond.bankOutline.length])<margin)))return true;
  for(const b of buildings){
   const top=roofHeight(b,p);
   if(inside(p,b.bounds,margin)&&y<(top??b.wall)-.015&&y+bodyHeight>0)return true;
   if(top!==undefined&&y<top-.015&&y+bodyHeight>top-b.roofThickness)return true;
  }
  for(const v of adobe.verandas){const top=verandaHeight(v,p);if(top!==undefined&&y<top-.015&&y+bodyHeight>top-adobe.verandaThickness)return true}
- if(fences.some(f=>y<f.top&&distanceToSegment(p,f.a,f.b)<f.radius+margin))return true;
- return trees.some(t=>y<t.height*.60&&Math.hypot(p[0]-t.u,p[1]-t.v)<t.radius+margin);
+ if(!vehicle&&fences.some(f=>y<f.top&&distanceToSegment(p,f.a,f.b)<f.radius+margin))return true;
+ return !vehicle&&trees.some(t=>y<t.height*.60&&Math.hypot(p[0]-t.u,p[1]-t.v)<t.radius+margin);
 }
-export const losEncinosVehicleBlocked=(x,z,y=0,bodyHeight=1.55,margin=.16)=>losEncinosGroundBlocked(x,z,y,bodyHeight,margin);
+export const losEncinosVehicleBlocked=(x,z,y=0,bodyHeight=1.55,margin=.16)=>losEncinosGroundBlocked(x,z,y,bodyHeight,margin,true);
 export function losEncinosRoofHeight(x,z){
  const p=losEncinosParkLocal(x,z);let top;
  for(const b of buildings){const h=roofHeight(b,p);if(h!==undefined)top=Math.max(top??0,h)}
@@ -141,11 +142,11 @@ export function losEncinosRoofHeight(x,z){
 export function losEncinosParkHeight(x,z,previous=0,{vehicle=false,bodyHeight=vehicle?1.55:1.64,margin=vehicle?.16:.08,step=vehicle?.56:.46}={}){
  if(!losEncinosParkContains(x,z,margin)||!Number.isFinite(previous))return undefined;
  const p=losEncinosParkLocal(x,z),roof=losEncinosRoofHeight(x,z);
- const candidates=[0,...(roof===undefined?[]:[roof]),...solids.filter(s=>!buildingIds.has(s.id)&&inside(p,s.bounds)).map(s=>s.top)]
+ const candidates=[0,...(roof===undefined?[]:[roof]),...collisionParts(solids,vehicle).filter(s=>!buildingIds.has(s.id)&&inside(p,s.bounds)).map(s=>s.top)]
   .filter(y=>Math.abs(previous-y)<=step).sort((a,b)=>b-a);
- for(const y of candidates)if(!losEncinosGroundBlocked(x,z,y,bodyHeight,margin))return y;
- if(withinPolygon(p,pond.bankOutline))return null;
- return losEncinosGroundBlocked(x,z,previous,bodyHeight,margin)?null:undefined;
+ for(const y of candidates)if(!losEncinosGroundBlocked(x,z,y,bodyHeight,margin,vehicle))return y;
+ if(!vehicle&&withinPolygon(p,pond.bankOutline))return null;
+ return losEncinosGroundBlocked(x,z,previous,bodyHeight,margin,vehicle)?null:undefined;
 }
 export function losEncinosCeiling(x,z,floorY=0){
  const p=losEncinosParkLocal(x,z);let low=Infinity;
@@ -153,15 +154,15 @@ export function losEncinosCeiling(x,z,floorY=0){
  for(const v of adobe.verandas){const h=verandaHeight(v,p);if(h!==undefined&&h-adobe.verandaThickness>floorY+.02)low=Math.min(low,h-adobe.verandaThickness)}
  return low;
 }
-export function losEncinosFlightHeight(x,z,{ignoreTrees=false}={}){
+export function losEncinosFlightHeight(x,z,{ignoreTrees=false,vehicle=false}={}){
  if(!losEncinosParkContains(x,z,6))return undefined;
  const p=losEncinosParkLocal(x,z);let top;
- for(const s of solids)if(!buildingIds.has(s.id)&&inside(p,s.bounds))top=Math.max(top??0,s.top);
+ for(const s of collisionParts(solids,vehicle))if(!buildingIds.has(s.id)&&inside(p,s.bounds))top=Math.max(top??0,s.top);
  for(const b of buildings){const h=roofHeight(b,p);if(h!==undefined)top=Math.max(top??0,h)}
  for(const v of adobe.verandas){const h=verandaHeight(v,p);if(h!==undefined)top=Math.max(top??0,h)}
- if(withinPolygon(p,pond.bankOutline))top=Math.max(top??0,pond.edgeHeight);
- for(const f of fences)if(distanceToSegment(p,f.a,f.b)<f.radius+.055)top=Math.max(top??0,f.top);
- for(const t of ignoreTrees?[]:trees){
+ if(!vehicle&&withinPolygon(p,pond.bankOutline))top=Math.max(top??0,pond.edgeHeight);
+ for(const f of vehicle?[]:fences)if(distanceToSegment(p,f.a,f.b)<f.radius+.055)top=Math.max(top??0,f.top);
+ for(const t of ignoreTrees||vehicle?[]:trees){
   if(Math.hypot(p[0]-t.u,p[1]-t.v)<t.radius+.03)top=Math.max(top??0,t.height*.60);
   for(const [du,dv,h,r,vertical] of oakLobes){
    const radius=t.crown*r,d=Math.hypot(p[0]-t.u-du*t.crown,p[1]-t.v-dv*t.crown);

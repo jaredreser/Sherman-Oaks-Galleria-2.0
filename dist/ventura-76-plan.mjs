@@ -40,11 +40,12 @@ function onIsland(u,v,[a,b]){
  const dx=u-a,dv=Math.max(0,Math.abs(v-b)-2.62);
  return dx*dx+dv*dv<.67**2;
 }
-function blocked(x,z,y,bodyHeight){
+function blocked(x,z,y,bodyHeight,vehicle=false){
  if(!within(x,z,lot)||y<-.32)return false;
  const [u,v]=local(x,z),overlaps=(bottom,top)=>y<top&&y+bodyHeight>bottom;
  if(within(u,v,store)&&overlaps(0,shopRoof))return true;
  if(canopies.some(bounds=>within(u,v,bounds))&&overlaps(canopyBottom,canopyTop))return true;
+ if(vehicle)return islands.some(([a,b])=>Math.abs(u-a)<=.28&&Math.abs(v-b)<=.27&&overlaps(0,canopyBottom));
  if(islands.some(island=>onIsland(u,v,island)&&overlaps(0,.19)))return true;
  for(const [a,b] of islands){
   if(Math.abs(u-a)<=.28&&Math.abs(v-b)<=.27&&overlaps(0,canopyBottom))return true;
@@ -56,12 +57,13 @@ function blocked(x,z,y,bodyHeight){
  return dy>0&&overlaps(sign.centerY-dy,sign.centerY+dy);
 }
 export const station76GroundBlocked=(x,z,y=0)=>blocked(x,z,y,1.64);
-export const station76VehicleBlocked=(x,z,y=0,bodyHeight=1.55)=>blocked(x,z,y,bodyHeight);
-export function station76FlightHeight(x,z){
+export const station76VehicleBlocked=(x,z,y=0,bodyHeight=1.55)=>blocked(x,z,y,bodyHeight,true);
+export function station76FlightHeight(x,z,{vehicle=false}={}){
  if(!within(x,z,lot))return undefined;
  const [u,v]=local(x,z);
  if(canopies.some(bounds=>within(u,v,bounds)))return canopyTop;
  if(within(u,v,store))return shopRoof;
+ if(vehicle)return undefined;
  const d2=(u-sign.u)**2+(v-sign.v)**2;
  if(d2<=sign.r**2)return sign.centerY+Math.sqrt(sign.r**2-d2);
  return undefined;

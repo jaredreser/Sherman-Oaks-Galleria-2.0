@@ -150,7 +150,7 @@ export function freewayVehicleHeight(x,z,previous,bodyHeight=1.55){
  const ramp=nearRamp(x,z,previous,.35);
  if(ramp!==undefined)return ramp;
  if(x<west||x>east)return undefined;
- if(Math.abs(previous-height)<.56)return deckPavement(x,z);
+ if(Math.abs(previous-height)<.56)return height;
  if(Math.abs(previous)<.55&&onVentura(x+westShift(z),z))return -.11;
  if(Math.abs(previous)<.55&&freewayPassageAtZ(z,.65))
   return bodyHeight+.05<height-.888?0:null;

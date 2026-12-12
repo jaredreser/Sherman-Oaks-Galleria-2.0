@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 // A compact interpretation of Los Angeles Valley College in the shared game
 // geography. Horizontal positions use the .31 m tracing grid; heights, fixture
 // widths and radii use metres. Academic grounds remain opposite Station 88;
@@ -279,8 +280,8 @@ export const valleyCollegeReservedAt=(x,z,margin=0)=>grounds.some(b=>inside(x,z,
  (x>=811-margin&&x<=979+margin&&z>=-1544-margin&&z<=-1520+margin);
 export const valleyCollegeContains=(x,z,margin=0)=>
  (grounds.some(b=>inside(x,z,b,margin))||approaches.some(b=>inside(x,z,b,margin)))&&!inside(x,z,street,-.001)&&!inside(x,z,publicConnector,-.001);
-function fixturesAt(x,z,margin=0){
- return solids.filter(s=>inside(x,z,s.bounds,margin/M)).concat(roundSolids.filter(s=>Math.hypot(x-s.p[0],z-s.p[1])*M<s.radius+margin));
+function fixturesAt(x,z,margin=0,vehicle=false){
+ return collisionParts(solids,vehicle).filter(s=>inside(x,z,s.bounds,margin/M)).concat(collisionParts(roundSolids,vehicle).filter(s=>Math.hypot(x-s.p[0],z-s.p[1])*M<s.radius+margin));
 }
 function crownRange(c,x,z,margin=0){
  const d=((x-c.p[0])*M/(c.rx+margin))**2+((z-c.p[1])*M/(c.rz+margin))**2;
@@ -295,10 +296,10 @@ const collisionBounds=rect([
  Math.max(bounds[3],...crowns.map(c=>c.p[1]+c.rz/M))
 ]);
 const ownBleacher=(solid,id)=>id&&solid.id.startsWith(id+'-bleacher-tier-');
-export function valleyCollegeGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.10,ignoreBleacher=null){
+export function valleyCollegeGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.10,ignoreBleacher=null,vehicle=false){
  if(!inside(x,z,collisionBounds,margin/M)&&!inside(x,z,approach,margin/M))return false;
- if(fixturesAt(x,z,margin).some(s=>!ownBleacher(s,ignoreBleacher)&&overlap(y,bodyHeight,s.bottom,s.top)))return true;
- return crowns.some(c=>{const r=crownRange(c,x,z,margin);return r&&overlap(y,bodyHeight,...r)});
+ if(fixturesAt(x,z,margin,vehicle).some(s=>!ownBleacher(s,ignoreBleacher)&&overlap(y,bodyHeight,s.bottom,s.top)))return true;
+ return !vehicle&&crowns.some(c=>{const r=crownRange(c,x,z,margin);return r&&overlap(y,bodyHeight,...r)});
 }
 export function valleyCollegeRoofHeight(x,z){
  if(!valleyCollegeContains(x,z))return undefined;
@@ -307,9 +308,9 @@ export function valleyCollegeRoofHeight(x,z){
 export function valleyCollegeHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=vehicle?.035:.10,ignoreBleacher=null}={}){
  if(!valleyCollegeContains(x,z,margin/M)||!Number.isFinite(previous))return undefined;
  const step=vehicle?.56:.46;
- const surfaces=roofs.filter(s=>!ownBleacher(s,ignoreBleacher)&&inside(x,z,s.bounds,s.id.includes('bleacher')||s.kind==='gym-mat'?margin/M:0)&&Math.abs(s.height-previous)<=step).sort((a,b)=>b.height-a.height);
- for(const roof of surfaces)if(!valleyCollegeGroundBlocked(x,z,roof.height,bodyHeight,margin,ignoreBleacher))return roof.height;
- if(valleyCollegeGroundBlocked(x,z,previous,bodyHeight,margin,ignoreBleacher))return null;
+ const surfaces=collisionParts(roofs,vehicle).filter(s=>!ownBleacher(s,ignoreBleacher)&&inside(x,z,s.bounds,s.id.includes('bleacher')||s.kind==='gym-mat'?margin/M:0)&&Math.abs(s.height-previous)<=step).sort((a,b)=>b.height-a.height);
+ for(const roof of surfaces)if(!valleyCollegeGroundBlocked(x,z,roof.height,bodyHeight,margin,ignoreBleacher,vehicle))return roof.height;
+ if(valleyCollegeGroundBlocked(x,z,previous,bodyHeight,margin,ignoreBleacher,vehicle))return null;
  return Math.abs(previous)<=step?0:null;
 }
 export const valleyCollegeBleacherAt=(x,z,margin=0)=>bleachers.find(b=>inside(x,z,b.bounds,margin/M))??null;
@@ -335,17 +336,17 @@ export function valleyCollegeBleacherTransition(from,to){
  const grade=bleacherGrade(b)*(-dx*b.front[0]-dz*b.front[1])/length;
  return {launch:true,surfaceY,grade,pitch:Math.atan(grade),bleacherId:b.id};
 }
-export function valleyCollegeFlightHeight(x,z,{ignoreTrees=false}={}){
+export function valleyCollegeFlightHeight(x,z,{ignoreTrees=false,vehicle=false}={}){
  if(!inside(x,z,collisionBounds)&&!inside(x,z,approach))return undefined;
  let height=valleyCollegeContains(x,z)?0:undefined;
- for(const s of fixturesAt(x,z))if(!ignoreTrees||s.kind!=='tree')height=Math.max(height??0,s.top);
- if(!ignoreTrees)for(const c of crowns){const r=crownRange(c,x,z);if(r)height=Math.max(height??0,r[1])}
+ for(const s of fixturesAt(x,z,0,vehicle))if(!ignoreTrees||s.kind!=='tree')height=Math.max(height??0,s.top);
+ if(!ignoreTrees&&!vehicle)for(const c of crowns){const r=crownRange(c,x,z);if(r)height=Math.max(height??0,r[1])}
  return height;
 }
-export function valleyCollegeCeiling(x,z,floor=0,{ignoreTrees=false}={}){
+export function valleyCollegeCeiling(x,z,floor=0,{ignoreTrees=false,vehicle=false}={}){
  if(!inside(x,z,collisionBounds)&&!inside(x,z,approach))return Infinity;
  let height=Infinity;
- for(const s of fixturesAt(x,z))if((!ignoreTrees||s.kind!=='tree')&&s.bottom>floor+.02)height=Math.min(height,s.bottom);
- if(!ignoreTrees)for(const c of crowns){const r=crownRange(c,x,z);if(r&&r[0]>floor+.02)height=Math.min(height,r[0])}
+ for(const s of fixturesAt(x,z,0,vehicle))if((!ignoreTrees||s.kind!=='tree')&&s.bottom>floor+.02)height=Math.min(height,s.bottom);
+ if(!ignoreTrees&&!vehicle)for(const c of crowns){const r=crownRange(c,x,z);if(r&&r[0]>floor+.02)height=Math.min(height,r[0])}
  return height;
 }

@@ -31,17 +31,18 @@ export function insideHouseOfBilliards(x,z,h=0){
  if(!potential(x,z)||h<-.25||h>=ceiling-.1)return false;
  const [u,v]=local(x,z);return inRect(u,v,[-7.03,4.3,7.03,28.03]);
 }
-function blocked(x,z,h,body,pad){
+function blocked(x,z,h,body,pad,vehicle=false){
  if(!potential(x,z,pad)||h<-.35)return false;
  const [u,v]=local(x,z),[w,n,e,b]=shell;
- if(Math.hypot(u-sign.post[0],v-sign.post[1])<.16+pad&&h<sign.bottom)return true;
- if(inRect(u,v,[-sign.width/2,sign.v-sign.depth/2,sign.width/2,sign.v+sign.depth/2],pad)&&h<sign.top&&h+body>sign.bottom)return true;
+ if(!vehicle&&Math.hypot(u-sign.post[0],v-sign.post[1])<.16+pad&&h<sign.bottom)return true;
+ if(!vehicle&&inRect(u,v,[-sign.width/2,sign.v-sign.depth/2,sign.width/2,sign.v+sign.depth/2],pad)&&h<sign.top&&h+body>sign.bottom)return true;
  if(!inRect(u,v,shell,pad))return false;
  if(h<roof&&h+body>ceiling)return true;
- if(h>=roof)return inRect(u,v,hvac,pad)&&h<4.35;
+ if(h>=roof)return !vehicle&&inRect(u,v,hvac,pad)&&h<4.35;
  if(u<=w+.15+pad||u>=e-.15-pad||v>=b-.15-pad)return true;
  if(v<=n+.17+pad&&Math.abs(u)>=doorHalf-pad)return true;
  if(v<n-.17-pad)return false;
+ if(vehicle)return columns.some(([cu,cv])=>Math.abs(u-cu)<.24+pad&&Math.abs(v-cv)<.24+pad);
  if(h<1.19&&inRect(u,v,bar,pad))return true;
  if(columns.some(([cu,cv])=>Math.abs(u-cu)<.24+pad&&Math.abs(v-cv)<.24+pad))return true;
  if(h<.86&&stools.some(([cu,cv])=>Math.hypot(u-cu,v-cv)<.26+pad))return true;
@@ -49,15 +50,16 @@ function blocked(x,z,h,body,pad){
  return h<.94&&tables.some(t=>Math.abs(u-t.u)<t.width/2+pad&&Math.abs(v-t.v)<t.depth/2+pad);
 }
 export const billiardsGroundBlocked=(x,z,h=0,margin=.14)=>blocked(x,z,h,1.64,margin);
-export const billiardsVehicleBlocked=(x,z,h=0,body=1.55)=>blocked(x,z,h,body,.04);
+export const billiardsVehicleBlocked=(x,z,h=0,body=1.55)=>blocked(x,z,h,body,.04,true);
 export function billiardsHeight(x,z,previous=0){
  if(!potential(x,z))return undefined;
  if(!inRect(...local(x,z),lotLocal))return undefined;
  return Math.abs(previous)>.34||billiardsGroundBlocked(x,z,previous)?null:0;
 }
-export function billiardsFlightHeight(x,z){
+export function billiardsFlightHeight(x,z,{vehicle=false}={}){
  if(!potential(x,z))return undefined;
  const [u,v]=local(x,z);
+ if(vehicle)return inRect(u,v,shell)?roof:undefined;
  if(inRect(u,v,[-sign.width/2,sign.v-.17,sign.width/2,sign.v+.17])||Math.hypot(u-sign.post[0],v-sign.post[1])<.17)return sign.top;
  if(inRect(u,v,hvac))return 4.35;
  if(inRect(u,v,[-7.28,4.13,7.28,4.50]))return 4.05;

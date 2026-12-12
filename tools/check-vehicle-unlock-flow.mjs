@@ -59,7 +59,7 @@ function extract(marker,arrow=false){
  }
  assert.fail('Unterminated production controller '+marker);
 }
-const names=['isFlying','showCar','syncVehicleUnlocks','nearbyCar','park','otherObstacle','screenPortal',
+const names=['isFlying','showCar','syncVehicleUnlocks','nearbyCar','park','otherObstacle','vehicleObstacle','screenPortal',
  'enterWilderness','leaveWilderness','returnToTrail','changeFinish','recordDiscovery','updateProgress',
  'walkHeight','settleEraPose','legacyPlace','onTowerRoof','inTowerLobby','setTowerCabin','syncTimeControls','updateBookmark'];
 const bindings=['vehicleId','cars','vehicleObstacles','pendingVehicleAnnouncements'].map(name=>{
@@ -138,7 +138,7 @@ function assertLocked(h){
   assert.equal(driving.carContains(car,car.x,car.z,car.y+.3),false,id+' has no locked collision');
   assert.equal(driving.canEnterCar(car,car.x,car.z,car.y),false,id+' cannot be entered');
   assert.equal(driving.carExitPoint(car,true),null);
-  const before=JSON.stringify(car);driving.advanceCar(car,{forward:true,left:true},.1,true,h.flow.otherObstacle);
+  const before=JSON.stringify(car);driving.advanceCar(car,{forward:true,left:true},.1,true,h.flow.vehicleObstacle);
   assert.equal(JSON.stringify(car),before,id+' cannot advance while locked');
   assert.equal(driving.activateCarPower(car).ok,false);assert.equal(driving.toggleVehicleFlight(car).ok,false);
  }

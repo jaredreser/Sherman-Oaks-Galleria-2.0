@@ -54,7 +54,7 @@ export function northArrivalBlocked(x,z,nearSegment){
 
 // Return the closest connected deck or ramp. Columns and edge guards apply to both
 // walkers and cars. The caller handles parked cars at their current positions.
-export function northGarageHeight(x,z,previous){
+export function northGarageHeight(x,z,previous,{vehicle=false}={}){
  const margin=1.35;
  if(x<west-margin||x>east+margin||z<north-margin||z>south+margin)return undefined;
  const level=Math.round(previous/deckRise);
@@ -65,12 +65,12 @@ export function northGarageHeight(x,z,previous){
  if(x>east&&atLaunch)return undefined;
  const westGate=onGround&&z>=-128+margin&&z<=-106-margin;
  const eastGate=onGround&&z>=-127+margin&&z<=-110-margin;
- if(z<north+margin || (z>south-margin&&!onGround) || (x<west+margin&&!westGate)
-   || (x>east-margin&&!eastGate&&!atLaunch))return null;
+ if(!vehicle&&(z<north+margin || (z>south-margin&&!onGround) || (x<west+margin&&!westGate)
+   || (x>east-margin&&!eastGate&&!atLaunch)))return null;
  if(x<west||x>east||z>south)return undefined;
  if(previous<launch.roof-.38&&garageCols.some(p=>overlaps(x,z,p,1.65,1.65)))return null;
  if(atLaunch){
-  if(z<launch.north+.7||z>launch.south-.7)return null;
+  if(!vehicle&&(z<launch.north+.7||z>launch.south-.7))return null;
   const h=launch.roof+launchFraction(x)*launch.lift;
   return Math.abs(h-previous)<.38?h:null;
  }
@@ -79,7 +79,7 @@ export function northGarageHeight(x,z,previous){
   const fraction=rampFraction(x),slope=fraction*deckRise;
   // There is room to walk or park beneath the high end of the first flight.
   if(onGround&&slope>=2.28)return 0;
-  if(z<=ramp.north+.55||z>=ramp.south-.55)return null;
+  if(!vehicle&&(z<=ramp.north+.55||z>=ramp.south-.55))return null;
   const flight=Math.round((previous-slope)/deckRise);
   const h=flight*deckRise+slope;
   return flight>=0&&flight<deckCount-1&&Math.abs(h-previous)<.38?h:null;

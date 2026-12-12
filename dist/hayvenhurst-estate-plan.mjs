@@ -77,14 +77,14 @@ export function hayvenhurstFixtureBlocked(x,z){
  return fences.some(f=>nearLine(x,z,f))||gatePosts.some(p=>distance(x,z,p)<.68)||
   distance(x,z,f.p)<f.radius+.12||inRect(x,z,gallery.plinth);
 }
-export function hayvenhurstSurfaceHeight(x,z,previous=0,{vehicleHeight=0}={}){
+export function hayvenhurstSurfaceHeight(x,z,previous=0,{vehicleHeight=0,vehicle=false}={}){
  const [w,n,e,s]=hayvenhurstEstate.lot;
  // Gate pillars straddle the parcel edge; their visible eastern halves remain
  // solid without extending the parcel support onto Hayvenhurst's roadway.
  if(!inRect(x,z,[w,n,e+3,s]))return undefined;
- if(x>e)return gatePosts.some(p=>distance(x,z,p)<.68)?null:undefined;
+ if(x>e)return !vehicle&&gatePosts.some(p=>distance(x,z,p)<.68)?null:undefined;
  if(!Number.isFinite(previous)||Math.abs(previous)>.34)return null;
- if(solidBuilding(x,z)||hayvenhurstFixtureBlocked(x,z))return null;
+ if(solidBuilding(x,z)||!vehicle&&hayvenhurstFixtureBlocked(x,z))return null;
  if(insideHayvenhurstGallery(x,z)&&vehicleHeight>gallery.ceiling-.08)return null;
  return 0;
 }
@@ -96,7 +96,7 @@ function gableHeight(x,z,roof){
 // Every roof and fixture is within the parcel, except the eastern halves of
 // the gate pillars. Include those before rejecting distant flight probes.
 const solidBounds=[hayvenhurstEstate.lot[0],hayvenhurstEstate.lot[1],hayvenhurstEstate.lot[2]+3,hayvenhurstEstate.lot[3]];
-export function hayvenhurstSolidHeight(x,z){
+export function hayvenhurstSolidHeight(x,z,{vehicle=false}={}){
  if(!inRect(x,z,solidBounds))return undefined;
  let top=-Infinity;
  for(const r of roofs)top=Math.max(top,gableHeight(x,z,r));
@@ -109,6 +109,7 @@ export function hayvenhurstSolidHeight(x,z){
   if(inRect(x,z,[w-.3,n-.3,e+.3,s+.3]))top=Math.max(top,c.top+.15);
   for(const px of [w+1.5,e-1.5])if(Math.hypot(x-px,z-(n+s)/2)*M<.22)top=Math.max(top,c.top+.52);
  }
+ if(vehicle){if(inRect(x,z,hayvenhurstEstate.awning.bounds))top=Math.max(top,hayvenhurstEstate.awning.top+.04);return Number.isFinite(top)?top:undefined;}
  const f=hayvenhurstEstate.fountain,d=distance(x,z,f.p);
  if(d<f.radius)top=Math.max(top,f.rimHeight);
  if(d<1.25)top=Math.max(top,f.top);

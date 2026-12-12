@@ -36,27 +36,27 @@ export const encinoCarWash=Object.freeze({id:visitorStop.id,name:visitorStop.nam
 function bayIndex(u){return Math.abs(u-centers[0])<Math.abs(u-centers[1])?0:1}
 function bayBounds(u,v){return v>=front-.21&&v<=back+.21&&u>=centers[0]-arch.wing&&u<=centers[1]+arch.wing}
 function brushed(u,v){return centers.some((center,i)=>brushStations.some((dv,j)=>(i===0||j===1)&&[-1,1].some(side=>Math.hypot(u-center-side*brushOffset,v-dv)<brushRadius)))}
-export function carWashGroundBlocked(x,z,height=0){
+export function carWashGroundBlocked(x,z,height=0,vehicle=false){
  if(height<-.32||!inside(x,z,lot))return false;
  const [u,v]=local(x,z),[su,sv]=signLocal(u,v);
- if(height<.7&&inside(u,v,flowerBed))return true;
- if(height<2.78&&Math.hypot(u-floweringTree.u,v-floweringTree.v)<.12)return true;
+ if(!vehicle&&height<.7&&inside(u,v,flowerBed))return true;
+ if(!vehicle&&height<2.78&&Math.hypot(u-floweringTree.u,v-floweringTree.v)<.12)return true;
  if(height<encinoCarWash.shopTop&&inside(u,v,shop))return true;
- if(height<3.02&&Math.abs(su)<.36&&Math.abs(sv)<.30||height<.18&&Math.abs(su)<.62&&Math.abs(sv)<.53)return true;
+ if(!vehicle&&(height<3.02&&Math.abs(su)<.36&&Math.abs(sv)<.30||height<.18&&Math.abs(su)<.62&&Math.abs(sv)<.53))return true;
  if(height<3.28&&posts.some(([a,b])=>Math.hypot(a-u,b-v)<.095))return true;
- if(height<1.04&&bollards.some(([a,b])=>Math.hypot(a-u,b-v)<.106))return true;
+ if(!vehicle&&height<1.04&&bollards.some(([a,b])=>Math.hypot(a-u,b-v)<.106))return true;
  if(bayBounds(u,v)){
   const dist=Math.abs(u-centers[bayIndex(u)]);
   if(dist>=halfOpening&&height<arch.roof)return true;
-  if(height<3.35&&brushed(u,v))return true;
+  if(!vehicle&&height<3.35&&brushed(u,v))return true;
  }
  return false;
 }
-export function carWashCanopyCeiling(x,z){
+export function carWashCanopyCeiling(x,z,{vehicle=false}={}){
  if(!inside(x,z,lot))return Infinity;
  const [u,v]=local(x,z),[su,sv]=signLocal(u,v);
  let clearance=Infinity;
- if(Math.abs(su)<=sign.readerWidth/2&&Math.abs(sv)<.23)clearance=sign.readerBottom;
+ if(!vehicle&&Math.abs(su)<=sign.readerWidth/2&&Math.abs(sv)<.23)clearance=sign.readerBottom;
  if(inside(u,v,awning))clearance=Math.min(clearance,2.63+(.82*(v-awning[1])/(awning[3]-awning[1])));
  if(inside(u,v,cafeCanopy))clearance=Math.min(clearance,2.97);
  if(bayBounds(u,v)){
@@ -64,17 +64,17 @@ export function carWashCanopyCeiling(x,z){
   clearance=Math.min(clearance,4.84);
   if(Math.min(Math.abs(v-front),Math.abs(v-back))<=.24&&dx<=halfOpening)
    clearance=Math.min(clearance,arch.spring+arch.rise*Math.sqrt(Math.max(0,1-(dx/halfOpening)**2)));
-  if(Math.abs(v-19)<.46&&dx<2.62)clearance=Math.min(clearance,3.95);
+  if(!vehicle&&Math.abs(v-19)<.46&&dx<2.62)clearance=Math.min(clearance,3.95);
  }
  return clearance;
 }
-export function carWashFlightHeight(x,z){
+export function carWashFlightHeight(x,z,{vehicle=false}={}){
  if(!inside(x,z,lot))return undefined;
  const [u,v]=local(x,z),[su,sv]=signLocal(u,v);let top;
- if(Math.abs(su)<=sign.readerWidth/2&&Math.abs(sv)<=.23)top=sign.readerTop;
- if(Math.abs(su)<2.04&&Math.abs(sv)<.79)top=sign.roofTop;
- if(inside(u,v,flowerBed))top=Math.max(top??0,.73);
- if(Math.hypot(u-floweringTree.u,v-floweringTree.v)<.79)top=Math.max(top??0,2.73);
+ if(!vehicle&&Math.abs(su)<=sign.readerWidth/2&&Math.abs(sv)<=.23)top=sign.readerTop;
+ if(!vehicle&&Math.abs(su)<2.04&&Math.abs(sv)<.79)top=sign.roofTop;
+ if(!vehicle&&inside(u,v,flowerBed))top=Math.max(top??0,.73);
+ if(!vehicle&&Math.hypot(u-floweringTree.u,v-floweringTree.v)<.79)top=Math.max(top??0,2.73);
  if(inside(u,v,awning))top=Math.max(top??0,3.49);
  if(inside(u,v,cafeCanopy))top=Math.max(top??0,4.22);
  if(inside(u,v,shop))top=Math.max(top??0,encinoCarWash.shopTop);

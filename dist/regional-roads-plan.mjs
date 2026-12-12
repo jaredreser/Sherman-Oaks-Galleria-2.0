@@ -120,7 +120,7 @@ function roadMatch(x,z,previous,vehicle=false,label=false){
   if(nearestDistance>data.road.halfWidth-(label?0:vehicle?.9:.6))continue;
   const difference=Math.abs(nearest.height-previous);
   if(difference>(label?.8:vehicle?.56:.46))continue;
-  if(!label&&data.road.kind==='freeway'){
+  if(!label&&!vehicle&&data.road.kind==='freeway'){
    // Apply barriers to the closest segment, not any nearby segment's rounded
    // endpoint. Otherwise neighbouring samples could let cars cross a median.
    // The terminal landings meet ordinary ground and have no end walls or

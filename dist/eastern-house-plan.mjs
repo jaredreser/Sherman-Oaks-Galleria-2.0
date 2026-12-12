@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 // Photo-based west-facing house beside the eastern green map boundary.
 // The plan owns every hard surface: the covered carport remains open below
 // its actual roof, and planting has stem-only collision. Grid units are .31 m.
@@ -71,33 +72,33 @@ export const easternHouse=F({
 });
 export const easternHouseReservedAt=(x,z,m=0)=>inside(x,z,easternHouse.bounds,m);
 const ownedAt=(x,z,m=0)=>inside(x,z,[1508,-815,1592,-705],m);
-export function easternHouseGroundHeight(x,z){
- if(easternHouseInPolygon(x,z,pool.outline))return pool.floorHeight;
- if(easternHouseInPolygon(x,z,pool.coping))return pool.copingHeight;
+export function easternHouseGroundHeight(x,z,vehicle=false){
+ if(!vehicle&&easternHouseInPolygon(x,z,pool.outline))return pool.floorHeight;
+ if(!vehicle&&easternHouseInPolygon(x,z,pool.coping))return pool.copingHeight;
  if(inside(x,z,pool.deck)||easternHouseInPolygon(x,z,paving))return .012;
  return 0;
 }
 const bodyTop=(p,x,z)=>easternHouseRoofPlaneHeight(p.roof,x,z)-p.roof.thickness;
-function partsAt(x,z,margin=0){const parts=[],m=margin/M;
+function partsAt(x,z,margin=0,vehicle=false){const parts=[],m=margin/M;
  for(const p of walls)if(inside(x,z,p.bounds,m))parts.push([p.base,bodyTop(p,Math.max(p.bounds[0],Math.min(p.bounds[2],x)),Math.max(p.bounds[1],Math.min(p.bounds[3],z)))]);
- for(const p of fixtures)if(inside(x,z,p.bounds,m))parts.push([p.base,p.top]);
+ for(const p of collisionParts(fixtures,vehicle))if(inside(x,z,p.bounds,m))parts.push([p.base,p.top]);
  for(const r of roofs)if(inside(x,z,r.bounds)){const top=easternHouseRoofPlaneHeight(r,x,z);parts.push([top-r.thickness,top]);}
- for(const p of pots)if(Math.hypot(x-p.p[0],z-p.p[1])*M<p.radius+margin)parts.push([p.base,p.top]);
+ for(const p of collisionParts(pots,vehicle))if(Math.hypot(x-p.p[0],z-p.p[1])*M<p.radius+margin)parts.push([p.base,p.top]);
  return parts;
 }
 export function easternHouseTreeBlocked(x,z,y=0,bodyHeight=1.64,margin=.12){return trees.some(p=>Math.hypot(x-p.p[0],z-p.p[1])*M<p.radius+margin&&y<p.stemHeight&&y+bodyHeight>0);}
-export function easternHouseGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12){
- return ownedAt(x,z,margin/M)&&(partsAt(x,z,margin).some(([base,top])=>y<top-.035&&y+bodyHeight>base+.015)||easternHouseTreeBlocked(x,z,y,bodyHeight,margin));
+export function easternHouseGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12,vehicle=false){
+ return ownedAt(x,z,margin/M)&&(partsAt(x,z,margin,vehicle).some(([base,top])=>y<top-.035&&y+bodyHeight>base+.015)||!vehicle&&easternHouseTreeBlocked(x,z,y,bodyHeight,margin));
 }
-export function easternHouseHeight(x,z,previous,{bodyHeight=1.64,margin=.12,step=.34}={}){
+export function easternHouseHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=.12,step=.34}={}){
  if(!ownedAt(x,z,margin/M))return undefined;
- const candidates=[easternHouseGroundHeight(x,z),...partsAt(x,z,margin).map(p=>p[1])].filter(top=>Math.abs(previous-top)<=step).sort((a,b)=>b-a);
- for(const top of candidates)if(!easternHouseGroundBlocked(x,z,top,bodyHeight,margin))return top;
- return easternHouseGroundBlocked(x,z,previous,bodyHeight,margin)?null:undefined;
+ const candidates=[easternHouseGroundHeight(x,z,vehicle),...partsAt(x,z,margin,vehicle).map(p=>p[1])].filter(top=>Math.abs(previous-top)<=step).sort((a,b)=>b-a);
+ for(const top of candidates)if(!easternHouseGroundBlocked(x,z,top,bodyHeight,margin,vehicle))return top;
+ return easternHouseGroundBlocked(x,z,previous,bodyHeight,margin,vehicle)?null:undefined;
 }
 export function easternHouseRoofHeight(x,z){let h;for(const r of roofs)if(inside(x,z,r.bounds))h=Math.max(h??-Infinity,easternHouseRoofPlaneHeight(r,x,z));for(const p of fixtures)if(p.id.startsWith('chimney')&&inside(x,z,p.bounds))h=Math.max(h??-Infinity,p.top);return h;}
-export function easternHouseFlightHeight(x,z,{ignoreTrees=false}={}){
- if(!ownedAt(x,z))return undefined;let h=Math.max(easternHouseGroundHeight(x,z),...partsAt(x,z).map(p=>p[1]));
- if(!ignoreTrees)for(const t of trees)if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius)h=Math.max(h,t.stemHeight);return h;
+export function easternHouseFlightHeight(x,z,{ignoreTrees=false,vehicle=false}={}){
+ if(!ownedAt(x,z))return undefined;let h=Math.max(easternHouseGroundHeight(x,z,vehicle),...partsAt(x,z,0,vehicle).map(p=>p[1]));
+ if(!ignoreTrees&&!vehicle)for(const t of trees)if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius)h=Math.max(h,t.stemHeight);return h;
 }
-export function easternHouseCeiling(x,z,floor=0){return !ownedAt(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z).filter(([,top])=>top>floor+.05).map(([base])=>base));}
+export function easternHouseCeiling(x,z,floor=0,{vehicle=false}={}){return !ownedAt(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z,0,vehicle).filter(([,top])=>top>floor+.05).map(([base])=>base));}

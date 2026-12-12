@@ -36,7 +36,7 @@ import {hayvenhurstSolidHeight} from './hayvenhurst-estate-plan.mjs';
 import {roofSurfaceHeight} from './roof-walk.mjs';
 import {northGarageBounds,northRoofLaunch} from './north-parking.mjs';
 import {freewayDeck,freewayDeckHeight,freewayRamps,localRampSection,westShift} from './freeway-plan.mjs';
-import {regionalBounds,regionalRoads,pointNearRiver} from './regional-roads-plan.mjs';
+import {regionalBounds,regionalRoads} from './regional-roads-plan.mjs';
 import {basinSolidHeight,basinHeightAt} from './sepulveda-basin-plan.mjs';
 import {regionalAccessSolidHeight,regionalAccessHeight} from './regional-access-plan.mjs';
 import {genestaParkFlightHeight} from './genesta-park-plan.mjs';
@@ -55,7 +55,7 @@ import {airportHouseFlightHeight,airportHouseRoofHeight} from './airport-house-p
 import {newcastleFlightHeight,newcastleRoofHeight} from './newcastle-towers-plan.mjs';
 import {courtyardFlightHeight,courtyardRoofHeight} from './courtyard-apartments-plan.mjs';
 import {onBoulevard,hayvenhurstSignalHeight} from './road-grid.mjs';
-import {modernBuildings,modernCanopies,modernEntranceCanopyHeight,modernEntranceOverhangHeight,modernRotunda,modernSurfaces,modernStairs,modernInside} from './modern-galleria-plan.mjs';
+import {modernBuildings,modernCanopies,modernEntranceCanopyHeight,modernEntranceOverhangHeight,modernRotunda,modernSurfaces,modernStairs,modernStairHeight,modernInside} from './modern-galleria-plan.mjs';
 import {wildernessHeightAt,wildernessSolidHeight} from './wilderness.mjs';
 import {losEncinosFlightHeight,losEncinosRoofHeight} from './los-encinos-plan.mjs';
 import {vehicleRamp} from './vehicle-ramp-plan.mjs';
@@ -133,62 +133,68 @@ export function flightSolidHeight(x,z,modern=false,wilderness=false){
  const base=baseFlightSolidHeight(x,z,modern,wilderness);
  return wilderness?base:Math.max(base,vehicleRamp.solidHeight(x,z)??-Infinity);
 }
-export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreStreetFixtures=false){
- if(wilderness)return wildernessSolidHeight(x,z);
+// Driving, aircraft, powers, landing and their cameras use the same relaxed
+// scenery policy. General scene/foot queries retain the original default.
+export function vehicleSolidHeight(x,z,modern=false,wilderness=false){
+ const base=baseFlightSolidHeight(x,z,modern,wilderness,true,true);
+ return wilderness?base:Math.max(base,vehicleRamp.solidHeight(x,z)??-Infinity);
+}
+export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreStreetFixtures=false,vehicle=false){
+ if(wilderness)return wildernessSolidHeight(x,z,{vehicle});
  if(!inRect(x,z,regionalBounds))return Infinity;
  let top=onBoulevard(x,z)?-.11:0;
  const lift=h=>{if(Number.isFinite(h))top=Math.max(top,h)};
- lift(losEncinosFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
- lift(basinSolidHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
- lift(regionalAccessSolidHeight(x,z));
- lift(genestaParkFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
- lift(encinoOakFlightHeight(x,z,{era:modern?'modern':'brick',ignoreTrees:ignoreStreetFixtures}));
- lift(northRetailFlightHeight(x,z));
- lift(twentyVideoFlightHeight(x,z));
- lift(valleyCollegeFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
- lift(fashionSquareFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,ignoreStreetFixtures}));
- lift(apartmentFlightHeight(x,z));
+ lift(losEncinosFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+ lift(basinSolidHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+ lift(regionalAccessSolidHeight(x,z,{vehicle}));
+ lift(genestaParkFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+ if(!vehicle)lift(encinoOakFlightHeight(x,z,{era:modern?'modern':'brick',ignoreTrees:ignoreStreetFixtures}));
+ lift(northRetailFlightHeight(x,z,{vehicle}));
+ lift(twentyVideoFlightHeight(x,z,{vehicle}));
+ lift(valleyCollegeFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+ lift(fashionSquareFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,ignoreStreetFixtures,vehicle}));
+ lift(apartmentFlightHeight(x,z,{vehicle}));
  if(isHayvenhurstRevealed()){
-  lift(southernHouseFlightHeight(x,z));
-  lift(ranchFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
-  lift(endHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
+  lift(southernHouseFlightHeight(x,z,{vehicle}));
+  lift(ranchFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+  lift(endHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
  }
- lift(hayvenhurstMailboxSolidHeight(x,z));
- lift(easternHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
- lift(airportHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
- lift(newcastleFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
- lift(courtyardFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures}));
- for(const h of roadHeights(x,z,true))lift(h);
- lift(airportFlightHeight(x,z));
+ if(!vehicle)lift(hayvenhurstMailboxSolidHeight(x,z));
+ lift(easternHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+ lift(airportHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+ lift(newcastleFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+ lift(courtyardFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+ for(const h of roadHeights(x,z,!vehicle))lift(h);
+ lift(airportFlightHeight(x,z,{vehicle}));
  // This northern airport parcel is clear of the older city landmarks.
  // Keep dense rotor probes inexpensive without dropping any airport solid.
  if(inRect(x,z,vanNuysAirport.bounds))return top;
- lift(garageTop(x,z,true));
- lift(castleParkSolidHeight(x,z));
- lift(fireStationSolidHeight(x,z));
- lift(mobilFlightHeight(x,z));
+ lift(garageTop(x,z,!vehicle));
+ lift(castleParkSolidHeight(x,z,{vehicle}));
+ lift(fireStationSolidHeight(x,z,{vehicle}));
+ lift(mobilFlightHeight(x,z,{vehicle}));
  // Ground chase cameras may pass slender masts and their overhead arms. The
  // default flight query keeps these conservative columns for aircraft safety.
- if(!ignoreStreetFixtures){lift(hayvenhurstSignalHeight(x,z));lift(junctionSolidHeight(x,z));lift(districtPalmSolidHeight(x,z))}
- lift(cornersFlightHeight(x,z));
- lift(station76FlightHeight(x,z));
- lift(churchFlightHeight(x,z));
- lift(mcgeesFlightHeight(x,z));
- lift(billiardsFlightHeight(x,z));
- lift(blockbusterFlightHeight(x,z));
- lift(mulberryFlightHeight(x,z));
- lift(cadillacFlightHeight(x,z));
- lift(ihopFlightHeight(x,z));
- lift(mcdonaldsFlightHeight(x,z,modern));
- lift(montanaBankFlightHeight(x,z));
- lift(executiveParkingSolidHeight(x,z));
- lift(neighborhoodSolidHeight(x,z));
+ if(!ignoreStreetFixtures&&!vehicle){lift(hayvenhurstSignalHeight(x,z));lift(junctionSolidHeight(x,z));lift(districtPalmSolidHeight(x,z))}
+ lift(cornersFlightHeight(x,z,{vehicle}));
+ lift(station76FlightHeight(x,z,{vehicle}));
+ lift(churchFlightHeight(x,z,{vehicle}));
+ lift(mcgeesFlightHeight(x,z,{vehicle}));
+ lift(billiardsFlightHeight(x,z,{vehicle}));
+ lift(blockbusterFlightHeight(x,z,{vehicle}));
+ lift(mulberryFlightHeight(x,z,{vehicle}));
+ lift(cadillacFlightHeight(x,z,{vehicle}));
+ lift(ihopFlightHeight(x,z,{vehicle}));
+ lift(mcdonaldsFlightHeight(x,z,modern,{vehicle}));
+ lift(montanaBankFlightHeight(x,z,{vehicle}));
+ lift(executiveParkingSolidHeight(x,z,{vehicle}));
+ lift(neighborhoodSolidHeight(x,z,{vehicle}));
  lift(scatteredHouseSolidHeight(x,z));
- lift(gelsonsFlightHeight(x,z));
- lift(carWashFlightHeight(x,z));
- lift(laReinaSolidHeight(x,z,!modern&&worldDamage.activeEra==='brick'));
- lift(liberaceSolidHeight(x,z));
- lift(hayvenhurstSolidHeight(x,z));
+ lift(gelsonsFlightHeight(x,z,{vehicle}));
+ lift(carWashFlightHeight(x,z,{vehicle}));
+ lift(laReinaSolidHeight(x,z,!vehicle&&!modern&&worldDamage.activeEra==='brick'));
+ lift(liberaceSolidHeight(x,z,{vehicle}));
+ lift(hayvenhurstSolidHeight(x,z,{vehicle}));
  for(const b of districtAt(x,z)){
   if(b.id==='north-garage'||b.id==='executive-garage'||b.id==='castle-park'||b.id==='fire-station-88'||b.id==='sepulveda-apartments'||b.id==='hayvenhurst-house'||b.id==='hayvenhurst-ranch'||b.id==='hayvenhurst-end-house'||b.id==='twenty-video'||b.id==='eastern-house'||b.id==='airport-house'||b.id==='airport-back-house'||b.id==='newcastle-towers'||b.id==='courtyard-apartments'||b.id==='liberace-house'||b.id==='hayvenhurst-estate'||modern&&replaced.has(b.id)||!inRect(x,z,b.bounds)||b.outline&&!pointInOutline(x,z,b.outline))continue;
   const officeRoof=cornerOfficeRoofHeight(b.id);
@@ -196,18 +202,18 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
   else if(b.id==='courtyard-marriott'){
    lift(courtyardHotel.podiumHeight+.12);
    if(inRect(x,z,courtyardHotel.tower))lift(courtyardHotel.roof+.14);
-   if(inRect(x,z,[-297,365,-262,389]))lift(courtyardHotel.roof+1.55);
-   if(inRect(x,z,[-230,368,-205,388]))lift(courtyardHotel.roof+.68);
+   if(!vehicle&&inRect(x,z,[-297,365,-262,389]))lift(courtyardHotel.roof+1.55);
+   if(!vehicle&&inRect(x,z,[-230,368,-205,388]))lift(courtyardHotel.roof+.68);
   }else if(b.id==='valley-executive'){
    lift(executiveTower.roofHeight+1.05);
    if(pointInOutline(x,z,towerShaft))lift(executiveTower.roofHeight+3.31);
   }else if(b.id==='pioneer-chicken'){
    lift(5.05);if(inRect(x,z,pioneerChicken.archBounds))lift(7.9);
-   if(inRect(x,z,pioneerChicken.roofEquipment))lift(5.7);
+   if(!vehicle&&inRect(x,z,pioneerChicken.roofEquipment))lift(5.7);
   }else if(b.id==='seven-eleven'){
    lift(sevenEleven.roof+.03);
-   if(inRect(x,z,sevenEleven.roofEquipment))lift(5.16);
-  }else if(b.id==='imperial')lift(imperialRooftopSolidHeight(x,z));
+   if(!vehicle&&inRect(x,z,sevenEleven.roofEquipment))lift(5.16);
+  }else if(b.id==='imperial')lift(imperialRooftopSolidHeight(x,z,{vehicle}));
   else if(b.id==='rubins')lift(5.5);
   else if(b.id==='motor-inn-777'||b.id==='motor-inn-wing')lift(6.67);
   else if(b.id==='ventura-commercial')lift(13.16);
@@ -216,11 +222,11 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  // Covered courtyard connectors and the two landmarks' off-body canopies.
  if(inRect(x,z,[353,-132,376,-100]))lift(6.55);
  if(inRect(x,z,courtyardHotel.canopy))lift(3.55);
- if(Math.hypot(x-pioneerChicken.pylon[0],z-pioneerChicken.pylon[1])*SCALE<3.6)lift(13.6);
- if(Math.hypot(x-sevenEleven.pylon[0],z-sevenEleven.pylon[1])*SCALE<2.05)lift(sevenEleven.pylonTop);
+ if(!vehicle&&Math.hypot(x-pioneerChicken.pylon[0],z-pioneerChicken.pylon[1])*SCALE<3.6)lift(13.6);
+ if(!vehicle&&Math.hypot(x-sevenEleven.pylon[0],z-sevenEleven.pylon[1])*SCALE<2.05)lift(sevenEleven.pylonTop);
  for(const b of sceneryAt(x,z))if(inRect(x,z,b.bounds))lift(b.height+1.05);
  if(modern){
-  lift(modernCourtSolidHeight(x,z));
+  if(!vehicle)lift(modernCourtSolidHeight(x,z));
   for(const b of modernBuildings){
    if(inRect(x,z,b.bounds)&&modernInside(x,z,b.poly)&&!b.holes.some(p=>modernInside(x,z,p)))lift(b.height+.45);
   }
@@ -233,11 +239,11 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
   if(entranceOverhang!==undefined)lift(entranceOverhang+.10);
   if(Math.hypot(x-modernRotunda.p[0],z-modernRotunda.p[1])*SCALE<=modernRotunda.roofRadius)lift(modernRotunda.roofHeight+.20);
   for(const surface of modernSurfaces)if(inRect(x,z,surface.bounds)&&modernInside(x,z,surface.poly)&&!surface.holes.some(p=>modernInside(x,z,p)))lift(surface.height+.04);
-  for(const stair of modernStairs)if(inRect(x,z,stair.bounds)&&modernInside(x,z,stair.poly))lift(stair.high+1.05);
+  for(const stair of modernStairs)if(inRect(x,z,stair.bounds)&&modernInside(x,z,stair.poly))lift(vehicle?modernStairHeight(stair,x,z):stair.high+1.05);
  }else{
   const roof=roofSurfaceHeight(x,z);if(roof!==undefined)lift(roof+.16);
   else if(inside(x,z,outer[0]))lift(3*RISE+.5);
-  if(inRect(x,z,plazaBounds)||inRect(x,z,plazaLink))lift(RISE+1.10);
+  if(inRect(x,z,plazaBounds)||inRect(x,z,plazaLink))lift(RISE+(vehicle?.02:1.10));
  }
  return top;
 }
@@ -299,7 +305,7 @@ function shapeAt(car,x,z,yaw,modern,body,wilderness){
  return shape;
 }
 function sampleHeight(point,modern,wilderness){
- if(point.length===2)point.push(flightSolidHeight(point[0],point[1],modern,wilderness));
+ if(point.length===2)point.push(vehicleSolidHeight(point[0],point[1],modern,wilderness));
  return point[2];
 }
 function rotorOffsetsY(car,body){
@@ -341,11 +347,11 @@ function airClear(car,x,z,y,yaw,blocked,modern,body,allowance=.025,wilderness=fa
 }
 function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  const historicRoof=losEncinosRoofHeight(car.x,car.z);
- const roof=wilderness?undefined:imperialRooftopHeight(car.x,car.z,imperialRooftop.height,{bodyHeight:body.height,margin:0});
- const basin=wilderness?undefined:basinHeightAt(car.x,car.z,basinSolidHeight(car.x,car.z)??0,{vehicle:true,bodyHeight:body.height});
+ const roof=wilderness?undefined:imperialRooftopHeight(car.x,car.z,imperialRooftop.height,{vehicle:true,bodyHeight:body.height,margin:0});
+ const basin=wilderness?undefined:basinHeightAt(car.x,car.z,basinSolidHeight(car.x,car.z,{vehicle:true})??0,{vehicle:true,bodyHeight:body.height});
  const access=wilderness?undefined:regionalAccessHeight(car.x,car.z,0,{vehicle:true,bodyHeight:body.height});
  const retail=wilderness?undefined:northRetailRoofHeight(car.x,car.z);
- const video=wilderness?undefined:twentyVideoRoofHeight(car.x,car.z);
+ const video=wilderness?undefined:twentyVideoRoofHeight(car.x,car.z,{vehicle:true});
  const college=wilderness?undefined:valleyCollegeRoofHeight(car.x,car.z);
  const fashion=wilderness?undefined:fashionSquareRoofHeight(car.x,car.z);
  const residence=wilderness?undefined:scatteredHouseRoofHeight(car.x,car.z);
@@ -359,10 +365,10 @@ function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  const airportHome=wilderness?undefined:airportHouseRoofHeight(car.x,car.z);
  const newcastle=wilderness?undefined:newcastleRoofHeight(car.x,car.z);
  const courtyard=wilderness?undefined:courtyardRoofHeight(car.x,car.z);
- const candidates=(wilderness?[wildernessHeightAt(car.x,car.z),historicRoof]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z),roof,retail,video,historicRoof,college,fashion,residence,apartments,southernHouse,ranch,endHouse,easternHome,airportHome,newcastle,courtyard,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
+ const candidates=(wilderness?[wildernessHeightAt(car.x,car.z,0,{vehicle:true,bodyHeight:body.height}),historicRoof]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z,{vehicle:true}),roof,retail,video,historicRoof,college,fashion,residence,apartments,southernHouse,ranch,endHouse,easternHome,airportHome,newcastle,courtyard,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
   .filter(h=>Number.isFinite(h)&&h<=car.y+.3).sort((a,b)=>b-a);
  const solid=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
- if(!Number.isFinite(solid)||!wilderness&&pointNearRiver(car.x,car.z)&&!roadHeights(car.x,car.z).length&&!Number.isFinite(basin)&&!Number.isFinite(access))return null;
+ if(!Number.isFinite(solid))return null;
  for(const h of candidates){
   const ground=groundAt(car.x,car.z,car.yaw,h);
   if(ground&&(solid-ground.y<.27||!wilderness&&footprint(car,car.x,car.z,car.yaw,body).every(([px,pz])=>worldDamage.clears(px,pz,ground.y,body.height))))return ground;

@@ -1,4 +1,6 @@
 import * as T from './vendor/three.module.min.js';
+import {spatialCells,vegetationCellSize} from './spatial-batches.mjs';
+import {cacheStaticTransform} from './static-transform.mjs';
 
 // The same tree parts are reused in both decades. Each instance grows about
 // its own planted base, so trunks do not wander and pots/sidewalks stay put.
@@ -42,9 +44,14 @@ export function createExteriorTreeGrowth({parents,at,bark,greens}){
  function finish(){
   if(built)return;built=true;
   for(const scope of ['historic','shared'])for(const {kind,material,items} of lists[scope].values()){
-   const mesh=new T.InstancedMesh(geometries[kind],material,items.length);
-   mesh.name=(scope==='historic'?'Galleria':'Boulevard')+' trees · '+material.name;
-   mesh.castShadow=true;mesh.receiveShadow=true;groups[scope].add(mesh);batches.push({mesh,items});
+   // All parts of a tree stay in its planted-base cell in both eras. Bounds
+   // are recomputed from the grown matrices below, including crown overhang.
+   for(const {cell,items:local} of spatialCells(items,item=>item.anchor)){
+    const mesh=cacheStaticTransform(new T.InstancedMesh(geometries[kind],material,local.length));
+    mesh.name=(scope==='historic'?'Galleria':'Boulevard')+' trees · '+material.name;
+    mesh.userData.spatialCell={cell,size:vegetationCellSize};
+    mesh.castShadow=true;mesh.receiveShadow=true;groups[scope].add(mesh);batches.push({mesh,items:local});
+   }
   }
   groups.historic.userData.treeCount=trees.filter(t=>t.scope==='historic').length;
   groups.shared.userData.treeCount=trees.filter(t=>t.scope==='shared').length;

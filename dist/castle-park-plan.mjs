@@ -127,10 +127,9 @@ export function castleParkHeight(x,z,previous){
 }
 export function castleParkVehicleBlocked(x,z){
  if(!within(x,z,[63,-784,464,-557]))return false;
- return within(x,z,castlePark.castle)||!!turretAt(x,z)||!!propAt(x,z)||waterAt(x,z)||fixtureAt(x,z)||
-  castleParkFences.some(edge=>nearEdge(x,z,edge,.13));
+ return within(x,z,castlePark.castle)||!!turretAt(x,z);
 }
-export function castleParkSolidHeight(x,z){
+export function castleParkSolidHeight(x,z,{vehicle=false}={}){
  // Palms on the boundary overhang the garden fence.
  if(!within(x,z,[60,-784,464,-552]))return undefined;
  let h=0;
@@ -139,6 +138,7 @@ export function castleParkSolidHeight(x,z){
   h=Math.min(x-w,e-x,z-n,s-z)*M<.42?castlePark.parapetTop:castlePark.roofTop;
  }
  const turret=turretAt(x,z);if(turret)h=Math.max(h,turret.height);
+ if(vehicle)return h;
  const prop=propAt(x,z,true);if(prop)h=Math.max(h,castleParkPropSpecs[prop.type].height*prop.scale);
  if(Math.hypot(x-castlePark.sign.p[0],z-castlePark.sign.p[1])*M<2.35)h=Math.max(h,castlePark.sign.height);
  const parkingSign=castlePark.parkingSign;

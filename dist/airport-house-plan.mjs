@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 // Photo-based bungalow and detached back house east of the airport. The
 // supplied photos guide the architecture, not an exact geographic address.
 // Local u is east and v is south, in metres; the shared world grid is .31 m.
@@ -81,25 +82,25 @@ export function airportHouseGroundHeight(x,z){
  if(surfaces.some(p=>inside(x,z,p.bounds)))return .012;
  return inside(x,z,airportHouse.bounds)?0:undefined;
 }
-function partsAt(x,z,margin=0){
+function partsAt(x,z,margin=0,vehicle=false){
  const result=[],m=margin/M;
  for(const w of walls)if(inside(x,z,w.bounds,m)){
   const px=Math.max(w.bounds[0],Math.min(w.bounds[2],x)),pz=Math.max(w.bounds[1],Math.min(w.bounds[3],z));
   result.push([w.base,airportHouseRoofPlaneHeight(w.roof,px,pz)-w.roof.thickness]);
  }
- for(const p of fixtures)if(inside(x,z,p.bounds,m))result.push([p.base,p.top]);
+ for(const p of collisionParts(fixtures,vehicle))if(inside(x,z,p.bounds,m))result.push([p.base,p.top]);
  for(const r of roofs)if(inside(x,z,r.bounds)){const top=airportHouseRoofPlaneHeight(r,x,z);result.push([top-r.thickness,top]);}
  return result;
 }
 export const airportHouseTreeBlocked=(x,z,y=0,bodyHeight=1.64,margin=.12)=>trees.some(t=>Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius+margin&&y<t.stemHeight&&y+bodyHeight>t.base);
-export function airportHouseGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12){
- return airportHouseReservedAt(x,z,margin/M)&&(partsAt(x,z,margin).some(([base,top])=>y<top-.035&&y+bodyHeight>base+.015)||airportHouseTreeBlocked(x,z,y,bodyHeight,margin));
+export function airportHouseGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12,vehicle=false){
+ return airportHouseReservedAt(x,z,margin/M)&&(partsAt(x,z,margin,vehicle).some(([base,top])=>y<top-.035&&y+bodyHeight>base+.015)||!vehicle&&airportHouseTreeBlocked(x,z,y,bodyHeight,margin));
 }
-export function airportHouseHeight(x,z,previous,{bodyHeight=1.64,margin=.12,step=.34}={}){
+export function airportHouseHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=.12,step=.34}={}){
  if(!airportHouseReservedAt(x,z,margin/M)||!Number.isFinite(previous))return undefined;
- const candidates=[airportHouseGroundHeight(x,z),...partsAt(x,z,margin).map(p=>p[1])].filter(h=>Number.isFinite(h)&&Math.abs(previous-h)<=step).sort((a,b)=>b-a);
- for(const top of candidates)if(!airportHouseGroundBlocked(x,z,top,bodyHeight,margin))return top;
- return airportHouseGroundBlocked(x,z,previous,bodyHeight,margin)?null:undefined;
+ const candidates=[airportHouseGroundHeight(x,z),...partsAt(x,z,margin,vehicle).map(p=>p[1])].filter(h=>Number.isFinite(h)&&Math.abs(previous-h)<=step).sort((a,b)=>b-a);
+ for(const top of candidates)if(!airportHouseGroundBlocked(x,z,top,bodyHeight,margin,vehicle))return top;
+ return airportHouseGroundBlocked(x,z,previous,bodyHeight,margin,vehicle)?null:undefined;
 }
 export function airportHouseRoofHeight(x,z){
  let height;
@@ -107,10 +108,10 @@ export function airportHouseRoofHeight(x,z){
  for(const f of fixtures)if(f.id.includes('chimney')&&inside(x,z,f.bounds))height=Math.max(height??-Infinity,f.top);
  return height;
 }
-export function airportHouseFlightHeight(x,z,{ignoreTrees=false}={}){
+export function airportHouseFlightHeight(x,z,{ignoreTrees=false,vehicle=false}={}){
  if(!airportHouseReservedAt(x,z))return undefined;
- let top=Math.max(airportHouseGroundHeight(x,z)??0,...partsAt(x,z).map(p=>p[1]));
- if(!ignoreTrees)for(const t of trees)if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius)top=Math.max(top,t.stemHeight);
+ let top=Math.max(airportHouseGroundHeight(x,z)??0,...partsAt(x,z,0,vehicle).map(p=>p[1]));
+ if(!ignoreTrees&&!vehicle)for(const t of trees)if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius)top=Math.max(top,t.stemHeight);
  return top;
 }
-export function airportHouseCeiling(x,z,floor=0){return !airportHouseReservedAt(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z).filter(([,top])=>top>floor+.05).map(([base])=>base));}
+export function airportHouseCeiling(x,z,floor=0,{vehicle=false}={}){return !airportHouseReservedAt(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z,0,vehicle).filter(([,top])=>top>floor+.05).map(([base])=>base));}

@@ -1,0 +1,1832 @@
+{
+  "release": 175,
+  "status": "PASS focused release checks",
+  "date": "2026-12-11",
+  "initialComparison": {
+    "githubCommit": "e40d762ebfc5c93125b8d2f0a6865d6f0bb8a844",
+    "siteSourceCommit": "0b54d9a4dc2dafbcd0c00c228e221eca958abbb4",
+    "sharedFilesMatched": 1156,
+    "siteOnlyFile": ".openai/hosting.json"
+  },
+  "destination": {
+    "siteProject": "appgprj_6b1104647400819196f1069b31626e84",
+    "siteUrl": "https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/",
+    "github": "jaredreser/Sherman-Oaks-Galleria-2.0",
+    "branch": "main"
+  },
+  "sourceSha256": {
+    "PROJECT_STATUS.md": "bc32fd7759c3a0b48e5c3996c9d3f2bca30e1750f53dc13cc7f5465f70dfe3a5",
+    "dist/airport-house-plan.mjs": "e02ce8bc4db56cd13b9e7c248a4c28a8529013d35defcb8f777070c73cae75ce",
+    "dist/blockbuster-video-plan.mjs": "775b6a8e9afca92b12f1042a9c91a7dd771172ff1607ba2d69e0a6f090fd70df",
+    "dist/car-camera-clearance.mjs": "35acabdac78bc275108794517cc72109da67a546cff23d87602b4855a706ddcb",
+    "dist/casa-de-cadillac-plan.mjs": "f0612005205092db6d11ca4f3081a85b71d8688cd92ba937bf2577eb5644f7c2",
+    "dist/castle-park-plan.mjs": "86c6b50a1c9a9573b8b092ae51f639b220873057f6c0b2c5260103e202209f1a",
+    "dist/controls-guide.mjs": "940e0f841fa51da053ced17e917beb6a980fc6787c703eecdc3a862ab97fdb8a",
+    "dist/courtyard-apartments-plan.mjs": "9139cfa67af435bee1c7c53eb9069574000949720d487e67d47d0d498f761412",
+    "dist/delorean-flight.mjs": "cecfeb6bbb57f570c4c0c699e57bc6a324485820cfa817b1759834bea1ebfa96",
+    "dist/district-palms.mjs": "bd4b07f9a57ea595cfc850101e4a7f16df9e34c268fac9107ce0a01d22ea589a",
+    "dist/driving.mjs": "d21f9bda8f35324501563defdb8308ab8b8a184b0af71d35aa3c3bd5b774a451",
+    "dist/eastern-house-plan.mjs": "400cc796fcc3edbea49eb995053442b36d87f9a2b0dda791904a32c4fb91a269",
+    "dist/encino-car-wash-plan.mjs": "fee2ff5703dbefeb067b266bfd35d995fd56e78820516f828d562ccd642ded1a",
+    "dist/encino-ihop-plan.mjs": "827d16834a0225b078c5957d6a34bafbc1628556eae3b5eefdf67673f5b6e816",
+    "dist/encino-mcdonalds-plan.mjs": "848d7a3be6922dabf78369d9a3a34effccb6e0886b87f17ace0d331ea39a7a6a",
+    "dist/executive-parking-plan.mjs": "3b3c61514dab44e02a56b3495692805b6808e883ef69f01e41783ecf92661957",
+    "dist/exterior-tree-growth.mjs": "0a5d4661959ab66834e8f501fe1126c662058769b735184fca99b783c7011614",
+    "dist/fashion-square-plan.mjs": "a3b0841b635727a257a5c6be6f8e403218e1eaef41bc0fc64957dbf2bf7b893a",
+    "dist/fire-station-plan.mjs": "30ff5e952bef84212b26e2c03a63149121058cb5daa0c511960539d128b4e407",
+    "dist/freeway-plan.mjs": "73a6011500aafbd87dd401d10be7e1338f6dd2e46ca506996cf31e8a89aff1c7",
+    "dist/gelsons-market-plan.mjs": "85511132f41c1ae32d06aa68ee77551033cdfe5669beb4453c94363e2e12ce84",
+    "dist/genesta-park-plan.mjs": "e4ac5dbda1513e9e7248bdfd43b0a5fb955ccd58b292d2ad46230eeb3370962b",
+    "dist/hayvenhurst-corners-plan.mjs": "0b7eb564d139eec401de1cedf6a76da47ff94b7dd846f3980e35b7f3df3f0a46",
+    "dist/hayvenhurst-end-house-plan.mjs": "76da63c848373f887dcc883af3e4d0a0ce39efca7021c1d8773a7e995096db25",
+    "dist/hayvenhurst-estate-plan.mjs": "2865511d7c66bd4bb8b596b7d1e2531a849fad9c0b9165458457d0a5b588ec2c",
+    "dist/hayvenhurst-house-plan.mjs": "e0478df8db0a8c9b845f968903f763573a025054d3352a6d92f85af9f361329c",
+    "dist/hayvenhurst-ranch-plan.mjs": "9c3839958a41a2ac8ebd591fdb95d3c21f4ce7b9cf603195fbf12e0a93478f92",
+    "dist/house-of-billiards-plan.mjs": "6e1229dbf094288ca60042e0427c5daa957eecb6dbabd0ccb904efb5e5698aa0",
+    "dist/imperial-rooftop-plan.mjs": "4f27a1c9cee40bbb67d5c5990f19468ec63377ca4e6efc0bebf0cc114d52cc48",
+    "dist/index.html": "e13c562032b5b72d45abac54a61cc1fe027a9a599f135c731df58f51e336f940",
+    "dist/liberace-house-plan.mjs": "5ba8067ab4e89d3d1c8b0c1faaae1c4ae1132123b82bf8822086d7b77aed5d22",
+    "dist/los-encinos-plan.mjs": "3fec916d78e5bcd53dbb1ca5f2f8dd52890b82cf5396905bae7f40566a4940db",
+    "dist/mcgees-storage-plan.mjs": "13eb5bcb809eac763a91534429b0c17ea24f5634278c69d6c26b10074e73893b",
+    "dist/mobil-station-plan.mjs": "b1fd4bc2c589689584379944ef5f1c64e2fd869c33a8c14d023cfe76867bd5d8",
+    "dist/montana-bank-plan.mjs": "de86c50358743a0816202a142b1c2f35fd8385d640e517b63be173e98d54446c",
+    "dist/mulberry-pizza-plan.mjs": "dee229a31c754939fc448d2ad2480f742e5f5aa4811d13cb253eb6d23c125fb0",
+    "dist/neighborhood-infill-plan.mjs": "c66944dbf7c6cd791a9683390d73a265aff20f57e78dcf474bc0f25725b58fc3",
+    "dist/newcastle-towers-plan.mjs": "618187fe12fc1e5a0a442617ee40ecec61f5636e45d83798a078f00712ef8dfd",
+    "dist/north-parking.mjs": "cd61e1a0d147bc1162e22a1cddbbda90b50114595bc0c2099697bd4374d19436",
+    "dist/north-retail-plan.mjs": "a70c04e0b6e1ac9855c9583ee9324a57c134344b0902221ed03edfe7d2f1d816",
+    "dist/regional-access-plan.mjs": "5ebf3e38e5acb0a20fe15e22541a8ea263bf6d5ddc72ac226d2d590a74039d34",
+    "dist/regional-roads-plan.mjs": "8cafca152144d80e878795e0f37ec759adeb615262eae716a8372b4c76f64a28",
+    "dist/sepulveda-apartments-plan.mjs": "779a3871e6ba73f04d70bbb5cfcac2afa7fc38f59a41700f7b0697b0aa8e3a2d",
+    "dist/sepulveda-basin-plan.mjs": "7f11d75355dfd0bad1176662302c9d9da3bbc25ac332d29e55c3b69cf691f427",
+    "dist/spatial-batches.mjs": "76825988f8804255055e5c2dc44cf6e4bb4388aae8686a5fb22f60bb523ba443",
+    "dist/st-cyril-plan.mjs": "ff2366d9708fcc37b75b4702a88e2f918a828e0ea962e9357dbaafc0ce0b3e17",
+    "dist/tribute-occlusion.mjs": "1664169dfd444e847171967ee817b4f9b2403374289cb67998d2b5832d3f62e5",
+    "dist/tribute-ray-ranges.mjs": "6b6ed9b4626e19922b7143f320683f775fe4047c7fa1c22fe0427a9b0903fb57",
+    "dist/twenty-video-plan.mjs": "dee6a81c3722c9cf6af1416c55fb98613fe2d766d650a7cb74bf14995bbe2ab7",
+    "dist/valley-college-plan.mjs": "5bb7f5607b1a8ff760b3fb7349d44cb72baf6a44bb135b595fa34f8f3186aea9",
+    "dist/valley-tributes.mjs": "3b2589a3eeec1c8e97de69610eaa801060ca41e6abb8bb60af6b5a5ff639fb78",
+    "dist/van-nuys-airport-plan.mjs": "6aa943ac5105f21ae6c5ed3d9520c1b1f12bbe06cb558525b29b2ee8fe983e9b",
+    "dist/vehicle-scenery-policy.mjs": "c1ad401c1c08bb97c829b39e2867992d76bc5ab6a5d3f89a5d1baad6c4c8f467",
+    "dist/ventura-76-plan.mjs": "7fc4de6e5ad4e5755b3fe2f4f9a3665ac8f20ea92f4b8768142b897c4169d77f",
+    "dist/walk.mjs": "d11de6727e8016af01ba81d0090a2806283f7bb412a0331c131e94440e9dd786",
+    "dist/wilderness-plan.mjs": "a600b0b4f7e1614ff5f1c4894098d37188456f2e9009e68292f3700845ead2fd",
+    "dist/wilderness.mjs": "d293ec2758b5a6670d689952daec97206a2a7e31d3ec0b80038964aaa160ab6e",
+    "tools/check-airwolf-flight.mjs": "5ea298b3992dcc387b83aaa60bf7c6b5580b7f65a8190c16ed3cf4c199d67565",
+    "tools/check-courtyard-apartments.mjs": "deeded224994087d76d338eeb5b5956af53329775b8d00c706e76525392583ee",
+    "tools/check-district-palms.mjs": "6cc35aa2f255d2d44c5404167ee1170141a41254699a2eb249bab95fff38d2f6",
+    "tools/check-hayvenhurst-house.mjs": "af92c2cd5ed5d051810586bceea8697c5bb7eb71fd38ed5598cf4449d3ff280a",
+    "tools/check-imperial-roof-flight.mjs": "c1fe737693317858fb49535dd3af5c8d58ae07ecab376ed96e5af552e4e5f1f7",
+    "tools/check-movie-camera.mjs": "8e90d64277295eca175597e5f26337ac03e4393be981a26f464370c6496dba0a",
+    "tools/check-optimus-prime.mjs": "87638378b9d781ba84e6f6d7d9afb356fbb8460e06d151b647a6a848842cc4ff",
+    "tools/check-sepulveda-apartments.mjs": "3113cf1945af4e3cdddc0a68040d16215610c2e2c51e3864d19313aa77ffa580",
+    "tools/check-spatial-batches.mjs": "09d242f82bcff7053b00fe7dcf4e2a722825f88ef40c965362b2a4b15a5f32f3",
+    "tools/check-streetlight-camera.mjs": "91be567bf575d1c6734c4b4079a6a5f868edba6b6dc707ecfad937e6bc5ba05a",
+    "tools/check-time-travel-flow.mjs": "af16415949860e64583f37ff99157b611258845bdff37c8c62b2a8a32d534521",
+    "tools/check-tribute-ray-bounds.mjs": "2887a995fa08c73ffd7fa6a6c24abf47a19f580e87c171f91acd1f30c6a453c0",
+    "tools/check-tribute-ray-ranges.mjs": "1bc70eec64a2903003c34f7896689060d7338d24ca91379f2613361588e2be86",
+    "tools/check-tribute-visibility-cache.mjs": "cfd01d0ac5e59fd4f9babe88edf74e43f998133df486364f381eae38808abb68",
+    "tools/check-vehicle-scenery-controller.mjs": "644a054d09768774952d4f4ea5b8307de57e02e4fabd4cc982976aff4c395794",
+    "tools/check-vehicle-scenery.mjs": "8dd4ce594a93d5058c26c807776bd8c08edfaed3af9042bf679f9005775cc82c",
+    "tools/check-vehicle-unlock-flow.mjs": "2ef9be1ead28c5e336006d0942416c1aec2114b5972b5eed576febacbd46ffd7",
+    "tools/reference/performance-and-vehicle-scenery-175.md": "5a5a8a09b87fee5f69f31048f731794277a7ec5067021207de0d2728c88858d4",
+    "tools/tribute-visibility-baseline.mjs": "4330bceeb9594cd008c35ef10ca91f1428979038b824cb0e59c7c34b86765aee"
+  },
+  "preservation": {
+    "ok": true,
+    "baselineSiteCommit": "0b54d9a4dc2dafbcd0c00c228e221eca958abbb4",
+    "staticMediaFiles": 374,
+    "staticMediaBytes": 60894962,
+    "staticMediaAllByteIdentical": true,
+    "protectedGameModulesUnchanged": [
+      "exploration-progress.mjs",
+      "exploration-catalog.mjs",
+      "vehicle-unlocks.mjs",
+      "vehicle-location-data.mjs",
+      "vehicle-curb-plan.mjs",
+      "delorean.mjs",
+      "movie-vehicles-plan.mjs",
+      "airwolf-plan.mjs",
+      "store-windows.mjs",
+      "window-display-fit.mjs"
+    ],
+    "currentDeployFiles": 752,
+    "currentDeployBytes": 65819218,
+    "baselineDeployBytes": 65796933,
+    "allSharedInitialBlobsMatchedGitHub": 1156
+  },
+  "controller": {
+    "ok": true,
+    "scope": "Actual production controller and frame branch; renderer/DOM are adapters, no GPU FPS measurement",
+    "checks": [
+      "brick: twelve real driving routes and chase-camera paths cross small scenery and water",
+      "brick: real building shell and canopy support stay solid; reverse leaves the wall",
+      "brick: available cars collide, unavailable rewards do not",
+      "brick: near-zero reverse recovers promptly and deliberate moving brake holds",
+      "photo: twelve real driving routes and chase-camera paths cross small scenery and water",
+      "photo: real building shell and canopy support stay solid; reverse leaves the wall",
+      "photo: available cars collide, unavailable rewards do not",
+      "photo: near-zero reverse recovers promptly and deliberate moving brake holds",
+      "modern: twelve real driving routes and chase-camera paths cross small scenery and water",
+      "modern: real building shell and canopy support stay solid; reverse leaves the wall",
+      "modern: available cars collide, unavailable rewards do not",
+      "modern: near-zero reverse recovers promptly and deliberate moving brake holds",
+      "Walking and safe-exit queries keep their independent scenery behavior",
+      "Actual Exit control recovers from a pole or fountain and still refuses unsafe endpoints",
+      "Pole and lake parking positions survive developed-era changes without resetting the car",
+      "Story ray metadata warms during initial loading and changed eras with current scene matrices"
+    ],
+    "routes": [
+      {
+        "era": "brick",
+        "fixture": "Costco streetlight",
+        "frames": 38,
+        "end": [
+          607.9013440860215,
+          -1785,
+          0
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "fire-station flag",
+        "frames": 38,
+        "end": [
+          390.9013440860214,
+          -1101,
+          0
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "fire-station fountain",
+        "frames": 38,
+        "end": [
+          428.9013440860214,
+          -1090,
+          0
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "fire-station hydrant",
+        "frames": 38,
+        "end": [
+          462.9013440860214,
+          -1125,
+          0
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "Ventura palm",
+        "frames": 38,
+        "end": [
+          -247.0986559139786,
+          577.34,
+          0
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "Hayvenhurst traffic signal",
+        "frames": 38,
+        "end": [
+          -1072.0986559139785,
+          429.84,
+          -0.11
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "Hayvenhurst mailbox",
+        "frames": 38,
+        "end": [
+          -1012.5986559139786,
+          1349,
+          0
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "basin picnic table",
+        "frames": 38,
+        "end": [
+          -1412.0986559139785,
+          -554,
+          0
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "Lake Balboa",
+        "frames": 38,
+        "end": [
+          -1312.0986559139785,
+          -780,
+          0
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "Wildlife Lake",
+        "frames": 38,
+        "end": [
+          -847.0986559139785,
+          -780,
+          0
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "Los Angeles River",
+        "frames": 38,
+        "end": [
+          212.90134408602137,
+          -835.193032830896,
+          0
+        ]
+      },
+      {
+        "era": "brick",
+        "fixture": "mall public phones",
+        "frames": 38,
+        "end": [
+          241.90134408602137,
+          505,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "Costco streetlight",
+        "frames": 38,
+        "end": [
+          607.9013440860215,
+          -1785,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "fire-station flag",
+        "frames": 38,
+        "end": [
+          390.9013440860214,
+          -1101,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "fire-station fountain",
+        "frames": 38,
+        "end": [
+          428.9013440860214,
+          -1090,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "fire-station hydrant",
+        "frames": 38,
+        "end": [
+          462.9013440860214,
+          -1125,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "Ventura palm",
+        "frames": 38,
+        "end": [
+          -247.0986559139786,
+          577.34,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "Hayvenhurst traffic signal",
+        "frames": 38,
+        "end": [
+          -1072.0986559139785,
+          429.84,
+          -0.11
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "Hayvenhurst mailbox",
+        "frames": 38,
+        "end": [
+          -1012.5986559139786,
+          1349,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "basin picnic table",
+        "frames": 38,
+        "end": [
+          -1412.0986559139785,
+          -554,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "Lake Balboa",
+        "frames": 38,
+        "end": [
+          -1312.0986559139785,
+          -780,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "Wildlife Lake",
+        "frames": 38,
+        "end": [
+          -847.0986559139785,
+          -780,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "Los Angeles River",
+        "frames": 38,
+        "end": [
+          212.90134408602137,
+          -835.193032830896,
+          0
+        ]
+      },
+      {
+        "era": "photo",
+        "fixture": "mall public phones",
+        "frames": 38,
+        "end": [
+          241.90134408602137,
+          505,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "Costco streetlight",
+        "frames": 38,
+        "end": [
+          607.9013440860215,
+          -1785,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "fire-station flag",
+        "frames": 38,
+        "end": [
+          390.9013440860214,
+          -1101,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "fire-station fountain",
+        "frames": 38,
+        "end": [
+          428.9013440860214,
+          -1090,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "fire-station hydrant",
+        "frames": 38,
+        "end": [
+          462.9013440860214,
+          -1125,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "Ventura palm",
+        "frames": 38,
+        "end": [
+          -247.0986559139786,
+          577.34,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "Hayvenhurst traffic signal",
+        "frames": 38,
+        "end": [
+          -1072.0986559139785,
+          429.84,
+          -0.11
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "Hayvenhurst mailbox",
+        "frames": 38,
+        "end": [
+          -1012.5986559139786,
+          1349,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "basin picnic table",
+        "frames": 38,
+        "end": [
+          -1412.0986559139785,
+          -554,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "Lake Balboa",
+        "frames": 38,
+        "end": [
+          -1312.0986559139785,
+          -780,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "Wildlife Lake",
+        "frames": 38,
+        "end": [
+          -847.0986559139785,
+          -780,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "Los Angeles River",
+        "frames": 38,
+        "end": [
+          212.90134408602137,
+          -835.193032830896,
+          0
+        ]
+      },
+      {
+        "era": "modern",
+        "fixture": "mall public phones",
+        "frames": 38,
+        "end": [
+          241.90134408602137,
+          505,
+          0
+        ]
+      }
+    ],
+    "hashes": {
+      "walk.mjs": "d11de6727e8016af01ba81d0090a2806283f7bb412a0331c131e94440e9dd786",
+      "driving.mjs": "d21f9bda8f35324501563defdb8308ab8b8a184b0af71d35aa3c3bd5b774a451",
+      "delorean-flight.mjs": "cecfeb6bbb57f570c4c0c699e57bc6a324485820cfa817b1759834bea1ebfa96",
+      "car-camera-clearance.mjs": "35acabdac78bc275108794517cc72109da67a546cff23d87602b4855a706ddcb",
+      "vehicle-scenery-policy.mjs": "c1ad401c1c08bb97c829b39e2867992d76bc5ab6a5d3f89a5d1baad6c4c8f467"
+    }
+  },
+  "physics": {
+    "ok": true,
+    "groundTraversals": [
+      {
+        "era": "brick",
+        "id": "costco-streetlight",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "station-flagpole",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "station-hydrant",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "station-fountain",
+        "vehicle": "coupe",
+        "metres": 12.045016603713725,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "ventura-palm",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "hayvenhurst-signal",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": -0.11
+      },
+      {
+        "era": "brick",
+        "id": "hayvenhurst-mailbox",
+        "vehicle": "coupe",
+        "metres": 8.406110336582953,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "basin-picnic-table",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "genesta-picnic-table",
+        "vehicle": "coupe",
+        "metres": 8.406110336583112,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "castle-garden-fence",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "frontage-telephone",
+        "vehicle": "coupe",
+        "metres": 9.012650958970697,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "river-under-405",
+        "vehicle": "coupe",
+        "metres": 8.4061103365831,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "la-river-bank-to-bank",
+        "vehicle": "coupe",
+        "metres": 30.019069763843113,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "lake-balboa-shore",
+        "vehicle": "coupe",
+        "metres": 10.024046401017511,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "lake-balboa-water",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "wildlife-lake-shore",
+        "vehicle": "coupe",
+        "metres": 10.024046401017511,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "wildlife-lake-water",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "haskell-creek",
+        "vehicle": "coupe",
+        "metres": 8.406110336583236,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "los-encinos-pond-bank-to-bank",
+        "vehicle": "coupe",
+        "metres": 24.013441573319735,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "costco-streetlight",
+        "vehicle": "lafd-truck-88",
+        "metres": 13.501583164412912,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "station-fountain",
+        "vehicle": "lafd-truck-88",
+        "metres": 12.040396582555868,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "river-under-405",
+        "vehicle": "lafd-truck-88",
+        "metres": 13.50158316441208,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "costco-streetlight",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "station-flagpole",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "station-hydrant",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "station-fountain",
+        "vehicle": "coupe",
+        "metres": 12.045016603713725,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "ventura-palm",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "hayvenhurst-signal",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": -0.11
+      },
+      {
+        "era": "photo",
+        "id": "hayvenhurst-mailbox",
+        "vehicle": "coupe",
+        "metres": 8.406110336582953,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "basin-picnic-table",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "genesta-picnic-table",
+        "vehicle": "coupe",
+        "metres": 8.406110336583112,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "castle-garden-fence",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "frontage-telephone",
+        "vehicle": "coupe",
+        "metres": 9.012650958970697,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "river-under-405",
+        "vehicle": "coupe",
+        "metres": 8.4061103365831,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "la-river-bank-to-bank",
+        "vehicle": "coupe",
+        "metres": 30.019069763843113,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "lake-balboa-shore",
+        "vehicle": "coupe",
+        "metres": 10.024046401017511,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "lake-balboa-water",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "wildlife-lake-shore",
+        "vehicle": "coupe",
+        "metres": 10.024046401017511,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "wildlife-lake-water",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "haskell-creek",
+        "vehicle": "coupe",
+        "metres": 8.406110336583236,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "los-encinos-pond-bank-to-bank",
+        "vehicle": "coupe",
+        "metres": 24.013441573319735,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "costco-streetlight",
+        "vehicle": "lafd-truck-88",
+        "metres": 13.501583164412912,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "station-fountain",
+        "vehicle": "lafd-truck-88",
+        "metres": 12.040396582555868,
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "id": "river-under-405",
+        "vehicle": "lafd-truck-88",
+        "metres": 13.50158316441208,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "costco-streetlight",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "station-flagpole",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "station-hydrant",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "station-fountain",
+        "vehicle": "coupe",
+        "metres": 12.045016603713725,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "ventura-palm",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "hayvenhurst-signal",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": -0.11
+      },
+      {
+        "era": "modern",
+        "id": "hayvenhurst-mailbox",
+        "vehicle": "coupe",
+        "metres": 8.406110336582953,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "basin-picnic-table",
+        "vehicle": "coupe",
+        "metres": 8.406110336582813,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "genesta-picnic-table",
+        "vehicle": "coupe",
+        "metres": 8.406110336583112,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "castle-garden-fence",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "frontage-telephone",
+        "vehicle": "coupe",
+        "metres": 9.012650958970697,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "river-under-405",
+        "vehicle": "coupe",
+        "metres": 8.4061103365831,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "la-river-bank-to-bank",
+        "vehicle": "coupe",
+        "metres": 30.019069763843113,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "lake-balboa-shore",
+        "vehicle": "coupe",
+        "metres": 10.024046401017511,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "lake-balboa-water",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "wildlife-lake-shore",
+        "vehicle": "coupe",
+        "metres": 10.024046401017511,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "wildlife-lake-water",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "haskell-creek",
+        "vehicle": "coupe",
+        "metres": 8.406110336583236,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "los-encinos-pond-bank-to-bank",
+        "vehicle": "coupe",
+        "metres": 24.013441573319735,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "costco-streetlight",
+        "vehicle": "lafd-truck-88",
+        "metres": 13.501583164412912,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "station-fountain",
+        "vehicle": "lafd-truck-88",
+        "metres": 12.040396582555868,
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "id": "river-under-405",
+        "vehicle": "lafd-truck-88",
+        "metres": 13.50158316441208,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "wilderness-tree",
+        "vehicle": "coupe",
+        "metres": 8.40611033658306,
+        "height": 0
+      },
+      {
+        "era": "brick",
+        "id": "wilderness-creek",
+        "vehicle": "coupe",
+        "metres": 8.406110336582975,
+        "height": 0
+      }
+    ],
+    "flightTraversals": [
+      {
+        "era": "brick",
+        "id": "delorean",
+        "metres": 26.148958333333358,
+        "height": 3
+      },
+      {
+        "era": "brick",
+        "id": "airwolf",
+        "metres": 26.090277777777686,
+        "height": 5
+      },
+      {
+        "era": "photo",
+        "id": "delorean",
+        "metres": 26.148958333333358,
+        "height": 3
+      },
+      {
+        "era": "photo",
+        "id": "airwolf",
+        "metres": 26.090277777777686,
+        "height": 5
+      },
+      {
+        "era": "modern",
+        "id": "delorean",
+        "metres": 26.148958333333358,
+        "height": 3
+      },
+      {
+        "era": "modern",
+        "id": "airwolf",
+        "metres": 26.090277777777686,
+        "height": 5
+      }
+    ],
+    "waterLandings": [
+      {
+        "era": "brick",
+        "height": 0
+      },
+      {
+        "era": "photo",
+        "height": 0
+      },
+      {
+        "era": "modern",
+        "height": 0
+      }
+    ],
+    "buildingStops": [
+      {
+        "era": "brick",
+        "id": "costco-wall",
+        "x": 707.4515232974911,
+        "z": -1750
+      },
+      {
+        "era": "brick",
+        "id": "fire-station-wall",
+        "x": 361.0331989247312,
+        "z": -1030
+      },
+      {
+        "era": "photo",
+        "id": "costco-wall",
+        "x": 707.4515232974911,
+        "z": -1750
+      },
+      {
+        "era": "photo",
+        "id": "fire-station-wall",
+        "x": 361.0331989247312,
+        "z": -1030
+      },
+      {
+        "era": "modern",
+        "id": "costco-wall",
+        "x": 707.4515232974911,
+        "z": -1750
+      },
+      {
+        "era": "modern",
+        "id": "fire-station-wall",
+        "x": 361.0331989247312,
+        "z": -1030
+      }
+    ],
+    "carStops": [
+      {
+        "era": "brick",
+        "x": 655,
+        "z": -1760.9345430107528
+      },
+      {
+        "era": "photo",
+        "x": 655,
+        "z": -1760.9345430107528
+      },
+      {
+        "era": "modern",
+        "x": 655,
+        "z": -1760.9345430107528
+      }
+    ],
+    "structuralSamples": 24,
+    "pedestrianChecks": 9,
+    "reverseCases": 4,
+    "exitChecks": 2
+  },
+  "collisionCpu": {
+    "note": "Warmed Node CPU timings only. Identical fixed starting poses and no external obstacles. Actual production integrators and plans. Rendering/UI are excluded.",
+    "samplesPerCase": 400,
+    "rows": [
+      {
+        "name": "clear",
+        "release174": {
+          "medianMs": 0.18375299999991057,
+          "p95Ms": 0.5956089999999676,
+          "queriesPerFrame": 30
+        },
+        "release175": {
+          "medianMs": 0.09082899999998517,
+          "p95Ms": 0.183228999999983,
+          "queriesPerFrame": 30
+        }
+      },
+      {
+        "name": "head-on-light",
+        "release174": {
+          "medianMs": 0.38720600000010563,
+          "p95Ms": 0.5889489999999569,
+          "queriesPerFrame": 78
+        },
+        "release175": {
+          "medianMs": 0.08126799999990908,
+          "p95Ms": 0.12837200000012672,
+          "queriesPerFrame": 30
+        }
+      },
+      {
+        "name": "steered-light-contact",
+        "release174": {
+          "medianMs": 1.1571570000000975,
+          "p95Ms": 1.4637149999998655,
+          "queriesPerFrame": 240
+        },
+        "release175": {
+          "medianMs": 0.08207599999968807,
+          "p95Ms": 0.13643000000001848,
+          "queriesPerFrame": 30
+        }
+      }
+    ],
+    "hashes": {
+      "release174": "ad2472bee02088c99479810352e98b12afdaf02136b79c475d8ad96ea888f7c8",
+      "release175": "d21f9bda8f35324501563defdb8308ab8b8a184b0af71d35aa3c3bd5b774a451"
+    }
+  },
+  "storyVisibility": {
+    "status": "READY",
+    "ownedFiles": [
+      {
+        "file": "dist/valley-tributes.mjs",
+        "sha256": "3b2589a3eeec1c8e97de69610eaa801060ca41e6abb8bb60af6b5a5ff639fb78"
+      },
+      {
+        "file": "dist/tribute-occlusion.mjs",
+        "sha256": "1664169dfd444e847171967ee817b4f9b2403374289cb67998d2b5832d3f62e5"
+      },
+      {
+        "file": "dist/tribute-ray-ranges.mjs",
+        "sha256": "6b6ed9b4626e19922b7143f320683f775fe4047c7fa1c22fe0427a9b0903fb57"
+      },
+      {
+        "file": "tools/check-tribute-visibility-cache.mjs",
+        "sha256": "cfd01d0ac5e59fd4f9babe88edf74e43f998133df486364f381eae38808abb68"
+      },
+      {
+        "file": "tools/check-tribute-ray-ranges.mjs",
+        "sha256": "1bc70eec64a2903003c34f7896689060d7338d24ca91379f2613361588e2be86"
+      },
+      {
+        "file": "tools/tribute-visibility-baseline.mjs",
+        "sha256": "4330bceeb9594cd008c35ef10ca91f1428979038b824cb0e59c7c34b86765aee"
+      },
+      {
+        "file": "tools/check-tribute-ray-bounds.mjs",
+        "sha256": "2887a995fa08c73ffd7fa6a6c24abf47a19f580e87c171f91acd1f30c6a453c0"
+      }
+    ],
+    "tests": {
+      "visibility": {
+        "status": "PASS",
+        "comparisons": 398,
+        "turnCacheHits": 93,
+        "baselineTriangles": 41880527,
+        "optimizedTriangles": 1744629,
+        "triangleReduction": 0.9583427161745123,
+        "geometrySha256": {
+          "brick": "96758a3c30bd02f1e20335acb5e436a7202b962a7cabac87f9d1907467c6e4ab",
+          "photo": "96758a3c30bd02f1e20335acb5e436a7202b962a7cabac87f9d1907467c6e4ab",
+          "modern": "0084b06fb92ed720a091f9f94f948291a67697d52c2cb36525a3b3617867c9c8"
+        },
+        "checks": [
+          "93 era/target poses, in-place turns, facing away and camera translations",
+          "Moving cars/lifts, own-car exclusion, hidden parents, material visibility and exact .70 opacity threshold",
+          "Damage revisions, ancestor exemptions, independent eras and restored walls",
+          "Instance matrix updates, geometry updates, scene additions and removals",
+          "Scene replacement"
+        ],
+        "limitations": [
+          "Node checks production geometry and visibility semantics; it does not measure browser FPS or GPU time."
+        ]
+      },
+      "rayRanges": {
+        "status": "PASS",
+        "checks": 111,
+        "baselineTriangles": 118932,
+        "optimizedTriangles": 26900,
+        "triangleReduction": 0.7738203343086806,
+        "cases": [
+          "identity",
+          "rotated-scaled",
+          "negative-scale",
+          "shared edges",
+          "inside origins",
+          "near/far clipping",
+          "aligned and unaligned draw ranges",
+          "nonindexed and versioned geometry",
+          "material-group fallback",
+          "custom raycast mutable-state fallback",
+          "live morph fallback"
+        ]
+      },
+      "existingBounds": {
+        "status": "PASS",
+        "observations": 186,
+        "awayChecks": 372,
+        "boundedGeometries": 2292,
+        "totalGeometries": 2388,
+        "geometrySha256": "39155df44e2c3ef18883e579ca394ba44dcef89f9048f5bd9ca73ba0814e8b47",
+        "architectureSha256": "d70141cddc9b0b817f112bedef3d96d08d5207a150ca1b269bbb301fe6b583bd",
+        "withoutBounds": 31492362,
+        "withBounds": 24651862,
+        "reduction": 0.2172113987512274,
+        "limitations": [
+          "Same production scene compared with its bounds disabled and enabled; triangle counts are not GPU frame rates."
+        ]
+      },
+      "existingCards": "188 portrait observations with parked vehicles, all 34 sourced cards, legacy credit, saved return visits, all era gates and 128 static display meshes passed."
+    },
+    "cpu": {
+      "frozenSourceSha256": "cb8b9bc7770b4538274fec5bb97387b205363b1c126be5a2bef768361c02d113",
+      "baselinePickerSha256": "95633bb0ff9f7f95b733e7ff56dc5e7c68fa695f0d36dcdf09b7f6d2da9e698f",
+      "baseline": {
+        "cases": 93,
+        "medianOfMediansMs": 9.202627000000575,
+        "p95OfMediansMs": 16.0421090000018,
+        "maxMedianMs": 21.562701000000743,
+        "maxSampleMs": 86.0183249999991
+      },
+      "optimized": {
+        "cases": 93,
+        "medianOfMediansMs": 2.5188389999993888,
+        "p95OfMediansMs": 3.194078999999874,
+        "maxMedianMs": 3.554610000000139,
+        "maxSampleMs": 57.158690000000206
+      },
+      "medianCaseReduction": 0.7262913079059674,
+      "prepareMs": 158.2811899999997,
+      "coldAndStationary": {
+        "kind": "Cold and stationary production story-query CPU",
+        "runtime": "v24.24.0",
+        "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "target": "janet",
+        "coldFirstQueryMs": 55.045978999999534,
+        "firstTarget": "janet",
+        "stationary": {
+          "medianMs": 2.05186699999922,
+          "p95Ms": 2.820502999999917,
+          "maxMs": 3.949496000000181,
+          "samples": 48
+        },
+        "freshPrepareMs": 208.02724899999976,
+        "preparedFirstQueryMs": 14.548197999999502,
+        "preparedHits": 1,
+        "facingAway": {
+          "medianMs": 0.010303999999450753,
+          "p95Ms": 0.04398899999978312,
+          "maxMs": 0.09204700000009325,
+          "samples": 48
+        },
+        "limitations": [
+          "Actual production find and scene, with adapted Canvas; no browser/GPU timing.",
+          "Fresh prepare measures a fresh metadata helper after scene construction, not the whole load time.",
+          "Prepared first-query time includes signature and exact hits; target classification is outside this helper timing.",
+          "48 warmed samples are a bounded shared-CPU probe, not a frame-rate guarantee."
+        ]
+      }
+    },
+    "integration": {
+      "outerCameraPoseShortcut": "Root removed it; keep the 230 ms throttle so changing occluders are observed while the player is stationary.",
+      "warmup": "After era scene/meshes update, call scene.updateMatrixWorld(true); model.tributes.prepare(scene). changeFinish covers initialization before ready=true as well as lazy modern-era construction.",
+      "warmupStatus": "Root integrated the guarded warmup in changeFinish after visual-state/retrowave updates: startup when !ready, or a changed era. No repeat preparation for an unchanged era."
+    },
+    "limitations": [
+      "CPU timings use Node and adapted Canvas production geometry, not browser frame/GPU time.",
+      "Same frozen scene modules were used for before/after picker measurements so concurrent scene batching changes cannot confound the result.",
+      "Short-sample maximum timings include shared-host and garbage-collection noise; improvements are not an FPS guarantee.",
+      "Instrumentation of Mesh.raycast invalidates the conservative signature, so ray-work comparisons use the dedicated equivalence regression; cached in-place turns there perform zero triangle tests."
+    ]
+  },
+  "rendering": {
+    "release": 175,
+    "status": "PASS",
+    "scope": "Rendering-only spatial partition of unchanged instanced palms and street trees.",
+    "cellSizeMetres": 256,
+    "sourceHashes": {
+      "dist/spatial-batches.mjs": "76825988f8804255055e5c2dc44cf6e4bb4388aae8686a5fb22f60bb523ba443",
+      "dist/district-palms.mjs": "bd4b07f9a57ea595cfc850101e4a7f16df9e34c268fac9107ce0a01d22ea589a",
+      "dist/exterior-tree-growth.mjs": "0a5d4661959ab66834e8f501fe1126c662058769b735184fca99b783c7011614",
+      "tools/check-spatial-batches.mjs": "09d242f82bcff7053b00fe7dcf4e2a722825f88ef40c965362b2a4b15a5f32f3",
+      "tools/check-district-palms.mjs": "6cc35aa2f255d2d44c5404167ee1170141a41254699a2eb249bab95fff38d2f6",
+      "tools/check-courtyard-apartments.mjs": "deeded224994087d76d338eeb5b5956af53329775b8d00c706e76525392583ee",
+      "tools/check-sepulveda-apartments.mjs": "3113cf1945af4e3cdddc0a68040d16215610c2e2c51e3864d19313aa77ffa580",
+      "tools/check-hayvenhurst-house.mjs": "af92c2cd5ed5d051810586bceea8697c5bb7eb71fd38ed5598cf4449d3ff280a"
+    },
+    "totalResources": {
+      "brick": {
+        "preserved": {
+          "triangles": 2073772,
+          "instanceCount": 7105,
+          "geometryObjects": 1946,
+          "materialObjects": 1574,
+          "textureObjects": 311,
+          "geometryAndInstanceBufferBytes": 92867682,
+          "rgba8BaseTextureBytes": 413582524
+        },
+        "allEqual": true,
+        "meshesBefore": 2140,
+        "meshesAfter": 2248
+      },
+      "photo": {
+        "preserved": {
+          "triangles": 2120839,
+          "instanceCount": 6983,
+          "geometryObjects": 1957,
+          "materialObjects": 1594,
+          "textureObjects": 316,
+          "geometryAndInstanceBufferBytes": 94066800,
+          "rgba8BaseTextureBytes": 423575228
+        },
+        "allEqual": true,
+        "meshesBefore": 2153,
+        "meshesAfter": 2261
+      },
+      "modern": {
+        "preserved": {
+          "triangles": 1573153,
+          "instanceCount": 3230,
+          "geometryObjects": 1356,
+          "materialObjects": 1223,
+          "textureObjects": 248,
+          "geometryAndInstanceBufferBytes": 74107436,
+          "rgba8BaseTextureBytes": 269482272
+        },
+        "allEqual": true,
+        "meshesBefore": 1449,
+        "meshesAfter": 1552
+      }
+    },
+    "intersectionRotationComparison": [
+      {
+        "turn": 0,
+        "trianglesBefore": 1812333,
+        "trianglesAfter": 1748059,
+        "triangleReductionPercent": 3.5464784893283974,
+        "drawUnitsBefore": 1688,
+        "drawUnitsAfter": 1768
+      },
+      {
+        "turn": 90,
+        "trianglesBefore": 905604,
+        "trianglesAfter": 717066,
+        "triangleReductionPercent": 20.819033484834428,
+        "drawUnitsBefore": 605,
+        "drawUnitsAfter": 631
+      },
+      {
+        "turn": 180,
+        "trianglesBefore": 592318,
+        "trianglesAfter": 430616,
+        "triangleReductionPercent": 27.299862573820143,
+        "drawUnitsBefore": 269,
+        "drawUnitsAfter": 283
+      },
+      {
+        "turn": 270,
+        "trianglesBefore": 820304,
+        "trianglesAfter": 735588,
+        "triangleReductionPercent": 10.327390820963933,
+        "drawUnitsBefore": 542,
+        "drawUnitsAfter": 575
+      }
+    ],
+    "sameAuthoredInstancesAcrossAllEras": true,
+    "instanceSignatures": [
+      {
+        "era": "brick",
+        "hash": "f49b6f59b52a671d71f8ed8eddc1f3af14655963d7d2af337805613c43066cff",
+        "instances": 7800,
+        "geometryObjects": 28,
+        "materialObjects": 17
+      },
+      {
+        "era": "photo",
+        "hash": "30269eb047c00a0d14eae91b3d2a3d0d70f2f67f65410d9930158bc7ae5f25d4",
+        "instances": 7800,
+        "geometryObjects": 28,
+        "materialObjects": 17
+      },
+      {
+        "era": "modern",
+        "hash": "30269eb047c00a0d14eae91b3d2a3d0d70f2f67f65410d9930158bc7ae5f25d4",
+        "instances": 7800,
+        "geometryObjects": 28,
+        "materialObjects": 17
+      },
+      {
+        "era": "brick",
+        "hash": "f49b6f59b52a671d71f8ed8eddc1f3af14655963d7d2af337805613c43066cff",
+        "instances": 7800,
+        "geometryObjects": 28,
+        "materialObjects": 17
+      },
+      {
+        "era": "photo",
+        "hash": "30269eb047c00a0d14eae91b3d2a3d0d70f2f67f65410d9930158bc7ae5f25d4",
+        "instances": 7800,
+        "geometryObjects": 28,
+        "materialObjects": 17
+      }
+    ],
+    "nativeImageComparison": [
+      {
+        "camera": "near-palm",
+        "identical": true,
+        "differentPixels": 0,
+        "maxChannelDifference": 0,
+        "meanChannelDifference": 0.0
+      },
+      {
+        "camera": "genesta-park",
+        "identical": true,
+        "differentPixels": 0,
+        "maxChannelDifference": 0,
+        "meanChannelDifference": 0.0
+      },
+      {
+        "camera": "valley-panorama",
+        "identical": true,
+        "differentPixels": 0,
+        "maxChannelDifference": 0,
+        "meanChannelDifference": 0.0
+      }
+    ],
+    "tests": {
+      "check-spatial-batches": "PASS, including baseline comparison, negative cell boundaries, full vertex bounds, parent visibility, transforms, growth and resource reuse",
+      "check-static-scene": "PASS",
+      "check-hayvenhurst-reveal-world": "PASS",
+      "node syntax and git diff --check": "PASS",
+      "check-district-palms": "Existing pre-batching failure: district-palm-18 violates a protected site. Identical authored palm and predicate reproduced in frozen release174. Obsolete five-batch assertions updated but not reached by this older test."
+    },
+    "textureReview": {
+      "name": "Wayfinding and counter labels",
+      "currentSize": [
+        2048,
+        2048
+      ],
+      "occupiedRows": 27,
+      "rowPixels": 56,
+      "usedHeight": 1512,
+      "safePowerOfTwoHeight": 2048,
+      "decision": "Unchanged; cropping to a safe power-of-two size would save nothing. No artwork or texture resolution change."
+    },
+    "limits": [
+      "Frustum estimates measure submitted mesh/triangle work, not FPS or GPU time. Added mesh submissions trade against less vertex work.",
+      "Native images use production geometry/textures with approximate material lighting and no local shadow maps. Frustum-bound safety is checked separately.",
+      "Native comparison freezes only the three rendering runtime changes over release174; other agents own CPU, collision and controller changes."
+    ]
+  },
+  "cameras": {
+    "status": "PASS focused camera checks",
+    "sourceHashes": {
+      "tools/check-streetlight-camera.mjs": "91be567bf575d1c6734c4b4079a6a5f868edba6b6dc707ecfad937e6bc5ba05a",
+      "tools/check-movie-camera.mjs": "8e90d64277295eca175597e5f26337ac03e4393be981a26f464370c6496dba0a",
+      "tools/check-optimus-prime.mjs": "87638378b9d781ba84e6f6d7d9afb356fbb8460e06d151b647a6a848842cc4ff"
+    },
+    "fixtureChanges": [
+      "Inject actual vehicleGroundHeight and vehicleSolidHeight into extracted production camera scopes.",
+      "Bind all actual structural ceiling and reveal-state helpers used by production camera.",
+      "Retain the former plaza short-arm sample as a new scenery-pass case; use the actual Station88 facade for structural wall retraction with whole vehicle bodies clear of the wall.",
+      "Use the current relocated movie-vehicle homes and vehicle-specific structural flight clearance in full boom probes."
+    ],
+    "streetlight": {
+      "result": "PASS",
+      "armFrames": 3888,
+      "poleFrames": 2772,
+      "palmFrames": 378,
+      "wallViews": 6,
+      "furnitureViews": 4,
+      "source": "streetlight-camera.log"
+    },
+    "movie": {
+      "result": "PASS",
+      "flightViews": 96,
+      "shortenedViews": 17,
+      "minimumVisibleBodyFraction": 0.7130785231409257,
+      "source": "movie-camera.log"
+    },
+    "optimusFocused": {
+      "accessChecks": 0,
+      "clearanceChecks": 0,
+      "smashChecks": 0,
+      "meshes": 3,
+      "triangles": 5310,
+      "geometryBytes": 430260,
+      "textures": 1,
+      "cameraVisibleFractions": [
+        1,
+        1
+      ],
+      "cameraPoses": [
+        {
+          "id": "optimus-player-chase-4x3",
+          "vehicleId": "optimus-prime",
+          "era": "brick",
+          "home": [
+            620,
+            -1830
+          ],
+          "eye": [
+            145.7,
+            6.241314999999999,
+            -639.0365
+          ],
+          "look": [
+            145.7,
+            1.6475,
+            -624.6
+          ],
+          "fov": 69,
+          "aspect": 1.3333333333333333,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0,
+          "visibleVertexFraction": 1
+        },
+        {
+          "id": "optimus-player-chase-16x9",
+          "vehicleId": "optimus-prime",
+          "era": "brick",
+          "home": [
+            620,
+            -1830
+          ],
+          "eye": [
+            145.7,
+            6.241314999999999,
+            -639.0365
+          ],
+          "look": [
+            145.7,
+            1.6475,
+            -624.6
+          ],
+          "fov": 69,
+          "aspect": 1.7777777777777777,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0,
+          "visibleVertexFraction": 1
+        }
+      ],
+      "cameraSourceSha256": "ad173aacb0482c1c9a5e6db0d8bd6f37f46f51ac5d6a8090b8b359378d216a06"
+    },
+    "optimusLegacyFullCheck": {
+      "result": "Preexisting baseline fixture failure before camera tests",
+      "cause": "The test gets home from hiddenVehicleHomes then uses fleetHomes.indexOf(home). Release174 fleet homes are cloned/relocated, so indexOf is -1 and carExitPoint receives undefined.",
+      "baselineAuthoredHome": [
+        1000,
+        500
+      ],
+      "baselineLiveHome": [
+        620,
+        -1830
+      ],
+      "baselineIndexOf": -1,
+      "routeChanged": false,
+      "cameraValidation": "The scratch-only camera/model fixture uses the current live Costco home and skips the unrelated legacy drive loop. Both4:3 and16:9 retain100%of model vertices."
+    },
+    "runtimeModifiedByCameraAudit": false
+  },
+  "unlocks": {
+    "release": 174,
+    "status": "PASS",
+    "sourceFiles": {
+      "walk.mjs": "d11de6727e8016af01ba81d0090a2806283f7bb412a0331c131e94440e9dd786",
+      "vehicle-unlocks.mjs": "3acc427435324c04bad16e094c0a5999311871850ac043c80de4602885063029",
+      "exploration-progress.mjs": "cb61ac88561c1e2a5cc8d4176a8316ff3518d21dcd6c60351072e55c550c045e",
+      "exploration-catalog.mjs": "4aa3fe5160039f04f8f6b2abf786be267d2bf5084399daf34a320c20c7b06a03",
+      "driving.mjs": "d21f9bda8f35324501563defdb8308ab8b8a184b0af71d35aa3c3bd5b774a451",
+      "motorcars.mjs": "97366c39d50780145907bfb5d12e6b5ea211adae6cdb5e8e26c13accdc4bd3e3",
+      "vehicle-curb-plan.mjs": "a96ca14cfa691a0514571e26e15479890cbe3f539b75744e5939c3bfed99f3ce",
+      "vehicle-location-data.mjs": "accccd90f705422ebb2280df8f27547a038efc83c95392bfef87f11efdd594a2",
+      "delorean.mjs": "ad837b2ff78508b49fd12b6abf60fe7188a944d521c82e21c7c871d10c8975e2",
+      "movie-vehicles-plan.mjs": "cb96d0e98dc0313719e9bda1ff7c83915087e99760e667fe8ac12a700d2ecd86",
+      "airwolf-plan.mjs": "3f0eb42b9126da0cbaae8f0d6aacdd308bbba5c3fa6934e22b9dc3dce73971b0"
+    },
+    "checks": 15,
+    "details": [
+      "Fresh startup shows 42 available vehicles, including both rooftop cartoons, and keeps all 16 reward physics/render gates closed after resets",
+      "Actual startup stays quiet through nine percent and reveals only Ecto-1 at ten percent",
+      "Restart guard blocks discovery, storage, sampling, rewards and announcements; resuming preserves the earned reward",
+      "Sixteen locked bookmarks visit landmark parking and give matching clues without granting, moving or entering vehicles",
+      "All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats",
+      "All twenty-two specialty bookmarks, including both rooftop cartoons and twenty distributed vehicles, reach their actual doors",
+      "Both cartoon bookmarks retain their view ID, URL hash, roof height and actual door through 1980s to 2000s to 1980s",
+      "Moved unlocked bookmarks follow the actual parked pose without resetting the car",
+      "Occupied walker space defers both the real vehicle and its announcement until clear, then announces once",
+      "Occupied car space defers both the real vehicle and its announcement until clear, then announces once",
+      "Actual era changes, wilderness travel, reset-view and find-car preserve earned and locked states",
+      "The time-machine bookmark and actual cinema screen crossing arrive beside the relocated curb DeLorean",
+      "An occupied DeLorean curb preserves the moved car and takes the portal visitor to its real parked position",
+      "A blocked real DeLorean exit leaves the visitor at the screen without moving the car or granting portal credit",
+      "Migrated saved progress opens its nine eligible rewards and announcements do not replay on reload"
+    ],
+    "startup": {
+      "available": 42,
+      "locked": 16,
+      "firstRewardPercent": 10,
+      "lastRewardPercent": 85
+    },
+    "milestones": 16,
+    "lockedBookmarks": 16,
+    "specialBookmarks": 22,
+    "landmarkHomes": 20,
+    "actualControllers": [
+      "isFlying",
+      "showCar",
+      "syncVehicleUnlocks",
+      "nearbyCar",
+      "park",
+      "otherObstacle",
+      "vehicleObstacle",
+      "screenPortal",
+      "enterWilderness",
+      "leaveWilderness",
+      "returnToTrail",
+      "changeFinish",
+      "recordDiscovery",
+      "updateProgress",
+      "walkHeight",
+      "settleEraPose",
+      "legacyPlace",
+      "onTowerRoof",
+      "inTowerLobby",
+      "setTowerCabin",
+      "syncTimeControls",
+      "updateBookmark",
+      "go",
+      "reset binding",
+      "find-car binding"
+    ],
+    "actualMotorcars": true,
+    "actualDrivingPhysics": true,
+    "limitations": [
+      "Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout."
+    ]
+  },
+  "interaction": {
+    "release": 129,
+    "status": "PASS",
+    "checks": 28,
+    "details": [
+      "Space entry, exit, repeat guard and E compatibility",
+      "Space separated from braking and retained moving/airborne/blocked exits",
+      "ArrowDown brakes, holds, releases and reverses through real frames",
+      "KeyS brakes, holds, releases and reverses through real frames",
+      "Airwolf flight exit guard and B brake",
+      "DeLorean flight exit guard and B brake",
+      "Bike action and B brake use separate input paths",
+      "Space routes tribute once",
+      "Space routes elevator once",
+      "Space routes seat once",
+      "Space routes shop once",
+      "Space routes visit once",
+      "I retains vehicle trivia while Space exits",
+      "button Space isolation",
+      "a Space isolation",
+      "summary Space isolation",
+      "select Space isolation",
+      "input Space isolation",
+      "textarea Space isolation",
+      "editable Space isolation",
+      "panel Space isolation",
+      "ctrlKey Space isolation",
+      "altKey Space isolation",
+      "metaKey Space isolation",
+      "Empty-scene Space does not scroll",
+      "Focused touch Brake button uses Space without world interaction",
+      "Actual pinball Space launch and native launch button remain isolated",
+      "Visible controls, accessible shortcuts and tribute prompts agree"
+    ],
+    "actualInputAndFrameHandlers": true,
+    "primaryInteract": "Space",
+    "compatibilityInteract": "E",
+    "keyboardBrake": "B",
+    "groundForwardBrake": [
+      "ArrowDown",
+      "KeyS"
+    ],
+    "sourceHashes": {
+      "walk.mjs": "d11de6727e8016af01ba81d0090a2806283f7bb412a0331c131e94440e9dd786",
+      "index.html": "e13c562032b5b72d45abac54a61cc1fe027a9a599f135c731df58f51e336f940",
+      "controls-guide.mjs": "940e0f841fa51da053ced17e917beb6a980fc6787c703eecdc3a862ab97fdb8a",
+      "tribute-reader.mjs": "3238cf125f9065b04a9c10ca28f880d7c2ee0741384a38ce7810fee6ae27e6f7",
+      "driving.mjs": "d21f9bda8f35324501563defdb8308ab8b8a184b0af71d35aa3c3bd5b774a451",
+      "bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+      "felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241"
+    }
+  },
+  "syntax": {
+    "ok": true,
+    "checkedModules": 73,
+    "files": [
+      "dist/airport-house-plan.mjs",
+      "dist/blockbuster-video-plan.mjs",
+      "dist/car-camera-clearance.mjs",
+      "dist/casa-de-cadillac-plan.mjs",
+      "dist/castle-park-plan.mjs",
+      "dist/controls-guide.mjs",
+      "dist/courtyard-apartments-plan.mjs",
+      "dist/delorean-flight.mjs",
+      "dist/district-palms.mjs",
+      "dist/driving.mjs",
+      "dist/eastern-house-plan.mjs",
+      "dist/encino-car-wash-plan.mjs",
+      "dist/encino-ihop-plan.mjs",
+      "dist/encino-mcdonalds-plan.mjs",
+      "dist/executive-parking-plan.mjs",
+      "dist/exterior-tree-growth.mjs",
+      "dist/fashion-square-plan.mjs",
+      "dist/fire-station-plan.mjs",
+      "dist/freeway-plan.mjs",
+      "dist/gelsons-market-plan.mjs",
+      "dist/genesta-park-plan.mjs",
+      "dist/hayvenhurst-corners-plan.mjs",
+      "dist/hayvenhurst-end-house-plan.mjs",
+      "dist/hayvenhurst-estate-plan.mjs",
+      "dist/hayvenhurst-house-plan.mjs",
+      "dist/hayvenhurst-ranch-plan.mjs",
+      "dist/house-of-billiards-plan.mjs",
+      "dist/imperial-rooftop-plan.mjs",
+      "dist/liberace-house-plan.mjs",
+      "dist/los-encinos-plan.mjs",
+      "dist/mcgees-storage-plan.mjs",
+      "dist/mobil-station-plan.mjs",
+      "dist/montana-bank-plan.mjs",
+      "dist/mulberry-pizza-plan.mjs",
+      "dist/neighborhood-infill-plan.mjs",
+      "dist/newcastle-towers-plan.mjs",
+      "dist/north-parking.mjs",
+      "dist/north-retail-plan.mjs",
+      "dist/regional-access-plan.mjs",
+      "dist/regional-roads-plan.mjs",
+      "dist/sepulveda-apartments-plan.mjs",
+      "dist/sepulveda-basin-plan.mjs",
+      "dist/spatial-batches.mjs",
+      "dist/st-cyril-plan.mjs",
+      "dist/tribute-occlusion.mjs",
+      "dist/tribute-ray-ranges.mjs",
+      "dist/twenty-video-plan.mjs",
+      "dist/valley-college-plan.mjs",
+      "dist/valley-tributes.mjs",
+      "dist/van-nuys-airport-plan.mjs",
+      "dist/vehicle-scenery-policy.mjs",
+      "dist/ventura-76-plan.mjs",
+      "dist/walk.mjs",
+      "dist/wilderness-plan.mjs",
+      "dist/wilderness.mjs",
+      "tools/check-airwolf-flight.mjs",
+      "tools/check-courtyard-apartments.mjs",
+      "tools/check-district-palms.mjs",
+      "tools/check-hayvenhurst-house.mjs",
+      "tools/check-imperial-roof-flight.mjs",
+      "tools/check-movie-camera.mjs",
+      "tools/check-optimus-prime.mjs",
+      "tools/check-sepulveda-apartments.mjs",
+      "tools/check-spatial-batches.mjs",
+      "tools/check-streetlight-camera.mjs",
+      "tools/check-time-travel-flow.mjs",
+      "tools/check-tribute-ray-bounds.mjs",
+      "tools/check-tribute-ray-ranges.mjs",
+      "tools/check-tribute-visibility-cache.mjs",
+      "tools/check-vehicle-scenery-controller.mjs",
+      "tools/check-vehicle-scenery.mjs",
+      "tools/check-vehicle-unlock-flow.mjs",
+      "tools/tribute-visibility-baseline.mjs"
+    ]
+  },
+  "existingPhysicsChecks": {
+    "driving.txt": "Checked pickup, driving, parking and re-entry for all 58 cars.\nDriving passed: P1, I-405 on/off ramps and ends, garage ascent/descent, rooftop jump, safe exits, parked cars and the pedestrian passage.",
+    "driving-hud.txt": "Startup passed: 16 actual bootstrap cases, 1980s default, explicit-era and embedded links, preserved lighting, safe 1880s gate and era-complete bookmarks.\n{\"status\":\"PASS\",\"brakeCases\":14,\"vehicleProfiles\":7,\"reverseTiers\":3,\"flightProfiles\":2,\"airbornePower\":true,\"realKeyboardAndTouchRelease\":true,\"paceLabels\":[\"On foot\",\"Walk 2\u00d7\",\"Walk 3\u00d7\"],\"hudStates\":4}",
+    "vehicle-powers.txt": "Vehicle powers passed: identity/reset state, automatic flat ghost with safe exits and map bounds, racing/tap tiers/braking/sweeps, ballistic KITT cooldown/collision/roof landings, and persistent truck passages used by ordinary cars.",
+    "vehicle-ramp-driving.txt": "{\"ok\":true,\"drives\":14,\"walkingSamples\":404}",
+    "monarch-bleacher-jumps.txt": "{\"ok\":true,\"jumps\":36,\"sideJumps\":8,\"slowFalls\":8,\"reverseJumps\":4,\"wallStops\":6,\"barrierStops\":8,\"powerTrips\":8,\"controllerFrames\":17022,\"standMeshesUnchanged\":true}",
+    "airwolf-flight.txt": "Airwolf flight passed: 58 stable slots, cabin access, airport taxi, hover/rise/steer/descend/land/exit in all three eras, runway/garage roofs, rotor/tail collision, 70 m ceiling at all three rise tiers, immediate descent, Executive Tower collision and bypass, unchanged DeLorean 120 m ceiling, 6 river-span landings, 12 real guardrail crossings and 8 Genesta fixture crossings.",
+    "imperial-roof-flight.txt": "Imperial roof flight passed: Airwolf and DeLorean arrivals, landings, glove walks, reentry and takeoff in all three eras; 4412 production movement frames, 2124 pedestrian samples, 3948 full-footprint probes, 2304 rendered rotor projections; service/edge rejection, display pass-through, supported taxi stops, preserved studio and wilderness ground.",
+    "parts-audit.txt": "hayvenhurst-house walls retained garage-base, projecting-upper-floor, north-living-wing, east-garden-wing\nhayvenhurst-house roofs retained garage-hip, north-wing-hip, garden-wing-hip\nhayvenhurst-house stairs retained entry-step-0, entry-step-1, entry-step-2, entry-step-3, entry-step-4, entry-step-5, entry-step-6, entry-step-7, entry-step-8\nhayvenhurst-house fixtures retained entry-landing, entry-north-wall, entry-south-wall, garden-front-wall, chimney, chimney-cap\nhayvenhurst-ranch walls retained garage, central-wing, living-wing\nhayvenhurst-ranch roofs retained garage-front-gable, central-cross-roof, living-front-gable\nhayvenhurst-ranch fixtures retained front-chimney, front-chimney-cap, rear-chimney, rear-chimney-cap, front-step, entry-landing\nhayvenhurst-end-house walls retained west-garage, central-entry-wing, east-picture-window-wing\nhayvenhurst-end-house roofs retained low-hip-roof\nhayvenhurst-end-house stairs retained broad-brick-step-0, broad-brick-step-1, broad-brick-step-2, broad-brick-step-3, broad-brick-step-4, broad-brick-step-5, broad-brick-step-6, broad-brick-step-7\nhayvenhurst-end-house fixtures retained entry-terrace, east-front-retaining-wall, east-garden-side-wall, east-stair-cheek, west-stair-cheek, west-entry-retaining-wall, rear-chimney, rear-chimney-cap\neastern-house walls retained main-two-story, north-gabled-front, projected-middle-gable, low-window-bay\neastern-house roofs retained main-hip, north-front-gable, middle-front-gable, low-window-hip, carport-hip\neastern-house fixtures retained entry-step, entry-terrace, balcony-floor, chimney, chimney-cap\nairport-house walls retained main-bungalow, north-picture-window-wing, south-front-gable, detached-back-house\nairport-house roofs retained main-gray-gable, west-projecting-gable, back-house-gray-gable\nairport-house fixtures retained main-foundation, north-wing-foundation, front-gable-foundation, back-house-foundation, entry-step, entry-porch, brick-chimney, chimney-cap\nlos-encinos solids retained de-la-ossa-adobe, garnier-building, stone-store-west, stone-store-east, adobe-chimney-0, adobe-chimney-1, adobe-porch-post-0, adobe-porch-post-1, adobe-porch-post-2, adobe-porch-post-3, adobe-porch-post-4, adobe-porch-post-5, adobe-porch-post-6, adobe-porch-post-7, adobe-porch-post-8, adobe-porch-post-9, adobe-porch-post-10, adobe-porch-post-11, adobe-porch-post-12, adobe-porch-post-13, adobe-porch-post-14, adobe-porch-post-15, adobe-porch-post-16, adobe-porch-post-17, adobe-porch-post-18, adobe-porch-post-19, adobe-porch-post-20, adobe-porch-post-21, adobe-porch-post-22, adobe-porch-post-23, adobe-porch-post-24, adobe-porch-post-25, adobe-porch-post-26\nDropped 2287 of 2861 source entries, including duplicate classifications across structural collections"
+  },
+  "progressAndReset": {
+    "check-exploration-progress.mjs": "PASS persistence, migration, deduplication, sanitization, catalogue growth and future-version protection",
+    "check-new-game.mjs": "PASS scoped reset, rollback, preserved preferences, unrelated data, restart guards and existing clean-game semantics"
+  },
+  "browser": {
+    "preview": "http://127.0.0.1:4173/",
+    "observed": "1980s start, zero-percent journal button, current visitor guide and expanded driving controls with scenery pass-through copy",
+    "webgl": "Disabled in review browser; no browser GPU or device FPS measurement claimed"
+  },
+  "limitations": [
+    "Geometry/controller and Node CPU checks are not device FPS measurements.",
+    "Native review preserves geometry and compares images; material lighting is approximate.",
+    "Vegetation grouping reduces admitted triangles but increases mesh submissions.",
+    "Preexisting district-palm protected-site and full legacy Optimus object-identity fixtures are documented in the release note."
+  ]
+}

@@ -43,6 +43,7 @@ function blocked(x,z,h,body,vehicle){
  const [u,v]=local(x,z);
  if(h<roofTop&&(wallAt(u,v)||vehicle&&within(u,v,shell)))return true;
  if(h<roofTop&&h+body>roofBottom&&within(u,v,roofBounds))return true;
+ if(vehicle)return h<1.53&&carAt(u,v);
  if(h<.55&&hedges.some(rect=>within(u,v,rect)))return true;
  if(h<1.53&&carAt(u,v))return true;
  if(h<1.26&&within(u,v,counter))return true;
@@ -50,10 +51,11 @@ function blocked(x,z,h,body,vehicle){
 }
 export const cadillacGroundBlocked=(x,z,h=0)=>blocked(x,z,h,1.64,false);
 export const cadillacVehicleBlocked=(x,z,h=0,body=1.55)=>blocked(x,z,h,body,true);
-export function cadillacFlightHeight(x,z){
+export function cadillacFlightHeight(x,z,{vehicle=false}={}){
  if(!within(x,z,lot))return undefined;
  const [u,v]=local(x,z),dx=fin.b[0]-fin.a[0],dy=fin.b[1]-fin.a[1],len=Math.hypot(dx,dy);
  const du=u-fin.a[0],dv=v-fin.a[1],along=(du*dx+dv*dy)/len;
+ if(vehicle)return within(u,v,roofBounds)?roofTop:carAt(u,v)?1.53:undefined;
  if(along>=0&&along<=len&&Math.abs(du*dy-dv*dx)<=len*fin.thickness/2)return fin.top;
  const palm=palmHeight(u,v,1.75);
  if(palm!==undefined)return palm+1.31;

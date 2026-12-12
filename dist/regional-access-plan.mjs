@@ -69,7 +69,7 @@ export const regionalAccessSolids=freeze(regionalRiverBridges.flatMap(b=>{
 }));
 export function regionalAccessHeight(x,z,previous,{vehicle=false,bodyHeight=1.64}={}){
  if(!Number.isFinite(previous))return undefined;
- for(const rail of regionalAccessSolids)if(inside(x,z,rail.bounds,.12/M)&&previous<rail.height-.25&&previous+bodyHeight>rail.base)return null;
+ for(const rail of vehicle?[]:regionalAccessSolids)if(inside(x,z,rail.bounds,.12/M)&&previous<rail.height-.25&&previous+bodyHeight>rail.base)return null;
  const bridge=regionalRiverBridges.find(b=>inside(x,z,b.bounds));
  if(!bridge&&!regionalAccessRoadAt(x,z))return undefined;
  if(Math.abs(previous)>(vehicle?.56:.46))return undefined;
@@ -82,12 +82,12 @@ export function regionalAccessHeight(x,z,previous,{vehicle=false,bodyHeight=1.64
  }
  // The older west bridge retains its own deck and railing physics in the
  // basin plan. Let that exact support resolve after these new roads.
- if(pointNearRiver(x,z)&&!bridge)return basinBridges.some(b=>inside(x,z,b.bounds))?undefined:null;
+ if(pointNearRiver(x,z)&&!bridge)return basinBridges.some(b=>inside(x,z,b.bounds))?undefined:vehicle?0:null;
  return 0;
 }
-export function regionalAccessSolidHeight(x,z){
+export function regionalAccessSolidHeight(x,z,{vehicle=false}={}){
  let top=regionalAccessRoadAt(x,z)||regionalRiverBridges.some(b=>inside(x,z,b.bounds))?0:undefined;
- for(const rail of regionalAccessSolids)if(inside(x,z,rail.bounds))top=Math.max(top??0,rail.height);
+ for(const rail of vehicle?[]:regionalAccessSolids)if(inside(x,z,rail.bounds))top=Math.max(top??0,rail.height);
  return top;
 }
 export const regionalAccessCeiling=(x,z)=>freewayPassageCeiling(x,z);

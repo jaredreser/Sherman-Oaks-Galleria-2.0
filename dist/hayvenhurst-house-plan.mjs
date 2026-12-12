@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 // Photo-based exterior at the east side of Hayvenhurst's southern turnaround.
 // A single plan supplies the visible driveway, steps, roofs and solid fixtures.
 // Coordinates are 0.31 m units; +x is east and +z is south.
@@ -109,32 +110,32 @@ export function southernHouseRoofHeight(x,z){
  for(const p of fixtures)if(p.id.startsWith('chimney')&&inside(x,z,p.bounds))height=Math.max(height??-Infinity,p.top);
  return height;
 }
-function partsAt(x,z,margin=0){
+function partsAt(x,z,margin=0,vehicle=false){
  const parts=[],gridMargin=margin/M;
- for(const p of [...walls,...stairs,...fixtures])if(inside(x,z,p.bounds,gridMargin))parts.push([p.base,p.top]);
+ for(const p of [...walls,...stairs,...collisionParts(fixtures,vehicle)])if(inside(x,z,p.bounds,gridMargin))parts.push([p.base,p.top]);
  for(const roof of roofs)if(inside(x,z,roof.bounds)){
   const top=southernHouseRoofPlaneHeight(roof,x,z);parts.push([top-roof.thickness,top]);
  }
  return parts;
 }
-export function southernHouseGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12){
+export function southernHouseGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12,vehicle=false){
  if(!ownedAt(x,z,margin/M))return false;
- return partsAt(x,z,margin).some(([base,top])=>y<top-.035&&y+bodyHeight>base+.015)||
-  palms.some(p=>Math.hypot(x-p.p[0],z-p.p[1])*M<p.radius+margin&&y<p.height&&y+bodyHeight>0);
+ return partsAt(x,z,margin,vehicle).some(([base,top])=>y<top-.035&&y+bodyHeight>base+.015)||
+  !vehicle&&palms.some(p=>Math.hypot(x-p.p[0],z-p.p[1])*M<p.radius+margin&&y<p.height&&y+bodyHeight>0);
 }
-export function southernHouseHeight(x,z,previous,{bodyHeight=1.64,margin=.12,step=.34}={}){
+export function southernHouseHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=.12,step=.34}={}){
  if(!ownedAt(x,z,margin/M))return undefined;
- const ground=southernHouseGroundHeight(x,z),candidates=[ground,...partsAt(x,z,margin).map(p=>p[1])]
+ const ground=southernHouseGroundHeight(x,z),candidates=[ground,...partsAt(x,z,margin,vehicle).map(p=>p[1])]
   .filter(top=>Math.abs(previous-top)<=step).sort((a,b)=>b-a);
- for(const top of candidates)if(!southernHouseGroundBlocked(x,z,top,bodyHeight,margin))return top;
- if(southernHouseGroundBlocked(x,z,previous,bodyHeight,margin))return null;
+ for(const top of candidates)if(!southernHouseGroundBlocked(x,z,top,bodyHeight,margin,vehicle))return top;
+ if(southernHouseGroundBlocked(x,z,previous,bodyHeight,margin,vehicle))return null;
  return undefined;
 }
-export function southernHouseFlightHeight(x,z){
+export function southernHouseFlightHeight(x,z,{vehicle=false}={}){
  if(!ownedAt(x,z))return undefined;
- return Math.max(southernHouseGroundHeight(x,z),...partsAt(x,z).map(part=>part[1]));
+ return Math.max(southernHouseGroundHeight(x,z),...partsAt(x,z,0,vehicle).map(part=>part[1]));
 }
-export function southernHouseCeiling(x,z,floor=0){
+export function southernHouseCeiling(x,z,floor=0,{vehicle=false}={}){
  if(!ownedAt(x,z))return Infinity;
- return Math.min(Infinity,...partsAt(x,z).filter(([,top])=>top>floor+.05).map(([base])=>base));
+ return Math.min(Infinity,...partsAt(x,z,0,vehicle).filter(([,top])=>top>floor+.05).map(([base])=>base));
 }

@@ -14,10 +14,10 @@ import {courtyardTreeBlocked} from './courtyard-apartments-plan.mjs';
 import {vehicleRamp} from './vehicle-ramp-plan.mjs';
 import {SCALE} from './plan.mjs';
 
-// The driving chase view can pass narrow street fixtures and palm stems without retracting.
-// Walls, roofs, terrain, rails and the temporary vehicle ramp still obstruct it.
-export function groundCameraSolidHeight(x,z,modern=false,wilderness=false){
- const base=baseFlightSolidHeight(x,z,modern,wilderness,true);
+// Vehicle mode follows the same pass-through scenery policy as driving.
+// Structural roofs and the temporary ramp retain their camera clearance.
+export function groundCameraSolidHeight(x,z,modern=false,wilderness=false,vehicle=false){
+ const base=baseFlightSolidHeight(x,z,modern,wilderness,true,vehicle);
  return wilderness?base:Math.max(base,vehicleRamp.solidHeight(x,z)??-Infinity);
 }
 

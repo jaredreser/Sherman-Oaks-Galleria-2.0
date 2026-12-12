@@ -80,18 +80,19 @@ export function gelsonsVehicleBlocked(x,z,h=0,bodyHeight=1.55){
  const [u,v]=marketLocal(x,z);
  if(!inLot(u,v))return false;
  if(inShop(u,v)&&h<parapet&&h+bodyHeight>0)return true;
- return outdoorBlocked(u,v,h);
+ return false;
 }
-export function gelsonsFlightHeight(x,z){
+export function gelsonsFlightHeight(x,z,{vehicle=false}={}){
  if(!within(x,z,lot))return undefined;
  const [u,v]=marketLocal(x,z);if(!inLot(u,v))return undefined;
  let top;
  if(within(u,v,shop)){
   top=roof;
   if(Math.min(u-shop[0],shop[2]-u,v-shop[1],shop[3]-v)<.32)top=parapet;
-  for(const [cx,cz,w,d,h] of rooftop)if(Math.abs(u-cx)<w/2&&Math.abs(v-cz)<d/2)top=roof+h;
+  for(const [cx,cz,w,d,h] of vehicle?[]:rooftop)if(Math.abs(u-cx)<w/2&&Math.abs(v-cz)<d/2)top=roof+h;
  }
  if(within(u,v,vestibule))top=Math.max(top||0,5.65);
+ if(vehicle)return top;
  if(monumentFoot(u,v))top=monument.h+.12;
  for(const p of palms)if(Math.hypot(u-p.u-p.lean,v-p.v)<1.95)top=Math.max(top||0,p.h+.75);
  if(frontTrees.some(([pu,pv])=>Math.hypot(u-pu,v-pv)<.86))top=Math.max(top||0,2.68);

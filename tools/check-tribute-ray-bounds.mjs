@@ -9,6 +9,7 @@ import {createMotorcars} from '../dist/motorcars.mjs';
 import {world} from '../dist/plan.mjs';
 import {valleyTributes} from '../dist/valley-tributes.mjs';
 import {createEncinoOak} from '../dist/encino-oak.mjs';
+import {baselinePicker} from './tribute-visibility-baseline.mjs';
 
 const noop=()=>{},gradient=()=>({addColorStop:noop});
 globalThis.document={createElement(tag){
@@ -21,6 +22,9 @@ globalThis.document={createElement(tag){
 },createElementNS:()=>({addEventListener:noop,removeEventListener:noop})};
 const scene=new T.Scene(),neighborhood=new T.Group();scene.add(neighborhood);
 const mall=buildMall(neighborhood),oak=createEncinoOak(scene);createMotorcars(scene);
+// Keep this construction-bounds comparison independent of the newer cache and
+// short-range broad phase, which have their own baseline-equivalence tests.
+const find=baselinePicker(scene.getObjectByName('Shared neighborhood and parking'));
 const camera=new T.PerspectiveCamera(69,390/844,.14,2250),up=new T.Vector3(0,1,0);
 const geometries=new Set();scene.traverse(o=>{if(o.isMesh&&o.geometry)geometries.add(o.geometry)});
 const bounds=new Map([...geometries].filter(g=>g.boundingBox).map(g=>[g,g.boundingBox]));
@@ -53,11 +57,11 @@ function measure(enabled){
     camera.position.copy(aim).addScaledVector(front,pool?distance*.45:distance);
     camera.position.y=pool?distance:t.y+1.62;camera.lookAt(aim);camera.updateMatrixWorld();
     const player=camera.position.clone();if(!pool)player.y=t.y;
-    const start=triangleTests,seen=mall.tributes.find(camera,era,player,scene,null);
+    const start=triangleTests,seen=find(camera,era,player,scene,null);
     assert.equal(seen?.id,t.id,era+' '+t.id+' stays discoverable');
     observations.push({era,id:t.id,distance,seen:seen.id,triangleTests:triangleTests-start});
     camera.rotateY(Math.PI);camera.updateMatrixWorld();
-    assert.equal(mall.tributes.find(camera,era,player,scene,null),null,'Facing away retains hidden prompt');
+    assert.equal(find(camera,era,player,scene,null),null,'Facing away retains hidden prompt');
    }
   }
  }

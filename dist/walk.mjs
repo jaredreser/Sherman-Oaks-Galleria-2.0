@@ -74,10 +74,10 @@ import {modernPlaces,modernBuildings,modernSiteBounds,modernSurfaces,modernStair
 import {world,grid,RISE,arcadeForEra,outer,holes,blocksForEra,inside,retailRooms,retailRoomActive,places,placeName,placeForEra,suiteName,heightAt,baseHeightAt,landings,halfLandings,flights,flightPoint,liftDock,floorEscalatorDocks,liftCenter,inCabin,pacificAuditorium} from './plan.mjs';
 import {archiveViews,createVisits} from './visits.mjs';
 import {createCinemaSlideshow} from './cinema-slideshow.mjs';
-import {carContains,carBody,canEnterCar,canRevealCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower,slideAlongObstacles} from './driving.mjs';
+import {carContains,carBody,canEnterCar,canRevealCar,createDriveState,advanceCar,nearestParkedCar,carExitPoint,fleetHomes,toggleVehicleFlight,activateCarPower,slideAlongObstacles,vehicleGroundHeight} from './driving.mjs';
 import {createVehicleObstacleIndex} from './vehicle-obstacle-index.mjs';
-import {flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from './delorean-flight.mjs';
-import {groundCameraSolidHeight,cameraStreetFixture} from './car-camera-clearance.mjs';
+import {vehicleSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from './delorean-flight.mjs';
+import {groundCameraSolidHeight} from './car-camera-clearance.mjs';
 import {abilityFor} from './vehicle-powers.mjs';
 import {worldDamage} from './world-damage.mjs';
 import {vehicleRamp,rampIntersectsFootprint} from './vehicle-ramp-plan.mjs';
@@ -133,19 +133,18 @@ const tributeReader=createTributeReader($,progress,openPanel,tribute=>{
 });
 $('tribute-action').onclick=activateNearbyTribute;
 $('hayvenhurst-mailbox-action').onclick=openHayvenhurstMailbox;
-let nextTributeSample=0,lastTributeView='';
+let nextTributeSample=0;
 function activateNearbyTribute(){
  if(!ready||document.hidden||panel.open)return;
  // A directory jump or an era change can precede the next proximity sample.
- nextTributeSample=0;lastTributeView='';updateTributePrompt(performance.now());
+ nextTributeSample=0;updateTributePrompt(performance.now());
  if(tributeReader.near())tributeReader.openNearby();
 }
 function updateTributePrompt(time){
  if(panel.open||!model||!camera||time<nextTributeSample)return;
  nextTributeSample=time+230;
- const pose=[timeTravel.era,x,y,z,driving,worldDamage.revision,...camera.matrixWorld.elements,...camera.projectionMatrix.elements].join(',');
- if(pose===lastTributeView)return;
- lastTributeView=pose;
+ // Occlusion caches the ray independently from orientation and checks moving
+ // scenery too, so a stationary view still notices a passing car or lift.
  const t=nearbyLosEncinosStory(...grid([x,z]),y)||model.tributes.find(camera,timeTravel.era,{x,y,z},scene,driving>=0?motors?.vehicleAt(driving):null);
  if(t?.discovery)recordDiscovery('eggs',t.discovery);
  tributeReader.updatePrompt(t,driving>=0||bike.active());
@@ -436,7 +435,7 @@ function updateFlightControls(){
 }
 function toggleFlightMode(){
  if(!ready||panel.open||driving<0||!cars[driving].canFly)return;
- const car=cars[driving],result=toggleVehicleFlight(car,otherObstacle,in2000s(),inWilderness());
+ const car=cars[driving],result=toggleVehicleFlight(car,vehicleObstacle,in2000s(),inWilderness());
  releaseMovement();showCar(driving);updateFlightControls();dirty=true;updateLabels();
  if(!result.ok)travelNotice(result.message||'Move somewhere with clear space above before hovering.');
  canvas.focus({preventScroll:true});
@@ -466,7 +465,7 @@ function activateCurrentVehiclePower(){
  const car=cars[driving],power=abilityFor(car);
  if(!power||power.automatic)return;
  if(car.canFly){toggleFlightMode();return}
- const result=power.kind==='ramp'?vehicleRamp.deploy(car,rampEnvironment()):activateCarPower(car,otherObstacle,in2000s(),inWilderness());
+ const result=power.kind==='ramp'?vehicleRamp.deploy(car,rampEnvironment()):activateCarPower(car,vehicleObstacle,in2000s(),inWilderness());
  if(power.kind==='ramp'&&result.ok){rampModel?.sync();if(renderer)renderer.shadowMap.needsUpdate=true}
  showCar(driving);updateFlightControls();dirty=true;
  if(!result.ok||power.kind==='ramp')travelNotice(result.message);
@@ -512,7 +511,7 @@ function updateCarPrompt(gx,gz){
  setHudProperty($('car-controls'),'hidden',!visible);if(!visible)return;
  const car=cars[on?driving:carNearby],button=$('car-action');
  const flying=on&&isFlying(car),stop=on&&(car.airborne||flying||Math.abs(car.speed)>.25);
- const noSpace=on&&!stop&&!carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s());
+ const noSpace=on&&!stop&&!carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s(),vehicleObstacle);
  const spec=fleetHomes[on?driving:carNearby];
  const text=on?(flying?'Land to exit':stop?'Stop to exit':noSpace?'Move to exit':'Exit · Space'):(spec.id==='airwolf'?'Pilot ':'Drive ')+spec.profile+' · Space';
  setHudProperty(button,'title',on?'Exit '+spec.name:'Enter '+spec.name);
@@ -525,7 +524,7 @@ function updateCarPrompt(gx,gz){
 function toggleCar(){
  if(!ready)return;
  if(driving>=0){
-  const car=cars[driving],exit=carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s());
+  const car=cars[driving],exit=carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s(),vehicleObstacle);
   if(!exit||otherObstacle(...exit.p,exit.height))return;
   [x,z]=world(exit.p);eyeY=y=exit.height;
   // Face outward from the selected safe exit, including opposite-side or end exits.
@@ -551,6 +550,13 @@ function otherObstacle(gx,gz,h,margin=0,ignoreVehicle=-1){
  // Physics samples the base, middle and roof separately. Check this sample's
  // height, while heightAt/bodyGround supply the actor's complete headroom test.
  return scenery&&!worldDamage.clears(gx,gz,h,0)||vehicleObstacles.blocked(gx,gz,h,margin,driving,ignoreVehicle);
+}
+// Vehicle support and flight queries retain structural walls and roofs. Their
+// external query adds other cars, while the pedestrian query above also keeps
+// small scenery solid for walking and safe exits.
+function vehicleObstacle(gx,gz,h,margin=0,ignoreVehicle=-1){
+ if(inWilderness())return driving!==deloreanSlot&&ignoreVehicle!==deloreanSlot&&carContains(cars[deloreanSlot],gx,gz,h,margin);
+ return vehicleObstacles.blocked(gx,gz,h,margin,driving,ignoreVehicle);
 }
 $('car-action').onclick=toggleCar;
 $('flight-toggle').onclick=toggleFlightMode;
@@ -853,7 +859,7 @@ function changeFinish(finish,bookmark=false){
   settleRampForEra();
   for(let i=0;i<cars.length;i++)if(savedPassages[i]!==undefined){
    const car=cars[i];
-   if(car.power!=='ghost'&&heightAt(car.x,car.z,car.y,liftY,finish==='brick',in2000s())===null){
+   if(car.power!=='ghost'&&vehicleGroundHeight(car.x,car.z,car.y,{modern:in2000s(),bodyHeight:carBody(car).height})===null){
     Object.assign(car,createDriveState(fleetHomes[i]));showCar(i);
     if(i===driving){[x,z]=world([car.x,car.z]);eyeY=y=car.y;yaw=car.yaw}
    }
@@ -869,7 +875,7 @@ function changeFinish(finish,bookmark=false){
   }
  }
  // When an era-specific fixture appears around a walker, move to its viewing side.
- if(!inWilderness()&&!in2000s()&&viewId&&finish!==previous){
+ if(driving<0&&!inWilderness()&&!in2000s()&&viewId&&finish!==previous){
   const [gx,gz]=grid([x,z]);
   if(filmObstacle(gx,gz,y,finish)&&!filmObstacle(gx,gz,y,previous)){
    const stop=movieStops.map(p=>placeForEra(p,finish)).filter(p=>p.finish===finish&&Math.abs((p.height??p.level*RISE)-y)<.35)
@@ -931,7 +937,7 @@ function changeFinish(finish,bookmark=false){
  if(!inWilderness()&&finish!==previous&&(finish==='modern'||previous==='modern')&&transition.changed){
   for(let i=0;i<cars.length;i++){
    const car=cars[i];
-   if(car.airborne||isFlying(car)||heightAt(car.x,car.z,car.y,liftY,finish==='brick',in2000s())===null){
+   if(car.airborne||isFlying(car)||vehicleGroundHeight(car.x,car.z,car.y,{modern:in2000s(),bodyHeight:carBody(car).height})===null){
     Object.assign(car,createDriveState(fleetHomes[i]));showCar(i);
    }
   }
@@ -950,6 +956,9 @@ function changeFinish(finish,bookmark=false){
  retrowaveEnvironment?.setEnabled(false);
  if(model){model.setFinish(photo||in2000s());model.setModern(in2000s());model.setChristmas(timeChoice.value==='xmas'&&!inWilderness());model.setSnow(timeChoice.value==='xmas'&&!inWilderness());worldDamage.bindScene(modernWorld);rampModel?.sync();renderer.shadowMap.needsUpdate=true}
  retrowaveEnvironment?.setEnabled(timeChoice.value==='retrowave');
+ // Prepare conservative CPU ray bounds while the era is loading. The first
+ // turn near a story should not have to build this acceleration metadata.
+ if(model?.tributes&&(!ready||transition.changed)){scene.updateMatrixWorld(true);model.tributes.prepare(scene)}
  if(panel.open){panel.close();releaseMovement()}
  visits.setFinish(inWilderness()?'brick':finish);dirty=true;if(redrawStill){updateLabels();redrawStill()}if(bookmark)updateBookmark();
  if(transition.changed&&ready&&!timeTravel.unlocked&&!timeTravel.unlimitedSwitches&&timeTravel.switches===TIME_TRAVEL_LIMIT)travelNotice(DELOREAN_MESSAGE);
@@ -1031,7 +1040,7 @@ const go=(p,bookmark=true)=>{
   if(special||car.x!==home.x||car.z!==home.z||car.yaw!==home.yaw){
    // Legacy vehicle bookmarks follow the actual landmark placement. A locked
    // bookmark may visit the reserved space, but never grants or enters a car.
-   const exit=carExitPoint({...car,available:true},finishChoice.value==='brick',(a,b,h,margin)=>otherObstacle(a,b,h,margin,slot),false,in2000s());
+   const exit=carExitPoint({...car,available:true},finishChoice.value==='brick',(a,b,h,margin)=>otherObstacle(a,b,h,margin,slot),false,in2000s(),(a,b,h,margin)=>vehicleObstacle(a,b,h,margin,slot));
    if(!exit){viewId=previousViewId;travelNotice('There is no clear space beside this vehicle.','Move nearby vehicles and try again.');return false}
    point=exit.p;height=exit.height;target=[car.x,car.z];
    if(car.available===false){
@@ -1978,7 +1987,7 @@ function positionCarCamera(car){
   let distance=arm;
   for(let d=1;d<=arm;d+=.35){
    const [a,b]=grid([x-sn*d,z+cs*d]),h=y+base+(height-base)*d/arm;
-   if(flightSolidHeight(a,b,in2000s(),inWilderness())+.22>=h&&
+   if(vehicleSolidHeight(a,b,in2000s(),inWilderness())+.22>=h&&
     (inWilderness()||!worldDamage.clears(a,b,h,.2))){distance=Math.max(.8,d-.4);break}
   }
   if(aircraft&&distance<body.halfLength+.75){
@@ -1992,7 +2001,7 @@ function positionCarCamera(car){
  // Use a driver's-eye view under low ceilings. A tail camera would pass through the deck above.
  const underground=car.y<-.22&&(onParkingDrive(car.x,car.z)||inRect(car.x,car.z,lowerParking));
  const historicCeiling=losEncinosCeiling(car.x,car.z,car.y);
- const passageCeiling=inWilderness()?historicCeiling:Math.min(historicCeiling,freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y),twentyVideoCeiling(car.x,car.z,car.y),airportHouseCeiling(car.x,car.z,car.y),isHayvenhurstRevealed()?ranchCeiling(car.x,car.z,car.y):Infinity,isHayvenhurstRevealed()?endHouseCeiling(car.x,car.z,car.y):Infinity,valleyCollegeCeiling(car.x,car.z,car.y,{ignoreTrees:true}),fashionSquareCeiling(car.x,car.z,car.y,{ignoreTrees:true,ignoreStreetFixtures:true}));
+ const passageCeiling=inWilderness()?historicCeiling:Math.min(historicCeiling,freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y,{vehicle:true}),twentyVideoCeiling(car.x,car.z,car.y,{vehicle:true}),airportHouseCeiling(car.x,car.z,car.y,{vehicle:true}),isHayvenhurstRevealed()?ranchCeiling(car.x,car.z,car.y,{vehicle:true}):Infinity,isHayvenhurstRevealed()?endHouseCeiling(car.x,car.z,car.y,{vehicle:true}):Infinity,valleyCollegeCeiling(car.x,car.z,car.y,{vehicle:true}),fashionSquareCeiling(car.x,car.z,car.y,{vehicle:true}));
  const underpass=Number.isFinite(passageCeiling)&&car.y+body.height<passageCeiling;
  const covered=underpass||(!inWilderness()&&((garage&&car.y<northRoofLaunch.roof-.18)||underground));
  if(covered){
@@ -2007,11 +2016,11 @@ function positionCarCamera(car){
  for(let d=1;d<=distance;d+=.45){
   const [a,b]=grid([x-sn*d,z+cs*d]);
   if(car.airborne)break;
-  const h=walkHeight(a,b);
+  const h=vehicleGroundHeight(a,b,y,{modern:in2000s(),wilderness:inWilderness(),bodyHeight:body.height});
   const cameraY=y+1.45+Math.max(0,extraHeight)*.55+d*.31;
-  const cameraWall=groundCameraSolidHeight(a,b,in2000s(),inWilderness())+.15>=cameraY&&
+  const cameraWall=groundCameraSolidHeight(a,b,in2000s(),inWilderness(),true)+.15>=cameraY&&
    (inWilderness()||!worldDamage.clears(a,b,cameraY,.15));
-  const groundBlocked=h===null?!cameraStreetFixture(a,b,y,inWilderness()):Math.abs(h-y)>1.55;
+  const groundBlocked=h===null||Math.abs(h-y)>1.55;
   if(groundBlocked||cameraWall){distance=Math.max(1.1,d-.44);break}
  }
  // A short arm would look directly into these opaque cabins or roof equipment.
@@ -2064,7 +2073,7 @@ function tick(time){
   if(car.speed||car.airborne||isFlying(car)||car.flightBlend>0||car.powerCooldown>0||controls.forward||controls.reverse){
    const beforeX=car.x,beforeZ=car.z,wasAirborne=car.airborne;
    const before=[car.x,car.z,car.y,car.yaw,car.pitch,car.roll,car.flightBlend,car.flightMode,car.flightStatus,car.speed,car.driftActive,Math.ceil(car.powerCooldown||0)];
-   advanceCar(car,controls,dt,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s());
+   advanceCar(car,controls,dt,finishChoice.value==='brick',vehicleObstacle,inWilderness(),in2000s());
    const changed=[car.x,car.z,car.y,car.yaw,car.pitch,car.roll,car.flightBlend,car.flightMode,car.flightStatus,car.speed,car.driftActive,Math.ceil(car.powerCooldown||0)].some((value,i)=>value!==before[i]);
    if(changed)showCar(driving);
    discoveryObserver.recordDriving(driving,Math.hypot(car.x-beforeX,car.z-beforeZ)*.31);

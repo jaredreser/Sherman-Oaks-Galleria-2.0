@@ -1,8 +1,10 @@
 import * as T from './vendor/three.module.min.js';
 import {districtPalms} from './district-palms-plan.mjs';
+import {spatialCells,vegetationCellSize} from './spatial-batches.mjs';
+import {cacheStaticTransform} from './static-transform.mjs';
 
 // Reuse a few folded-leaf crowns for the entire district. Instancing keeps
-// hundreds of varied palms to a few draw batches, with no per-frame tree work.
+// hundreds of varied palms in coarse spatial batches, with no per-frame work.
 // A supplied subset lets a revealed garden keep its palms in the same group.
 export function buildDistrictPalms({parent,at,palms=districtPalms}){
  const root=new T.Group();root.name='District palms';root.userData.palmCount=palms.length;parent.add(root);
@@ -12,13 +14,16 @@ export function buildDistrictPalms({parent,at,palms=districtPalms}){
  const up=new T.Vector3(0,1,0),identity=new T.Quaternion(),matrix=new T.Matrix4();
  function batch(name,geometry,material,items){
   if(!items.length){geometry.dispose();return null}
-  const mesh=new T.InstancedMesh(geometry,material,items.length);mesh.name='District palms · '+name;
-  mesh.castShadow=true;mesh.receiveShadow=true;
-  for(let i=0;i<items.length;i++){
-   const item=items[i];matrix.compose(item.position,item.rotation||identity,item.scale);mesh.setMatrixAt(i,matrix);
-   if(item.color)mesh.setColorAt(i,new T.Color(item.color));
+  for(const {cell,items:local} of spatialCells(items,item=>item.position)){
+   const mesh=cacheStaticTransform(new T.InstancedMesh(geometry,material,local.length));mesh.name='District palms · '+name;
+   mesh.castShadow=true;mesh.receiveShadow=true;
+   mesh.userData.spatialCell={cell,size:vegetationCellSize};mesh.userData.palmIds=local.map(item=>item.id);
+   for(let i=0;i<local.length;i++){
+    const item=local[i];matrix.compose(item.position,item.rotation||identity,item.scale);mesh.setMatrixAt(i,matrix);
+    if(item.color)mesh.setColorAt(i,new T.Color(item.color));
+   }
+   mesh.computeBoundingBox();mesh.computeBoundingSphere();root.add(mesh);
   }
-  mesh.computeBoundingBox();mesh.computeBoundingSphere();root.add(mesh);return mesh;
  }
  // Twelve alternating ribs retain the tiered bark silhouette while reserving
  // the geometry budget for the fuller, individually folded fan crowns.
@@ -30,11 +35,11 @@ export function buildDistrictPalms({parent,at,palms=districtPalms}){
  }stem.computeVertexNormals();
  const foliage={fan:[],feather:[],date:[]},trunks=[],skirts=[];
  for(const p of palms){
-  trunks.push({position:at(p.p,p.height/2),scale:new T.Vector3(p.radius,p.height,p.radius)});
-  foliage[p.style].push({position:at(p.p,p.height),rotation:new T.Quaternion().setFromAxisAngle(up,p.yaw),
+  trunks.push({id:p.id,position:at(p.p,p.height/2),scale:new T.Vector3(p.radius,p.height,p.radius)});
+  foliage[p.style].push({id:p.id,position:at(p.p,p.height),rotation:new T.Quaternion().setFromAxisAngle(up,p.yaw),
    scale:new T.Vector3(p.crown,1+(p.height%2)*.1,p.crown),
    color:(p.style==='fan'?[0xffffff,0xf0fae8,0xd9ead6,0xf7eed7]:[0x477044,0x587d49,0x6c8c50,0x43663f])[p.tint]});
-  if(p.style==='fan')skirts.push({position:at(p.p,p.height-.45),scale:new T.Vector3(.49,1.05,.49)});
+  if(p.style==='fan')skirts.push({id:p.id,position:at(p.p,p.height-.45),scale:new T.Vector3(.49,1.05,.49)});
  }
  batch('trunks',stem,bark,trunks);
  batch('hanging fan skirts',new T.CylinderGeometry(.74,1,1,10,1,true),skirt,skirts);

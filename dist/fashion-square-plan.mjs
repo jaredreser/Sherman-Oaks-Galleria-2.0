@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 import {venturaCenterZ} from './road-grid.mjs';
 import {mcgeesStorage} from './mcgees-storage-plan.mjs';
 
@@ -202,8 +203,8 @@ export const fashionSquareContains=(x,z,margin=0)=>!polygonHas(retainedStorageLo
 export const fashionSquareReservedAt=(x,z,margin=0)=>fashionSquareContains(x,z,margin+7)||inside(x,z,[1335,bounds[3],1385,southEntry[1]],margin)||inside(x,z,[1465,rearAisle-18,1515,northEntry[1]+18],margin);
 export const fashionSquareInside=(x,z,h=0)=>Math.abs(h)<.4&&concourse.some(b=>inside(x,z,b))&&!fashionSquareGroundBlocked(x,z,h);
 const solidAt=(s,x,z,margin=0)=>inside(x,z,s.bounds,margin/M)&&polygonHas(s.outline,x,z,margin);
-function fixturesAt(x,z,margin=0){
- return solids.filter(s=>solidAt(s,x,z,margin)).concat(roundSolids.filter(s=>{
+function fixturesAt(x,z,margin=0,vehicle=false){
+ return collisionParts(solids,vehicle).filter(s=>solidAt(s,x,z,margin)).concat(collisionParts(roundSolids,vehicle).filter(s=>{
   const r=Math.hypot(x-s.p[0],z-s.p[1])*M;return r<s.radius+margin&&(!s.innerRadius||r>s.innerRadius-margin);
  }));
 }
@@ -217,11 +218,11 @@ function palmTops(palm,x,z){
  }
  return heights;
 }
-export function fashionSquareGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.10){
+export function fashionSquareGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.10,vehicle=false){
  if(!fashionSquareContains(x,z,margin/M))return false;
- if(fixturesAt(x,z,margin).some(s=>overlap(y,bodyHeight,s.bottom,s.top)))return true;
+ if(fixturesAt(x,z,margin,vehicle).some(s=>overlap(y,bodyHeight,s.bottom,s.top)))return true;
  for(const roof of slopedRoofs)if(inside(x,z,roof.bounds,margin/M)){const h=gableHeight(roof,x,z);if(overlap(y,bodyHeight,h-roof.thickness,h))return true}
- if(y+bodyHeight>4.8)for(const palm of palms)if(palmTops(palm,x,z).some(h=>overlap(y,bodyHeight,h-.025,h+.025)))return true;
+ if(!vehicle&&y+bodyHeight>4.8)for(const palm of palms)if(palmTops(palm,x,z).some(h=>overlap(y,bodyHeight,h-.025,h+.025)))return true;
  return false;
 }
 export function fashionSquareRoofHeight(x,z){
@@ -232,22 +233,22 @@ export function fashionSquareRoofHeight(x,z){
 export function fashionSquareHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=vehicle?.035:.10}={}){
  if(!fashionSquareContains(x,z,margin/M)||!Number.isFinite(previous))return undefined;
  const step=vehicle?.56:.46,roof=fashionSquareRoofHeight(x,z);
- if(roof!==undefined&&Math.abs(roof-previous)<=step&&!fashionSquareGroundBlocked(x,z,roof,bodyHeight,margin))return roof;
- if(fashionSquareGroundBlocked(x,z,previous,bodyHeight,margin))return null;
+ if(roof!==undefined&&Math.abs(roof-previous)<=step&&!fashionSquareGroundBlocked(x,z,roof,bodyHeight,margin,vehicle))return roof;
+ if(fashionSquareGroundBlocked(x,z,previous,bodyHeight,margin,vehicle))return null;
  return Math.abs(previous)<=step?0:null;
 }
 export const fashionSquareCameraFixture=(x,z,y=0)=>fashionSquareContains(x,z)&&fixturesAt(x,z).some(s=>(s.kind==='lamp'||s.kind==='light')&&y<s.top+.05);
-export function fashionSquareFlightHeight(x,z,{ignoreTrees=false,ignoreStreetFixtures=false}={}){
+export function fashionSquareFlightHeight(x,z,{ignoreTrees=false,ignoreStreetFixtures=false,vehicle=false}={}){
  if(!fashionSquareContains(x,z))return undefined;
- let h=0;for(const s of fixturesAt(x,z))if((!ignoreTrees||s.kind!=='tree')&&(!ignoreStreetFixtures||s.kind!=='lamp'&&s.kind!=='light'))h=Math.max(h,s.top);
+ let h=0;for(const s of fixturesAt(x,z,0,vehicle))if((!ignoreTrees||s.kind!=='tree')&&(!ignoreStreetFixtures||s.kind!=='lamp'&&s.kind!=='light'))h=Math.max(h,s.top);
  for(const r of slopedRoofs)if(inside(x,z,r.bounds))h=Math.max(h,gableHeight(r,x,z));
- if(!ignoreTrees)for(const p of palms)for(const top of palmTops(p,x,z))h=Math.max(h,top+.025);
+ if(!ignoreTrees&&!vehicle)for(const p of palms)for(const top of palmTops(p,x,z))h=Math.max(h,top+.025);
  return h;
 }
-export function fashionSquareCeiling(x,z,floor=0,{ignoreTrees=false,ignoreStreetFixtures=false}={}){
+export function fashionSquareCeiling(x,z,floor=0,{ignoreTrees=false,ignoreStreetFixtures=false,vehicle=false}={}){
  if(!fashionSquareContains(x,z))return Infinity;
- let h=Infinity;for(const s of fixturesAt(x,z))if((!ignoreTrees||s.kind!=='tree')&&(!ignoreStreetFixtures||s.kind!=='lamp'&&s.kind!=='light')&&s.bottom>floor+.02)h=Math.min(h,s.bottom);
+ let h=Infinity;for(const s of fixturesAt(x,z,0,vehicle))if((!ignoreTrees||s.kind!=='tree')&&(!ignoreStreetFixtures||s.kind!=='lamp'&&s.kind!=='light')&&s.bottom>floor+.02)h=Math.min(h,s.bottom);
  for(const r of slopedRoofs)if(inside(x,z,r.bounds)){const low=gableHeight(r,x,z)-r.thickness;if(low>floor+.02)h=Math.min(h,low)}
- if(!ignoreTrees)for(const p of palms)for(const top of palmTops(p,x,z))if(top-.025>floor+.02)h=Math.min(h,top-.025);
+ if(!ignoreTrees&&!vehicle)for(const p of palms)for(const top of palmTops(p,x,z))if(top-.025>floor+.02)h=Math.min(h,top-.025);
  return h;
 }

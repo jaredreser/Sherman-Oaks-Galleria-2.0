@@ -6,7 +6,7 @@ import {advanceCar,createDriveState,canEnterCar,carContains,carExitPoint,fleetHo
 import {airwolfHome,airwolfDimensions} from '../dist/airwolf-plan.mjs';
 import {vanNuysAirport,airportPoint,airportFlightHeight,airportGroundBlocked} from '../dist/van-nuys-airport-plan.mjs';
 import {executiveParking,executiveParkingPoint} from '../dist/executive-parking-plan.mjs';
-import {flightSolidHeight,flightCeiling,airwolfFlightCeiling} from '../dist/delorean-flight.mjs';
+import {flightSolidHeight,vehicleSolidHeight,flightCeiling,airwolfFlightCeiling} from '../dist/delorean-flight.mjs';
 import {executiveTower,towerPoint} from '../dist/executive-tower-plan.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 import {abilityFor} from '../dist/vehicle-powers.mjs';
@@ -174,14 +174,14 @@ assert(delorean.z<airportPoint(1100,-1128)[1]&&delorean.y>5,'DeLorean flight sti
 run(delorean,.6,{brake:true});land(delorean,false);assert(carExitPoint(delorean,false));
 
 // New river crossings supply real deck landings, rather than the old blanket
-// river rejection. Their narrow guardrails still stop driving and low flight.
+// river rejection. Their visible rails now pass vehicles and low flight.
 const deloreanHome=fleetHomes.find(h=>h.profile==='DeLorean');
 const hoverCar=(p,y,yaw=0)=>Object.assign(createDriveState({...deloreanHome,p,y,yaw}),
  {flightMode:'hover',flightBlend:1,hoverTarget:y,flightTakeoff:false});
 const highDeLorean=hoverCar(airportPoint(1100,-1100),flightCeiling-2);
 run(highDeLorean,3,{rise:true,riseSpeedScale:3});
 near(highDeLorean.y,flightCeiling,'DeLorean still reaches its original 120 m ceiling',.001);
-let bridgeLandings=0,bridgeRailStops=0,parkFixtureStops=0;
+let bridgeLandings=0,bridgeRailPasses=0,parkFixturePasses=0;
 for(const modern of [false,true])for(const bridge of regionalRiverBridges){
  const [w,n,e,s]=bridge.bounds,p=[(w+e)/2,(n+s)/2],yaw=bridge.axis==='x'?Math.PI/2:0;
  const arrival=hoverCar(p,8,yaw);land(arrival,modern);
@@ -193,11 +193,13 @@ for(const modern of [false,true])for(const bridge of regionalRiverBridges){
  for(const flying of [false,true]){
   const towardRail=bridge.axis==='x'?0:-Math.PI/2;
   const car=flying?hoverCar(p,.6,towardRail):createDriveState({...deloreanHome,p,y:0,yaw:towardRail});
-  run(car,4,{forward:true},modern);
-  assert.equal(car.speed,0,'The actual river guardrail stops the vehicle');
-  const front=(bridge.axis==='x'?car.z:car.x)-carBody(car).halfLength/SCALE;
-  assert(front>(bridge.axis==='x'?rail.bounds[3]:rail.bounds[2]),'The full vehicle stays on the deck side of the rail');
-  if(flying)near(car.y,.6,'Low flight does not jump onto a guardrail');bridgeRailStops++;
+  near(vehicleSolidHeight(...center,modern),0,'Vehicle clearance ignores the visible railing',1e-7);
+  const start=bridge.axis==='x'?p[1]:p[0],edge=bridge.axis==='x'?rail.bounds[1]:rail.bounds[0];
+  for(let i=0;i<250&&(bridge.axis==='x'?car.z:car.x)>edge-carBody(car).halfLength/SCALE-1;i++)run(car,tick,{forward:true},modern);
+  const rear=(bridge.axis==='x'?car.z:car.x)+carBody(car).halfLength/SCALE;
+  assert(rear<edge,'The entire vehicle crosses the rail into the traversable river');
+  assert((start-(bridge.axis==='x'?car.z:car.x))*SCALE>2);
+  if(flying)near(car.y,.6,'Low flight keeps its altitude through a guardrail');bridgeRailPasses++;
  }
 }
 
@@ -215,13 +217,11 @@ for(const modern of [false,true])for(const fixture of fixtureCases){
  const p=genestaParkPoint(...fixture.start),target=genestaParkPoint(...fixture.target);
  const dx=target[0]-p[0],dz=target[1]-p[1],distance=Math.hypot(dx,dz),yaw=Math.atan2(dx,-dz);
  const car=fixture.y?hoverCar(p,fixture.y,yaw):createDriveState({...deloreanHome,p,y:0,yaw});
- run(car,4,{forward:true},modern);
- const moved=((car.x-p[0])*dx+(car.z-p[1])*dz)/distance*SCALE;
- assert.equal(car.speed,0,fixture.name+' stops the real vehicle controller');
- assert(moved>1,'The fixture is approached rather than blocked at the starting position');
- assert(moved+carBody(car).halfLength<=distance*SCALE-fixture.pad+.08,'The front bumper stays outside '+fixture.name);
- assert(moved+carBody(car).halfLength>=distance*SCALE-fixture.pad-.45,'The collider follows the visible '+fixture.name);
- near(car.y,fixture.y,'The vehicle retains its actual height at '+fixture.name);parkFixtureStops++;
+ const projection=()=>((car.x-p[0])*dx+(car.z-p[1])*dz)/distance*SCALE;
+ const fullCrossing=distance*SCALE+fixture.pad+carBody(car).halfLength+.2;
+ for(let i=0;i<250&&projection()<fullCrossing;i++)run(car,tick,{forward:true},modern);
+ assert(projection()>=fullCrossing,fixture.name+' allows the entire production vehicle through');
+ near(car.y,fixture.y,'The vehicle retains its actual height at '+fixture.name);parkFixturePasses++;
 }
 worldDamage.setEra(originalEra);
-console.log(`Airwolf flight passed: 58 stable slots, cabin access, airport taxi, hover/rise/steer/descend/land/exit in all three eras, runway/garage roofs, rotor/tail collision, 70 m ceiling at all three rise tiers, immediate descent, Executive Tower collision and bypass, unchanged DeLorean 120 m ceiling, ${bridgeLandings} river-span landings, ${bridgeRailStops} real guardrail stops and ${parkFixtureStops} Genesta fixture stops.`);
+console.log(`Airwolf flight passed: 58 stable slots, cabin access, airport taxi, hover/rise/steer/descend/land/exit in all three eras, runway/garage roofs, rotor/tail collision, 70 m ceiling at all three rise tiers, immediate descent, Executive Tower collision and bypass, unchanged DeLorean 120 m ceiling, ${bridgeLandings} river-span landings, ${bridgeRailPasses} real guardrail crossings and ${parkFixturePasses} Genesta fixture crossings.`);

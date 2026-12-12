@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 import {roundStreetPath,onStreetSurface} from './street-geometry.mjs';
 // Compact recreation grounds south of US 101. Hayvenhurst separates Lake
 // Balboa on the west from the wildlife grounds and drivable dam on the east.
@@ -204,22 +205,22 @@ for(let row=0,z=-1020;z< -40;row++,z+=76)for(let col=0,x=-1540;x< -250;col++,x+=
 for(const [i,p] of [[-647,-2218],[-625,-2230],[-627,-2192]].map(wet).entries())trees.push(freeze({p,height:4.4+i*.5,radius:.16,style:'willow'}));
 export const basinTrees=freeze(trees);
 function treeAt(x,z){return basinTrees.find(t=>Math.abs(x-t.p[0])<2&&Math.abs(z-t.p[1])<2&&Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius+.14)}
-export function basinSolidHeight(x,z,{ignoreTrees=false}={}){
+export function basinSolidHeight(x,z,{ignoreTrees=false,vehicle=false}={}){
  if(!basinInsideRect(x,z,physicsBounds))return undefined;
  let h=basinDamSurfaceAt(x,z);for(const n of [bridgeAt(x,z),deckAt(x,z)])if(n!==undefined)h=Math.max(h??-Infinity,n);
- for(const s of physicalSolids)if(basinInsideRect(x,z,s.bounds))h=Math.max(h??-Infinity,s.height);
- const tree=ignoreTrees?null:treeAt(x,z);if(tree)h=Math.max(h??-Infinity,tree.height);return h;
+ for(const s of collisionParts(physicalSolids,vehicle))if(basinInsideRect(x,z,s.bounds))h=Math.max(h??-Infinity,s.height);
+ const tree=ignoreTrees||vehicle?null:treeAt(x,z);if(tree)h=Math.max(h??-Infinity,tree.height);return h;
 }
 export function basinHeightAt(x,z,previous,{vehicle=false,bodyHeight=1.64,ignoreLaunch=false}={}){
  if(!Number.isFinite(previous)||!basinInsideRect(x,z,physicsBounds))return undefined;
- if(physicalSolids.some(s=>basinInsideRect(x,z,s.bounds)&&previous<s.height-.35&&previous+bodyHeight>s.base))return null;
- const tree=treeAt(x,z);if(tree&&previous<tree.height&&previous+bodyHeight>0)return null;
+ if(collisionParts(physicalSolids,vehicle).some(s=>basinInsideRect(x,z,s.bounds)&&previous<s.height-.35&&previous+bodyHeight>s.base))return null;
+ const tree=vehicle?null:treeAt(x,z);if(tree&&previous<tree.height&&previous+bodyHeight>0)return null;
  let dam=basinDamSurfaceAt(x,z,{ignoreLaunch});
  const L=basinDamLaunchAt(x,z);
  if(L?.openUnderside&&previous+bodyHeight<basinDamCeiling(x,z)-.05)dam=basinDamSurfaceAt(x,z,{ignoreLaunch:true});
  const bridge=bridgeAt(x,z),deck=deckAt(x,z),step=vehicle?.56:.46;
  for(const height of [deck,bridge,dam])if(height!==undefined){if(Math.abs(height-previous)<=step)return height;if(height>previous+step)return null}
- if(basinWaterAt(x,z)&&!basinRoadAt(x,z))return null;return undefined;
+ if(!vehicle&&basinWaterAt(x,z)&&!basinRoadAt(x,z))return null;return undefined;
 }
 export function basinLocationAt(x,z){
  if(basinInsideRect(x,z,basinDam.bounds,20))return 'Sepulveda Dam';

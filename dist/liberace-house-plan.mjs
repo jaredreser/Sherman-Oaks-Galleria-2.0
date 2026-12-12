@@ -66,22 +66,23 @@ function nearFence(x,z,fence,pad=.20/SCALE){
 export function liberaceFixtureBlocked(x,z){
  return fences.some(f=>nearFence(x,z,f))||inRect(x,z,liberaceHouse.pool.board);
 }
-export function liberaceSurfaceHeight(x,z,previous=0){
+export function liberaceSurfaceHeight(x,z,previous=0,{vehicle=false}={}){
  if(!inRect(x,z,liberaceHouse.lot))return undefined;
  if(!Number.isFinite(previous)||previous>.34||previous<-.50)return null;
- if(insideLiberaceOutline(x,z,outline)||liberaceFixtureBlocked(x,z))return null;
- return insideLiberaceOutline(x,z,water)?liberaceHouse.pool.floorHeight:0;
+ if(insideLiberaceOutline(x,z,outline)||!vehicle&&liberaceFixtureBlocked(x,z))return null;
+ return !vehicle&&insideLiberaceOutline(x,z,water)?liberaceHouse.pool.floorHeight:0;
 }
 function hipHeight(x,z,{bounds:[w,n,e,s],eave,ridge}){
  if(!inRect(x,z,[w,n,e,s]))return -Infinity;
  const distance=Math.min(x-w,e-x,z-n,s-z),half=Math.min(e-w,s-n)/2;
  return eave+(ridge-eave)*Math.max(0,Math.min(1,distance/half))+.045;
 }
-export function liberaceSolidHeight(x,z){
+export function liberaceSolidHeight(x,z,{vehicle=false}={}){
  let height=Math.max(hipHeight(x,z,liberaceHouse.roofMain),hipHeight(x,z,liberaceHouse.roofWing));
  if(inRect(x,z,entry))height=Math.max(height,5.72);
  if(liberaceHouse.dormers.some(b=>inRect(x,z,b)))height=Math.max(height,4.94);
  for(const chimney of liberaceHouse.chimneys)if(Math.abs(x-chimney.p[0])<.40/SCALE&&Math.abs(z-chimney.p[1])<.49/SCALE)height=Math.max(height,chimney.h+.12);
+ if(vehicle)return Number.isFinite(height)?height:undefined;
  if(inRect(x,z,liberaceHouse.pool.board))height=Math.max(height,.62);
  for(const fence of fences)if(nearFence(x,z,fence))height=Math.max(height,fence.height);
  return Number.isFinite(height)?height:undefined;

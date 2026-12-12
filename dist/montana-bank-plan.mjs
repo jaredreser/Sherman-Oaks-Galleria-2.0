@@ -61,9 +61,9 @@ export function montanaBankVehicleBlocked(x,z,h=0,bodyHeight=1.55){
  const [u,v]=local(x,z);
  if(h<roof&&h+bodyHeight>0&&within(u,v,shop))return true;
  if(h<canopyTop&&h+bodyHeight>canopyBottom&&within(u,v,canopy))return true;
- return fixtures(u,v,h);
+ return false;
 }
-export function montanaBankFlightHeight(x,z){
+export function montanaBankFlightHeight(x,z,{vehicle=false}={}){
  if(!within(x,z,montanaBank.lot))return undefined;
  const [u,v]=local(x,z);let top;
  if(within(u,v,shop)){
@@ -73,6 +73,7 @@ export function montanaBankFlightHeight(x,z){
  if(within(u,v,[shop[0]-.08,shop[1]-.085,shop[2]+.08,shop[1]+1.145]))top=6.31;
  if(within(u,v,[shop[0]-.165,shop[1]-.26,shop[2]+.165,shop[1]+.04]))top=crown;
  if(within(u,v,canopy))top=Math.max(top||0,canopyTop);
+ if(vehicle)return top;
  if(planters.some(([a,b])=>Math.hypot(u-a,v-b)<.44))top=Math.max(top||0,1.18);
  if(within(u,v,[-28.245,27.955,-26.155,29.945]))top=Math.max(top||0,5.695);
  return top;

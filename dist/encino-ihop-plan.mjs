@@ -36,24 +36,26 @@ function inSign(u,v){
  const [du,dv]=[u-sign.center[0],v-sign.center[1]],[a,b]=sign.axis;
  return Math.abs(du*a+dv*b)<=sign.width/2+.04&&Math.abs(dv*a-du*b)<=.20;
 }
-function blocked(x,z,h,body){
+function blocked(x,z,h,body,vehicle=false){
  if(h<-.32||h>peak+.4||!within(x,z,lot))return false;
  const [u,v]=local(x,z),roofHeight=heightOfRoof(u,v);
  if(within(u,v,walls)&&h<Math.max(3.17,roofHeight)||within(u,v,annex)&&h<3.30||within(u,v,chimney)&&h<7.9)return true;
  if(roofHeight>0&&h+body>roofHeight-.20&&h<roofHeight+.16)return true;
+ if(vehicle)return false;
  if(h<1.02&&rails.some(r=>nearRail(u,v,r))||h<.80&&beds.some(b=>within(u,v,b)))return true;
  if(h<11&&Math.hypot(u-palm[0],v-palm[1])<.23)return true;
  if(h<sign.top&&Math.hypot(u-sign.post[0],v-sign.post[1])<.18)return true;
  return h+body>4.94&&h<sign.top&&inSign(u,v);
 }
 export const ihopGroundBlocked=(x,z,h=0)=>blocked(x,z,h,1.64);
-export const ihopVehicleBlocked=(x,z,h=0,bodyHeight=1.55)=>blocked(x,z,h,bodyHeight);
-export function ihopFlightHeight(x,z){
+export const ihopVehicleBlocked=(x,z,h=0,bodyHeight=1.55)=>blocked(x,z,h,bodyHeight,true);
+export function ihopFlightHeight(x,z,{vehicle=false}={}){
  if(!within(x,z,lot))return undefined;
  const [u,v]=local(x,z);
  let top=heightOfRoof(u,v);
  if(within(u,v,annex))top=Math.max(top,3.30);
  if(within(u,v,chimney))top=Math.max(top,7.90);
+ if(vehicle)return top||undefined;
  if(rails.some(r=>nearRail(u,v,r)))top=Math.max(top,1.00);
  if(beds.some(b=>within(u,v,b)))top=Math.max(top,.80);
  if(Math.hypot(u-palm[0],v-palm[1])<1.75)top=Math.max(top,11.25);

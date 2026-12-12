@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 // A closed neighborhood video shop immediately north of Costco. This is an
 // authored game placement, with one shared plan for the shell and its access.
 const M=.31,F=Object.freeze,point=p=>F([...p]),rect=b=>F([...b]);
@@ -56,25 +57,25 @@ function nearPolygon(x,z,poly,margin=0){
 // Reservation margins use grid units, consistent with the existing planting
 // planner. The concave green corner is deliberately outside the reservation.
 export const twentyVideoReservedAt=(x,z,margin=0)=>nearPolygon(x,z,lotOutline,margin)||inside(x,z,connection,margin);
-const partsAt=(x,z,margin=0)=>solids.filter(p=>inside(x,z,p.bounds,margin/M));
-export function twentyVideoGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.10){
- return twentyVideoReservedAt(x,z,margin/M)&&partsAt(x,z,margin).some(p=>overlap(y,bodyHeight,p.bottom,p.top));
+const partsAt=(x,z,margin=0,vehicle=false)=>collisionParts(solids,vehicle).filter(p=>inside(x,z,p.bounds,margin/M));
+export function twentyVideoGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.10,vehicle=false){
+ return twentyVideoReservedAt(x,z,margin/M)&&partsAt(x,z,margin,vehicle).some(p=>overlap(y,bodyHeight,p.bottom,p.top));
 }
-export const twentyVideoVehicleBlocked=(x,z,y=0,bodyHeight=1.55)=>twentyVideoGroundBlocked(x,z,y,bodyHeight,.16);
-export function twentyVideoRoofHeight(x,z){
- const surfaces=partsAt(x,z).filter(p=>p.kind!=='sign');
+export const twentyVideoVehicleBlocked=(x,z,y=0,bodyHeight=1.55)=>twentyVideoGroundBlocked(x,z,y,bodyHeight,.16,true);
+export function twentyVideoRoofHeight(x,z,{vehicle=false}={}){
+ const surfaces=partsAt(x,z,0,vehicle).filter(p=>p.kind!=='sign');
  return surfaces.length?Math.max(...surfaces.map(p=>p.top)):undefined;
 }
 export function twentyVideoHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=vehicle?.16:.10,step=vehicle?.56:.46}={}){
  if(!twentyVideoReservedAt(x,z,margin/M)||!Number.isFinite(previous))return undefined;
- const candidates=[0,...partsAt(x,z,margin).map(p=>p.top)].filter(y=>Math.abs(previous-y)<=step).sort((a,b)=>b-a);
- for(const y of candidates)if(!twentyVideoGroundBlocked(x,z,y,bodyHeight,margin))return y;
- return twentyVideoGroundBlocked(x,z,previous,bodyHeight,margin)?null:undefined;
+ const candidates=[0,...partsAt(x,z,margin,vehicle).map(p=>p.top)].filter(y=>Math.abs(previous-y)<=step).sort((a,b)=>b-a);
+ for(const y of candidates)if(!twentyVideoGroundBlocked(x,z,y,bodyHeight,margin,vehicle))return y;
+ return twentyVideoGroundBlocked(x,z,previous,bodyHeight,margin,vehicle)?null:undefined;
 }
-export function twentyVideoFlightHeight(x,z){
+export function twentyVideoFlightHeight(x,z,{vehicle=false}={}){
  if(!twentyVideoReservedAt(x,z))return undefined;
- return Math.max(0,...partsAt(x,z).map(p=>p.top));
+ return Math.max(0,...partsAt(x,z,0,vehicle).map(p=>p.top));
 }
-export function twentyVideoCeiling(x,z,floor=0){
- return !twentyVideoReservedAt(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z).filter(p=>p.top>floor+.05).map(p=>p.bottom));
+export function twentyVideoCeiling(x,z,floor=0,{vehicle=false}={}){
+ return !twentyVideoReservedAt(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z,0,vehicle).filter(p=>p.top>floor+.05).map(p=>p.bottom));
 }

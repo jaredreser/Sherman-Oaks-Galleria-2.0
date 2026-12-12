@@ -14,6 +14,7 @@ import {createTributeKit} from './tribute-kit.mjs';
 import {world,grid} from './plan.mjs';
 import {worldDamage,preservesDamageSupport} from './world-damage.mjs';
 import {liberaceHouse} from './liberace-house-plan.mjs';
+import {createTributeOcclusion} from './tribute-occlusion.mjs';
 
 const histories={...tributeHistories,...valleyHeritageHistories,...valleyCultureHistories};
 const sets=[[mallDisplays,buildMallDisplay],[roadsideDisplays,buildRoadsideDisplay],[plazaDisplays,buildPlazaDisplay],[recreationDisplays,buildRecreationDisplay],
@@ -26,6 +27,7 @@ export const valleyTributes=sets.flatMap(([locations,build])=>locations.map(loca
 
 export function createValleyTributes(parent,batch){
  const up=new T.Vector3(0,1,0),ray=new T.Raycaster(),screen=new T.Vector3(),delta=new T.Vector3();
+ const occlusion=createTributeOcclusion();
  const roots=new Map(),targets=new Map();
  const objects=new T.Group();objects.name='Valley tributes';parent.add(objects);
  for(const t of valleyTributes){
@@ -45,6 +47,7 @@ export function createValleyTributes(parent,batch){
  // Ignore clear glazing, but allow closed walls, vehicles and shrubs to hide a prop.
  function find(camera,era,player,scene,ownCar){
   camera.updateMatrixWorld();
+  let sampledScene=false;
   for(const t of valleyTributes){
    if(!t.eras.includes(era))continue;
    const aim=targets.get(t.id),pool=t.id==='liberace';
@@ -58,13 +61,11 @@ export function createValleyTributes(parent,batch){
    if(!pool&&(delta.x*Math.sin(t.yaw)+delta.z*Math.cos(t.yaw))>0)continue;
    const length=delta.length();if(length<.08)continue;
    ray.set(camera.position,delta.normalize());ray.near=.04;ray.far=length+.12;
-   const candidates=[];
-   scene.traverseVisible(o=>{
-    if(!o.isMesh||o.material?.visible===false||o.material?.transparent&&o.material.opacity<.70)return;
-    if(ownCar){for(let p=o;p;p=p.parent)if(p===ownCar)return}
-    candidates.push(o);
-   });
-   const hits=ray.intersectObjects(candidates,false);
+   // Facing/projection changes do not change a fixed camera-to-target ray.
+   // Scene state is checked independently so moving cars/lifts, hidden objects,
+   // material changes and damage cannot leave a stale through-wall prompt.
+   if(!sampledScene){occlusion.begin(scene,ownCar);sampledScene=true}
+   const hits=occlusion.intersect(ray,t.id);
    for(const hit of hits){
     const mat=Array.isArray(hit.object.material)?hit.object.material[hit.face?.materialIndex??0]:hit.object.material;
     if(!mat||mat.transparent&&mat.opacity<.70)continue;
@@ -90,5 +91,5 @@ export function createValleyTributes(parent,batch){
   }
   return null;
  }
- return {setEra,find};
+ return {setEra,find,prepare:occlusion.prepare};
 }

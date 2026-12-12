@@ -31,25 +31,25 @@ function signHeight(u,v){
   return roof+(signTop-.32-roof)*Math.min(1,Math.max(0,(depth+2.18)/1.78));
  return undefined;
 }
-function obstructs(x,z,h,body){
+function obstructs(x,z,h,body,vehicle=false){
  if(!inRect(x,z,mcgeesStorage.lot)||h<-.36)return false;
  const [u,v]=local(x,z);
  if(inRect(u,v,shell)&&h<roof)return true;
- if(Math.hypot(u-palm[0],v-palm[1])<.25&&h<palm[2])return true;
- if(Math.abs(u+8.73)<.11&&Math.abs(Math.abs(v-20.72)-2.315)<.11&&h<1.02)return true;
+ if(!vehicle&&Math.hypot(u-palm[0],v-palm[1])<.25&&h<palm[2])return true;
+ if(!vehicle&&Math.abs(u+8.73)<.11&&Math.abs(Math.abs(v-20.72)-2.315)<.11&&h<1.02)return true;
  if(inRect(u,v,[-9.52,18.20,-8.4,23.24])&&h<3.92&&h+body>3.40)return true;
  return h<3.43&&h+body>2.52&&awnings.some(bounds=>inRect(u,v,bounds));
 }
 export const mcgeesGroundBlocked=(x,z,h=0)=>obstructs(x,z,h,1.64);
-export const mcgeesVehicleBlocked=(x,z,h=0,body=1.55)=>obstructs(x,z,h,body);
-export function mcgeesFlightHeight(x,z){
+export const mcgeesVehicleBlocked=(x,z,h=0,body=1.55)=>obstructs(x,z,h,body,true);
+export function mcgeesFlightHeight(x,z,{vehicle=false}={}){
  if(!inRect(x,z,mcgeesStorage.lot))return undefined;
  const [u,v]=local(x,z);
  const signHeightHere=signHeight(u,v);
- if(signHeightHere!==undefined)return signHeightHere;
+ if(!vehicle&&signHeightHere!==undefined)return signHeightHere;
  if(inRect(u,v,shell))return roof;
  if(inRect(u,v,[-9.52,18.20,-8.4,23.24]))return 3.92;
  if(awnings.some(bounds=>inRect(u,v,bounds)))return 3.43;
- if(Math.hypot(u-palm[0],v-palm[1])<2.22)return palm[2]+.38;
+ if(!vehicle&&Math.hypot(u-palm[0],v-palm[1])<2.22)return palm[2]+.38;
  return undefined;
 }

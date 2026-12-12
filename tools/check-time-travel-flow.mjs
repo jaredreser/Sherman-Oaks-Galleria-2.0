@@ -61,7 +61,7 @@ import {ladderCameraPose} from '../dist/fire-truck-camera.mjs';
 import {worldDamage} from '../dist/world-damage.mjs';
 import {vehicleRamp,rampIntersectsFootprint} from '../dist/vehicle-ramp-plan.mjs';
 import {abilityFor} from '../dist/vehicle-powers.mjs';
-import {flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from '../dist/delorean-flight.mjs';
+import {flightSolidHeight,vehicleSolidHeight,baseFlightSolidHeight,resetAirwolfMotion} from '../dist/delorean-flight.mjs';
 import {groundCameraSolidHeight,cameraStreetFixture} from '../dist/car-camera-clearance.mjs';
 import {regionalBounds} from '../dist/regional-roads-plan.mjs';
 import {basinStops,basinLocationAt,basinDamCeiling} from '../dist/sepulveda-basin-plan.mjs';
@@ -110,7 +110,7 @@ function controller(name,arrow=false){
 }
 const names=['travelNotice','syncTimeControls','walkHeight','enterWilderness','leaveWilderness',
  'updateBookmark','changeFinish','chooseEra','changeTime','showCar','driveMode','park','nearbyCar',
- 'toggleCar','updateCarPrompt','isFlying','updateFlightControls','updateVehiclePowerControls','toggleFlightMode','otherObstacle','returnToTrail','screenPortal','step','releaseMovement',
+ 'toggleCar','updateCarPrompt','isFlying','updateFlightControls','updateVehiclePowerControls','toggleFlightMode','otherObstacle','vehicleObstacle','returnToTrail','screenPortal','step','releaseMovement',
  'gymRopeAvailable','updateGymRopeControls','stopGymRope','useGymRope','advanceGymRope','lightingArea',
  'rampOccupied','rampEnvironment','activateCurrentVehiclePower','settleRampForEra','restoreDamagedScenery','syncSceneryRepair',
  'openVisit','openPanel','closeArcadeGames','settleEraPose','legacyPlace','mapPlaces','recordDiscovery','recordInteraction',
@@ -146,7 +146,7 @@ const mailboxStopBinding=source.match(/^const hayvenhurstMailboxStop=\{[\s\S]+?^
 const mailboxStateBinding=source.match(/^setHayvenhurstRevealed\(progress\.has\('interactions',hayvenhurstRevealId\)\);/m)?.[0];
 const mailboxActionBinding=source.match(/^\$\('hayvenhurst-mailbox-action'\)\.onclick=[^\n]+/m)?.[0];
 assert(mailboxStopBinding&&mailboxStateBinding&&mailboxActionBinding,'The production mailbox bookmark, saved-state initialization and button binding must exist');
-const controllerSource=inputHelpers+'\n'+mailboxStopBinding.replace('const hayvenhurstMailboxStop=','globalThis.hayvenhurstMailboxStop=')+'\n'+mailboxStateBinding+'\n'+visitBindings.join('\n')+'\n'+names.map(name=>controller(name)).join('\n')+'\n'+controller('bikeAvailable',true)+'\n'+controller('go',true)+'\n'+eraBindings.join('\n')+'\n'+mailboxActionBinding+
+const controllerSource=inputHelpers+'\n'+controller('vehicleId',true)+'\n'+mailboxStopBinding.replace('const hayvenhurstMailboxStop=','globalThis.hayvenhurstMailboxStop=')+'\n'+mailboxStateBinding+'\n'+visitBindings.join('\n')+'\n'+names.map(name=>controller(name)).join('\n')+'\n'+controller('bikeAvailable',true)+'\n'+controller('go',true)+'\n'+eraBindings.join('\n')+'\n'+mailboxActionBinding+
  '\n'+arcadeBindings.join('\n')+'\n'+pointerBinding+'\n'+cleanupBindings.join('\n')+'\n'+controller('updateLabels').replace('function updateLabels(','function actualUpdateLabels(')+
  '\nglobalThis.flow={'+[...names,'bikeAvailable','go','actualUpdateLabels'].join(',')+'};';
 
@@ -199,7 +199,8 @@ function harness(){
  const wilderness=nature.createWilderness(scene,()=>({getContext:()=>({fillRect(){},fillText(){}})}));
  const cars=driving.fleetHomes.map(driving.createDriveState);
  const vehicleObstacles=createVehicleObstacleIndex(cars);
- const motors={natural:false,driver:-1,positions:new Map(),
+ const motors={natural:false,driver:-1,positions:new Map(),availability:new Map(),
+  setAvailable(slot,available){this.availability.set(slot,available)},
   setPlayer(x,z,y,yaw,pitch,slot){this.positions.set(slot,{x,z,y,yaw,pitch})},
   setDriver(slot){this.driver=slot},setWilderness(value){this.natural=value},setEra(value){this.era=value}};
  const window=element('window');window.matchMedia=()=>({matches:false});window.self=window.top=window;
@@ -214,7 +215,7 @@ function harness(){
   fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling,
   getDirectoryPlaces,directoryMapPlaces,progress,progressUI,explorationCatalog,tributeReader:{renderGuide(){},renderCard(){}},
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
-  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
+  worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,vehicleSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
   encinoOakGroundBlocked,encinoOakModel:null,losEncinosPark,losEncinosParkContains,losEncinosGroundBlocked,losEncinosCeiling,
   airportHouse,airportHouseCeiling,twentyVideoCeiling,ranchCeiling,endHouseCeiling,
   camera:new T.PerspectiveCamera(69,4/3,.14,2250),pointer:null,strafeMouse:false,lookGesture:createLookGesture(),lookDelta,touchLookSettings:{invertTouch:()=>false},

@@ -1,3 +1,4 @@
+import {collisionParts} from './vehicle-scenery-policy.mjs';
 import {genestaParkPoint} from './genesta-park-plan.mjs';
 // Photo-based, east-facing Newcastle Towers at the western green edge.
 // Horizontal coordinates use .31 m grid units; elevations and radii use metres.
@@ -131,14 +132,14 @@ export const newcastleTowers=F({
 });
 export const newcastleReservedAt=(x,z,m=0)=>inside(x,z,newcastleTowers.bounds,m);
 const ownedAt=(x,z,m=0)=>newcastleReservedAt(x,z,m)||inside(x,z,pathBounds,m)&&onPath(x,z);
-export function newcastleGroundHeight(x,z){
- if(newcastleInPolygon(x,z,pool.outline))return pool.floorHeight;
- if(newcastleInPolygon(x,z,pool.coping))return pool.copingHeight;
+export function newcastleGroundHeight(x,z,vehicle=false){
+ if(!vehicle&&newcastleInPolygon(x,z,pool.outline))return pool.floorHeight;
+ if(!vehicle&&newcastleInPolygon(x,z,pool.coping))return pool.copingHeight;
  return (inside(x,z,court)||inside(x,z,entranceBounds)||onPath(x,z))?.02:0;
 }
-function partsAt(x,z,margin=0){const parts=[],m=margin/M;
- for(const s of solids)if(inside(x,z,s.bounds,m))parts.push(s);
- for(const b of beams){const d=segmentDistance(x,z,b.a,b.b);if(d.distance>b.radius+margin)continue;
+function partsAt(x,z,margin=0,vehicle=false){const parts=[],m=margin/M;
+ for(const s of collisionParts(solids,vehicle))if(inside(x,z,s.bounds,m))parts.push(s);
+ for(const b of collisionParts(beams,vehicle)){const d=segmentDistance(x,z,b.a,b.b);if(d.distance>b.radius+margin)continue;
   // Vertical posts use their exact circular section. Sloping handrails use
   // the same endpoints and radius that render the beam.
   if(b.a[0]===b.b[0]&&b.a[1]===b.b[1]){if(Math.hypot(x-b.a[0],z-b.a[1])*M<=b.radius+margin)parts.push({base:Math.min(b.ay,b.by),top:Math.max(b.ay,b.by)});}
@@ -147,20 +148,20 @@ function partsAt(x,z,margin=0){const parts=[],m=margin/M;
  return parts;
 }
 export function newcastleTreeBlocked(x,z,y=0,bodyHeight=1.64,margin=.12){return trees.some(t=>Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius+margin&&y<t.stemHeight&&y+bodyHeight>0);}
-export function newcastleGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12){
- return ownedAt(x,z,margin/M)&&(partsAt(x,z,margin).some(s=>y<s.top-.035&&y+bodyHeight>s.base+.015)||newcastleTreeBlocked(x,z,y,bodyHeight,margin));
+export function newcastleGroundBlocked(x,z,y=0,bodyHeight=1.64,margin=.12,vehicle=false){
+ return ownedAt(x,z,margin/M)&&(partsAt(x,z,margin,vehicle).some(s=>y<s.top-.035&&y+bodyHeight>s.base+.015)||!vehicle&&newcastleTreeBlocked(x,z,y,bodyHeight,margin));
 }
-export function newcastleHeight(x,z,previous,{bodyHeight=1.64,margin=.12,step=.34}={}){
+export function newcastleHeight(x,z,previous,{vehicle=false,bodyHeight=1.64,margin=.12,step=.34}={}){
  if(!ownedAt(x,z,margin/M))return undefined;
  // A foot/body radius reaches the next visible riser before its centre does.
  // Admit that same radius on stair treads, keeping slab and roof edges exact.
- const candidates=[newcastleGroundHeight(x,z),...solids.filter(s=>s.support&&inside(x,z,s.bounds,s.finish==='step'?margin/M:0)).map(s=>s.top)].filter(h=>Math.abs(previous-h)<=step).sort((a,b)=>b-a);
- for(const h of candidates)if(!newcastleGroundBlocked(x,z,h,bodyHeight,margin))return h;
- return newcastleGroundBlocked(x,z,previous,bodyHeight,margin)?null:undefined;
+ const candidates=[newcastleGroundHeight(x,z,vehicle),...collisionParts(solids,vehicle).filter(s=>s.support&&inside(x,z,s.bounds,s.finish==='step'?margin/M:0)).map(s=>s.top)].filter(h=>Math.abs(previous-h)<=step).sort((a,b)=>b-a);
+ for(const h of candidates)if(!newcastleGroundBlocked(x,z,h,bodyHeight,margin,vehicle))return h;
+ return newcastleGroundBlocked(x,z,previous,bodyHeight,margin,vehicle)?null:undefined;
 }
 export function newcastleRoofHeight(x,z){const r=roofs.filter(s=>inside(x,z,s.bounds));return r.length?Math.max(...r.map(s=>s.top)):undefined;}
-export function newcastleFlightHeight(x,z,{ignoreTrees=false}={}){
- if(!ownedAt(x,z))return undefined;let h=Math.max(newcastleGroundHeight(x,z),...partsAt(x,z).map(s=>s.top));
- if(!ignoreTrees)for(const t of trees)if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius)h=Math.max(h,t.stemHeight);return h;
+export function newcastleFlightHeight(x,z,{ignoreTrees=false,vehicle=false}={}){
+ if(!ownedAt(x,z))return undefined;let h=Math.max(newcastleGroundHeight(x,z,vehicle),...partsAt(x,z,0,vehicle).map(s=>s.top));
+ if(!ignoreTrees&&!vehicle)for(const t of trees)if(Math.hypot(x-t.p[0],z-t.p[1])*M<t.radius)h=Math.max(h,t.stemHeight);return h;
 }
-export function newcastleCeiling(x,z,floor=0){return !ownedAt(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z).filter(s=>s.top>floor+.05).map(s=>s.base));}
+export function newcastleCeiling(x,z,floor=0,{vehicle=false}={}){return !ownedAt(x,z)?Infinity:Math.min(Infinity,...partsAt(x,z,0,vehicle).filter(s=>s.top>floor+.05).map(s=>s.base));}

@@ -48,9 +48,11 @@ function roofTop(u,v){
  if(Math.abs(u)<=roofHalf&&v>=8.87&&v<=33.52)return peak-(peak-eave)*Math.abs(u)/roofHalf;
  return contains(wing,u,v)?4.50:0;
 }
-function obstacle(u,v,h){
+function obstacle(u,v,h,vehicle=false){
  if(h<peak&&(contains(nave,u,v)||(Math.abs(u)>=glassHalf&&Math.abs(u)<=7.7&&v>=bladeFront&&v<=9.25)))return true;
- if(contains(wing,u,v)&&h<4.50||contains(plaque,u,v)&&h<1.42)return true;
+ if(contains(wing,u,v)&&h<4.50)return true;
+ if(vehicle)return false;
+ if(contains(plaque,u,v)&&h<1.42)return true;
  if(u>=rampEnd+.86&&u<=rampStart&&((Math.abs(v-rampFront)<.066)||(Math.abs(v-rampBack)<.066))&&h<1.62)return true;
  return trees.some(([x,z,y,,,r])=>h<y&&Math.hypot(x-u,z-v)<r);
 }
@@ -65,14 +67,15 @@ export function churchHeightAt(x,z,previous=0){
 export function churchVehicleBlocked(x,z,previous=0,bodyHeight=1.55){
  if(!contains(lot,x,z)||previous<-.4)return false;
  const [u,v]=local(x,z);
- return obstacle(u,v,previous)||(surface(u,v)>.06&&previous<porch+.03);
+ return obstacle(u,v,previous,true)||(surface(u,v)>.06&&previous<porch+.03);
 }
-export function churchFlightHeight(x,z){
+export function churchFlightHeight(x,z,{vehicle=false}={}){
  if(!contains(lot,x,z))return undefined;
  const [u,v]=local(x,z);
  let top=Math.max(roofTop(u,v),surface(u,v));
  if(v>=bladeFront&&v<=9.70&&Math.abs(u)>=glassHalf&&Math.abs(u)<=7.70)
   top=Math.max(top,15.64-(Math.abs(u)-glassHalf)*.93);
+ if(vehicle)return top||undefined;
  if(Math.abs(u)<.78&&Math.abs(v-8.92)<.13)top=Math.max(top,Math.abs(u)<.09?18.08:17.54);
  if(contains(plaque,u,v))top=Math.max(top,1.42);
  if(u>=rampEnd+.86&&u<=rampStart&&(Math.abs(v-rampFront)<.066||Math.abs(v-rampBack)<.066))top=Math.max(top,surface(u,(rampFront+rampBack)/2)+.94);

@@ -33,20 +33,21 @@ function fixtures(u,v,h,pad=0){
  if(h<1.02&&chairs.some(ch=>Math.abs(u-ch.u)<ch.width/2+pad&&Math.abs(v-ch.v)<ch.depth/2+pad))return true;
  return h<palm.height&&Math.hypot(u-palm.u,v-palm.v)<palm.radius+pad;
 }
-function blocked(x,z,h,body,pad){
+function blocked(x,z,h,body,pad,vehicle=false){
  if(!potentiallyHere(x,z)||h<-.36)return false;
  const [u,v]=local(x,z);
  if(inRect(u,v,[shell[0],shell[1]-.32,shell[2],shell[3]],pad)&&h<roof)return true;
- if(fixtures(u,v,h,pad))return true;
+ if(!vehicle&&fixtures(u,v,h,pad))return true;
  if(h<awningTop&&h+body>awningLow&&inRect(u,v,awning,pad))return true;
- return h<blade.top&&h+body>blade.base&&Math.abs(u-blade.u)<blade.thickness/2+pad&&v>=blade.front-pad&&v<=blade.back+pad;
+ return !vehicle&&h<blade.top&&h+body>blade.base&&Math.abs(u-blade.u)<blade.thickness/2+pad&&v>=blade.front-pad&&v<=blade.back+pad;
 }
 export const mulberryGroundBlocked=(x,z,h=0)=>blocked(x,z,h,1.64,.10);
-export const mulberryVehicleBlocked=(x,z,h=0,body=1.55)=>blocked(x,z,h,body,.10);
-export function mulberryFlightHeight(x,z){
+export const mulberryVehicleBlocked=(x,z,h=0,body=1.55)=>blocked(x,z,h,body,.10,true);
+export function mulberryFlightHeight(x,z,{vehicle=false}={}){
  if(!potentiallyHere(x,z))return undefined;
  const [u,v]=local(x,z);
  if(inRect(u,v,[shell[0],shell[1]-.27,shell[2],shell[3]]))return roof;
+ if(vehicle)return inRect(u,v,awning)?awningTop:undefined;
  if(Math.abs(u-blade.u)<blade.thickness/2+.03&&v>=blade.front&&v<=blade.back)return blade.top;
  if(Math.hypot(u-palm.u,v-palm.v)<palm.canopy)return palm.height+.60;
  if(inRect(u,v,awning))return awningTop;

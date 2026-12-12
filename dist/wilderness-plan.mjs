@@ -118,7 +118,7 @@ export const wildernessStoreBoxes=Object.freeze([
  {p:[-4.6,1.57,4.62],size:[.16,3.14,.16],fixture:'porch-post'},
  {p:[4.6,1.57,4.62],size:[.16,3.14,.16],fixture:'porch-post'}
 ].map(box=>Object.freeze({...box,p:Object.freeze(box.p),size:Object.freeze(box.size)})));
-export function wildernessSettlementObstacle(x,z,height=0,margin=0){
+export function wildernessSettlementObstacle(x,z,height=0,margin=0,vehicle=false){
  const pad=.18+Math.max(0,margin);
  for(const cabin of wildernessCabins){
   if(height<-.3||height>cabin.height)continue;
@@ -139,6 +139,7 @@ export function wildernessSettlementObstacle(x,z,height=0,margin=0){
  const [u,v]=wildernessLocal(store,x,z);
  if(height>=-.3&&height<=store.height){
   for(const box of wildernessStoreBoxes){
+   if(vehicle&&box.fixture&&box.fixture!=='porch-post')continue;
    if(height>=box.p[1]-box.size[1]/2-.22&&height<=box.p[1]+box.size[1]/2&&
       Math.abs(u-box.p[0])<box.size[0]/2+pad&&Math.abs(v-box.p[2])<box.size[2]/2+pad)return true;
   }
@@ -147,7 +148,7 @@ export function wildernessSettlementObstacle(x,z,height=0,margin=0){
  }
  return false;
 }
-export function wildernessSettlementSolidHeight(x,z){
+export function wildernessSettlementSolidHeight(x,z,{vehicle=false}={}){
  let top=0;
  for(const cabin of wildernessCabins){
   const [u,v]=wildernessLocal(cabin,x,z);
@@ -159,7 +160,7 @@ export function wildernessSettlementSolidHeight(x,z){
  for(const tipi of wildernessTipis){
   const r=Math.hypot(x-tipi.p[0],z-tipi.p[1])*SCALE;
   if(r<tipi.radius+.12)top=Math.max(top,tipi.height*Math.max(0,1-r/tipi.radius));
-  if(r<.43)top=Math.max(top,tipi.poleHeight);
+  if(!vehicle&&r<.43)top=Math.max(top,tipi.poleHeight);
  }
  for(const dwelling of wildernessTuleDwellings){
   const [u,v]=wildernessLocal(dwelling,x,z),r=Math.hypot(u,v);
@@ -174,7 +175,7 @@ export function wildernessSettlementSolidHeight(x,z){
  }
  const [u,v]=wildernessLocal(store,x,z);
  if(Math.abs(u)<w/2+.3&&Math.abs(v)<d/2+.3)top=Math.max(top,store.roofHeight+.12);
- if(Math.abs(u)<4.50&&v>3.72&&v<4.02)top=Math.max(top,store.height);
+ if(!vehicle&&Math.abs(u)<4.50&&v>3.72&&v<4.02)top=Math.max(top,store.height);
  if(Math.abs(u)<5.2&&v>3.4&&v<4.9)top=Math.max(top,3.25);
  return top;
 }
