@@ -1,34 +1,47 @@
-import {venturaCenterZ,venturaYaw} from './road-grid.mjs';
+import {venturaCenterZ,venturaYaw,sepulvedaCenterX} from './road-grid.mjs';
+import {fireStationPlan} from './fire-station-plan.mjs';
+import {vanNuysAirport} from './van-nuys-airport-plan.mjs';
+import {fashionSquareFerrariParking} from './fashion-square-plan.mjs';
+import {basinRecreation} from './sepulveda-basin-plan.mjs';
+import {montanaVanSpec} from './montana-bank-plan.mjs';
+import {angelyneCorvetteSpec} from './angelyne-corvette-plan.mjs';
 
-// The collection uses the south Ventura curb, with fifteen cars between the
-// 405 and Sepulveda and the five longest vehicles just east of the junction.
-// Slots and vehicle identities remain in driving.mjs; this plan only relocates
-// their parked homes. Dimensions and all progress rules stay with their owners.
-const freeze=Object.freeze,metresPerGrid=.31;
-const bearing=-venturaYaw,s=Math.sin(bearing),c=Math.cos(bearing);
+// The former curb collection now belongs to landmark parking across the map.
+// Preserve these exports, saved fleet slots and identities for existing users.
+// The DeLorean alone retains its familiar south Ventura entrance position.
+const freeze=Object.freeze,M=.31,bearing=-venturaYaw,s=Math.sin(bearing),c=Math.cos(bearing);
 export const vehicleCurbYaw=Math.PI/2+bearing;
-export const vehicleCurbSpots=freeze([
- ['ferris-ferrari',47.020],['ecto-1',76.386],['a-team-van',107.427],
- ['tmnt-van',136.278],['kitt',164.486],['jurassic-explorer',192.661],
- ['mystery-machine',220.514],['simpsons-sedan',248.303],
- ['inspectormobile',276.059],['kaneda-bike',300.467],
- // The starter time machine is across Ventura from the entrance steps in
- // both classic malls and the rebuilt plaza, facing east with the collection.
- ['delorean',324.456],['cobra-hiss',350.989],['benny-cab',376.298],
- ['thundertank',402.445],['angelyne-corvette',429.944],
- ['batmobile-1989',772.135],['optimus-prime',636.572],
- ['lafd-truck-88',688.414],['montana-realty-van',727.860],
- // Place the helicopter behind the eastbound large vehicles so its broad
- // rotor does not cross their pullout lane. Its cabin remains curb-accessible.
- ['airwolf',589.012,6.0]
-].map(([id,x,offset])=>freeze({id,x,...(offset===undefined?{}:{offset})})));
+const southCurb=(x,width)=>({p:[x+s*(width+.35)/M,venturaCenterZ(x)+40-c*(width+.35)/M],y:-.11,yaw:vehicleCurbYaw});
+const northCurb=(x,width)=>({p:[x-s*(width+.35)/M,venturaCenterZ(x)-40+c*(width+.35)/M],y:-.11,yaw:vehicleCurbYaw-Math.PI});
+const picnic=basinRecreation.picnicParking;
+const homes=[
+ ['ferris-ferrari',{p:fashionSquareFerrariParking.p,yaw:fashionSquareFerrariParking.yaw}],
+ ['ecto-1',{p:[400,-740],yaw:Math.PI}],
+ ['a-team-van',{p:[1000,-976],yaw:Math.PI}],
+ ['tmnt-van',{p:[(picnic[0]+picnic[2])/2,(picnic[1]+picnic[3])/2],yaw:Math.PI/2}],
+ ['kitt',{p:[-140,421],yaw:Math.PI}],
+ ['jurassic-explorer',{p:[-1030,-585],yaw:0}],
+ ['mystery-machine',northCurb(-1420,1.21)],
+ ['simpsons-sedan',{p:[-1076,1280],y:-.11,yaw:0}],
+ ['inspectormobile',southCurb(-840,1.12)],
+ ['kaneda-bike',{p:[1475,-1300],yaw:Math.PI}],
+ ['delorean',southCurb(324.456,.98)],
+ ['cobra-hiss',{p:[725,-1990],yaw:Math.PI}],
+ ['benny-cab',southCurb(1340,.98)],
+ ['thundertank',{p:[998,-2240],yaw:-Math.PI/2}],
+ ['angelyne-corvette',angelyneCorvetteSpec],
+ ['batmobile-1989',{p:[sepulvedaCenterX(850)+38-(1.26+.35)/M,850],y:-.11,yaw:0}],
+ ['optimus-prime',{p:[620,-1830],yaw:Math.PI}],
+ ['lafd-truck-88',fireStationPlan.truckHome],
+ ['montana-realty-van',montanaVanSpec],
+ ['airwolf',{p:vanNuysAirport.airwolfPad,yaw:Math.PI/4}]
+];
+export const vehicleCurbSpots=freeze(homes.map(([id,home])=>freeze({id,p:freeze([...home.p]),x:home.p[0],y:home.y??0,yaw:home.yaw})));
 const spots=new Map(vehicleCurbSpots.map(spot=>[spot.id,spot]));
 export const vehicleHomeId=home=>home?.id||(home?.profile==='DeLorean'?'delorean':null);
 export function vehicleCurbHome(home){
  const spot=spots.get(vehicleHomeId(home));
  if(!spot)return home;
- const offset=spot.offset??(home.body?.halfWidth??.98)+.35;
- const p=freeze([spot.x+s*offset/metresPerGrid,venturaCenterZ(spot.x)+40-c*offset/metresPerGrid]);
- if(home.y===-.11&&home.yaw===vehicleCurbYaw&&home.p[0]===p[0]&&home.p[1]===p[1])return home;
- return freeze({...home,p,y:-.11,yaw:vehicleCurbYaw});
+ if(home.y===spot.y&&home.yaw===spot.yaw&&home.p?.[0]===spot.p[0]&&home.p?.[1]===spot.p[1])return home;
+ return freeze({...home,p:spot.p,y:spot.y,yaw:spot.yaw});
 }

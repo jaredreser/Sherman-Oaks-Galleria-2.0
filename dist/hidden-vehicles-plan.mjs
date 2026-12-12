@@ -1,6 +1,7 @@
 // Hidden, drivable film/TV visitors. These have no directory destinations or
 // location labels, so players discover them while exploring the neighborhood.
-// Plan-grid positions are shared by the parked models and their driving state.
+// These reference poses and aprons remain intact; vehicle-curb-plan.mjs resolves
+// the current landmark homes shared by parked models and driving state.
 import {racingHandling} from './vehicle-powers.mjs';
 import {basinRecreation} from './sepulveda-basin-plan.mjs';
 import {fashionSquareFerrariParking} from './fashion-square-plan.mjs';

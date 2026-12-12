@@ -109,6 +109,7 @@ import {createProgressUI} from './progress-ui.mjs';
 import {clearGameplayStorage,prepareNewGameHistory,consumeNewGamePreferences} from './new-game.mjs';
 import {createVehicleUnlockUI} from './vehicle-unlock-ui.mjs';
 import {vehicleUnlockThreshold} from './vehicle-unlocks.mjs';
+import {vehicleLocationHint} from './vehicle-location-data.mjs';
 import {insideAnimationStudio} from './animation-studio-plan.mjs';
 import {insideCornerOffice} from './corner-office-plan.mjs';
 import {insideTowerRecords} from './tower-records-plan.mjs';
@@ -367,12 +368,12 @@ function syncVehicleUnlocks(){
   const car=cars[slot],earned=progress.isVehicleUnlocked(vehicleId(fleetHomes[slot]));
   if(!earned&&car.available!==false){car.available=false;showCar(slot);changed=true}
   else if(earned&&car.available===false&&canRevealCar(car,cars,walker)){
-   // An earned reward can wait briefly for its curb space to become clear.
+   // An earned reward can wait briefly for its parking space to become clear.
    car.available=true;showCar(slot);changed=true;
   }
  }
- // Invite players outside only after an earned vehicle has a clear space.
- // Occupied curb spaces retain their one-shot notice until the car appears.
+ // Announce the landmark clue only after an earned vehicle has a clear space.
+ // Occupied parking spaces retain their one-shot notice until the car appears.
  const appeared=[];
  for(const [id,reward] of pendingVehicleAnnouncements){
   if(!progress.isVehicleUnlocked(id)){pendingVehicleAnnouncements.delete(id);continue}
@@ -1028,14 +1029,14 @@ const go=(p,bookmark=true)=>{
   const slot=id?fleetHomes.findIndex(h=>h.id===id):p.id==='time-machine'?deloreanSlot:p.id==='drive'?0:1;
   const car=cars[slot],home=createDriveState(fleetHomes[slot]),special=!!id||p.id==='time-machine';
   if(special||car.x!==home.x||car.z!==home.z||car.yaw!==home.yaw){
-   // Legacy vehicle bookmarks follow the actual curb placement. A locked
+   // Legacy vehicle bookmarks follow the actual landmark placement. A locked
    // bookmark may visit the reserved space, but never grants or enters a car.
    const exit=carExitPoint({...car,available:true},finishChoice.value==='brick',(a,b,h,margin)=>otherObstacle(a,b,h,margin,slot),false,in2000s());
    if(!exit){viewId=previousViewId;travelNotice('There is no clear space beside this vehicle.','Move nearby vehicles and try again.');return false}
    point=exit.p;height=exit.height;target=[car.x,car.z];
    if(car.available===false){
     const threshold=vehicleUnlockThreshold(vehicleId(fleetHomes[slot]));
-    travelNotice(`${fleetHomes[slot].profile} unlocks at ${threshold}% explored.`,'New vehicle rewards wait on the south side of Ventura, across from the Galleria.');
+    travelNotice(`${fleetHomes[slot].profile} unlocks at ${threshold}% explored.`,vehicleLocationHint(vehicleId(fleetHomes[slot])));
    }
   }
  }
@@ -1067,7 +1068,7 @@ function screenPortal(fromX,fromZ,toX,toZ){
  releaseMovement();
  if(!go(deloreanStop))return true;
  recordDiscovery('portals','cinema-screen');recordDiscovery('eggs','theater-portal');
- travelNotice(atCurb?'Back to the south Ventura curb.':'Back to the DeLorean.',atCurb?
+ travelNotice(atCurb?'Back to the Galleria entrance.':'Back to the DeLorean.',atCurb?
   'The DeLorean is right in front of you, across Ventura from the Galleria. Walk up and press Space or tap Drive DeLorean to enter.':
   'The curb space is occupied, so your time machine is where you parked it. Press Space or tap Drive DeLorean to enter.');
  return true;
@@ -2225,7 +2226,7 @@ function openStillViews(){
   if(in2000s()&&!junctionView&&!modernStill&&viewId!==venturaDiningStop.id&&viewId!==gelsonsMarket.interiorStop.id&&viewId!==houseOfBilliards.interiorStop.id&&viewId!==blockbusterVideo.interiorStop.id&&!streetLandmarks.some(site=>site.visitorStop.id===viewId)){still.hidden=true;notice.classList.remove('still-notice');notice.textContent='The 2000s walkthrough needs WebGL. Open Directory to explore its layout and destinations.';return}
   if(['time-machine','ghostbusters-car','a-team-van','airwolf','courtyard-marriott'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');
-   notice.textContent=viewId==='courtyard-marriott'?'The neighborhood landmarks need WebGL. Open Directory for the main starting points.':'The vehicle collection on the south side of Ventura needs WebGL. Open Exploration to see your unlocked vehicles and next reward.';return;
+   notice.textContent=viewId==='courtyard-marriott'?'The neighborhood landmarks need WebGL. Open Directory for the main starting points.':'Special vehicles wait near landmarks around the map and need WebGL. Open Exploration to see your unlocked vehicles and next reward.';return;
   }
   if(['bike-trip','robinsons-bikes'].includes(viewId)){
    still.hidden=true;roofNext.hidden=true;notice.classList.remove('still-notice');

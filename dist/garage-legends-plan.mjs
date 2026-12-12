@@ -1,8 +1,8 @@
 import {mallFloorRise} from './north-garage-stairs.mjs';
 
-// Eight fictional visitors occupy existing P1 stalls, facing the main aisle.
-// These are deliberately present in every developed era. Existing fleet slots
-// and saved vehicle identities remain stable because the new homes append.
+// Eight fictional visitors retain their original P1 reference poses here;
+// vehicle-curb-plan.mjs now resolves their distributed landmark homes.
+// Stable appended fleet slots preserve every saved vehicle identity.
 const bodies={
  'jurassic-explorer':{halfLength:2.65,halfWidth:1.17,height:2.09,wheelbase:2.83,driverEye:1.62},
  thundertank:{halfLength:2.64,halfWidth:1.40,height:1.70,wheelbase:2.60,driverEye:1.38},

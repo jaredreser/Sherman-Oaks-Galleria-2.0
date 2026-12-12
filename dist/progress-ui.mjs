@@ -3,11 +3,12 @@
 import {createDiscoveryReward} from './discovery-reward.mjs';
 import {vehicleUnlockSteps} from './vehicle-unlocks.mjs';
 import {vehicleUnlockData} from './vehicle-unlock-data.mjs';
+import {vehicleLocationHint} from './vehicle-location-data.mjs';
 const rows=[
  ['props','Movie props','Look closely at movie details in the 1980s and 1990s.'],
  ['eggs','Easter eggs','Play the arcade games, follow the bicycle trail, and investigate the rooftop mixtape and other surprises.'],
  ['cars','Vehicles driven','Drive each different vehicle a short distance.'],
- ['specials','Specialty vehicles','Find reward vehicles along Ventura and the two cartoon cars on the top north-garage roof, then take each for a drive or flight.'],
+ ['specials','Specialty vehicles','Find reward vehicles around the map and the two cartoon cars on the top north-garage roof, then take each for a drive or flight.'],
  ['travel','Time travel and portals','Visit each era and cross the theater’s unusual screen.']
 ];
 const eraLabels={brick:'1980s',photo:'1990s',modern:'2000s',wilderness:'1880s'};
@@ -136,8 +137,15 @@ export function createProgressUI({button,content,catalog={},regions=[],onStartNe
  const vehicleRewards=section('progress-vehicle-heading','Vehicle rewards');
  const vehicleCount=element('strong','progress-reward-count'),nextVehicle=element('p','progress-reward-next');
  vehicleRewards.append(vehicleCount,nextVehicle,
-  element('p','progress-category-hint','A special vehicle unlocks every 5% explored, with all sixteen rewards available by 80%. The four Ventura starters and both rooftop cartoon cars are ready to use from the start.'),
-  element('p','progress-category-hint','Find the reward collection along the Ventura curb in front of the Galleria. The Flintstones and Jetsons cars wait on the very top deck of the north parking structure.'));
+  element('p','progress-category-hint','The first special vehicle unlocks at 10% explored, then another every 5%, with all sixteen rewards available by 85%. The DeLorean, Truck 88, Angelyne’s Corvette, Montana Realty van and both rooftop cartoon cars are ready to use from the start.'),
+  element('p','progress-category-hint','Each new reward announces a nearby landmark to help you find it. The Flintstones and Jetsons cars wait on the very top deck of the north parking structure.'));
+ const vehicleClues=element('details','progress-group progress-vehicle-clues'),clueSummary=element('summary','progress-group-summary');
+ vehicleClues.hidden=true;
+ const clueArrow=element('span','progress-disclosure','›');clueArrow.setAttribute('aria-hidden','true');
+ const clueCount=element('span','progress-group-count progress-vehicle-clue-count');
+ clueSummary.append(clueArrow,element('span','progress-group-label','Unlocked vehicle clues'),clueCount);
+ const clueList=element('ul','progress-objectives progress-vehicle-clue-list'),clueRows=new Map();let clueKey='';
+ vehicleClues.append(clueSummary,clueList);vehicleRewards.append(vehicleClues);
  const places=section('progress-places-heading','Explore by region');
  const activities=section('progress-activities-heading','Choose something to try');
  const checklistNodes=[],objectiveNodes=[];
@@ -188,8 +196,8 @@ export function createProgressUI({button,content,catalog={},regions=[],onStartNe
  const newGame=createNewGameControls({content,element,onStartNewGame});
  content.replaceChildren(overview,lead,note,vehicleRewards,priorities,places,activities,discoveries,saved,newGame.node);
 
- // Build once, update text and state in place. An open checklist, its scroll
- // position and focused summary survive the regular progress repaint.
+ // Update text and state in place. Only newly earned vehicle clues add rows;
+ // open disclosures, their scroll position and focus survive regular repaints.
  function render(snapshot={}){
   const complete=percent(snapshot.percent),counts=snapshot.counts||{};
   const byId=new Map(items(snapshot.categories).map(category=>[category.id,category]));
@@ -203,11 +211,27 @@ export function createProgressUI({button,content,catalog={},regions=[],onStartNe
   fill(buttonBar.value,complete);text(totalText,`${complete}%`);
   text(goals,`${totalFound} of ${totalGoals} goals complete`);
   const unlockedVehicles=new Set(items(snapshot.unlockedVehicles));
-  const unlockedCount=vehicleUnlockSteps.filter(step=>unlockedVehicles.has(step.id)).length;
+  const earnedSteps=vehicleUnlockSteps.filter(step=>unlockedVehicles.has(step.id)),unlockedCount=earnedSteps.length;
   const nextReward=vehicleUnlockSteps.find(step=>!unlockedVehicles.has(step.id));
   text(vehicleCount,`${unlockedCount} of ${vehicleUnlockSteps.length} rewards unlocked`);
   const nextName=nextReward?vehicleUnlockData[nextReward.id]:null;
   text(nextVehicle,nextReward?`Next: ${nextName.name} (${nextName.year}) at ${nextReward.percent}% explored.`:'Your full vehicle collection is unlocked.');
+  const nextClueKey=earnedSteps.map(step=>step.id).join('|');
+  if(nextClueKey!==clueKey){
+   clueKey=nextClueKey;
+   const earnedRows=earnedSteps.map(({id})=>{
+    if(!clueRows.has(id)){
+     const row=element('li','progress-objective progress-vehicle-clue'),body=element('div','progress-objective-body'),entry=vehicleUnlockData[id];
+     row.setAttribute('data-vehicle-id',id);
+     body.append(element('span','progress-objective-label',`${entry.name} (${entry.year})`),element('p','progress-objective-hint',vehicleLocationHint(id)));
+     row.append(body);clueRows.set(id,row);
+    }
+    return clueRows.get(id);
+   });
+   clueList.replaceChildren(...earnedRows);text(clueCount,String(unlockedCount));
+   vehicleClues.hidden=!unlockedCount;
+   if(!unlockedCount)vehicleClues.open=false;
+  }
   for(const [id,nodes] of priorityNodes){
    const category=byId.get(id),entries=id==='areas'?areas:interactions;
    text(nodes.detail,count(counts[id]||category,entries.length));

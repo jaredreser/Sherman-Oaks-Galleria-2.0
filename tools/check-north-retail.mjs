@@ -26,11 +26,27 @@ assert(costcoWidth*costcoDepth<(505*265)*.4,'Costco frees most of its original w
 assert(costcoWidth*costcoDepth>(target.building[2]-target.building[0])*(target.building[3]-target.building[1]),
  'Costco still reads as a warehouse beside the smaller Target');
 assert(costco.lot[2]<=940&&costco.lot[1]>=-1870,'Costco leaves the approved north and east campus parcels open');
+let landmarkVehicleSamples=0;
 for(const s of sites){
  assert(!inside(fireStationPlan.truckHome.p,s.lot),'Station 88 truck home remains clear');
- for(const h of fleetHomes)assert(!inside(h.p,s.lot),'The new parcel overlaps an existing vehicle: '+h.id);
+ for(const h of fleetHomes){
+  if(s.id==='costco'&&h.id==='optimus-prime'){
+   // The dispersed collection intentionally parks this truck at Costco.
+   // Verify its entire ground footprint instead of permitting arbitrary cars.
+   const car=createDriveState(h),body=carBody(car);
+   for(const along of [-1,-.5,0,.5,1])for(const side of [-1,-.5,0,.5,1]){
+    const a=along*body.halfLength,b=side*body.halfWidth;
+    const p=[car.x+(Math.sin(car.yaw)*a+Math.cos(car.yaw)*b)/SCALE,
+     car.z+(-Math.cos(car.yaw)*a+Math.sin(car.yaw)*b)/SCALE];
+    assert(inside(p,s.lot),'Optimus remains within the Costco parking lot');
+    near(northRetailHeight(...p,car.y,{vehicle:true,bodyHeight:body.height}),0,'Optimus has supported Costco parking ground');
+    assert(!northRetailGroundBlocked(...p,car.y,body.height),'Optimus parking footprint intersects retail scenery');landmarkVehicleSamples++;
+   }
+  }else assert(!inside(h.p,s.lot),'The new parcel overlaps an existing vehicle: '+h.id);
+ }
  for(const palm of districtPalms)assert(!inside(palm.p,s.lot),'A district palm remains in '+s.id);
 }
+assert.equal(landmarkVehicleSamples,25,'Only the intentional Optimus/Costco parking pair is allowed');
 for(const road of [...regionalAccessRoads,...basinRoads])for(let i=1;i<road.points.length;i++){
  const a=road.points[i-1],b=road.points[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/8);
  for(let j=0;j<=n;j++){
@@ -148,4 +164,4 @@ for(const era of ['brick','photo','modern']){
 }
 for(const s of sites)near(flightSolidHeight(...center(s.building),false,true),0,'Wilderness has no phantom retail roof');
 worldDamage.restoreCurrentEra();
-console.log(JSON.stringify({ok:true,stores:sites.length,walkingSamples,driveRoutes,closedDoorStops,canopyStops,roofLandings,geometryRays,triangles,materials:materials.size,textures:maps.length,brandFaces}));
+console.log(JSON.stringify({ok:true,stores:sites.length,landmarkVehicleSamples,walkingSamples,driveRoutes,closedDoorStops,canopyStops,roofLandings,geometryRays,triangles,materials:materials.size,textures:maps.length,brandFaces}));

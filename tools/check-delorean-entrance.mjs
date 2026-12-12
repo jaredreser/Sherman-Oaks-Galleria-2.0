@@ -1,5 +1,5 @@
 // The starter car remains opposite the shared Ventura entrance after moving
-// the special lineup to the south curb. Native frames review the visible view.
+// other special vehicles to landmarks. Native frames review the visible view.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -19,10 +19,10 @@ const oldSlots=baseline.curb.unchangedSlots,featured=new Set(['delorean','ferris
 assert.equal(fleetHomes.length,58);assert.equal(Object.keys(oldSlots).length,20);assert.equal(vehicleCurbSpots.length,20);
 for(const [id,slot]of Object.entries(oldSlots)){
  const home=fleetHomes[slot];assert.equal(vehicleHomeId(home),id,id+' saved slot changed');
- assert.equal(home.y,-.11);assert(home.p[1]>venturaCenterZ(home.p[0]),id+' must remain on the south side');
+ if(id==='delorean'){assert.equal(home.y,-.11);assert(home.p[1]>venturaCenterZ(home.p[0]),'DeLorean must retain its entrance curb');}
 }
 assert.deepEqual(fleetHomes[33].p,deloreanHome.p);assert.deepEqual(deloreanStop.target,deloreanHome.p);
-assert.match(deloreanStop.name,/south Ventura curb/i);
+assert.match(deloreanStop.name,/Galleria entrance|south Ventura curb/i);
 const classicFoot=[(plazaStairs[0]+plazaStairs[2])/2,plazaStairs[3]];
 const modernSteps=modernStairs.find(stair=>stair.id==='ventura-plaza-steps');
 assert(deloreanHome.p[0]>plazaStairs[0]&&deloreanHome.p[0]<plazaStairs[2]);
@@ -66,7 +66,7 @@ for(const era of ['brick','photo','modern']){
  }
 }
 const sourceFiles=Object.fromEntries(await Promise.all(['vehicle-curb-plan.mjs','driving.mjs','delorean.mjs','district-plan.mjs','modern-galleria-plan.mjs'].map(async file=>[file,digest(await readFile(new URL('../dist/'+file,import.meta.url)))])));
-const receipt={status:'pass',release:172,baselineReceiptSha256:digest(baselineBytes),featuredIds:[...featured],stableSpecialSlots:20,
+const receipt={status:'pass',release:174,baselineReceiptSha256:digest(baselineBytes),featuredIds:[...featured],stableSpecialSlots:20,
  fleet:58,stableSlots:{delorean:33,'ferris-ferrari':37},classicEntrance:plazaStairs,modernEntrance:modernSteps.bounds,
  parkedSamples,walkSamples,sightlineSamples,checks,sourceFiles,
  limitations:['Sightline samples use production solid queries; native scene photographs provide actual mesh visibility review.']};

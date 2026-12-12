@@ -1,0 +1,1836 @@
+{
+  "release": 174,
+  "date": "2026-12-11",
+  "status": "PASS",
+  "siteProjectId": "appgprj_6b1104647400819196f1069b31626e84",
+  "existingUrl": "https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/",
+  "sourceHashes": {
+    "dist/airwolf-plan.mjs": "3f0eb42b9126da0cbaae8f0d6aacdd308bbba5c3fa6934e22b9dc3dce73971b0",
+    "dist/controls-guide.mjs": "20f37aeedc85fb2cdf5421f97f9f8640656e32a6de233ae5954e02a5969b7830",
+    "dist/delorean.mjs": "ad837b2ff78508b49fd12b6abf60fe7188a944d521c82e21c7c871d10c8975e2",
+    "dist/garage-legends-plan.mjs": "4d66ccddc7168d423bee760520ed35f03e174e38720669b2cb652b351d76e284",
+    "dist/hidden-vehicles-plan.mjs": "9bc2496d4f790436e05cd57bb3d3e01016fd5935fec51730d92e6119d7f5f09d",
+    "dist/index.html": "25380eb40384473460e5b2e38c11ab1d7fc0fa93096a5ab64491026124998706",
+    "dist/movie-vehicles-plan.mjs": "cb96d0e98dc0313719e9bda1ff7c83915087e99760e667fe8ac12a700d2ecd86",
+    "dist/progress-ui.mjs": "be8d43243d789df63ebbf18465632c90b2a973435dc3aa9b5a14825d0aa866bc",
+    "dist/vehicle-curb-plan.mjs": "a96ca14cfa691a0514571e26e15479890cbe3f539b75744e5939c3bfed99f3ce",
+    "dist/vehicle-location-data.mjs": "accccd90f705422ebb2280df8f27547a038efc83c95392bfef87f11efdd594a2",
+    "dist/vehicle-unlock-ui.mjs": "1f8e6e4b88469e205487d9df0dd6125fc0d7c5d12c0b482789dffe1595ae3301",
+    "dist/vehicle-unlocks.mjs": "3acc427435324c04bad16e094c0a5999311871850ac043c80de4602885063029",
+    "dist/walk.mjs": "ce2e723872b290a5cb184a700682b0443c8ca725bbdbeb04c8febb716bce097f",
+    "tools/check-delorean-entrance.mjs": "d1f89077b7cf992cd715c8e56d54baf0e0a9f4d0f27317a3eddb491aa8344dcd",
+    "tools/check-driving.mjs": "8a07ee518be7fbf634e9c392af8ec837e282ffa4e3793b74b9fff46d74b1df3a",
+    "tools/check-exploration-ui.mjs": "fa9bb891544cbd61fe509d8662002c31eb42f3cfaa5d1f62e509ee5b6f1a7ca8",
+    "tools/check-north-retail.mjs": "d4bf46374f2e407a1ab628b81c11b32554d7b1f629554610594ffdf97584c7fc",
+    "tools/check-vehicle-curb.mjs": "47f1225347f77efb6871583e89098ab400eedc22d240fc708644e8efa5fb509e",
+    "tools/check-vehicle-unlock-flow.mjs": "e3a5893b4b7fbf4dbe045182689b5dcf92a3366fa27a6c8f179298d8942f0abf",
+    "tools/check-vehicle-unlock-notices.mjs": "dda5bad8efa13e29837b30576edd241be81becd0b5feedebfa8b6cfce20e9bf4",
+    "tools/check-vehicle-unlock-ui.mjs": "e92a3c53b3145514f31bf4a47ad2ac1ac3ee4a5c64dea15b246620cf20558636",
+    "tools/check-vehicle-unlocks.mjs": "0bca3f782396c2009feab32deef51be0d5dbfd67a20c907e165b1d943ae923b7"
+  },
+  "automatedChecks": {
+    "vehicle-unlocks": {
+      "version": 1,
+      "status": "PASS",
+      "sourceFiles": {
+        "dist/vehicle-unlocks.mjs": "3acc427435324c04bad16e094c0a5999311871850ac043c80de4602885063029",
+        "dist/exploration-progress.mjs": "cb61ac88561c1e2a5cc8d4176a8316ff3518d21dcd6c60351072e55c550c045e",
+        "dist/exploration-catalog.mjs": "4aa3fe5160039f04f8f6b2abf786be267d2bf5084399daf34a320c20c7b06a03",
+        "dist/driving.mjs": "ad2472bee02088c99479810352e98b12afdaf02136b79c475d8ad96ea888f7c8"
+      },
+      "steps": [
+        {
+          "id": "ecto-1",
+          "percent": 10
+        },
+        {
+          "id": "a-team-van",
+          "percent": 15
+        },
+        {
+          "id": "tmnt-van",
+          "percent": 20
+        },
+        {
+          "id": "kitt",
+          "percent": 25
+        },
+        {
+          "id": "jurassic-explorer",
+          "percent": 30
+        },
+        {
+          "id": "mystery-machine",
+          "percent": 35
+        },
+        {
+          "id": "simpsons-sedan",
+          "percent": 40
+        },
+        {
+          "id": "inspectormobile",
+          "percent": 45
+        },
+        {
+          "id": "kaneda-bike",
+          "percent": 50
+        },
+        {
+          "id": "batmobile-1989",
+          "percent": 55
+        },
+        {
+          "id": "optimus-prime",
+          "percent": 60
+        },
+        {
+          "id": "airwolf",
+          "percent": 65
+        },
+        {
+          "id": "ferris-ferrari",
+          "percent": 70
+        },
+        {
+          "id": "cobra-hiss",
+          "percent": 75
+        },
+        {
+          "id": "benny-cab",
+          "percent": 80
+        },
+        {
+          "id": "thundertank",
+          "percent": 85
+        }
+      ],
+      "thresholdBoundaryChecks": 48,
+      "generosity": {
+        "zero": 0,
+        "raw40": 53,
+        "raw60": 74,
+        "raw70": 83,
+        "raw80": 91
+      },
+      "schemaMigration": "1 to 2, same key, strict milestone eligibility",
+      "nonVehicleReachability": {
+        "percent": 93,
+        "rawPercent": 84.13043478260869,
+        "rewards": 16,
+        "carDiscoveries": 0,
+        "specialFound": 0,
+        "specialDriven": 0,
+        "carMusic": false
+      },
+      "scenarios": [
+        "no unlocks at 0 through 9 percent",
+        "first reward at exactly 10 percent",
+        "ordered catch-up",
+        "one-shot announcements",
+        "no unlock discovery credit",
+        "quiet reload",
+        "earned rewards survive catalog growth",
+        "prior schema2 earned rewards survive new thresholds without replay",
+        "sanitized saves",
+        "future-version protection",
+        "storage failure",
+        "full reset",
+        "all milestones reachable without vehicle credit",
+        "locked observer proximity/driving",
+        "wilderness hiding",
+        "reset driving distance"
+      ]
+    },
+    "vehicle-unlock-notices": {
+      "status": "PASS",
+      "kind": "Production UI module with a bounded Node DOM adapter",
+      "sourceHashes": {
+        "vehicle-unlock-ui.mjs": "1f8e6e4b88469e205487d9df0dd6125fc0d7c5d12c0b482789dffe1595ae3301",
+        "vehicle-unlock-data.mjs": "4522c054f8ea3a8e3dfe513378f30aa09c5fcfca479cfaf9972eeed41b48f6b4",
+        "vehicle-location-data.mjs": "accccd90f705422ebb2280df8f27547a038efc83c95392bfef87f11efdd594a2",
+        "vehicle-unlocks.mjs": "3acc427435324c04bad16e094c0a5999311871850ac043c80de4602885063029",
+        "exploration-progress.mjs": "cb61ac88561c1e2a5cc8d4176a8316ff3518d21dcd6c60351072e55c550c045e"
+      },
+      "notices": 16,
+      "firstPercent": 10,
+      "lastPercent": 85,
+      "activeSeconds": 6,
+      "blockers": [
+        "dialog",
+        "graphics recovery",
+        "time-travel reminder",
+        "filming",
+        "hidden document",
+        "supplied blocker"
+      ],
+      "uniqueLandmarkClues": 16,
+      "quietBeforeQueue": true,
+      "quietAfterReplay": true,
+      "focusPreserved": true,
+      "shown": [
+        {
+          "id": "ecto-1",
+          "percent": 10,
+          "message": "You unlocked the Ghostbusters Ecto-1 (1984)",
+          "hint": "Look in the Castle Park / Malibu Castle parking lot, north of the Galleria on Sepulveda."
+        },
+        {
+          "id": "a-team-van",
+          "percent": 15,
+          "message": "You unlocked the A-Team van (1983)",
+          "hint": "Look in the south parking lot at Los Angeles Valley College."
+        },
+        {
+          "id": "tmnt-van",
+          "percent": 20,
+          "message": "You unlocked the Teenage Mutant Ninja Turtles Party Wagon (1987)",
+          "hint": "Look in the picnic parking area beside Lake Balboa."
+        },
+        {
+          "id": "kitt",
+          "percent": 25,
+          "message": "You unlocked the KITT (1982)",
+          "hint": "Look beside the Courtyard Marriott driveway, west of the 405."
+        },
+        {
+          "id": "jurassic-explorer",
+          "percent": 30,
+          "message": "You unlocked the Jurassic Park Explorer (1993)",
+          "hint": "Look beside the Wildlife Reserve entrance, east of Lake Balboa."
+        },
+        {
+          "id": "mystery-machine",
+          "percent": 35,
+          "message": "You unlocked the Scooby-Doo Mystery Machine (1969)",
+          "hint": "Look along Ventura beside Genesta Park, at the west end of the neighborhood."
+        },
+        {
+          "id": "simpsons-sedan",
+          "percent": 40,
+          "message": "You unlocked the Simpsons family sedan (1989)",
+          "hint": "Look near the turnaround at the south end of Hayvenhurst Avenue."
+        },
+        {
+          "id": "inspectormobile",
+          "percent": 45,
+          "message": "You unlocked the Inspector Gadget Inspectormobile (1983)",
+          "hint": "Look along Ventura in front of Encino Car Wash."
+        },
+        {
+          "id": "kaneda-bike",
+          "percent": 50,
+          "message": "You unlocked the Kaneda bike (1988)",
+          "hint": "Look along East Valley Road beside the Los Angeles Valley College gymnastics center."
+        },
+        {
+          "id": "batmobile-1989",
+          "percent": 55,
+          "message": "You unlocked the Batmobile (1989)",
+          "hint": "Look along Sepulveda beside the Executive Tower parking garage, south of Ventura."
+        },
+        {
+          "id": "optimus-prime",
+          "percent": 60,
+          "message": "You unlocked the Optimus Prime (1984)",
+          "hint": "Look in the Costco parking lot, across Sepulveda from Wendy’s."
+        },
+        {
+          "id": "airwolf",
+          "percent": 65,
+          "message": "You unlocked the Airwolf helicopter (1984)",
+          "hint": "Look on the helipad at Van Nuys Airport, west of Costco."
+        },
+        {
+          "id": "ferris-ferrari",
+          "percent": 70,
+          "message": "You unlocked the Ferris Bueller Ferrari (1986)",
+          "hint": "Look in the parking lot along the south side of Fashion Square."
+        },
+        {
+          "id": "cobra-hiss",
+          "percent": 75,
+          "message": "You unlocked the Cobra H.I.S.S. tank (1983)",
+          "hint": "Look in the parking lot at 20/20 Video, just north of Costco."
+        },
+        {
+          "id": "benny-cab",
+          "percent": 80,
+          "message": "You unlocked the Benny the Cab (1988)",
+          "hint": "Look on Ventura in front of La Reina Theatre."
+        },
+        {
+          "id": "thundertank",
+          "percent": 85,
+          "message": "You unlocked the ThunderCats Thundertank (1985)",
+          "hint": "Look in the parking row along the west side of Monarch Stadium."
+        }
+      ],
+      "limitations": [
+        "No browser, layout engine or WebGL is used. Browser layout is verified separately."
+      ]
+    },
+    "vehicle-unlock-flow": {
+      "release": 174,
+      "status": "PASS",
+      "sourceFiles": {
+        "walk.mjs": "ce2e723872b290a5cb184a700682b0443c8ca725bbdbeb04c8febb716bce097f",
+        "vehicle-unlocks.mjs": "3acc427435324c04bad16e094c0a5999311871850ac043c80de4602885063029",
+        "exploration-progress.mjs": "cb61ac88561c1e2a5cc8d4176a8316ff3518d21dcd6c60351072e55c550c045e",
+        "exploration-catalog.mjs": "4aa3fe5160039f04f8f6b2abf786be267d2bf5084399daf34a320c20c7b06a03",
+        "driving.mjs": "ad2472bee02088c99479810352e98b12afdaf02136b79c475d8ad96ea888f7c8",
+        "motorcars.mjs": "97366c39d50780145907bfb5d12e6b5ea211adae6cdb5e8e26c13accdc4bd3e3",
+        "vehicle-curb-plan.mjs": "a96ca14cfa691a0514571e26e15479890cbe3f539b75744e5939c3bfed99f3ce",
+        "vehicle-location-data.mjs": "accccd90f705422ebb2280df8f27547a038efc83c95392bfef87f11efdd594a2",
+        "delorean.mjs": "ad837b2ff78508b49fd12b6abf60fe7188a944d521c82e21c7c871d10c8975e2",
+        "movie-vehicles-plan.mjs": "cb96d0e98dc0313719e9bda1ff7c83915087e99760e667fe8ac12a700d2ecd86",
+        "airwolf-plan.mjs": "3f0eb42b9126da0cbaae8f0d6aacdd308bbba5c3fa6934e22b9dc3dce73971b0"
+      },
+      "checks": 15,
+      "details": [
+        "Fresh startup shows 42 available vehicles, including both rooftop cartoons, and keeps all 16 reward physics/render gates closed after resets",
+        "Actual startup stays quiet through nine percent and reveals only Ecto-1 at ten percent",
+        "Restart guard blocks discovery, storage, sampling, rewards and announcements; resuming preserves the earned reward",
+        "Sixteen locked bookmarks visit landmark parking and give matching clues without granting, moving or entering vehicles",
+        "All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats",
+        "All twenty-two specialty bookmarks, including both rooftop cartoons and twenty distributed vehicles, reach their actual doors",
+        "Both cartoon bookmarks retain their view ID, URL hash, roof height and actual door through 1980s to 2000s to 1980s",
+        "Moved unlocked bookmarks follow the actual parked pose without resetting the car",
+        "Occupied walker space defers both the real vehicle and its announcement until clear, then announces once",
+        "Occupied car space defers both the real vehicle and its announcement until clear, then announces once",
+        "Actual era changes, wilderness travel, reset-view and find-car preserve earned and locked states",
+        "The time-machine bookmark and actual cinema screen crossing arrive beside the relocated curb DeLorean",
+        "An occupied DeLorean curb preserves the moved car and takes the portal visitor to its real parked position",
+        "A blocked real DeLorean exit leaves the visitor at the screen without moving the car or granting portal credit",
+        "Migrated saved progress opens its nine eligible rewards and announcements do not replay on reload"
+      ],
+      "startup": {
+        "available": 42,
+        "locked": 16,
+        "firstRewardPercent": 10,
+        "lastRewardPercent": 85
+      },
+      "milestones": 16,
+      "lockedBookmarks": 16,
+      "specialBookmarks": 22,
+      "landmarkHomes": 20,
+      "actualControllers": [
+        "isFlying",
+        "showCar",
+        "syncVehicleUnlocks",
+        "nearbyCar",
+        "park",
+        "otherObstacle",
+        "screenPortal",
+        "enterWilderness",
+        "leaveWilderness",
+        "returnToTrail",
+        "changeFinish",
+        "recordDiscovery",
+        "updateProgress",
+        "walkHeight",
+        "settleEraPose",
+        "legacyPlace",
+        "onTowerRoof",
+        "inTowerLobby",
+        "setTowerCabin",
+        "syncTimeControls",
+        "updateBookmark",
+        "go",
+        "reset binding",
+        "find-car binding"
+      ],
+      "actualMotorcars": true,
+      "actualDrivingPhysics": true,
+      "limitations": [
+        "Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout."
+      ]
+    },
+    "vehicle-landmarks": {
+      "version": 3,
+      "fleet": 58,
+      "ordinaryCars": 36,
+      "roofVehicles": 2,
+      "specialVehicles": 20,
+      "extent": {
+        "west": -1420.301393463018,
+        "east": 1475,
+        "north": -2240,
+        "south": 1280
+      },
+      "orientation": "distributed landmark lots and traffic-aligned curbs",
+      "eras": [
+        "brick",
+        "photo",
+        "modern"
+      ],
+      "parkedSamples": 1500,
+      "walkSamples": 2460,
+      "doors": 60,
+      "roadTrips": 57,
+      "flightTrips": 3,
+      "lockedChecks": 48,
+      "unchangedSlots": {
+        "delorean": 33,
+        "ecto-1": 34,
+        "a-team-van": 35,
+        "tmnt-van": 36,
+        "ferris-ferrari": 37,
+        "kitt": 38,
+        "batmobile-1989": 39,
+        "optimus-prime": 40,
+        "lafd-truck-88": 41,
+        "angelyne-corvette": 42,
+        "montana-realty-van": 43,
+        "airwolf": 47,
+        "jurassic-explorer": 48,
+        "thundertank": 49,
+        "benny-cab": 50,
+        "mystery-machine": 51,
+        "simpsons-sedan": 52,
+        "inspectormobile": 53,
+        "kaneda-bike": 54,
+        "cobra-hiss": 55
+      },
+      "homes": [
+        {
+          "id": "delorean",
+          "slot": 33,
+          "p": [
+            324.7129572473167,
+            594.1247392113888
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "ecto-1",
+          "slot": 34,
+          "p": [
+            400,
+            -740
+          ],
+          "y": 0,
+          "yaw": 3.141592653589793
+        },
+        {
+          "id": "a-team-van",
+          "slot": 35,
+          "p": [
+            1000,
+            -976
+          ],
+          "y": 0,
+          "yaw": 3.141592653589793
+        },
+        {
+          "id": "tmnt-van",
+          "slot": 36,
+          "p": [
+            -1210,
+            -490
+          ],
+          "y": 0,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "id": "ferris-ferrari",
+          "slot": 37,
+          "p": [
+            1126.4285714285716,
+            230
+          ],
+          "y": 0,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "id": "kitt",
+          "slot": 38,
+          "p": [
+            -140,
+            421
+          ],
+          "y": 0,
+          "yaw": 3.141592653589793
+        },
+        {
+          "id": "batmobile-1989",
+          "slot": 39,
+          "p": [
+            532.1427016129032,
+            850
+          ],
+          "y": -0.11,
+          "yaw": 0
+        },
+        {
+          "id": "optimus-prime",
+          "slot": 40,
+          "p": [
+            620,
+            -1830
+          ],
+          "y": 0,
+          "yaw": 3.141592653589793
+        },
+        {
+          "id": "lafd-truck-88",
+          "slot": 41,
+          "p": [
+            409,
+            -1030
+          ],
+          "y": 0,
+          "yaw": 1.5707963267948966
+        },
+        {
+          "id": "angelyne-corvette",
+          "slot": 42,
+          "p": [
+            833,
+            552.9200000000001
+          ],
+          "y": -0.11,
+          "yaw": -1.5108681716736887
+        },
+        {
+          "id": "montana-realty-van",
+          "slot": 43,
+          "p": [
+            -736.0066174915837,
+            562.2482682883449
+          ],
+          "y": 0,
+          "yaw": 0.05992815512120788
+        },
+        {
+          "id": "airwolf",
+          "slot": 47,
+          "p": [
+            -1230,
+            -1550
+          ],
+          "y": 0,
+          "yaw": 0.7853981633974483
+        },
+        {
+          "id": "jurassic-explorer",
+          "slot": 48,
+          "p": [
+            -1030,
+            -585
+          ],
+          "y": 0,
+          "yaw": 0
+        },
+        {
+          "id": "thundertank",
+          "slot": 49,
+          "p": [
+            998,
+            -2240
+          ],
+          "y": 0,
+          "yaw": -1.5707963267948966
+        },
+        {
+          "id": "benny-cab",
+          "slot": 50,
+          "p": [
+            1340.2569572473167,
+            655.0573792113888
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "mystery-machine",
+          "slot": 51,
+          "p": [
+            -1420.301393463018,
+            418.7632243836342
+          ],
+          "y": -0.11,
+          "yaw": -1.5108681716736887
+        },
+        {
+          "id": "simpsons-sedan",
+          "slot": 52,
+          "p": [
+            -1076,
+            1280
+          ],
+          "y": -0.11,
+          "yaw": 0
+        },
+        {
+          "id": "inspectormobile",
+          "slot": 53,
+          "p": [
+            -839.7159946213868,
+            523.8065770231138
+          ],
+          "y": -0.11,
+          "yaw": 1.6307244819161044
+        },
+        {
+          "id": "kaneda-bike",
+          "slot": 54,
+          "p": [
+            1475,
+            -1300
+          ],
+          "y": 0,
+          "yaw": 3.141592653589793
+        },
+        {
+          "id": "cobra-hiss",
+          "slot": 55,
+          "p": [
+            725,
+            -1990
+          ],
+          "y": 0,
+          "yaw": 3.141592653589793
+        }
+      ],
+      "trips": [
+        {
+          "era": "brick",
+          "id": "delorean",
+          "reverseMetres": 2.45,
+          "frames": 441,
+          "end": [
+            386.54573,
+            568.52402,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "ecto-1",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            400,
+            -691.89796,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "a-team-van",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            1000,
+            -927.89796,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "tmnt-van",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            -1161.89796,
+            -490,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "ferris-ferrari",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            1174.53061,
+            230,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "kitt",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            -140,
+            469.10204,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "batmobile-1989",
+          "reverseMetres": 0,
+          "frames": 422,
+          "end": [
+            521.17496,
+            780.48017,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "optimus-prime",
+          "reverseMetres": 0,
+          "frames": 250,
+          "end": [
+            620,
+            -1781.86343,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "lafd-truck-88",
+          "reverseMetres": 0,
+          "frames": 247,
+          "end": [
+            457.00622,
+            -1030,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "angelyne-corvette",
+          "reverseMetres": 0,
+          "frames": 346,
+          "end": [
+            767.66002,
+            559.98707,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "montana-realty-van",
+          "reverseMetres": 0,
+          "frames": 248,
+          "end": [
+            -733.11755,
+            514.09717,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "airwolf",
+          "flight": true,
+          "frames": 72,
+          "end": [
+            -1230,
+            -1550,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "jurassic-explorer",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            -1030,
+            -633.10204,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "thundertank",
+          "reverseMetres": 0,
+          "frames": 249,
+          "end": [
+            949.92933,
+            -2240,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "benny-cab",
+          "reverseMetres": 0,
+          "frames": 335,
+          "end": [
+            1403.04915,
+            647.83744,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "mystery-machine",
+          "reverseMetres": 0,
+          "frames": 356,
+          "end": [
+            -1488.01343,
+            425.68797,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "simpsons-sedan",
+          "reverseMetres": 0,
+          "frames": 337,
+          "end": [
+            -1067.6129,
+            1215.47362,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "inspectormobile",
+          "reverseMetres": 0,
+          "frames": 354,
+          "end": [
+            -772.45565,
+            516.85473,
+            -0.11
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "kaneda-bike",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            1475,
+            -1251.89796,
+            0
+          ]
+        },
+        {
+          "era": "brick",
+          "id": "cobra-hiss",
+          "reverseMetres": 0,
+          "frames": 249,
+          "end": [
+            725,
+            -1941.92933,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "delorean",
+          "reverseMetres": 2.45,
+          "frames": 441,
+          "end": [
+            386.54573,
+            568.52402,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "ecto-1",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            400,
+            -691.89796,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "a-team-van",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            1000,
+            -927.89796,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "tmnt-van",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            -1161.89796,
+            -490,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "ferris-ferrari",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            1174.53061,
+            230,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "kitt",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            -140,
+            469.10204,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "batmobile-1989",
+          "reverseMetres": 0,
+          "frames": 422,
+          "end": [
+            521.17496,
+            780.48017,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "optimus-prime",
+          "reverseMetres": 0,
+          "frames": 250,
+          "end": [
+            620,
+            -1781.86343,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "lafd-truck-88",
+          "reverseMetres": 0,
+          "frames": 247,
+          "end": [
+            457.00622,
+            -1030,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "angelyne-corvette",
+          "reverseMetres": 0,
+          "frames": 346,
+          "end": [
+            767.66002,
+            559.98707,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "montana-realty-van",
+          "reverseMetres": 0,
+          "frames": 248,
+          "end": [
+            -733.11755,
+            514.09717,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "airwolf",
+          "flight": true,
+          "frames": 72,
+          "end": [
+            -1230,
+            -1550,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "jurassic-explorer",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            -1030,
+            -633.10204,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "thundertank",
+          "reverseMetres": 0,
+          "frames": 249,
+          "end": [
+            949.92933,
+            -2240,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "benny-cab",
+          "reverseMetres": 0,
+          "frames": 335,
+          "end": [
+            1403.04915,
+            647.83744,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "mystery-machine",
+          "reverseMetres": 0,
+          "frames": 356,
+          "end": [
+            -1488.01343,
+            425.68797,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "simpsons-sedan",
+          "reverseMetres": 0,
+          "frames": 337,
+          "end": [
+            -1067.6129,
+            1215.47362,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "inspectormobile",
+          "reverseMetres": 0,
+          "frames": 354,
+          "end": [
+            -772.45565,
+            516.85473,
+            -0.11
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "kaneda-bike",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            1475,
+            -1251.89796,
+            0
+          ]
+        },
+        {
+          "era": "photo",
+          "id": "cobra-hiss",
+          "reverseMetres": 0,
+          "frames": 249,
+          "end": [
+            725,
+            -1941.92933,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "delorean",
+          "reverseMetres": 2.45,
+          "frames": 441,
+          "end": [
+            386.54573,
+            568.52402,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "ecto-1",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            400,
+            -691.89796,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "a-team-van",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            1000,
+            -927.89796,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "tmnt-van",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            -1161.89796,
+            -490,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "ferris-ferrari",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            1174.53061,
+            230,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "kitt",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            -140,
+            469.10204,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "batmobile-1989",
+          "reverseMetres": 0,
+          "frames": 422,
+          "end": [
+            521.17496,
+            780.48017,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "optimus-prime",
+          "reverseMetres": 0,
+          "frames": 250,
+          "end": [
+            620,
+            -1781.86343,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "lafd-truck-88",
+          "reverseMetres": 0,
+          "frames": 247,
+          "end": [
+            457.00622,
+            -1030,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "angelyne-corvette",
+          "reverseMetres": 0,
+          "frames": 346,
+          "end": [
+            767.66002,
+            559.98707,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "montana-realty-van",
+          "reverseMetres": 0,
+          "frames": 248,
+          "end": [
+            -733.11755,
+            514.09717,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "airwolf",
+          "flight": true,
+          "frames": 72,
+          "end": [
+            -1230,
+            -1550,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "jurassic-explorer",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            -1030,
+            -633.10204,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "thundertank",
+          "reverseMetres": 0,
+          "frames": 249,
+          "end": [
+            949.92933,
+            -2240,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "benny-cab",
+          "reverseMetres": 0,
+          "frames": 335,
+          "end": [
+            1403.04915,
+            647.83744,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "mystery-machine",
+          "reverseMetres": 0,
+          "frames": 356,
+          "end": [
+            -1488.01343,
+            425.68797,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "simpsons-sedan",
+          "reverseMetres": 0,
+          "frames": 337,
+          "end": [
+            -1067.6129,
+            1215.47362,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "inspectormobile",
+          "reverseMetres": 0,
+          "frames": 354,
+          "end": [
+            -772.45565,
+            516.85473,
+            -0.11
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "kaneda-bike",
+          "reverseMetres": 0,
+          "frames": 244,
+          "end": [
+            1475,
+            -1251.89796,
+            0
+          ]
+        },
+        {
+          "era": "modern",
+          "id": "cobra-hiss",
+          "reverseMetres": 0,
+          "frames": 249,
+          "end": [
+            725,
+            -1941.92933,
+            0
+          ]
+        }
+      ],
+      "actualModels": [
+        {
+          "id": "delorean",
+          "slot": 33,
+          "min": [
+            -1.02996,
+            0,
+            -2.1085
+          ],
+          "max": [
+            1.013,
+            2.0357,
+            2.0985
+          ]
+        },
+        {
+          "id": "ecto-1",
+          "slot": 34,
+          "min": [
+            -1.15,
+            0,
+            -3.317
+          ],
+          "max": [
+            1.15,
+            3.04369,
+            3.253
+          ]
+        },
+        {
+          "id": "a-team-van",
+          "slot": 35,
+          "min": [
+            -1.21,
+            0,
+            -2.695
+          ],
+          "max": [
+            1.21,
+            2.54177,
+            2.62
+          ]
+        },
+        {
+          "id": "tmnt-van",
+          "slot": 36,
+          "min": [
+            -1.28,
+            0,
+            -2.65
+          ],
+          "max": [
+            1.28,
+            2.7,
+            2.594
+          ]
+        },
+        {
+          "id": "ferris-ferrari",
+          "slot": 37,
+          "min": [
+            -0.995,
+            0,
+            -2.251
+          ],
+          "max": [
+            0.995,
+            1.30159,
+            2.242
+          ]
+        },
+        {
+          "id": "kitt",
+          "slot": 38,
+          "min": [
+            -1.082,
+            0,
+            -2.4935
+          ],
+          "max": [
+            1.082,
+            1.40744,
+            2.4
+          ]
+        },
+        {
+          "id": "batmobile-1989",
+          "slot": 39,
+          "min": [
+            -1.249,
+            0,
+            -3.411
+          ],
+          "max": [
+            1.249,
+            1.67944,
+            3.282
+          ]
+        },
+        {
+          "id": "optimus-prime",
+          "slot": 40,
+          "min": [
+            -1.586,
+            0,
+            -6.453
+          ],
+          "max": [
+            1.586,
+            3.8575,
+            6.48
+          ]
+        },
+        {
+          "id": "lafd-truck-88",
+          "slot": 41,
+          "min": [
+            -1.479,
+            0,
+            -4.6625
+          ],
+          "max": [
+            1.479,
+            23.93858,
+            4.865
+          ]
+        },
+        {
+          "id": "angelyne-corvette",
+          "slot": 42,
+          "min": [
+            -0.9725,
+            0,
+            -2.289
+          ],
+          "max": [
+            0.9725,
+            1.22731,
+            2.289
+          ]
+        },
+        {
+          "id": "montana-realty-van",
+          "slot": 43,
+          "min": [
+            -1.201,
+            0,
+            -2.683
+          ],
+          "max": [
+            1.201,
+            2.2,
+            2.62
+          ]
+        },
+        {
+          "id": "airwolf",
+          "slot": 47,
+          "min": [
+            -5.12765,
+            0,
+            -4.06
+          ],
+          "max": [
+            5.12049,
+            3.7,
+            6.12356
+          ]
+        },
+        {
+          "id": "jurassic-explorer",
+          "slot": 48,
+          "min": [
+            -1.136,
+            0,
+            -2.625
+          ],
+          "max": [
+            1.136,
+            2.05914,
+            2.31
+          ]
+        },
+        {
+          "id": "thundertank",
+          "slot": 49,
+          "min": [
+            -1.372,
+            0,
+            -2.60588
+          ],
+          "max": [
+            1.372,
+            1.67,
+            2.46
+          ]
+        },
+        {
+          "id": "benny-cab",
+          "slot": 50,
+          "min": [
+            -0.945,
+            0,
+            -1.85467
+          ],
+          "max": [
+            0.945,
+            1.53,
+            1.701
+          ]
+        },
+        {
+          "id": "mystery-machine",
+          "slot": 51,
+          "min": [
+            -1.183,
+            0,
+            -2.365
+          ],
+          "max": [
+            1.183,
+            2.21,
+            2.325
+          ]
+        },
+        {
+          "id": "simpsons-sedan",
+          "slot": 52,
+          "min": [
+            -1.0535,
+            0,
+            -2.596
+          ],
+          "max": [
+            1.0535,
+            1.835,
+            2.575
+          ]
+        },
+        {
+          "id": "inspectormobile",
+          "slot": 53,
+          "min": [
+            -1.086,
+            0,
+            -2.357
+          ],
+          "max": [
+            1.086,
+            1.793,
+            2.335
+          ]
+        },
+        {
+          "id": "kaneda-bike",
+          "slot": 54,
+          "min": [
+            -0.53,
+            0,
+            -1.555
+          ],
+          "max": [
+            0.53,
+            1.428,
+            1.46
+          ]
+        },
+        {
+          "id": "cobra-hiss",
+          "slot": 55,
+          "min": [
+            -1.175,
+            0,
+            -2.344
+          ],
+          "max": [
+            1.175,
+            2.48,
+            2.08
+          ]
+        }
+      ],
+      "availability": {
+        "defaultAvailable": true,
+        "normalCarsRetained": true,
+        "lockedCollisionEntryMotionPowerFlightRejected": true,
+        "occupiedSpawnDelayed": true,
+        "overheadRotorChecked": true,
+        "wildernessPreservesLocks": true,
+        "lockedAirwolfAnimationStopped": true,
+        "pooledShadowsHidden": true,
+        "resourcesStable": true,
+        "canvases": 1
+      },
+      "sourceFiles": {
+        "driving.mjs": "ad2472bee02088c99479810352e98b12afdaf02136b79c475d8ad96ea888f7c8",
+        "motorcars.mjs": "97366c39d50780145907bfb5d12e6b5ea211adae6cdb5e8e26c13accdc4bd3e3",
+        "vehicle-curb-plan.mjs": "a96ca14cfa691a0514571e26e15479890cbe3f539b75744e5939c3bfed99f3ce",
+        "vehicle-unlocks.mjs": "3acc427435324c04bad16e094c0a5999311871850ac043c80de4602885063029",
+        "vehicle-powers.mjs": "a3cff1f4ce9340d69812e199caff99b5d9840977cf97734fb0e3bcd672036a42",
+        "vehicle-location-data.mjs": "accccd90f705422ebb2280df8f27547a038efc83c95392bfef87f11efdd594a2",
+        "road-grid.mjs": "01ff208e4216cd9245465c91a33ae619e824be6cb360fb99a5f61c6dc16b3022",
+        "delorean.mjs": "ad837b2ff78508b49fd12b6abf60fe7188a944d521c82e21c7c871d10c8975e2",
+        "delorean-flight.mjs": "809e621a05da6db25b72ef258a8828b908b09a5ee26058edc6ce95466cc88e68",
+        "movie-vehicles-plan.mjs": "cb96d0e98dc0313719e9bda1ff7c83915087e99760e667fe8ac12a700d2ecd86",
+        "hidden-vehicles-plan.mjs": "9bc2496d4f790436e05cd57bb3d3e01016fd5935fec51730d92e6119d7f5f09d",
+        "garage-legends-plan.mjs": "4d66ccddc7168d423bee760520ed35f03e174e38720669b2cb652b351d76e284",
+        "cartoon-vehicles-plan.mjs": "ffc097c2f87f5b590bc777ba35ee2b4bd44a0f80b9eb8264d6ef700f57c15fb8",
+        "fire-truck-plan.mjs": "874ee7e69bc36ec9b0382fc9c505e87f116e026423cf0c0b9a6c1128f95d4585",
+        "airwolf-plan.mjs": "3f0eb42b9126da0cbaae8f0d6aacdd308bbba5c3fa6934e22b9dc3dce73971b0",
+        "plan.mjs": "87b0def4bd796e5630b9d8ec809dc99fa85f7b2aeb1b92c26b81e891020430af",
+        "district-plan.mjs": "81d2f48e3bdaeb96b81283c6f225853d0d355e968a471a0a4dd8a0375f162078"
+      },
+      "limitations": [
+        "Headless geometry and production physics checks; native photographs provide the separate visual review."
+      ]
+    },
+    "delorean-entrance": {
+      "status": "pass",
+      "release": 174,
+      "baselineReceiptSha256": "35d1b5743f176bbf73bc92186c2cc4ef8a8e29e85c11fcd5f0b98f1af77a72a4",
+      "featuredIds": [
+        "delorean",
+        "ferris-ferrari"
+      ],
+      "stableSpecialSlots": 20,
+      "fleet": 58,
+      "stableSlots": {
+        "delorean": 33,
+        "ferris-ferrari": 37
+      },
+      "classicEntrance": [
+        309,
+        462,
+        334,
+        501
+      ],
+      "modernEntrance": [
+        314.79999999999995,
+        481.15000000000003,
+        372.79999999999995,
+        503.00000000000006
+      ],
+      "parkedSamples": 150,
+      "walkSamples": 363,
+      "sightlineSamples": 900,
+      "checks": [
+        {
+          "era": "brick",
+          "id": "delorean",
+          "slot": 33,
+          "p": [
+            324.7129572473167,
+            594.1247392113888
+          ],
+          "pickup": [
+            324.98730257903827,
+            589.5523170160294
+          ],
+          "exit": {
+            "p": [
+              324.98730257903827,
+              589.5523170160294
+            ],
+            "height": -0.11
+          },
+          "entranceApproach": [
+            321.5,
+            501.5
+          ],
+          "distanceMetres": 28.730938824425998,
+          "clearWalk": true,
+          "solidQuerySightlines": 3,
+          "hoverAvailable": true
+        },
+        {
+          "era": "brick",
+          "id": "ferris-ferrari",
+          "slot": 37,
+          "p": [
+            1126.4285714285716,
+            230
+          ],
+          "pickup": [
+            1126.4285714285716,
+            225.3548387096774
+          ],
+          "exit": {
+            "p": [
+              1126.4285714285716,
+              225.3548387096774
+            ],
+            "height": 0
+          }
+        },
+        {
+          "era": "photo",
+          "id": "delorean",
+          "slot": 33,
+          "p": [
+            324.7129572473167,
+            594.1247392113888
+          ],
+          "pickup": [
+            324.98730257903827,
+            589.5523170160294
+          ],
+          "exit": {
+            "p": [
+              324.98730257903827,
+              589.5523170160294
+            ],
+            "height": -0.11
+          },
+          "entranceApproach": [
+            321.5,
+            501.5
+          ],
+          "distanceMetres": 28.730938824425998,
+          "clearWalk": true,
+          "solidQuerySightlines": 3,
+          "hoverAvailable": true
+        },
+        {
+          "era": "photo",
+          "id": "ferris-ferrari",
+          "slot": 37,
+          "p": [
+            1126.4285714285716,
+            230
+          ],
+          "pickup": [
+            1126.4285714285716,
+            225.3548387096774
+          ],
+          "exit": {
+            "p": [
+              1126.4285714285716,
+              225.3548387096774
+            ],
+            "height": 0
+          }
+        },
+        {
+          "era": "modern",
+          "id": "delorean",
+          "slot": 33,
+          "p": [
+            324.7129572473167,
+            594.1247392113888
+          ],
+          "pickup": [
+            324.98730257903827,
+            589.5523170160294
+          ],
+          "exit": {
+            "p": [
+              324.98730257903827,
+              589.5523170160294
+            ],
+            "height": -0.11
+          },
+          "entranceApproach": [
+            324.7129572473167,
+            503.50000000000006
+          ],
+          "distanceMetres": 28.09366915553052,
+          "clearWalk": true,
+          "solidQuerySightlines": 3,
+          "hoverAvailable": true
+        },
+        {
+          "era": "modern",
+          "id": "ferris-ferrari",
+          "slot": 37,
+          "p": [
+            1126.4285714285716,
+            230
+          ],
+          "pickup": [
+            1126.4285714285716,
+            225.3548387096774
+          ],
+          "exit": {
+            "p": [
+              1126.4285714285716,
+              225.3548387096774
+            ],
+            "height": 0
+          }
+        }
+      ],
+      "sourceFiles": {
+        "vehicle-curb-plan.mjs": "a96ca14cfa691a0514571e26e15479890cbe3f539b75744e5939c3bfed99f3ce",
+        "driving.mjs": "ad2472bee02088c99479810352e98b12afdaf02136b79c475d8ad96ea888f7c8",
+        "delorean.mjs": "ad837b2ff78508b49fd12b6abf60fe7188a944d521c82e21c7c871d10c8975e2",
+        "district-plan.mjs": "81d2f48e3bdaeb96b81283c6f225853d0d355e968a471a0a4dd8a0375f162078",
+        "modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111"
+      },
+      "limitations": [
+        "Sightline samples use production solid queries; native scene photographs provide actual mesh visibility review."
+      ]
+    },
+    "north-retail": {
+      "ok": true,
+      "stores": 3,
+      "landmarkVehicleSamples": 25,
+      "walkingSamples": 1302,
+      "driveRoutes": 75,
+      "closedDoorStops": 9,
+      "canopyStops": 9,
+      "roofLandings": 27,
+      "geometryRays": 535,
+      "triangles": 8674,
+      "materials": 19,
+      "textures": 4,
+      "brandFaces": 9
+    }
+  },
+  "additionalPassedChecks": [
+    "check-driving.mjs: all 58 vehicles, P1/freeways/garage ramps/rooftop jump/pedestrian passages",
+    "check-exploration-ui.mjs: 70 areas, 23 interactions, 267 goals, earned-only recall disclosure and focus preservation",
+    "check-exploration-progress.mjs: persistence, migration, storage failure and future-version protection",
+    "check-new-game.mjs: scoped clear, rollback, preferences, delayed-write protection and fresh states"
+  ],
+  "browserReview": {
+    "method": "Supported CUA browser with managed sites-preview; isolated production-UI fixture and actual app",
+    "notificationViewports": [
+      [
+        360,
+        640
+      ],
+      [
+        960,
+        640
+      ]
+    ],
+    "notificationIds": [
+      "ecto-1",
+      "kaneda-bike",
+      "thundertank"
+    ],
+    "result": "Readable, no clipping or overlap with controls; actual fresh-game journal shows zero earned and next at 10; no player storage reset",
+    "webgl": "disabled in review environment",
+    "temporaryFixtureRemoved": true
+  },
+  "nativeReview": {
+    "views": 26,
+    "classicHomes": 20,
+    "laterEraVehicles": [
+      "delorean",
+      "lafd-truck-88",
+      "airwolf"
+    ],
+    "sourceModuleDigest": "bfb0b1cbf6a0a86d3de8f63e734261564d6932cf7091a0bba4a92fbd619c8a81",
+    "vehiclePlacementSha256": "a96ca14cfa691a0514571e26e15479890cbe3f539b75744e5939c3bfed99f3ce",
+    "result": "All intended landmarks visible; no visible building intersections or unsupported homes; ladder and rotor clearance clear",
+    "reviewReportSha256": "2779e852ba81a83f31b503ae8edc6eed1f16024d56381209edf9640977b526bb",
+    "renderReceiptHashes": {
+      "brick": "b45041739e86e6a6f60116f718bc272cd03e1fb169ef8b6ea6da84bb500b4bf7",
+      "photo": "1853b32b55481c9728c3e88f4ee192e017dc96f96fadfecbd05f53e484790d69",
+      "modern": "2109feb4d99e7921f1c4dac8409b59cbb89e87804e5b9c9b211e9049555ac12b"
+    },
+    "fallbackAssetsInspected": 21,
+    "fallbackResult": "No exposed contradictory special-car placement or old Ventura lineup"
+  },
+  "persistence": {
+    "key": "galleria-exploration-v1",
+    "schema": 2,
+    "sameOrigin": true,
+    "earnedRewardsRetained": true,
+    "storageCleared": false
+  },
+  "limitations": [
+    "Browser WebGL and frame rate are not measured.",
+    "Native rendering uses production exported geometry/textures but approximate lighting and no local shadow maps.",
+    "check-vehicle-unlock-ui.mjs was updated and syntax-checked, not executed; supported browser and production-UI Node checks are recorded instead."
+  ]
+}

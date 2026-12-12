@@ -1,8 +1,8 @@
 import {vehicleUnlockMessage} from './vehicle-unlock-data.mjs';
+import {vehicleLocationHint} from './vehicle-location-data.mjs';
 
 export const VEHICLE_UNLOCK_SECONDS=6;
 const fadeSeconds=.3,gapSeconds=.18;
-const outsideCue='Head to the south side of Ventura, across from the Galleria, to try it.';
 
 // Driven by the existing game clock. No timers, animation loop, focus changes
 // or input handlers are needed for this bounded, sixteen-item reward queue.
@@ -38,7 +38,7 @@ export function createVehicleUnlockUI({root,view=root?.querySelector('.view'),is
  }
  function begin(){
   current=queue.shift();elapsed=0;
-  message.textContent=current.text;cue.textContent=outsideCue;notice.dataset.vehicleId=current.id;
+  message.textContent=current.text;cue.textContent=vehicleLocationHint(current.id);notice.dataset.vehicleId=current.id;
   notice.dataset.phase='show';hidden(false);
   if(current.percent!==null)notice.dataset.unlockPercent=String(current.percent);
   else delete notice.dataset.unlockPercent;

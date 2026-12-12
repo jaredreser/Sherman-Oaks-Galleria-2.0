@@ -5,6 +5,9 @@ import {createProgressUI} from '../dist/progress-ui.mjs';
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 import {explorationCatalog,explorationRegions} from '../dist/exploration-catalog.mjs';
 import {hayvenhurstRevealId,hayvenhurstHouseIds} from '../dist/hayvenhurst-reveal.mjs';
+import {vehicleUnlockSteps} from '../dist/vehicle-unlocks.mjs';
+import {vehicleUnlockData} from '../dist/vehicle-unlock-data.mjs';
+import {vehicleLocationHint} from '../dist/vehicle-location-data.mjs';
 
 class Element{
  constructor(doc,tag){
@@ -53,7 +56,9 @@ const ui=createProgressUI({button,content,catalog:uiCatalog,regions:explorationR
 globalThis.MutationObserver=priorObserver;
 const all=()=>descendants(content),withClass=name=>all().filter(node=>node.classList.contains(name));
 const one=name=>{const nodes=withClass(name);assert.equal(nodes.length,1,name+' must be unique');return nodes[0]};
-const details=withClass('progress-group'),objectives=withClass('progress-objective');
+const details=withClass('progress-group').filter(node=>!node.classList.contains('progress-vehicle-clues')),objectives=withClass('progress-objective');
+const vehicleClues=one('progress-vehicle-clues'),clueList=one('progress-vehicle-clue-list');
+const rewardIds=vehicleUnlockSteps.map(step=>step.id),clueEntries=()=>withClass('progress-vehicle-clue');
 const card=id=>withClass('progress-focus-card').find(node=>node.getAttribute('data-category')===id);
 const group=(category,id)=>details.find(node=>node.getAttribute('data-category')===category&&node.getAttribute('data-section')===id);
 const objective=(category,id)=>objectives.find(node=>node.getAttribute('data-category')===category&&node.getAttribute('data-goal')===id);
@@ -90,6 +95,14 @@ assert.equal(typeof ui.cancelNewGame,'function','The controller can disarm confi
 assert(!all().some(node=>['checkbox','switch'].includes(node.getAttribute('role'))),'Read-only progress is not presented as an interactive checkbox');
 assert.equal(one('progress-lead').textContent,'Visit places and try the things you find. Every goal counts once.');
 assert.equal(one('progress-era-note').textContent,'Some goals belong to a particular era.');
+assert.equal(one('progress-reward-count').textContent,'0 of 16 rewards unlocked');
+assert.equal(one('progress-reward-next').textContent,'Next: Ghostbusters Ecto-1 (1984) at 10% explored.');
+assert.match(content.textContent,/first special vehicle unlocks at 10% explored, then another every 5%, with all sixteen rewards available by 85%/);
+assert.match(content.textContent,/Each new reward announces a nearby landmark/);
+assert(vehicleClues.hidden&&!vehicleClues.open,'A new game does not expose or open the earned-clue disclosure');
+assert.equal(vehicleClues.querySelector('.progress-group-label').textContent,'Unlocked vehicle clues');
+assert.equal(clueList.children.length,0,'Locked location clues must not be present in hidden markup');
+for(const id of rewardIds)assert(!content.textContent.includes(vehicleLocationHint(id)),'A fresh journal must not reveal a future reward location');
 assert.equal(one('progress-goals').textContent,'0 of '+progress.snapshot().totalGoals+' goals complete');
 assert.equal(card('areas').querySelector('.progress-focus-count').textContent,'0 / '+explorationCatalog.areas.length);
 assert.equal(card('interactions').querySelector('.progress-focus-count').textContent,'0 / '+explorationCatalog.interactions.length);
@@ -129,6 +142,33 @@ for(let frame=0;frame<30;frame++)ui.render(progress.snapshot());
 assert.equal(doc.writes,stableWrites,'Unchanged snapshots do not rewrite text or attributes');
 assert.equal(doc.activeElement,focused);assert(opened.open&&other.open);
 
+// Previously earned rewards remain readable from their saved IDs, even at a
+// lower current score. No locked reward has a clue node or hidden hint text.
+const earnedIds=rewardIds.slice(0,2),earnedValues=new Map([['galleria-exploration-v1',JSON.stringify({version:2,discovered:{},unlockedVehicles:earnedIds})]]);
+const earnedStorage={getItem:key=>earnedValues.get(key)??null,setItem:(key,value)=>earnedValues.set(key,value)};
+const earned=createExplorationProgress({catalog:explorationCatalog,storage:earnedStorage});
+assert.equal(earned.snapshot().percent,0);assert.deepEqual(earned.takeVehicleUnlocks(),[]);
+ui.render(earned.snapshot());
+assert(!vehicleClues.hidden&&!vehicleClues.open,'Newly available clues stay collapsed until the player opens them');
+assert.deepEqual(clueEntries().map(node=>node.getAttribute('data-vehicle-id')),earnedIds);
+for(const [index,id] of earnedIds.entries()){
+ const entry=vehicleUnlockData[id],row=clueEntries()[index];
+ assert.equal(row.querySelector('.progress-objective-label').textContent,`${entry.name} (${entry.year})`);
+ assert.equal(row.querySelector('.progress-objective-hint').textContent,vehicleLocationHint(id));
+}
+for(const id of rewardIds.slice(2))assert(!content.textContent.includes(vehicleLocationHint(id)),'Locked reward clues must stay absent from all journal text');
+assert(!descendants(vehicleClues).some(node=>['BUTTON','A','INPUT','SELECT'].includes(node.tagName)),'Clues do not provide teleport or completion controls');
+vehicleClues.open=true;const clueFocus=vehicleClues.children[0];clueFocus.focus();
+const clueNodes=descendants(vehicleClues),clueWrites=doc.writes;
+for(let frame=0;frame<30;frame++)ui.render(earned.snapshot());
+assert.equal(doc.writes,clueWrites);assert.deepEqual(descendants(vehicleClues),clueNodes);
+assert(vehicleClues.open);assert.equal(doc.activeElement,clueFocus);
+const earnedReload=createExplorationProgress({catalog:explorationCatalog,storage:earnedStorage});
+assert.deepEqual(earnedReload.snapshot(),earned.snapshot());assert.deepEqual(earnedReload.takeVehicleUnlocks(),[]);
+ui.render(earnedReload.snapshot());assert.deepEqual(descendants(vehicleClues),clueNodes);assert(vehicleClues.open);
+focused.focus();ui.render(progress.snapshot());
+assert(vehicleClues.hidden&&!vehicleClues.open);assert.equal(clueList.children.length,0);
+
 // A release-132 visit is retained in the totals but cannot expose a hidden
 // house before the new mailbox interaction has been completed.
 const oldHomes=createExplorationProgress({catalog:explorationCatalog,storage:null});
@@ -155,6 +195,9 @@ for(const [category,entries] of Object.entries(explorationCatalog)){
 }
 ui.render(progress.snapshot());
 assert.equal(one('progress-total').textContent,'100%');
+assert.equal(one('progress-reward-count').textContent,'16 of 16 rewards unlocked');
+assert.equal(one('progress-reward-next').textContent,'Your full vehicle collection is unlocked.');
+assert.equal(clueEntries().length,16);assert(!vehicleClues.hidden&&!vehicleClues.open);
 assert.equal(one('progress-goals').textContent,progress.snapshot().totalGoals+' of '+progress.snapshot().totalGoals+' goals complete');
 assert(objectives.every(node=>status(node)==='Done'&&node.getAttribute('data-complete')==='true'));
 assert(details.every(node=>{const counts=node.querySelector('.progress-group-count').textContent.split(' / ');return counts[0]===counts[1]}));
@@ -163,10 +206,31 @@ assert(opened.open&&other.open);assert.equal(doc.activeElement,focused);
 progress.reset();ui.render(progress.snapshot());
 assert(objectives.every(node=>node.getAttribute('data-complete')==='false'),'A reset clears all displayed completion states');
 assert.equal(one('progress-total').textContent,'0%');
+assert.equal(one('progress-reward-count').textContent,'0 of 16 rewards unlocked');
+assert.equal(one('progress-reward-next').textContent,'Next: Ghostbusters Ecto-1 (1984) at 10% explored.');
+assert(vehicleClues.hidden&&!vehicleClues.open);assert.equal(clueList.children.length,0);
+for(const id of rewardIds)assert(!content.textContent.includes(vehicleLocationHint(id)),'Reset removes earlier earned clues from the DOM');
 assert(opened.open&&other.open,'Resetting goals does not collapse the visitor’s checklist');
+
+// A freshly constructed journal after reload restores only the earned clues
+// in a closed disclosure and does not announce a new discovery or unlock.
+const reloadRoot=doc.createElement('main');reloadRoot.id='galleria-window';
+const reloadFooter=doc.createElement('footer'),reloadButton=doc.createElement('button');reloadFooter.append(reloadButton);
+const reloadPanel=doc.createElement('dialog');reloadPanel.id='panel';reloadPanel.open=true;
+const reloadContent=doc.createElement('section');reloadPanel.append(reloadContent);reloadRoot.append(reloadFooter,reloadPanel);
+globalThis.MutationObserver=class{observe(){}};
+const reloadUI=createProgressUI({button:reloadButton,content:reloadContent,catalog:uiCatalog,regions:explorationRegions});
+globalThis.MutationObserver=priorObserver;
+reloadUI.render(earnedReload.snapshot());
+const restoredClues=reloadContent.querySelector('.progress-vehicle-clues');
+assert(!restoredClues.hidden&&!restoredClues.open);
+assert.deepEqual(descendants(restoredClues).filter(node=>node.classList.contains('progress-vehicle-clue')).map(node=>node.getAttribute('data-vehicle-id')),earnedIds);
+for(const id of earnedIds)assert(restoredClues.textContent.includes(vehicleLocationHint(id)));
+for(const id of rewardIds.slice(2))assert(!reloadContent.textContent.includes(vehicleLocationHint(id)));
+assert(reloadRoot.querySelector('.discovery-reward').hidden);assert.equal(reloadRoot.querySelector('.discovery-announcement').textContent,'');
 
 console.log(JSON.stringify({status:'PASS',areas:explorationCatalog.areas.length,interactions:explorationCatalog.interactions.length,
  checklists:details.length,aggregateCategories:withClass('progress-category').length,totalGoals:progress.snapshot().totalGoals,
  checks:['real production UI','all objectives and era hints','no manual completion or travel controls','hidden discovery names protected',
- 'save/session notices','partial and complete counts','retained old house visits remain hidden until mailbox use','reset','stable disclosures, focus and DOM','quiet unchanged renders','no time-goal language'],
+ 'save/session notices','partial and complete counts','first reward at 10 and final reward at 85','landmark guidance','collapsed earned-only vehicle clues','locked clues absent from DOM','quiet earned-clue reload','retained old house visits remain hidden until mailbox use','reset','stable disclosures, focus and DOM','quiet unchanged renders','no time-goal language'],
  browserLayoutVerified:false}));

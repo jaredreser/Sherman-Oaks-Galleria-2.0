@@ -8,11 +8,12 @@ import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
 import {createRequire} from 'node:module';
 import {vehicleUnlockData,vehicleUnlockMessage} from '../dist/vehicle-unlock-data.mjs';
+import {vehicleLocationHint} from '../dist/vehicle-location-data.mjs';
 import {VEHICLE_UNLOCK_SECONDS} from '../dist/vehicle-unlock-ui.mjs';
 import {DELOREAN_MESSAGE} from '../dist/time-travel.mjs';
 const require=createRequire(import.meta.url),{chromium}=require('playwright');
 const repository=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const output=resolve(process.argv[2]||'/tmp/galleria-unlock-ui-164');
+const output=resolve(process.argv[2]||'/tmp/galleria-unlock-ui-174');
 const background=process.argv[3]?resolve(process.argv[3]):null;
 const rewards=['ecto-1','a-team-van','tmnt-van','kitt','jurassic-explorer','mystery-machine',
  'simpsons-sedan','inspectormobile','kaneda-bike','batmobile-1989','optimus-prime','airwolf',
@@ -30,6 +31,9 @@ for(const entry of sources.entries){
  assert(entry.sources.length&&entry.sources.every(source=>source.url.startsWith('https://')));
 }
 for(const id of rewards)assert.match(vehicleUnlockMessage(id),/^You unlocked the .+ \(\d{4}\)$/);
+const hints=Object.fromEntries(rewards.map(id=>[id,vehicleLocationHint(id)]));
+assert(Object.values(hints).every(hint=>typeof hint==='string'&&hint.length>20));
+assert.equal(new Set(Object.values(hints)).size,16,'Each reward needs its own landmark clue');
 for(const id of ['delorean','lafd-truck-88','angelyne-corvette','montana-realty-van','constructor','__proto__','missing'])
  assert.equal(vehicleUnlockMessage(id),'');
 mkdirSync(output,{recursive:true});
@@ -61,7 +65,7 @@ const server=createServer((request,response)=>{
  const route=new URL(request.url,'http://localhost').pathname;
  if(route==='/'){response.setHeader('Content-Type','text/html');response.end(fixture);return}
  if(route==='/background.png'&&background){response.setHeader('Content-Type','image/png');response.end(readFileSync(background));return}
- if(['/dist/style.css','/dist/time-travel.mjs','/dist/vehicle-unlocks.css','/dist/vehicle-unlock-ui.mjs','/dist/vehicle-unlock-data.mjs'].includes(route)){
+ if(['/dist/style.css','/dist/time-travel.mjs','/dist/vehicle-unlocks.css','/dist/vehicle-unlock-ui.mjs','/dist/vehicle-unlock-data.mjs','/dist/vehicle-location-data.mjs'].includes(route)){
   response.setHeader('Content-Type',route.endsWith('.css')?'text/css':'text/javascript');
   response.end(readFileSync(resolve(repository,'.'+route)));return;
  }
@@ -74,7 +78,7 @@ try{
  const page=await browser.newPage({viewport:{width:1200,height:720}});
  await page.goto('http://127.0.0.1:'+server.address().port+'/');
  await page.waitForFunction(()=>window.fixtureReady);
- const behavior=await page.evaluate(({rewards})=>{
+ const behavior=await page.evaluate(({rewards,hints})=>{
   const check=(condition,message)=>{if(!condition)throw new Error(message)};
   const root=document.querySelector('#galleria-window'),canvas=document.querySelector('#walk');
   const panel=document.querySelector('#panel'),recovery=document.querySelector('#graphics-recovery');
@@ -82,7 +86,7 @@ try{
   const notice=()=>document.querySelector('#vehicle-unlock-notice');
   const live=()=>document.querySelector('#vehicle-unlock-announcement');
   canvas.focus();const focused=document.activeElement;
-  check(window.unlockUI.enqueue([{id:'ecto-1',percent:5},{id:'ecto-1',percent:5},{id:'a-team-van',percent:10},{id:'delorean'},{id:'constructor'}])===2,'Queue accepts only unique rewards');
+  check(window.unlockUI.enqueue([{id:'ecto-1',percent:10},{id:'ecto-1',percent:10},{id:'a-team-van',percent:15},{id:'delorean'},{id:'constructor'}])===2,'Queue accepts only unique rewards');
   check(notice().hidden&&live().textContent==='','Enqueue waits for a playable frame');
   timeNotice.hidden=false;window.unlockUI.advance(60);
   check(notice().hidden&&live().textContent==='','A visible time-travel reminder holds a new reward without announcing it');
@@ -90,7 +94,8 @@ try{
   window.unlockUI.advance(0);
   check(notice().dataset.vehicleId==='ecto-1'&&!notice().hidden,'First earned vehicle is displayed');
   check(notice().querySelector('.vehicle-unlock-message').textContent==='You unlocked the Ghostbusters Ecto-1 (1984)','The name/year line is preserved');
-  check(notice().querySelector('.vehicle-unlock-cue').textContent==='Head to the south side of Ventura, across from the Galleria, to try it.','The secondary line gives the requested south-side location cue');
+  check(notice().querySelector('.vehicle-unlock-cue').textContent===hints['ecto-1'],'The secondary line gives this vehicle’s landmark clue');
+  check(notice().dataset.unlockPercent==='10','The first reward names the new ten-percent milestone');
   check(live().textContent===notice().textContent,'Visible and accessible copy match');
   check(live().getAttribute('role')==='status'&&live().getAttribute('aria-live')==='polite'&&live().getAttribute('aria-atomic')==='true','Polite atomic announcement');
   check(notice().getAttribute('aria-hidden')==='true','Visible copy does not duplicate the live region');
@@ -113,11 +118,12 @@ try{
   window.unlockUI.advance(.2);check(notice().dataset.vehicleId==='a-team-van'&&!notice().hidden,'Next earned vehicle follows');
   check(document.activeElement===focused,'Messages never move focus');
   window.unlockUI.clear();check(notice().hidden&&live().textContent==='','Clear removes current and pending copy');
-  const burst=rewards.map((id,index)=>({id,percent:(index+1)*5}));
+  const burst=rewards.map((id,index)=>({id,percent:10+index*5}));
   check(window.unlockUI.enqueue(burst.concat(burst))===16,'Catch-up burst is bounded to sixteen unique rewards');
   const shown=[];
   for(const expected of rewards){
    window.unlockUI.advance(.2);check(notice().dataset.vehicleId===expected&&!notice().hidden,'Catch-up preserves milestone order');
+   check(notice().querySelector('.vehicle-unlock-cue').textContent===hints[expected],'Every reward shows its own concrete landmark clue');
    shown.push(notice().textContent);window.unlockUI.advance(6.01);
   }
   window.unlockUI.advance(10);check(notice().hidden,'Queue ends after the final reward');
@@ -128,14 +134,14 @@ try{
   check(window.unlockUI.enqueue(burst)===0&&!window.unlockUI.advance(10),'Destroyed queue is inert');
   window.resetUnlockUI();
   return {status:'pass',activeSeconds:6,catchUpMessages:shown,blockers:blockers.map(item=>item[2]),heldBeforeFirstAnnouncement:true,focusPreserved:true};
- },{rewards});
+ },{rewards,hints});
  const screenshots=[];
  for(const [name,viewport,reducedMotion] of [
   ['desktop',{width:1200,height:720},'no-preference'],
   ['mobile',{width:320,height:568},'reduce']
  ]){
   await page.setViewportSize(viewport);await page.emulateMedia({reducedMotion});
-  await page.evaluate(()=>{window.resetUnlockUI();window.unlockUI.enqueue([{id:'tmnt-van',percent:15}]);window.unlockUI.advance(0)});
+  await page.evaluate(()=>{window.resetUnlockUI();window.unlockUI.enqueue([{id:'tmnt-van',percent:20}]);window.unlockUI.advance(0)});
   const layout=await page.evaluate(()=>{
    const node=document.querySelector('#vehicle-unlock-notice'),text=node.querySelector('.vehicle-unlock-message'),cue=node.querySelector('.vehicle-unlock-cue');
    const n=node.getBoundingClientRect(),v=document.querySelector('.view').getBoundingClientRect(),t=text.getBoundingClientRect(),c=cue.getBoundingClientRect(),css=getComputedStyle(node);
@@ -162,7 +168,7 @@ try{
  // Use the real card and stylesheet at the narrowest requested viewport.
  // An already visible reward keeps its remaining dwell while this card reads.
  await page.evaluate(()=>{
-  window.resetUnlockUI();window.unlockUI.enqueue([{id:'tmnt-van',percent:15}]);window.unlockUI.advance(0);window.unlockUI.advance(1);
+  window.resetUnlockUI();window.unlockUI.enqueue([{id:'tmnt-van',percent:20}]);window.unlockUI.advance(0);window.unlockUI.advance(1);
   document.querySelector('#walk').focus();document.querySelector('#time-travel-notice').hidden=false;window.unlockUI.advance(30);
  });
  const reminderLayout=await page.evaluate(()=>{
@@ -190,12 +196,12 @@ try{
  const timeReminder={file:reminderFile,viewport:{width:320,height:568},layout:reminderLayout,resumed,
   markupSource:'dist/index.html #time-travel-notice',stylesheet:'dist/style.css',messageSource:'dist/time-travel.mjs DELOREAN_MESSAGE',
   sha256:createHash('sha256').update(readFileSync(reminderFile)).digest('hex')};
- const receipt={release:164,status:'pass',kind:'Isolated Chromium UI fixture',behavior,screenshots,
+ const receipt={release:174,status:'pass',kind:'Isolated Chromium UI fixture',behavior,screenshots,
   timeReminder,
   background:background?{file:background,sha256:createHash('sha256').update(readFileSync(background)).digest('hex'),kind:'Prior native still used only as fixture background'}:null,
-  runtimeFiles:Object.fromEntries(['dist/vehicle-unlock-ui.mjs','dist/vehicle-unlocks.css','dist/vehicle-unlock-data.mjs','dist/time-travel.mjs','dist/style.css','dist/index.html'].map(file=>[file,createHash('sha256').update(readFileSync(resolve(repository,file))).digest('hex')])),
+  runtimeFiles:Object.fromEntries(['dist/vehicle-unlock-ui.mjs','dist/vehicle-unlocks.css','dist/vehicle-unlock-data.mjs','dist/vehicle-location-data.mjs','dist/time-travel.mjs','dist/style.css','dist/index.html'].map(file=>[file,createHash('sha256').update(readFileSync(resolve(repository,file))).digest('hex')])),
   metadata:{total:20,rewards:16,starters:4,sourceReceipt:'tools/reference/vehicle-unlock-years-163.json'},
   limitations:['The actual production UI module, metadata and CSS are exercised in a small document, not the complete walkthrough.','The optional background is a native still image. These screenshots do not establish live 3D integration, driving or frame rate.']};
- writeFileSync(resolve(output,'vehicle-unlock-ui-164.json'),JSON.stringify(receipt,null,2)+'\n');
- console.log(JSON.stringify({status:'pass',rewards:16,blockingCases:6,screenshots:[...screenshots.map(item=>item.file),timeReminder.file],receipt:resolve(output,'vehicle-unlock-ui-164.json')},null,2));
+ writeFileSync(resolve(output,'vehicle-unlock-ui-174.json'),JSON.stringify(receipt,null,2)+'\n');
+ console.log(JSON.stringify({status:'pass',rewards:16,blockingCases:6,screenshots:[...screenshots.map(item=>item.file),timeReminder.file],receipt:resolve(output,'vehicle-unlock-ui-174.json')},null,2));
 }finally{await browser?.close();await new Promise(done=>server.close(done))}

@@ -6,7 +6,7 @@ import {camarillo,freewayDeck,freewayEndRamps,freewayRamps,rampSection,westShift
 import {RISE,SCALE,heightAt} from '../dist/plan.mjs';
 import {northGarageBounds,northRoofLaunch} from '../dist/north-parking.mjs';
 import {anchorBounds} from '../dist/district-plan.mjs';
-import {vehicleCurbSpots,vehicleHomeId} from '../dist/vehicle-curb-plan.mjs';
+import {vehicleHomeId} from '../dist/vehicle-curb-plan.mjs';
 import {handlingFor} from '../dist/vehicle-powers.mjs';
 
 for(const [west,north,,south] of [northGarageBounds,anchorBounds]){
@@ -178,10 +178,9 @@ function boundaries(){
 }
 // Each visible car needs a reachable pickup, enough room to leave its original
 // space, and collision at its new position after the player parks it.
-const curbIds=new Set(vehicleCurbSpots.map(spot=>spot.id));
 function curbDeparture(car,fleet,slot,blocked){
  const moved={...car},neighbors=fleet.slice();neighbors[slot]=moved;
- const id=vehicleHomeId(fleetHomes[slot]),reverse=id==='batmobile-1989'?3.85:['a-team-van','inspectormobile'].includes(id)?2.45:0;
+ const id=vehicleHomeId(fleetHomes[slot]),reverse=id==='delorean'?2.45:0;
  if(reverse){
   let frames=0;
   for(;frames<700&&Math.hypot(moved.x-car.x,moved.z-car.z)*SCALE<reverse;frames++){
@@ -211,7 +210,7 @@ function allParkedCars(){
   // A long aircraft taxis more slowly than the ordinary cars. Give each
   // body enough throttle time to move its tail clear of its former centre.
   const departureSeconds=Math.max(110/60,1+2*(car.body?.halfLength??2.18)/(car.handling?.forwardSpeed??18));
-  const curbGround=curbIds.has(vehicleHomeId(fleetHomes[i]))&&car.profile!=='Airwolf';
+  const curbGround=vehicleHomeId(fleetHomes[i])==='delorean';
   if(curbGround)drives.push(curbDeparture(car,fleet,i,peers));
   else for(const reverse of [false,true]){
    const moved={...car};

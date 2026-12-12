@@ -21,6 +21,7 @@ import {createMotorcars} from '../dist/motorcars.mjs';
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 import {explorationCatalog,createExplorationObserver,vehicleProgressId} from '../dist/exploration-catalog.mjs';
 import {vehicleUnlockSteps,vehicleUnlockThreshold} from '../dist/vehicle-unlocks.mjs';
+import {vehicleLocationHint} from '../dist/vehicle-location-data.mjs';
 import {vehicleCurbSpots} from '../dist/vehicle-curb-plan.mjs';
 import {cartoonVehicleStops} from '../dist/cartoon-vehicles-plan.mjs';
 import {movieStops,movieById,filmObstacle} from '../dist/movie-locations.mjs';
@@ -70,7 +71,7 @@ const program=[...bindings,...names.map(name=>extract('function '+name+'(')),ext
  extract("$('find-car').onclick=",true),'globalThis.flow={'+names.join(',')+',go};'].join('\n');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const files=['walk.mjs','vehicle-unlocks.mjs','exploration-progress.mjs','exploration-catalog.mjs','driving.mjs','motorcars.mjs',
- 'vehicle-curb-plan.mjs','delorean.mjs','movie-vehicles-plan.mjs','airwolf-plan.mjs'];
+ 'vehicle-curb-plan.mjs','vehicle-location-data.mjs','delorean.mjs','movie-vehicles-plan.mjs','airwolf-plan.mjs'];
 const hashes=async()=>Object.fromEntries(await Promise.all(files.map(async file=>[file,hash(await readFile(new URL('../dist/'+file,import.meta.url)))])));
 const before=await hashes(),noop=()=>{};
 const oldDocument=globalThis.document;
@@ -89,7 +90,7 @@ function harness(saved=storage()){
   return elements.get(id);
  };
  const ctx={...plan,...driving,...travel,...district,...modern,...tower,...freeway,...nature,...roof,...hayvenhurst,
-  T,progress,discoveryObserver:createExplorationObserver(progress),vehicleUnlockThreshold,motors,scene,createVehicleObstacleIndex,
+  T,progress,discoveryObserver:createExplorationObserver(progress),vehicleUnlockThreshold,vehicleLocationHint,motors,scene,createVehicleObstacleIndex,
   movieStops,movieById,filmObstacle,deloreanHome,deloreanStop,archiveViews,resetAirwolfMotion,
   holidayObstacle,modernHolidayObstacle,encinoOakGroundBlocked,losEncinosGroundBlocked,vanNuysAirport,
   imperialRooftop,imperialRooftopHeight,cartoonVehicleStops,URL,window:page,location,history,
@@ -119,7 +120,9 @@ function harness(saved=storage()){
  vm.createContext(ctx);vm.runInContext(program,ctx,{filename:'actual-vehicle-unlock-controllers.mjs'});
  ctx.cars.forEach((_car,slot)=>ctx.flow.showCar(slot));
  const away=()=>{[ctx.x,ctx.z]=plan.world([900,1200]);ctx.eyeY=ctx.y=0;ctx.viewId=null};away();
- const goals=['areas','interactions','props'].flatMap(group=>explorationCatalog[group].map(item=>[group,item.id]));let cursor=0;
+ // Include non-vehicle Easter eggs so this fixture can reach the new final
+ // 85% milestone without manufacturing any locked vehicle discovery credit.
+ const goals=['areas','interactions','props','eggs'].flatMap(group=>explorationCatalog[group].map(item=>[group,item.id]));let cursor=0;
  const earnTo=percent=>{
   while(progress.snapshot().percent<percent&&cursor<goals.length){progress.discover(...goals[cursor]);cursor++}
   assert(progress.snapshot().percent>=percent,'Fixture must earn its requested milestone');
@@ -157,10 +160,23 @@ assert.equal(fleetHomes.filter((_home,slot)=>h.motors.vehicleAt(slot).visible).l
 for(const slot of rewardSlots){Object.assign(h.ctx.cars[slot],driving.createDriveState(fleetHomes[slot]));h.flow.showCar(slot)}
 assertLocked(h);check('Fresh startup shows 42 available vehicles, including both rooftop cartoons, and keeps all 16 reward physics/render gates closed after resets');
 
+// Keep the opening mall visit quiet. The production controller must leave
+// reward meshes hidden and its announcement queue empty below ten percent.
+{
+ const quiet=harness();quiet.earnTo(9);quiet.flow.syncVehicleUnlocks();
+ assert.equal(quiet.progress.snapshot().percent,9);
+ assert.equal(quiet.announcements.length,0);assert.equal(quiet.ctx.pendingVehicleAnnouncements.size,0);
+ assert.equal(quiet.ctx.cars.filter(car=>car.available).length,42);assertLocked(quiet);
+ quiet.earnTo(10);quiet.flow.syncVehicleUnlocks();
+ assert.equal(quiet.announcements.length,1);assert.equal(quiet.announcements[0].id,'ecto-1');
+ assert.equal(quiet.announcements[0].percent,10);assert.equal(quiet.ctx.cars[rewardSlots[0]].available,true);
+ check('Actual startup stays quiet through nine percent and reveals only Ecto-1 at ten percent');
+}
+
 // A pending restart cannot discover its current scene, save new progress or
 // reveal/announce an earned vehicle while the old document is departing.
 {
- const reset=harness();reset.earnTo(5);reset.ctx.restartingGame=true;
+ const reset=harness();reset.earnTo(10);reset.ctx.restartingGame=true;
  const before={progress:reset.progress.snapshot(),saved:reset.saved.read(),cars:JSON.stringify(reset.ctx.cars),
   sample:reset.ctx.nextProgressSample,paint:reset.ctx.nextProgressPaint};
  let paints=0;reset.ctx.progressUI.render=()=>{paints++};
@@ -181,9 +197,10 @@ for(const slot of rewardSlots){
  const snapshot=h.progress.snapshot(),pose=JSON.stringify(h.ctx.cars[slot]);
  assert(h.flow.go(stopFor(slot),false),fleetHomes[slot].name+' locked bookmark has a clear reserved space');
  assertArrival(h,slot);assert.equal(JSON.stringify(h.ctx.cars[slot]),pose);assert.deepEqual(h.progress.snapshot(),snapshot);
+ assert.equal(h.notices.at(-1)[1],vehicleLocationHint(fleetHomes[slot].id),'Locked bookmark supplies this vehicle\'s actual landmark clue');
  assertLocked(h);
 }
-assert.equal(h.announcements.length,0);check('Sixteen locked bookmarks visit real curb spaces without granting, moving or entering vehicles');
+assert.equal(h.announcements.length,0);check('Sixteen locked bookmarks visit landmark parking and give matching clues without granting, moving or entering vehicles');
 h.away();
 for(let index=0;index<vehicleUnlockSteps.length;index++){
  const step=vehicleUnlockSteps[index],slot=rewardSlots[index];h.earnTo(step.percent);
@@ -198,7 +215,7 @@ for(let index=0;index<vehicleUnlockSteps.length;index++){
 assert.equal(h.ctx.cars.filter(car=>car.available).length,58);check('All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats');
 
 for(const slot of specialSlots){assert(h.flow.go(stopFor(slot),false),fleetHomes[slot].name+' unlocked bookmark succeeds');assertArrival(h,slot)}
-check('All twenty-two specialty bookmarks, including both rooftop cartoons and the twenty curb vehicles, reach their actual doors');
+check('All twenty-two specialty bookmarks, including both rooftop cartoons and twenty distributed vehicles, reach their actual doors');
 for(const stop of cartoonVehicleStops){
  const rooftop=harness(),slot=fleetHomes.findIndex(home=>home.id===stop.vehicleId);
  assert(rooftop.flow.go(stop),'The rooftop bookmark starts in the 1980s');
@@ -229,10 +246,10 @@ for(const kind of ['walker','car']){
  const blocker=occupied.ctx.cars[0],original={...blocker};
  if(kind==='walker'){[occupied.ctx.x,occupied.ctx.z]=plan.world([candidate.x,candidate.z]);occupied.ctx.y=occupied.ctx.eyeY=candidate.y}
  else{Object.assign(blocker,{x:candidate.x,z:candidate.z,y:candidate.y,yaw:candidate.yaw});occupied.flow.showCar(0)}
- occupied.earnTo(5);occupied.flow.syncVehicleUnlocks();
+ occupied.earnTo(10);occupied.flow.syncVehicleUnlocks();
  assert(occupied.progress.isVehicleUnlocked('ecto-1'));assert.equal(candidate.available,false);assert.equal(occupied.motors.vehicleAt(slot).visible,false);
  assert.equal(occupied.announcements.length,0,'An occupied empty space must not announce a vehicle before it appears');
- assert(occupied.ctx.pendingVehicleAnnouncements.has('ecto-1'),'The earned announcement waits for a clear curb space');
+ assert(occupied.ctx.pendingVehicleAnnouncements.has('ecto-1'),'The earned announcement waits for a clear parking space');
  occupied.flow.syncVehicleUnlocks();assert.equal(occupied.announcements.length,0);
  if(kind==='walker')occupied.away();else{Object.assign(blocker,original);occupied.flow.showCar(0)}
  occupied.flow.syncVehicleUnlocks();assert.equal(candidate.available,true);assert.equal(occupied.motors.vehicleAt(slot).visible,true);
@@ -242,7 +259,7 @@ for(const kind of ['walker','car']){
  check('Occupied '+kind+' space defers both the real vehicle and its announcement until clear, then announces once');
 }
 
-const eras=harness();eras.earnTo(5);eras.flow.syncVehicleUnlocks();eras.ctx.timeTravel=travel.unlockTimeTravel(eras.ctx.timeTravel);
+const eras=harness();eras.earnTo(10);eras.flow.syncVehicleUnlocks();eras.ctx.timeTravel=travel.unlockTimeTravel(eras.ctx.timeTravel);
 for(const era of ['photo','modern','brick']){
  for(const slot of rewardSlots.slice(1))eras.ctx.cars[slot].airborne=true;
  assert(eras.flow.changeFinish(era));assertLocked(eras);assert(eras.motors.vehicleAt(rewardSlots[0]).visible);
@@ -251,7 +268,7 @@ for(const era of ['photo','modern','brick']){
 }
 assert(eras.flow.changeFinish('wilderness'));
 for(let slot=0;slot<fleetHomes.length;slot++)assert.equal(eras.motors.vehicleAt(slot).visible,slot===eras.ctx.deloreanSlot);
-eras.earnTo(10);eras.flow.syncVehicleUnlocks();assert.equal(eras.motors.vehicleAt(rewardSlots[1]).visible,false,'A newly earned reward stays hidden in the 1880s');
+eras.earnTo(15);eras.flow.syncVehicleUnlocks();assert.equal(eras.motors.vehicleAt(rewardSlots[1]).visible,false,'A newly earned reward stays hidden in the 1880s');
 const wildernessSaved=eras.progress.snapshot();eras.elements.get('reset').onclick();assert.deepEqual(eras.progress.snapshot(),wildernessSaved);
 assert(eras.flow.changeFinish('photo'));assert(eras.motors.vehicleAt(rewardSlots[0]).visible&&eras.motors.vehicleAt(rewardSlots[1]).visible);assertLocked(eras);
 check('Actual era changes, wilderness travel, reset-view and find-car preserve earned and locked states');
@@ -280,7 +297,7 @@ check('The time-machine bookmark and actual cinema screen crossing arrive beside
  check('An occupied DeLorean curb preserves the moved car and takes the portal visitor to its real parked position');
 }
 {
- const blocked=harness();blocked.earnTo(80);blocked.flow.syncVehicleUnlocks();
+ const blocked=harness();blocked.earnTo(85);blocked.flow.syncVehicleUnlocks();
  const slot=blocked.ctx.deloreanSlot,timeCar=blocked.ctx.cars[slot],ordinary=blocked.ctx.cars[0],oldOrdinary={...ordinary};
  Object.assign(ordinary,{x:timeCar.x,z:timeCar.z,y:timeCar.y,yaw:timeCar.yaw});blocked.flow.showCar(0);
  Object.assign(timeCar,{x:oldOrdinary.x,z:oldOrdinary.z,y:oldOrdinary.y,yaw:oldOrdinary.yaw});blocked.flow.showCar(slot);
@@ -295,13 +312,13 @@ check('The time-machine bookmark and actual cinema screen crossing arrive beside
 }
 
 const catchupStore=storage(JSON.stringify({version:1,discovered:{areas:explorationCatalog.areas.map(area=>area.id)}}));
-const catchup=harness(catchupStore);catchup.flow.syncVehicleUnlocks();assert.equal(catchup.announcements.length,10);
+const catchup=harness(catchupStore);catchup.flow.syncVehicleUnlocks();assert.equal(catchup.announcements.length,9);
 const reloaded=harness(catchupStore);reloaded.flow.syncVehicleUnlocks();assert.equal(reloaded.announcements.length,0);
-check('Migrated saved progress immediately opens its ten earned vehicles and announcements do not replay on reload');
+check('Migrated saved progress opens its nine eligible rewards and announcements do not replay on reload');
 assert.deepEqual(await hashes(),before,'Controller or geometry sources changed during the focused flow check');
 globalThis.document=oldDocument;
-const result={release:165,status:'PASS',sourceFiles:before,checks:checks.length,details:checks,
- startup:{available:42,locked:16},milestones:16,lockedBookmarks:16,specialBookmarks:22,curbHomes:vehicleCurbSpots.length,
+const result={release:174,status:'PASS',sourceFiles:before,checks:checks.length,details:checks,
+ startup:{available:42,locked:16,firstRewardPercent:10,lastRewardPercent:85},milestones:16,lockedBookmarks:16,specialBookmarks:22,landmarkHomes:vehicleCurbSpots.length,
  actualControllers:names.concat('go','reset binding','find-car binding'),actualMotorcars:true,actualDrivingPhysics:true,
  limitations:['Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout.']};
 if(process.argv[2]){const output=path.resolve(process.argv[2]);await mkdir(path.dirname(output),{recursive:true});await writeFile(output,JSON.stringify(result,null,2)+'\n')}
