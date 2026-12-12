@@ -90,7 +90,7 @@ assert(one('progress-new-game-confirmation').hidden,'Destructive confirmation st
 assert.equal(one('progress-new-game-heading').textContent,'Start a new game?');
 assert.equal(one('progress-new-game-open').textContent,'Reset game');
 assert.equal(one('progress-new-game-description').textContent,'This will erase your exploration progress, discoveries, collectibles, and earned vehicle unlocks in this browser. You will restart in the 1980s. This cannot be undone.');
-assert.equal(one('progress-new-game-note').textContent,'Arcade records and scenery damage will also reset. Your sound, graphics, and touch-control settings will be kept.');
+assert.equal(one('progress-new-game-note').textContent,'Arcade records and scenery damage will also reset. Sound will start on. Your graphics and touch-control settings will be kept.');
 assert.equal(typeof ui.cancelNewGame,'function','The controller can disarm confirmation when switching panels');
 assert(!all().some(node=>['checkbox','switch'].includes(node.getAttribute('role'))),'Read-only progress is not presented as an interactive checkbox');
 assert.equal(one('progress-lead').textContent,'Visit places and try the things you find. Every goal counts once.');

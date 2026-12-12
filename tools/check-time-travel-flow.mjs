@@ -31,6 +31,7 @@ import {getDirectoryPlaces,directoryMapPlaces} from '../dist/curated-directory.m
 import {createExplorationProgress} from '../dist/exploration-progress.mjs';
 import {explorationCatalog} from '../dist/exploration-catalog.mjs';
 import {northGarageBounds} from '../dist/north-parking.mjs';
+import {robinsonsStairs} from '../dist/robinsons-stairs-plan.mjs';
 import {venturaCenterZ,hayvenhurstRoad} from '../dist/road-grid.mjs';
 import {valleyTributes} from '../dist/valley-tributes.mjs';
 import {insideTowerRecords} from '../dist/tower-records-plan.mjs';
@@ -217,7 +218,7 @@ function harness(){
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,vehicleSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
   encinoOakGroundBlocked,encinoOakModel:null,losEncinosPark,losEncinosParkContains,losEncinosGroundBlocked,losEncinosCeiling,
-  airportHouse,airportHouseCeiling,twentyVideoCeiling,ranchCeiling,endHouseCeiling,
+  airportHouse,airportHouseCeiling,twentyVideoCeiling,ranchCeiling,endHouseCeiling,robinsonsStairs,
   camera:new T.PerspectiveCamera(69,4/3,.14,2250),pointer:null,strafeMouse:false,lookGesture:createLookGesture(),lookDelta,touchLookSettings:{invertTouch:()=>false},
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,setHudProperty,setHudAttribute,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,vehicleObstacles,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,

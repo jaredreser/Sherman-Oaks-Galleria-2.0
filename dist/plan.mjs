@@ -4,6 +4,7 @@ import {boothView,boothFurniture} from './window-booth.mjs';
 import {makeAuditoriumPlan} from './auditorium.mjs';
 import {mayDoor,northGarageHeight} from './north-parking.mjs';
 import {northLinkHeight,mallFloorRise} from './north-garage-stairs.mjs';
+import {robinsonsStairHeight} from './robinsons-stairs-plan.mjs';
 import {lowerPlazaHeight,lowerPlaces,onParkingDrive,lowerParking} from './lower-plaza-plan.mjs';
 import {historyWallStop} from './history-wall.mjs';
 import {arcadeGamesForEra} from './arcade-art.mjs';
@@ -536,6 +537,8 @@ export function baseHeightAt(x,z,previous,liftY=0,openTunnel=false,modern=false)
  if(garage!==undefined)return garage;
  const lower=lowerPlazaHeight(x,z,previous,RISE);
  if(lower!==undefined)return lower;
+ const robinsons=robinsonsStairHeight(x,z,previous);
+ if(robinsons!==undefined)return robinsons;
  const [ax,az]=escalatorEnds[0],[bx,bz]=escalatorEnds[1],dx=bx-ax,dz=bz-az,d2=dx*dx+dz*dz;
  const u=((x-ax)*dx+(z-az)*dz)/d2,offset=Math.abs((x-ax)*dz-(z-az)*dx)/Math.sqrt(d2);
  if(u>=0&&u<=1&&offset<1.85){

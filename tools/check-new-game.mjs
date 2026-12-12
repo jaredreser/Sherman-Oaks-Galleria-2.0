@@ -11,6 +11,7 @@ import {createWorldDamage,WORLD_DAMAGE_STORAGE_KEY} from '../dist/world-damage.m
 import {createTimeTravelState} from '../dist/time-travel.mjs';
 import {fleetHomes,createDriveState} from '../dist/driving.mjs';
 import {vehicleUnlockSteps} from '../dist/vehicle-unlocks.mjs';
+import {createMallSound} from '../dist/mall-sound.mjs';
 
 const preferences={sound:{enabled:false,paused:true,trackIndex:3},graphics:'performance',touchLook:'drag'};
 const initialURL='https://example.test/?finish=2000s&time=retrowave&campaign=friend#time-machine';
@@ -121,8 +122,23 @@ function fixture({failure=null}={}){
  await new Promise(resolve=>setTimeout(resolve,20));
  for(const key of GAMEPLAY_STORAGE_KEYS)assert.equal(f.storage.getItem(key),null,'Delayed save remains suspended: '+key);
  assert.deepEqual(originalSnapshot(f.storage),unrelated);
- assert.deepEqual(consumeNewGamePreferences(f.history),preferences);
+ const restoredPreferences=consumeNewGamePreferences(f.history);
+ assert.deepEqual(restoredPreferences,{...preferences,sound:{enabled:true,paused:false,trackIndex:preferences.sound.trackIndex}});
  assert.deepEqual(f.history.state,{referrer:'visitor-guide'});
+ // Exercise the new document's real sound initialization. Previously saved
+ // mute and cassette pause must not silence a fresh game or its next reload.
+ const previousWindow=globalThis.window;
+ try{
+  globalThis.window={localStorage:f.storage};
+  const player={dataset:{tracks:'one two three four'},paused:true,addEventListener(){},
+   play(){this.paused=false;return Promise.resolve()},pause(){this.paused=true}};
+  const sound=createMallSound(player,{initialState:restoredPreferences.sound});
+  assert.equal(sound.enabled,true);assert.equal(sound.musicPaused,false);assert.equal(player.muted,false);
+  assert.equal(player.paused,true,'Playback still waits for the first permitted user interaction');
+  assert.equal(f.storage.getItem('galleria-sound-muted'),'0','Successful restart replaces the old mute preference');
+  sound.start();assert.equal(player.paused,false);assert.equal(player.src,'four','The selected soundtrack is preserved');
+  assert.equal(createMallSound(player).enabled,true,'An ordinary refresh after reset still starts with sound enabled');
+ }finally{if(previousWindow===undefined)delete globalThis.window;else globalThis.window=previousWindow}
  const fresh=createExplorationProgress({catalog:explorationCatalog,storage:f.storage});
  assert.equal(fresh.snapshot().totalFound,0);assert.equal(fresh.snapshot().percent,0);assert.deepEqual(fresh.snapshot().unlockedVehicles,[]);
  const cars=fleetHomes.map(home=>({...createDriveState(home),available:fresh.isVehicleUnlocked(home.id||(home.profile==='DeLorean'?'delorean':null))}));
@@ -137,6 +153,7 @@ for(const failure of ['storage','history','reload']){
  const result=f.ctx.start();assert.equal(result.ok,false,failure);assert.equal(f.ctx.restartingGame,false);
  assert.equal(f.reloads,failure==='reload'?1:0,'A failed preparation never navigates');
  assert.equal(f.location.href,initialURL);assert.deepEqual(f.history.state,oldState);
+ for(const [key,value] of Object.entries(unrelated))assert.equal(f.storage.getItem(key),value,'Failed restart preserves preferences: '+key);
  assert.equal(f.storage.getItem('galleria.felix-pinball.best'),'2500','The score finalized on arcade close survives rollback');
  for(const key of GAMEPLAY_STORAGE_KEYS)assert.notEqual(f.storage.getItem(key),null,'Saved game restored: '+key);
  for(const id of oldDiscoveries.areas)assert(f.progress.has('areas',id));
@@ -146,4 +163,4 @@ for(const failure of ['storage','history','reload']){
  f.worldDamage.setEra('brick');f.worldDamage.carveSegment({...pose,z:240},{...pose,x:160,z:240},body);
  assert(f.worldDamage.flush(),'A failed restart releases the damage save lock');f.worldDamage.dispose();
 }
-console.log('New game passed: scoped four-key clear, raw rollback, storage/history/reload failures, one-shot preferences, unchanged unrelated data, arcade-close ordering, duplicate protection, suppressed delayed/unload saves, 1980s/day arrival, clean discoveries, forty-two available vehicles and sixteen locked rewards, all-era scenery and time-travel reset.');
+console.log('New game passed: scoped four-key clear, raw rollback, storage/history/reload failures with preferences intact, one-shot graphics/touch/track handoff, sound on and unpaused after reset and reload, gesture-started playback, unchanged unrelated data, arcade-close ordering, duplicate protection, suppressed delayed/unload saves, 1980s/day arrival, clean discoveries, forty-two available vehicles and sixteen locked rewards, all-era scenery and time-travel reset.');

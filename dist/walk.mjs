@@ -85,6 +85,7 @@ import {createRampModel} from './vehicle-ramp.mjs';
 import {createMotorcars} from './motorcars.mjs';
 import {northGarageBounds,northRoofLaunch} from './north-parking.mjs';
 import {northStair} from './north-garage-stairs.mjs';
+import {robinsonsStairs} from './robinsons-stairs-plan.mjs';
 import {createMallSound} from './mall-sound.mjs';
 import {createBikeTrip,createBikeModel} from './bike-trip.mjs';
 import {renderHistory} from './history-reader.mjs';
@@ -1305,6 +1306,7 @@ function updateLabels(){
  else if(y<-.05&&onParkingDrive(gx,gz))name=onSepulvedaParking(gx,gz)?'Sepulveda parking entrance':'Galleria Lane parking entrance';
  else if(y<-.05&&!outside)name=y> -RISE+.2?'Lower Plaza escalator':inRect(gx,gz,lowerRestaurant)?'P. Eye McFly’s restaurant':inRect(gx,gz,lowerParking)?'Lower Plaza parking':'Lower Plaza';
  else if(outside)name=Math.abs(y)<.34&&insideCornerOffice(gx,gz)?'Corner offices · Lobby':site&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<12?site.name:streetLocation(gx,gz);
+ else if(inside(gx,gz,robinsonsStairs.cutout)&&y>=0&&y<=2*RISE+.1)name='Robinson’s stairs';
  else if(f===0&&gz>=376)name=site?.id==='robinsons-counters'&&Math.hypot(site.p[0]-gx,site.p[1]-gz)<22?site.name:'Robinson’s';
  else if(inRect(gx,gz,mayFootprint))name=f===0?'May Co.':'May Co. · north parking passage';
  else if(inCabin(gx,gz))name='Glass elevator';
@@ -1746,7 +1748,7 @@ function startNewGame(){
   resumeProgress=progress.suspendPersistence();
   resumeDamage=worldDamage.suspendPersistence();
   historyChange=prepareNewGameHistory({history:window.history,href:window.location.href,preferences:{
-   sound:{enabled:sound.enabled,paused:sound.musicPaused,trackIndex:sound.trackIndex},
+   sound:{enabled:true,paused:false,trackIndex:sound.trackIndex},
    graphics:graphicsSettings.profile().id,touchLook:touchLookSettings.mode()
   }});
   if(!historyChange.ok)throw new Error('Could not prepare the new game.');

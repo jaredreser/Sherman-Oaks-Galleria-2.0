@@ -37,6 +37,8 @@ import {buildCanyonCabinet} from './canyon-cabinet.mjs';
 import {buildFelixPinballCabinet} from './felix-pinball-cabinet.mjs';
 import {buildTimeOutRoom} from './time-out-room.mjs';
 import {buildExterior} from './exterior.mjs';
+import {robinsonsStairs} from './robinsons-stairs-plan.mjs';
+import {buildRobinsonsStairs} from './robinsons-stairs.mjs';
 import {isHayvenhurstRevealed,setHayvenhurstRevealed as setHayvenhurstRevealState} from './hayvenhurst-reveal.mjs';
 import {createValleyTributes} from './valley-tributes.mjs';
 import {buildBillboards} from './billboards.mjs';
@@ -270,7 +272,7 @@ export function buildMall(worldScene) {
   panel(a,b,y,height+.075,.065,black);
   mountedSignFace(rack.point(.5-half,.215),rack.point(.5+half,.215),y,height,face);
  }
- function storefrontSign(point,w,base,id,name,era='photo'){
+ function storefrontSign(point,w,base,id,name,era='photo',faceType){
   if(id===144){
    const width=Math.min(w*.78,4.1),half=width/(2*w),height=Math.min(.56,width/4.1);
    const left=.5-half,right=.5+half,y=base+3.84;
@@ -293,7 +295,7 @@ export function buildMall(worldScene) {
   panel(point(.015,.02),point(.985,.02),y,1.06,.15,woodwork?wood:frame);
   const lo=.5-half,hi=.5+half;
   panel(point(lo,.151),point(hi,.151),y,height+.055,.21,frame);
-  const face=mountedLettering(point(lo,.262),point(hi,.262),y,height,id,name,undefined,era);
+  const face=mountedLettering(point(lo,.262),point(hi,.262),y,height,id,name,faceType,era);
   storefrontBrandFaces.set(id+':'+era,face);
   const angle=-Math.atan2(point(1)[1]-point(0)[1],point(1)[0]-point(0)[0]);
   if(woodwork||finish==='rivets'){
@@ -354,7 +356,7 @@ export function buildMall(worldScene) {
    const a=point(0),c=point(1);
    const id=b.ids[i],wall=b.renovatedFoodBank?courtStone:palette[id%palette.length],isArc=isArcadeBlock(b);
    const mainSign=(b.signFaces?.[id]??longest.get(id))===i;
-   const {signId,facadeId,menuId,menuWidth}=resolveStorefrontPresentation(b,i,era||'photo',mainSign);
+   const {signId,facadeId,menuId,menuWidth,signRange,faceType}=resolveStorefrontPresentation(b,i,era||'photo',mainSign);
    const name=signId===null?'':suiteName(signId,era||'photo');
    const changing=hasStockEraChange(id)||hasTenantEraChange(id)||hasWindowEraChange(id);
    // Suite 251's east face is a window opening in the perimeter wall.
@@ -449,17 +451,20 @@ export function buildMall(worldScene) {
     panel(point(windows[0][1],-.15),point(windows[1][0],-.15),base+3.2,.09,.13,brass);
     box(point(.5,-1.35),base+RISE-.44,.68,.08,.44,glow);
    }
-   // One principal wordmark per tenant, including storefronts that turn a corner.
+   // Retain one principal wordmark, with explicitly bounded return labels
+   // where another public approach cannot see the principal frontage.
    if(signId!==null && (name||suiteName(signId,'brick')) && signId!==350 && w>1.7){
+    const signPoint=signRange?(u,depth=0)=>point(signRange[0]+u*(signRange[1]-signRange[0]),depth):point;
+    const signWidth=signRange?w*(signRange[1]-signRange[0]):w;
     if(era){
      if(name){
-      if(era==='brick'&&signId===390)appendedOriginalSigns.push(()=>storefrontSign(point,w,base,signId,name,era));
-      else storefrontSign(point,w,base,signId,name,era);
+      if(era==='brick'&&signId===390)appendedOriginalSigns.push(()=>storefrontSign(signPoint,signWidth,base,signId,name,era,faceType));
+      else storefrontSign(signPoint,signWidth,base,signId,name,era,faceType);
      }
     }else if(hasTenantEraChange(signId)){
-     if(suiteName(signId,'brick'))variant(original,()=>storefrontSign(point,w,base,signId,suiteName(signId,'brick'),'brick'));
-     if(name)variant(renovated,()=>storefrontSign(point,w,base,signId,name,'photo'));
-    }else storefrontSign(point,w,base,signId,name);
+     if(suiteName(signId,'brick'))variant(original,()=>storefrontSign(signPoint,signWidth,base,signId,suiteName(signId,'brick'),'brick',faceType));
+     if(name)variant(renovated,()=>storefrontSign(signPoint,signWidth,base,signId,name,'photo',faceType));
+    }else storefrontSign(signPoint,signWidth,base,signId,name,'photo',faceType);
     if(level===0 && [125,138,142,130].includes(signId))variant(renovated,()=>{
      panel(point(.12,.22),point(.88,.22),base+3.23,.045,.045,neon);
      panel(point(.17,.21),point(.83,.21),base+3.14,.035,.04,neon);
@@ -487,7 +492,7 @@ export function buildMall(worldScene) {
   if(floorTrimEdges.length)floorTrimPolygons[level].push(...joinedFloorTrim(floorTrimEdges,SCALE));
  }
  for(let f=0;f<3;f++){
-  const y=f*RISE,cut=f?[holes[f]]:[];
+  const y=f*RISE,cut=f?[holes[f],robinsonsStairs.cutout]:[];
   if(f){
    variant(original,()=>shape(outer[f],cut,y,redCarpet));
    variant(renovated,()=>shape(outer[f],cut,y,tiles));
@@ -1164,6 +1169,7 @@ export function buildMall(worldScene) {
   // Replace the old parking-side instruction at the same doorway.
   sign([147.3,262.40],[160.7,262.40],-RISE+3.12,.66,'STREET EXIT VIA PARKING RAMP',1);
  });
+ buildRobinsonsStairs({box,panel,beam,shape,sign,SCALE,stairMat,cream,trim,brass,wood});
  atlasTex.needsUpdate=true;
  const earlyGroup=cacheStaticTransform(new T.Group()),photoGroup=cacheStaticTransform(new T.Group());scene.add(earlyGroup,photoGroup);
  earlyGroup.name='1980s interiors and storefronts';photoGroup.name='1990s interiors and storefronts';

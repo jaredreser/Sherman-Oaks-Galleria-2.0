@@ -31,12 +31,13 @@ for(const era of ['brick','photo'])for(const [level,rows] of blocksForEra(era).e
   for(const [lo,hi] of face.windows){
    const point=(u,depth=0)=>face.point(lo+(hi-lo)*u,depth),length=face.w*(hi-lo),a=point(0),b=point(1);
    const key=[era,id,level,index,lo].join(':');
-   sections.push({key,era,id,level,index,lo,hi,point,length,spans:Math.max(1,Math.ceil(length/2.5)),yaw:-Math.atan2(b[1]-a[1],b[0]-a[0]),base:level*RISE});
+   sections.push({key,era,id,level,index,lo,hi,point,length,preferred:index===(block.signFaces?.[id]??block.ids.indexOf(id)),
+    spans:Math.max(1,Math.ceil(length/2.5)),yaw:-Math.atan2(b[1]-a[1],b[0]-a[0]),base:level*RISE});
   }
  }
 }
 const identity=item=>item.artist.toLocaleLowerCase()+'|'+item.name.toLocaleLowerCase();
-let active,draws=0;
+let active,draws=0;const printedSizes=new Map();
 const at=(p,y)=>{const [x,z]=world(p);return new T.Vector3(x,y,z)};
 const add=(geometry,material,position,rotation,scale)=>{
  const texture=material.map;if(!texture)return;
@@ -65,6 +66,9 @@ function render(displays,order){
   const {id,era,point,length,spans,yaw,base,lo}=section;
   assert.equal(displays.window(id,point,length,spans,yaw,base,lo,era),true);
   assert.equal(active.length,spans,'Each music pane needs one complete printed front');
+  const sizes=active.map(({scale})=>[scale.x,scale.y]);
+  if(printedSizes.has(section.key))assert.deepEqual(sizes,printedSizes.get(section.key),'Poster sizes must also be stable across render order');
+  else printedSizes.set(section.key,sizes);
   const items=active.map(({item,scale})=>{
    assert(stockFor(id,era).items.includes(item.sourceItem||item),'Window must use its existing era collection');
    assert(Math.abs(scale.x/scale.y-item.size[0]/item.size[1])<1e-6,'Package proportions must remain intact');
@@ -73,7 +77,8 @@ function render(displays,order){
     assert(item.windowAlbum&&!item.musicPackage,'All Sam Goody window displays use the cover alone');
     assert.equal(item.format,'album cover poster');
     assert(Math.abs(scale.x-scale.y)<1e-6,'All album fronts must be square without packaging graphics');
-    assert(Math.abs(scale.y-Math.min(2.16,.82*length/spans))<1e-6,'Restore the full safe display size');
+    const expected=Math.min(section.preferred?1.1439:Infinity,2.16,.82*length/spans);
+    assert(Math.abs(scale.y-expected)<1e-6,'Front albums match the existing side size; other frontages retain their safe fit');
    }
    return item;
   });
@@ -91,7 +96,8 @@ for(const section of sections)for(const result of [reverse,mixed,repeated])
 const stores=[];
 for(const key of new Set(sections.map(s=>s.era+':'+s.id))){
  const matching=sections.filter(s=>s.era+':'+s.id===key),era=matching[0].era,id=matching[0].id;
- const entries=matching.flatMap(section=>forward.get(section.key).map((item,pane)=>({frontage:section.index,side:section.lo,pane,artist:item.artist,title:item.name,format:item.format,identity:identity(item)})));
+ const entries=matching.flatMap(section=>forward.get(section.key).map((item,pane)=>({frontage:section.index,preferred:section.preferred,side:section.lo,pane,
+  artist:item.artist,title:item.name,format:item.format,identity:identity(item),size:printedSizes.get(section.key)[pane]})));
  assert.equal(new Set(entries.map(e=>e.identity)).size,entries.length,key+' repeats an album across its outside windows');
  const selected=matching.flatMap(section=>forward.get(section.key));
  if(id===375){
@@ -99,6 +105,14 @@ for(const key of new Set(sections.map(s=>s.era+':'+s.id))){
   assert(selected.every(item=>item.windowAlbum&&item.format==='album cover poster'));
   if(era==='brick')assert(selected.every(item=>['vinyl LP','cassette'].includes(item.sourceItem.format)));
   else assert(selected.every(item=>item.sourceItem.format==='CD'));
+  const referenceNames=era==='brick'?['Thriller','Purple Rain']:['Millennium','Spice'];
+  const references=entries.filter(entry=>referenceNames.includes(entry.title)),fronts=entries.filter(entry=>entry.preferred);
+  assert.equal(references.length,2);assert.equal(fronts.length,4);
+  for(const reference of references){
+   assert(!reference.preferred,'The requested reference albums remain on the side frontage');
+   assert(Math.abs(reference.size[0]-1.1439)<1e-6&&Math.abs(reference.size[1]-1.1439)<1e-6,'Reference side albums retain their physical size');
+   for(const front of fronts)assert(front.size.every((n,i)=>Math.abs(n-reference.size[i])<1e-6),'Actual front geometry must match both reference side covers');
+  }
  }
  stores.push({era,id,frontages:new Set(matching.map(s=>s.index)).size,windows:matching.length,panes:entries.length,uniqueAlbums:entries.length,entries});
 }

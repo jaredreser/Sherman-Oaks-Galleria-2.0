@@ -16,7 +16,12 @@ export function createMallSound(player,{initialState}={}){
  const preference='galleria-sound-muted';
  let enabled=true;
  try{enabled=window.localStorage.getItem(preference)!=='1'}catch{}
- if(typeof initialState?.enabled==='boolean')enabled=initialState.enabled;
+ if(typeof initialState?.enabled==='boolean'){
+  enabled=initialState.enabled;
+  // A completed new game turns sound back on. Save that preference only
+  // after the restart, so an ordinary later refresh cannot revive old mute.
+  try{window.localStorage.setItem(preference,enabled?'0':'1')}catch{}
+ }
  let context,master,note=0,nextCall=0,track=Number.isInteger(initialState?.trackIndex)&&initialState.trackIndex>=0&&initialState.trackIndex<tracks.length?initialState.trackIndex:0,
   loaded=false,failures=0,pending=null,musicPaused=initialState?.paused===true;
  player.muted=!enabled;

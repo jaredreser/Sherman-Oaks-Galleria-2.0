@@ -39,7 +39,7 @@ function createNewGameControls({content,element,onStartNewGame}){
  const heading=element('h3','progress-new-game-heading','Start a new game?');heading.id='progress-new-game-heading';
  const description=element('p','progress-new-game-description','This will erase your exploration progress, discoveries, collectibles, and earned vehicle unlocks in this browser. You will restart in the 1980s. This cannot be undone.');
  description.id='progress-new-game-description';
- const note=element('p','progress-new-game-note','Arcade records and scenery damage will also reset. Your sound, graphics, and touch-control settings will be kept.');
+ const note=element('p','progress-new-game-note','Arcade records and scenery damage will also reset. Sound will start on. Your graphics and touch-control settings will be kept.');
  note.id='progress-new-game-note';
  const error=element('p','progress-new-game-error');error.hidden=true;error.setAttribute('role','alert');
  const actions=element('div','progress-new-game-actions');

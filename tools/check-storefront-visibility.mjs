@@ -14,6 +14,7 @@ import {foodCourtTenants90} from '../dist/food-court-tenants-1990s.mjs';
 
 const {blocks,blocksForEra,retailRooms,retailRoomActive,places,heightAt,inside,world,SCALE,RISE}=plan;
 const eras=['brick','photo'];
+const neighborsOnly=process.argv.includes('--chipyard-neighbors');
 const sourceFiles=['architecture.mjs','plan.mjs','storefront-sign-placement.mjs','retail-tenants.mjs','shop-signs.mjs','food-signs-1980s.mjs','renovated-food-court-plan.mjs','food-court-tenants-1990s.mjs','time-out-room.mjs'];
 const digest=value=>createHash('sha256').update(value).digest('hex');
 const sourceHashes=Object.fromEntries(sourceFiles.map(file=>[file,digest(readFileSync(new URL('../dist/'+file,import.meta.url)))]));
@@ -87,6 +88,19 @@ for(const [id,level,width,rear] of [[133,0,6.24,5.2],[380,1,4.62,4.65]]){
  roomResults.push({id,level,width,footprintDepth:rear-.94,doorway,sideClearance:(room.front.w-width)/2});
 }
 
+// The added label occupies the upper fascia, not the narrow phone alcove or
+// either neighboring shop entrance. Keep those actual floor routes usable.
+const neighborWalkStart=walkingSamples;
+for(const era of eras){
+ const routes=[[[114,172],[102,171],[90,184],[74,190.5]],[[90,184],[83,191],[83,196]]];
+ for(const id of [391,392]){
+  const room=retailRooms.find(r=>r.id===id),outside=places.find(p=>p.id===room.slug);
+  routes.push([[90,184],[82,190],outside.p,room.front.point(.5,.55),room.view.p,room.pos(0,-2.65)]);
+ }
+ for(const route of routes)for(let i=1;i<route.length;i++)clearSegment(route[i-1],route[i],2,era,'Chipyard neighboring alcove');
+}
+const neighborWalkingSamples=walkingSamples-neighborWalkStart;
+
 // Print adapters do not replace geometry or controller behavior. Existing
 // remote billboard images are irrelevant to this indoor, synchronous check.
 let canvasCount=0;
@@ -123,10 +137,16 @@ const primary=(id,era)=>{
  const matches=visibleSigns(era).filter(s=>s.id===id&&s.faceType==='wordmark');
  assert.equal(matches.length,1,`${era} suite ${id} has exactly one visible primary wordmark`);return matches[0];
 };
+const alcoveReturn=era=>{
+ const matches=visibleSigns(era).filter(s=>s.id===354&&s.faceType==='return-wordmark');
+ assert.equal(matches.length,1,`${era} Hallmark has one secondary alcove label`);
+ return matches[0];
+};
 const foodCounts={};
 for(const era of eras){
  const ids=era==='brick'?[...foodSignSuites80]:Object.keys(foodCourtTenants90).map(Number);
- assert.equal(ids.length,era==='brick'?17:13,era+' food brand catalogue count');
+ // California Crisp's former later bay is already part of the expanded Sam Goody.
+ assert.equal(ids.length,era==='brick'?17:12,era+' food brand catalogue count');
  assert.equal(new Set(ids).size,ids.length,'Food identities are unique');
  for(const id of ids)primary(id,era);foodCounts[era]=ids.length;
  for(const id of [354,364,141,133,380,230,129])primary(id,era);
@@ -139,6 +159,12 @@ for(const id of [353,355,367])assert.equal(visibleSigns('photo').filter(s=>s.id=
 assert.equal(primary(141,'brick').name,'Helen Grace Chocolates');
 assert.equal(primary(141,'photo').name,'Swiss Jewelers');
 for(const id of [354,364,133,380,230,129])assert.strictEqual(primary(id,'brick'),primary(id,'photo'),id+' uses one shared physical sign');
+const hallmarkReturn=alcoveReturn('brick');
+assert.strictEqual(hallmarkReturn,alcoveReturn('photo'),'The alcove Hallmark label is shared by both classic eras');
+assert.equal(hallmarkReturn.name,plan.suiteName(354,'brick'),'The blank return belongs to the retained Hallmark tenant');
+assert(hallmarkReturn.start[0]<91&&hallmarkReturn.end[0]<91,'The label faces the public west alcove');
+assert(hallmarkReturn.start[1]<199&&hallmarkReturn.end[1]>192,'The label stays on the exposed return and clears Things Remembered');
+assert(hallmarkReturn.width>1.7&&hallmarkReturn.width<2,'The return label fits its short public frontage');
 const dans=primary(359,'brick'),dansMenu=visibleSigns('brick').find(s=>s.id===359&&s.faceType==='counter-menu');
 near(dansMenu.width,2.6509078633554957,'Mexican Dan’s relocated menu keeps its original width');
 const midpoint=s=>s.start.map((v,i)=>(v+s.end[i])/2);
@@ -150,6 +176,11 @@ near(distance(midpoint(dans),midpoint(dansMenu)),1.902,'Mexican Dan’s menu fol
 // actual stair approach, where the user requested the labels to be readable.
 const visibilityCases=[
  {id:354,level:2,p:[123,216.2],label:'theatre-side central balcony',eras},
+ {id:354,level:2,p:[83,191],label:'Chipyard west alcove approach',returnSign:true,eras},
+ {id:354,level:2,p:[83,196],label:'Things Remembered side of the alcove',returnSign:true,eras},
+ {id:352,level:2,p:[122,205],label:'Chipyard main frontage',eras},
+ {id:391,level:2,p:[75,192],label:'Sunglass Hut alcove frontage',eras},
+ {id:392,level:2,p:[86,192],label:'Things Remembered alcove frontage',eras},
  {id:364,level:2,p:[142,191],label:'central court overlook',eras},
  {id:141,level:0,p:[162,201],label:'central stair approach',eras},
  {id:133,level:0,p:[162,201],label:'central stair approach',eras},
@@ -181,10 +212,10 @@ let physicalStockTriangles=0;
 for(const era of eras){
  model.setFinish(era==='photo');scene.updateMatrixWorld(true);
  const meshes=[];mall.traverseVisible(node=>{if(node.isMesh&&materials(node).some(opaque))meshes.push(node)});
- for(const item of visibilityCases.filter(item=>item.eras.includes(era))){
+ for(const item of visibilityCases.filter(item=>item.eras.includes(era)&&(!neighborsOnly||[352,354,391,392].includes(item.id)))){
   assert(supported(item.p,item.level,era),item.label+' is a real supported public arrival in '+era);
   assert(!blocksForEra(era)[item.level].some(b=>inside(...item.p,b.poly)),item.label+' must be in public circulation');
-  const sign=primary(item.id,era),a=at(sign.start,sign.y),b=at(sign.end,sign.y),center=a.clone().add(b).multiplyScalar(.5);
+  const sign=item.returnSign?alcoveReturn(era):primary(item.id,era),a=at(sign.start,sign.y),b=at(sign.end,sign.y),center=a.clone().add(b).multiplyScalar(.5);
   near(sign.y,item.level*RISE+3.84,item.id+' sign stays on its intended floor');
   const eye=at(item.p,item.level*RISE+1.64),tangent=b.clone().sub(a).normalize(),normal=new T.Vector3(-tangent.z,0,tangent.x);
   const toward=eye.clone().sub(center);toward.y=0;toward.normalize();
@@ -202,7 +233,7 @@ for(const era of eras){
   }
   rayResults.push({era,id:item.id,view:item.label,position:item.p,facingCosine:facing,clearSamples:clear});
  }
- if(era==='photo'){
+ if(era==='photo'&&!neighborsOnly){
   // Time-Out uses its own clock-sign graphic rather than the shop atlas.
   // Trace the actual entrance artwork from two public dining-room views.
   const {portal}=plan.arcadeForEra(era);
@@ -255,8 +286,8 @@ for(const era of eras){
  console.log(`${era}: ${rayResults.filter(r=>r.era===era).length} storefront views passed actual opaque-triangle rays.`);
 }
 for(const file of sourceFiles)assert.equal(digest(readFileSync(new URL('../dist/'+file,import.meta.url))),sourceHashes[file],file+' changed during the check');
-const report={status:'PASS',foodCounts,allocations:signs.length,letteringSheets:new Set(signs.map(s=>s.mat.map)).size,
- rooms:roomResults,roomFootprintSamples,walkingSamples,rackSamples,oldRackSamples,physicalStockTriangles,
+const report={status:'PASS',scope:neighborsOnly?'Chipyard and adjacent tenants':'all storefront fixtures',foodCounts,allocations:signs.length,letteringSheets:new Set(signs.map(s=>s.mat.map)).size,
+ rooms:roomResults,roomFootprintSamples,walkingSamples,neighborWalkingSamples,rackSamples,oldRackSamples,physicalStockTriangles,
  visibility:rayResults,raySamples:rayResults.reduce((sum,r)=>sum+r.clearSamples,0),canvasCount,sourceHashes,
  method:'Production mounted-lettering allocations and opaque Three.js triangle intersections; translucent glass and alpha-cutout foliage excluded. Walking and shelf collisions use the production heightAt and room selectors. This does not rasterize sign artwork or measure browser GPU performance.'};
 const reportIndex=process.argv.indexOf('--report');

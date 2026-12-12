@@ -31,11 +31,14 @@ function albumWindowItem(item){
 }
 // Separate promotional art from actual merchandise. Full size means the
 // original pre-171 safe cavity fit, not a blanket enlargement of all goods.
-export function fitStoreWindowItem(id,item,paneWidth){
- const full=id===106||item.windowAlbum;
+export function fitStoreWindowItem(id,item,paneWidth,{preferred=false}={}){
  const poster=id===144||([238,380].includes(id)&&!!(item.windowPoster||item.coverArt)&&!item.model);
+ const full=id===106||item.windowAlbum||id===380&&poster;
  if(full||poster){
-  const fitted=fitWindowItem(item,paneWidth);
+  // The signed Sam Goody front matches the existing 1.1439 m side albums
+  // (Thriller/Purple Rain and Millennium/Spice). Side frontages keep their fit.
+  const maxScale=id===375&&item.windowAlbum&&preferred?1.1439:Infinity;
+  const fitted=fitWindowItem(item,paneWidth,maxScale);
   return full?fitted:fitWindowItem(item,paneWidth,fitted.scale*.8);
  }
  return fitWindowItem(item,paneWidth,1);
@@ -96,9 +99,9 @@ export function getWindowSelections(finish='photo'){
  windowSelections.set(era,{rows,byPane:new Map(rows.map(row=>[row.key,row]))});return rows;
 }
 
-function selectedWindowItem(id,finish,point,base){
+function selectedWindow(id,finish,point,base){
  const era=classicEra(finish);getWindowSelections(era);
- return windowSelections.get(era).byPane.get(paneKey(id,point,base))?.item;
+ return windowSelections.get(era).byPane.get(paneKey(id,point,base));
 }
 
 // Window merchandise, shelf fronts and browsing share illustrations and supplied photos.
@@ -197,13 +200,13 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
   const stock=stockFor(id,finish);if(!stock)return false;
   const rack={point,length,yaw};
   for(let i=0;i<spans;i++){
-   const selected=selectedWindowItem(id,finish,point((i+.5)/spans),base);
+   const selection=selectedWindow(id,finish,point((i+.5)/spans),base),selected=selection?.item;
    if(!selected)continue;
    const item=id===106?getToyWindowFigure(selected):selected;
-   // KB figures and Sam Goody album posters fill the safe window cavity.
-   // Comic City, Radio Shack and Software Etc. printed features use 80%
-   // of that fit. All other merchandise stays at its normal size or smaller.
-   const fit=fitStoreWindowItem(id,item,length/spans);
+   // Radio Shack posters and KB figures fill the safe cavity. Sam Goody's
+   // signed front matches its side albums; Comic City and Software Etc. keep
+   // their 80% print fit. Ordinary merchandise retains its existing scale.
+   const fit=fitStoreWindowItem(id,item,length/spans,selection);
    sample(item,rack,(i+.5)/spans+fit.xOffset/length,fit.depth,base+fit.lift,fit.scale,true);
   }
   return true;

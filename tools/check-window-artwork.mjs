@@ -185,21 +185,31 @@ for(const era of ['brick','photo']){
    assert(comicNames[era].includes(item.name),'Unexpected printed Comic City window cover');
   }
   const fullHeight=Math.min(paneWidth*.82/item.size[0],2.16/item.size[1],.56/(item.size[2]+.002))*item.size[1];
-  if(section.id===144||([238,380].includes(section.id)&&(item.windowPoster||item.coverArt)&&!item.model))
+  if(section.id===144||(section.id===238&&(item.windowPoster||item.coverArt)&&!item.model))
    assert(Math.abs(face.height-.8*fullHeight)<1e-4,'Promotional print must occupy 80% of its previous full safe fit');
+  if(section.id===380&&(item.windowPoster||item.coverArt)&&!item.model)
+   assert(Math.abs(face.height-fullHeight)<1e-4,'Radio Shack posters use the full safe fit in both eras');
   if(section.id===375){
    assert(item.windowAlbum&&!item.musicPackage,'Sam Goody window must contain album art only');
-   assert(Math.abs(face.width-face.height)<1e-4&&Math.abs(face.height-fullHeight)<1e-4,'Album cover must be square and use its full safe window fit');
+   const expected=section.main?Math.min(1.1439,fullHeight):fullHeight;
+   assert(Math.abs(face.width-face.height)<1e-4&&Math.abs(face.height-expected)<1e-4,'Front album covers match the side size while every side cover keeps its existing fit');
    assert(stockFor(375,era).items.includes(item.sourceItem),'Album poster must preserve its source shelf item');
   }
   if(item.windowPoster){
    assert.equal(spec.era,era,item.name+' leaks into the wrong era');assert.equal(spec.storeId,section.id,item.name+' is mounted at the wrong shop');
    assert(section.main,item.name+' must appear on the signed frontage');adFaces.push({...face,section,pane,era});
   }else assert(stockFor(section.id,era).items.includes(item.sourceItem||item),item.name+' is outside its actual store/era collection');
-  placements.push({era,storeId:section.id,frontage:section.frontage,pane,key:face.tile.key,name:item.name,poster:!!item.windowPoster,size:[face.width,face.height]});
+  placements.push({era,storeId:section.id,frontage:section.frontage,main:section.main,pane,key:face.tile.key,name:item.name,poster:!!item.windowPoster,size:[face.width,face.height]});
  }
 }
 for(const spec of [...windowAdSpecs,...comicWindowSpecs])assert.equal(adFaces.filter(face=>face.tile.item.id===spec.id).length,1,spec.id+' must be visible exactly once in its assigned era');
+for(const era of ['brick','photo']){
+ const albums=placements.filter(face=>face.era===era&&face.storeId===375),referenceNames=era==='brick'?['Thriller','Purple Rain']:['Millennium','Spice'];
+ const references=albums.filter(face=>referenceNames.includes(face.name)),fronts=albums.filter(face=>face.main);
+ assert.equal(references.length,2);assert.equal(fronts.length,4);
+ for(const front of fronts)for(const reference of references)
+  assert(front.size.every((n,i)=>Math.abs(n-reference.size[i])<1e-4),'Batched front cover geometry must match both requested side covers');
+}
 
 let adRays=0,clearStripRays=0;
 const ray=new T.Raycaster();

@@ -1,0 +1,3647 @@
+{
+  "release": 176,
+  "date": "2026-12-11",
+  "status": "Focused release checks passed; inherited full-suite limitations recorded below",
+  "initialSourceParity": {
+    "githubCommit": "ea5090ede393ae2acd4e0dc97ec68d86fa3e0caa",
+    "siteCommit": "5a7ac50996a7abd316c0cab393f0bf2cab258d52",
+    "sharedFiles": 1168,
+    "different": [],
+    "siteOnly": [
+      ".openai/hosting.json"
+    ]
+  },
+  "projectId": "appgprj_6b1104647400819196f1069b31626e84",
+  "siteURL": "https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/",
+  "changedRuntimeSha256": {
+    "dist/architecture.mjs": "2fc74fd3190a87126c43ef9a44e7923f1f102599d3e6fede1bf047d1b2c5bc6a",
+    "dist/index.html": "2ad612fbd6c67f721d7a47055bb2975ebc0f36dad8bfdebf2bb10be7382e484a",
+    "dist/mall-sound.mjs": "c994b02b794276ef4779c6ad7e0b20860234efb23a8dfffdd0c21273eb36a1b1",
+    "dist/plan.mjs": "496977c988bba0bf8ccdc896b74cb011b2784b8790b2da88c2b0f2a125ba48f5",
+    "dist/progress-ui.mjs": "9c0af0ba40afc35c5a7499439d3b3facaa0d0eb5eef69ebc6a879a0d793e2175",
+    "dist/robinsons-stairs-plan.mjs": "983d930e9ca6e2406c83e2deae6554e63c50e7427258cc59dd9bec49742de839",
+    "dist/robinsons-stairs.mjs": "52863c9ff4ff7d47232e5ffa6c868cbe1aad1e4c2dcc5b8005ba9387489ac890",
+    "dist/store-windows.mjs": "c2fa587ccea42abfd6b4ba066db256eb55150b3c5566e5c2d5e3b1a6ef7c2012",
+    "dist/storefront-sign-placement.mjs": "4edc8fe9776b1629935a97fc124125951c6b8bfc3b32399bb76a3d9f4f261b1e",
+    "dist/walk.mjs": "6f4ada2230f0ac1b1fd60864fb01f1c848e65768ff6de6b9ad7a393488a8d9b8"
+  },
+  "footprintAndSyntax": {
+    "javascriptFilesChecked": [
+      "dist/architecture.mjs",
+      "dist/mall-sound.mjs",
+      "dist/plan.mjs",
+      "dist/progress-ui.mjs",
+      "dist/robinsons-stairs-plan.mjs",
+      "dist/robinsons-stairs.mjs",
+      "dist/store-windows.mjs",
+      "dist/storefront-sign-placement.mjs",
+      "dist/walk.mjs",
+      "tools/check-exploration-ui.mjs",
+      "tools/check-music-windows.mjs",
+      "tools/check-new-game.mjs",
+      "tools/check-robinsons-stairs.mjs",
+      "tools/check-storefront-visibility.mjs",
+      "tools/check-time-travel-flow.mjs",
+      "tools/check-window-artwork.mjs",
+      "tools/native-review/robinsons-stairs-176-cameras.mjs"
+    ],
+    "mediaFiles": 366,
+    "mediaByteIdentical": true,
+    "mediaBytes": 60818298,
+    "distFiles": 754,
+    "distBytes": 65828012,
+    "assetFiles": 374,
+    "assetsByteIdentical": true,
+    "assetBytes": 60894962,
+    "baselineDistFiles": 752,
+    "baselineDistBytes": 65819218,
+    "distByteIncrease": 8794
+  },
+  "posterSizeComparison": {
+    "status": "PASS",
+    "faces": 31,
+    "changed": [
+      {
+        "key": "brick:380:1:1:0:0",
+        "era": "brick",
+        "id": 380,
+        "frontage": 1,
+        "side": 0,
+        "pane": 0,
+        "name": "Radio Shack TRS-80 Color Computer",
+        "itemId": "radioshack-trs80-color-1980s",
+        "sourceId": "radioshack-trs80-color-1980s",
+        "before": [
+          0.9900894748179919,
+          1.3357728882919944,
+          1
+        ],
+        "after": [
+          1.2376118435224899,
+          1.669716110364993,
+          1
+        ]
+      },
+      {
+        "key": "brick:380:1:1:0.6290381102657149:0",
+        "era": "brick",
+        "id": 380,
+        "frontage": 1,
+        "side": 0.6290381102657149,
+        "pane": 0,
+        "name": "Radio Shack 1980 catalog",
+        "itemId": "radioshack-catalog-1980",
+        "sourceId": "radioshack-catalog-1980",
+        "before": [
+          0.9900894748179919,
+          1.1276019018760464,
+          1
+        ],
+        "after": [
+          1.2376118435224899,
+          1.409502377345058,
+          1
+        ]
+      },
+      {
+        "key": "brick:375:2:2:0:0",
+        "era": "brick",
+        "id": 375,
+        "frontage": 2,
+        "side": 0,
+        "pane": 0,
+        "name": "Diamond Life",
+        "artist": "Sade",
+        "itemId": "sam-goody-window-diamond-life",
+        "sourceId": "diamond-life",
+        "before": [
+          1.66665,
+          1.66665,
+          1
+        ],
+        "after": [
+          1.1439,
+          1.1439,
+          1
+        ]
+      },
+      {
+        "key": "brick:375:2:2:0:1",
+        "era": "brick",
+        "id": 375,
+        "frontage": 2,
+        "side": 0,
+        "pane": 1,
+        "name": "Never Too Much",
+        "artist": "Luther Vandross",
+        "itemId": "sam-goody-window-never-too-much",
+        "sourceId": "never-too-much",
+        "before": [
+          1.66665,
+          1.66665,
+          1
+        ],
+        "after": [
+          1.1439,
+          1.1439,
+          1
+        ]
+      },
+      {
+        "key": "brick:375:2:2:0.6026392961876833:0",
+        "era": "brick",
+        "id": 375,
+        "frontage": 2,
+        "side": 0.6026392961876833,
+        "pane": 0,
+        "name": "It Takes a Nation of Millions to Hold Us Back",
+        "artist": "Public Enemy",
+        "itemId": "sam-goody-window-it-takes-a-nation-of-millions",
+        "sourceId": "it-takes-a-nation-of-millions",
+        "before": [
+          1.66665,
+          1.66665,
+          1
+        ],
+        "after": [
+          1.1439,
+          1.1439,
+          1
+        ]
+      },
+      {
+        "key": "brick:375:2:2:0.6026392961876833:1",
+        "era": "brick",
+        "id": 375,
+        "frontage": 2,
+        "side": 0.6026392961876833,
+        "pane": 1,
+        "name": "Songs from the Big Chair",
+        "artist": "Tears for Fears",
+        "itemId": "sam-goody-window-songs-from-the-big-chair",
+        "sourceId": "songs-from-the-big-chair",
+        "before": [
+          1.66665,
+          1.66665,
+          1
+        ],
+        "after": [
+          1.1439,
+          1.1439,
+          1
+        ]
+      },
+      {
+        "key": "photo:380:1:1:0:0",
+        "era": "photo",
+        "id": 380,
+        "frontage": 1,
+        "side": 0,
+        "pane": 0,
+        "name": "Radio Shack 1990 catalog",
+        "itemId": "radioshack-catalog-1990",
+        "sourceId": "radioshack-catalog-1990",
+        "before": [
+          0.9900894748179918,
+          1.1378806085450321,
+          1
+        ],
+        "after": [
+          1.2376118435224899,
+          1.4223507606812902,
+          1
+        ]
+      },
+      {
+        "key": "photo:375:2:2:0:0",
+        "era": "photo",
+        "id": 375,
+        "frontage": 2,
+        "side": 0,
+        "pane": 0,
+        "name": "Tragic Kingdom",
+        "artist": "No Doubt",
+        "itemId": "sam-goody-window-tragic-kingdom",
+        "sourceId": "tragic-kingdom",
+        "before": [
+          1.66665,
+          1.66665,
+          1
+        ],
+        "after": [
+          1.1439,
+          1.1439,
+          1
+        ]
+      },
+      {
+        "key": "photo:375:2:2:0:1",
+        "era": "photo",
+        "id": 375,
+        "frontage": 2,
+        "side": 0,
+        "pane": 1,
+        "name": "Cooleyhighharmony",
+        "artist": "Boyz II Men",
+        "itemId": "sam-goody-window-cooleyhighharmony",
+        "sourceId": "cooleyhighharmony",
+        "before": [
+          1.66665,
+          1.66665,
+          1
+        ],
+        "after": [
+          1.1439,
+          1.1439,
+          1
+        ]
+      },
+      {
+        "key": "photo:375:2:2:0.6026392961876833:0",
+        "era": "photo",
+        "id": 375,
+        "frontage": 2,
+        "side": 0.6026392961876833,
+        "pane": 0,
+        "name": "My Life",
+        "artist": "Mary J. Blige",
+        "itemId": "sam-goody-window-my-life",
+        "sourceId": "my-life",
+        "before": [
+          1.66665,
+          1.66665,
+          1
+        ],
+        "after": [
+          1.1439,
+          1.1439,
+          1
+        ]
+      },
+      {
+        "key": "photo:375:2:2:0.6026392961876833:1",
+        "era": "photo",
+        "id": 375,
+        "frontage": 2,
+        "side": 0.6026392961876833,
+        "pane": 1,
+        "name": "Doggystyle",
+        "artist": "Snoop Doggy Dogg",
+        "itemId": "sam-goody-window-doggystyle",
+        "sourceId": "doggystyle",
+        "before": [
+          1.66665,
+          1.66665,
+          1
+        ],
+        "after": [
+          1.1439,
+          1.1439,
+          1
+        ]
+      }
+    ],
+    "unchanged": [
+      {
+        "key": "brick:144:0:6:0:0",
+        "era": "brick",
+        "id": 144,
+        "frontage": 6,
+        "side": 0,
+        "pane": 0,
+        "name": "Justice League #1",
+        "sourceId": "cover-justice-league-1"
+      },
+      {
+        "key": "brick:144:0:6:0:1",
+        "era": "brick",
+        "id": 144,
+        "frontage": 6,
+        "side": 0,
+        "pane": 1,
+        "name": "Amazing Spider-Man #238",
+        "sourceId": "cover-amazing-spider-man-238"
+      },
+      {
+        "key": "brick:144:0:6:0.6445577676661729:0",
+        "era": "brick",
+        "id": 144,
+        "frontage": 6,
+        "side": 0.6445577676661729,
+        "pane": 0,
+        "name": "Wolverine #1",
+        "sourceId": "cover-wolverine-1-1982"
+      },
+      {
+        "key": "brick:144:0:6:0.6445577676661729:1",
+        "era": "brick",
+        "id": 144,
+        "frontage": 6,
+        "side": 0.6445577676661729,
+        "pane": 1,
+        "name": "Uncanny X-Men #142",
+        "sourceId": "cover-uncanny-x-men-142"
+      },
+      {
+        "key": "brick:238:1:9:0:0",
+        "era": "brick",
+        "id": 238,
+        "frontage": 9,
+        "side": 0,
+        "pane": 0,
+        "name": "Commodore 64 promotional photo",
+        "itemId": "commodore64-promo-1980s",
+        "sourceId": "commodore64-promo-1980s"
+      },
+      {
+        "key": "brick:238:1:9:0.6538001418212338:0",
+        "era": "brick",
+        "id": 238,
+        "frontage": 9,
+        "side": 0.6538001418212338,
+        "pane": 0,
+        "name": "Castlevania",
+        "sourceId": "castlevania"
+      },
+      {
+        "key": "brick:375:2:0:0:0",
+        "era": "brick",
+        "id": 375,
+        "frontage": 0,
+        "side": 0,
+        "pane": 0,
+        "name": "Thriller",
+        "artist": "Michael Jackson",
+        "itemId": "sam-goody-window-thriller",
+        "sourceId": "thriller"
+      },
+      {
+        "key": "brick:375:2:0:0:1",
+        "era": "brick",
+        "id": 375,
+        "frontage": 0,
+        "side": 0,
+        "pane": 1,
+        "name": "Purple Rain",
+        "artist": "Prince and the Revolution",
+        "itemId": "sam-goody-window-purple-rain",
+        "sourceId": "purple-rain"
+      },
+      {
+        "key": "brick:375:2:1:0:0",
+        "era": "brick",
+        "id": 375,
+        "frontage": 1,
+        "side": 0,
+        "pane": 0,
+        "name": "Like a Virgin",
+        "artist": "Madonna",
+        "itemId": "sam-goody-window-like-a-virgin",
+        "sourceId": "like-a-virgin"
+      },
+      {
+        "key": "brick:375:2:1:0.7970680387975422:0",
+        "era": "brick",
+        "id": 375,
+        "frontage": 1,
+        "side": 0.7970680387975422,
+        "pane": 0,
+        "name": "Rhythm Nation 1814",
+        "artist": "Janet Jackson",
+        "itemId": "sam-goody-window-rhythm-nation-1814",
+        "sourceId": "rhythm-nation-1814"
+      },
+      {
+        "key": "photo:144:0:6:0:0",
+        "era": "photo",
+        "id": 144,
+        "frontage": 6,
+        "side": 0,
+        "pane": 0,
+        "name": "Spider-Man #1",
+        "itemId": "cover-spider-man-1-1990",
+        "sourceId": "cover-spider-man-1-1990"
+      },
+      {
+        "key": "photo:144:0:6:0:1",
+        "era": "photo",
+        "id": 144,
+        "frontage": 6,
+        "side": 0,
+        "pane": 1,
+        "name": "X-Men #1",
+        "itemId": "cover-x-men-1-1991",
+        "sourceId": "cover-x-men-1-1991"
+      },
+      {
+        "key": "photo:144:0:6:0.6445577676661729:0",
+        "era": "photo",
+        "id": 144,
+        "frontage": 6,
+        "side": 0.6445577676661729,
+        "pane": 0,
+        "name": "Uncanny X-Men #268",
+        "sourceId": "cover-uncanny-x-men-268"
+      },
+      {
+        "key": "photo:144:0:6:0.6445577676661729:1",
+        "era": "photo",
+        "id": 144,
+        "frontage": 6,
+        "side": 0.6445577676661729,
+        "pane": 1,
+        "name": "New Mutants #98",
+        "itemId": "cover-new-mutants-98-1991",
+        "sourceId": "cover-new-mutants-98-1991"
+      },
+      {
+        "key": "photo:238:1:9:0:0",
+        "era": "photo",
+        "id": 238,
+        "frontage": 9,
+        "side": 0,
+        "pane": 0,
+        "name": "Software Etc. Sega Superstar",
+        "itemId": "software-etc-sega-1992",
+        "sourceId": "software-etc-sega-1992"
+      },
+      {
+        "key": "photo:238:1:9:0.6538001418212338:0",
+        "era": "photo",
+        "id": 238,
+        "frontage": 9,
+        "side": 0.6538001418212338,
+        "pane": 0,
+        "name": "Software Etc. Genesis Pulse Pounders",
+        "itemId": "software-etc-genesis-1994",
+        "sourceId": "software-etc-genesis-1994"
+      },
+      {
+        "key": "photo:375:2:0:0:0",
+        "era": "photo",
+        "id": 375,
+        "frontage": 0,
+        "side": 0,
+        "pane": 0,
+        "name": "Millennium",
+        "artist": "Backstreet Boys",
+        "itemId": "sam-goody-window-millennium",
+        "sourceId": "millennium"
+      },
+      {
+        "key": "photo:375:2:0:0:1",
+        "era": "photo",
+        "id": 375,
+        "frontage": 0,
+        "side": 0,
+        "pane": 1,
+        "name": "Spice",
+        "artist": "Spice Girls",
+        "itemId": "sam-goody-window-spice",
+        "sourceId": "spice"
+      },
+      {
+        "key": "photo:375:2:1:0:0",
+        "era": "photo",
+        "id": 375,
+        "frontage": 1,
+        "side": 0,
+        "pane": 0,
+        "name": "Nevermind",
+        "artist": "Nirvana",
+        "itemId": "sam-goody-window-nevermind",
+        "sourceId": "nevermind"
+      },
+      {
+        "key": "photo:375:2:1:0.7970680387975422:0",
+        "era": "photo",
+        "id": 375,
+        "frontage": 1,
+        "side": 0.7970680387975422,
+        "pane": 0,
+        "name": "One in a Million",
+        "artist": "Aaliyah",
+        "itemId": "sam-goody-window-one-in-a-million",
+        "sourceId": "one-in-a-million"
+      }
+    ],
+    "unchangedSources": [
+      "window-artwork.mjs",
+      "window-cover-data.mjs",
+      "window-ad-data.mjs",
+      "store-stock.mjs",
+      "stock-sam-goody.mjs",
+      "stock-music.mjs"
+    ]
+  },
+  "musicWindows": {
+    "status": "passed",
+    "sourceHashes": {
+      "store-windows.mjs": "c2fa587ccea42abfd6b4ba066db256eb55150b3c5566e5c2d5e3b1a6ef7c2012",
+      "window-artwork.mjs": "47d614d297d0058c10b04dd5214de8543c7c2672358c92bd5a182989fa3cffc7",
+      "window-cover-data.mjs": "7b48c81f12438e2ad638d1547d3fb29a7328d32a2f2d077e90573a1a0aa5589a",
+      "window-ad-data.mjs": "097f466ba51eca9dc5e8d4661130a8ddd49ef70650739c0ad232413f76b10c45",
+      "store-stock.mjs": "6772e697743366c49e051a9845ccda099204d7e8771063ea283e8489bbbb55b9",
+      "stock-sam-goody.mjs": "ec08d8f5cf11975f91363907fcac722a4960a219095abb5b29b077a92940e661",
+      "stock-music.mjs": "9f735e80c99b8418754c75dcbc0c3e0efd1daca4766b1b1725633fddb54bea97",
+      "plan.mjs": "496977c988bba0bf8ccdc896b74cb011b2784b8790b2da88c2b0f2a125ba48f5"
+    },
+    "catalogueItems": 267,
+    "storeEraPairs": 3,
+    "windowSections": 12,
+    "panes": 18,
+    "renderPasses": 4,
+    "printedFrontsChecked": 72,
+    "callOrders": [
+      "forward",
+      "fresh reverse",
+      "fresh interleaved eras",
+      "same-instance reverse replay"
+    ],
+    "stores": [
+      {
+        "era": "brick",
+        "id": 125,
+        "frontages": 1,
+        "windows": 2,
+        "panes": 2,
+        "uniqueAlbums": 2,
+        "entries": [
+          {
+            "frontage": 4,
+            "preferred": true,
+            "side": 0,
+            "pane": 0,
+            "artist": "Michael Jackson",
+            "title": "Thriller",
+            "format": "vinyl LP",
+            "identity": "michael jackson|thriller",
+            "size": [
+              0.315,
+              0.315
+            ]
+          },
+          {
+            "frontage": 4,
+            "preferred": true,
+            "side": 0.6693548387096775,
+            "pane": 0,
+            "artist": "Prince and the Revolution",
+            "title": "Purple Rain",
+            "format": "vinyl LP",
+            "identity": "prince and the revolution|purple rain",
+            "size": [
+              0.315,
+              0.315
+            ]
+          }
+        ]
+      },
+      {
+        "era": "brick",
+        "id": 375,
+        "frontages": 3,
+        "windows": 5,
+        "panes": 8,
+        "uniqueAlbums": 8,
+        "entries": [
+          {
+            "frontage": 0,
+            "preferred": false,
+            "side": 0,
+            "pane": 0,
+            "artist": "Michael Jackson",
+            "title": "Thriller",
+            "format": "album cover poster",
+            "identity": "michael jackson|thriller",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          },
+          {
+            "frontage": 0,
+            "preferred": false,
+            "side": 0,
+            "pane": 1,
+            "artist": "Prince and the Revolution",
+            "title": "Purple Rain",
+            "format": "album cover poster",
+            "identity": "prince and the revolution|purple rain",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          },
+          {
+            "frontage": 1,
+            "preferred": false,
+            "side": 0,
+            "pane": 0,
+            "artist": "Madonna",
+            "title": "Like a Virgin",
+            "format": "album cover poster",
+            "identity": "madonna|like a virgin",
+            "size": [
+              0.5881629653010042,
+              0.5881629653010042
+            ]
+          },
+          {
+            "frontage": 1,
+            "preferred": false,
+            "side": 0.7970680387975422,
+            "pane": 0,
+            "artist": "Janet Jackson",
+            "title": "Rhythm Nation 1814",
+            "format": "album cover poster",
+            "identity": "janet jackson|rhythm nation 1814",
+            "size": [
+              0.5881629653010042,
+              0.5881629653010042
+            ]
+          },
+          {
+            "frontage": 2,
+            "preferred": true,
+            "side": 0,
+            "pane": 0,
+            "artist": "Sade",
+            "title": "Diamond Life",
+            "format": "album cover poster",
+            "identity": "sade|diamond life",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          },
+          {
+            "frontage": 2,
+            "preferred": true,
+            "side": 0,
+            "pane": 1,
+            "artist": "Luther Vandross",
+            "title": "Never Too Much",
+            "format": "album cover poster",
+            "identity": "luther vandross|never too much",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          },
+          {
+            "frontage": 2,
+            "preferred": true,
+            "side": 0.6026392961876833,
+            "pane": 0,
+            "artist": "Public Enemy",
+            "title": "It Takes a Nation of Millions to Hold Us Back",
+            "format": "album cover poster",
+            "identity": "public enemy|it takes a nation of millions to hold us back",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          },
+          {
+            "frontage": 2,
+            "preferred": true,
+            "side": 0.6026392961876833,
+            "pane": 1,
+            "artist": "Tears for Fears",
+            "title": "Songs from the Big Chair",
+            "format": "album cover poster",
+            "identity": "tears for fears|songs from the big chair",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          }
+        ]
+      },
+      {
+        "era": "photo",
+        "id": 375,
+        "frontages": 3,
+        "windows": 5,
+        "panes": 8,
+        "uniqueAlbums": 8,
+        "entries": [
+          {
+            "frontage": 0,
+            "preferred": false,
+            "side": 0,
+            "pane": 0,
+            "artist": "Backstreet Boys",
+            "title": "Millennium",
+            "format": "album cover poster",
+            "identity": "backstreet boys|millennium",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          },
+          {
+            "frontage": 0,
+            "preferred": false,
+            "side": 0,
+            "pane": 1,
+            "artist": "Spice Girls",
+            "title": "Spice",
+            "format": "album cover poster",
+            "identity": "spice girls|spice",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          },
+          {
+            "frontage": 1,
+            "preferred": false,
+            "side": 0,
+            "pane": 0,
+            "artist": "Nirvana",
+            "title": "Nevermind",
+            "format": "album cover poster",
+            "identity": "nirvana|nevermind",
+            "size": [
+              0.5881629653010042,
+              0.5881629653010042
+            ]
+          },
+          {
+            "frontage": 1,
+            "preferred": false,
+            "side": 0.7970680387975422,
+            "pane": 0,
+            "artist": "Aaliyah",
+            "title": "One in a Million",
+            "format": "album cover poster",
+            "identity": "aaliyah|one in a million",
+            "size": [
+              0.5881629653010042,
+              0.5881629653010042
+            ]
+          },
+          {
+            "frontage": 2,
+            "preferred": true,
+            "side": 0,
+            "pane": 0,
+            "artist": "No Doubt",
+            "title": "Tragic Kingdom",
+            "format": "album cover poster",
+            "identity": "no doubt|tragic kingdom",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          },
+          {
+            "frontage": 2,
+            "preferred": true,
+            "side": 0,
+            "pane": 1,
+            "artist": "Boyz II Men",
+            "title": "Cooleyhighharmony",
+            "format": "album cover poster",
+            "identity": "boyz ii men|cooleyhighharmony",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          },
+          {
+            "frontage": 2,
+            "preferred": true,
+            "side": 0.6026392961876833,
+            "pane": 0,
+            "artist": "Mary J. Blige",
+            "title": "My Life",
+            "format": "album cover poster",
+            "identity": "mary j. blige|my life",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          },
+          {
+            "frontage": 2,
+            "preferred": true,
+            "side": 0.6026392961876833,
+            "pane": 1,
+            "artist": "Snoop Doggy Dogg",
+            "title": "Doggystyle",
+            "format": "album cover poster",
+            "identity": "snoop doggy dogg|doggystyle",
+            "size": [
+              1.1439,
+              1.1439
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "Album identity is artist plus title, independent of package format. Checks decode actual runtime artwork UVs, not a mirrored selection list."
+  },
+  "windowDisplays": {
+    "status": "passed",
+    "sourceHashes": {
+      "store-windows.mjs": "c2fa587ccea42abfd6b4ba066db256eb55150b3c5566e5c2d5e3b1a6ef7c2012",
+      "window-artwork.mjs": "47d614d297d0058c10b04dd5214de8543c7c2672358c92bd5a182989fa3cffc7",
+      "window-ad-data.mjs": "097f466ba51eca9dc5e8d4661130a8ddd49ef70650739c0ad232413f76b10c45",
+      "window-cover-data.mjs": "7b48c81f12438e2ad638d1547d3fb29a7328d32a2f2d077e90573a1a0aa5589a",
+      "window-merchandise.mjs": "7d8e0348084542423871dfa4a631aa290ee58144149a6b53b86fda7d669908fd",
+      "window-display-fit.mjs": "c38972dbe326f9927a79a66f57f536b5fdbd49d012fba3466dc7320a6e24a38c",
+      "toy-window-figures.mjs": "89ae19fc9325a2aabd005d72fbd925879f0f63ba1b37fe99154fb299e404f566",
+      "plan.mjs": "496977c988bba0bf8ccdc896b74cb011b2784b8790b2da88c2b0f2a125ba48f5",
+      "stock-toys.mjs": "dcffc1f75227126c900689963997ad26abfb6655c80aafa754aba2bdf674123d"
+    },
+    "storeEraPairs": 215,
+    "windowSections": 536,
+    "panes": 665,
+    "parts": 8349,
+    "vertices": 342664,
+    "doorways": 259,
+    "doorRays": 2331,
+    "byKind": {
+      "generic": {
+        "windows": 482,
+        "panes": 585
+      },
+      "shoes": {
+        "windows": 4,
+        "panes": 8
+      },
+      "toys": {
+        "windows": 4,
+        "panes": 4
+      },
+      "comics": {
+        "windows": 4,
+        "panes": 8
+      },
+      "apparel": {
+        "windows": 8,
+        "panes": 8
+      },
+      "music": {
+        "windows": 12,
+        "panes": 18
+      },
+      "books": {
+        "windows": 2,
+        "panes": 2
+      },
+      "games": {
+        "windows": 4,
+        "panes": 4
+      },
+      "electronics": {
+        "windows": 8,
+        "panes": 20
+      },
+      "accessories": {
+        "windows": 4,
+        "panes": 4
+      },
+      "gifts": {
+        "windows": 4,
+        "panes": 4
+      }
+    },
+    "heroes": [
+      {
+        "era": "brick",
+        "level": 0,
+        "id": 106,
+        "index": 5,
+        "side": 0,
+        "kind": "toys",
+        "width": 1.4732171923954545,
+        "panes": 1,
+        "bounds": [
+          0.13258955019881485,
+          0.8220000008293051,
+          -0.6835605778669134,
+          1.3406276421966439,
+          2.866145695735644,
+          -0.21643942213309716
+        ],
+        "paneDimensions": [
+          [
+            1.208038091997829,
+            2.044145694906339,
+            0.4671211557338162
+          ]
+        ],
+        "name": "Optimus Prime"
+      },
+      {
+        "era": "brick",
+        "level": 0,
+        "id": 106,
+        "index": 5,
+        "side": 0.7080677008631124,
+        "kind": "toys",
+        "width": 1.473217192395455,
+        "panes": 1,
+        "bounds": [
+          0.32715940633081686,
+          0.8219999997580757,
+          -0.6687843746738968,
+          1.1460577860646448,
+          2.982,
+          -0.23121562997035666
+        ],
+        "paneDimensions": [
+          [
+            0.818898379733828,
+            2.1600000002419244,
+            0.4375687447035402
+          ]
+        ],
+        "name": "Luke Skywalker"
+      },
+      {
+        "era": "photo",
+        "level": 0,
+        "id": 106,
+        "index": 5,
+        "side": 0,
+        "kind": "toys",
+        "width": 1.4732171923954545,
+        "panes": 1,
+        "bounds": [
+          0.18232362945688077,
+          0.8220000004766386,
+          -0.7300000000000033,
+          1.2908935629385705,
+          2.84872224299863,
+          -0.17000000000000415
+        ],
+        "paneDimensions": [
+          [
+            1.1085699334816896,
+            2.0267222425219913,
+            0.5599999999999992
+          ]
+        ],
+        "name": "Dino Megazord"
+      },
+      {
+        "era": "photo",
+        "level": 0,
+        "id": 106,
+        "index": 5,
+        "side": 0.7080677008631124,
+        "kind": "toys",
+        "width": 1.473217192395455,
+        "panes": 1,
+        "bounds": [
+          0.22853468389194057,
+          0.8220000004158575,
+          -0.6629462253390235,
+          1.2446825085035456,
+          2.982,
+          -0.23705377466097163
+        ],
+        "paneDimensions": [
+          [
+            1.016147824611605,
+            2.1599999995841426,
+            0.4258924506780518
+          ]
+        ],
+        "name": "Iron Man"
+      }
+    ],
+    "limits": {
+      "sideMarginFraction": 0.09,
+      "minimumY": 0.822,
+      "maximumY": 2.982,
+      "minimumDepth": -0.73,
+      "maximumDepth": -0.17
+    },
+    "note": "Actual model/primitive vertices and production door poses; bounded Node geometry review, not GPU performance."
+  },
+  "windowArtwork": {
+    "status": "passed",
+    "sourceDigest": "70780289773c0fdd030ba817b9e5a9e9e43e68705de0eb3999fc583aeae201ec",
+    "sourceHashes": {
+      "airport-house-plan.mjs": "e02ce8bc4db56cd13b9e7c248a4c28a8529013d35defcb8f777070c73cae75ce",
+      "airport-house.mjs": "006aeb4b375ccd5622d7b99ba9f31feafdd4d9cc6174739d21a1669d1a52e0c9",
+      "airwolf-plan.mjs": "3f0eb42b9126da0cbaae8f0d6aacdd308bbba5c3fa6934e22b9dc3dce73971b0",
+      "airwolf.mjs": "6065f15a023c9fbe583deaac68d9efdc9a8aeb74b079c16ae2f056bb171bedb8",
+      "anchor-store-sign-traces.mjs": "09c692f800cdeca03c1acb9b5f10fd864e34dd9b435ddd42c58599247ed0db29",
+      "anchor-store-signs.mjs": "8cf3df198d38cac56bab7d261ad8e52e78e69d87f307bbae6b84b7d9bd074188",
+      "angelyne-corvette-plan.mjs": "10b1546dd25d97e8d499fafe1c02176dfbeded3c35eaa0a496a03e0c5a296090",
+      "angelyne-corvette.mjs": "e56488aff2256df3a10866c12bc9072799b0fb7c510dbfbbb8571fe01c7d7c96",
+      "animation-studio-art.mjs": "4949c64a223aeccea7d204fb30c171ffc6435f02183427b058c1680be19bea8a",
+      "animation-studio-plan.mjs": "5285a386f9924f45afced2f76ee25f9d304d42d2329b9ac191502e1c053424fe",
+      "animation-studio.mjs": "ddf6596b0e30dc96f3148ec72969aa9d826becf6ade52a1d880cea4f72952962",
+      "apartment-lettering-traces.mjs": "260895247b0d9bc3379f3bd91a06c942cbae60c206329ec85f5f70886d8b0e0a",
+      "apartment-lettering.mjs": "bd3a98ecf14e04eebbb9b91d1bdca39fa6a1137da74c991494681e752b2d5b63",
+      "arcade-art.mjs": "ce92cc8f670fb4a333f2552284eba0f1a36255d9f6095dee5c4a8350534a725e",
+      "arcade-era-art.mjs": "658fec94c3bde48b8e7796e9b23143d73cf1dfe7cda0f47b5d0957912d690d9e",
+      "arcade-lineup.mjs": "14c1ccc148053abe407852ff8f2cbe8265b87a75a2d4f2e01a508a4e4f546f75",
+      "architecture.mjs": "2fc74fd3190a87126c43ef9a44e7923f1f102599d3e6fede1bf047d1b2c5bc6a",
+      "atmosphere-sky.mjs": "9886f393d1ec6c7832ff613a9e365b7392d05f501c7693004d3d14fe18c29135",
+      "atrium-finishes.mjs": "4cf3f2a4b68a44e54cceeb8d86ac0f3cab31ac1928f97dd34e674568838db666",
+      "auditorium.mjs": "0e7888507fffa09478eab33944c887bfef5a20476dc33a7975e249e71cc27c27",
+      "bike-trip.mjs": "f954c9e54768eb80b66cfedc44276bf31df1f9a8692dc7a89cf997ecdc5fffc0",
+      "billboards.mjs": "6724cffdeb07da7353a5c1e4aadfba5cece22c2103f1524a4daaffa75c3d9989",
+      "blockbuster-video-plan.mjs": "775b6a8e9afca92b12f1042a9c91a7dd771172ff1607ba2d69e0a6f090fd70df",
+      "blockbuster-video.mjs": "680cccff04f3fb2d4e98e0dc076254c89cd1a992866cb2f659f49dfdac30e68d",
+      "bus-stops.mjs": "66dc021b19048e09619cf9d5cd0f4fc1a7c6a2296c1a3e21280d8fa4bd831d48",
+      "cadillac-display-cars.mjs": "396bc3c80a665e9fd9d79249f9fda01bf90b2a2ccd51ee984e86b0b96799f1c3",
+      "camera-window.mjs": "b4428b9204e6bbecf96fb8d58b65fcea4b1ee90839b66bebb91e54b6e48b3a29",
+      "canyon-cabinet.mjs": "4736c0ceaf9bec7e1343f878146a69f3885fdb1bd46c2b44a245fe479733da13",
+      "canyon-flight.mjs": "4c4633eb9caa99b18b0dd3dbaeff61934ab49fbcee0752ef0394d5af14f92358",
+      "car-camera-clearance.mjs": "35acabdac78bc275108794517cc72109da67a546cff23d87602b4855a706ddcb",
+      "car-mixtape.mjs": "1d67220cb2cf2d1f451ea97661f75dd2cd4f25228aabcf9e3e277a5f613acb9b",
+      "cartoon-vehicles-plan.mjs": "ffc097c2f87f5b590bc777ba35ee2b4bd44a0f80b9eb8264d6ef700f57c15fb8",
+      "cartoon-vehicles.mjs": "685146503ab50d7be08e986f2f87a7562d6c0941804e45e32680be1941e7b050",
+      "casa-de-cadillac-plan.mjs": "f0612005205092db6d11ca4f3081a85b71d8688cd92ba937bf2577eb5644f7c2",
+      "casa-de-cadillac.mjs": "0d5bada136901016333a2be00a0a97fb371c37b1587057ebe59ec9bc96693d1f",
+      "castle-arcade-plan.mjs": "02cf78daa2bbdf50556e328cb8e42ae9170fc3eb26aca2b00eba00d82f5f382e",
+      "castle-park-plan.mjs": "86c6b50a1c9a9573b8b092ae51f639b220873057f6c0b2c5260103e202209f1a",
+      "castle-park-prop-specs.mjs": "94490d15d61e691c6b4798eba169372b254060634e02055106c3ee33b948ea12",
+      "castle-park-props.mjs": "1954bf32db2d62ed57020bd9fd998186c1b23f3c542024209e70cfe90cb1a075",
+      "castle-park.mjs": "0c673557655137fb9ab014f9d483151c7bf0e11e48eb18f75ca3e0a8a9048d6f",
+      "cinema-art-data.mjs": "8554bd9ca392647d1b34459bb3b951a9618e87f01e64a6a5da500a9a553ca835",
+      "cinema-more-movie-slides-data.mjs": "2ae839b57a8213c6e455166e12d4d8dbfeac058e484e2217258d1af426899e07",
+      "cinema-movie-slides-data.mjs": "da46623846cd8d743f2fec6c7524f16dd9bdc407f226cb908463ea20c05b9e9d",
+      "cinema-poster-art.mjs": "216033d8f35cb08d3d45a657fb2be2a743540c693a9d61f3c9e5f15bd734802e",
+      "cinema-programs.mjs": "a9ea97eba6a057e31caaa972cc9e1a0b3464179cf04056fa55bfb26be855e72c",
+      "cinema-slides-data.mjs": "082fd27b8e0683aa4e6cf63472a1bc6c2f0a3ccc91eafe57b8f5b0e4a2af9ee4",
+      "cinema-slideshow.mjs": "42837ae9583b69f1453bfbf05dd1aabbede102215283826097f09b0eca9813cd",
+      "classic-retail-sign-traces.mjs": "88944319b75a07d3d63e75b9948caf036b66a051b8960e8ce62f6549151cc28e",
+      "classic-retail-signs.mjs": "f3bfd40e2a69a1f987344b5b1025c84439cde243d9d9110508b8a2b508c8f178",
+      "comic-art-data.mjs": "745ca044f490d072f1981d51daa26f2612398e345e72f952c549d3155e6b9a2b",
+      "comic-cover-art.mjs": "d788a98c76650d3c060df7b30d489056f2184c0df72c08f85d664b24f30ef8ec",
+      "comic-window-cover-data.mjs": "804b5a7fb1676f9b9608b2e27eb7594edf92171fa7f915a206a282d233f9b176",
+      "comic-window-posters.mjs": "506d04c4b180d320947da131021750ab3fe1c1233f322c8668e34d76a30a0e8e",
+      "compass.mjs": "47af37a7992852ac72f2cf2866113433c5a638ef400111ddbff7d235f9ebc8b4",
+      "controls-guide.mjs": "940e0f841fa51da053ced17e917beb6a980fc6787c703eecdc3a862ab97fdb8a",
+      "corner-office-plan.mjs": "54cd8251494905d6813b17c6418e21a846e813a068fa9f1659f298e8f3ab53b7",
+      "corner-office.mjs": "6e7eb3f32209172e0f802240e5eeeb8bb88add9cc1a323704bd9899d52894b20",
+      "courtyard-apartments-plan.mjs": "9139cfa67af435bee1c7c53eb9069574000949720d487e67d47d0d498f761412",
+      "courtyard-apartments.mjs": "01823873551c4091b4a5239a7b8877ad046248ff30b6f0bd38abc3c66049dacf",
+      "courtyard-marriott-plan.mjs": "880b67c6ebf4bab3ca016351109f1b810e495c890e9d86af460a5ca202736674",
+      "courtyard-marriott.mjs": "c4377367fd143ab6c275d4059b1fe7e0a940d4ab337af49ce04e5f17f9902225",
+      "curated-directory.mjs": "1b565b0d72e07d474425d0d6f02dbad5306552986f968eedd58788e6af83f591",
+      "delorean-flight.mjs": "cecfeb6bbb57f570c4c0c699e57bc6a324485820cfa817b1759834bea1ebfa96",
+      "delorean.mjs": "ad837b2ff78508b49fd12b6abf60fe7188a944d521c82e21c7c871d10c8975e2",
+      "discovery-reward.mjs": "6ab7f98fb7779076f138a00f232240d5eb89855fcd10a6cc9618b243779a14d9",
+      "distant-landmarks.mjs": "56009d04a2b610b6f30c4a531cbf2d5978711d87481a017f56e4c7a7b81cc11b",
+      "distant-neighborhood.mjs": "f6b10623e8758b4b9aaf64052a8a79749f369821d39faefb7947d612c19c3545",
+      "distant-ridge-plan.mjs": "21532b9e2d7ec335f8d36a22499ff15cd36cc05d89ae60f357f174d410d3abae",
+      "district-palms-plan.mjs": "40dfee6bc5020b1dd3147a7f08a505973b19f19dce05110e4b51df0f8e29a617",
+      "district-palms.mjs": "bd4b07f9a57ea595cfc850101e4a7f16df9e34c268fac9107ce0a01d22ea589a",
+      "district-plan.mjs": "81d2f48e3bdaeb96b81283c6f225853d0d355e968a471a0a4dd8a0375f162078",
+      "district-scenery.mjs": "fd20e841ff1df82042be20ee0e775b2088d8cf2f063605beca7aae35a791b4cb",
+      "driving.mjs": "d21f9bda8f35324501563defdb8308ab8b8a184b0af71d35aa3c3bd5b774a451",
+      "eastern-house-plan.mjs": "400cc796fcc3edbea49eb995053442b36d87f9a2b0dda791904a32c4fb91a269",
+      "eastern-house.mjs": "62d84c0a623d0d1d74a6e0d99d723279745f572648a5376ed92cbf3f7116e0b3",
+      "encino-car-wash-plan.mjs": "fee2ff5703dbefeb067b266bfd35d995fd56e78820516f828d562ccd642ded1a",
+      "encino-car-wash.mjs": "460c608d5d16b8de5b73237917d39f1085d7c2c6d208e5d0b301fd90bf7ef35e",
+      "encino-ihop-plan.mjs": "827d16834a0225b078c5957d6a34bafbc1628556eae3b5eefdf67673f5b6e816",
+      "encino-ihop.mjs": "34f41457374a58955ba8cf219cf5292bae02b3c0019a92640222b702f01eeaca",
+      "encino-mcdonalds-plan.mjs": "848d7a3be6922dabf78369d9a3a34effccb6e0886b87f17ace0d331ea39a7a6a",
+      "encino-mcdonalds.mjs": "7974380037c571cd764d7997911c6d4ee937d23e13ee3dd6ad80875008f185d2",
+      "encino-oak-plan.mjs": "4bc26a8f6ac8e7bd363b89587242cc10562a1f36967435c45e36dc038911ca0c",
+      "encino-oak.mjs": "83defb93def466b192c0553539f735e8a03c15b234836913fc698bfd85e087a4",
+      "executive-parking-plan.mjs": "3b3c61514dab44e02a56b3495692805b6808e883ef69f01e41783ecf92661957",
+      "executive-parking.mjs": "6a87d9e520404a11ce83ab47b28aa3a79ae92f73800ff075d415bfcd2f7bed87",
+      "executive-tower-plan.mjs": "e60c1322b33d7bcefcf873134e85d89e6d458f9aa6b8f2c5ddd82d7d5b961ddb",
+      "exploration-activity.mjs": "3dd9377ac9dba2cff04d715d1e48342260c5bd885f8a3a0400f58a1c664c42e1",
+      "exploration-catalog.mjs": "4aa3fe5160039f04f8f6b2abf786be267d2bf5084399daf34a320c20c7b06a03",
+      "exploration-progress.mjs": "cb61ac88561c1e2a5cc8d4176a8316ff3518d21dcd6c60351072e55c550c045e",
+      "exterior-tree-growth.mjs": "0a5d4661959ab66834e8f501fe1126c662058769b735184fca99b783c7011614",
+      "exterior.mjs": "da5e22b290e3ab60208d19c9cff13d5d997c0aea2e080a4ad5019617e9d9eb35",
+      "fashion-square-plan.mjs": "a3b0841b635727a257a5c6be6f8e403218e1eaef41bc0fc64957dbf2bf7b893a",
+      "fashion-square.mjs": "1c4b483160822adc4a4cdec467635e3a0e4d0853ffd729e95e6ab9c0dcc0c08e",
+      "felix-pinball-art.mjs": "13ebf768680bd9be5ab418c126b19ec54a5de101ca019bfaf8d955d95c054670",
+      "felix-pinball-cabinet.mjs": "e4d8dce407108ac503d28d3531caca0429ac9b4242eb42661476f09a57a1c19e",
+      "felix-pinball-plan.mjs": "633a29c9bcb6a85edac22ce87f3d1faa6aacd0260568274f292c969e1f422613",
+      "felix-pinball.mjs": "a69e62243670cf08963301932f1d9e51a36588c5708143551961eff8a9a2e241",
+      "film-curios.mjs": "eb33232e823c5340e91122ee61fe96674620f03f29082040efc5e178f5897e41",
+      "film-kit.mjs": "adacc60b9d43b498ffd5667c9406a7ab3b69463d737e8333fb0a9237d73a0c99",
+      "film-phones.mjs": "616eef7455895b7af5c6f370e72d0532cea9b3ac2f714c78a397c6b1ba406c07",
+      "film-reflections.mjs": "0654b5effa992bbee1102493c8dcea82737afae048dd5ca288e8ddf4441d8cc8",
+      "film-shopping.mjs": "7436c9025eca9510c8b01537d6634feb97019c8c6fc7164ac2e209803dbb072a",
+      "film-tempest.mjs": "cac75d511dc0f59d84683f3bdac24983e3ee8b9a4978345e286691c777416cef",
+      "fire-station-plan.mjs": "30ff5e952bef84212b26e2c03a63149121058cb5daa0c511960539d128b4e407",
+      "fire-station.mjs": "838b65c95a226667fb24125d4ac367f92bea4da253ff612cd45be59bc2c8b008",
+      "fire-truck-camera.mjs": "66797c958d6d6889acc4374e172ec1a12a8119a5d21e984751edd368a8cb8aa3",
+      "fire-truck-plan.mjs": "874ee7e69bc36ec9b0382fc9c505e87f116e026423cf0c0b9a6c1128f95d4585",
+      "fire-truck.mjs": "5af5d924d740358eea7f525b67e2a510ef9bb23c2911c610f061dbb6427c7967",
+      "flight-height-index.mjs": "11b7194ee60a8f3c7ffb2a0afa5657473ae8371d106a3eaa1adf5deae97536c6",
+      "food-counter-details.mjs": "cc6df07712724527ff4d85061f6442b6d2d17d6b37979297e2c097b15190d9d1",
+      "food-court-plan.mjs": "74311c5bdf3ead22640abb4ec95fd6b9dc2b53884c80ce08e39517c1621be44d",
+      "food-court-tenants-1990s.mjs": "2604a0501b1c02747798f6393fbfdc8317b196fb362efb1cb952457e463685b9",
+      "food-signs-1980s-a-traces.mjs": "2df1f8d463bd1cc5ece1710ecb0789eaedcf9ce739fc54427b89dd149d46b8f0",
+      "food-signs-1980s-a.mjs": "09c7d9dec30ce89178c1fc3df41c4904a806550b023517d1d5103eea04a3e665",
+      "food-signs-1980s-b-traces.mjs": "f6fdad81e8e97e55ba31e4eb112f1c2f579da426d59a5c057a2731e3b474c74d",
+      "food-signs-1980s-b.mjs": "50053d82a5226ce2ecef5b8ac2d86e8181a7daa88f9d9ec8c32a213bc4c347f4",
+      "food-signs-1980s.mjs": "f7877dbe298ef063a5c183e3c4ea89740832db2c35b981a724b8a0496e92b6c0",
+      "food-signs-1990s-a-traces.mjs": "27552a9465ba88b6669d437a78226efa7f2edd85ae78b9c5453cbc03d47abf3d",
+      "food-signs-1990s-a.mjs": "ea62ee5c056bf8004f1228023ae5f850cb921b2c4b6439ff0a7fbefcd46d781c",
+      "food-signs-1990s-b-traces.mjs": "8656f974fc0d8f902a8bb3ebe524c9829365a76d5e1f355eb76876a6005f9111",
+      "food-signs-1990s-b.mjs": "45005558e12ec2d11d307de5f02e3f820500e19e0d703df2fde1378e664b9236",
+      "food-signs-1990s-classic.mjs": "e225ac8054eae5eceaca2ae448a081923addebd865a736d6eea45a63371b6374",
+      "food-signs-1990s.mjs": "5eba6ff5306fb409eee7bd8a3603546e767d0a0a62e1e773c2f16ed59b4c1bea",
+      "freeway-passages-plan.mjs": "2fe737931e5478c3f27649ed2cf261dc52804ceca27208f8b8efc3d94e0a1193",
+      "freeway-plan.mjs": "73a6011500aafbd87dd401d10be7e1338f6dd2e46ca506996cf31e8a89aff1c7",
+      "freeway.mjs": "cdb26ac4f5f536e49bac4bb9deef5455d55e3624ccda514b723478763e577550",
+      "galleria-branding.mjs": "bf8695ea9404d3a0213a050a1cd362381a66a9fcd016380f3c10b43761adc1aa",
+      "galleria-history.mjs": "dce6bde9c022669ac5d89787e70382d56360820a5b17346f829007df236c1cd1",
+      "game-art-data.mjs": "3241fe2f3f2c6ebe59d82079fee599d1562a02b7217d17d34d0e99751e49d68c",
+      "gap-shop-stock.mjs": "4a46a693626c66a33e4215768206f19fab725c9fc59451d6c8ba0f7571a6c590",
+      "garage-legend-art-data.mjs": "4c63eb93969409b88a96c4689e9b5c926f6ac12501f94d95c06d190ba5e87ac5",
+      "garage-legend-art.mjs": "49d139db0d6e8de58be116ac4d2b81e29412d2e2478675fa59518474d858567e",
+      "garage-legend-geometry.mjs": "0fe462c3233eeeed78e10bbeded168e492ec04a024ebd5ef8bd139378f4bccc0",
+      "garage-legends-a.mjs": "31fef331e351748d1d7c782da89b1a4af5ba1fa2fb54f00ba53e16a302ad09c1",
+      "garage-legends-b.mjs": "099b3768a5bbb3a97202e0044bf5e8f63e1f39233db95c03be5fbfb888938c16",
+      "garage-legends-plan.mjs": "4d66ccddc7168d423bee760520ed35f03e174e38720669b2cb652b351d76e284",
+      "garage-legends.mjs": "b7b226671da5028d8b19df1d66c241747d3f88686b449e1796091fa0fbc26bd7",
+      "gelsons-groceries.mjs": "ff443a0ef0c764af2be5ccb4f3bb1b494c06d011aed823093842b42bac9076e5",
+      "gelsons-market-plan.mjs": "85511132f41c1ae32d06aa68ee77551033cdfe5669beb4453c94363e2e12ce84",
+      "gelsons-market.mjs": "255ae02df47f8295227cc8551bc1f3e9850b7b8e2986500ed302458c25611fe1",
+      "genesta-park-plan.mjs": "e4ac5dbda1513e9e7248bdfd43b0a5fb955ccd58b292d2ad46230eeb3370962b",
+      "genesta-park.mjs": "2c0b16d7308b320e16db1e8dff5dbf7b4989cb0f0d49c67be8aacf9acefb997c",
+      "geometry-buffers.mjs": "cef7efb58a7cd6411420db04d02c6169b916a04c4b32c5500d20ccb90568d573",
+      "geometry-index.mjs": "cba86c505273232a4aadeb747372b97f7ce8355e3fe9fb5931feb1f8aaaa2dad",
+      "graphics-lifecycle.mjs": "cc67605b7c0b92eede6b90762aac7e5b49e962e20675ceccec04d68296c48f8c",
+      "graphics-renderer.mjs": "6f68870e48a253731c002f6021587da8ebaa231b785a190dae53edaa79cbc3a8",
+      "graphics-settings.mjs": "8b9e6d8bc640368e5d6e7872d0d778ccc3e3d1394b1af12ada6d8bd4689dbc48",
+      "gymnastics-plan.mjs": "d62afcca60f02282013723ee8b7ce5fa58f2254ab5c391556ae85dac78203e8e",
+      "gymnastics-rope.mjs": "37c3d7aec8052c5aa446e5124a2eef34dd81aa45c65039f81feab0cd9e426a6d",
+      "gymnastics.mjs": "9196b1a54e3f64c81e577c9c73855c44c793f15e7826b079cd7fe809683311b5",
+      "hayvenhurst-corners-plan.mjs": "0b7eb564d139eec401de1cedf6a76da47ff94b7dd846f3980e35b7f3df3f0a46",
+      "hayvenhurst-corners.mjs": "5d2fce008c3f61934b63440e5c748693c56e91b712cd7a35d458ee0248afcb58",
+      "hayvenhurst-end-house-plan.mjs": "76da63c848373f887dcc883af3e4d0a0ce39efca7021c1d8773a7e995096db25",
+      "hayvenhurst-end-house.mjs": "b7972b0c32b08036cf72bf6162a4b13a59e6ae37709219582ae2fe76f5231d36",
+      "hayvenhurst-estate-plan.mjs": "2865511d7c66bd4bb8b596b7d1e2531a849fad9c0b9165458457d0a5b588ec2c",
+      "hayvenhurst-estate.mjs": "6f1a11915e4b79bd6b72ad49f8ca68eeba4072176b246a1e381a6f8a4a188a74",
+      "hayvenhurst-house-plan.mjs": "e0478df8db0a8c9b845f968903f763573a025054d3352a6d92f85af9f361329c",
+      "hayvenhurst-house.mjs": "e876d9f95f13865e555c5f9c7a2cdde42380a1cde2d85d8198687bd9c7a4bb04",
+      "hayvenhurst-mailbox.mjs": "c66e01c64c4ee3369d2ce0785cb00d5a969e1fa21324129b477a0885306e0eb1",
+      "hayvenhurst-memorabilia.mjs": "6311970a65cfd1184d8c144cb9e375531b29dd38c7e403147768ba64871514bd",
+      "hayvenhurst-ranch-plan.mjs": "9c3839958a41a2ac8ebd591fdb95d3c21f4ce7b9cf603195fbf12e0a93478f92",
+      "hayvenhurst-ranch.mjs": "3b83fb4955e6dd7d1de6f3668506232ff57ae1f33f1aaaec2492ffe1c46ecd02",
+      "hayvenhurst-reveal.mjs": "e755264e49235f9bbd7b6a79b5273aefac29c3f7941799c1de77b3719b791095",
+      "hayvenhurst-road.mjs": "352ec5fe7c9bf4deba07d21cfb4cad59f95a0cefa7e405b763058df2f2a10b5a",
+      "hidden-film-vehicles.mjs": "a96adf3ddb106632ef1a389a3792a22ce7a6db560ec95d73627f079660a784fe",
+      "hidden-tv-vehicles.mjs": "1a3cbefc1f034de157f4f0a65f11887dbfdc95270d55528849dc41a16154c8d0",
+      "hidden-vehicles-plan.mjs": "9bc2496d4f790436e05cd57bb3d3e01016fd5935fec51730d92e6119d7f5f09d",
+      "history-reader.mjs": "4eed75ffa898d40506b3223ebd151eff6b82f4c8e15b1cda394b7d820bb7e5fc",
+      "history-wall.mjs": "42b4c6471e88acfea5bc867eb1260e02a2d565407e4c8edf43dd96fb6bbfce5f",
+      "holiday-court.mjs": "15819d61717a1db6f115471629e711bc2a6dd49a60592c2544207306937f6eeb",
+      "holiday-santa.mjs": "b1825040826f4aaee598b1379a3988958a83ce2eec38315447edd9eb8448aef2",
+      "holiday-tree.mjs": "65017bd5210cdb3fff2a4e9057cd5bd62ba0630d61b21878fd70be8e88bdef38",
+      "holiday-trim.mjs": "e9bad44e9954bf9945470403e8e12a8f15791dca5a7c45d0f8ef68dd196a6c22",
+      "hot-dog-period-sign.mjs": "02c42918be3a16561ea87c5940fc335c6186f0bb326a87cf26e4dcf0b4d96e80",
+      "hot-dog-period-traces.mjs": "ac08eca25212ac0445ce7b0e1b1f68f9ae062c7e88c99f679f3777a779c716f3",
+      "house-of-billiards-plan.mjs": "6e1229dbf094288ca60042e0427c5daa957eecb6dbabd0ccb904efb5e5698aa0",
+      "house-of-billiards.mjs": "7620ab1c494cc1b18a4d245d2399680b6508d256c311ca403b834853c2224154",
+      "hud-updates.mjs": "0b32ca7cbd8f4ed246dd8030d2f809c6abe61e808ea0aa517d276e1926cae425",
+      "imperial-rooftop-plan.mjs": "4f27a1c9cee40bbb67d5c5990f19468ec63377ca4e6efc0bebf0cc114d52cc48",
+      "imperial-rooftop.mjs": "011829f1856a901cef47ac9d618a03d55ee3c270255bdbee07278d4b0d4ea5ab",
+      "intersection-furniture-plan.mjs": "b9fd6025e9adaa55562efff6e5e12266c183ed77c1feb38dc8a99b8e746fc5cf",
+      "intersection-furniture.mjs": "822553d1e6b5a38733414549bbf540d2c2eb16d07298e2b1c6f4b38212f85532",
+      "la-reina-plan.mjs": "b917bf82790ee013e705f41e7cd7639865d03331c397f8e44ee7e7bc6573cb1e",
+      "la-reina-program-art.mjs": "1a048350af99eabae25515ab4cf95878f9fd7a6bf42b40e544269a8652372335",
+      "la-reina.mjs": "68156068f7e6adeef2030efefe1fdff82fa5ce2428eb44fa3a6dd35e7d2fe4ea",
+      "liberace-house-plan.mjs": "5ba8067ab4e89d3d1c8b0c1faaae1c4ae1132123b82bf8822086d7b77aed5d22",
+      "liberace-house.mjs": "8e37b8b34f8fc93cf0af1ac1c590309e0c4ad536afc0b97af0eff09bb0470fbb",
+      "licorice-album-art.mjs": "514e2dab8cf39ea696013bf12e3254041beb3abb70f2845d6902cb1ba09fbe35",
+      "licorice-art-data.mjs": "c04652f29746735009c536ffff4cfa1489b6533525587c47a5a719016ae5db98",
+      "local-street-paving.mjs": "9bcee2e36660c31094c263895177de6c7d940d1b34473b05146ad0f34322c426",
+      "los-encinos-history.mjs": "51bce902fd246de53c77a269786f0edc9dac1116c9131de8607baa9d24931dc9",
+      "los-encinos-plan.mjs": "3fec916d78e5bcd53dbb1ca5f2f8dd52890b82cf5396905bae7f40566a4940db",
+      "los-encinos-reader.mjs": "28fea26978f88b66a140b0cd6c2789344fb601d79941e27284c803c95828aa87",
+      "los-encinos.mjs": "b94e54ffb0622efb0913caca68d4b27f1a451f1204cf53ec7c191cf0908131b5",
+      "lower-plaza-plan.mjs": "4f122d62c01a6ae5e12c509625d7377fa88340a78a57490c5b16431f4ccb5209",
+      "lower-plaza.mjs": "1588bb2e614c6ee770b682dd96bb5b3bcb63549fd823e8687454b92b049f0be5",
+      "mall-lighting.mjs": "bc3592e2258dd02fac3c62be14e7c8f7dd115c9eb84bf07eae33db8dcdaded08",
+      "mall-sound.mjs": "c994b02b794276ef4779c6ad7e0b20860234efb23a8dfffdd0c21273eb36a1b1",
+      "marriott-logo.mjs": "f029c04116163a4784704043bdab703488fd962d78e23d458b10e1e6be22070a",
+      "mcdonalds-service-counter.mjs": "d7f597d9a5a8116edf7a5bc5dc257b7fa364303ad4c01d7d432e1eeabfd7db25",
+      "mcgees-storage-plan.mjs": "13eb5bcb809eac763a91534429b0c17ea24f5634278c69d6c26b10074e73893b",
+      "mcgees-storage.mjs": "8beb7f99cb3f1e0cc57c591c9eee82bbe669e5a8b0cf3a1ad93e55082d2e3569",
+      "mobil-station-plan.mjs": "b1fd4bc2c589689584379944ef5f1c64e2fd869c33a8c14d023cfe76867bd5d8",
+      "mobil-station.mjs": "e29283f326e42e6d65475d12ca4aaf963696cd16b48ce74eeae1314aee7327f3",
+      "modern-circulation.mjs": "0facce0e07d900f99de6bc665fc1e42dd583f4fde33bcd92b366b8f2955f26d5",
+      "modern-footprints.mjs": "8233966b48a269233ada4e850c484b9f19e1f8af69e2aa4a0dd8b11562f0e16c",
+      "modern-galleria-entrance.mjs": "90c36d762433696ca3695e04c6ea432e4ffdf22f905ca36d302d2cb39cf5e359",
+      "modern-galleria-plan.mjs": "462f76b528771768f38f1fff3cdcae8b6f63d16df996ac2af4c0ae9c5b875111",
+      "modern-galleria.mjs": "afbf5c28bcb09703bb6aba64451df69b616aff8ba015cfd44cbe7c392d1d4a6d",
+      "modern-holiday-court-plan.mjs": "d5f7e79ed21f690b9d04d03e1f59dbe943c17d3117f876b9424f9a9d94d5370e",
+      "modern-holiday-court.mjs": "343e1e9709c8f558275749e03ed10551ec8be5cff2733fa219dbb659e6aad8a5",
+      "modern-plaza-outline.mjs": "dba4424deb43d8db378c36eedb40ae3d436a9341bbf440c5fd02e5827fe862b3",
+      "modern-store-sign-traces.mjs": "c517e42dca0af959dd3f6e2fa5fce3bce970c31da3a329ff0453d6eb9c378876",
+      "modern-store-signs.mjs": "4022a8899daf8e814592751742e6d37df2aae22ee0268494d1e1c95422ea6f9e",
+      "montana-bank-plan.mjs": "de86c50358743a0816202a142b1c2f35fd8385d640e517b63be173e98d54446c",
+      "montana-bank.mjs": "77470300772edc4ab3b091113bbf82d6965abae77fdf7d82a8bc9c973921c4aa",
+      "montana-realty-van.mjs": "1caff68e9b83b5e2afdbd2aef63b87dafc91122af465951fc315e8c68c2c20f8",
+      "motor-inn.mjs": "b3e8cbd067c53df201562d3cfafb7b27abfaf46acda8ab43b87f1571f56cb44e",
+      "motorcars.mjs": "97366c39d50780145907bfb5d12e6b5ea211adae6cdb5e8e26c13accdc4bd3e3",
+      "movie-locations.mjs": "e98a313dbdcfd6f02b2ff3b1aeea114ffd9715608c9db044bd8db8e39513b465",
+      "movie-vehicles-plan.mjs": "cb96d0e98dc0313719e9bda1ff7c83915087e99760e667fe8ac12a700d2ecd86",
+      "movie-vehicles.mjs": "4e7a85e82a824883c54edf0f03d4ddec8b0979f08b8fb57f1f7b878a01a9e542",
+      "mulberry-pizza-plan.mjs": "dee229a31c754939fc448d2ad2480f742e5f5aa4811d13cb253eb6d23c125fb0",
+      "mulberry-pizza.mjs": "2f3e7b70a49fa3847bf1038728b376af43c4acf2c0537374dd00fea50dbbe5ff",
+      "music-art-data.mjs": "f861da4616e42e5e5fe705f83d5cacdc04c5a80af13b685f19dc5c031ac972f4",
+      "neighborhood-infill-plan.mjs": "c66944dbf7c6cd791a9683390d73a265aff20f57e78dcf474bc0f25725b58fc3",
+      "neighborhood-infill.mjs": "0f8848e0a861e2ff43b0294494c14e574c715f2365f9fc7160e9ad48a88cd0ea",
+      "nes-photo-boxes.mjs": "bae780db0ddd9b112982bad7853a7d8ef90b487d6b07139b42d0d9d807932f00",
+      "new-game.mjs": "3f0e4e9d703761810322a32ba60c91614802550d21776b18abae6a5f3ea91fe6",
+      "newcastle-towers-plan.mjs": "618187fe12fc1e5a0a442617ee40ecec61f5636e45d83798a078f00712ef8dfd",
+      "newcastle-towers.mjs": "02e0b2fcb277eaa74cf7cff301ad3604a1ca19673ca334436613484e475d564f",
+      "north-garage-stairs.mjs": "f32227eb74f4b948060b4af3c3e627a78f9ef8d42a8a92e49b21b392fccf11cb",
+      "north-parking.mjs": "cd61e1a0d147bc1162e22a1cddbbda90b50114595bc0c2099697bd4374d19436",
+      "north-retail-plan.mjs": "a70c04e0b6e1ac9855c9583ee9324a57c134344b0902221ed03edfe7d2f1d816",
+      "north-retail.mjs": "52651bdee466203a15539e6eeca9146ed45a59e4d7412dceaf82869ba054f8c3",
+      "optimus-prime.mjs": "e7ac5a9979bfff248a1bb10a7b3da04b8d73155d6119dcfb25750dfccf152bbb",
+      "outdoor-payphone.mjs": "35b26bcb70cdfca1c05fc7fabd85479c39038492c792aaf3fdd3278df43f387e",
+      "pacific-theater.mjs": "56abc59e127cca4770c97296ee02ba7d7b3298bc655b3b7cb17d27719a318146",
+      "parking-mural-art.mjs": "508215fcdafdf4277cd35a66ee287947774d5c94f07c536d5095df4d51f97670",
+      "pioneer-chicken-plan.mjs": "4d54e03412038b543d6e945ba169db988b81f28b55b65ceb888bdc7d072e7684",
+      "pioneer-chicken.mjs": "fdf75e07333ba6e55b760612ace2aacf4a3c721524a801f1e80c5ea3022ffdcc",
+      "plan.mjs": "496977c988bba0bf8ccdc896b74cb011b2784b8790b2da88c2b0f2a125ba48f5",
+      "progress-ui.mjs": "9c0af0ba40afc35c5a7499439d3b3facaa0d0eb5eef69ebc6a879a0d793e2175",
+      "protector-display.mjs": "b3fcd8003ffccf3c5a3d2ec3a0a492d2c966eeb59bb6e5a00e0290c581e941e9",
+      "regional-access-plan.mjs": "5ebf3e38e5acb0a20fe15e22541a8ea263bf6d5ddc72ac226d2d590a74039d34",
+      "regional-access.mjs": "e2c67463f6ba5685585d1e41050e1e1fa923e1edebbe27bc0af5d8cedc81db02",
+      "regional-roads-plan.mjs": "8cafca152144d80e878795e0f37ec759adeb615262eae716a8372b4c76f64a28",
+      "regional-roads.mjs": "b1fc47fd04bb6dcd9082490b8bc9b329d9338b5b03d7b40c5890235af421edba",
+      "remembered-games.mjs": "6ee28f73c84cbb925cc7dc7704b903b62446e0dcd714c06b35ef39b0300e373b",
+      "render-depth.mjs": "4ca982b8fa3909e6398611d3551153bb24a557c81dac0ed7d7bdd80eb8034962",
+      "renovated-food-court-plan.mjs": "bf9310fc16bcdadb1441baeeab00e9f0fcf166dcba376577bcb97ca49c24a853",
+      "renovated-food-court.mjs": "8ed3be049832491913e66439ece78c457c28b799b50a98b2f21d9ff23cfc787c",
+      "retail-branding-data.mjs": "f27add44453d8258771235ee088f5e9a06991c69c09c0f410b676f02e33f57d3",
+      "retail-branding.mjs": "72ca23bf54a599ef56d80697ba2ae49657416cf2543effe75ad90cdbfd511417",
+      "retail-image-atlas.mjs": "9b1f9118855fb0aa6c148ee69eb3fcf2e8deca8e347c05b11923b47064a2e296",
+      "retail-tenants.mjs": "6f162269656eeb787547d7162dfec8a60353745c0a460a03cb0a635ecb993958",
+      "retrowave-environment.mjs": "68ec91397510d6b82e2daeb306faeaa12e5c6fb776652dc337011c2862393be6",
+      "retrowave-sky.mjs": "f8cba4bce22fff726d8cb6c29718fe4d7fbbd8496fc27759865ccb81131557d3",
+      "road-era-finish.mjs": "b3131b4da85d2d935ff97f200cafd10f92053f62c0a16cf26af9a45d08219880",
+      "road-grid.mjs": "01ff208e4216cd9245465c91a33ae619e824be6cb360fb99a5f61c6dc16b3022",
+      "robinsons-front.mjs": "a535a15277add6f81e439b1c7ce4ac4b1438d3a958fb46f60736e66fd07a5765",
+      "robinsons-stairs-plan.mjs": "983d930e9ca6e2406c83e2deae6554e63c50e7427258cc59dd9bec49742de839",
+      "robinsons-stairs.mjs": "52863c9ff4ff7d47232e5ffa6c868cbe1aad1e4c2dcc5b8005ba9387489ac890",
+      "roof-keepsake.mjs": "29dcae0a5c6f29933ad529e1de65d3c760c9456e5ec7f17afa56c3f54bb6de18",
+      "roof-mixtape-player.mjs": "a90135c4e4a3abcee9656808e6e8e1ac3d733aaf09007e03ebef927bb10c5148",
+      "roof-walk.mjs": "9aa7bcc37c0900c39e123585d37da08b164ce7ef5c6cde10016431e18f6ee08b",
+      "sam-goody-sign.mjs": "6cd6eafecdd68f4b3c956f9aafdcebbbefa36491881cc62e1868ca643a73217d",
+      "scattered-houses-plan.mjs": "4816f4a823680735335d48376a974521c64519136151aff7101cd42a512c9868",
+      "scattered-houses.mjs": "359abf884412d76b84fa27255c9d89b7fb779ffd7f1e2ed1c738f5058e748572",
+      "security-bot.mjs": "272cd465c7e1f914d86e1527023bf13a3627a6791fb9a5511b1a64e30285066b",
+      "security-showroom.mjs": "6e7f8f209e10fbc891049120cfacd5469e2f4fed2747ea3a8df911cfe5b3a42f",
+      "sepulveda-apartments-plan.mjs": "779a3871e6ba73f04d70bbb5cfcac2afa7fc38f59a41700f7b0697b0aa8e3a2d",
+      "sepulveda-apartments.mjs": "afe93424dc930a058187d26d58bb1cc045fe4b35e46bae9c1f6a4040c2ac7e6c",
+      "sepulveda-basin-plan.mjs": "7f11d75355dfd0bad1176662302c9d9da3bbc25ac332d29e55c3b69cf691f427",
+      "sepulveda-basin.mjs": "93bc179e21a450b8e737b041455727166bda6bf5fcbd1aae35afa06c831042da",
+      "sepulveda-parking-plan.mjs": "98d759299f5e2be6b6bfa8e82cc2891b2b82cb3e2f446a4c483b9ca7b90a5497",
+      "seven-eleven-plan.mjs": "2d0677aa8a47d93aa2ce4a91fe26d4d8aba758e2db7ae6235710d81e162b0a7d",
+      "seven-eleven.mjs": "7f8c39bd1af4b1b4a4aee4154365ecb6b829c5b703eaf98541566ab05f7011fc",
+      "shop-signs.mjs": "fd16bf1c190a80d68d7295fedbdaa307a1cc552f4c1f81b099ed0bf1cd29a47e",
+      "simply-italian-sign.mjs": "4741ee246d068a759d4362a5d3953a90e19cf951d6dc918e2ad92f1bab5c5017",
+      "sky-celestial.mjs": "52afb9b17b57d1b033f3e7a6d2732598b5b44a80d3e2e1e46f4eac38906a8294",
+      "skylight-plan.mjs": "c8cd8564ed6ae6feb3df73fd6832560cf99d7093cd6894cbd9f990f5cf16347d",
+      "software-game-art.mjs": "a202268be0314aa8d9ed430f00714eeecc377dbe13283b91e2c129f138510bd7",
+      "spatial-batches.mjs": "76825988f8804255055e5c2dc44cf6e4bb4388aae8686a5fb22f60bb523ba443",
+      "st-cyril-plan.mjs": "ff2366d9708fcc37b75b4702a88e2f918a828e0ea962e9357dbaafc0ce0b3e17",
+      "st-cyril.mjs": "1f783abdca4a1658f759e90fc26d79906e7c5886a03ccaa940295b33b1d09370",
+      "static-transform.mjs": "c3e521bf45008b2df276f60d0d3d9830798eeaa2595b79a7ec959c423b771fbb",
+      "stock-apparel.mjs": "55b55be92ab78d3b5e3179c144acdc976551afc289a36a3f8c12a08688166d02",
+      "stock-books.mjs": "2b64b2013ce031c0335d9e9552db6a2caf2b2c1873cab760d6553b835ccccc4f",
+      "stock-comics-expanded.mjs": "a5ba73e92a94d786f1137faac30178b09eae294b10d51584c255fdddb07c4165",
+      "stock-comics-mainstream.mjs": "445cc8a6f6503c3b07654cd63e40d7dea50153ff1c07c3a21c7eedf6710b16a0",
+      "stock-comics.mjs": "5b9803b933c8864557f36ddb768d83b04f8371a53fbcc6152273b8f7f2a780e8",
+      "stock-games-1990s.mjs": "e98c720b7390fcfba2d00f0d0edc0f6f19712cc49472a523beb23dbd04ccc12d",
+      "stock-games.mjs": "3c00378d9edeab6c905a16adc9c0db546b43ba3885ba7b2a4ea678b8efb9c99a",
+      "stock-music.mjs": "9f735e80c99b8418754c75dcbc0c3e0efd1daca4766b1b1725633fddb54bea97",
+      "stock-sam-goody.mjs": "ec08d8f5cf11975f91363907fcac722a4960a219095abb5b29b077a92940e661",
+      "stock-shoes.mjs": "074c7e6c51f6b0eabc68fefa0bf19df96dc00fbe90d8b16ae3aa26fadedf9d89",
+      "stock-specialty.mjs": "34bce4d332325d4f0b54a4ced920c65dba7f4a7a29a19e94deb5c019317505b1",
+      "stock-toys.mjs": "dcffc1f75227126c900689963997ad26abfb6655c80aafa754aba2bdf674123d",
+      "store-stock.mjs": "6772e697743366c49e051a9845ccda099204d7e8771063ea283e8489bbbb55b9",
+      "store-windows.mjs": "c2fa587ccea42abfd6b4ba066db256eb55150b3c5566e5c2d5e3b1a6ef7c2012",
+      "storefront-floor-trim.mjs": "77b5fd11659801a8313609ffd1282371642a045d8734504290f5049b4ccc0fcb",
+      "storefront-sign-placement.mjs": "4edc8fe9776b1629935a97fc124125951c6b8bfc3b32399bb76a3d9f4f261b1e",
+      "street-geometry.mjs": "333e8eaa50855a40971bc1c9b18cb9fd6cdeaa4dbe9926a66ab66206f3ce0226",
+      "surface-streets-plan.mjs": "2e814fa71921f8e2ba19ad74deb1f575e6ae19927e320425c7ed513b1bee087b",
+      "surface-streets.mjs": "8de212d3076d00ea8373e9a8acdc4a19f1fe1a28fbc166a1ddd6a0ad0c7c657e",
+      "tap-speed.mjs": "f20060e739607390e2bd476946c8f9e7518297543c05e6064cf5e02562f13e25",
+      "time-out-room.mjs": "ce0ab608a930eca3249e6bbccd66dd5657603e3ee09dd1d9fc604014563da316",
+      "time-travel.mjs": "b42bbb2cced6118e706f8df6b956cae18c38b8594ba931de48b92fce112f1499",
+      "touch-controls.mjs": "75577ed0b5e656f7dc30cf291bc451b04e78fe5dbf35c768f275240f2b23bebf",
+      "touch-look-settings.mjs": "95f0b78d41f28e03a296e185effb18d469fa53aa82fa6c6b1b1a86a73792709f",
+      "tower-records-plan.mjs": "48d95016b9d3dc7283b85f85a71c5518bd529a3630ed75d36ce3df7e23126a6d",
+      "tower-records.mjs": "b8b857c4d2e5e527d353058d3331f85b10b2c4d15c3c92461abd7d01a5b631e3",
+      "toy-art-data.mjs": "d8a0e63184c25e40fc5b6be4c24378cbcb1bc221c71b3667178479d32a5731e5",
+      "toy-window-figures.mjs": "89ae19fc9325a2aabd005d72fbd925879f0f63ba1b37fe99154fb299e404f566",
+      "trade-counter.mjs": "2b194849b2774545fa66914eb2b5410507875ddf76e1bdce3ce3751cb224f8ea",
+      "tribute-antiques-and-ballfields.mjs": "0f91f13b28b80ea7f452a51a4b76437bd8a2c87e3738bab9a0b9d2323c01be42",
+      "tribute-history.mjs": "a37b3d763f404c566bb252602aee689c8f5f4942e49a1c787a2bf67de9d06e6c",
+      "tribute-kit.mjs": "785a970627b8a2cb5e08352c41cae06f0e104194f0c2e94a1f8f79e5dbd7c940",
+      "tribute-mall-and-service.mjs": "7487942289547fbcbf65a8c70660fded27d6e06fccbb579e6d2233f83eec99db",
+      "tribute-occlusion.mjs": "1664169dfd444e847171967ee817b4f9b2403374289cb67998d2b5832d3f62e5",
+      "tribute-plaza-rooftop-and-ranch.mjs": "caae2453b1c0d0cca6271f530c6c7ed51636ade4c1c0e50763144b4f882252f2",
+      "tribute-ray-ranges.mjs": "6b6ed9b4626e19922b7143f320683f775fe4047c7fa1c22fe0427a9b0903fb57",
+      "tribute-reader.mjs": "3238cf125f9065b04a9c10ca28f880d7c2ee0741384a38ce7810fee6ae27e6f7",
+      "tribute-residential-and-roadside.mjs": "7d2b7209a7cc77f182d30965eb3346303349217fe13adf48aad6a6ed1fef5b2f",
+      "tribute-valley-culture.mjs": "4b27b2cdb3a4c1a3d5f972901ced76c5183201abb448fb495b1b1ea10a681b23",
+      "tribute-valley-heritage.mjs": "f08d3b3f2a924d88bd330a06226fac1646f23a0436f36b5cc028078264bd2326",
+      "tribute-valley-pioneers.mjs": "ac83cffbc961c36ebeeeb2ad301241ae656a1fec42768ac011e4cfbd5e72fd04",
+      "twenty-video-plan.mjs": "dee6a81c3722c9cf6af1416c55fb98613fe2d766d650a7cb74bf14995bbe2ab7",
+      "twenty-video.mjs": "72c1d78deba35698fda8d97331d644560180ad5fe6623d8840702d0d59d7e1c1",
+      "valley-college-plan.mjs": "5bb7f5607b1a8ff760b3fb7349d44cb72baf6a44bb135b595fa34f8f3186aea9",
+      "valley-college.mjs": "410db4c01e063685a5b3a1caf03e7c80d8f3203a0164b0d8dac82720ee77e5ed",
+      "valley-culture-history.mjs": "b36241a0421be019d9aea70347a19bb441568af05e872eea9b18bc368a97f2fc",
+      "valley-executive.mjs": "7216f74cfa9ddd1de9b6db64e508b030053a8a7b022d235b23c1fe644aa749dd",
+      "valley-heritage-history.mjs": "9c32ba9e0f4056d4a1cf765ebd26a1e09dc53657aa792aa3a2b5e9ef6b1632a7",
+      "valley-tributes.mjs": "3b2589a3eeec1c8e97de69610eaa801060ca41e6abb8bb60af6b5a5ff639fb78",
+      "van-nuys-airport-plan.mjs": "6aa943ac5105f21ae6c5ed3d9520c1b1f12bbe06cb558525b29b2ee8fe983e9b",
+      "van-nuys-airport.mjs": "cd594c8a70c6495e9fb2b7ecc56fb3c9b89936956faf5a91ed8a5a430adf80d3",
+      "vehicle-badge-data.mjs": "a031c0134b581c9fb64689563707cc119ee499a40510f6c6ccb94d90578a91af",
+      "vehicle-badges.mjs": "4adbe26d64b5e93e0c6a3c008cbba0f303b8e4852457d99615cdecc517a82505",
+      "vehicle-curb-plan.mjs": "a96ca14cfa691a0514571e26e15479890cbe3f539b75744e5939c3bfed99f3ce",
+      "vehicle-location-data.mjs": "accccd90f705422ebb2280df8f27547a038efc83c95392bfef87f11efdd594a2",
+      "vehicle-obstacle-index.mjs": "73c95677bc4b22b3efdacf5ed2ec84ef4012d737ffc67e8ed7d0f8971ef28560",
+      "vehicle-powers.mjs": "a3cff1f4ce9340d69812e199caff99b5d9840977cf97734fb0e3bcd672036a42",
+      "vehicle-ramp-plan.mjs": "35efdf731744e59683d15a19ff1d1afc982fcecd67feed3db28dd98a6118ba98",
+      "vehicle-ramp.mjs": "6c85b48ecd2dbadfcd1e63e05103574a102137737b49f0f4c350c6a845b761b3",
+      "vehicle-scenery-policy.mjs": "c1ad401c1c08bb97c829b39e2867992d76bc5ab6a5d3f89a5d1baad6c4c8f467",
+      "vehicle-unlock-data.mjs": "4522c054f8ea3a8e3dfe513378f30aa09c5fcfca479cfaf9972eeed41b48f6b4",
+      "vehicle-unlock-ui.mjs": "1f8e6e4b88469e205487d9df0dd6125fc0d7c5d12c0b482789dffe1595ae3301",
+      "vehicle-unlocks.mjs": "3acc427435324c04bad16e094c0a5999311871850ac043c80de4602885063029",
+      "ventura-76-plan.mjs": "7fc4de6e5ad4e5755b3fe2f4f9a3665ac8f20ea92f4b8768142b897c4169d77f",
+      "ventura-76.mjs": "f2725f0f9fa67f2c5e481b9914ffc7d3ab790e18f21cfabd04193546fa778a92",
+      "ventura-dining-plan.mjs": "9df78668a9ed830e7eaa3faac36805e6e8747e8f4334a76eb27fe330f3748d75",
+      "ventura-frontage.mjs": "a25047d0ce8d348be16895aefad340ed79a5f608ad19e29c0f87f264535aa468",
+      "ventura-junction-plan.mjs": "c2a3973a0ca41a1bd0159e686f441e426c5526d30c8f3e3844ab1c1ba2c6d351",
+      "ventura-junction.mjs": "0131beaee26fc72981339429443f3f2fe645ceefa43c3799e751a0570783ce8b",
+      "ventura-office-corners-plan.mjs": "184b3dd5750cbbdbc3c4c985068ee94c2f9772c3040892702fa4f3cbb514fd90",
+      "ventura-office-corners.mjs": "b7e23cb2f20efc4ca4914f03c589f47ea3ebf9fb7463faaf9a3de011dfaf0534",
+      "ventura-trail.mjs": "832247ceaef803ec7dd941f43ba8da3090fe0774d99c24ac8955d8269a3090d4",
+      "visits.mjs": "cf3c72d2122da44353114320aa358c1b0d4df24bda6a7599b09b8bd8804fe766",
+      "walk.mjs": "6f4ada2230f0ac1b1fd60864fb01f1c848e65768ff6de6b9ad7a393488a8d9b8",
+      "wheel-walk.mjs": "3e5c49151f855905965f599419ab39aabd4aa17e7d0d3f9c04086424a6618c38",
+      "wilderness-plan.mjs": "a600b0b4f7e1614ff5f1c4894098d37188456f2e9009e68292f3700845ead2fd",
+      "wilderness-settlement.mjs": "5bddd52e6d7597586958348a57c9cb5a4f8672eef35f861bb8ade6162f8afed1",
+      "wilderness.mjs": "d293ec2758b5a6670d689952daec97206a2a7e31d3ec0b80038964aaa160ab6e",
+      "window-ad-data.mjs": "097f466ba51eca9dc5e8d4661130a8ddd49ef70650739c0ad232413f76b10c45",
+      "window-artwork.mjs": "47d614d297d0058c10b04dd5214de8543c7c2672358c92bd5a182989fa3cffc7",
+      "window-booth.mjs": "b644176120ea0f7a8cfcf6b1b2c0fe80481b8f8db707b85e5c3ac0b3eee607dc",
+      "window-cover-data.mjs": "7b48c81f12438e2ad638d1547d3fb29a7328d32a2f2d077e90573a1a0aa5589a",
+      "window-display-fit.mjs": "c38972dbe326f9927a79a66f57f536b5fdbd49d012fba3466dc7320a6e24a38c",
+      "window-merchandise.mjs": "7d8e0348084542423871dfa4a631aa290ee58144149a6b53b86fda7d669908fd",
+      "world-damage.mjs": "8c60de8f008edd2962027e3641b9499d38e1c61c5cb8d20a02d180d6facd2215"
+    },
+    "catalogueItems": 267,
+    "cooleyhighharmony": {
+      "year": 1991,
+      "format": "CD",
+      "coverId": "cooleyhighharmony"
+    },
+    "windowFaces": 33,
+    "visibleEraFaces": 33,
+    "windowTiles": 33,
+    "windowPages": [
+      [
+        2048,
+        1544
+      ],
+      [
+        2033,
+        1963
+      ],
+      [
+        2048,
+        1536
+      ]
+    ],
+    "windowGpuRgbaBytes": 41194476,
+    "sourceImages": [
+      {
+        "file": "dist/window-art/covers-1.webp",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 741232,
+        "sha256": "ae2d6fff9f62539b1781b7f8b9c0fa7b2f231cda2842a99dd6dc8ed8faac8320"
+      },
+      {
+        "file": "dist/window-art/covers-2.webp",
+        "width": 2048,
+        "height": 1024,
+        "bytes": 505100,
+        "sha256": "a2b59eff2580343bc921b201723035a1aa0f4ac429ee28b46ce6bd2c3536f9d3"
+      },
+      {
+        "file": "dist/window-art/radioshack-trs80-color-1980s.webp",
+        "width": 759,
+        "height": 1024,
+        "bytes": 228080,
+        "sha256": "a7249d78864c56e05eb60acd70a90336be30713b7770169292bf3ce6db397115"
+      },
+      {
+        "file": "dist/window-art/radioshack-catalog-1980.webp",
+        "width": 720,
+        "height": 820,
+        "bytes": 147352,
+        "sha256": "195d289d650f9ff1cee35412dbcc84c76fd0985d71274056f56240574ffdd653"
+      },
+      {
+        "file": "dist/window-art/radioshack-catalog-1990.webp",
+        "width": 891,
+        "height": 1024,
+        "bytes": 225314,
+        "sha256": "f40ad3bcce487cb1910af3e356084104ec9e1bfc3f42d0b97b3c4af1da57adcb"
+      },
+      {
+        "file": "dist/window-art/commodore64-promo-1980s.webp",
+        "width": 554,
+        "height": 415,
+        "bytes": 42778,
+        "sha256": "da9d710fbd3ec9447abb50c2678c17437f265e5ed67c142a9e514c3b01d7c8ed"
+      },
+      {
+        "file": "dist/window-art/software-etc-sega-1992.webp",
+        "width": 791,
+        "height": 1024,
+        "bytes": 265784,
+        "sha256": "ea1220ceb3c0170eb4471f09a7edf897f01350e349bb7a75ae8f3fc61060a32b"
+      },
+      {
+        "file": "dist/window-art/software-etc-genesis-1994.webp",
+        "width": 790,
+        "height": 1024,
+        "bytes": 186248,
+        "sha256": "e2c1e867d37f1b0f9c2696e678ad4171370ee5658260878ccb8058cce60353c2"
+      },
+      {
+        "file": "dist/window-art/comic-features-172-1.webp",
+        "width": 1006,
+        "height": 512,
+        "bytes": 250724,
+        "sha256": "4a90c1e9245402fc0b6163171a8af245fe827f5491be16379b9274e16f940653"
+      }
+    ],
+    "sourceRgbaBytes": 43741528,
+    "advertisements": 6,
+    "comicWindowFeatures": 3,
+    "comicSelections": {
+      "brick": [
+        "Justice League #1",
+        "Amazing Spider-Man #238",
+        "Wolverine #1",
+        "Uncanny X-Men #142"
+      ],
+      "photo": [
+        "Spider-Man #1",
+        "X-Men #1",
+        "Uncanny X-Men #268",
+        "New Mutants #98"
+      ]
+    },
+    "adRays": 81,
+    "clearStripRays": 27,
+    "sourceCompletions": 12,
+    "eraFlips": 12,
+    "placements": [
+      {
+        "era": "brick",
+        "storeId": 144,
+        "frontage": 6,
+        "main": true,
+        "pane": 0,
+        "key": "cover-justice-league-1",
+        "name": "Justice League #1",
+        "poster": false,
+        "size": [
+          0.8468197019795344,
+          1.2867867946624756
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 144,
+        "frontage": 6,
+        "main": true,
+        "pane": 1,
+        "key": "cover-amazing-spider-man-238",
+        "name": "Amazing Spider-Man #238",
+        "poster": false,
+        "size": [
+          0.8468192975050604,
+          1.2867867946624756
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 144,
+        "frontage": 6,
+        "main": true,
+        "pane": 0,
+        "key": "cover-wolverine-1-1982",
+        "name": "Wolverine #1",
+        "poster": false,
+        "size": [
+          0.8468194501369218,
+          1.3013267517089844
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 125,
+        "frontage": 4,
+        "main": true,
+        "pane": 0,
+        "key": "purple-rain",
+        "name": "Purple Rain",
+        "poster": false,
+        "size": [
+          0.3150005340576172,
+          0.31499993801116943
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 238,
+        "frontage": 9,
+        "main": true,
+        "pane": 0,
+        "key": "castlevania",
+        "name": "Castlevania",
+        "poster": false,
+        "size": [
+          1.2197649104600299,
+          1.7279996871948242
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 375,
+        "frontage": 0,
+        "main": false,
+        "pane": 0,
+        "key": "sam-goody-window-thriller",
+        "name": "Thriller",
+        "poster": false,
+        "size": [
+          1.143899917602539,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 375,
+        "frontage": 0,
+        "main": false,
+        "pane": 1,
+        "key": "sam-goody-window-purple-rain",
+        "name": "Purple Rain",
+        "poster": false,
+        "size": [
+          1.143899917602539,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 375,
+        "frontage": 1,
+        "main": false,
+        "pane": 0,
+        "key": "sam-goody-window-like-a-virgin",
+        "name": "Like a Virgin",
+        "poster": false,
+        "size": [
+          0.5881630825836474,
+          0.5881633758544922
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 375,
+        "frontage": 1,
+        "main": false,
+        "pane": 0,
+        "key": "sam-goody-window-rhythm-nation-1814",
+        "name": "Rhythm Nation 1814",
+        "poster": false,
+        "size": [
+          0.5881627898339632,
+          0.5881633758544922
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 375,
+        "frontage": 2,
+        "main": true,
+        "pane": 0,
+        "key": "sam-goody-window-diamond-life",
+        "name": "Diamond Life",
+        "poster": false,
+        "size": [
+          1.143899917602539,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 375,
+        "frontage": 2,
+        "main": true,
+        "pane": 1,
+        "key": "sam-goody-window-never-too-much",
+        "name": "Never Too Much",
+        "poster": false,
+        "size": [
+          1.1439000368118286,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 375,
+        "frontage": 2,
+        "main": true,
+        "pane": 0,
+        "key": "sam-goody-window-it-takes-a-nation-of-millions",
+        "name": "It Takes a Nation of Millions to Hold Us Back",
+        "poster": false,
+        "size": [
+          1.1439000368118286,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 144,
+        "frontage": 6,
+        "main": true,
+        "pane": 1,
+        "key": "cover-uncanny-x-men-142",
+        "name": "Uncanny X-Men #142",
+        "poster": false,
+        "size": [
+          0.8468192975050604,
+          1.2655761241912842
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 125,
+        "frontage": 4,
+        "main": true,
+        "pane": 0,
+        "key": "thriller",
+        "name": "Thriller",
+        "poster": false,
+        "size": [
+          0.3149995803833008,
+          0.31499993801116943
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 238,
+        "frontage": 9,
+        "main": true,
+        "pane": 0,
+        "key": "commodore64-promo-1980s",
+        "name": "Commodore 64 promotional photo",
+        "poster": true,
+        "size": [
+          1.5504700169587344,
+          1.1614527702331543
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 380,
+        "frontage": 1,
+        "main": true,
+        "pane": 0,
+        "key": "radioshack-trs80-color-1980s",
+        "name": "Radio Shack TRS-80 Color Computer",
+        "poster": true,
+        "size": [
+          1.23761153271651,
+          1.6697158813476562
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 380,
+        "frontage": 1,
+        "main": true,
+        "pane": 0,
+        "key": "radioshack-catalog-1980",
+        "name": "Radio Shack 1980 catalog",
+        "poster": true,
+        "size": [
+          1.2376125681812293,
+          1.4095020294189453
+        ]
+      },
+      {
+        "era": "brick",
+        "storeId": 375,
+        "frontage": 2,
+        "main": true,
+        "pane": 1,
+        "key": "sam-goody-window-songs-from-the-big-chair",
+        "name": "Songs from the Big Chair",
+        "poster": false,
+        "size": [
+          1.143899917602539,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 144,
+        "frontage": 6,
+        "main": true,
+        "pane": 0,
+        "key": "cover-spider-man-1-1990",
+        "name": "Spider-Man #1",
+        "poster": true,
+        "size": [
+          0.846819335663022,
+          1.2841320037841797
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 144,
+        "frontage": 6,
+        "main": true,
+        "pane": 1,
+        "key": "cover-x-men-1-1991",
+        "name": "X-Men #1",
+        "poster": true,
+        "size": [
+          0.8468192975050604,
+          1.3035883903503418
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 144,
+        "frontage": 6,
+        "main": true,
+        "pane": 1,
+        "key": "cover-new-mutants-98-1991",
+        "name": "New Mutants #98",
+        "poster": true,
+        "size": [
+          0.846819602768823,
+          1.3075506687164307
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 375,
+        "frontage": 0,
+        "main": false,
+        "pane": 0,
+        "key": "sam-goody-window-millennium",
+        "name": "Millennium",
+        "poster": false,
+        "size": [
+          1.143899917602539,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 375,
+        "frontage": 0,
+        "main": false,
+        "pane": 1,
+        "key": "sam-goody-window-spice",
+        "name": "Spice",
+        "poster": false,
+        "size": [
+          1.143899917602539,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 375,
+        "frontage": 1,
+        "main": false,
+        "pane": 0,
+        "key": "sam-goody-window-nevermind",
+        "name": "Nevermind",
+        "poster": false,
+        "size": [
+          0.5881630825836474,
+          0.5881633758544922
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 375,
+        "frontage": 1,
+        "main": false,
+        "pane": 0,
+        "key": "sam-goody-window-one-in-a-million",
+        "name": "One in a Million",
+        "poster": false,
+        "size": [
+          0.5881627898339632,
+          0.5881633758544922
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 375,
+        "frontage": 2,
+        "main": true,
+        "pane": 0,
+        "key": "sam-goody-window-tragic-kingdom",
+        "name": "Tragic Kingdom",
+        "poster": false,
+        "size": [
+          1.143899917602539,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 375,
+        "frontage": 2,
+        "main": true,
+        "pane": 1,
+        "key": "sam-goody-window-cooleyhighharmony",
+        "name": "Cooleyhighharmony",
+        "poster": false,
+        "size": [
+          1.1439000368118286,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 375,
+        "frontage": 2,
+        "main": true,
+        "pane": 0,
+        "key": "sam-goody-window-my-life",
+        "name": "My Life",
+        "poster": false,
+        "size": [
+          1.1439000368118286,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 375,
+        "frontage": 2,
+        "main": true,
+        "pane": 1,
+        "key": "sam-goody-window-doggystyle",
+        "name": "Doggystyle",
+        "poster": false,
+        "size": [
+          1.143899917602539,
+          1.143899917602539
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 144,
+        "frontage": 6,
+        "main": true,
+        "pane": 0,
+        "key": "cover-uncanny-x-men-268",
+        "name": "Uncanny X-Men #268",
+        "poster": false,
+        "size": [
+          0.8468192975050604,
+          1.2867867946624756
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 238,
+        "frontage": 9,
+        "main": true,
+        "pane": 0,
+        "key": "software-etc-sega-1992",
+        "name": "Software Etc. Sega Superstar",
+        "poster": true,
+        "size": [
+          1.3348124302479227,
+          1.7279996871948242
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 238,
+        "frontage": 9,
+        "main": true,
+        "pane": 0,
+        "key": "software-etc-genesis-1994",
+        "name": "Software Etc. Genesis Pulse Pounders",
+        "poster": true,
+        "size": [
+          1.333125434352225,
+          1.7279996871948242
+        ]
+      },
+      {
+        "era": "photo",
+        "storeId": 380,
+        "frontage": 1,
+        "main": true,
+        "pane": 0,
+        "key": "radioshack-catalog-1990",
+        "name": "Radio Shack 1990 catalog",
+        "poster": true,
+        "size": [
+          1.2376122593583865,
+          1.4223504066467285
+        ]
+      }
+    ],
+    "tiles": [
+      {
+        "key": "purple-rain",
+        "name": "Purple Rain",
+        "poster": false,
+        "tile": [
+          512,
+          512
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "castlevania",
+        "name": "Castlevania",
+        "poster": false,
+        "tile": [
+          361,
+          512
+        ],
+        "sourceCrop": [
+          239,
+          338
+        ],
+        "oldShelfCrop": [
+          192,
+          272
+        ]
+      },
+      {
+        "key": "cover-justice-league-1",
+        "name": "Justice League #1",
+        "poster": false,
+        "tile": [
+          337,
+          512
+        ],
+        "sourceCrop": [
+          334,
+          508
+        ],
+        "oldShelfCrop": [
+          179,
+          272
+        ]
+      },
+      {
+        "key": "cover-amazing-spider-man-238",
+        "name": "Amazing Spider-Man #238",
+        "poster": false,
+        "tile": [
+          337,
+          512
+        ],
+        "sourceCrop": [
+          334,
+          508
+        ],
+        "oldShelfCrop": [
+          179,
+          272
+        ]
+      },
+      {
+        "key": "cover-uncanny-x-men-268",
+        "name": "Uncanny X-Men #268",
+        "poster": false,
+        "tile": [
+          337,
+          512
+        ],
+        "sourceCrop": [
+          335,
+          508
+        ],
+        "oldShelfCrop": [
+          179,
+          272
+        ]
+      },
+      {
+        "key": "cover-wolverine-1-1982",
+        "name": "Wolverine #1",
+        "poster": false,
+        "tile": [
+          333,
+          512
+        ],
+        "sourceCrop": [
+          330,
+          508
+        ],
+        "oldShelfCrop": [
+          177,
+          272
+        ]
+      },
+      {
+        "key": "sam-goody-window-thriller",
+        "name": "Thriller",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-purple-rain",
+        "name": "Purple Rain",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-like-a-virgin",
+        "name": "Like a Virgin",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-rhythm-nation-1814",
+        "name": "Rhythm Nation 1814",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-diamond-life",
+        "name": "Diamond Life",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-never-too-much",
+        "name": "Never Too Much",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-it-takes-a-nation-of-millions",
+        "name": "It Takes a Nation of Millions to Hold Us Back",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "radioshack-catalog-1980",
+        "name": "Radio Shack 1980 catalog",
+        "poster": true,
+        "tile": [
+          674,
+          768
+        ],
+        "sourceCrop": [
+          720,
+          820
+        ]
+      },
+      {
+        "key": "radioshack-catalog-1990",
+        "name": "Radio Shack 1990 catalog",
+        "poster": true,
+        "tile": [
+          668,
+          768
+        ],
+        "sourceCrop": [
+          891,
+          1024
+        ]
+      },
+      {
+        "key": "software-etc-sega-1992",
+        "name": "Software Etc. Sega Superstar",
+        "poster": true,
+        "tile": [
+          593,
+          768
+        ],
+        "sourceCrop": [
+          791,
+          1024
+        ]
+      },
+      {
+        "key": "software-etc-genesis-1994",
+        "name": "Software Etc. Genesis Pulse Pounders",
+        "poster": true,
+        "tile": [
+          593,
+          768
+        ],
+        "sourceCrop": [
+          790,
+          1024
+        ]
+      },
+      {
+        "key": "radioshack-trs80-color-1980s",
+        "name": "Radio Shack TRS-80 Color Computer",
+        "poster": true,
+        "tile": [
+          569,
+          768
+        ],
+        "sourceCrop": [
+          759,
+          1024
+        ]
+      },
+      {
+        "key": "thriller",
+        "name": "Thriller",
+        "poster": false,
+        "tile": [
+          512,
+          512
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "cover-uncanny-x-men-142",
+        "name": "Uncanny X-Men #142",
+        "poster": false,
+        "tile": [
+          343,
+          512
+        ],
+        "sourceCrop": [
+          339,
+          508
+        ],
+        "oldShelfCrop": [
+          182,
+          272
+        ]
+      },
+      {
+        "key": "commodore64-promo-1980s",
+        "name": "Commodore 64 promotional photo",
+        "poster": true,
+        "tile": [
+          554,
+          415
+        ],
+        "sourceCrop": [
+          554,
+          415
+        ]
+      },
+      {
+        "key": "sam-goody-window-songs-from-the-big-chair",
+        "name": "Songs from the Big Chair",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-millennium",
+        "name": "Millennium",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-spice",
+        "name": "Spice",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-nevermind",
+        "name": "Nevermind",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-one-in-a-million",
+        "name": "One in a Million",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-tragic-kingdom",
+        "name": "Tragic Kingdom",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-cooleyhighharmony",
+        "name": "Cooleyhighharmony",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-my-life",
+        "name": "My Life",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "sam-goody-window-doggystyle",
+        "name": "Doggystyle",
+        "poster": false,
+        "tile": [
+          508,
+          508
+        ],
+        "sourceCrop": [
+          508,
+          508
+        ],
+        "oldShelfCrop": [
+          192,
+          192
+        ]
+      },
+      {
+        "key": "cover-spider-man-1-1990",
+        "name": "Spider-Man #1",
+        "poster": true,
+        "tile": [
+          335,
+          508
+        ],
+        "sourceCrop": [
+          335,
+          508
+        ]
+      },
+      {
+        "key": "cover-x-men-1-1991",
+        "name": "X-Men #1",
+        "poster": true,
+        "tile": [
+          330,
+          508
+        ],
+        "sourceCrop": [
+          330,
+          508
+        ]
+      },
+      {
+        "key": "cover-new-mutants-98-1991",
+        "name": "New Mutants #98",
+        "poster": true,
+        "tile": [
+          329,
+          508
+        ],
+        "sourceCrop": [
+          329,
+          508
+        ]
+      }
+    ],
+    "limits": "Production mesh/UV, source provenance and Canvas command checks. Native visual review is separate; this does not measure browser GPU frame rate."
+  },
+  "hallmarkAndNeighbors": {
+    "status": "PASS",
+    "scope": "Chipyard and adjacent tenants",
+    "foodCounts": {
+      "brick": 17,
+      "photo": 12
+    },
+    "allocations": 144,
+    "letteringSheets": 3,
+    "rooms": [
+      {
+        "id": 133,
+        "level": 0,
+        "width": 6.24,
+        "footprintDepth": 4.26,
+        "doorway": 2.1,
+        "sideClearance": 0.17534520194774128
+      },
+      {
+        "id": 380,
+        "level": 1,
+        "width": 4.62,
+        "footprintDepth": 3.7100000000000004,
+        "doorway": 2.0999999999999996,
+        "sideClearance": 1.7585654720060728
+      }
+    ],
+    "roomFootprintSamples": 1993,
+    "walkingSamples": 2064,
+    "neighborWalkingSamples": 820,
+    "rackSamples": 36,
+    "oldRackSamples": 12,
+    "physicalStockTriangles": 496,
+    "visibility": [
+      {
+        "era": "brick",
+        "id": 354,
+        "view": "theatre-side central balcony",
+        "position": [
+          123,
+          216.2
+        ],
+        "facingCosine": 0.8311712652960479,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 354,
+        "view": "Chipyard west alcove approach",
+        "position": [
+          83,
+          191
+        ],
+        "facingCosine": 0.8464940431095008,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 354,
+        "view": "Things Remembered side of the alcove",
+        "position": [
+          83,
+          196
+        ],
+        "facingCosine": 0.9975671060676761,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 352,
+        "view": "Chipyard main frontage",
+        "position": [
+          122,
+          205
+        ],
+        "facingCosine": 0.9991549919089211,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 391,
+        "view": "Sunglass Hut alcove frontage",
+        "position": [
+          75,
+          192
+        ],
+        "facingCosine": 0.9903736020155831,
+        "clearSamples": 9
+      },
+      {
+        "era": "brick",
+        "id": 392,
+        "view": "Things Remembered alcove frontage",
+        "position": [
+          86,
+          192
+        ],
+        "facingCosine": 1,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 354,
+        "view": "theatre-side central balcony",
+        "position": [
+          123,
+          216.2
+        ],
+        "facingCosine": 0.8311712652960479,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 354,
+        "view": "Chipyard west alcove approach",
+        "position": [
+          83,
+          191
+        ],
+        "facingCosine": 0.8464940431095008,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 354,
+        "view": "Things Remembered side of the alcove",
+        "position": [
+          83,
+          196
+        ],
+        "facingCosine": 0.9975671060676761,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 352,
+        "view": "Chipyard main frontage",
+        "position": [
+          122,
+          205
+        ],
+        "facingCosine": 0.9991549919089211,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 391,
+        "view": "Sunglass Hut alcove frontage",
+        "position": [
+          75,
+          192
+        ],
+        "facingCosine": 0.9903736020155831,
+        "clearSamples": 9
+      },
+      {
+        "era": "photo",
+        "id": 392,
+        "view": "Things Remembered alcove frontage",
+        "position": [
+          86,
+          192
+        ],
+        "facingCosine": 1,
+        "clearSamples": 9
+      }
+    ],
+    "raySamples": 108,
+    "canvasCount": 313,
+    "sourceHashes": {
+      "architecture.mjs": "2fc74fd3190a87126c43ef9a44e7923f1f102599d3e6fede1bf047d1b2c5bc6a",
+      "plan.mjs": "496977c988bba0bf8ccdc896b74cb011b2784b8790b2da88c2b0f2a125ba48f5",
+      "storefront-sign-placement.mjs": "4edc8fe9776b1629935a97fc124125951c6b8bfc3b32399bb76a3d9f4f261b1e",
+      "retail-tenants.mjs": "6f162269656eeb787547d7162dfec8a60353745c0a460a03cb0a635ecb993958",
+      "shop-signs.mjs": "fd16bf1c190a80d68d7295fedbdaa307a1cc552f4c1f81b099ed0bf1cd29a47e",
+      "food-signs-1980s.mjs": "f7877dbe298ef063a5c183e3c4ea89740832db2c35b981a724b8a0496e92b6c0",
+      "renovated-food-court-plan.mjs": "bf9310fc16bcdadb1441baeeab00e9f0fcf166dcba376577bcb97ca49c24a853",
+      "food-court-tenants-1990s.mjs": "2604a0501b1c02747798f6393fbfdc8317b196fb362efb1cb952457e463685b9",
+      "time-out-room.mjs": "ce0ab608a930eca3249e6bbccd66dd5657603e3ee09dd1d9fc604014563da316"
+    },
+    "method": "Production mounted-lettering allocations and opaque Three.js triangle intersections; translucent glass and alpha-cutout foliage excluded. Walking and shelf collisions use the production heightAt and room selectors. This does not rasterize sign artwork or measure browser GPU performance."
+  },
+  "robinsonsStairs": {
+    "ok": true,
+    "eras": [
+      "1980s",
+      "1990s"
+    ],
+    "routes": 40,
+    "walkingSteps": 16230,
+    "railStops": 4,
+    "preservedRoutes": 8,
+    "modernSamples": 60,
+    "supportRays": 432,
+    "clearanceRays": 756,
+    "landingRays": 36,
+    "labelChecks": 4,
+    "flights": 4,
+    "treads": 60,
+    "intermediateLandings": 2,
+    "guards": 22,
+    "addedComponent": {
+      "boxes": 122,
+      "panels": 71,
+      "beams": 178,
+      "shapes": 2,
+      "signs": 3,
+      "triangles": 4462,
+      "materials": [
+        "porcelain",
+        "treads",
+        "anodized metal",
+        "brass",
+        "walnut",
+        "existing wayfinding atlas"
+      ]
+    },
+    "hashes": {
+      "dist/robinsons-stairs-plan.mjs": "983d930e9ca6e2406c83e2deae6554e63c50e7427258cc59dd9bec49742de839",
+      "dist/robinsons-stairs.mjs": "52863c9ff4ff7d47232e5ffa6c868cbe1aad1e4c2dcc5b8005ba9387489ac890",
+      "dist/plan.mjs": "496977c988bba0bf8ccdc896b74cb011b2784b8790b2da88c2b0f2a125ba48f5",
+      "dist/architecture.mjs": "2fc74fd3190a87126c43ef9a44e7923f1f102599d3e6fede1bf047d1b2c5bc6a",
+      "dist/walk.mjs": "6f4ada2230f0ac1b1fd60864fb01f1c848e65768ff6de6b9ad7a393488a8d9b8"
+    }
+  },
+  "northStairs": {
+    "status": "PASS",
+    "routes": 48,
+    "walkingSamples": 8688,
+    "geometryRays": 1200,
+    "approachRays": 720,
+    "scope": "Existing north stairs after floor retessellation"
+  },
+  "controllerChecks": [
+    {
+      "command": "node tools/check-new-game.mjs",
+      "exitCode": 0,
+      "result": "New game passed: scoped four-key clear, raw rollback, storage/history/reload failures with preferences intact, one-shot graphics/touch/track handoff, sound on and unpaused after reset and reload, gesture-started playback, unchanged unrelated data, arcade-close ordering, duplicate protection, suppressed delayed/unload saves, 1980s/day arrival, clean discoveries, forty-two available vehicles and sixteen locked rewards, all-era scenery and time-travel reset."
+    },
+    {
+      "command": "node tools/check-mall-sound.mjs",
+      "exitCode": 0,
+      "result": "Mall sound passed: silent walking, Time-Out and Castle ambience, no coordinate-only 1880s leak, four-track loop, cassette selection/pause/resume, saved mute, and one audio context."
+    },
+    {
+      "command": "node tools/check-car-mixtape.mjs",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "gateCases": 6,
+        "playbackCases": 11,
+        "tracks": 4,
+        "names": [
+          "Northridge",
+          "Reseda",
+          "Tarzana",
+          "Van Nuys"
+        ],
+        "trackPaths": [
+          "./music/galleria-1.mp3",
+          "./music/galleria-reseda.mp3",
+          "./music/saxophone-sunshine.mp3",
+          "./music/neon-sunset-drive.mp3"
+        ],
+        "persistedCassetteGate": true,
+        "jointTrailNotRequired": true,
+        "pauseAndMutePreserved": true,
+        "automaticTrackDisplay": true,
+        "contextsPerPlayer": 1,
+        "mediaSourcesPerPlayer": 1,
+        "mutedBeforeLoadAllocations": 0
+      }
+    },
+    {
+      "command": "node tools/check-roof-mixtape.mjs",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "eraChecks": 4,
+        "discoveryOrders": 2,
+        "persistedTrail": true,
+        "idempotentAward": true,
+        "playerActions": 6,
+        "trackNames": [
+          "Northridge",
+          "Reseda",
+          "Tarzana",
+          "Van Nuys"
+        ],
+        "fullFourTrackCycle": true,
+        "autoplayOnReading": false
+      }
+    },
+    {
+      "command": "node tools/check-exploration-progress.mjs",
+      "exitCode": 0,
+      "result": "Completion journal passed: generous discovery-only progress with unchanged raw weights, interaction and visit deduplication, no clock API or state, version1 migration, preserved cassette/house/mailbox discoveries, catalog growth, immediate all-goals 100%, 99% incomplete cap, aggregate goal counts, sanitization, persistence, storage failures, and future-version protection."
+    },
+    {
+      "command": "node tools/check-exploration-ui.mjs",
+      "exitCode": 0,
+      "result": {
+        "status": "PASS",
+        "areas": 70,
+        "interactions": 23,
+        "checklists": 9,
+        "aggregateCategories": 5,
+        "totalGoals": 267,
+        "checks": [
+          "real production UI",
+          "all objectives and era hints",
+          "no manual completion or travel controls",
+          "hidden discovery names protected",
+          "save/session notices",
+          "partial and complete counts",
+          "first reward at 10 and final reward at 85",
+          "landmark guidance",
+          "collapsed earned-only vehicle clues",
+          "locked clues absent from DOM",
+          "quiet earned-clue reload",
+          "retained old house visits remain hidden until mailbox use",
+          "reset",
+          "stable disclosures, focus and DOM",
+          "quiet unchanged renders",
+          "no time-goal language"
+        ],
+        "browserLayoutVerified": false
+      }
+    },
+    {
+      "command": "node tools/check-vehicle-unlock-flow.mjs",
+      "exitCode": 0,
+      "result": {
+        "release": 174,
+        "status": "PASS",
+        "sourceFiles": {
+          "walk.mjs": "6f4ada2230f0ac1b1fd60864fb01f1c848e65768ff6de6b9ad7a393488a8d9b8",
+          "vehicle-unlocks.mjs": "3acc427435324c04bad16e094c0a5999311871850ac043c80de4602885063029",
+          "exploration-progress.mjs": "cb61ac88561c1e2a5cc8d4176a8316ff3518d21dcd6c60351072e55c550c045e",
+          "exploration-catalog.mjs": "4aa3fe5160039f04f8f6b2abf786be267d2bf5084399daf34a320c20c7b06a03",
+          "driving.mjs": "d21f9bda8f35324501563defdb8308ab8b8a184b0af71d35aa3c3bd5b774a451",
+          "motorcars.mjs": "97366c39d50780145907bfb5d12e6b5ea211adae6cdb5e8e26c13accdc4bd3e3",
+          "vehicle-curb-plan.mjs": "a96ca14cfa691a0514571e26e15479890cbe3f539b75744e5939c3bfed99f3ce",
+          "vehicle-location-data.mjs": "accccd90f705422ebb2280df8f27547a038efc83c95392bfef87f11efdd594a2",
+          "delorean.mjs": "ad837b2ff78508b49fd12b6abf60fe7188a944d521c82e21c7c871d10c8975e2",
+          "movie-vehicles-plan.mjs": "cb96d0e98dc0313719e9bda1ff7c83915087e99760e667fe8ac12a700d2ecd86",
+          "airwolf-plan.mjs": "3f0eb42b9126da0cbaae8f0d6aacdd308bbba5c3fa6934e22b9dc3dce73971b0"
+        },
+        "checks": 15,
+        "details": [
+          "Fresh startup shows 42 available vehicles, including both rooftop cartoons, and keeps all 16 reward physics/render gates closed after resets",
+          "Actual startup stays quiet through nine percent and reveals only Ecto-1 at ten percent",
+          "Restart guard blocks discovery, storage, sampling, rewards and announcements; resuming preserves the earned reward",
+          "Sixteen locked bookmarks visit landmark parking and give matching clues without granting, moving or entering vehicles",
+          "All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats",
+          "All twenty-two specialty bookmarks, including both rooftop cartoons and twenty distributed vehicles, reach their actual doors",
+          "Both cartoon bookmarks retain their view ID, URL hash, roof height and actual door through 1980s to 2000s to 1980s",
+          "Moved unlocked bookmarks follow the actual parked pose without resetting the car",
+          "Occupied walker space defers both the real vehicle and its announcement until clear, then announces once",
+          "Occupied car space defers both the real vehicle and its announcement until clear, then announces once",
+          "Actual era changes, wilderness travel, reset-view and find-car preserve earned and locked states",
+          "The time-machine bookmark and actual cinema screen crossing arrive beside the relocated curb DeLorean",
+          "An occupied DeLorean curb preserves the moved car and takes the portal visitor to its real parked position",
+          "A blocked real DeLorean exit leaves the visitor at the screen without moving the car or granting portal credit",
+          "Migrated saved progress opens its nine eligible rewards and announcements do not replay on reload"
+        ],
+        "startup": {
+          "available": 42,
+          "locked": 16,
+          "firstRewardPercent": 10,
+          "lastRewardPercent": 85
+        },
+        "milestones": 16,
+        "lockedBookmarks": 16,
+        "specialBookmarks": 22,
+        "landmarkHomes": 20,
+        "actualControllers": [
+          "isFlying",
+          "showCar",
+          "syncVehicleUnlocks",
+          "nearbyCar",
+          "park",
+          "otherObstacle",
+          "vehicleObstacle",
+          "screenPortal",
+          "enterWilderness",
+          "leaveWilderness",
+          "returnToTrail",
+          "changeFinish",
+          "recordDiscovery",
+          "updateProgress",
+          "walkHeight",
+          "settleEraPose",
+          "legacyPlace",
+          "onTowerRoof",
+          "inTowerLobby",
+          "setTowerCabin",
+          "syncTimeControls",
+          "updateBookmark",
+          "go",
+          "reset binding",
+          "find-car binding"
+        ],
+        "actualMotorcars": true,
+        "actualDrivingPhysics": true,
+        "limitations": [
+          "Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout."
+        ]
+      }
+    },
+    {
+      "command": "node tools/check-vehicle-scenery-controller.mjs",
+      "exitCode": 0,
+      "result": {
+        "ok": true,
+        "checks": [
+          "brick: twelve real driving routes and chase-camera paths cross small scenery and water",
+          "brick: real building shell and canopy support stay solid; reverse leaves the wall",
+          "brick: available cars collide, unavailable rewards do not",
+          "brick: near-zero reverse recovers promptly and deliberate moving brake holds",
+          "photo: twelve real driving routes and chase-camera paths cross small scenery and water",
+          "photo: real building shell and canopy support stay solid; reverse leaves the wall",
+          "photo: available cars collide, unavailable rewards do not",
+          "photo: near-zero reverse recovers promptly and deliberate moving brake holds",
+          "modern: twelve real driving routes and chase-camera paths cross small scenery and water",
+          "modern: real building shell and canopy support stay solid; reverse leaves the wall",
+          "modern: available cars collide, unavailable rewards do not",
+          "modern: near-zero reverse recovers promptly and deliberate moving brake holds",
+          "Walking and safe-exit queries keep their independent scenery behavior",
+          "Actual Exit control recovers from a pole or fountain and still refuses unsafe endpoints",
+          "Pole and lake parking positions survive developed-era changes without resetting the car",
+          "Story ray metadata warms during initial loading and changed eras with current scene matrices"
+        ],
+        "routes": 36
+      }
+    },
+    {
+      "command": "node tools/check-time-travel-flow.mjs --startup-only",
+      "exitCode": 0,
+      "result": "Startup passed: 16 actual bootstrap cases, 1980s default, explicit-era and embedded links, preserved lighting, safe 1880s gate and era-complete bookmarks."
+    },
+    {
+      "command": "node tools/check-time-travel.mjs",
+      "exitCode": 0,
+      "result": "Time travel passed: five trips, fresh allowances, forward restriction, immutable decisions, permanent run unlock and 1800s gating.\nCinema portal passed: reachable aisle, rotated coordinates, swept entry, no side-wall or reverse triggers, preserved collision."
+    }
+  ],
+  "hud": {
+    "status": "PASS",
+    "frames": 1200,
+    "repeatedPropertyAndAttributeWrites": 0,
+    "runtimeSha256": "6f4ada2230f0ac1b1fd60864fb01f1c848e65768ff6de6b9ad7a393488a8d9b8"
+  },
+  "browserReset": {
+    "origin": "http://127.0.0.1:4173/",
+    "initialSound": "off",
+    "initialProgress": 0,
+    "resetConfirmation": "Sound will start on.",
+    "resetSound": "on",
+    "afterKeypress": {
+      "muted": false,
+      "paused": false,
+      "readyState": 4,
+      "currentTime": 0.250667
+    },
+    "afterOrdinaryReloadSound": "on",
+    "webglAvailable": false
+  },
+  "nativeReview": {
+    "finalSourceVerified": true,
+    "viewCount": 23,
+    "captures": [
+      {
+        "era": "brick",
+        "manifest": {
+          "verified": true,
+          "manifestSha256": "e8dde2777b13aebc70f5b89f27b03c2563508d959b78f75078b2d83e894c38f3",
+          "distRoot": "/workspace/scratch/9fd474fd718e/qa176/native/frozen-dist-final",
+          "era": "brick",
+          "files": {
+            "modules": 373,
+            "assets": 35,
+            "outputs": 312
+          }
+        },
+        "sourceModuleDigest": "8542719039ba510b1f6227bdec999375f73133bf744142f18249c5e0bf187406",
+        "diagnostics": {
+          "records": 1600,
+          "vertices": 6234852,
+          "triangles": 2078284,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "a896ce6820eb103d632a638a029d93878cc5ccbcc10b6722321413d425364726",
+          "sceneJsonSha256": "5cabedbed18f0109f88090c85a05d6205eee0aeb29f0573ca54006be7124d508",
+          "textures": 309
+        },
+        "rendererSha256": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation.",
+        "frames": [
+          {
+            "id": "chipyard-neighbors",
+            "sha256": "7783e52883f8e72b06d2c63f88d7e05f505b7886869d91b66f24b78cc8195d5f",
+            "camera": {
+              "eye": [
+                -7.4399999999999995,
+                11.940000000000001,
+                4.03
+              ],
+              "look": [
+                -13.33,
+                12.950000000000001,
+                4.65
+              ],
+              "fov": 85,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "hallmark-south",
+            "sha256": "3f75ec5a9d2f49d8a93240d68077bddc7e09cb7e8c74d6240796d534a54132b9",
+            "camera": {
+              "eye": [
+                -8.37,
+                11.940000000000001,
+                6.5719999999999965
+              ],
+              "look": [
+                -12.709999999999999,
+                12.950000000000001,
+                9.3
+              ],
+              "fov": 65,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "alcove-east",
+            "sha256": "2b38772d1ff2f075609b8241fe03f1176a41bb518ddd946efd1f39da39189611",
+            "camera": {
+              "eye": [
+                -20.77,
+                11.940000000000001,
+                -1.24
+              ],
+              "look": [
+                -16.43,
+                12.950000000000001,
+                -0.9299999999999999
+              ],
+              "fov": 85,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "alcove-west",
+            "sha256": "7b7ae71815bc16ec772dcc439e8c9dba346fd81537a714bffa8da05460bfae8d",
+            "camera": {
+              "eye": [
+                -20.46,
+                11.940000000000001,
+                -1.395
+              ],
+              "look": [
+                -21.39,
+                12.950000000000001,
+                1.55
+              ],
+              "fov": 75,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "sam-goody-frontage-0",
+            "sha256": "ed3704e8474c8bd5a7fa286394264536f032377104095f4d7af1b1bb0a8a690e",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -10.640000000000002,
+                11.940000000000001,
+                -28.985
+              ],
+              "look": [
+                -6.989999999999999,
+                12.350000000000001,
+                -28.985
+              ],
+              "fov": 75
+            }
+          },
+          {
+            "id": "sam-goody-frontage-1",
+            "sha256": "cdccb4668ebea3968d6034f1ebfb4dd583fd0cbcd425853970b7b721a4e098cb",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -8.880927095604246,
+                11.940000000000001,
+                -24.230390036752254
+              ],
+              "look": [
+                -5.999791502180654,
+                12.350000000000001,
+                -26.471273276081714
+              ],
+              "fov": 75
+            }
+          },
+          {
+            "id": "sam-goody-frontage-2",
+            "sha256": "741e56754ee4984634f2a7af1d9a0616257c880e92c60fd1bdd189b8ffe533d9",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -0.155,
+                11.940000000000001,
+                -19.4804
+              ],
+              "look": [
+                -0.155,
+                12.350000000000001,
+                -25.25
+              ],
+              "fov": 75
+            }
+          },
+          {
+            "id": "radio-shack-frontage-1",
+            "sha256": "81c577b0788663c498e26abef971d6e67bcaa1577e6a6f6a565925f74c75cc2a",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -3.130999999999998,
+                6.79,
+                9.969599999999998
+              ],
+              "look": [
+                -6.697872692991759,
+                7.2,
+                13.00144178904299
+              ],
+              "fov": 75
+            }
+          },
+          {
+            "id": "radio-shack-detail-1-0-0",
+            "sha256": "64e225cf1c963448b75f2e1f289ec96e62c20267af6c49bfe73c93f18f77c7a9",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -2.380087927102215,
+                7.050000000000001,
+                13.680652862682557
+              ],
+              "look": [
+                -4.551614982716678,
+                7.0600000000000005,
+                15.526450859954847
+              ],
+              "fov": 48
+            }
+          },
+          {
+            "id": "radio-shack-detail-1-1-0",
+            "sha256": "4717d3ad8739f12fe0ebacb113d71c869e0d5677e11c2cba69f25fc8681f12a4",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -5.695118768202533,
+                7.050000000000001,
+                9.780616579035124
+              ],
+              "look": [
+                -7.866645823816992,
+                7.0600000000000005,
+                11.626414576307413
+              ],
+              "fov": 48
+            }
+          },
+          {
+            "id": "robinsons-stairs-ground",
+            "sha256": "945fb347554581b9a452dbc714f480fc53f5494e56b551d09acf0da59182f83c",
+            "camera": {
+              "eye": [
+                24.18,
+                1.64,
+                57.97
+              ],
+              "look": [
+                29.45,
+                3.1,
+                64.17
+              ],
+              "fov": 72,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day"
+            }
+          },
+          {
+            "id": "robinsons-stairs-level3",
+            "sha256": "0a517c274c5858835005cd01e7f94e3bcb663dd216ec3a30dc50b355d0d1e62d",
+            "camera": {
+              "eye": [
+                33.17,
+                11.940000000000001,
+                58.589999999999996
+              ],
+              "look": [
+                29.45,
+                8.375,
+                64.17
+              ],
+              "fov": 72,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day"
+            }
+          }
+        ]
+      },
+      {
+        "era": "photo",
+        "manifest": {
+          "verified": true,
+          "manifestSha256": "8a1c28f743a89fc696a80062b03330564ad23ff7db645a5bff45ae138af64a12",
+          "distRoot": "/workspace/scratch/9fd474fd718e/qa176/native/frozen-dist-final",
+          "era": "photo",
+          "files": {
+            "modules": 373,
+            "assets": 35,
+            "outputs": 317
+          }
+        },
+        "sourceModuleDigest": "8542719039ba510b1f6227bdec999375f73133bf744142f18249c5e0bf187406",
+        "diagnostics": {
+          "records": 1620,
+          "vertices": 6376053,
+          "triangles": 2125351,
+          "lineSegments": 0,
+          "validBounds": true,
+          "boundsMetres": [
+            [
+              -1267.9000244140625,
+              -5.360000133514404,
+              -1548.449951171875
+            ],
+            [
+              1398.0999755859375,
+              172.57164001464844,
+              1391.9000244140625
+            ]
+          ],
+          "geometrySha256": "967e951e3bac85db38ca81dc86b25a30c465616245b4da9d7a52c1c374b94b05",
+          "sceneJsonSha256": "11b069783b2d6e9b0b29daff207153f4bcfcf3b10fb5e178ea66659052d2d4ef",
+          "textures": 314
+        },
+        "rendererSha256": "e84c4aed240d8292dd62217c81c1254ad99c3f2e523064f9ea14a25a0316bffc",
+        "limits": "Software GLES, approximate Lambert/ACES material lighting, no local shadows. Masks measure geometric visibility without fog. Not browser GPU validation.",
+        "frames": [
+          {
+            "id": "chipyard-neighbors",
+            "sha256": "e5466b6efeb498e152eed9cb06eac4cd53d6c6e931437df8dddc31df47095f9d",
+            "camera": {
+              "eye": [
+                -7.4399999999999995,
+                11.940000000000001,
+                4.03
+              ],
+              "look": [
+                -13.33,
+                12.950000000000001,
+                4.65
+              ],
+              "fov": 85,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "hallmark-south",
+            "sha256": "d40005a0cdb323a91ec272566e9cb92dc5a2ae6642a727e0dce714263504ad95",
+            "camera": {
+              "eye": [
+                -8.37,
+                11.940000000000001,
+                6.5719999999999965
+              ],
+              "look": [
+                -12.709999999999999,
+                12.950000000000001,
+                9.3
+              ],
+              "fov": 65,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "alcove-east",
+            "sha256": "498942fcdd4ea9e90d8473f1ca17d290e1ea4dadd642467066ee6d2efb02bdb9",
+            "camera": {
+              "eye": [
+                -20.77,
+                11.940000000000001,
+                -1.24
+              ],
+              "look": [
+                -16.43,
+                12.950000000000001,
+                -0.9299999999999999
+              ],
+              "fov": 85,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "alcove-west",
+            "sha256": "5a35e1a1bf392ef4165c1f68bc298255ea686ba9da7045be1d7facb523d232f2",
+            "camera": {
+              "eye": [
+                -20.46,
+                11.940000000000001,
+                -1.395
+              ],
+              "look": [
+                -21.39,
+                12.950000000000001,
+                1.55
+              ],
+              "fov": 75,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0
+            }
+          },
+          {
+            "id": "sam-goody-frontage-0",
+            "sha256": "cb95b15cd080013adc889bac0f6d2c17ec075b028c854190f378a3f1914cbd1a",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -10.640000000000002,
+                11.940000000000001,
+                -28.985
+              ],
+              "look": [
+                -6.989999999999999,
+                12.350000000000001,
+                -28.985
+              ],
+              "fov": 75
+            }
+          },
+          {
+            "id": "sam-goody-frontage-1",
+            "sha256": "9a4b7f43a7c48eff667ca3dd44447f55284bf02ca1306f8fb4029154450cebe3",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -8.880927095604246,
+                11.940000000000001,
+                -24.230390036752254
+              ],
+              "look": [
+                -5.999791502180654,
+                12.350000000000001,
+                -26.471273276081714
+              ],
+              "fov": 75
+            }
+          },
+          {
+            "id": "sam-goody-frontage-2",
+            "sha256": "4ae2f767c2edc0cc8b4e1cd76f0619566b1b8ffd9fd8beb68460678caaa899c4",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -0.155,
+                11.940000000000001,
+                -19.4804
+              ],
+              "look": [
+                -0.155,
+                12.350000000000001,
+                -25.25
+              ],
+              "fov": 75
+            }
+          },
+          {
+            "id": "radio-shack-frontage-1",
+            "sha256": "d17d32a50f50edf8d0da839e136e6dfc66e3ed9b154b2e4c7770e96568d050f0",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -3.130999999999998,
+                6.79,
+                9.969599999999998
+              ],
+              "look": [
+                -6.697872692991759,
+                7.2,
+                13.00144178904299
+              ],
+              "fov": 75
+            }
+          },
+          {
+            "id": "radio-shack-detail-1-0-0",
+            "sha256": "3de1c8aa03f7d95b7cb6e918f3d90ec6274dcedc8a12cdd1ab655b727c96e1f4",
+            "camera": {
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day",
+              "lensShift": 0,
+              "eye": [
+                -2.380087927102215,
+                7.050000000000001,
+                13.680652862682557
+              ],
+              "look": [
+                -4.551614982716678,
+                7.0600000000000005,
+                15.526450859954847
+              ],
+              "fov": 48
+            }
+          },
+          {
+            "id": "robinsons-stairs-ground",
+            "sha256": "c9e2f6af6c7d001036163cf96581fcd26f10ad057934ba644607a0b7db17dfb6",
+            "camera": {
+              "eye": [
+                24.18,
+                1.64,
+                57.97
+              ],
+              "look": [
+                29.45,
+                3.1,
+                64.17
+              ],
+              "fov": 72,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day"
+            }
+          },
+          {
+            "id": "robinsons-stairs-level3",
+            "sha256": "e5d11d6b23c2343ba1a7c7a1cef3dfb99203c96ed522af6fcc78a24ef88e8e13",
+            "camera": {
+              "eye": [
+                33.17,
+                11.940000000000001,
+                58.589999999999996
+              ],
+              "look": [
+                29.45,
+                8.375,
+                64.17
+              ],
+              "fov": 72,
+              "near": 0.14,
+              "far": 2250,
+              "area": "indoor",
+              "mode": "day"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "inheritedTestLimitations": [
+    {
+      "scope": "Release175 baseline fixture mismatches; unrelated to the Hallmark return sign",
+      "baselineFiles": "/workspace/scratch/9fd474fd718e/qa176/signs/baseline-dist",
+      "sourceHashes": {
+        "plan.mjs": "87b0def4bd796e5630b9d8ec809dc99fa85f7b2aeb1b92c26b81e891020430af",
+        "food-court-tenants-1990s.mjs": "2604a0501b1c02747798f6393fbfdc8317b196fb362efb1cb952457e463685b9",
+        "storefront-sign-placement.mjs": "731f34a6b15feba634ba01130bfdea93a6fb13761c661f965d4d73c720786edf",
+        "store-stock.mjs": "6772e697743366c49e051a9845ccda099204d7e8771063ea283e8489bbbb55b9"
+      },
+      "cases": [
+        {
+          "tool": "tools/check-storefront-visibility.mjs",
+          "assertion": " assert.equal(ids.length,era==='brick'?17:13,era+' food brand catalogue count');",
+          "expectedPhotoFoods": 13,
+          "baselineActualPhotoFoods": 12,
+          "note": "The current established Sam Goody expansion removed California Crisp341; this single stale count was updated in the fixture."
+        },
+        {
+          "tool": "tools/check-storefront-visibility.mjs",
+          "assertion": "  const facing=normal.dot(toward);assert(facing>.25,`${era} ${item.id} faces away or is edge-on from ${item.label}: ${facing}`);",
+          "suite": 390,
+          "era": "brick",
+          "view": [
+            196,
+            133
+          ],
+          "baselinePresentation": {
+            "signId": 390,
+            "facadeId": 390,
+            "menuId": null,
+            "menuWidth": null
+          },
+          "baselineFacingCosine": -0.04364348287643123,
+          "minimumFacingCosine": 0.25,
+          "note": "Existing northern food-court fixture faces the reverse side after earlier frontage changes; left unchanged and excluded by the focused neighbor option."
+        },
+        {
+          "tool": "tools/check-west-alcove-shops.mjs",
+          "assertion": "assert.equal(allStockItems.length,169,'Five appended items fit the existing 13-column atlas');",
+          "expectedCatalogueItems": 169,
+          "baselineActualCatalogueItems": 267,
+          "expectedAtlasColumns": 13,
+          "baselineActualAtlasColumns": 17,
+          "note": "Legacy tool stops before its route checks; left unchanged. Focused neighboring routes are now covered in the sign visibility check."
+        }
+      ]
+    },
+    {
+      "tool": "tools/check-time-travel-flow.mjs",
+      "exitCode": 1,
+      "case": "Old exact portal-arrival coordinates",
+      "baselineReproducesExactly": true,
+      "actual": [
+        54.24606379950186,
+        122.31121827496912
+      ],
+      "expected": [
+        54.04033378085136,
+        125.74005191914407
+      ],
+      "baselineLog": "Startup passed: 16 actual bootstrap cases, 1980s default, explicit-era and embedded links, preserved lighting, safe 1880s gate and era-complete bookmarks.\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   54.24606379950186,\n+   122.31121827496912\n-   54.04033378085136,\n-   125.74005191914407\n  ]\n\n    at file:///workspace/scratch/9fd474fd718e/qa176/flow-baseline/tools/check-time-travel-flow.mjs:371:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 54.24606379950186, 122.31121827496912 ],\n  expected: [ 54.04033378085136, 125.74005191914407 ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n",
+      "currentLog": "Startup passed: 16 actual bootstrap cases, 1980s default, explicit-era and embedded links, preserved lighting, safe 1880s gate and era-complete bookmarks.\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   54.24606379950186,\n+   122.31121827496912\n-   54.04033378085136,\n-   125.74005191914407\n  ]\n\n    at file:///workspace/sites/galleria-sync-173/.sites-checkout/tools/check-time-travel-flow.mjs:372:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 54.24606379950186, 122.31121827496912 ],\n  expected: [ 54.04033378085136, 125.74005191914407 ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.24.0\n",
+      "retainedAssertion": true,
+      "currentCoverage": "16 actual startup cases, time-travel rules and cinema portal geometry, and15 current unlock/controller scenarios including actual relocated DeLorean portal arrivals"
+    }
+  ],
+  "preservation": {
+    "storageKey": "galleria-exploration-v1",
+    "schema": 2,
+    "catalogueGoals": 267,
+    "fleetSlots": 58,
+    "firstRewardPercent": 10,
+    "lastRewardPercent": 85,
+    "rewardIds": 16,
+    "deploymentClearsStorage": false,
+    "all374AssetsByteIdentical": true
+  },
+  "limits": [
+    "Review browser WebGL is unavailable. Native GLES uses approximate lighting and omits local shadows. No browser GPU frame-rate result is claimed."
+  ]
+}
