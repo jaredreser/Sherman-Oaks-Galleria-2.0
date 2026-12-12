@@ -220,7 +220,9 @@ for(const face of adFaces){
  }
  const corners=[...face.corners].sort((a,b)=>a.uv[1]-b.uv[1]||a.uv[0]-b.uv[0]),p00=corners[0].point;
  const horizontal=corners[1].point.clone().sub(p00),vertical=corners[2].point.clone().sub(p00);
- for(const u of [.10,.501,.90])for(const v of [.10,.497,.90]){
+ // Keep probes off the shared triangle diagonal; exact-edge ray hits can
+ // miss both triangles through floating-point roundoff after window scaling.
+ for(const u of [.10,.501,.90])for(const v of [.101,.497,.899]){
   const target=p00.clone().addScaledVector(horizontal,u).addScaledVector(vertical,v),distance=eye.distanceTo(target);
   ray.set(eye,target.clone().sub(eye).normalize());ray.near=.02;ray.far=distance+.01;
   const hits=ray.intersectObjects(obstacles,false);
