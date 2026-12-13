@@ -33,6 +33,7 @@ import {holidayObstacle} from '../dist/holiday-court.mjs';
 import {modernHolidayObstacle} from '../dist/modern-holiday-court-plan.mjs';
 import {encinoOakGroundBlocked} from '../dist/encino-oak-plan.mjs';
 import {losEncinosGroundBlocked} from '../dist/los-encinos-plan.mjs';
+import {barrysCarBlocked} from '../dist/barrys-cars-plan.mjs';
 import {vanNuysAirport} from '../dist/van-nuys-airport-plan.mjs';
 import {imperialRooftop,imperialRooftopHeight} from '../dist/imperial-rooftop-plan.mjs';
 import {archiveViews} from '../dist/visits.mjs';
@@ -92,7 +93,7 @@ function harness(saved=storage()){
  const ctx={...plan,...driving,...travel,...district,...modern,...tower,...freeway,...nature,...roof,...hayvenhurst,
   T,progress,discoveryObserver:createExplorationObserver(progress),vehicleUnlockThreshold,vehicleLocationHint,motors,scene,createVehicleObstacleIndex,
   movieStops,movieById,filmObstacle,deloreanHome,deloreanStop,archiveViews,resetAirwolfMotion,
-  holidayObstacle,modernHolidayObstacle,encinoOakGroundBlocked,losEncinosGroundBlocked,vanNuysAirport,
+  holidayObstacle,modernHolidayObstacle,encinoOakGroundBlocked,losEncinosGroundBlocked,barrysCarBlocked,vanNuysAirport,
   imperialRooftop,imperialRooftopHeight,cartoonVehicleStops,URL,window:page,location,history,
   $:element,document:{hidden:false},root:{dataset:{},querySelectorAll:()=>[],classList:{toggle(name,on){on?classes.add(name):classes.delete(name)}}},
   finishChoice:element('finish-choice'),timeChoice:element('time-choice'),eraButtons:[],

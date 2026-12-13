@@ -53,6 +53,7 @@ import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInsi
 import {vanNuysAirport,airportStops} from './van-nuys-airport-plan.mjs';
 import {airportHouse,airportHouseCeiling} from './airport-house-plan.mjs';
 import {collettHouse,collettHouseCeiling} from './collett-house-plan.mjs';
+import {barrysCars,barrysCarFootprint,barrysCarBlocked,nearbyBarrysCar} from './barrys-cars-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
 import {cartoonVehicleStops} from './cartoon-vehicles-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
@@ -506,11 +507,27 @@ function park(wildernessEra=inWilderness()){
  if(car.airborne||isFlying(car))Object.assign(car,createDriveState(wildernessEra&&driving===deloreanSlot?{...deloreanHome,...wildernessCarHome}:fleetHomes[driving]));
  car.speed=0;car.steer=0;car.roll=0;car.flightBlend=0;car.driftAngle=0;car.driftActive=false;resetAirwolfMotion(car);showCar(driving);driveMode(-1);worldDamage.flush();
 }
+function nearbyLockedCar(gx,gz){
+ return ready&&driving<0&&!inWilderness()&&!bike.active()&&!gymRopeAvailable(gx,gz)?nearbyBarrysCar(gx,gz,y):null;
+}
+function inspectBarrysCar(){
+ const car=nearbyLockedCar(...grid([x,z]));if(!car)return false;
+ travelNotice(car.name,'Barry always wanted to take his parents’ cars out, but he wasn’t allowed. Both cars stay parked here.');
+ canvas.focus({preventScroll:true});return true;
+}
 function updateCarPrompt(gx,gz){
  carNearby=driving<0&&ready&&!gymRopeAvailable(gx,gz)?nearbyCar(gx,gz):-1;
- const on=driving>=0,visible=on||carNearby>=0;
+ const on=driving>=0,locked=carNearby<0?nearbyLockedCar(gx,gz):null,visible=on||carNearby>=0||!!locked;
  carMixtape.update();
  setHudProperty($('car-controls'),'hidden',!visible);if(!visible)return;
+ if(locked){
+  const button=$('car-action');
+  setHudProperty(button,'title','Read about '+locked.name);
+  setHudProperty(button,'textContent','Locked · Space');
+  setHudProperty(button,'disabled',false);
+  setHudProperty($('car-status'),'textContent',locked.name+' · Parents’ car');
+  updateFlightControls();return;
+ }
  const car=cars[on?driving:carNearby],button=$('car-action');
  const flying=on&&isFlying(car),stop=on&&(car.airborne||flying||Math.abs(car.speed)>.25);
  const noSpace=on&&!stop&&!carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s(),vehicleObstacle);
@@ -532,7 +549,7 @@ function toggleCar(){
   // Face outward from the selected safe exit, including opposite-side or end exits.
   yaw=Math.atan2(exit.p[0]-car.x,car.z-exit.p[1]);pitch=-.19;park();
  }else{
-  const nearby=nearbyCar(...grid([x,z]));if(nearby<0)return;
+  const nearby=nearbyCar(...grid([x,z]));if(nearby<0){inspectBarrysCar();return}
   const car=cars[nearby];driveMode(nearby);[x,z]=world([car.x,car.z]);eyeY=y=car.y;yaw=car.yaw;
   if(nearby===deloreanSlot)recordDiscovery('eggs','pines-sign');
   if(nearby===deloreanSlot&&!timeTravel.unlocked){
@@ -546,6 +563,7 @@ function otherObstacle(gx,gz,h,margin=0,ignoreVehicle=-1){
  if(encinoOakGroundBlocked(gx,gz,h,0,timeTravel.era,margin))return true;
  if(losEncinosGroundBlocked(gx,gz,h,0,margin))return true;
  if(inWilderness())return wildernessObstacle(gx,gz,h,margin)||(driving!==deloreanSlot&&ignoreVehicle!==deloreanSlot&&carContains(cars[deloreanSlot],gx,gz,h,margin));
+ if(barrysCarBlocked(gx,gz,h,0,margin))return true;
  // Airport buildings and static aircraft are handled by the shared plan.
  // Older city props are outside this reserved parcel; keep rotor probes cheap.
  const scenery=!inRect(gx,gz,vanNuysAirport.bounds)&&(in2000s()?modernSiteObstacle(gx,gz,h,margin)||timeChoice.value==='xmas'&&modernHolidayObstacle(gx,gz,h,margin,0):(timeChoice.value==='xmas'&&holidayObstacle(gx,gz,h))||filmObstacle(gx,gz,h,finishChoice.value));
@@ -558,6 +576,7 @@ function otherObstacle(gx,gz,h,margin=0,ignoreVehicle=-1){
 // small scenery solid for walking and safe exits.
 function vehicleObstacle(gx,gz,h,margin=0,ignoreVehicle=-1){
  if(inWilderness())return driving!==deloreanSlot&&ignoreVehicle!==deloreanSlot&&carContains(cars[deloreanSlot],gx,gz,h,margin);
+ if(barrysCarBlocked(gx,gz,h,0,margin))return true;
  return vehicleObstacles.blocked(gx,gz,h,margin,driving,ignoreVehicle);
 }
 $('car-action').onclick=toggleCar;
@@ -1412,6 +1431,7 @@ function drawPropertyMap(draw){
   if(in2000s()&&['corner','middle','north-office','may','rubins'].includes(b.id))continue;
   draw(b.outline||rectOutline(b.bounds),'#c3c7b3','#83917a');
  }
+ for(const car of barrysCars)draw(barrysCarFootprint(car),car.id==='barrys-mercedes'?'#24282c':'#f2f1e9','#52616a');
 }
 function drawModernMap(g,draw,f,frame){
  for(const surface of modernSurfaces.filter(s=>s.level===0))draw(surface.poly,'#eee9db','#9da89d');
@@ -1873,7 +1893,7 @@ root.addEventListener('keydown',e=>{if(panel.open||e.ctrlKey||e.metaKey||e.altKe
  if(interact&&bikeAction){useBike(bikeAction);return}
  if(interact&&!$('booth-seat').hidden){changeBoothSeat();return}
  if(e.code==='KeyF'&&boothReturn&&!e.repeat){e.preventDefault();$('pop-fries').onclick();return}
- if(interact&&(driving>=0||carNearby>=0)){toggleCar();return}
+ if(interact&&(driving>=0||carNearby>=0||nearbyLockedCar(...grid([x,z])))){toggleCar();return}
  if(interact&&(currentShop||nearVisit)){if(currentShop)openPanel('stock');else openVisit()}
  if(e.code==='KeyM'){e.preventDefault();openPanel('directory')}
 });
@@ -1993,7 +2013,7 @@ function positionCarCamera(car){
   for(let d=1;d<=arm;d+=.35){
    const [a,b]=grid([x-sn*d,z+cs*d]),h=y+base+(height-base)*d/arm;
    if(vehicleSolidHeight(a,b,in2000s(),inWilderness())+.22>=h&&
-    (inWilderness()||!worldDamage.clears(a,b,h,.2))){distance=Math.max(.8,d-.4);break}
+    (inWilderness()||!worldDamage.clears(a,b,h,.2))||!inWilderness()&&barrysCarBlocked(a,b,h,0,.2)){distance=Math.max(.8,d-.4);break}
   }
   if(aircraft&&distance<body.halfLength+.75){
    const forward=body.halfLength+.18;
@@ -2024,7 +2044,7 @@ function positionCarCamera(car){
   const h=vehicleGroundHeight(a,b,y,{modern:in2000s(),wilderness:inWilderness(),bodyHeight:body.height});
   const cameraY=y+1.45+Math.max(0,extraHeight)*.55+d*.31;
   const cameraWall=groundCameraSolidHeight(a,b,in2000s(),inWilderness(),true)+.15>=cameraY&&
-   (inWilderness()||!worldDamage.clears(a,b,cameraY,.15));
+   (inWilderness()||!worldDamage.clears(a,b,cameraY,.15))||!inWilderness()&&barrysCarBlocked(a,b,cameraY,0,.15);
   const groundBlocked=h===null||Math.abs(h-y)>1.55;
   if(groundBlocked||cameraWall){distance=Math.max(1.1,d-.44);break}
  }

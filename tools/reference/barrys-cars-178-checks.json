@@ -1,0 +1,320 @@
+{
+  "release": 178,
+  "status": "PASS",
+  "scope": "Two fixed driveway cars, solid bodies, no entry, existing fleet preservation",
+  "cars": [
+    {
+      "id": "barrys-mercedes",
+      "name": "Barry’s 1997 Mercedes-Benz S-Class",
+      "p": [
+        -371.1290322580645,
+        316.1290322580645
+      ],
+      "yaw": 1.5707963267948966,
+      "baseY": 0.012,
+      "drivable": false
+    },
+    {
+      "id": "barrys-land-cruiser",
+      "name": "Barry’s 1997 Toyota Land Cruiser",
+      "p": [
+        -371.1290322580645,
+        300
+      ],
+      "yaw": 1.5707963267948966,
+      "baseY": 0.012,
+      "drivable": false
+    }
+  ],
+  "centralGap": 2.8100000000000005,
+  "placementSamples": 38,
+  "geometryVertices": 14028,
+  "bodySamples": 54,
+  "walkingSamples": 360,
+  "collisionStops": 6,
+  "reverseCases": 6,
+  "driveFrames": 12325,
+  "flightStops": 12,
+  "cameraChecks": 6,
+  "damageChecks": 44,
+  "powerCases": 2,
+  "fleetTrips": 174,
+  "fleetEntryCases": 180,
+  "spaceCases": 24,
+  "savedProgressChecks": 18,
+  "wildernessSamples": 5,
+  "meshes": 2,
+  "triangles": 4676,
+  "materials": 1,
+  "newImageTextures": 0,
+  "newLights": 0,
+  "newAnimations": 0,
+  "sourceHashes": {
+    "dist/barrys-cars-plan.mjs": "78ea080a8318b25e4bff60d5a44186136381c12bb1f4a1c0205d18591997defb",
+    "dist/barrys-cars.mjs": "630894b5e13e4c0545f2d45e4c85d186551f86fb3600fe8c7ff4703838d96811",
+    "dist/driving.mjs": "fd4b8ac70dc950a827492656fc3f1eb3a76e9cb1872794304af5b35c35d4f135",
+    "dist/plan.mjs": "22bb4ec37c1a35dc6aec5e43016d6cefbcf1477fdd636510b7e3c2705795f87d",
+    "dist/walk.mjs": "f0642868fdadc2efba6f149cf6addca9a5e8368b12bb0bfe076d9e1e838e7f2f",
+    "dist/delorean-flight.mjs": "a799445a1da73ee52067f093602fc8a1ae11ce9d6738fbeb3024bc9f82f5e598"
+  },
+  "nativeReview": {
+    "status": "passed",
+    "method": "Actual production scene rendered with existing native GLES review tools",
+    "sourceModuleDigest": "a78650d96123c687a9758287897907d2885bc8055afc453189adabb1d73a7b1f",
+    "currentProductionModulesMatchFrozen": true,
+    "changedProductionModules": [],
+    "frames": [
+      {
+        "id": "barrys-house-front",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -147.85,
+            2.1,
+            36.300000000000004
+          ],
+          "look": [
+            -168.85000000000002,
+            3.1,
+            34.3
+          ],
+          "fov": 55,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "9f3d2ff940492f7dffd36bf9b5aa3de54b51cf00dbfbc85125e83bc3e8ee6b5d"
+      },
+      {
+        "id": "barrys-house-southeast",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -153.85,
+            3.8,
+            45.60000000000001
+          ],
+          "look": [
+            -169.85,
+            3.2,
+            34.1
+          ],
+          "fov": 57,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "837feea50208434c88f5f96715604d7216d1998543d6714b202d429a0edf7f05"
+      },
+      {
+        "id": "barrys-cars-front",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -151.85,
+            1.65,
+            35.05
+          ],
+          "look": [
+            -161.55,
+            0.95,
+            35.05
+          ],
+          "fov": 60,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "315cc075a5e413e182e237116450b662b65e4633fff3c5df7d6b6ce0e1442a7a"
+      },
+      {
+        "id": "barrys-cars-oblique",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -153.85,
+            2.4,
+            42.6
+          ],
+          "look": [
+            -161.55,
+            1,
+            35.05
+          ],
+          "fov": 58,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "d5de43b0bc8dab2c530b06146bd3d9d85bbba8d693f5fc469bbd5928d97a67bc"
+      },
+      {
+        "id": "barrys-house-entry",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -153.85,
+            2.1,
+            26.099999999999998
+          ],
+          "look": [
+            -167.75,
+            2.2,
+            28.599999999999998
+          ],
+          "fov": 54,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "cb183a088a98c60c757a8b4bbb652459d0aa34a24256d0f0a04c464cb7878a54"
+      }
+    ],
+    "reviewedFeatures": [
+      "black low long Mercedes four-door silhouette",
+      "Mercedes chrome grille, hood star, rectangular lamps and amber corners",
+      "white tall Toyota SUV silhouette",
+      "Toyota oval grille badge, composite lamps, amber lamps, flared arches and five-hole wheels",
+      "both car noses face east out of the driveway",
+      "Mercedes in front of southern double garage and Land Cruiser in front of northern single garage",
+      "cars remain on the driveway with visible room behind and between them",
+      "curved entrance path, porch and mailbox remain clear",
+      "house and neighboring buildings remain visually unchanged"
+    ],
+    "sceneStatisticsBefore": {
+      "meshes": 2276,
+      "instances": 6983,
+      "lineObjects": 0,
+      "draws": 9107,
+      "records": 1635,
+      "vertices": 6397977,
+      "triangles": 2132659,
+      "lineSegments": 0,
+      "textures": 314,
+      "artworkLoads": 31
+    },
+    "sceneStatisticsAfter": {
+      "meshes": 2278,
+      "instances": 6983,
+      "lineObjects": 0,
+      "draws": 9109,
+      "records": 1636,
+      "vertices": 6412005,
+      "triangles": 2137335,
+      "lineSegments": 0,
+      "textures": 314,
+      "artworkLoads": 31
+    },
+    "limits": [
+      "1990s photo era rendered; separate production checks cover the shared models in all developed eras.",
+      "Approximate native lighting without local shadows; not a browser GPU or frame-rate measurement.",
+      "Visual review does not prove locked interaction or collision behavior; those require the separate production checks."
+    ],
+    "productionChangesRequested": []
+  },
+  "houseRecheck": {
+    "release": 177,
+    "status": "PASS",
+    "scope": "East-facing photo house north of 7-Eleven, exact mesh/support agreement, production driving and neighbor preservation",
+    "facing": "east",
+    "bounds": [
+      -430,
+      268,
+      -356,
+      342
+    ],
+    "lotSamples": 2500,
+    "roofRays": 124,
+    "wallRays": 4,
+    "surfaceRays": 8,
+    "snowRays": 4,
+    "walkSamples": 3504,
+    "driveFrames": 14016,
+    "driveTrips": 21,
+    "turnTrips": 3,
+    "wallStops": 3,
+    "reverseCases": 6,
+    "exitChecks": 21,
+    "scenerySamples": 33,
+    "sceneryTraversals": 6,
+    "roofChecks": 12,
+    "neighborSamples": 8286,
+    "wildernessSamples": 6,
+    "progressCases": 3,
+    "meshes": 555,
+    "triangles": 7308,
+    "materials": 15,
+    "newImageTextures": 0,
+    "newLights": 0,
+    "stats": {
+      "buildings": 1,
+      "wallParts": 4,
+      "roofParts": 5,
+      "trees": 7,
+      "garageDoors": 2,
+      "materials": 15,
+      "newTextures": 0,
+      "lights": 0,
+      "animations": 0,
+      "roofTop": 8.08
+    },
+    "sourceHashes": {
+      "dist/collett-house-plan.mjs": "cbb378a6cb0e42313ee7eac82c3a12ffc249b96c6612746edf4ba40b167e0ab7",
+      "dist/collett-house.mjs": "d38a6fafcb1bfd9802b312e5386c95a1d1c2e60e8a7e966039f494042c4e674c",
+      "dist/district-plan.mjs": "653e2b486e37207562e32d1798287de1647bf6c4b41000196b85344a426e7edc",
+      "dist/driving.mjs": "fd4b8ac70dc950a827492656fc3f1eb3a76e9cb1872794304af5b35c35d4f135",
+      "dist/delorean-flight.mjs": "a799445a1da73ee52067f093602fc8a1ae11ce9d6738fbeb3024bc9f82f5e598",
+      "dist/car-camera-clearance.mjs": "d2dccb56352992fbfdc0e01faa402dd7056dda7ff542caac117dd1dbaa997724"
+    }
+  },
+  "preservationChecks": {
+    "explorationProgress": "PASS: save migration, identities, persistence and completion counts",
+    "startup": {
+      "status": "PASS",
+      "cases": 16
+    },
+    "vehicleUnlockFlow": {
+      "status": "PASS",
+      "cases": 15,
+      "firstRewardPercent": 10,
+      "lastRewardPercent": 85
+    },
+    "spaceInteraction": {
+      "status": "PASS",
+      "cases": 28
+    },
+    "vehicleSceneryController": {
+      "status": "PASS",
+      "routes": 36
+    },
+    "streetlightCamera": {
+      "status": "PASS",
+      "armFrames": 3888,
+      "poleFrames": 2772,
+      "palmFrames": 378
+    },
+    "movieCamera": {
+      "status": "PASS",
+      "flightViews": 96
+    },
+    "sourceReview": "PASS: independent read-only production integration review",
+    "preview": {
+      "url": "http://127.0.0.1:4173/",
+      "uiStartup": "PASS",
+      "defaultEra": "1980s",
+      "sound": "on",
+      "webglAvailable": false,
+      "limitation": "Review browser has WebGL disabled. Native production renders and controller tests cover the 3D addition; no device FPS claim."
+    }
+  }
+}

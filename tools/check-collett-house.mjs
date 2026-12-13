@@ -92,7 +92,7 @@ for(const [a,b] of [[[-7,-7.8],[-7,-7.05]],[[-10.7,0],[-9.8,0]]]){
  assert(cast(start,1.8,d.clone().normalize(),d.length()).some(hard),'Missing finished side/rear wall');
  assert(collettHouseGroundBlocked(...end,0),'Visible side/rear wall remains solid');count.wallRays++;
 }
-for(const p of [point(4,3.45),point(7,0),...site.walk.centerline.filter((_,i)=>i%4===0),point(-1.65,-5.05)]){
+for(const p of [point(4,.95),point(7,0),...site.walk.centerline.filter((_,i)=>i%4===0),point(-1.65,-5.05)]){
  const h=collettHouseHeight(...p,0),hit=cast(p,.8,down,1).find(hard);
  assert(hit,'Missing concrete or entry surface at '+p);near(hit.point.y,h,'Paving matches support',.025);count.surfaceRays++;
 }
@@ -117,7 +117,9 @@ function driveStraight(a,b,era,label,{reverse=false}={}){
  assert(Math.abs(Math.cos(travelYaw)*(car.x-a[0])+Math.sin(travelYaw)*(car.z-a[1]))*SCALE<.05,'Straight route stays on its centreline');
  car.speed=0;assert(carExitPoint(car,era==='brick',clear,false,era==='modern',clear),label+' permits a safe exit');count.exitChecks++;count.driveTrips++;return car;
 }
-const access=[[ -370,492],[-370,340]],driveIn=[point(8.5,3.45),point(2.8,3.45)];
+// Barry's two fixed cars now occupy the garage-centred bays. Retain the
+// original access checks through the clear aisle between those parked cars.
+const access=[[ -370,492],[-370,340]],driveIn=[point(8.5,.95),point(2.8,.95)];
 const walkAccess=[[-370,492],[-370,345],point(9.5,8),point(9.5,-8.15),site.walkRoute[0]];
 const mailbox=site.fixtures.find(f=>f.kind==='mailbox'),frontTree=site.trees.find(t=>t.id==='south-front-shade-tree');
 const scenery=[...site.fixtures.filter(f=>!vehicleStructure(f)).map(f=>({id:f.id,p:center(f.bounds)})),...site.trees.map(t=>({id:t.id,p:t.p}))];
@@ -132,10 +134,10 @@ for(const era of ['brick','photo','modern']){
  // A continuous approach from Ventura turns left into the east-facing drive.
  // Real steering and the whole car footprint must fit the corner, not just
  // independent straight-line samples or a teleported change of heading.
- const approach=point(9.3,58),turning=createDriveState({p:approach,y:vehicleGroundHeight(...approach,0,{modern}),yaw:0,profile:'coupe'});
+ const approach=point(11,58),turning=createDriveState({p:approach,y:vehicleGroundHeight(...approach,0,{modern}),yaw:0,profile:'coupe'});
  let turningIn=false,reachedGarage=false;
  for(let i=0;i<2200;i++){
-  const [u,v]=local(turning.x,turning.z);if(v<7.6)turningIn=true;
+  const [u,v]=local(turning.x,turning.z);if(v<5.1)turningIn=true;
   const input={forward:turning.speed<2.5,brake:turning.speed>2.7};
   if(turningIn){const error=-Math.PI/2-turning.yaw;input.left=Math.max(0,Math.min(1,-error*3));input.right=Math.max(0,Math.min(1,error*3));}
   frame(turning,input,era);
@@ -143,10 +145,10 @@ for(const era of ['brick','photo','modern']){
  }
  assert(reachedGarage,'Continuous south approach and driveway turn reaches the closed garage');
  near(turning.yaw,-Math.PI/2,'Car finishes facing the garage',.025);
- near(local(turning.x,turning.z)[1],3.45,'Car finishes aligned with the double garage',.15);
+ near(local(turning.x,turning.z)[1],.95,'Car finishes aligned with the clear inter-car aisle',.15);
  const atGarage=turning.x;frame(turning,{},era);for(let i=0;i<100;i++)frame(turning,{reverse:true},era);
  assert(turning.x>atGarage+1.2/SCALE,'Car backs out after the continuous turn');count.turnTrips++;count.reverseCases++;
- for(const door of site.garageDoors){
+ for(const door of [{id:'clear-garage-aisle',p:point(.035,.95)}]){
   const p=[door.p[0]+8.2/SCALE,door.p[1]],car=createDriveState({p,y:.012,yaw:-Math.PI/2,profile:'coupe'});
   for(let i=0;i<240;i++)frame(car,{forward:true},era);
   assert.equal(car.speed,0,door.id+' stops the actual car');
@@ -159,8 +161,8 @@ for(const era of ['brick','photo','modern']){
   near(vehicleSolidHeight(...s.p,modern),collettHouseGroundHeight(...s.p)??0,'Vehicle/camera clearance ignores '+s.id,.025);count.scenerySamples++;
  }
  for(const s of [{id:mailbox.id,p:center(mailbox.bounds)},frontTree]){
-  // Keep the whole car east of the house while crossing the visible prop.
-  const [u,v]=local(...s.p),a=point(u,v+4.5),b=point(u,v-4.5);
+  // Cross east-west, clear of the two fixed parked cars in the garage bays.
+  const [u,v]=local(...s.p),a=point(u-4.5,v),b=point(u+4.5,v);
   driveStraight(a,b,era,'through '+s.id);count.sceneryTraversals++;
  }
  for(const t of site.trees){assert(collettHouseGroundBlocked(...t.p,0),'Tree stems remain pedestrian obstacles');assert(cameraStreetFixture(...t.p),'Camera recognizes slender tree stems');}

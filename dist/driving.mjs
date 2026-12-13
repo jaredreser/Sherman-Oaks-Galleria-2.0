@@ -46,6 +46,7 @@ import {isHayvenhurstRevealed,hayvenhurstHouseIds} from './hayvenhurst-reveal.mj
 import {easternHouseHeight,easternHouseCeiling} from './eastern-house-plan.mjs';
 import {airportHouseHeight,airportHouseCeiling} from './airport-house-plan.mjs';
 import {collettHouseHeight,collettHouseCeiling} from './collett-house-plan.mjs';
+import {barrysCarBlocked} from './barrys-cars-plan.mjs';
 import {newcastleHeight,newcastleCeiling} from './newcastle-towers-plan.mjs';
 import {courtyardHeight,courtyardCeiling} from './courtyard-apartments-plan.mjs';
 import {scatteredHouseHeight} from './scattered-houses-plan.mjs';
@@ -227,6 +228,8 @@ function support(x,z,previous,blocked,offroad=false,wilderness=false,modern=fals
  }
  if(wilderness)return wildernessHeightAt(x,z,previous,{vehicle:true,bodyHeight});
  if(!inRect(x,z,regionalBounds))return null;
+ // These two locked cars remain solid even inside a cleared building area.
+ if(barrysCarBlocked(x,z,previous,bodyHeight,.16))return null;
  const ramp=ignoreRamp?undefined:vehicleRamp.heightAt(x,z,previous,{vehicle:true});
  if(ramp!==undefined)return ramp;
  const passage=worldDamage.floorAt(x,z,previous,{height:bodyHeight,maxStep:.34});

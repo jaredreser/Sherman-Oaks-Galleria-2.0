@@ -53,6 +53,7 @@ import {isHayvenhurstRevealed,hayvenhurstMailboxSolidHeight} from './hayvenhurst
 import {easternHouseFlightHeight,easternHouseRoofHeight} from './eastern-house-plan.mjs';
 import {airportHouseFlightHeight,airportHouseRoofHeight} from './airport-house-plan.mjs';
 import {collettHouseFlightHeight,collettHouseRoofHeight} from './collett-house-plan.mjs';
+import {barrysCarSolidHeight} from './barrys-cars-plan.mjs';
 import {newcastleFlightHeight,newcastleRoofHeight} from './newcastle-towers-plan.mjs';
 import {courtyardFlightHeight,courtyardRoofHeight} from './courtyard-apartments-plan.mjs';
 import {onBoulevard,hayvenhurstSignalHeight} from './road-grid.mjs';
@@ -164,6 +165,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  lift(easternHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
  lift(airportHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
  lift(collettHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+ lift(barrysCarSolidHeight(x,z));
  lift(newcastleFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
  lift(courtyardFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
  for(const h of roadHeights(x,z,!vehicle))lift(h);

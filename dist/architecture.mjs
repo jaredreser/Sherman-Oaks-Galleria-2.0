@@ -45,6 +45,7 @@ import {buildBillboards} from './billboards.mjs';
 import {buildModernGalleria} from './modern-galleria.mjs';
 import {createDistantNeighborhood} from './distant-neighborhood.mjs';
 import {buildScatteredHouses} from './scattered-houses.mjs';
+import {createBarrysCars} from './barrys-cars.mjs';
 import {world,grid,SCALE,RISE,outer,mallWalls,holes,groundCourtOutline,blocks,blocksForEra,inside,stairPoint,northPier,flights,flightPoint,halfLandings,bridgeRims,landings,liftDock,floorEscalatorDocks,nearEscalatorDock,nearNorthStairAccess,escalatorEnds,escalatorPoint,isDeck,lookouts,treadHeight,shopFace,retailRooms,courtBenches,arcadeCabinetsForEra,arcadeForEra,isArcadeBlock,liftCenter,suiteName,arcade,cinema,cinemaEntrance,backWalls} from './plan.mjs';
 
 import {holidayTreePoint,santaPoint,santaYaw} from './holiday-court.mjs';
@@ -55,6 +56,7 @@ import {buildSanta} from './holiday-santa.mjs';
 export function buildMall(worldScene) {
  const scene=cacheStaticTransform(new T.Group());scene.name='Original enclosed Galleria';worldScene.add(scene);
  const surroundings=cacheStaticTransform(new T.Group());surroundings.name='Shared neighborhood and parking';worldScene.add(surroundings);
+ const barrysCars=createBarrysCars(world);barrysCars.traverse(cacheStaticTransform);surroundings.add(barrysCars);
  const hayvenhurstGroup=cacheStaticTransform(new T.Group());hayvenhurstGroup.name='Hidden Hayvenhurst houses';
  hayvenhurstGroup.visible=isHayvenhurstRevealed();surroundings.add(hayvenhurstGroup);
  const mailboxGroup=cacheStaticTransform(new T.Group());mailboxGroup.name='Hayvenhurst reveal mailbox';mailboxGroup.userData.noWorldDamage=true;surroundings.add(mailboxGroup);

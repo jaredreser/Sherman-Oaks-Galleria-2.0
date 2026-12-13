@@ -12,6 +12,7 @@ import {retailTenantName} from './retail-tenants.mjs';
 import {districtHeight,nearSegment,streetPlaces,inRect,pointInOutline,gridMetres} from './district-plan.mjs';
 import {worldDamage} from './world-damage.mjs';
 import {vehicleRamp} from './vehicle-ramp-plan.mjs';
+import {barrysCarBlocked} from './barrys-cars-plan.mjs';
 import {freewayHeight} from './freeway-plan.mjs';
 import {regionalRoadHeight} from './regional-roads-plan.mjs';
 import {basinHeightAt} from './sepulveda-basin-plan.mjs';
@@ -501,6 +502,7 @@ export function nearNorthStairAccess(x,z,level,margin=0){
 }
 
 export function heightAt(x,z,previous,liftY=0,openTunnel=false,modern=false) {
+ if(barrysCarBlocked(x,z,previous))return null;
  const ramp=vehicleRamp.heightAt(x,z,previous);
  if(ramp!==undefined)return ramp;
  const base=baseHeightAt(x,z,previous,liftY,openTunnel,modern);

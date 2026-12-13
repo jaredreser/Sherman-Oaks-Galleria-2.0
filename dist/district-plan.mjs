@@ -46,6 +46,7 @@ import {isHayvenhurstRevealed,hayvenhurstHouseIds,hayvenhurstMailboxBlocked} fro
 import {easternHouse,easternHouseHeight} from './eastern-house-plan.mjs';
 import {airportHouse,airportHouseHeight} from './airport-house-plan.mjs';
 import {collettHouse,collettHouseHeight} from './collett-house-plan.mjs';
+import {barrysCarBlocked} from './barrys-cars-plan.mjs';
 import {newcastleTowers,newcastleHeight} from './newcastle-towers-plan.mjs';
 import {courtyardApartments,courtyardHeight} from './courtyard-apartments-plan.mjs';
 // Shared plan-grid measurements for the street scene and pedestrian collision.
@@ -234,6 +235,7 @@ export const anchorWalls=[
 ];
 export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(!inRect(x,z,regionalBounds))return null;
+ if(barrysCarBlocked(x,z,previous))return null;
  if(encinoOakGroundBlocked(x,z,previous,1.64,modern?'modern':'brick'))return null;
  if(losEncinosParkContains(x,z)){
   if(districtPalmGroundBlocked(x,z,previous))return null;

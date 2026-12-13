@@ -9,7 +9,15 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: East-facing Collett Avenue house (release 177, December 12, 2026)
+## Current update: Barry’s two locked driveway cars (release 178, December 12, 2026)
+
+- Names the photo-based house north of 7-Eleven **Barry’s house**. A black 1997 Mercedes-Benz S-Class and a white 1997 Toyota Land Cruiser park side by side in front of its garages, both facing east. The existing house, driveway, front path, neighboring sites and vehicle homes retain their positions.
+- `barrys-cars-plan.mjs` and `barrys-cars.mjs` supply two fixed, non-drivable models outside the playable fleet. They appear with the shared neighborhood in all three developed eras and disappear in the 1880s. Approaching on foot shows **Locked · Space**; the same button and keyboard interaction explain that Barry wanted to take his parents’ cars out but was not allowed. This local interaction has no startup announcement or discovery/reward credit.
+- Fixed-car walking, driving, flight and camera collisions consume the same conservative footprints. The meshes and collisions remain intact inside a world-damage clearing. Small scenery keeps its pass-through vehicle behavior. The original 58 drivable vehicle identities, homes, handling, unlock milestones, 267 exploration goals, saved progress keys and schema remain unchanged.
+- Adds 4,676 static triangles in two meshes with one opaque vertex-color material, no image textures, lights or animation loop. All queries reject points outside the small driveway parcel before computing local coordinates. Details and focused verification: `tools/reference/barrys-cars-178.md`, `tools/reference/barrys-cars-178-checks.json`, and `tools/check-barrys-cars.mjs`. Native camera review: `tools/native-review/barrys-cars-178-cameras.mjs`.
+- Continue publishing matching shared files to GitHub main and the same existing public Site. Never create a replacement Site or reset saved exploration for an update.
+
+## Previous update: East-facing Collett Avenue house (release 177, December 12, 2026)
 
 - Adds the user’s photo-based two-story house immediately north of 7-Eleven. The garage front is at `[-385,305]`, facing east, within lot `[-430,268,-356,342]`. Its double and single garages, paired upper gables, pale stucco and stonework, chimney, broad driveway, curved entry path, mailbox and trees follow the reference. Existing park, hotel, store, trees and vehicle homes keep their positions.
 - `collett-house-plan.mjs` owns the shared footprint, sloped roofs, porch, paving and collision data. `collett-house.mjs` joins the shared static exterior batches in all three developed eras and remains absent in the 1880s. Driving, walking, flight, roof support and camera queries consume the plan; the map and location HUD show the property. Cars pass through its decorative trees, mailbox, gate and boundary wall while the closed house and garages remain solid.

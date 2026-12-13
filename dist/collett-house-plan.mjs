@@ -83,7 +83,7 @@ const trees=F([
 ]);
 const outline=localPath([[-10.05,-7.2],[-2.25,-7.2],[-2.25,-3.8],[0,-3.8],[0,6.9],[-10.05,6.9]]);
 export const collettHouse=F({
- id:'collett-house',name:'Collett Avenue house',facing:'east',origin,
+ id:'collett-house',name:'Barry’s house',facing:'east',origin,
  bounds:bounds([-430,268,-356,342]),building:localBounds([-10.05,-7.2,0,6.9]),outline,
  walls,roofs,fixtures,trees,surfaces,driveway,walk,roofTop:8.08,
  lawns:F([localBounds([-12.65,-10.5,8.99,10.5])]),
