@@ -1,9 +1,9 @@
 # Sherman-Oaks-Galleria-2.0
 A walkable reconstruction of the Sherman Oaks Galleria across the 1980s, 1990s, and 2000s, with an unlockable 1880s landscape.
 
-## Barry’s house and two parked cars (release 178, interaction updated in 179)
+## Barry’s house and two parked cars (release 178, interaction updated in 180)
 
-Find **Barry’s house just north of 7-Eleven**, facing east. Its driveway holds a **black 1997 Mercedes-Benz S-Class** and a **white 1997 Toyota Land Cruiser**, modeled from the supplied photos. Both cars remain parked and non-drivable, with no interaction prompt or message.
+Find **Barry’s house just north of 7-Eleven**, facing east. Its driveway holds a **black 1997 Mercedes-Benz S-Class** and a **white 1997 Toyota Land Cruiser**, modeled from the supplied photos. Both cars remain parked and non-drivable. Press **Space** or tap **Locked** beside either car to see: “unfortunately, for us, this car is off-limits.”
 
 The original **58 drivable vehicles**, vehicle hunt, reward thresholds and saved exploration progress are preserved. The two new cars are fixed scenery with collision, outside the unlock system. They share one material and add no image downloads, lights or animation loop.
 

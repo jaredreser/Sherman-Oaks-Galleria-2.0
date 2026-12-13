@@ -191,15 +191,18 @@ async function checkSpaceInteractions(){
   };
   for(const car of barrysCars){
    const p=point(car.local[0],car.local[1]+car.width/2+.55);[ctx.x,ctx.z]=world(p);ctx.eyeY=ctx.y=.012;
-   ctx.driving=-1;ctx.carNearby=-1;flow.updateCarPrompt(...p);
-   assert.equal(ctx.carNearby,-1,'No enterable fleet slot is attached to a fixed car');
-   assert.equal(get('car-controls').hidden,true,'Fixed cars have no interaction prompt');
    const notice=()=>[get('time-travel-message').textContent,get('time-travel-detail').textContent,get('time-travel-notice').hidden];
    const noticeBefore=notice();
+   ctx.driving=-1;ctx.carNearby=-1;flow.updateCarPrompt(...p);
+   assert.equal(ctx.carNearby,-1,'No enterable fleet slot is attached to a fixed car');
+   assert.equal(get('car-controls').hidden,false,'Fixed cars show the locked interaction');
+   assert.equal(get('car-action').textContent,'Locked · Space');
+   assert.equal(get('car-status').textContent,'Parked car');
+   assert.deepEqual(notice(),noticeBefore,'Approaching does not automatically open a notice');
    const saved=JSON.stringify(ctx.progress.snapshot()),savedJournal=journal,fleetBefore=JSON.stringify(ctx.cars),pose=[ctx.x,ctx.z,ctx.y];
    for(const action of [()=>key(),()=>key('KeyE'),()=>get('car-action').onclick()]){
     action();assert.equal(ctx.driving,-1,'Space/E/click must never drive a fixed car');
-    assert.deepEqual(notice(),noticeBefore,'Fixed cars cannot display or replace a notice');
+    assert.deepEqual(notice(),['unfortunately, for us, this car is off-limits.','',false],'Both fixed cars display only the exact approved sentence');
     assert.equal(JSON.stringify(ctx.progress.snapshot()),saved,'Fixed-car interaction preserves saved progress');
     ctx.progress.flush();assert.equal(journal,savedJournal,'Fixed-car interaction cannot rewrite the saved exploration journal');count.savedProgressChecks++;
     assert.equal(JSON.stringify(ctx.cars),fleetBefore,'Fixed-car interaction cannot alter the playable fleet');

@@ -9,7 +9,12 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Remove fixed-car message (release 179, December 12, 2026)
+## Current update: Approved off-limits message (release 180, December 12, 2026)
+
+- Restores the two fixed driveway cars’ **Locked · Space** prompt. Space/E or the action button displays exactly “unfortunately, for us, this car is off-limits.” with no extra notice detail. Approaching alone does not open it. Both cars remain parked and non-drivable, and all existing vehicle, collision and saved-progress behavior is preserved.
+- The current message contains only the newly approved wording. Continue publishing to GitHub main and the same existing public Site/URL. Verification: `tools/reference/parked-cars-message-180-checks.json`.
+
+## Previous update: Remove fixed-car message (release 179, December 12, 2026)
 
 - Removes the driveway cars’ message and interactive prompt. Approaching either car or pressing Space/E no longer opens a notice. Both cars retain their models, positions, solid collision and non-drivable status; the existing playable fleet and saved exploration are unchanged.
 - Current documentation no longer reproduces the removed anecdote. Keep the same GitHub main and existing public Site/URL publishing workflow. Verification: `tools/reference/parked-cars-message-179-checks.json`.

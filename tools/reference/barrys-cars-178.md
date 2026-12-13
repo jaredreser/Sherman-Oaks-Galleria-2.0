@@ -1,6 +1,6 @@
 # Barry’s two parked cars
 
-Release 178, December 12, 2026. Interaction updated in release 179.
+Release 178, December 12, 2026. Interaction updated in release 180.
 
 ## Appearance and placement
 
@@ -30,9 +30,13 @@ game interpretations, not dimensionally certified vehicle replicas.
 ## Interaction and preservation
 
 Both models are fixed neighborhood props. They never enter `fleetHomes`,
-`cars`, the unlock catalogue or the exploration catalogue. Release 179 removes
-the fixed-car interaction and its message. Approaching either car shows no
-car action, and Space/E cannot display a notice, seat the player, move a car,
+`cars`, the unlock catalogue or the exploration catalogue. Release 180 restores
+the **Locked · Space** prompt beside either fixed car. Space/E or the action
+button displays exactly:
+
+> unfortunately, for us, this car is off-limits.
+
+The notice has no extra detail. The action cannot seat the player, move a car,
 unlock a reward, grant discovery credit or modify saved progress. A nearby
 available playable car retains its normal entry action. There is no fixed-car
 notification on startup or approach.
