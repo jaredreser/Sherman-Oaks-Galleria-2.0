@@ -72,7 +72,7 @@ import {encinoOakGroundBlocked} from '../dist/encino-oak-plan.mjs';
 import {losEncinosPark,losEncinosParkContains,losEncinosGroundBlocked,losEncinosCeiling} from '../dist/los-encinos-plan.mjs';
 import {airportHouse,airportHouseCeiling} from '../dist/airport-house-plan.mjs';
 import {collettHouse,collettHouseCeiling} from '../dist/collett-house-plan.mjs';
-import {barrysCars,barrysCarFootprint,barrysCarBlocked,nearbyBarrysCar} from '../dist/barrys-cars-plan.mjs';
+import {barrysCars,barrysCarFootprint,barrysCarBlocked} from '../dist/barrys-cars-plan.mjs';
 import {twentyVideoCeiling} from '../dist/twenty-video-plan.mjs';
 import {ranchCeiling} from '../dist/hayvenhurst-ranch-plan.mjs';
 import {endHouseCeiling} from '../dist/hayvenhurst-end-house-plan.mjs';
@@ -113,7 +113,7 @@ function controller(name,arrow=false){
 }
 const names=['travelNotice','syncTimeControls','walkHeight','enterWilderness','leaveWilderness',
  'updateBookmark','changeFinish','chooseEra','changeTime','showCar','driveMode','park','nearbyCar',
- 'toggleCar','updateCarPrompt','nearbyLockedCar','inspectBarrysCar','isFlying','updateFlightControls','updateVehiclePowerControls','toggleFlightMode','otherObstacle','vehicleObstacle','returnToTrail','screenPortal','step','releaseMovement',
+ 'toggleCar','updateCarPrompt','isFlying','updateFlightControls','updateVehiclePowerControls','toggleFlightMode','otherObstacle','vehicleObstacle','returnToTrail','screenPortal','step','releaseMovement',
  'gymRopeAvailable','updateGymRopeControls','stopGymRope','useGymRope','advanceGymRope','lightingArea',
  'rampOccupied','rampEnvironment','activateCurrentVehiclePower','settleRampForEra','restoreDamagedScenery','syncSceneryRepair',
  'openVisit','openPanel','closeArcadeGames','settleEraPose','legacyPlace','mapPlaces','recordDiscovery','recordInteraction',
@@ -220,7 +220,7 @@ function harness(){
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,vehicleSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
   encinoOakGroundBlocked,encinoOakModel:null,losEncinosPark,losEncinosParkContains,losEncinosGroundBlocked,losEncinosCeiling,
-  airportHouse,airportHouseCeiling,collettHouse,collettHouseCeiling,barrysCars,barrysCarFootprint,barrysCarBlocked,nearbyBarrysCar,twentyVideoCeiling,ranchCeiling,endHouseCeiling,robinsonsStairs,
+  airportHouse,airportHouseCeiling,collettHouse,collettHouseCeiling,barrysCars,barrysCarFootprint,barrysCarBlocked,twentyVideoCeiling,ranchCeiling,endHouseCeiling,robinsonsStairs,
   camera:new T.PerspectiveCamera(69,4/3,.14,2250),pointer:null,strafeMouse:false,lookGesture:createLookGesture(),lookDelta,touchLookSettings:{invertTouch:()=>false},
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,setHudProperty,setHudAttribute,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,vehicleObstacles,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,

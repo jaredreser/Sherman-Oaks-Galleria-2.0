@@ -1,0 +1,67 @@
+{
+  "release": 179,
+  "status": "PASS",
+  "scope": "No fixed-car interaction prompt or message; preserved parked cars, fleet and saved progress",
+  "cars": [
+    {
+      "id": "barrys-mercedes",
+      "name": "Barry’s 1997 Mercedes-Benz S-Class",
+      "p": [
+        -371.1290322580645,
+        316.1290322580645
+      ],
+      "yaw": 1.5707963267948966,
+      "baseY": 0.012,
+      "drivable": false
+    },
+    {
+      "id": "barrys-land-cruiser",
+      "name": "Barry’s 1997 Toyota Land Cruiser",
+      "p": [
+        -371.1290322580645,
+        300
+      ],
+      "yaw": 1.5707963267948966,
+      "baseY": 0.012,
+      "drivable": false
+    }
+  ],
+  "centralGap": 2.8100000000000005,
+  "placementSamples": 38,
+  "geometryVertices": 14028,
+  "bodySamples": 54,
+  "walkingSamples": 360,
+  "collisionStops": 6,
+  "reverseCases": 6,
+  "driveFrames": 12325,
+  "flightStops": 12,
+  "cameraChecks": 6,
+  "damageChecks": 44,
+  "powerCases": 2,
+  "fleetTrips": 174,
+  "fleetEntryCases": 180,
+  "spaceCases": 24,
+  "savedProgressChecks": 18,
+  "wildernessSamples": 5,
+  "meshes": 2,
+  "triangles": 4676,
+  "materials": 1,
+  "newImageTextures": 0,
+  "newLights": 0,
+  "newAnimations": 0,
+  "sourceHashes": {
+    "dist/barrys-cars-plan.mjs": "78ea080a8318b25e4bff60d5a44186136381c12bb1f4a1c0205d18591997defb",
+    "dist/barrys-cars.mjs": "630894b5e13e4c0545f2d45e4c85d186551f86fb3600fe8c7ff4703838d96811",
+    "dist/driving.mjs": "fd4b8ac70dc950a827492656fc3f1eb3a76e9cb1872794304af5b35c35d4f135",
+    "dist/plan.mjs": "22bb4ec37c1a35dc6aec5e43016d6cefbcf1477fdd636510b7e3c2705795f87d",
+    "dist/walk.mjs": "78544c3a5da14ceb27418ad49ac02657674679adf21ed381447ecde0086a80f1",
+    "dist/delorean-flight.mjs": "a799445a1da73ee52067f093602fc8a1ae11ce9d6738fbeb3024bc9f82f5e598"
+  },
+  "messageRemoved": true,
+  "existingSpaceInteractionChecks": {
+    "status": "PASS",
+    "cases": 28
+  },
+  "currentSourceAndDocumentationScan": "PASS: removed text and story hooks absent",
+  "independentReview": "PASS"
+}

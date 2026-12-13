@@ -1,6 +1,6 @@
 # Barry’s two parked cars
 
-Release 178, December 12, 2026.
+Release 178, December 12, 2026. Interaction updated in release 179.
 
 ## Appearance and placement
 
@@ -30,17 +30,12 @@ game interpretations, not dimensionally certified vehicle replicas.
 ## Interaction and preservation
 
 Both models are fixed neighborhood props. They never enter `fleetHomes`,
-`cars`, the unlock catalogue or the exploration catalogue. On foot, within
-two metres of a footprint, the normal car control becomes **Locked · Space**.
-Clicking that control or using the existing keyboard interaction displays:
-
-> Barry always wanted to take his parents’ cars out, but he wasn’t allowed. Both cars stay parked here.
-
-The action does not seat the player, move a car, unlock a reward, grant
-discovery credit or modify saved progress. A nearby available playable car
-retains its normal entry action. The locked-car prompt is absent while
-driving, cycling, climbing a gym rope, before startup, or in the wilderness.
-There is no automatic notification on startup or approach.
+`cars`, the unlock catalogue or the exploration catalogue. Release 179 removes
+the fixed-car interaction and its message. Approaching either car shows no
+car action, and Space/E cannot display a notice, seat the player, move a car,
+unlock a reward, grant discovery credit or modify saved progress. A nearby
+available playable car retains its normal entry action. There is no fixed-car
+notification on startup or approach.
 
 The cars share the neighborhood’s three developed eras and disappear with
 it in the 1880s. The map draws their footprints and the location HUD names
@@ -55,7 +50,7 @@ remain. No deployment-triggered reset is introduced.
 proximity. `barrys-cars.mjs` creates the two models using the existing
 metalwork builder. Architecture attaches them separately to the shared
 neighborhood and caches their static transforms. Their group and meshes
-carry `noWorldDamage` so the parents’ cars remain parked and visible.
+carry `noWorldDamage` so the fixed cars remain parked and visible.
 
 Pedestrian support, vehicle support, explicit obstacle queries, flight
 clearance and chase-camera queries use the fixed-car plan. Collision guards

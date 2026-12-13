@@ -193,17 +193,17 @@ async function checkSpaceInteractions(){
    const p=point(car.local[0],car.local[1]+car.width/2+.55);[ctx.x,ctx.z]=world(p);ctx.eyeY=ctx.y=.012;
    ctx.driving=-1;ctx.carNearby=-1;flow.updateCarPrompt(...p);
    assert.equal(ctx.carNearby,-1,'No enterable fleet slot is attached to a fixed car');
-   assert.equal(get('car-action').textContent,'Locked · Space');assert.equal(get('car-controls').hidden,false);
-   assert.equal(get('car-status').textContent,car.name+' · Parents’ car');
+   assert.equal(get('car-controls').hidden,true,'Fixed cars have no interaction prompt');
+   const notice=()=>[get('time-travel-message').textContent,get('time-travel-detail').textContent,get('time-travel-notice').hidden];
+   const noticeBefore=notice();
    const saved=JSON.stringify(ctx.progress.snapshot()),savedJournal=journal,fleetBefore=JSON.stringify(ctx.cars),pose=[ctx.x,ctx.z,ctx.y];
    for(const action of [()=>key(),()=>key('KeyE'),()=>get('car-action').onclick()]){
     action();assert.equal(ctx.driving,-1,'Space/E/click must never drive a fixed car');
-    assert.equal(get('time-travel-message').textContent,car.name,'The story identifies the selected car');
-    assert(get('time-travel-detail').textContent.includes('wasn’t allowed'),'The story explains why Barry cannot drive it');
-    assert.equal(JSON.stringify(ctx.progress.snapshot()),saved,'Reading the story preserves saved progress');
-    ctx.progress.flush();assert.equal(journal,savedJournal,'Reading the story cannot rewrite the saved exploration journal');count.savedProgressChecks++;
-    assert.equal(JSON.stringify(ctx.cars),fleetBefore,'Reading the story cannot alter the playable fleet');
-    assert.deepEqual([ctx.x,ctx.z,ctx.y],pose,'Reading the story cannot teleport the player');count.spaceCases++;
+    assert.deepEqual(notice(),noticeBefore,'Fixed cars cannot display or replace a notice');
+    assert.equal(JSON.stringify(ctx.progress.snapshot()),saved,'Fixed-car interaction preserves saved progress');
+    ctx.progress.flush();assert.equal(journal,savedJournal,'Fixed-car interaction cannot rewrite the saved exploration journal');count.savedProgressChecks++;
+    assert.equal(JSON.stringify(ctx.cars),fleetBefore,'Fixed-car interaction cannot alter the playable fleet');
+    assert.deepEqual([ctx.x,ctx.z,ctx.y],pose,'Fixed-car interaction cannot teleport the player');count.spaceCases++;
    }
    get('time-travel-message').textContent='repeat sentinel';key('Space',true);
    assert.equal(get('time-travel-message').textContent,'repeat sentinel','Held Space does not repeat the interaction');count.spaceCases++;
@@ -227,7 +227,6 @@ async function checkSpaceInteractions(){
   get('car-action').onclick();assert.equal(ctx.driving,-1,'Click exits the existing car');count.fleetEntryCases+=2;
   ctx.timeTravel=ctx.requestEraChange(ctx.unlockTimeTravel(ctx.timeTravel),'wilderness').state;ctx.finishChoice.value='wilderness';worldDamage.setEra('wilderness');
   [ctx.x,ctx.z]=world(barrysCars[0].p);ctx.eyeY=ctx.y=0;flow.updateCarPrompt(...barrysCars[0].p);
-  assert.equal(flow.nearbyLockedCar(...barrysCars[0].p),null,'No fixed-car prompt in the undeveloped era');
   assert.equal(get('car-controls').hidden,true,'No invisible fixed-car controls in the undeveloped era');count.wildernessSamples++;
  }
  worldDamage.setEra('brick');worldDamage.restoreCurrentEra();

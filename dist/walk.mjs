@@ -53,7 +53,7 @@ import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInsi
 import {vanNuysAirport,airportStops} from './van-nuys-airport-plan.mjs';
 import {airportHouse,airportHouseCeiling} from './airport-house-plan.mjs';
 import {collettHouse,collettHouseCeiling} from './collett-house-plan.mjs';
-import {barrysCars,barrysCarFootprint,barrysCarBlocked,nearbyBarrysCar} from './barrys-cars-plan.mjs';
+import {barrysCars,barrysCarFootprint,barrysCarBlocked} from './barrys-cars-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
 import {cartoonVehicleStops} from './cartoon-vehicles-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
@@ -507,27 +507,11 @@ function park(wildernessEra=inWilderness()){
  if(car.airborne||isFlying(car))Object.assign(car,createDriveState(wildernessEra&&driving===deloreanSlot?{...deloreanHome,...wildernessCarHome}:fleetHomes[driving]));
  car.speed=0;car.steer=0;car.roll=0;car.flightBlend=0;car.driftAngle=0;car.driftActive=false;resetAirwolfMotion(car);showCar(driving);driveMode(-1);worldDamage.flush();
 }
-function nearbyLockedCar(gx,gz){
- return ready&&driving<0&&!inWilderness()&&!bike.active()&&!gymRopeAvailable(gx,gz)?nearbyBarrysCar(gx,gz,y):null;
-}
-function inspectBarrysCar(){
- const car=nearbyLockedCar(...grid([x,z]));if(!car)return false;
- travelNotice(car.name,'Barry always wanted to take his parents’ cars out, but he wasn’t allowed. Both cars stay parked here.');
- canvas.focus({preventScroll:true});return true;
-}
 function updateCarPrompt(gx,gz){
  carNearby=driving<0&&ready&&!gymRopeAvailable(gx,gz)?nearbyCar(gx,gz):-1;
- const on=driving>=0,locked=carNearby<0?nearbyLockedCar(gx,gz):null,visible=on||carNearby>=0||!!locked;
+ const on=driving>=0,visible=on||carNearby>=0;
  carMixtape.update();
  setHudProperty($('car-controls'),'hidden',!visible);if(!visible)return;
- if(locked){
-  const button=$('car-action');
-  setHudProperty(button,'title','Read about '+locked.name);
-  setHudProperty(button,'textContent','Locked · Space');
-  setHudProperty(button,'disabled',false);
-  setHudProperty($('car-status'),'textContent',locked.name+' · Parents’ car');
-  updateFlightControls();return;
- }
  const car=cars[on?driving:carNearby],button=$('car-action');
  const flying=on&&isFlying(car),stop=on&&(car.airborne||flying||Math.abs(car.speed)>.25);
  const noSpace=on&&!stop&&!carExitPoint(car,finishChoice.value==='brick',otherObstacle,inWilderness(),in2000s(),vehicleObstacle);
@@ -549,7 +533,7 @@ function toggleCar(){
   // Face outward from the selected safe exit, including opposite-side or end exits.
   yaw=Math.atan2(exit.p[0]-car.x,car.z-exit.p[1]);pitch=-.19;park();
  }else{
-  const nearby=nearbyCar(...grid([x,z]));if(nearby<0){inspectBarrysCar();return}
+  const nearby=nearbyCar(...grid([x,z]));if(nearby<0)return;
   const car=cars[nearby];driveMode(nearby);[x,z]=world([car.x,car.z]);eyeY=y=car.y;yaw=car.yaw;
   if(nearby===deloreanSlot)recordDiscovery('eggs','pines-sign');
   if(nearby===deloreanSlot&&!timeTravel.unlocked){
@@ -1893,7 +1877,7 @@ root.addEventListener('keydown',e=>{if(panel.open||e.ctrlKey||e.metaKey||e.altKe
  if(interact&&bikeAction){useBike(bikeAction);return}
  if(interact&&!$('booth-seat').hidden){changeBoothSeat();return}
  if(e.code==='KeyF'&&boothReturn&&!e.repeat){e.preventDefault();$('pop-fries').onclick();return}
- if(interact&&(driving>=0||carNearby>=0||nearbyLockedCar(...grid([x,z])))){toggleCar();return}
+ if(interact&&(driving>=0||carNearby>=0)){toggleCar();return}
  if(interact&&(currentShop||nearVisit)){if(currentShop)openPanel('stock');else openVisit()}
  if(e.code==='KeyM'){e.preventDefault();openPanel('directory')}
 });
