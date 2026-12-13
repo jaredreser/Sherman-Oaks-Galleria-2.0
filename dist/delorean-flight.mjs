@@ -52,6 +52,7 @@ import {endHouseFlightHeight} from './hayvenhurst-end-house-plan.mjs';
 import {isHayvenhurstRevealed,hayvenhurstMailboxSolidHeight} from './hayvenhurst-reveal.mjs';
 import {easternHouseFlightHeight,easternHouseRoofHeight} from './eastern-house-plan.mjs';
 import {airportHouseFlightHeight,airportHouseRoofHeight} from './airport-house-plan.mjs';
+import {collettHouseFlightHeight,collettHouseRoofHeight} from './collett-house-plan.mjs';
 import {newcastleFlightHeight,newcastleRoofHeight} from './newcastle-towers-plan.mjs';
 import {courtyardFlightHeight,courtyardRoofHeight} from './courtyard-apartments-plan.mjs';
 import {onBoulevard,hayvenhurstSignalHeight} from './road-grid.mjs';
@@ -162,6 +163,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  if(!vehicle)lift(hayvenhurstMailboxSolidHeight(x,z));
  lift(easternHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
  lift(airportHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
+ lift(collettHouseFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
  lift(newcastleFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
  lift(courtyardFlightHeight(x,z,{ignoreTrees:ignoreStreetFixtures,vehicle}));
  for(const h of roadHeights(x,z,!vehicle))lift(h);
@@ -196,7 +198,7 @@ export function baseFlightSolidHeight(x,z,modern=false,wilderness=false,ignoreSt
  lift(liberaceSolidHeight(x,z,{vehicle}));
  lift(hayvenhurstSolidHeight(x,z,{vehicle}));
  for(const b of districtAt(x,z)){
-  if(b.id==='north-garage'||b.id==='executive-garage'||b.id==='castle-park'||b.id==='fire-station-88'||b.id==='sepulveda-apartments'||b.id==='hayvenhurst-house'||b.id==='hayvenhurst-ranch'||b.id==='hayvenhurst-end-house'||b.id==='twenty-video'||b.id==='eastern-house'||b.id==='airport-house'||b.id==='airport-back-house'||b.id==='newcastle-towers'||b.id==='courtyard-apartments'||b.id==='liberace-house'||b.id==='hayvenhurst-estate'||modern&&replaced.has(b.id)||!inRect(x,z,b.bounds)||b.outline&&!pointInOutline(x,z,b.outline))continue;
+  if(b.id==='north-garage'||b.id==='executive-garage'||b.id==='castle-park'||b.id==='fire-station-88'||b.id==='sepulveda-apartments'||b.id==='hayvenhurst-house'||b.id==='hayvenhurst-ranch'||b.id==='hayvenhurst-end-house'||b.id==='twenty-video'||b.id==='eastern-house'||b.id==='airport-house'||b.id==='airport-back-house'||b.id==='collett-house'||b.id==='newcastle-towers'||b.id==='courtyard-apartments'||b.id==='liberace-house'||b.id==='hayvenhurst-estate'||modern&&replaced.has(b.id)||!inRect(x,z,b.bounds)||b.outline&&!pointInOutline(x,z,b.outline))continue;
   const officeRoof=cornerOfficeRoofHeight(b.id);
   if(officeRoof!==undefined)lift(officeRoof);
   else if(b.id==='courtyard-marriott'){
@@ -363,9 +365,10 @@ function landingSurface(car,blocked,modern,body,groundAt,wilderness=false){
  const endHouse=wilderness||!isHayvenhurstRevealed()?undefined:endHouseFlightHeight(car.x,car.z,{ignoreTrees:true});
  const easternHome=wilderness?undefined:easternHouseRoofHeight(car.x,car.z);
  const airportHome=wilderness?undefined:airportHouseRoofHeight(car.x,car.z);
+ const collettHome=wilderness?undefined:collettHouseRoofHeight(car.x,car.z);
  const newcastle=wilderness?undefined:newcastleRoofHeight(car.x,car.z);
  const courtyard=wilderness?undefined:courtyardRoofHeight(car.x,car.z);
- const candidates=(wilderness?[wildernessHeightAt(car.x,car.z,0,{vehicle:true,bodyHeight:body.height}),historicRoof]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z,{vehicle:true}),roof,retail,video,historicRoof,college,fashion,residence,apartments,southernHouse,ranch,endHouse,easternHome,airportHome,newcastle,courtyard,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
+ const candidates=(wilderness?[wildernessHeightAt(car.x,car.z,0,{vehicle:true,bodyHeight:body.height}),historicRoof]:[...roadHeights(car.x,car.z),garageTop(car.x,car.z),executiveParkingSolidHeight(car.x,car.z,{vehicle:true}),roof,retail,video,historicRoof,college,fashion,residence,apartments,southernHouse,ranch,endHouse,easternHome,airportHome,collettHome,newcastle,courtyard,access,basin,vehicleRamp.surfaceAt(car.x,car.z),worldDamage.floorAt(car.x,car.z,car.y,{height:body.height}),0,-.11])
   .filter(h=>Number.isFinite(h)&&h<=car.y+.3).sort((a,b)=>b-a);
  const solid=footprintFloor(car,car.x,car.z,car.yaw,modern,body,wilderness);
  if(!Number.isFinite(solid))return null;

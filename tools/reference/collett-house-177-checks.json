@@ -1,0 +1,928 @@
+{
+  "release": 177,
+  "status": "PASS",
+  "date": "2026-12-12",
+  "baseline": {
+    "github": "845180bce9ed2e245a162a6c5d3c01f0e49f0cb6",
+    "siteSource": "06122f1ab63ceac997beaa0a7f451ed4c5312204",
+    "siteVersion": 176,
+    "identicalSharedFiles": 1174,
+    "siteOnly": [
+      ".openai/hosting.json"
+    ]
+  },
+  "house": {
+    "release": 177,
+    "status": "PASS",
+    "scope": "East-facing photo house north of 7-Eleven, exact mesh/support agreement, production driving and neighbor preservation",
+    "facing": "east",
+    "bounds": [
+      -430,
+      268,
+      -356,
+      342
+    ],
+    "lotSamples": 2500,
+    "roofRays": 124,
+    "wallRays": 4,
+    "surfaceRays": 8,
+    "snowRays": 4,
+    "walkSamples": 3504,
+    "driveFrames": 14739,
+    "driveTrips": 21,
+    "turnTrips": 3,
+    "wallStops": 6,
+    "reverseCases": 9,
+    "exitChecks": 21,
+    "scenerySamples": 33,
+    "sceneryTraversals": 6,
+    "roofChecks": 12,
+    "neighborSamples": 8286,
+    "wildernessSamples": 6,
+    "progressCases": 3,
+    "meshes": 555,
+    "triangles": 7308,
+    "materials": 15,
+    "newImageTextures": 0,
+    "newLights": 0,
+    "stats": {
+      "buildings": 1,
+      "wallParts": 4,
+      "roofParts": 5,
+      "trees": 7,
+      "garageDoors": 2,
+      "materials": 15,
+      "newTextures": 0,
+      "lights": 0,
+      "animations": 0,
+      "roofTop": 8.08
+    },
+    "sourceHashes": {
+      "dist/collett-house-plan.mjs": "c27dfce26e9a4e317e1545b379c8e6594e0ebdf57bc549dd94033d5cacad5b20",
+      "dist/collett-house.mjs": "d38a6fafcb1bfd9802b312e5386c95a1d1c2e60e8a7e966039f494042c4e674c",
+      "dist/district-plan.mjs": "f3bae78be3237f30e593787b5414819305bd014208738dc0424703eea90afd73",
+      "dist/driving.mjs": "8c5c0f2ac9e08ea8db9ba865f452bed7d48bb31dfb4210a884dc58e51cb5490c",
+      "dist/delorean-flight.mjs": "834f4ccd6c61e0632e978f952b5d7184f744277d137ca7a42e5ed2328780b2d9",
+      "dist/car-camera-clearance.mjs": "d2dccb56352992fbfdc0e01faa402dd7056dda7ff542caac117dd1dbaa997724"
+    }
+  },
+  "visualReview": {
+    "status": "passed",
+    "method": "Actual production scene rendered with existing native GLES review tools",
+    "sourceModuleDigest": "f86c86a0f081858d636047668c4ba9593b4930e5374b816d70413aa5ed3293b4",
+    "sceneManifest": "/tmp/galleria177-native/photo/manifest.json",
+    "sourceReceipts": [
+      "/tmp/galleria177-native/frames/photo-render-receipt.json",
+      "/tmp/galleria177-native/frames/photo-southeast-revised-receipt.json"
+    ],
+    "frames": [
+      {
+        "id": "collett-house-front",
+        "file": "/tmp/galleria177-native/frames/photo-collett-house-front-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -147.85,
+            2.1,
+            36.300000000000004
+          ],
+          "look": [
+            -168.85000000000002,
+            3.1,
+            34.3
+          ],
+          "fov": 55,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "6be67c008fc915fbf9c20b6205f32b162d3b491cd068352b850c5723cba49a95"
+      },
+      {
+        "id": "collett-house-context",
+        "file": "/tmp/galleria177-native/frames/photo-collett-house-context-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -117.8,
+            78,
+            -9.3
+          ],
+          "look": [
+            -172.05,
+            0,
+            48.05
+          ],
+          "fov": 60,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "8ed4cd57093b50e0cb18e504e5edea8df94dbcce6b392125e95e67884d60a966"
+      },
+      {
+        "id": "collett-house-entry",
+        "file": "/tmp/galleria177-native/frames/photo-collett-house-entry-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -153.85,
+            2.1,
+            26.099999999999998
+          ],
+          "look": [
+            -167.75,
+            2.2,
+            28.599999999999998
+          ],
+          "fov": 54,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "f6cfb2f119cedb58d6d7cd1c823288e2c276b5668c8bc466938fb986ca3aec5e"
+      },
+      {
+        "id": "collett-house-southeast",
+        "file": "/tmp/galleria177-native/frames/photo-collett-house-southeast-day.png",
+        "lighting": "outdoor-day",
+        "camera": {
+          "eye": [
+            -153.85,
+            3.8,
+            45.60000000000001
+          ],
+          "look": [
+            -169.85,
+            3.2,
+            34.1
+          ],
+          "fov": 57,
+          "near": 0.14,
+          "far": 2250,
+          "area": "outdoor",
+          "mode": "day",
+          "lensShift": 0
+        },
+        "sha256": "8882e627dbda23429224decdb1f82a99d024577e63cd0ba36b126c44f9799f00"
+      }
+    ],
+    "reviewedFeatures": [
+      "east-facing double-left and single-right garages",
+      "paired upper gables and white window frames",
+      "center-left white chimney and broad lower roof",
+      "pale stone garage surround",
+      "recessed north-side entry and curved walk",
+      "stone mailbox and restrained planting",
+      "north of 7-Eleven, west of Marriott, east of Los Encinos park",
+      "no visible gaps or overlapping neighboring buildings"
+    ],
+    "cameraCorrection": "The initial southeast pose was inside the Marriott footprint; its rejected frame is superseded by the revised southeast receipt and image.",
+    "limits": [
+      "1990s photo era rendered; the shared house geometry across other developed eras is covered by separate production checks.",
+      "Approximate native material lighting, without local shadows. Not a browser GPU or frame-rate measurement."
+    ],
+    "productionChangesRequested": []
+  },
+  "sizeAndPreservation": {
+    "distFiles": 756,
+    "distBytes": 65848986,
+    "baselineDistBytes": 65828012,
+    "addedDistBytes": 20974,
+    "unchangedMediaFiles": 374,
+    "unchangedMediaBytes": 60894962,
+    "unchangedPersistenceAndRewards": [
+      "dist/exploration-progress.mjs",
+      "dist/exploration-catalog.mjs",
+      "dist/vehicle-unlocks.mjs",
+      "dist/vehicle-unlock-data.mjs",
+      "dist/vehicle-curb-plan.mjs",
+      "dist/vehicle-location-data.mjs",
+      "dist/new-game.mjs"
+    ]
+  },
+  "existingChecks": {
+    "explorationProgress": "PASS: persistence, migration and preserved discoveries",
+    "startup": "PASS: 16 production bootstrap cases",
+    "vehicleUnlockFlow": {
+      "release": 174,
+      "status": "PASS",
+      "sourceFiles": {
+        "walk.mjs": "bf9e27b51d1fab9faa4d5531eee56da697283900c083fb890f7c2e5ac355e71c",
+        "vehicle-unlocks.mjs": "3acc427435324c04bad16e094c0a5999311871850ac043c80de4602885063029",
+        "exploration-progress.mjs": "cb61ac88561c1e2a5cc8d4176a8316ff3518d21dcd6c60351072e55c550c045e",
+        "exploration-catalog.mjs": "4aa3fe5160039f04f8f6b2abf786be267d2bf5084399daf34a320c20c7b06a03",
+        "driving.mjs": "8c5c0f2ac9e08ea8db9ba865f452bed7d48bb31dfb4210a884dc58e51cb5490c",
+        "motorcars.mjs": "97366c39d50780145907bfb5d12e6b5ea211adae6cdb5e8e26c13accdc4bd3e3",
+        "vehicle-curb-plan.mjs": "a96ca14cfa691a0514571e26e15479890cbe3f539b75744e5939c3bfed99f3ce",
+        "vehicle-location-data.mjs": "accccd90f705422ebb2280df8f27547a038efc83c95392bfef87f11efdd594a2",
+        "delorean.mjs": "ad837b2ff78508b49fd12b6abf60fe7188a944d521c82e21c7c871d10c8975e2",
+        "movie-vehicles-plan.mjs": "cb96d0e98dc0313719e9bda1ff7c83915087e99760e667fe8ac12a700d2ecd86",
+        "airwolf-plan.mjs": "3f0eb42b9126da0cbaae8f0d6aacdd308bbba5c3fa6934e22b9dc3dce73971b0"
+      },
+      "checks": 15,
+      "details": [
+        "Fresh startup shows 42 available vehicles, including both rooftop cartoons, and keeps all 16 reward physics/render gates closed after resets",
+        "Actual startup stays quiet through nine percent and reveals only Ecto-1 at ten percent",
+        "Restart guard blocks discovery, storage, sampling, rewards and announcements; resuming preserves the earned reward",
+        "Sixteen locked bookmarks visit landmark parking and give matching clues without granting, moving or entering vehicles",
+        "All sixteen actual progress paints reveal one reward and drain one announcement, with no repeats",
+        "All twenty-two specialty bookmarks, including both rooftop cartoons and twenty distributed vehicles, reach their actual doors",
+        "Both cartoon bookmarks retain their view ID, URL hash, roof height and actual door through 1980s to 2000s to 1980s",
+        "Moved unlocked bookmarks follow the actual parked pose without resetting the car",
+        "Occupied walker space defers both the real vehicle and its announcement until clear, then announces once",
+        "Occupied car space defers both the real vehicle and its announcement until clear, then announces once",
+        "Actual era changes, wilderness travel, reset-view and find-car preserve earned and locked states",
+        "The time-machine bookmark and actual cinema screen crossing arrive beside the relocated curb DeLorean",
+        "An occupied DeLorean curb preserves the moved car and takes the portal visitor to its real parked position",
+        "A blocked real DeLorean exit leaves the visitor at the screen without moving the car or granting portal credit",
+        "Migrated saved progress opens its nine eligible rewards and announcements do not replay on reload"
+      ],
+      "startup": {
+        "available": 42,
+        "locked": 16,
+        "firstRewardPercent": 10,
+        "lastRewardPercent": 85
+      },
+      "milestones": 16,
+      "lockedBookmarks": 16,
+      "specialBookmarks": 22,
+      "landmarkHomes": 20,
+      "actualControllers": [
+        "isFlying",
+        "showCar",
+        "syncVehicleUnlocks",
+        "nearbyCar",
+        "park",
+        "otherObstacle",
+        "vehicleObstacle",
+        "screenPortal",
+        "enterWilderness",
+        "leaveWilderness",
+        "returnToTrail",
+        "changeFinish",
+        "recordDiscovery",
+        "updateProgress",
+        "walkHeight",
+        "settleEraPose",
+        "legacyPlace",
+        "onTowerRoof",
+        "inTowerLobby",
+        "setTowerCabin",
+        "syncTimeControls",
+        "updateBookmark",
+        "go",
+        "reset binding",
+        "find-car binding"
+      ],
+      "actualMotorcars": true,
+      "actualDrivingPhysics": true,
+      "limitations": [
+        "Canvas, unrelated UI/scenery controls and damage persistence use adapters; this does not measure GPU rendering or browser layout."
+      ]
+    },
+    "vehicleScenery": {
+      "ok": true,
+      "groundTraversals": [
+        {
+          "era": "brick",
+          "id": "costco-streetlight",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "station-flagpole",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "station-hydrant",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "station-fountain",
+          "vehicle": "coupe",
+          "metres": 12.045016603713725,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "ventura-palm",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "hayvenhurst-signal",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": -0.11
+        },
+        {
+          "era": "brick",
+          "id": "hayvenhurst-mailbox",
+          "vehicle": "coupe",
+          "metres": 8.406110336582953,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "basin-picnic-table",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "genesta-picnic-table",
+          "vehicle": "coupe",
+          "metres": 8.406110336583112,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "castle-garden-fence",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "frontage-telephone",
+          "vehicle": "coupe",
+          "metres": 9.012650958970697,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "river-under-405",
+          "vehicle": "coupe",
+          "metres": 8.4061103365831,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "la-river-bank-to-bank",
+          "vehicle": "coupe",
+          "metres": 30.019069763843113,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "lake-balboa-shore",
+          "vehicle": "coupe",
+          "metres": 10.024046401017511,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "lake-balboa-water",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "wildlife-lake-shore",
+          "vehicle": "coupe",
+          "metres": 10.024046401017511,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "wildlife-lake-water",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "haskell-creek",
+          "vehicle": "coupe",
+          "metres": 8.406110336583236,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "los-encinos-pond-bank-to-bank",
+          "vehicle": "coupe",
+          "metres": 24.013441573319735,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "costco-streetlight",
+          "vehicle": "lafd-truck-88",
+          "metres": 13.501583164412912,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "station-fountain",
+          "vehicle": "lafd-truck-88",
+          "metres": 12.040396582555868,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "river-under-405",
+          "vehicle": "lafd-truck-88",
+          "metres": 13.50158316441208,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "costco-streetlight",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "station-flagpole",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "station-hydrant",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "station-fountain",
+          "vehicle": "coupe",
+          "metres": 12.045016603713725,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "ventura-palm",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "hayvenhurst-signal",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": -0.11
+        },
+        {
+          "era": "photo",
+          "id": "hayvenhurst-mailbox",
+          "vehicle": "coupe",
+          "metres": 8.406110336582953,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "basin-picnic-table",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "genesta-picnic-table",
+          "vehicle": "coupe",
+          "metres": 8.406110336583112,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "castle-garden-fence",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "frontage-telephone",
+          "vehicle": "coupe",
+          "metres": 9.012650958970697,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "river-under-405",
+          "vehicle": "coupe",
+          "metres": 8.4061103365831,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "la-river-bank-to-bank",
+          "vehicle": "coupe",
+          "metres": 30.019069763843113,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "lake-balboa-shore",
+          "vehicle": "coupe",
+          "metres": 10.024046401017511,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "lake-balboa-water",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "wildlife-lake-shore",
+          "vehicle": "coupe",
+          "metres": 10.024046401017511,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "wildlife-lake-water",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "haskell-creek",
+          "vehicle": "coupe",
+          "metres": 8.406110336583236,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "los-encinos-pond-bank-to-bank",
+          "vehicle": "coupe",
+          "metres": 24.013441573319735,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "costco-streetlight",
+          "vehicle": "lafd-truck-88",
+          "metres": 13.501583164412912,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "station-fountain",
+          "vehicle": "lafd-truck-88",
+          "metres": 12.040396582555868,
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "id": "river-under-405",
+          "vehicle": "lafd-truck-88",
+          "metres": 13.50158316441208,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "costco-streetlight",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "station-flagpole",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "station-hydrant",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "station-fountain",
+          "vehicle": "coupe",
+          "metres": 12.045016603713725,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "ventura-palm",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "hayvenhurst-signal",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": -0.11
+        },
+        {
+          "era": "modern",
+          "id": "hayvenhurst-mailbox",
+          "vehicle": "coupe",
+          "metres": 8.406110336582953,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "basin-picnic-table",
+          "vehicle": "coupe",
+          "metres": 8.406110336582813,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "genesta-picnic-table",
+          "vehicle": "coupe",
+          "metres": 8.406110336583112,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "castle-garden-fence",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "frontage-telephone",
+          "vehicle": "coupe",
+          "metres": 9.012650958970697,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "river-under-405",
+          "vehicle": "coupe",
+          "metres": 8.4061103365831,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "la-river-bank-to-bank",
+          "vehicle": "coupe",
+          "metres": 30.019069763843113,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "lake-balboa-shore",
+          "vehicle": "coupe",
+          "metres": 10.024046401017511,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "lake-balboa-water",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "wildlife-lake-shore",
+          "vehicle": "coupe",
+          "metres": 10.024046401017511,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "wildlife-lake-water",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "haskell-creek",
+          "vehicle": "coupe",
+          "metres": 8.406110336583236,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "los-encinos-pond-bank-to-bank",
+          "vehicle": "coupe",
+          "metres": 24.013441573319735,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "costco-streetlight",
+          "vehicle": "lafd-truck-88",
+          "metres": 13.501583164412912,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "station-fountain",
+          "vehicle": "lafd-truck-88",
+          "metres": 12.040396582555868,
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "id": "river-under-405",
+          "vehicle": "lafd-truck-88",
+          "metres": 13.50158316441208,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "wilderness-tree",
+          "vehicle": "coupe",
+          "metres": 8.40611033658306,
+          "height": 0
+        },
+        {
+          "era": "brick",
+          "id": "wilderness-creek",
+          "vehicle": "coupe",
+          "metres": 8.406110336582975,
+          "height": 0
+        }
+      ],
+      "flightTraversals": [
+        {
+          "era": "brick",
+          "id": "delorean",
+          "metres": 26.148958333333358,
+          "height": 3
+        },
+        {
+          "era": "brick",
+          "id": "airwolf",
+          "metres": 26.090277777777686,
+          "height": 5
+        },
+        {
+          "era": "photo",
+          "id": "delorean",
+          "metres": 26.148958333333358,
+          "height": 3
+        },
+        {
+          "era": "photo",
+          "id": "airwolf",
+          "metres": 26.090277777777686,
+          "height": 5
+        },
+        {
+          "era": "modern",
+          "id": "delorean",
+          "metres": 26.148958333333358,
+          "height": 3
+        },
+        {
+          "era": "modern",
+          "id": "airwolf",
+          "metres": 26.090277777777686,
+          "height": 5
+        }
+      ],
+      "waterLandings": [
+        {
+          "era": "brick",
+          "height": 0
+        },
+        {
+          "era": "photo",
+          "height": 0
+        },
+        {
+          "era": "modern",
+          "height": 0
+        }
+      ],
+      "buildingStops": [
+        {
+          "era": "brick",
+          "id": "costco-wall",
+          "x": 707.4515232974911,
+          "z": -1750
+        },
+        {
+          "era": "brick",
+          "id": "fire-station-wall",
+          "x": 361.0331989247312,
+          "z": -1030
+        },
+        {
+          "era": "photo",
+          "id": "costco-wall",
+          "x": 707.4515232974911,
+          "z": -1750
+        },
+        {
+          "era": "photo",
+          "id": "fire-station-wall",
+          "x": 361.0331989247312,
+          "z": -1030
+        },
+        {
+          "era": "modern",
+          "id": "costco-wall",
+          "x": 707.4515232974911,
+          "z": -1750
+        },
+        {
+          "era": "modern",
+          "id": "fire-station-wall",
+          "x": 361.0331989247312,
+          "z": -1030
+        }
+      ],
+      "carStops": [
+        {
+          "era": "brick",
+          "x": 655,
+          "z": -1760.9345430107528
+        },
+        {
+          "era": "photo",
+          "x": 655,
+          "z": -1760.9345430107528
+        },
+        {
+          "era": "modern",
+          "x": 655,
+          "z": -1760.9345430107528
+        }
+      ],
+      "structuralSamples": 24,
+      "pedestrianChecks": 9,
+      "reverseCases": 4,
+      "exitChecks": 2
+    },
+    "streetlightCamera": {
+      "status": "PASS",
+      "armFrames": 3888,
+      "poleFrames": 2772,
+      "palmFrames": 378,
+      "wallViews": 6,
+      "furnitureViews": 4
+    },
+    "movieCamera": {
+      "status": "PASS",
+      "flightViews": 96,
+      "shortenedViews": 17,
+      "minimumVisibleBodyFraction": 0.7130785231409257
+    }
+  },
+  "browser": {
+    "preview": "http://127.0.0.1:4173/",
+    "status": "UI checks passed",
+    "observations": [
+      "1980s original start, sound on by default",
+      "1990s and 2000s era switches succeed",
+      "Exploration journal reports unchanged 267 goals",
+      "First vehicle reward remains 10 percent; all 16 by 85 percent"
+    ],
+    "webglAvailable": false,
+    "limitations": [
+      "Cloud preview reports Still view; walking and driving require WebGL. Native production geometry and controller tests provide 3D verification, not physical-device GPU frame rates."
+    ]
+  },
+  "productionSourceHashes": {
+    "dist/car-camera-clearance.mjs": "d2dccb56352992fbfdc0e01faa402dd7056dda7ff542caac117dd1dbaa997724",
+    "dist/collett-house-plan.mjs": "c27dfce26e9a4e317e1545b379c8e6594e0ebdf57bc549dd94033d5cacad5b20",
+    "dist/collett-house.mjs": "d38a6fafcb1bfd9802b312e5386c95a1d1c2e60e8a7e966039f494042c4e674c",
+    "dist/delorean-flight.mjs": "834f4ccd6c61e0632e978f952b5d7184f744277d137ca7a42e5ed2328780b2d9",
+    "dist/district-plan.mjs": "f3bae78be3237f30e593787b5414819305bd014208738dc0424703eea90afd73",
+    "dist/driving.mjs": "8c5c0f2ac9e08ea8db9ba865f452bed7d48bb31dfb4210a884dc58e51cb5490c",
+    "dist/exterior.mjs": "b1e357c2d08d8bff81bfa49a72127f814fec5e83d1a3e6689aa1f1baa2e0f083",
+    "dist/walk.mjs": "bf9e27b51d1fab9faa4d5531eee56da697283900c083fb890f7c2e5ac355e71c"
+  },
+  "publication": {
+    "projectId": "appgprj_6b1104647400819196f1069b31626e84",
+    "url": "https://sherman-oaks-galleria-walkthrough.scalykiwi8.chatgpt.site/",
+    "audience": "public",
+    "repository": "jaredreser/Sherman-Oaks-Galleria-2.0",
+    "branch": "main"
+  }
+}

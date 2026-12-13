@@ -52,6 +52,7 @@ import {createGymRopeClimb} from './gymnastics-rope.mjs';
 import {fashionSquare,fashionSquareStops,fashionSquareContains,fashionSquareInside,fashionSquareCeiling} from './fashion-square-plan.mjs';
 import {vanNuysAirport,airportStops} from './van-nuys-airport-plan.mjs';
 import {airportHouse,airportHouseCeiling} from './airport-house-plan.mjs';
+import {collettHouse,collettHouseCeiling} from './collett-house-plan.mjs';
 import {airwolfStop} from './airwolf-plan.mjs';
 import {cartoonVehicleStops} from './cartoon-vehicles-plan.mjs';
 import {ventura76} from './ventura-76-plan.mjs';
@@ -1101,6 +1102,7 @@ const streetLandmarks=[laReinaPlan,encinoCarWash,gelsonsMarket,hayvenhurstCorner
 function streetLocation(gx,gz){
  if(losEncinosParkContains(gx,gz))return losEncinosPark.name;
  if(inRect(gx,gz,airportHouse.bounds))return airportHouse.name;
+ if(inRect(gx,gz,collettHouse.bounds))return collettHouse.name;
  if(insideGymnasticsBuilding(gx,gz,y))return 'Gymnastics building';
  for(const site of retailLandmarks)if(inside(gx,gz,site.lotOutline))return site.name;
  if(valleyCollegeContains(gx,gz))return valleyCollegeAthleticsContains(gx,gz)?'Los Angeles Valley College · Monarch Stadium':valleyCollege.name;
@@ -1390,6 +1392,7 @@ function drawLowerMap(g,draw,frame){
 }
 function drawPropertyMap(draw){
  draw(airportHouse.driveway.outline,'#c7c9bd','#8c9585');
+ draw(collettHouse.driveway.outline,'#c7c9bd','#8c9585');
  for(const house of scatteredHouses)draw(house.outline,house.style==='spanish'?'#c7a383':'#c7baa1','#8c907b');
  for(const b of vanNuysAirport.buildings)draw(b.outline,'#c4cccf','#667e86');
  for(const b of northRetailSites)draw(b.buildingOutline,b.id==='wendys'?'#c59680':'#c9c2b2','#8e7f75');
@@ -2003,7 +2006,7 @@ function positionCarCamera(car){
  // Use a driver's-eye view under low ceilings. A tail camera would pass through the deck above.
  const underground=car.y<-.22&&(onParkingDrive(car.x,car.z)||inRect(car.x,car.z,lowerParking));
  const historicCeiling=losEncinosCeiling(car.x,car.z,car.y);
- const passageCeiling=inWilderness()?historicCeiling:Math.min(historicCeiling,freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y,{vehicle:true}),twentyVideoCeiling(car.x,car.z,car.y,{vehicle:true}),airportHouseCeiling(car.x,car.z,car.y,{vehicle:true}),isHayvenhurstRevealed()?ranchCeiling(car.x,car.z,car.y,{vehicle:true}):Infinity,isHayvenhurstRevealed()?endHouseCeiling(car.x,car.z,car.y,{vehicle:true}):Infinity,valleyCollegeCeiling(car.x,car.z,car.y,{vehicle:true}),fashionSquareCeiling(car.x,car.z,car.y,{vehicle:true}));
+ const passageCeiling=inWilderness()?historicCeiling:Math.min(historicCeiling,freewayPassageCeiling(car.x,car.z),basinDamCeiling(car.x,car.z),northRetailCeiling(car.x,car.z,car.y,{vehicle:true}),twentyVideoCeiling(car.x,car.z,car.y,{vehicle:true}),airportHouseCeiling(car.x,car.z,car.y,{vehicle:true}),collettHouseCeiling(car.x,car.z,car.y,{vehicle:true}),isHayvenhurstRevealed()?ranchCeiling(car.x,car.z,car.y,{vehicle:true}):Infinity,isHayvenhurstRevealed()?endHouseCeiling(car.x,car.z,car.y,{vehicle:true}):Infinity,valleyCollegeCeiling(car.x,car.z,car.y,{vehicle:true}),fashionSquareCeiling(car.x,car.z,car.y,{vehicle:true}));
  const underpass=Number.isFinite(passageCeiling)&&car.y+body.height<passageCeiling;
  const covered=underpass||(!inWilderness()&&((garage&&car.y<northRoofLaunch.roof-.18)||underground));
  if(covered){

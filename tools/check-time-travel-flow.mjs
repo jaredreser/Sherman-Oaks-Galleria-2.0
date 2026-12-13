@@ -71,6 +71,7 @@ import {genestaPark,genestaParkContains} from '../dist/genesta-park-plan.mjs';
 import {encinoOakGroundBlocked} from '../dist/encino-oak-plan.mjs';
 import {losEncinosPark,losEncinosParkContains,losEncinosGroundBlocked,losEncinosCeiling} from '../dist/los-encinos-plan.mjs';
 import {airportHouse,airportHouseCeiling} from '../dist/airport-house-plan.mjs';
+import {collettHouse,collettHouseCeiling} from '../dist/collett-house-plan.mjs';
 import {twentyVideoCeiling} from '../dist/twenty-video-plan.mjs';
 import {ranchCeiling} from '../dist/hayvenhurst-ranch-plan.mjs';
 import {endHouseCeiling} from '../dist/hayvenhurst-end-house-plan.mjs';
@@ -218,7 +219,7 @@ function harness(){
   fireStationPlan,ladderCameraPose,ladderLookYaw:0,ladderLookPitch:-.36,
   worldDamage,vehicleRamp,rampIntersectsFootprint,abilityFor,flightSolidHeight,vehicleSolidHeight,baseFlightSolidHeight,resetAirwolfMotion,groundCameraSolidHeight,cameraStreetFixture,regionalBounds,basinStops,basinLocationAt,basinDamCeiling,regionalAccessStops,regionalAccessRoadAt,genestaPark,genestaParkContains,northGarageBounds,rampModel:null,
   encinoOakGroundBlocked,encinoOakModel:null,losEncinosPark,losEncinosParkContains,losEncinosGroundBlocked,losEncinosCeiling,
-  airportHouse,airportHouseCeiling,twentyVideoCeiling,ranchCeiling,endHouseCeiling,robinsonsStairs,
+  airportHouse,airportHouseCeiling,collettHouse,collettHouseCeiling,twentyVideoCeiling,ranchCeiling,endHouseCeiling,robinsonsStairs,
   camera:new T.PerspectiveCamera(69,4/3,.14,2250),pointer:null,strafeMouse:false,lookGesture:createLookGesture(),lookDelta,touchLookSettings:{invertTouch:()=>false},
   clampPitch:angle=>T.MathUtils.clamp(angle,-1.52,1.28),
   $:get,setHudProperty,setHudAttribute,root,canvas,panel,finishChoice,timeChoice,eraButtons,touchControls,cars,vehicleObstacles,motors,scene,modernWorld,wilderness,retrowaveEnvironment,bikeWorld:new T.Group(),floorButtons,

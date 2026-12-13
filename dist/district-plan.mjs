@@ -45,6 +45,7 @@ import {hayvenhurstEndHouse,endHouseHeight} from './hayvenhurst-end-house-plan.m
 import {isHayvenhurstRevealed,hayvenhurstHouseIds,hayvenhurstMailboxBlocked} from './hayvenhurst-reveal.mjs';
 import {easternHouse,easternHouseHeight} from './eastern-house-plan.mjs';
 import {airportHouse,airportHouseHeight} from './airport-house-plan.mjs';
+import {collettHouse,collettHouseHeight} from './collett-house-plan.mjs';
 import {newcastleTowers,newcastleHeight} from './newcastle-towers-plan.mjs';
 import {courtyardApartments,courtyardHeight} from './courtyard-apartments-plan.mjs';
 // Shared plan-grid measurements for the street scene and pedestrian collision.
@@ -107,6 +108,7 @@ export const districtBuildings = [
  {id:liberaceHouse.id,label:'Liberace house',bounds:liberaceHouse.bounds,outline:liberaceHouse.outline,floors:1},
  {id:hayvenhurstEstate.id,label:'Jackson family Hayvenhurst estate',bounds:hayvenhurstEstate.bounds,outline:hayvenhurstEstate.outline,floors:2},
  {id:'seven-eleven',label:'7-Eleven',bounds:sevenEleven.bounds,floors:1},
+ {id:collettHouse.id,label:collettHouse.name,bounds:collettHouse.building,outline:collettHouse.outline,floors:2},
  {id:'castle-park',label:'Castle Park',bounds:castlePark.castle,floors:1},
  {id:fireStationPlan.id,label:fireStationPlan.name,bounds:fireStationPlan.building,floors:3},
  {id:sepulvedaApartments.id,label:sepulvedaApartments.name,bounds:sepulvedaApartments.building,outline:sepulvedaApartments.outline,floors:2},
@@ -266,6 +268,8 @@ export function districtHeight(x,z,previous,rise,openTunnel=false,modern=false){
  if(easternHome!==undefined)return easternHome;
  const airportHome=airportHouseHeight(x,z,previous);
  if(airportHome!==undefined)return airportHome;
+ const collettHome=collettHouseHeight(x,z,previous);
+ if(collettHome!==undefined)return collettHome;
  const newcastle=newcastleHeight(x,z,previous);
  if(newcastle!==undefined)return newcastle;
  const courtyard=courtyardHeight(x,z,previous);

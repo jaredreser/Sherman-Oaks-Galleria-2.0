@@ -28,6 +28,7 @@ import {fashionSquareCeiling} from '../dist/fashion-square-plan.mjs';
 import {losEncinosCeiling} from '../dist/los-encinos-plan.mjs';
 import {twentyVideoCeiling} from '../dist/twenty-video-plan.mjs';
 import {airportHouseCeiling} from '../dist/airport-house-plan.mjs';
+import {collettHouseCeiling} from '../dist/collett-house-plan.mjs';
 import {ranchCeiling} from '../dist/hayvenhurst-ranch-plan.mjs';
 import {endHouseCeiling} from '../dist/hayvenhurst-end-house-plan.mjs';
 import {isHayvenhurstRevealed} from '../dist/hayvenhurst-reveal.mjs';
@@ -154,13 +155,13 @@ const cameraSource=source.slice(cameraStart,source.indexOf('\nfunction lightingA
 const flightSource=source.match(/function isFlying\(car\)\{[^\n]+\}/)?.[0];
 const floorStart=source.indexOf('function walkHeight('),floorSource=source.slice(floorStart,source.indexOf('\nfunction onTowerRoof(',floorStart));
 assert(cameraStart>=0&&flightSource&&floorStart>=0,'Use the actual production camera, flight predicate and walking floor function');
-const cameraRun=new Function('s','const {carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness,in2000s,parkingDrive,lowerParking,onParkingDrive,grid,flightSolidHeight,vehicleGroundHeight,vehicleSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,freewayPassageCeiling,basinDamCeiling,northRetailCeiling,valleyCollegeCeiling,fashionSquareCeiling,losEncinosCeiling,twentyVideoCeiling,airportHouseCeiling,ranchCeiling,endHouseCeiling,isHayvenhurstRevealed,modernHolidayObstacle,wildernessHeightAt,heightAt,timeTravel,timeChoice,liftY,camera,gaze,x,y,z,yaw}=s;'+flightSource+floorSource+cameraSource+';positionCarCamera(s.car)');
+const cameraRun=new Function('s','const {carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness,in2000s,parkingDrive,lowerParking,onParkingDrive,grid,flightSolidHeight,vehicleGroundHeight,vehicleSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,freewayPassageCeiling,basinDamCeiling,northRetailCeiling,valleyCollegeCeiling,fashionSquareCeiling,losEncinosCeiling,twentyVideoCeiling,airportHouseCeiling,collettHouseCeiling,ranchCeiling,endHouseCeiling,isHayvenhurstRevealed,modernHolidayObstacle,wildernessHeightAt,heightAt,timeTravel,timeChoice,liftY,camera,gaze,x,y,z,yaw}=s;'+flightSource+floorSource+cameraSource+';positionCarCamera(s.car)');
 const fractions=[],cameraPoses=[];
 for(const aspect of [4/3,16/9]){
  const car=createDriveState(home),[x,z]=world(home.p),y=car.y,yaw=car.yaw;
  const camera=new T.PerspectiveCamera(69,aspect,cameraNear,cameraFar),gaze=new T.Vector3();camera.rotation.order='YXZ';
  cameraRun({car,carBody,inRect,northGarageBounds,northRoofLaunch,inWilderness:()=>false,in2000s:()=>false,parkingDrive,lowerParking,onParkingDrive,grid,flightSolidHeight,
-  vehicleGroundHeight,vehicleSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,freewayPassageCeiling,basinDamCeiling,northRetailCeiling,valleyCollegeCeiling,fashionSquareCeiling,losEncinosCeiling,twentyVideoCeiling,airportHouseCeiling,ranchCeiling,endHouseCeiling,isHayvenhurstRevealed,modernHolidayObstacle,wildernessHeightAt,heightAt,timeTravel:{era:'brick'},timeChoice:{value:'day'},liftY:0,camera,gaze,x,y,z,yaw});
+  vehicleGroundHeight,vehicleSolidHeight,groundCameraSolidHeight,cameraStreetFixture,worldDamage,freewayPassageCeiling,basinDamCeiling,northRetailCeiling,valleyCollegeCeiling,fashionSquareCeiling,losEncinosCeiling,twentyVideoCeiling,airportHouseCeiling,collettHouseCeiling,ranchCeiling,endHouseCeiling,isHayvenhurstRevealed,modernHolidayObstacle,wildernessHeightAt,heightAt,timeTravel:{era:'brick'},timeChoice:{value:'day'},liftY:0,camera,gaze,x,y,z,yaw});
  model.position.set(x,y,z);model.rotation.set(car.pitch,-yaw,0,'YXZ');model.updateMatrixWorld(true);camera.updateMatrixWorld(true);
  const projected=new T.Vector3();let visible=0,total=0;
  for(const mesh of meshes){
