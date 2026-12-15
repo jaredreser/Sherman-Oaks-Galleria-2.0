@@ -9,7 +9,13 @@
 - Follow `AGENTS.md`: compare both sources, preserve unique work, run checks relevant to the change, publish the same playable files to GitHub and the existing Site, then verify both destinations. GitHub and Sites use separate commit histories, so compare file hashes rather than requiring identical commit IDs.
 - Read the affected modules and this short handoff before the long README. Do not replace the project from an old conversation's commit.
 
-## Current update: Approved off-limits message (release 180, December 12, 2026)
+## iPhone and iPad graphics recovery (release 181, December 15, 2026)
+
+Apple touch devices including desktop-mode iPads start each visit in Performance with multisampling off and reduced artwork backing sizes. Graphics choices can still be changed during play. Other devices retain previous defaults. Recovery repaints storefront and wayfinding textures. An interrupted start within two minutes offers a manual 3D retry or still views when storage is available. Normal page exit or 20 seconds after the first frame clears the startup flag. Exploration storage is independent.
+
+Run tools/check-mobile-scene.mjs with Node with and without --mobile. The mall builder's RGBA canvas estimate falls from 387,337,276 to 147,231,120 bytes. All three native storefront sheets were restored after clearing. Context and startup simulations do not establish a Safari process memory limit or physical device stability.
+
+## Previous update: Approved off-limits message (release 180, December 12, 2026)
 
 - Restores the two fixed driveway cars’ **Locked · Space** prompt. Space/E or the action button displays exactly “unfortunately, for us, this car is off-limits.” with no extra notice detail. Approaching alone does not open it. Both cars remain parked and non-drivable, and all existing vehicle, collision and saved-progress behavior is preserved.
 - The current message contains only the newly approved wording. Continue publishing to GitHub main and the same existing public Site/URL. Verification: `tools/reference/parked-cars-message-180-checks.json`.

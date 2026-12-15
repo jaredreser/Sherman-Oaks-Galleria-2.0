@@ -66,12 +66,12 @@ for(const profile of graphicsProfiles)for(const dpr of [1,1.5,2,3]){
 // GPU and scene-builder adapters. The real Three camera and groups are retained.
 const previousOnLoad=T.DefaultLoadingManager.onLoad;
 try{
- for(const profile of graphicsProfiles){
+ for(const compact of [false,true])for(const profile of graphicsProfiles){
   let resize,worldBuilds=0,lightingCalls=0,graphicsAvailable,released=0,progressSaves=0,damageSaves=0,fallbacks=0;
   const clock=timers(),nodes=new Map();
   const node=id=>{if(!nodes.has(id))nodes.set(id,{...target(),hidden:false,textContent:'',complete:false,naturalWidth:0,naturalHeight:0});return nodes.get(id)};
   const classes=new Set();
-  const e={T:{...T,WebGLRenderer:Renderer},canvas:{...target(),clientWidth:1024,clientHeight:620,width:300,height:150},window:{...target(),devicePixelRatio:2,visualViewport:target()},
+  const e={compact,T:{...T,WebGLRenderer:Renderer},canvas:{...target(),clientWidth:1024,clientHeight:620,width:300,height:150},window:{...target(),devicePixelRatio:2,visualViewport:target()},
    renderer:null,scene:null,camera:null,modernWorld:null,bikeWorld:null,showBike:null,model:null,motors:null,rampModel:null,executiveLift:null,wilderness:null,encinoOakModel:null,retrowaveEnvironment:null,applyLighting:null,
    ready:false,dirty:false,finishChoice:{value:'brick'},timeChoice:{value:'day'},towerLiftY:0,cameraNear,cameraFar,
    graphicsSettings:{profile:()=>profile,refresh(state){graphicsAvailable=state.available}},applyGraphicsProfile,graphicsPixelRatio,
@@ -83,8 +83,8 @@ try{
    root:{classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name)}}},
    openStillViews(){fallbacks++;e.usingStillViews=true;e.ready=false},
    createMallLighting(){lightingCalls++;return ()=>{}},bikeAvailable:()=>false,createBikeModel:()=>()=>{},syncBike(){},
-   buildMall(){worldBuilds++;return {setHayvenhurstRevealed(){},setChristmas(){},setSnow(){},showProjection(){}}},isHayvenhurstRevealed:()=>false,
-   createMotorcars:()=>({}),createRampModel:()=>({root:new T.Group()}),createExecutiveLift:()=>({setHeight(){}}),
+   buildMall(){worldBuilds++;return {repaints:0,restoreSigns(){this.repaints++},setHayvenhurstRevealed(){},setChristmas(){},setSnow(){},showProjection(){}}},isHayvenhurstRevealed:()=>false,
+   cars:[],showCar(){},createMotorcars:()=>({}),createRampModel:()=>({root:new T.Group()}),createExecutiveLift:()=>({setHeight(){}}),
    createWilderness:()=>({}),createRetrowaveEnvironment:()=>({}),
    createLosEncinosPark:()=>({group:new T.Group()}),createEncinoOak:()=>({group:new T.Group()}),
    $:node,changeFinish(){},projectView(){},document:{},
@@ -94,7 +94,7 @@ try{
   assert.equal(e.renderer.getPixelRatio(),profile.pixelRatioCap);assert.equal(e.renderer.shadowMap.enabled,profile.shadows);
   assert.equal(e.renderer.shadowMap.autoUpdate,false);assert.equal(e.renderer.shadowMap.type,T.PCFSoftShadowMap);
   assert.equal(e.renderer.outputColorSpace,T.SRGBColorSpace);assert.equal(e.renderer.toneMapping,T.ACESFilmicToneMapping);
-  assert.equal(e.renderer.toneMappingExposure,1.12);assert.equal(e.renderer.options.antialias,true);
+  assert.equal(e.renderer.toneMappingExposure,1.12);assert.equal(e.renderer.options.antialias,!compact);
   assert.equal(e.camera.near,cameraNear);assert.equal(e.camera.far,cameraFar);assert.equal(e.camera.aspect,1024/620);
   assert.equal(e.scene.matrixAutoUpdate,false);assert.equal(e.modernWorld.matrixAutoUpdate,false);
   const identities=[e.scene,e.model,e.motors,e.wilderness,e.retrowaveEnvironment];
@@ -113,7 +113,7 @@ try{
   assert.equal(e.renderer.sizes.length,lostAllocations,'No drawing buffer work while paused');
   assert.equal(node('graphics-recovery-still').hidden,false,'Timed out recovery offers a manual still view');
   e.renderer.lost=false;e.canvas.dispatch('webglcontextrestored');await Promise.resolve();
-  assert(e.ready);assert(!e.graphicsContextLost());assert.equal(e.prevTime,1234);
+  assert.equal(e.model.repaints,1);assert(e.ready);assert(!e.graphicsContextLost());assert.equal(e.prevTime,1234);
   assert.equal(released,2,'Restoration clears any input before resuming motion');
   assert(e.renderer.shadowMap.needsUpdate);assert(e.dirty);assert.equal(node('graphics-recovery').hidden,true);
   assert.equal(e.camera.aspect,1024/500);assert.equal(e.renderer.sizes.length,lostAllocations+1);
@@ -134,7 +134,7 @@ for(const available of [true,false]){
  const h=harness(),e=h.ctx,options=graphicsProfiles.map(p=>({value:p.id,checked:false,addEventListener(){},focus(){e.selectedFocus=this.value}}));
  h.get('graphics-content').querySelectorAll=()=>options;
  h.get('graphics-content').querySelector=selector=>h.get(selector.slice(1));
- e.createGraphicsSettings=args=>createGraphicsSettings({...args,storage:null});
+ e.compact=false; e.createGraphicsSettings=args=>createGraphicsSettings({...args,storage:null});
  e.applyGraphicsProfile=applyGraphicsProfile;e.renderer=new Renderer({canvas:e.canvas});e.ready=available;e.usingStillViews=!available;e.window.devicePixelRatio=2;
  Object.assign(e.canvas,{clientWidth:390,clientHeight:640,width:300,height:150});
  vm.runInContext(settingsBinding+'\n'+buttonBinding+'\nglobalThis.quality=graphicsSettings;',e);

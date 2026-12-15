@@ -1,3 +1,4 @@
+import {compact} from './mobile-graphics.mjs';
 import * as T from './vendor/three.module.min.js';
 import {SCALE,RISE,blocksForEra,shopFace} from './plan.mjs';
 import {createCameraWindow} from './camera-window.mjs';
@@ -124,7 +125,7 @@ export function createFavoriteDisplays({add,at,box,material,panel,sign,shape,cyl
  const items=allStockItems,artwork=[...items,...softwareDemoScreens];
  // Keep shelf art in a single texture that fits the minimum WebGL 2 texture limit.
  // The browse panel draws the original artwork directly at its own resolution.
- const columns=Math.ceil(Math.sqrt(artwork.length)),cell=Math.min(256,Math.floor(2048/columns)),tileScale=cell/256;
+ const columns=Math.ceil(Math.sqrt(artwork.length)),cell=Math.min(256,Math.floor((compact?1024:2048)/columns)),tileScale=cell/256;
  const atlas=document.createElement('canvas');atlas.width=columns*cell;atlas.height=Math.ceil(artwork.length/columns)*cell;
  const g=atlas.getContext('2d'),tiles=new Map();
  function faceGeometry(x,y,w,h){

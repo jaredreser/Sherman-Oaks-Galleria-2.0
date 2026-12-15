@@ -1,3 +1,4 @@
+import {paintCanvas} from './mobile-graphics.mjs';
 import {buildFilmShopping} from './film-shopping.mjs';
 import {buildFilmReflections} from './film-reflections.mjs';
 import {buildFilmPhones} from './film-phones.mjs';
@@ -201,9 +202,9 @@ export function buildMall(worldScene) {
  const redCarpet=material('original rust carpet',0xffffff,{map:rustCarpet(),roughness:.98});
  const silverPaint=material('original lift cladding',0xd6d8d4,{metalness:.24,roughness:.36,envMap:reflections,envMapIntensity:.43});
  const paving=material('terrazzo edging',0xe5cfae);
- const atlas=document.createElement('canvas');atlas.width=2048;atlas.height=2048;
+ const atlas=paintCanvas(2048,2048,()=>{});
  const signHeight=56;
- const ctx=atlas.getContext('2d'),cache=new Map();let slot=0;
+ const ctx=atlas.getContext('2d'),cache=new Map(),labelPainters=[];let slot=0;
  const atlasTex=new T.CanvasTexture(atlas);atlasTex.colorSpace=T.SRGBColorSpace;atlasTex.anisotropy=8;
  atlasTex.name='Wayfinding and counter labels';
  const signMat=new T.MeshBasicMaterial({map:atlasTex,toneMapped:false,...overlayDepth});
@@ -214,12 +215,14 @@ export function buildMall(worldScene) {
    const k=slot++,x=(k%4)*512,sy=Math.floor(k/4)*signHeight;
    const bg=['#614133','#243f42','#654742','#e7d9bd','#413a45','#53362f','#302e39','#263c33'][style%8];
    const fg=['#ffebb7','#e8f2db','#ffe7c5','#4b3833','#fbd89d','#ffdec3','#ffd67d','#fcf3d9'][style%8];
+   const drawLabel=()=>{
    if(anchor){
     ctx.save();ctx.translate(x,sy);paintAnchorStoreSign(ctx,512,signHeight,anchor.brand,{aspect:width/h,caption:anchor.caption});ctx.restore();
    }else{
     ctx.fillStyle=bg;ctx.fillRect(x,sy,512,signHeight);ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.font=(style%3===0?'bold 37px Georgia':'bold 37px Arial');ctx.fillText(label,x+256,sy+signHeight/2,484);
    }
+   };drawLabel();labelPainters.push(drawLabel);
    cache.set(key,[x,sy]);
   }
   const [px,py]=cache.get(key);
@@ -1271,6 +1274,7 @@ export function buildMall(worldScene) {
   bankCanyonSeat,bankCastleCanyonSeat,
   setFreewayVisible(visible){freewayGroup.visible=visible},
   setFinish,setCinemaProgram,showProjection,redrawStorefrontSigns:storefrontSigns.redraw,
+  restoreSigns(){storefrontSigns.redraw();for(const draw of labelPainters)draw();atlasTex.needsUpdate=true},
   refreshScreens(frame){bankCanyonSeat(Math.sin(frame*.33)*.4);screenTextures.forEach((tex,i)=>tex.offset.x=((frame+i)%4)/4)},
   moveCabin(height){car.position.y=height;indicateFloor(height)}
  };

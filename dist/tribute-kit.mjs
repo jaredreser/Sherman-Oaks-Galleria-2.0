@@ -1,3 +1,4 @@
+import {compact} from './mobile-graphics.mjs';
 // Local object coordinates are metres. +Z is the face nearest the visitor.
 import * as T from './vendor/three.module.min.js';
 
@@ -45,7 +46,7 @@ export function createTributeKit(root){
  }
  function art(x,y,z,w,h,paint,opts={}){
   const canvas=document.createElement('canvas');
-  const density=768/Math.max(w,h);
+  const density=(compact?384:768)/Math.max(w,h);
   canvas.width=Math.max(32,Math.round(w*density));canvas.height=Math.max(32,Math.round(h*density));
   const ctx=canvas.getContext('2d');paint(ctx,canvas.width,canvas.height);
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;

@@ -1,3 +1,4 @@
+import {paintCanvas} from './mobile-graphics.mjs';
 import {buildVenturaJunction} from './ventura-junction.mjs';
 import {cornerRadius,roundedCorner} from './ventura-junction-plan.mjs';
 import {buildVenturaOfficeCorner} from './ventura-office-corners.mjs';
@@ -102,7 +103,7 @@ export function buildExterior({historic=draw=>draw(),modernOnly=()=>{},originalH
   sign(face(a,1),face(b,1),y,h,front,style);
   sign(face(b,-1),face(a,-1),y,h,back,style);
  }
- function canvasMap(w,h,paintFn){const c=document.createElement('canvas');c.width=w;c.height=h;paintFn(c.getContext('2d'),w,h);
+ function canvasMap(w,h,paintFn){const c=paintCanvas(w,h,paintFn);
   const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex;}
  const asphaltMap=canvasMap(128,128,(ctx,w,h)=>{
   ctx.fillStyle='#626767';ctx.fillRect(0,0,w,h);

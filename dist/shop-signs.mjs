@@ -1,3 +1,4 @@
+import {compact} from './mobile-graphics.mjs';
 import * as T from './vendor/three.module.min.js';
 import {overlayDepth} from './render-depth.mjs';
 import {retailTenantName} from './retail-tenants.mjs';
@@ -421,11 +422,11 @@ function paintMenu(g,w,id,style){
 
 // Keep small signs sharp without allocating one texture or draw call per storefront.
 export function createShopSigns(){
- const sheetSize=2048,cellW=512,cellH=128,columns=sheetSize/cellW,capacity=columns*sheetSize/cellH;
+ const scale=compact?.5:1,sheetSize=2048,cellW=512,cellH=128,columns=sheetSize/cellW,capacity=columns*sheetSize/cellH;
  const sheets=[],entries=[];
  function paint(entry){
   const {sheet,px,py,id,name,width,style,face,era}=entry,{ctx}=sheet;
-  ctx.save();ctx.beginPath();ctx.rect(px,py,cellW,cellH);ctx.clip();ctx.translate(px,py);ctx.scale(cellW/width,1);
+  ctx.save();ctx.scale(scale,scale);ctx.beginPath();ctx.rect(px,py,cellW,cellH);ctx.clip();ctx.translate(px,py);ctx.scale(cellW/width,1);
   if(face==='counter-menu'){
    if(!(era==='photo'&&paintFoodMenu90(ctx,width,id)))paintMenu(ctx,width,id,style);
   }
@@ -438,7 +439,7 @@ export function createShopSigns(){
   id=Number(id);name=retailTenantName(id,name,era);
   const index=entries.length,slot=index%capacity;
   if(slot===0){
-   const c=document.createElement('canvas');c.width=sheetSize;c.height=cellH;
+   const c=document.createElement('canvas');c.width=sheetSize*scale;c.height=cellH*scale;
    const tex=new T.CanvasTexture(c);tex.name='Storefront lettering';tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
    sheets.push({canvas:c,entries:[],ctx:c.getContext('2d'),tex,mat:new T.MeshBasicMaterial({map:tex,toneMapped:false,...overlayDepth})});
   }
@@ -446,7 +447,7 @@ export function createShopSigns(){
   // Only retain the rows this sheet uses. Power-of-two growth keeps WebGL1
   // uploads at the original pixel density, including on font redraw/restore.
   const height=2**Math.ceil(Math.log2(py+cellH));
-  if(height!==sheet.canvas.height){sheet.canvas.height=height;sheet.entries.forEach(paint);}
+  if(height*scale!==sheet.canvas.height){sheet.canvas.height=height*scale;sheet.entries.forEach(paint);}
   // Existing geometry uses the full 2048px sheet coordinates. This transform
   // maps those same pixels into the shorter backing canvas without new UVs.
   sheet.tex.repeat.y=sheetSize/height;sheet.tex.offset.y=1-sheet.tex.repeat.y;

@@ -1,3 +1,4 @@
+import {compact,launchGuard} from './mobile-graphics.mjs';
 import {movieStops,movieById,publicPhones,filmObstacle} from './movie-locations.mjs';
 import {protectorStop,nearProtector} from './protector-display.mjs';
 import {cameraNear,cameraFar} from './render-depth.mjs';
@@ -217,7 +218,8 @@ function unlockLogoTimeTravel(){
 }
 $('galleria-logo').onclick=unlockLogoTimeTravel;
 const soundButton=$('sound-switch');
-const graphicsSettings=createGraphicsSettings({content:$('graphics-content'),button:$('graphics'),initialProfile:newGamePreferences?.graphics,onChange:()=>{
+const mobileGuard=compact?launchGuard(()=>window.localStorage):null;
+const graphicsSettings=createGraphicsSettings({content:$('graphics-content'),button:$('graphics'),initialProfile:compact?'performance':newGamePreferences?.graphics,onChange:()=>{
  if(!ready)return;
  try{
   const changed=applyGraphicsProfile(renderer,graphicsSettings.profile(),window.devicePixelRatio,{managePixelRatio:false});
@@ -1948,7 +1950,7 @@ function showGraphicsRecovery(state){
  $('graphics-recovery-still').hidden=waiting;
 }
 function initialise(){
- renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false});
+ renderer=new T.WebGLRenderer({canvas,antialias:!compact,powerPreference:compact?'default':'high-performance',alpha:false});
  renderer.outputColorSpace=T.SRGBColorSpace;
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
@@ -1983,6 +1985,7 @@ function initialise(){
  graphicsLifecycle=createGraphicsLifecycle({canvas,renderer,onPause:pauseGraphics,onStatus:showGraphicsRecovery,
   onRestore:()=>{
    applyGraphicsProfile(renderer,graphicsSettings.profile(),window.devicePixelRatio,{managePixelRatio:false});
+   model.restoreSigns();
    graphicsViewport.resume({force:true});renderer.shadowMap.needsUpdate=true;
    releaseMovement();prevTime=performance.now();dirty=true;ready=true;
   },
@@ -2167,7 +2170,7 @@ function tick(time){
   }else{camera.position.set(x,eyeY+(boothReturn?1.18:1.64),z);camera.rotation.set(pitch,-yaw,0,'YXZ')}
   updateLabels();renderer.render(scene,camera);
   if(graphicsContextLost())return;
-  dirty=false;if(first){$('loading').hidden=true;first=false}
+  dirty=false;if(first){$('loading').hidden=true;first=false;if(mobileGuard)setTimeout(mobileGuard.clear,20000)}
  }
  updateTributePrompt(time);
  if(sound.enabled&&!panel.open){
@@ -2345,4 +2348,22 @@ function openStillViews(){
  sheet.onload=redrawStill;
  new ResizeObserver(redrawStill).observe(canvas);redrawStill();
 }
-try{initialise();requestAnimationFrame(tick)}catch(error){console.error(error);openStillViews()}
+function start3D(){
+ mobileGuard?.begin();
+ try{initialise();requestAnimationFrame(tick)}catch(error){mobileGuard?.clear();console.error(error);openStillViews()}
+}
+if(mobileGuard)window.addEventListener('pagehide',mobileGuard.clear);
+if(mobileGuard?.interrupted()){
+ showGraphicsRecovery({phase:'unavailable'});
+ $('graphics-recovery-message').textContent='The last 3D start was interrupted.';
+ $('graphics-recovery-detail').textContent='Try again with Performance graphics or browse the still views.';
+ const retry=$('graphics-recovery-settings');
+ retry.textContent='Try 3D again';
+ function resume(){
+  showGraphicsRecovery({phase:'ready'});
+  retry.textContent='Graphics settings';retry.onclick=()=>openPanel('graphics');
+  $('graphics-recovery-still').onclick=()=>graphicsLifecycle?.useStillViews();
+ }
+ retry.onclick=()=>{resume();graphicsSettings.select('performance');$('loading').hidden=false;start3D()};
+ $('graphics-recovery-still').onclick=()=>{resume();openStillViews()};
+}else start3D();

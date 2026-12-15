@@ -1,3 +1,4 @@
+import {compact} from './mobile-graphics.mjs';
 import * as T from './vendor/three.module.min.js';
 import {drawRetailImage,onRetailImageReady} from './retail-image-atlas.mjs';
 import {windowCoverArt} from './window-cover-data.mjs';
@@ -18,13 +19,14 @@ export const windowAdItems=createWindowPosterItems(windowAdSpecs);
 // Only selected flat window faces get larger textures. Variable rectangles
 // keep the few package/advertisement pages below the minimum 2048px GPU limit.
 export function createWindowArtwork(selected){
- const limit=2048,gutter=2,pages=[],tiles=new Map(),sources=new Map();
+ const limit=compact?1024:2048,gutter=2,pages=[],tiles=new Map(),sources=new Map();
  const unique=[...new Set(selected.filter(item=>!item.model&&(item.windowAlbum||item.windowPoster||windowCoverArt[item.coverArt?.id])))];
  const entries=unique.map((item,index)=>{
   const sourceSpec=item.windowSource||windowCoverArt[item.coverArt?.id]||(item.windowAlbum?item.coverArt:null);
   // A 508px square plus its two gutters fits a 512px cell. Never upscale
   // the source for Sam Goody's square covers.
-  const maxEdge=item.windowAlbum?Math.min(508,Math.max(...sourceSpec.rect.slice(2))):item.windowPoster?Math.min(768,Math.max(...sourceSpec.rect.slice(2))):512;
+  const sourceEdge=item.windowAlbum?Math.min(508,Math.max(...sourceSpec.rect.slice(2))):item.windowPoster?Math.min(768,Math.max(...sourceSpec.rect.slice(2))):512;
+  const maxEdge=compact?Math.ceil(sourceEdge/2):sourceEdge;
   const aspect=item.size[0]/item.size[1];
   const width=Math.max(1,Math.round(maxEdge*Math.min(1,aspect))),height=Math.max(1,Math.round(maxEdge*Math.min(1,1/aspect)));
   return {item,key:item.id||item.coverArt?.id||item.name,index,sourceSpec,width,height};

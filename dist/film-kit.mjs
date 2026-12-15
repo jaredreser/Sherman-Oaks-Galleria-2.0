@@ -1,3 +1,4 @@
+import {paintCanvas} from './mobile-graphics.mjs';
 import * as T from './vendor/three.module.min.js';
 import {cacheStaticTransform} from './static-transform.mjs';
 import {Float32Builder} from './geometry-buffers.mjs';
@@ -16,8 +17,7 @@ export function createFilmKit({add,at,variant,material,reflections}){
  }
  function print(name,w,h,draw){
   if(prints.has(name))return prints.get(name);
-  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
-  draw(canvas.getContext('2d'),w,h);
+  const canvas=paintCanvas(w,h,draw);
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;map.name=name;
   const ink=new T.MeshBasicMaterial({map,alphaTest:.035,side:T.FrontSide,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   ink.name=name;prints.set(name,ink);return ink;
